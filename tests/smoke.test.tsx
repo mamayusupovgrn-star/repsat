@@ -1,71 +1,32 @@
-import { describe, it, expect, vi } from "vitest";
-import { render, screen } from "@testing-library/react";
-import "@testing-library/jest-dom";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { cleanup, render, screen } from "@testing-library/react";
 import { BrowserRouter } from "react-router";
 import App from "../src/App";
+import { COMPLEMENT_STATEMENT, TRADEMARK_DISCLAIMER } from "../src/config/site";
 
-describe("Stage 1 Smoke Test", () => {
-  it("renders the foundation verification heading", () => {
-    render(
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>,
-    );
-    expect(
-      screen.getByText("RepSAT V1 — Foundation Verification"),
-    ).toBeInTheDocument();
+describe("Stage 2 Smoke Test", () => {
+  afterEach(() => {
+    cleanup();
+    vi.restoreAllMocks();
   });
 
-  it("renders the primary slogan", () => {
-    render(
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>,
-    );
-    expect(screen.getByText("One More Run.")).toBeInTheDocument();
-  });
-
-  it("renders the trademark disclaimer", () => {
-    render(
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>,
-    );
-    expect(
-      screen.getByText(
-        "SAT® is a registered trademark of the College Board. Bluebook™ is a trademark of the College Board. RepSAT is an independent product and is not affiliated with, endorsed by, or sponsored by the College Board.",
-      ),
-    ).toBeInTheDocument();
-  });
-
-  it("displays the Math.js exact fraction result 5/4", () => {
-    render(
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>,
-    );
-    expect(screen.getByText("5/4")).toBeInTheDocument();
-  });
-
-  it("renders non-empty KaTeX markup", () => {
-    const { container } = render(
-      <BrowserRouter>
-        <App />
-      </BrowserRouter>,
-    );
-    const katexElements = container.querySelectorAll(".katex");
-    expect(katexElements.length).toBeGreaterThan(0);
-    expect(katexElements[0].innerHTML.length).toBeGreaterThan(0);
-  });
-
-  it("renders with zero console errors", () => {
+  it("mounts / with zero console errors and renders core branding and disclaimer", () => {
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+
     render(
       <BrowserRouter>
         <App />
       </BrowserRouter>,
     );
+
+    expect(
+      screen.getByRole("heading", { level: 1, name: "One More Run." }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("link", { name: "Start Intro Run — 4 Questions" }),
+    ).toHaveAttribute("href", "/run/intro");
+    expect(screen.getByText(TRADEMARK_DISCLAIMER)).toBeInTheDocument();
+    expect(screen.getByText(COMPLEMENT_STATEMENT)).toBeInTheDocument();
     expect(errorSpy).not.toHaveBeenCalled();
-    errorSpy.mockRestore();
   });
 });
