@@ -1,0 +1,17 @@
+/* Roboto — UI, navigation, buttons, headings */
+@import "@fontsource/roboto/400.css";
+@import "@fontsource/roboto/500.css";
+@import "@fontsource/roboto/700.css";
+
+/* Noto Serif — Passages, question prompts, answer choices */
+@import "@fontsource/noto-serif/400.css";
+@import "@fontsource/noto-serif/700.css";
+
+/* STIX Two Text — Supporting math typography */
+@import "@fontsource/stix-two-text/400.css";
+@import "@fontsource/stix-two-text/600.css";
+@import "@fontsource/stix-two-text/400-italic.css";
+@import "@fontsource/stix-two-text/600-italic.css";
+
+/* KaTeX — bundled locally (zero CDN) */
+@import "katex/dist/katex.min.css";

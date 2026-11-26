@@ -1,0 +1,38 @@
+:root {
+  /* Brand */
+  --color-brand-primary: #324DC7;
+  --color-brand-primary-hover: #273FA8;
+  --color-brand-navy: #1B2264;
+  --color-brand-soft: #E6EDF8;
+  --color-brand-accent: #FEDB00;
+
+  /* Neutrals (Light Mode Only in V1) */
+  --color-bg-page: #FAFAFA;
+  --color-bg-surface: #FFFFFF;
+  --color-text-primary: #202124;
+  --color-text-secondary: #6F747C;
+  --color-border-subtle: #C8CCD2;
+  --color-border-control: #7C8794;
+
+  /* Semantic States (All text >= 4.5:1 on white / surface) */
+  --color-success-text: #176B3A;
+  --color-success-bg: #EAF5EE;
+  --color-error-text: #B42336;
+  --color-error-bg: #FCECEE;
+  --color-warning-text: #8A5A00;
+  --color-warning-bg: #FFF4D6;
+
+  /* R&W Passage Highlights */
+  --color-hl-yellow: #FFF1A8;
+  --color-hl-blue: #D6E6FF;
+  --color-hl-pink: #FFD6E7;
+
+  /* Typography */
+  --font-ui: "Roboto", system-ui, -apple-system, sans-serif;
+  --font-reading: "Noto Serif", Georgia, serif;
+  --font-math-support: "STIX Two Text", "Noto Serif", Georgia, serif;
+
+  /* Focus Ring */
+  --focus-ring: 2px solid #324DC7;
+  --focus-offset: 2px;
+}
