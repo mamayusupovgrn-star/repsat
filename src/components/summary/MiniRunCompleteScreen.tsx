@@ -10,7 +10,7 @@ import {
 import type { Question } from "../../data/schemas/question-schema";
 import type { RunSubmissionResult } from "../../engine/scoring-engine";
 import { LegalDisclaimer } from "../layout/LegalDisclaimer";
-import type { ToolUsageStats } from "./ModuleSummaryScreen";
+import type { ToolUsageStats } from "../../storage/storage-schema";
 import { QuestionReviewModal } from "./QuestionReviewModal";
 
 export interface MiniRunCompleteScreenProps {

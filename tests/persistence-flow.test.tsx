@@ -1,0 +1,259 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+  within,
+} from "@testing-library/react";
+import { MemoryRouter } from "react-router";
+import App from "../src/App";
+import {
+  ACTIVE_RUN_STORAGE_KEY,
+  RUN_HISTORY_STORAGE_KEY,
+} from "../src/storage/storage-schema";
+import { saveActiveRun } from "../src/storage/storage-service";
+
+function renderApp(initialEntry: string) {
+  return render(
+    <MemoryRouter initialEntries={[initialEntry]}>
+      <App />
+    </MemoryRouter>,
+  );
+}
+
+describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    cleanup();
+    vi.restoreAllMocks();
+  });
+
+  it("auto-saves R&W untimed run progress and restores question index, answer, and flag across reload", () => {
+    const firstMount = renderApp("/run/rw?mode=untimed");
+
+    // Answer Q1 (B), Flag Q1, advance to Q2
+    fireEvent.click(screen.getAllByRole("radio")[1]);
+    fireEvent.click(screen.getByRole("button", { name: "Mark for Review" }));
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+
+    expect(
+      screen.getByRole("button", { name: "Question 2 of 6" }),
+    ).toBeInTheDocument();
+
+    firstMount.unmount();
+
+    // Remount same route -> restores Q2, and navigating Back restores Q1 answer + flag
+    renderApp("/run/rw?mode=untimed");
+    expect(
+      screen.getByRole("button", { name: "Question 2 of 6" }),
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Back" }));
+    expect(screen.getAllByRole("radio")[1]).toHaveAttribute(
+      "aria-checked",
+      "true",
+    );
+    expect(
+      screen.getByRole("button", { name: "Marked for Review" }),
+    ).toHaveAttribute("aria-pressed", "true");
+  });
+
+  it("auto-submits expired timed runs upon reopening past deadline without restarting the clock", () => {
+    vi.useFakeTimers();
+    const now = new Date("2026-11-27T10:00:00.000Z").getTime();
+    vi.setSystemTime(now);
+
+    saveActiveRun({
+      schemaVersion: 1,
+      runId: "expired-rw-run",
+      runType: "rw",
+      timingMode: "timed",
+      startedAtEpochMs: now - 1_980_000,
+      deadlineEpochMs: now - 60_000, // expired 60s ago
+      timerHidden: false,
+      fiveMinAlertShown: true,
+      currentIndex: 0,
+      view: "question",
+      attempts: {
+        "RW1-01": {
+          answer: "B",
+          flagged: false,
+          crossedOutChoices: [],
+          crossOutUndoStack: [],
+        },
+      },
+      highlights: {},
+      dismissedHints: [],
+      tipsSkipped: false,
+      toolUsage: {
+        usedNavigation: false,
+        highlightsCreated: 0,
+        crossOutsUsed: 0,
+        questionsFlagged: 0,
+        calculatorOpened: false,
+        referenceSheetOpened: false,
+        gridInEntered: false,
+      },
+      lastSavedAtEpochMs: now - 120_000,
+    });
+
+    renderApp("/run/rw?mode=timed");
+
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Time expired — your module was submitted automatically.",
+    );
+    expect(
+      screen.getByRole("heading", { level: 2, name: "PRACTICE RUN COMPLETE" }),
+    ).toBeInTheDocument();
+    expect(window.localStorage.getItem(ACTIVE_RUN_STORAGE_KEY)).toBeNull();
+    expect(window.localStorage.getItem(RUN_HISTORY_STORAGE_KEY)).not.toBeNull();
+  });
+
+  it("displays ResumeRunBanner on / and intercepts module starts with Replace unfinished run? ConfirmDialog", () => {
+    const start = Date.now();
+    saveActiveRun({
+      schemaVersion: 1,
+      runId: "active-rw-home",
+      runType: "rw",
+      timingMode: "untimed",
+      startedAtEpochMs: start,
+      deadlineEpochMs: null,
+      timerHidden: false,
+      fiveMinAlertShown: false,
+      currentIndex: 2,
+      view: "question",
+      attempts: {},
+      highlights: {},
+      dismissedHints: [],
+      tipsSkipped: false,
+      toolUsage: {
+        usedNavigation: true,
+        highlightsCreated: 0,
+        crossOutsUsed: 0,
+        questionsFlagged: 0,
+        calculatorOpened: false,
+        referenceSheetOpened: false,
+        gridInEntered: false,
+      },
+      lastSavedAtEpochMs: start,
+    });
+
+    renderApp("/");
+
+    expect(
+      screen.getByRole("heading", {
+        level: 2,
+        name: "You have an unfinished practice run.",
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Resume" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Discard" })).toBeInTheDocument();
+
+    // Clicking Start Math Module while unfinished run exists triggers conflict dialog
+    fireEvent.click(screen.getByRole("link", { name: "Start Math Module" }));
+
+    const dialog = screen.getByRole("dialog", {
+      name: "Replace unfinished run?",
+    });
+    expect(dialog).toHaveTextContent(
+      "Starting a new run will discard your unfinished Reading & Writing Module progress.",
+    );
+
+    fireEvent.click(
+      within(dialog).getByRole("button", { name: "Discard and start new" }),
+    );
+
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Math Module" }),
+    ).toBeInTheDocument();
+  });
+
+  it("saves completed Math module to Recent Runs on /, opens /review/:runId with modal, and clears history cleanly", () => {
+    const mathMount = renderApp("/run/math?mode=untimed");
+
+    // Answer M1-01 correctly (B) and submit
+    fireEvent.click(screen.getAllByRole("radio")[1]);
+    fireEvent.click(screen.getByRole("button", { name: "Question 1 of 6" }));
+    fireEvent.click(
+      screen.getByRole("button", { name: "Go to Check Your Work" }),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Submit Module" }));
+    fireEvent.click(
+      within(
+        screen.getByRole("dialog", { name: "Submit this module?" }),
+      ).getByRole("button", { name: "Submit Module" }),
+    );
+
+    expect(
+      screen.getByRole("heading", { level: 2, name: "PRACTICE RUN COMPLETE" }),
+    ).toBeInTheDocument();
+
+    mathMount.unmount();
+
+    // Navigate to "/" -> Recent Runs shows saved Math module
+    renderApp("/");
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Recent Runs" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText("Saved only in this browser on this device."),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/1\s*\/\s*6\s*·\s*16\.7%/)).toBeInTheDocument();
+
+    // Click Review -> opens /review/:runId with full ModuleSummaryScreen + QuestionReviewModal
+    fireEvent.click(screen.getByRole("link", { name: "Review" }));
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Saved Run Review" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: "PRACTICE RUN COMPLETE" }),
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Review Question 1" }));
+    expect(
+      screen.getByRole("dialog", { name: "Question 1 of 6" }),
+    ).toBeInTheDocument();
+    fireEvent.click(
+      within(
+        screen.getByRole("dialog", { name: "Question 1 of 6" }),
+      ).getByRole("button", { name: "Close" }),
+    );
+
+    // Return Home and Clear History
+    fireEvent.click(screen.getAllByRole("link", { name: /Back to Home/i })[0]);
+    fireEvent.click(screen.getByRole("button", { name: "Clear History" }));
+    const clearDialog = screen.getByRole("dialog", {
+      name: "Clear all recent runs?",
+    });
+    fireEvent.click(
+      within(clearDialog).getByRole("button", { name: "Clear History" }),
+    );
+
+    expect(
+      screen.queryByRole("heading", { level: 2, name: "Recent Runs" }),
+    ).toBeNull();
+  });
+
+  it("excludes completed Intro Mini-Runs from Recent Runs history", () => {
+    const introMount = renderApp("/run/intro");
+    fireEvent.click(screen.getByRole("button", { name: "Question 1 of 4" }));
+    fireEvent.click(
+      screen.getByRole("button", { name: "Go to Check Your Work" }),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Finish Intro Run" }));
+    fireEvent.click(
+      within(
+        screen.getByRole("dialog", { name: "Finish the Intro Mini-Run?" }),
+      ).getByRole("button", { name: "Finish Intro Run" }),
+    );
+
+    expect(window.localStorage.getItem(ACTIVE_RUN_STORAGE_KEY)).toBeNull();
+    introMount.unmount();
+
+    renderApp("/");
+    expect(
+      screen.queryByRole("heading", { level: 2, name: "Recent Runs" }),
+    ).toBeNull();
+  });
+});

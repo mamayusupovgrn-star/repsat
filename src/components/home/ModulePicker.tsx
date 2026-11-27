@@ -4,10 +4,32 @@ import { ArrowRight, BookOpen, Calculator, Compass } from "lucide-react";
 
 type TimingMode = "timed" | "untimed";
 
-export function ModulePicker() {
+export interface ModulePickerProps {
+  onStartModule?: (targetUrl: string) => void;
+}
+
+export function ModulePicker({ onStartModule }: ModulePickerProps = {}) {
   const [timingMode, setTimingMode] = useState<TimingMode>("timed");
   const timedButtonRef = useRef<HTMLButtonElement>(null);
   const untimedButtonRef = useRef<HTMLButtonElement>(null);
+
+  const handleLinkClick = (
+    event: React.MouseEvent<HTMLAnchorElement>,
+    targetUrl: string,
+  ) => {
+    if (!onStartModule) return;
+    if (
+      event.metaKey ||
+      event.ctrlKey ||
+      event.shiftKey ||
+      event.altKey ||
+      event.button !== 0
+    ) {
+      return;
+    }
+    event.preventDefault();
+    onStartModule(targetUrl);
+  };
 
   const handleRadioKeyDown = (
     e: React.KeyboardEvent<HTMLButtonElement>,
@@ -121,6 +143,7 @@ export function ModulePicker() {
           <div className="mt-6">
             <Link
               to="/run/intro"
+              onClick={(e) => handleLinkClick(e, "/run/intro")}
               className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[6px] bg-[var(--color-brand-primary)] px-5 py-3 text-[16px] font-medium text-white no-underline transition-colors hover:bg-[var(--color-brand-primary-hover)]"
             >
               <span>Start Intro Run</span>
@@ -164,6 +187,7 @@ export function ModulePicker() {
           <div className="mt-6">
             <Link
               to={`/run/rw?mode=${timingMode}`}
+              onClick={(e) => handleLinkClick(e, `/run/rw?mode=${timingMode}`)}
               className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[6px] border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] px-4 py-[10px] text-[15px] font-medium text-[var(--color-brand-navy)] no-underline transition-colors hover:bg-[var(--color-brand-soft)]"
             >
               <span>Start R&amp;W Module</span>
@@ -207,6 +231,7 @@ export function ModulePicker() {
           <div className="mt-6">
             <Link
               to={`/run/math?mode=${timingMode}`}
+              onClick={(e) => handleLinkClick(e, `/run/math?mode=${timingMode}`)}
               className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[6px] border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] px-4 py-[10px] text-[15px] font-medium text-[var(--color-brand-navy)] no-underline transition-colors hover:bg-[var(--color-brand-soft)]"
             >
               <span>Start Math Module</span>

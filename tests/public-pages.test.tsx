@@ -163,15 +163,18 @@ describe("Public Pages & Routing", () => {
     expect(errorSpy).not.toHaveBeenCalled();
   });
 
-  it("renders placeholder review route cleanly without hitting 404", () => {
+  it("renders SavedRunReviewPage missing-run fallback cleanly without hitting 404", () => {
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     renderRoute("/review/sample-run-1");
 
-    expect(screen.getByText("Coming in Stage 8/9")).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { level: 1, name: "Route: /review/sample-run-1" }),
+      screen.getByRole("heading", { level: 1, name: "Saved run not found" }),
     ).toBeInTheDocument();
-    expect(screen.getByText("sample-run-1")).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "This practice run is no longer stored in this browser. Practice history is saved locally on this device only.",
+      ),
+    ).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "Back to Home" }),
     ).toHaveAttribute("href", "/");

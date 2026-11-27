@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
+import { AlertTriangle, X } from "lucide-react";
 import type { QuestionAsset, RunType } from "../data/schemas/question-schema";
 import { getQuestionBank } from "../data/questions";
 import {
@@ -19,6 +20,17 @@ import {
   scoreCompletedRun,
   type RunSubmissionResult,
 } from "../engine/scoring-engine";
+import type {
+  ActiveRunState,
+  QuestionAttemptState,
+  ToolUsageStats,
+} from "../storage/storage-schema";
+import {
+  clearActiveRun,
+  loadActiveRun,
+  saveActiveRun,
+  saveCompletedRun,
+} from "../storage/storage-service";
 import { ExamHeader } from "../components/exam/ExamHeader";
 import { ExamFooter } from "../components/exam/ExamFooter";
 import { ConfirmDialog } from "../components/exam/ConfirmDialog";
@@ -33,21 +45,11 @@ import {
 } from "../components/tools/ScientificCalculator";
 import { ReferenceSheetModal } from "../components/tools/ReferenceSheetModal";
 import { CheckYourWorkScreen } from "../components/summary/CheckYourWorkScreen";
-import {
-  ModuleSummaryScreen,
-  type ToolUsageStats,
-} from "../components/summary/ModuleSummaryScreen";
+import { ModuleSummaryScreen } from "../components/summary/ModuleSummaryScreen";
 import { MiniRunCompleteScreen } from "../components/summary/MiniRunCompleteScreen";
 
 export interface ExamRunPageProps {
   runType: RunType;
-}
-
-interface QuestionAttemptState {
-  answer: string | null;
-  flagged: boolean;
-  crossedOutChoices: Array<"A" | "B" | "C" | "D">;
-  crossOutUndoStack: Array<Array<"A" | "B" | "C" | "D">>;
 }
 
 const DEFAULT_ATTEMPT: QuestionAttemptState = {
@@ -67,6 +69,10 @@ const INITIAL_TOOL_USAGE: ToolUsageStats = {
   gridInEntered: false,
 };
 
+function generateRunId(): string {
+  return `run-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
+}
+
 function resolveInitialTimingMode(
   runType: RunType,
   modeParam: string | null,
@@ -75,50 +81,150 @@ function resolveInitialTimingMode(
   return modeParam === "untimed" ? "untimed" : "timed";
 }
 
+interface HydratedBootSnapshot {
+  runId: string;
+  timingMode: "timed" | "untimed";
+  startedAtEpochMs: number;
+  deadlineEpochMs: number | null;
+  remainingSeconds: number | null;
+  timerHidden: boolean;
+  fiveMinAlertShown: boolean;
+  fiveMinAlertVisible: boolean;
+  currentIndex: number;
+  view: "question" | "check-your-work";
+  attempts: Record<string, QuestionAttemptState>;
+  highlights: Record<string, HighlightRecord[]>;
+  dismissedHints: string[];
+  tipsSkipped: boolean;
+  toolUsage: ToolUsageStats;
+  corruptedStorageRecovered: boolean;
+}
+
+function computeBootSnapshot(
+  runType: RunType,
+  modeParam: string | null,
+  totalQuestions: number,
+  defaultDurationSeconds: number | null,
+): HydratedBootSnapshot {
+  const { run: savedRun, corrupted } = loadActiveRun();
+  const now = Date.now();
+
+  if (savedRun !== null && savedRun.runType === runType) {
+    const remaining =
+      savedRun.timingMode === "timed" && savedRun.deadlineEpochMs !== null
+        ? computeRemainingSeconds(savedRun.deadlineEpochMs, now)
+        : null;
+
+    const inFinalFive =
+      remaining !== null &&
+      remaining > 0 &&
+      remaining <= FIVE_MINUTE_WARNING_SECONDS;
+
+    return {
+      runId: savedRun.runId,
+      timingMode: savedRun.timingMode,
+      startedAtEpochMs: savedRun.startedAtEpochMs,
+      deadlineEpochMs: savedRun.deadlineEpochMs,
+      remainingSeconds: remaining,
+      timerHidden: inFinalFive ? false : savedRun.timerHidden,
+      fiveMinAlertShown: inFinalFive ? true : savedRun.fiveMinAlertShown,
+      fiveMinAlertVisible: inFinalFive && !savedRun.fiveMinAlertShown,
+      currentIndex: Math.max(
+        0,
+        Math.min(Math.max(0, totalQuestions - 1), savedRun.currentIndex),
+      ),
+      view: savedRun.view,
+      attempts: savedRun.attempts,
+      highlights: savedRun.highlights,
+      dismissedHints: savedRun.dismissedHints,
+      tipsSkipped: savedRun.tipsSkipped,
+      toolUsage: savedRun.toolUsage,
+      corruptedStorageRecovered: corrupted,
+    };
+  }
+
+  const nextMode = resolveInitialTimingMode(runType, modeParam);
+  const nextDeadline =
+    nextMode === "timed" && defaultDurationSeconds !== null
+      ? createDeadlineEpochMs(now, defaultDurationSeconds)
+      : null;
+
+  return {
+    runId: generateRunId(),
+    timingMode: nextMode,
+    startedAtEpochMs: now,
+    deadlineEpochMs: nextDeadline,
+    remainingSeconds:
+      nextDeadline === null ? null : computeRemainingSeconds(nextDeadline, now),
+    timerHidden: false,
+    fiveMinAlertShown: false,
+    fiveMinAlertVisible: false,
+    currentIndex: 0,
+    view: "question",
+    attempts: {},
+    highlights: {},
+    dismissedHints: [],
+    tipsSkipped: false,
+    toolUsage: INITIAL_TOOL_USAGE,
+    corruptedStorageRecovered: corrupted,
+  };
+}
+
 export function ExamRunPage({ runType }: ExamRunPageProps) {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const bank = getQuestionBank(runType);
   const totalQuestions = bank.questions.length;
 
+  const bootRef = useRef<HydratedBootSnapshot | null>(null);
+  if (bootRef.current === null) {
+    bootRef.current = computeBootSnapshot(
+      runType,
+      searchParams.get("mode"),
+      totalQuestions,
+      bank.defaultDurationSeconds,
+    );
+  }
+  const boot = bootRef.current;
+
+  const [recoveryVisible, setRecoveryVisible] = useState<boolean>(
+    boot.corruptedStorageRecovered,
+  );
+  const [runId, setRunId] = useState<string>(boot.runId);
+  const runIdRef = useRef(runId);
+  runIdRef.current = runId;
+
   // Capture launch timestamp once per run so elapsed time and deadline share the exact origin.
-  const [startedAtEpochMs, setStartedAtEpochMs] = useState<number>(() =>
-    Date.now(),
+  const [startedAtEpochMs, setStartedAtEpochMs] = useState<number>(
+    boot.startedAtEpochMs,
   );
 
   // Mode Lock: captured once on run launch so changing query params mid-run never switches modes.
-  const [timingMode, setTimingMode] = useState<"timed" | "untimed">(() =>
-    resolveInitialTimingMode(runType, searchParams.get("mode")),
+  const [timingMode, setTimingMode] = useState<"timed" | "untimed">(
+    boot.timingMode,
   );
 
   // Anti-pause deadline timestamp: stored once per run launch, never mutated or paused.
-  const [deadlineEpochMs, setDeadlineEpochMs] = useState<number | null>(() => {
-    const initialMode = resolveInitialTimingMode(
-      runType,
-      searchParams.get("mode"),
-    );
-    if (initialMode !== "timed" || bank.defaultDurationSeconds === null) {
-      return null;
-    }
-    return createDeadlineEpochMs(
-      startedAtEpochMs,
-      bank.defaultDurationSeconds,
-    );
-  });
-
-  const [remainingSeconds, setRemainingSeconds] = useState<number | null>(() =>
-    deadlineEpochMs === null
-      ? null
-      : computeRemainingSeconds(deadlineEpochMs, Date.now()),
+  const [deadlineEpochMs, setDeadlineEpochMs] = useState<number | null>(
+    boot.deadlineEpochMs,
   );
 
-  const [timerHidden, setTimerHidden] = useState(false);
-  const [fiveMinAlertVisible, setFiveMinAlertVisible] = useState(false);
-  const fiveMinAlertShownRef = useRef(false);
+  const [remainingSeconds, setRemainingSeconds] = useState<number | null>(
+    boot.remainingSeconds,
+  );
+
+  const [timerHidden, setTimerHidden] = useState(boot.timerHidden);
+  const [fiveMinAlertShown, setFiveMinAlertShown] = useState<boolean>(
+    boot.fiveMinAlertShown,
+  );
+  const [fiveMinAlertVisible, setFiveMinAlertVisible] = useState<boolean>(
+    boot.fiveMinAlertVisible,
+  );
+  const fiveMinAlertShownRef = useRef(boot.fiveMinAlertShown);
   const [isExpired, setIsExpired] = useState(false);
 
   const [view, setView] = useState<"question" | "check-your-work" | "submitted">(
-    "question",
+    boot.view,
   );
   const [submitDialogOpen, setSubmitDialogOpen] = useState(false);
   const [submissionResult, setSubmissionResult] =
@@ -128,22 +234,25 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
   const [directionsOpen, setDirectionsOpen] = useState(false);
   const [exitDialogOpen, setExitDialogOpen] = useState(false);
   const [navigatorOpen, setNavigatorOpen] = useState(false);
-  const [currentIndex, setCurrentIndex] = useState(0);
+  const [currentIndex, setCurrentIndex] = useState(boot.currentIndex);
 
-  const [attempts, setAttempts] = useState<
-    Record<string, QuestionAttemptState>
-  >({});
+  const [attempts, setAttempts] = useState<Record<string, QuestionAttemptState>>(
+    boot.attempts,
+  );
   const attemptsRef = useRef(attempts);
   attemptsRef.current = attempts;
 
-  const [highlights, setHighlights] = useState<
-    Record<string, HighlightRecord[]>
-  >({});
+  const [highlights, setHighlights] = useState<Record<string, HighlightRecord[]>>(
+    boot.highlights,
+  );
   const [crossOutMode, setCrossOutMode] = useState(false);
-  const [dismissedHints, setDismissedHints] = useState<string[]>([]);
-  const [tipsSkipped, setTipsSkipped] = useState(false);
-  const [toolUsage, setToolUsage] =
-    useState<ToolUsageStats>(INITIAL_TOOL_USAGE);
+  const [dismissedHints, setDismissedHints] = useState<string[]>(
+    boot.dismissedHints,
+  );
+  const [tipsSkipped, setTipsSkipped] = useState(boot.tipsSkipped);
+  const [toolUsage, setToolUsage] = useState<ToolUsageStats>(boot.toolUsage);
+  const toolUsageRef = useRef(toolUsage);
+  toolUsageRef.current = toolUsage;
 
   const [calculatorOpen, setCalculatorOpen] = useState(false);
   const [referenceSheetOpen, setReferenceSheetOpen] = useState(false);
@@ -162,6 +271,8 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
 
   const resetRunState = useCallback(
     (nextMode: "timed" | "untimed", durationSeconds: number | null) => {
+      clearActiveRun();
+      const freshId = generateRunId();
       const freshStart = Date.now();
       const freshDeadline =
         nextMode === "timed" && durationSeconds !== null
@@ -170,6 +281,8 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
 
       submissionLockRef.current = false;
       fiveMinAlertShownRef.current = false;
+      runIdRef.current = freshId;
+      setRunId(freshId);
       setStartedAtEpochMs(freshStart);
       setTimingMode(nextMode);
       setDeadlineEpochMs(freshDeadline);
@@ -179,6 +292,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
           : computeRemainingSeconds(freshDeadline, freshStart),
       );
       setTimerHidden(false);
+      setFiveMinAlertShown(false);
       setFiveMinAlertVisible(false);
       setIsExpired(false);
       setSubmissionResult(null);
@@ -220,14 +334,44 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
       if (submissionLockRef.current) return;
       submissionLockRef.current = true;
 
+      const submittedAtEpochMs = Date.now();
       const result = scoreCompletedRun({
         bank,
         timingMode,
         attempts: attemptsRef.current,
         startedAtEpochMs,
-        submittedAtEpochMs: Date.now(),
+        submittedAtEpochMs,
         expiredByTimer,
       });
+
+      clearActiveRun();
+
+      if (bank.bankId === "rw" || bank.bankId === "math") {
+        const submittedAnswers: Record<string, string | null> = {};
+        const flaggedQuestionIds: string[] = [];
+        for (const item of result.questionResults) {
+          submittedAnswers[item.questionId] = item.submittedAnswer;
+          if (item.flagged) {
+            flaggedQuestionIds.push(item.questionId);
+          }
+        }
+        saveCompletedRun({
+          schemaVersion: 1,
+          runId: runIdRef.current,
+          runType: bank.bankId,
+          moduleTitle: bank.title,
+          timingMode,
+          completedAtEpochMs: submittedAtEpochMs,
+          elapsedSeconds: result.elapsedSeconds,
+          expiredByTimer: result.expiredByTimer,
+          totalQuestions: result.totalQuestions,
+          correctCount: result.correctCount,
+          accuracyPercent: result.accuracyPercent,
+          toolUsage: toolUsageRef.current,
+          submittedAnswers,
+          flaggedQuestionIds,
+        });
+      }
 
       setSubmissionResult(result);
       if (expiredByTimer) {
@@ -249,6 +393,56 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
 
   const finalizeRunRef = useRef(finalizeRun);
   finalizeRunRef.current = finalizeRun;
+
+  // Auto-save active run snapshot on every state change while unfinished
+  useEffect(() => {
+    if (
+      view === "submitted" ||
+      submissionLockRef.current ||
+      isExpired ||
+      (deadlineEpochMs !== null &&
+        computeRemainingSeconds(deadlineEpochMs, Date.now()) === 0)
+    ) {
+      return;
+    }
+
+    const activeSnapshot: ActiveRunState = {
+      schemaVersion: 1,
+      runId,
+      runType,
+      timingMode,
+      startedAtEpochMs,
+      deadlineEpochMs,
+      timerHidden,
+      fiveMinAlertShown,
+      currentIndex,
+      view,
+      attempts,
+      highlights,
+      dismissedHints,
+      tipsSkipped,
+      toolUsage,
+      lastSavedAtEpochMs: Date.now(),
+    };
+
+    saveActiveRun(activeSnapshot);
+  }, [
+    runId,
+    runType,
+    timingMode,
+    startedAtEpochMs,
+    deadlineEpochMs,
+    timerHidden,
+    fiveMinAlertShown,
+    currentIndex,
+    view,
+    attempts,
+    highlights,
+    dismissedHints,
+    tipsSkipped,
+    toolUsage,
+    isExpired,
+  ]);
 
   useEffect(() => {
     if (
@@ -274,6 +468,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
         setTimerHidden(false);
         if (!fiveMinAlertShownRef.current) {
           fiveMinAlertShownRef.current = true;
+          setFiveMinAlertShown(true);
           setFiveMinAlertVisible(true);
         }
       }
@@ -744,6 +939,38 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
         onToggleReferenceSheet={handleToggleReferenceSheet}
         onRequestExit={handleRequestExit}
       />
+
+      {recoveryVisible && (
+        <div
+          role="status"
+          aria-live="polite"
+          className="w-full border-b border-[var(--color-warning-text)] bg-[var(--color-warning-bg)] px-4 py-2.5 md:px-6"
+        >
+          <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-3 text-[14px] font-medium text-[var(--color-warning-text)]">
+            <div className="flex items-center gap-2">
+              <AlertTriangle
+                size={18}
+                strokeWidth={2}
+                aria-hidden="true"
+                className="shrink-0"
+              />
+              <span>
+                We reset a corrupted browser save so RepSAT can continue
+                normally.
+              </span>
+            </div>
+
+            <button
+              type="button"
+              aria-label="Dismiss recovery notice"
+              onClick={() => setRecoveryVisible(false)}
+              className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[6px] text-[var(--color-warning-text)] transition-colors hover:bg-black/5"
+            >
+              <X size={16} strokeWidth={2} aria-hidden="true" />
+            </button>
+          </div>
+        </div>
+      )}
 
       {view === "submitted" && submissionResult ? (
         <main className="flex w-full flex-1 flex-col bg-[var(--color-bg-page)]">

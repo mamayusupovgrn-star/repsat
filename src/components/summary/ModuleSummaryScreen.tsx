@@ -16,19 +16,12 @@ import type {
   GradedQuestionResult,
   RunSubmissionResult,
 } from "../../engine/scoring-engine";
+import type { ToolUsageStats } from "../../storage/storage-schema";
 import { MathText } from "../exam/MathText";
 import { LegalDisclaimer } from "../layout/LegalDisclaimer";
 import { QuestionReviewModal } from "./QuestionReviewModal";
 
-export interface ToolUsageStats {
-  usedNavigation: boolean;
-  highlightsCreated: number;
-  crossOutsUsed: number;
-  questionsFlagged: number;
-  calculatorOpened: boolean;
-  referenceSheetOpened: boolean;
-  gridInEntered: boolean;
-}
+export type { ToolUsageStats };
 
 export interface ModuleSummaryScreenProps {
   result: RunSubmissionResult;
