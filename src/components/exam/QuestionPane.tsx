@@ -1,6 +1,6 @@
-import { useId } from "react";
 import { Flag, Strikethrough, Undo2 } from "lucide-react";
 import type { Question, RunType } from "../../data/schemas/question-schema";
+import { GridInInput } from "./GridInInput";
 import { MathText } from "./MathText";
 import { McqOptions } from "./McqOptions";
 import { MiniRunHint } from "./MiniRunHint";
@@ -46,8 +46,6 @@ export function QuestionPane({
   onDismissHint,
   onSkipTips,
 }: QuestionPaneProps) {
-  const gridInInputId = useId();
-
   return (
     <div>
       {/* Question Header & Toolbar */}
@@ -142,32 +140,12 @@ export function QuestionPane({
           onToggleCrossOut={onToggleCrossOutChoice}
         />
       ) : (
-        <div className="mt-5 rounded-[8px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-page)] p-4">
-          <label
-            htmlFor={gridInInputId}
-            className="block text-[15px] font-bold text-[var(--color-brand-navy)]"
-          >
-            Student-Produced Response
-          </label>
-
-          <input
-            id={gridInInputId}
-            type="text"
-            value={answer ?? ""}
-            disabled={disabled}
-            placeholder="Enter your answer"
-            onChange={(e) => {
-              const val = e.target.value;
-              onAnswerChange(val === "" ? null : val);
-            }}
-            className="mt-2.5 min-h-[44px] w-full max-w-[260px] rounded-[6px] border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] px-3.5 py-2 text-[16px] font-medium text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)] disabled:cursor-not-allowed disabled:opacity-60"
-          />
-
-          <p className="mt-2.5 text-[13px] font-normal leading-[1.5] text-[var(--color-text-secondary)]">
-            Full grid-in directions, live Answer Preview, and exact rational
-            validation will be wired in Stage 6.
-          </p>
-        </div>
+        <GridInInput
+          questionId={question.id}
+          value={answer}
+          disabled={disabled}
+          onChange={onAnswerChange}
+        />
       )}
     </div>
   );

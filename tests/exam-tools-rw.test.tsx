@@ -70,9 +70,7 @@ describe("Stage 5 Exam Tools (Highlights, Cross-Out, Flag, Navigator, Intro Hint
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
 
-    expect(
-      screen.getByLabelText("Student-Produced Response"),
-    ).toBeInTheDocument();
+    expect(screen.getByLabelText("Your Answer")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Cross-Out Mode" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Undo" })).toBeNull();
   });

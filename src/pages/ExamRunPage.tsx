@@ -1,7 +1,7 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { Clock } from "lucide-react";
-import type { RunType } from "../data/schemas/question-schema";
+import type { QuestionAsset, RunType } from "../data/schemas/question-schema";
 import { getQuestionBank } from "../data/questions";
 import {
   canHideTimer,
@@ -22,6 +22,13 @@ import { ConfirmDialog } from "../components/exam/ConfirmDialog";
 import { SplitPane } from "../components/exam/SplitPane";
 import { PassagePane } from "../components/exam/PassagePane";
 import { QuestionPane } from "../components/exam/QuestionPane";
+import { DiagramZoomModal } from "../components/exam/DiagramZoomModal";
+import {
+  INITIAL_CALCULATOR_STATE,
+  ScientificCalculator,
+  type CalculatorState,
+} from "../components/tools/ScientificCalculator";
+import { ReferenceSheetModal } from "../components/tools/ReferenceSheetModal";
 
 export interface ExamRunPageProps {
   runType: RunType;
@@ -39,6 +46,9 @@ interface ToolUsageState {
   highlightsCreated: number;
   crossOutsUsed: number;
   questionsFlagged: number;
+  calculatorOpened: boolean;
+  referenceSheetOpened: boolean;
+  gridInEntered: boolean;
 }
 
 const DEFAULT_ATTEMPT: QuestionAttemptState = {
@@ -98,7 +108,23 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
     highlightsCreated: 0,
     crossOutsUsed: 0,
     questionsFlagged: 0,
+    calculatorOpened: false,
+    referenceSheetOpened: false,
+    gridInEntered: false,
   });
+
+  const [calculatorOpen, setCalculatorOpen] = useState(false);
+  const [referenceSheetOpen, setReferenceSheetOpen] = useState(false);
+  const [calculatorState, setCalculatorState] = useState<CalculatorState>(
+    INITIAL_CALCULATOR_STATE,
+  );
+  const [topPanel, setTopPanel] = useState<"calculator" | "reference">(
+    "calculator",
+  );
+  const [zoomedAssetState, setZoomedAssetState] = useState<{
+    asset: QuestionAsset;
+    triggerEl: HTMLElement | null;
+  } | null>(null);
 
   const [placeholderNotice, setPlaceholderNotice] = useState<string | null>(
     null,
@@ -120,6 +146,9 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
         setDirectionsOpen(false);
         setExitDialogOpen(false);
         setNavigatorOpen(false);
+        setCalculatorOpen(false);
+        setReferenceSheetOpen(false);
+        setZoomedAssetState(null);
         return true;
       }
 
@@ -269,8 +298,17 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
           },
         };
       });
+      if (
+        currentQuestion.type === "grid-in" &&
+        value !== null &&
+        value.trim() !== ""
+      ) {
+        setToolUsage((u) =>
+          u.gridInEntered ? u : { ...u, gridInEntered: true },
+        );
+      }
     },
-    [isExpired, currentQuestionId],
+    [isExpired, currentQuestionId, currentQuestion.type],
   );
 
   const handleToggleFlag = useCallback(() => {
@@ -415,6 +453,57 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
     setTipsSkipped(true);
   }, []);
 
+  const handleToggleCalculator = useCallback(() => {
+    if (isExpired) return;
+    setCalculatorOpen((prev) => {
+      const next = !prev;
+      if (next) {
+        setTopPanel("calculator");
+        setToolUsage((u) =>
+          u.calculatorOpened ? u : { ...u, calculatorOpened: true },
+        );
+      }
+      return next;
+    });
+  }, [isExpired]);
+
+  const handleCloseCalculator = useCallback(() => {
+    setCalculatorOpen(false);
+  }, []);
+
+  const handleToggleReferenceSheet = useCallback(() => {
+    if (isExpired) return;
+    setReferenceSheetOpen((prev) => {
+      const next = !prev;
+      if (next) {
+        setTopPanel("reference");
+        setToolUsage((u) =>
+          u.referenceSheetOpened ? u : { ...u, referenceSheetOpened: true },
+        );
+      }
+      return next;
+    });
+  }, [isExpired]);
+
+  const handleCloseReferenceSheet = useCallback(() => {
+    setReferenceSheetOpen(false);
+  }, []);
+
+  const handleZoomAsset = useCallback(
+    (asset: QuestionAsset, triggerElement?: HTMLElement | null) => {
+      if (isExpired) return;
+      setZoomedAssetState({
+        asset,
+        triggerEl: triggerElement ?? null,
+      });
+    },
+    [isExpired],
+  );
+
+  const handleCloseZoomModal = useCallback(() => {
+    setZoomedAssetState(null);
+  }, []);
+
   const navigatorItems = useMemo(
     () =>
       bank.questions.map((q, idx) => {
@@ -505,7 +594,12 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
         fiveMinAlertVisible={fiveMinAlertVisible}
         onDismissFiveMinAlert={handleDismissFiveMinAlert}
         isExpired={isExpired}
+        isLocked={isExpired}
         showMathTools={showMathTools}
+        calculatorOpen={calculatorOpen && showMathTools && !isExpired}
+        referenceSheetOpen={referenceSheetOpen && showMathTools && !isExpired}
+        onToggleCalculator={handleToggleCalculator}
+        onToggleReferenceSheet={handleToggleReferenceSheet}
         onRequestExit={handleRequestExit}
       />
 
@@ -537,6 +631,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
                 onAddHighlight={handleAddHighlight}
                 onUpdateHighlight={handleUpdateHighlight}
                 onDeleteHighlight={handleDeleteHighlight}
+                onZoomAsset={handleZoomAsset}
               />
             }
             right={questionPaneElement}
@@ -573,6 +668,28 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
         onGoToCheckYourWork={handleGoToCheckYourWork}
         onBack={handleBack}
         onNext={handleNext}
+      />
+
+      <ScientificCalculator
+        isOpen={calculatorOpen && showMathTools && !isExpired}
+        state={calculatorState}
+        onStateChange={setCalculatorState}
+        onClose={handleCloseCalculator}
+        zIndex={topPanel === "calculator" ? 41 : 40}
+        onBringToFront={() => setTopPanel("calculator")}
+      />
+
+      <ReferenceSheetModal
+        isOpen={referenceSheetOpen && showMathTools && !isExpired}
+        onClose={handleCloseReferenceSheet}
+        zIndex={topPanel === "reference" ? 41 : 40}
+        onBringToFront={() => setTopPanel("reference")}
+      />
+
+      <DiagramZoomModal
+        asset={isExpired ? null : (zoomedAssetState?.asset ?? null)}
+        returnFocusTo={zoomedAssetState?.triggerEl ?? null}
+        onClose={handleCloseZoomModal}
       />
 
       <ConfirmDialog

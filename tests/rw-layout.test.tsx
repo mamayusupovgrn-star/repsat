@@ -144,12 +144,12 @@ describe("Stage 4 Question Rendering & SplitPane Layout", () => {
     ).toBeInTheDocument();
     expect(screen.getAllByRole("radio")).toHaveLength(4);
 
-    // Q4: Math Grid-In placeholder input
+    // Q4: Math Grid-In live input & Answer Preview
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
-    const gridInInput = screen.getByLabelText("Student-Produced Response");
-    expect(gridInInput).toHaveAttribute("placeholder", "Enter your answer");
+    const gridInInput = screen.getByLabelText("Your Answer");
     fireEvent.change(gridInInput, { target: { value: "3/4" } });
     expect(gridInInput).toHaveValue("3/4");
+    expect(screen.getByText("Entered: 3/4")).toBeInTheDocument();
     expect(errorSpy).not.toHaveBeenCalled();
   });
 

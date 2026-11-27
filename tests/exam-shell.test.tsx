@@ -141,12 +141,16 @@ describe("Stage 3 Exam Shell", () => {
 
     const calcButton = screen.getByRole("button", { name: "Calculator" });
     const refButton = screen.getByRole("button", { name: "Reference Sheet" });
-    expect(calcButton).toHaveAttribute("aria-disabled", "true");
-    expect(refButton).toHaveAttribute("aria-disabled", "true");
+    expect(calcButton).toBeEnabled();
+    expect(refButton).toBeEnabled();
+    expect(calcButton).toHaveAttribute("aria-pressed", "false");
+    expect(refButton).toHaveAttribute("aria-pressed", "false");
 
-    // Clicking disabled placeholder buttons must not crash
+    // Clicking active Stage 6 Math toolbar buttons opens panels cleanly without error
     fireEvent.click(calcButton);
+    expect(calcButton).toHaveAttribute("aria-pressed", "true");
     fireEvent.click(refButton);
+    expect(refButton).toHaveAttribute("aria-pressed", "true");
     expect(errorSpy).not.toHaveBeenCalled();
   });
 

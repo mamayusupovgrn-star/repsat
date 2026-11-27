@@ -26,7 +26,12 @@ export interface ExamHeaderProps {
   fiveMinAlertVisible: boolean;
   onDismissFiveMinAlert: () => void;
   isExpired: boolean;
+  isLocked?: boolean;
   showMathTools: boolean;
+  calculatorOpen?: boolean;
+  referenceSheetOpen?: boolean;
+  onToggleCalculator?: () => void;
+  onToggleReferenceSheet?: () => void;
   onRequestExit: () => void;
 }
 
@@ -45,10 +50,16 @@ export function ExamHeader({
   fiveMinAlertVisible,
   onDismissFiveMinAlert,
   isExpired,
+  isLocked,
   showMathTools,
+  calculatorOpen = false,
+  referenceSheetOpen = false,
+  onToggleCalculator,
+  onToggleReferenceSheet,
   onRequestExit,
 }: ExamHeaderProps) {
   const directionsPanelId = useId();
+  const locked = isLocked ?? isExpired;
 
   return (
     <div className="sticky top-0 z-30 w-full">
@@ -65,7 +76,7 @@ export function ExamHeader({
               aria-expanded={directionsOpen}
               aria-controls={directionsPanelId}
               onClick={onToggleDirections}
-              disabled={isExpired}
+              disabled={locked}
               className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-1.5 rounded-[6px] border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] px-3.5 py-2 text-[14px] font-medium text-[var(--color-brand-navy)] transition-colors hover:bg-[var(--color-brand-soft)] disabled:cursor-not-allowed disabled:opacity-50 md:min-h-[40px]"
             >
               <span>Directions</span>
@@ -90,16 +101,20 @@ export function ExamHeader({
             />
           </div>
 
-          {/* Right: Math Tools (placeholder until Stage 6) + Exit Run */}
+          {/* Right: Math Tools + Exit Run */}
           <div className="flex flex-wrap items-center justify-end gap-2 md:justify-self-end">
             {showMathTools && (
               <>
                 <button
                   type="button"
-                  aria-disabled="true"
-                  title="Available in Stage 6"
-                  onClick={() => {}}
-                  className="inline-flex min-h-[44px] cursor-not-allowed items-center gap-1.5 rounded-[6px] border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] px-3.5 py-2 text-[14px] font-medium text-[var(--color-text-secondary)] md:min-h-[40px]"
+                  aria-pressed={calculatorOpen}
+                  disabled={locked}
+                  onClick={() => onToggleCalculator?.()}
+                  className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[6px] text-[14px] text-[var(--color-brand-navy)] transition-colors disabled:cursor-not-allowed disabled:opacity-50 md:min-h-[40px] ${
+                    calculatorOpen
+                      ? "border-2 border-[var(--color-brand-primary)] bg-[var(--color-brand-soft)] px-[13px] py-[7px] font-bold"
+                      : "border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] px-3.5 py-2 font-medium hover:bg-[var(--color-brand-soft)]"
+                  }`}
                 >
                   <Calculator size={18} strokeWidth={2} aria-hidden="true" />
                   <span>Calculator</span>
@@ -107,10 +122,14 @@ export function ExamHeader({
 
                 <button
                   type="button"
-                  aria-disabled="true"
-                  title="Available in Stage 6"
-                  onClick={() => {}}
-                  className="inline-flex min-h-[44px] cursor-not-allowed items-center gap-1.5 rounded-[6px] border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] px-3.5 py-2 text-[14px] font-medium text-[var(--color-text-secondary)] md:min-h-[40px]"
+                  aria-pressed={referenceSheetOpen}
+                  disabled={locked}
+                  onClick={() => onToggleReferenceSheet?.()}
+                  className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[6px] text-[14px] text-[var(--color-brand-navy)] transition-colors disabled:cursor-not-allowed disabled:opacity-50 md:min-h-[40px] ${
+                    referenceSheetOpen
+                      ? "border-2 border-[var(--color-brand-primary)] bg-[var(--color-brand-soft)] px-[13px] py-[7px] font-bold"
+                      : "border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] px-3.5 py-2 font-medium hover:bg-[var(--color-brand-soft)]"
+                  }`}
                 >
                   <BookOpen size={18} strokeWidth={2} aria-hidden="true" />
                   <span>Reference Sheet</span>

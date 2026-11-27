@@ -7,6 +7,7 @@ import {
   splitSegmentsByParagraph,
 } from "../../engine/highlight-engine";
 import { HighlightPopover } from "../tools/HighlightPopover";
+import { DiagramFrame } from "./DiagramFrame";
 import { MathText } from "./MathText";
 
 export interface PassagePaneProps {
@@ -24,6 +25,10 @@ export interface PassagePaneProps {
     patch: { color?: HighlightColor; note?: string },
   ) => void;
   onDeleteHighlight?: (id: string) => void;
+  onZoomAsset?: (
+    asset: QuestionAsset,
+    triggerElement?: HTMLElement | null,
+  ) => void;
 }
 
 type PopoverState =
@@ -132,6 +137,7 @@ export function PassagePane({
   onAddHighlight,
   onUpdateHighlight,
   onDeleteHighlight,
+  onZoomAsset,
 }: PassagePaneProps) {
   const passageTextRef = useRef<HTMLDivElement>(null);
   const [popover, setPopover] = useState<PopoverState | null>(null);
@@ -335,70 +341,9 @@ export function PassagePane({
 
       {assets &&
         assets.length > 0 &&
-        assets.map((asset) => {
-          if (asset.kind === "table" && asset.tableData) {
-            return (
-              <div key={asset.id} className="w-full overflow-x-auto">
-                <table className="w-full border-collapse">
-                  <caption className="mb-2 text-left text-[14px] font-medium text-[var(--color-brand-navy)]">
-                    {asset.tableData.caption}
-                  </caption>
-                  <thead>
-                    <tr className="bg-[var(--color-brand-soft)]">
-                      {asset.tableData.headers.map((header, hIdx) => (
-                        <th
-                          key={hIdx}
-                          scope="col"
-                          className="border border-[var(--color-border-subtle)] px-3 py-2 text-left text-[14px] font-bold text-[var(--color-brand-navy)]"
-                        >
-                          <MathText text={header} />
-                        </th>
-                      ))}
-                    </tr>
-                  </thead>
-                  <tbody>
-                    {asset.tableData.rows.map((row, rIdx) => (
-                      <tr
-                        key={rIdx}
-                        className="bg-[var(--color-bg-surface)]"
-                      >
-                        {row.map((cell, cIdx) => (
-                          <td
-                            key={cIdx}
-                            className="border border-[var(--color-border-subtle)] px-3 py-2 text-[14px] font-normal text-[var(--color-text-primary)]"
-                          >
-                            <MathText text={cell} />
-                          </td>
-                        ))}
-                      </tr>
-                    ))}
-                  </tbody>
-                </table>
-              </div>
-            );
-          }
-
-          if (asset.kind === "svg" && asset.svgMarkup) {
-            return (
-              <figure
-                key={asset.id}
-                className="rounded-[8px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-4"
-              >
-                <div
-                  role="img"
-                  aria-label={asset.altText}
-                  className="flex justify-center overflow-x-auto [&_svg]:h-auto [&_svg]:max-w-full"
-                  dangerouslySetInnerHTML={{ __html: asset.svgMarkup }}
-                />
-                <figcaption className="mt-2 text-center text-[13px] font-medium text-[var(--color-text-secondary)]">
-                  {asset.title}
-                </figcaption>
-              </figure>
-            );
-          }
-
-          return null;
-        })}
+        assets.map((asset) => (
+          <DiagramFrame key={asset.id} asset={asset} onZoom={onZoomAsset} />
+        ))}
 
       {enableHighlights && popover && !disabled && (
         <HighlightPopover
