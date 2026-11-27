@@ -1,0 +1,74 @@
+export const RW_DURATION_SECONDS = 1920; // 32:00
+export const MATH_DURATION_SECONDS = 2100; // 35:00
+export const FIVE_MINUTE_WARNING_SECONDS = 300; // 05:00
+
+/**
+ * Compute the absolute UTC epoch deadline (in ms) from a start timestamp and duration.
+ */
+export function createDeadlineEpochMs(
+  startedAtEpochMs: number,
+  durationSeconds: number,
+): number {
+  const safeDuration = Number.isFinite(durationSeconds)
+    ? Math.max(0, durationSeconds)
+    : 0;
+  return startedAtEpochMs + safeDuration * 1000;
+}
+
+/**
+ * Derive whole seconds remaining from an absolute deadline and current time.
+ * Always clamps at 0; never relies on decrementing a mutable counter.
+ */
+export function computeRemainingSeconds(
+  deadlineEpochMs: number,
+  nowEpochMs: number,
+): number {
+  if (!Number.isFinite(deadlineEpochMs) || !Number.isFinite(nowEpochMs)) {
+    return 0;
+  }
+  return Math.max(0, Math.ceil((deadlineEpochMs - nowEpochMs) / 1000));
+}
+
+/**
+ * Format a non-negative integer duration as zero-padded MM:SS.
+ * Negative or non-finite inputs clamp to "00:00".
+ */
+export function formatSecondsMMSS(totalSeconds: number): string {
+  const clamped = Number.isFinite(totalSeconds)
+    ? Math.max(0, Math.floor(totalSeconds))
+    : 0;
+  const minutes = Math.floor(clamped / 60);
+  const seconds = clamped % 60;
+  return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
+}
+
+/**
+ * Return true strictly during the final 5 minutes (0 < remaining <= 300).
+ */
+export function isInFinalFiveMinutes(remainingSeconds: number): boolean {
+  return (
+    Number.isFinite(remainingSeconds) &&
+    remainingSeconds > 0 &&
+    remainingSeconds <= FIVE_MINUTE_WARNING_SECONDS
+  );
+}
+
+/**
+ * Return true when the deadline has been reached or passed.
+ */
+export function isTimerExpired(
+  deadlineEpochMs: number,
+  nowEpochMs: number,
+): boolean {
+  return computeRemainingSeconds(deadlineEpochMs, nowEpochMs) === 0;
+}
+
+/**
+ * Timer may only be hidden when strictly more than 5 minutes (300s) remain.
+ */
+export function canHideTimer(remainingSeconds: number): boolean {
+  return (
+    Number.isFinite(remainingSeconds) &&
+    remainingSeconds > FIVE_MINUTE_WARNING_SECONDS
+  );
+}

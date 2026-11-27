@@ -163,15 +163,15 @@ describe("Public Pages & Routing", () => {
     expect(errorSpy).not.toHaveBeenCalled();
   });
 
-  it("renders placeholder run routes cleanly without hitting 404", () => {
+  it("renders placeholder review route cleanly without hitting 404", () => {
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
-    renderRoute("/run/rw?mode=untimed");
+    renderRoute("/review/sample-run-1");
 
-    expect(screen.getByText("Coming in Stage 3")).toBeInTheDocument();
+    expect(screen.getByText("Coming in Stage 8/9")).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { level: 1, name: "Route: /run/rw" }),
+      screen.getByRole("heading", { level: 1, name: "Route: /review/sample-run-1" }),
     ).toBeInTheDocument();
-    expect(screen.getByText("untimed")).toBeInTheDocument();
+    expect(screen.getByText("sample-run-1")).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "Back to Home" }),
     ).toHaveAttribute("href", "/");

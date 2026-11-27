@@ -1,0 +1,230 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  act,
+  cleanup,
+  fireEvent,
+  render,
+  screen,
+} from "@testing-library/react";
+import { MemoryRouter } from "react-router";
+import App from "../src/App";
+
+function renderRoute(initialEntry: string) {
+  return render(
+    <MemoryRouter initialEntries={[initialEntry]}>
+      <App />
+    </MemoryRouter>,
+  );
+}
+
+describe("Stage 3 Exam Shell", () => {
+  afterEach(() => {
+    vi.useRealTimers();
+    cleanup();
+    vi.restoreAllMocks();
+  });
+
+  it("renders Intro Mini-Run as untimed and ignores ?mode=timed", () => {
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    renderRoute("/run/intro?mode=timed");
+
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Intro Mini-Run" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Question 1 of 4 · Untimed")).toBeInTheDocument();
+    expect(screen.getByText("Untimed Mode")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Hide timer" })).toBeNull();
+
+    // Q1 & Q2 are R&W (no Math toolbar buttons), Q3 & Q4 are Math
+    expect(screen.queryByRole("button", { name: "Calculator" })).toBeNull();
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    expect(screen.getByText("Question 2 of 4 · Untimed")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Calculator" })).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    expect(screen.getByText("Question 3 of 4 · Untimed")).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Calculator" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Reference Sheet" }),
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    expect(
+      screen.getByRole("button", { name: "Check Your Work" }),
+    ).toBeInTheDocument();
+    expect(errorSpy).not.toHaveBeenCalled();
+  });
+
+  it("starts R&W timed at 32:00, supports hiding above 05:00, forces visible + alert at 05:00, and locks on expiry", () => {
+    vi.useFakeTimers();
+    vi.setSystemTime(new Date("2026-11-26T12:00:00.000Z"));
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+
+    renderRoute("/run/rw?mode=timed");
+
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: "Reading & Writing Module",
+      }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("32:00")).toBeInTheDocument();
+    expect(screen.queryByText(/pause/i)).toBeNull();
+
+    // Hide & Show timer above 05:00
+    fireEvent.click(screen.getByRole("button", { name: "Hide timer" }));
+    expect(screen.getByText("Timer hidden")).toBeInTheDocument();
+    expect(screen.queryByText("32:00")).toBeNull();
+
+    fireEvent.click(screen.getByRole("button", { name: "Show timer" }));
+    expect(screen.getByText("32:00")).toBeInTheDocument();
+
+    // Hide again before 05:00 to confirm forced reappearance at 05:00
+    fireEvent.click(screen.getByRole("button", { name: "Hide timer" }));
+    expect(screen.getByText("Timer hidden")).toBeInTheDocument();
+
+    // Advance 27 minutes -> 05:00 remaining
+    act(() => {
+      vi.advanceTimersByTime(27 * 60 * 1000);
+    });
+
+    expect(screen.getByText("05:00")).toBeInTheDocument();
+    expect(screen.queryByText("Timer hidden")).toBeNull();
+    expect(screen.queryByRole("button", { name: "Hide timer" })).toBeNull();
+    expect(screen.getByRole("status")).toHaveTextContent(
+      "5 minutes remaining.",
+    );
+
+    // Advance past remaining 5 minutes -> expired & locked
+    act(() => {
+      vi.advanceTimersByTime(5 * 60 * 1000 + 250);
+    });
+
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Time expired — your module was submitted automatically.",
+    );
+    expect(screen.getByRole("button", { name: "Back" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Next" })).toBeDisabled();
+    expect(errorSpy).not.toHaveBeenCalled();
+  });
+
+  it("recalculates remaining time and triggers expiration immediately on window focus / visibilitychange", () => {
+    vi.useFakeTimers();
+    const start = new Date("2026-11-26T12:00:00.000Z");
+    vi.setSystemTime(start);
+
+    renderRoute("/run/rw?mode=timed");
+    expect(screen.getByText("32:00")).toBeInTheDocument();
+
+    // Jump system clock forward by 33 minutes without advancing interval ticks, then fire focus
+    act(() => {
+      vi.setSystemTime(new Date(start.getTime() + 33 * 60 * 1000));
+      window.dispatchEvent(new Event("focus"));
+    });
+
+    expect(screen.getByRole("alert")).toHaveTextContent(
+      "Time expired — your module was submitted automatically.",
+    );
+  });
+
+  it("renders Math untimed mode with Untimed Practice label and Math toolbar buttons", () => {
+    const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
+    renderRoute("/run/math?mode=untimed");
+
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Math Module" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText("Untimed Practice")).toBeInTheDocument();
+    expect(screen.getByText("Untimed Mode")).toBeInTheDocument();
+
+    const calcButton = screen.getByRole("button", { name: "Calculator" });
+    const refButton = screen.getByRole("button", { name: "Reference Sheet" });
+    expect(calcButton).toHaveAttribute("aria-disabled", "true");
+    expect(refButton).toHaveAttribute("aria-disabled", "true");
+
+    // Clicking disabled placeholder buttons must not crash
+    fireEvent.click(calcButton);
+    fireEvent.click(refButton);
+    expect(errorSpy).not.toHaveBeenCalled();
+  });
+
+  it("toggles DirectionsPanel and closes it on Escape without changing question index", () => {
+    renderRoute("/run/rw?mode=timed");
+
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Question 2 of 27" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Question 2 of 27" }),
+    ).toBeInTheDocument();
+
+    const directionsBtn = screen.getByRole("button", { name: "Directions" });
+    expect(directionsBtn).toHaveAttribute("aria-expanded", "false");
+
+    fireEvent.click(directionsBtn);
+    expect(directionsBtn).toHaveAttribute("aria-expanded", "true");
+    expect(
+      screen.getByRole("region", { name: "Module directions" }),
+    ).toBeInTheDocument();
+
+    fireEvent.keyDown(window, { key: "Escape" });
+    expect(directionsBtn).toHaveAttribute("aria-expanded", "false");
+    expect(
+      screen.queryByRole("region", { name: "Module directions" }),
+    ).toBeNull();
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Question 2 of 27" }),
+    ).toBeInTheDocument();
+  });
+
+  it("handles Exit Run ConfirmDialog with Stay in Run, Escape focus restoration, and Exit to Home", () => {
+    renderRoute("/run/rw?mode=timed");
+
+    const exitBtn = screen.getByRole("button", { name: "Exit Run" });
+    exitBtn.focus();
+    fireEvent.click(exitBtn);
+
+    const dialog = screen.getByRole("dialog");
+    expect(dialog).toHaveAttribute("aria-modal", "true");
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Exit this practice run?" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByText(
+        "Timed runs cannot be paused. Exiting now will mark this run as incomplete and return you to the homepage.",
+      ),
+    ).toBeInTheDocument();
+
+    // Initial focus moves to Cancel button ("Stay in Run")
+    const stayBtn = screen.getByRole("button", { name: "Stay in Run" });
+    expect(document.activeElement).toBe(stayBtn);
+
+    // Stay in Run closes dialog, keeps run active, and restores focus to trigger
+    fireEvent.click(stayBtn);
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(document.activeElement).toBe(exitBtn);
+    expect(
+      screen.getByRole("heading", {
+        level: 1,
+        name: "Reading & Writing Module",
+      }),
+    ).toBeInTheDocument();
+
+    // Re-open, close via Escape, and verify focus restores
+    fireEvent.click(exitBtn);
+    expect(screen.getByRole("dialog")).toBeInTheDocument();
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(document.activeElement).toBe(exitBtn);
+
+    // Re-open and confirm Exit to Home
+    fireEvent.click(exitBtn);
+    fireEvent.click(screen.getByRole("button", { name: "Exit to Home" }));
+    expect(
+      screen.getByRole("heading", { level: 1, name: "One More Run." }),
+    ).toBeInTheDocument();
+  });
+});
