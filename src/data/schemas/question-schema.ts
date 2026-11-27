@@ -1,0 +1,82 @@
+export type SectionType = "rw" | "math";
+export type RunType = "intro" | "rw" | "math";
+export type DifficultyLevel = "easy" | "medium" | "hard";
+export type QuestionType = "mcq" | "grid-in";
+
+export type RWDomain =
+  | "Craft and Structure"
+  | "Information and Ideas"
+  | "Standard English Conventions"
+  | "Expression of Ideas";
+
+export type MathDomain =
+  | "Algebra"
+  | "Advanced Math"
+  | "Problem-Solving and Data Analysis"
+  | "Geometry and Trigonometry";
+
+export interface QuestionChoice {
+  id: "A" | "B" | "C" | "D";
+  text: string;
+}
+
+export interface QuestionAsset {
+  id: string;
+  kind: "svg" | "table";
+  title: string;
+  altText: string;
+  zoomable: boolean;
+  /** Inline trusted SVG markup authored in repo (when kind === "svg") */
+  svgMarkup?: string;
+  /** Structured semantic table data (when kind === "table") */
+  tableData?: {
+    caption: string;
+    headers: string[];
+    rows: string[][];
+  };
+}
+
+export interface GridInAnswerSpec {
+  /** Exact canonical value as simplified integer or fraction string, e.g. "1/2", "-1/3", "14" */
+  exactRational?: string;
+  /** Explicit accepted decimal/truncated strings for repeating or irrational-truncated answers */
+  acceptedDecimals: string[];
+  /** Human-readable display form shown on the review screen, e.g. "1/2 (or 0.5)" */
+  displayAnswer: string;
+  /** Optional multiple valid roots/solutions */
+  alternativeRationals?: string[];
+}
+
+export interface BaseQuestion {
+  id: string;
+  section: SectionType;
+  domain: RWDomain | MathDomain;
+  difficulty: DifficultyLevel;
+  type: QuestionType;
+  prompt: string;
+  passage?: string;
+  assets?: QuestionAsset[];
+  explanation: string;
+}
+
+export interface McqQuestion extends BaseQuestion {
+  type: "mcq";
+  choices: [QuestionChoice, QuestionChoice, QuestionChoice, QuestionChoice];
+  correctAnswer: "A" | "B" | "C" | "D";
+}
+
+export interface GridInQuestion extends BaseQuestion {
+  section: "math";
+  type: "grid-in";
+  acceptedAnswers: GridInAnswerSpec;
+}
+
+export type Question = McqQuestion | GridInQuestion;
+
+export interface QuestionBank {
+  bankId: RunType;
+  version: string;
+  title: string;
+  defaultDurationSeconds: number | null;
+  questions: Question[];
+}

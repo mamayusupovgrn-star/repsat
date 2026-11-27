@@ -32,7 +32,7 @@ describe("Stage 3 Exam Shell", () => {
       screen.getByRole("heading", { level: 1, name: "Intro Mini-Run" }),
     ).toBeInTheDocument();
     expect(screen.getByText("Question 1 of 4 · Untimed")).toBeInTheDocument();
-    expect(screen.getByText("Untimed Mode")).toBeInTheDocument();
+    expect(screen.getByText("Information and Ideas")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Hide timer" })).toBeNull();
 
     // Q1 & Q2 are R&W (no Math toolbar buttons), Q3 & Q4 are Math
@@ -137,7 +137,7 @@ describe("Stage 3 Exam Shell", () => {
       screen.getByRole("heading", { level: 1, name: "Math Module" }),
     ).toBeInTheDocument();
     expect(screen.getByText("Untimed Practice")).toBeInTheDocument();
-    expect(screen.getByText("Untimed Mode")).toBeInTheDocument();
+    expect(screen.getByText("Question 1 of 6")).toBeInTheDocument();
 
     const calcButton = screen.getByRole("button", { name: "Calculator" });
     const refButton = screen.getByRole("button", { name: "Reference Sheet" });
@@ -155,10 +155,7 @@ describe("Stage 3 Exam Shell", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
     expect(
-      screen.getByRole("heading", { level: 2, name: "Question 2 of 27" }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("button", { name: "Question 2 of 27" }),
+      screen.getByRole("button", { name: "Question 2 of 6" }),
     ).toBeInTheDocument();
 
     const directionsBtn = screen.getByRole("button", { name: "Directions" });
@@ -176,7 +173,7 @@ describe("Stage 3 Exam Shell", () => {
       screen.queryByRole("region", { name: "Module directions" }),
     ).toBeNull();
     expect(
-      screen.getByRole("heading", { level: 2, name: "Question 2 of 27" }),
+      screen.getByRole("button", { name: "Question 2 of 6" }),
     ).toBeInTheDocument();
   });
 

@@ -1,0 +1,108 @@
+{
+  "bankId": "intro",
+  "version": "1.0.0",
+  "title": "Intro Mini-Run",
+  "defaultDurationSeconds": null,
+  "questions": [
+    {
+      "id": "INTRO-01",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Urban planners along the Cedar Avenue corridor replaced twelve narrow strips of asphalt parking with recessed rain gardens planted with deep-rooted native sedges. Across three summer rainstorms, municipal sensors recorded that peak stormwater volume entering nearby storm drains fell by nearly half compared with an adjacent unmodified block. Researchers noted that porous gravel beds beneath the plants absorbed runoff quickly while filtering sediment before water reached the municipal pipes.",
+      "prompt": "According to the text, what contributed directly to the reduction in stormwater entering nearby storm drains?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Municipal sensors redirected water toward an adjacent block during heavy summer storms."
+        },
+        {
+          "id": "B",
+          "text": "The recessed rain gardens and porous gravel beds absorbed runoff before it reached the pipes."
+        },
+        {
+          "id": "C",
+          "text": "Deep-rooted sedges prevented summer rainstorms from forming above the Cedar Avenue corridor."
+        },
+        {
+          "id": "D",
+          "text": "Asphalt parking strips along the corridor were repaved with smoother waterproof surfaces."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B directly summarizes the text: recessed rain gardens with deep-rooted sedges and porous gravel beds absorbed runoff quickly before water entered municipal storm pipes. Choice A misstates the role of the sensors, which only measured volume, while C and D contradict the passage."
+    },
+    {
+      "id": "INTRO-02",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "While cataloging hundreds of brittle magnetic tape reels from a mid-century community radio station, audio archivist Mina Okafor realized that original handwritten track logs had faded beyond legibility. Until elderly former announcers could visit the studio to listen and verify the performers' names, Okafor labeled each digitized file with ______ attribution so that researchers would know the identifications remained open to correction.",
+      "prompt": "Which choice completes the text with the most logical and precise word?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "a provisional"
+        },
+        {
+          "id": "B",
+          "text": "an irreversible"
+        },
+        {
+          "id": "C",
+          "text": "an ornamental"
+        },
+        {
+          "id": "D",
+          "text": "a unanimous"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A ('provisional') means temporary and subject to later confirmation, which directly matches the clause 'remained open to correction.' Choice B ('irreversible') means the opposite, while C ('ornamental') and D ('unanimous') do not fit the context of tentative archival labeling."
+    },
+    {
+      "id": "INTRO-03",
+      "section": "math",
+      "domain": "Algebra",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "If $\\frac{3x - 5}{4} = 7$, what is the value of $x$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$6$"
+        },
+        {
+          "id": "B",
+          "text": "$9$"
+        },
+        {
+          "id": "C",
+          "text": "$11$"
+        },
+        {
+          "id": "D",
+          "text": "$13$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Multiply both sides of $\\frac{3x - 5}{4} = 7$ by $4$ to obtain $3x - 5 = 28$. Add $5$ to both sides to get $3x = 33$, and divide by $3$ to find $x = 11$."
+    },
+    {
+      "id": "INTRO-04",
+      "section": "math",
+      "domain": "Algebra",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "In the linear equation $8n - 3 = 3$, what value of $n$ satisfies the equation?",
+      "acceptedAnswers": {
+        "exactRational": "3/4",
+        "acceptedDecimals": ["0.75", ".75"],
+        "displayAnswer": "3/4 (or 0.75)"
+      },
+      "explanation": "Add $3$ to both sides of $8n - 3 = 3$ to obtain $8n = 6$. Dividing both sides by $8$ yields $n = \\frac{6}{8} = \\frac{3}{4}$ (or $0.75$)."
+    }
+  ]
+}

@@ -1,0 +1,200 @@
+{
+  "bankId": "rw",
+  "version": "1.0.0",
+  "title": "Reading & Writing Module",
+  "defaultDurationSeconds": 1920,
+  "questions": [
+    {
+      "id": "RW1-01",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Marine biologists studying shallow coastal lagoons noticed that underwater microphones captured steady crackling sounds across healthy eelgrass beds after sunset. Rather than treating the noise as electronic interference, researcher David Morales suspected it came from snapping shrimp sheltering among the grass blades. Subsequent video recordings confirmed that whenever shrimp activity rose, the acoustic signal became more pronounced, showing that passive sound monitoring can track habitat health without disturbing the seabed.",
+      "prompt": "As used in the text, what does the word 'pronounced' most nearly mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Officially declared"
+        },
+        {
+          "id": "B",
+          "text": "Noticeably stronger"
+        },
+        {
+          "id": "C",
+          "text": "Spoken aloud"
+        },
+        {
+          "id": "D",
+          "text": "Harmfully loud"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "In this context, 'pronounced' describes how the acoustic signal grew clearer and stronger as shrimp activity increased ('noticeably stronger'). Choices A and C reflect other meanings of 'pronounce' related to speech or formal statements, and D introduces an unsupported claim of harm."
+    },
+    {
+      "id": "RW1-02",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Builders in arid highland valleys have long debated whether compressed earth blocks—soil pressed into dense bricks with a small fraction of lime stabilizer and dried in the open air—can match traditional kiln-fired clay bricks for residential thermal comfort. In a year-long comparison of two identical single-room structures in Samarkand, engineers monitored interior air temperatures without mechanical cooling.\n\nAlthough the kiln-fired structure resisted exterior rain erosion slightly better during spring storms, the compressed earth room stayed an average of 2.8 degrees Celsius cooler during peak July afternoons because its denser unbaked walls released stored daytime heat more gradually overnight.",
+      "prompt": "Which statement about the two test structures in Samarkand is best supported by the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The compressed earth room required mechanical cooling to stay cooler than the kiln-fired structure."
+        },
+        {
+          "id": "B",
+          "text": "The kiln-fired brick structure outperformed the compressed earth structure in every seasonal condition."
+        },
+        {
+          "id": "C",
+          "text": "The compressed earth structure moderated peak summer heat more effectively, though the kiln-fired structure handled rain erosion better."
+        },
+        {
+          "id": "D",
+          "text": "Adding more lime stabilizer to kiln-fired clay bricks eliminated spring rain erosion."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C accurately reflects the trade-off across both paragraphs: the compressed earth walls kept the room 2.8 °C cooler on July afternoons, whereas the kiln-fired brick structure resisted spring rain erosion slightly better. Choice A contradicts 'without mechanical cooling,' B ignores the summer cooling advantage, and D confuses which material used lime stabilizer."
+    },
+    {
+      "id": "RW1-03",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Botanist Elena Varga hypothesized that low-intensity blue light triggers faster germination than red light across all three native dryland herbs grown in her greenhouse, because blue wavelengths stimulate early water uptake in the seed coat. To test this claim, she tracked germination percentages over 14 days under controlled red, blue, and full-spectrum white lamps.",
+      "assets": [
+        {
+          "id": "rw1-03-table",
+          "kind": "table",
+          "title": "Seed Germination After 14 Days (%)",
+          "altText": "Table listing 14-day germination percentages for wild thyme, desert sage, and meadow clover under red, blue, and white light.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Seed Germination After 14 Days by Light Treatment (%)",
+            "headers": ["Species", "Red Light", "Blue Light", "White Light"],
+            "rows": [
+              ["Wild thyme", "64%", "82%", "78%"],
+              ["Desert sage", "76%", "58%", "74%"],
+              ["Meadow clover", "49%", "71%", "68%"]
+            ]
+          }
+        }
+      ],
+      "prompt": "Which finding from the table most directly weakens Varga's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Wild thyme germinated at a higher percentage under blue light (82%) than under white light (78%)."
+        },
+        {
+          "id": "B",
+          "text": "Meadow clover had the lowest overall germination rate under red light (49%)."
+        },
+        {
+          "id": "C",
+          "text": "Desert sage germinated at a higher percentage under red light (76%) than under blue light (58%)."
+        },
+        {
+          "id": "D",
+          "text": "Wild thyme and meadow clover both exceeded 65% germination under white light."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Varga predicted that blue light triggers higher germination than red light across all three species. Desert sage contradicts that universal pattern because its germination under red light (76%) exceeded its germination under blue light (58%). Choices A, B, and D either align with her prediction or compare against white light rather than testing blue versus red."
+    },
+    {
+      "id": "RW1-04",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Working from wooden survey boats in the 1870s, hydrographer Arthur Lin mapped shifting sandbars along the lower estuary. His hand-inked coastal charts, ______ guided cargo captains safely past treacherous shoals for nearly four decades.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "prized for their precision at low tide,"
+        },
+        {
+          "id": "B",
+          "text": "prized for their precision at low tide;"
+        },
+        {
+          "id": "C",
+          "text": "were prized for their precision at low tide,"
+        },
+        {
+          "id": "D",
+          "text": "prized for their precision at low tide"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "The nonessential participial phrase 'prized for their precision at low tide' modifies the subject 'His hand-inked coastal charts' before the main verb 'guided.' Because the phrase begins with a comma after 'charts,' it must close with a matching comma (Choice A). Choice B misuses a semicolon, C creates a faulty verb phrase before 'guided,' and D omits the closing comma."
+    },
+    {
+      "id": "RW1-05",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "To evaluate whether recycled glass fibers strengthen mortar exposed to repeated freezing and thawing, materials researcher Priya Nair submerged forty test cylinders in water baths cycled between minus fifteen and twenty degrees Celsius. Each batch of cylinders mixed with fine glass strands ______ significantly fewer hairline cracks than the plain mortar control group.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "exhibit"
+        },
+        {
+          "id": "B",
+          "text": "exhibits"
+        },
+        {
+          "id": "C",
+          "text": "have exhibited"
+        },
+        {
+          "id": "D",
+          "text": "are exhibiting"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "The head noun of the subject phrase is the singular noun 'Each batch,' not the plural nouns inside the prepositional modifiers ('cylinders,' 'strands'). Only the singular verb 'exhibits' (Choice B) agrees with 'Each batch.'"
+    },
+    {
+      "id": "RW1-06",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "While researching urban street trees, a student has taken the following notes:\n\n• In a 2023 study of 18 mid-sized cities, neighborhoods with at least 30% tree canopy cover averaged 3.4 °C lower pavement temperatures than neighborhoods with under 10% canopy cover.\n\n• Broad-leaved deciduous trees provided the greatest afternoon shade but required supplemental drip irrigation during the first three summers after planting.\n\n• In contrast, drought-adapted desert ironwood trees survived with minimal irrigation once established, though their narrow crowns cast smaller shadows.",
+      "prompt": "The student wants to highlight a practical trade-off between cooling effect and water demand when selecting street trees. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A 2023 study across 18 mid-sized cities measured pavement temperatures in neighborhoods with varying levels of tree canopy cover."
+        },
+        {
+          "id": "B",
+          "text": "Whereas broad-leaved deciduous trees deliver strong afternoon shade at the cost of early drip irrigation, desert ironwood trees need minimal water but cast smaller shadows."
+        },
+        {
+          "id": "C",
+          "text": "Neighborhoods with at least 30% tree canopy cover recorded pavement temperatures 3.4 °C cooler than those with less than 10% cover."
+        },
+        {
+          "id": "D",
+          "text": "Both broad-leaved deciduous trees and desert ironwood trees are planted along urban streets in mid-sized cities."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B directly compares the two tree options across both cooling shade and irrigation demand, fulfilling the goal of highlighting a practical trade-off. Choices A and C mention only temperature measurements, and D omits both cooling and water usage."
+    }
+  ]
+}
