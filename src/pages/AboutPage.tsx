@@ -106,6 +106,56 @@ export function AboutPage() {
             </ul>
           </section>
 
+          <section
+            aria-labelledby="open-source-notices-heading"
+            className="rounded-[8px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-5 md:p-6"
+          >
+            <h2
+              id="open-source-notices-heading"
+              className="text-[1.5rem] font-bold leading-[1.25] text-[var(--color-brand-navy)]"
+            >
+              Open-Source Notices
+            </h2>
+            <p className="mt-3 text-[1rem] font-normal leading-[1.6] text-[var(--color-text-primary)]">
+              RepSAT runs 100% client-side in your browser using open-source
+              libraries and self-hosted fonts:
+            </p>
+            <ul className="mt-3 list-disc space-y-2 pl-5 text-[1rem] leading-[1.6] text-[var(--color-text-primary)]">
+              <li>
+                <strong>React</strong> (19.3.1, MIT) and{" "}
+                <strong>React Router</strong> (8.5.2, MIT) for routing and
+                application state.
+              </li>
+              <li>
+                <strong>KaTeX</strong> (0.19.1, MIT) for bundled mathematical
+                expression rendering.
+              </li>
+              <li>
+                <strong>Math.js</strong> (15.2.0, Apache-2.0), which includes{" "}
+                <code className="rounded bg-[var(--color-brand-soft)] px-1.5 py-0.5 text-[0.9em] text-[var(--color-brand-navy)]">
+                  decimal.js
+                </code>{" "}
+                (MIT) and CSparse sparse-matrix routines (LGPL-2.1+), powering
+                the scientific calculator.
+              </li>
+              <li>
+                <strong>Lucide React</strong> (1.75.0, ISC) for interface icons.
+              </li>
+              <li>
+                <strong>Fontsource Roboto, Noto Serif, and STIX Two Text</strong>{" "}
+                (5.3.0, SIL Open Font License 1.1) for offline typography.
+              </li>
+            </ul>
+            <p className="mt-3 text-[0.9375rem] leading-[1.55] text-[var(--color-text-secondary)]">
+              Full pinned package versions and license attributions are recorded
+              in{" "}
+              <code className="rounded bg-[var(--color-brand-soft)] px-1.5 py-0.5 text-[0.9em] text-[var(--color-brand-navy)]">
+                THIRD_PARTY_NOTICES.txt
+              </code>
+              .
+            </p>
+          </section>
+
           <LegalDisclaimer variant="inline" />
 
           <div className="flex flex-wrap items-center gap-4 pt-1">

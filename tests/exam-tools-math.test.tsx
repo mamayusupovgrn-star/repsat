@@ -85,7 +85,7 @@ describe("Stage 6 Math Testing Suite Integration", () => {
     expect(screen.queryByLabelText("Calculator expression")).toBeNull();
 
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
-    expect(screen.getByText("Question 2 of 6")).toBeInTheDocument();
+    expect(screen.getByText("Question 2 of 22")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Calculator" }));
     expect(screen.getByLabelText("Calculator expression")).toHaveValue("2+3");

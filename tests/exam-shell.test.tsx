@@ -141,7 +141,7 @@ describe("Stage 3 Exam Shell", () => {
       screen.getByRole("heading", { level: 1, name: "Math Module" }),
     ).toBeInTheDocument();
     expect(screen.getByText("Untimed Practice")).toBeInTheDocument();
-    expect(screen.getByText("Question 1 of 6")).toBeInTheDocument();
+    expect(screen.getByText("Question 1 of 22")).toBeInTheDocument();
 
     const calcButton = screen.getByRole("button", { name: "Calculator" });
     const refButton = screen.getByRole("button", { name: "Reference Sheet" });
@@ -163,7 +163,7 @@ describe("Stage 3 Exam Shell", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
     expect(
-      screen.getByRole("button", { name: "Question 2 of 6" }),
+      screen.getByRole("button", { name: "Question 2 of 27" }),
     ).toBeInTheDocument();
 
     const directionsBtn = screen.getByRole("button", { name: "Directions" });
@@ -181,7 +181,7 @@ describe("Stage 3 Exam Shell", () => {
       screen.queryByRole("region", { name: "Module directions" }),
     ).toBeNull();
     expect(
-      screen.getByRole("button", { name: "Question 2 of 6" }),
+      screen.getByRole("button", { name: "Question 2 of 27" }),
     ).toBeInTheDocument();
   });
 

@@ -56,11 +56,11 @@ describe("Stage 8 Completion, Summary & QuestionReviewModal", () => {
     fireEvent.click(screen.getByRole("button", { name: "Cross out choice A" }));
     fireEvent.click(screen.getAllByRole("radio")[1]);
 
-    // Q3..Q6 left unanswered; jump to Check Your Work and submit after 90 seconds
+    // Q3..Q27 left unanswered; jump to Check Your Work and submit after 90 seconds
     act(() => {
       vi.advanceTimersByTime(90_000);
     });
-    fireEvent.click(screen.getByRole("button", { name: "Question 2 of 6" }));
+    fireEvent.click(screen.getByRole("button", { name: "Question 2 of 27" }));
     fireEvent.click(
       screen.getByRole("button", { name: "Go to Check Your Work" }),
     );
@@ -75,15 +75,15 @@ describe("Stage 8 Completion, Summary & QuestionReviewModal", () => {
     expect(
       screen.getByRole("heading", { level: 2, name: "PRACTICE RUN COMPLETE" }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/1\s*\/\s*6/)).toBeInTheDocument();
-    expect(screen.getByText("16.7%")).toBeInTheDocument();
+    expect(screen.getByText(/1\s*\/\s*27/)).toBeInTheDocument();
+    expect(screen.getByText("3.7%")).toBeInTheDocument();
     expect(
       screen.getByText("Raw practice accuracy · not an official SAT score"),
     ).toBeInTheDocument();
     expect(screen.getByText("Time spent")).toBeInTheDocument();
     expect(screen.getByText("1 min 30 sec")).toBeInTheDocument();
     expect(screen.getByText("Average per question")).toBeInTheDocument();
-    expect(screen.getByText("0 min 15 sec")).toBeInTheDocument();
+    expect(screen.getByText("0 min 03 sec")).toBeInTheDocument();
     expect(
       screen.getByRole("complementary", {
         name: "Trademark and companion notice",
@@ -104,7 +104,7 @@ describe("Stage 8 Completion, Summary & QuestionReviewModal", () => {
     // 3. Question review filter tabs
     const incorrectTab = screen.getByRole("button", { name: "Incorrect (1)" });
     const unansweredTab = screen.getByRole("button", {
-      name: "Unanswered (4)",
+      name: "Unanswered (25)",
     });
     const flaggedTab = screen.getByRole("button", { name: "Flagged (1)" });
 
@@ -120,14 +120,14 @@ describe("Stage 8 Completion, Summary & QuestionReviewModal", () => {
     fireEvent.click(unansweredTab);
     expect(
       screen.getAllByRole("button", { name: /^Review Question/i }),
-    ).toHaveLength(4);
+    ).toHaveLength(25);
 
     fireEvent.click(flaggedTab);
     expect(
       screen.getByRole("button", { name: "Review Question 1" }),
     ).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "All (6)" }));
+    fireEvent.click(screen.getByRole("button", { name: "All (27)" }));
 
     // 4. Open QuestionReviewModal on Question 2, navigate to Question 3, close via Escape & verify focus restoration
     const reviewQ2Btn = screen.getByRole("button", {
@@ -136,7 +136,7 @@ describe("Stage 8 Completion, Summary & QuestionReviewModal", () => {
     fireEvent.click(reviewQ2Btn);
 
     const reviewDialog = screen.getByRole("dialog", {
-      name: "Question 2 of 6",
+      name: "Question 2 of 27",
     });
     expect(reviewDialog).toHaveAttribute("aria-modal", "true");
     expect(within(reviewDialog).getByText("Explanation")).toBeInTheDocument();
@@ -149,19 +149,19 @@ describe("Stage 8 Completion, Summary & QuestionReviewModal", () => {
       within(reviewDialog).getByRole("button", { name: "Next Question" }),
     );
     expect(
-      screen.getByRole("dialog", { name: "Question 3 of 6" }),
+      screen.getByRole("dialog", { name: "Question 3 of 27" }),
     ).toBeInTheDocument();
 
     fireEvent.keyDown(document, { key: "Escape" });
     expect(
-      screen.queryByRole("dialog", { name: "Question 3 of 6" }),
+      screen.queryByRole("dialog", { name: "Question 3 of 27" }),
     ).toBeNull();
     expect(document.activeElement).toBe(reviewQ2Btn);
 
     // 5. Clicking "One More Run →" resets cleanly to Question 1 with cleared answers
     fireEvent.click(screen.getByRole("button", { name: /One More Run/i }));
     expect(
-      screen.getByRole("button", { name: "Question 1 of 6" }),
+      screen.getByRole("button", { name: "Question 1 of 27" }),
     ).toBeInTheDocument();
     screen.getAllByRole("radio").forEach((radio) => {
       expect(radio).toHaveAttribute("aria-checked", "false");
@@ -271,8 +271,8 @@ describe("Stage 8 Completion, Summary & QuestionReviewModal", () => {
     expect(
       screen.getByRole("heading", { level: 2, name: "PRACTICE RUN COMPLETE" }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/1\s*\/\s*6/)).toBeInTheDocument();
-    expect(screen.getByText("16.7%")).toBeInTheDocument();
+    expect(screen.getByText(/1\s*\/\s*22/)).toBeInTheDocument();
+    expect(screen.getByText("4.5%")).toBeInTheDocument();
     expect(screen.getByText(/Calculator:/i).parentElement).toHaveTextContent(
       "Calculator: Opened",
     );

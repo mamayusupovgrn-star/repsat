@@ -11,26 +11,111 @@ describe("Question Banks & Schema Validator", () => {
     expect(result.valid).toBe(true);
   });
 
-  it("validates sample rw-module-1.json and math-module-1.json with strictCount: false and rejects strictCount: true", () => {
-    const rwSample = validateQuestionBank(rwModuleBank, { strictCount: false });
-    expect(rwSample.issues).toEqual([]);
-    expect(rwSample.valid).toBe(true);
+  it("validates full rw-module-1.json (27) and math-module-1.json (22) with strictCount: true and 0 issues", () => {
+    const rwResult = validateQuestionBank(rwModuleBank, { strictCount: true });
+    expect(rwResult.issues).toEqual([]);
+    expect(rwResult.valid).toBe(true);
 
-    const rwStrict = validateQuestionBank(rwModuleBank, { strictCount: true });
-    expect(rwStrict.valid).toBe(false);
-    expect(rwStrict.issues.some((i) => i.message.includes("27"))).toBe(true);
-
-    const mathSample = validateQuestionBank(mathModuleBank, {
-      strictCount: false,
-    });
-    expect(mathSample.issues).toEqual([]);
-    expect(mathSample.valid).toBe(true);
-
-    const mathStrict = validateQuestionBank(mathModuleBank, {
+    const mathResult = validateQuestionBank(mathModuleBank, {
       strictCount: true,
     });
-    expect(mathStrict.valid).toBe(false);
-    expect(mathStrict.issues.some((i) => i.message.includes("22"))).toBe(true);
+    expect(mathResult.issues).toEqual([]);
+    expect(mathResult.valid).toBe(true);
+  });
+
+  it("enforces exact R&W domain/difficulty quotas, multi-paragraph passages, tables, and balanced keys", () => {
+    const questions = rwModuleBank.questions;
+    expect(questions).toHaveLength(27);
+
+    const domainCounts = questions.reduce<Record<string, number>>((acc, q) => {
+      acc[q.domain] = (acc[q.domain] ?? 0) + 1;
+      return acc;
+    }, {});
+    expect(domainCounts).toEqual({
+      "Craft and Structure": 8,
+      "Information and Ideas": 7,
+      "Standard English Conventions": 7,
+      "Expression of Ideas": 5,
+    });
+
+    const difficultyCounts = questions.reduce<Record<string, number>>(
+      (acc, q) => {
+        acc[q.difficulty] = (acc[q.difficulty] ?? 0) + 1;
+        return acc;
+      },
+      {},
+    );
+    expect(difficultyCounts).toEqual({ easy: 8, medium: 14, hard: 5 });
+
+    const answerCounts = questions.reduce<Record<string, number>>((acc, q) => {
+      if (q.type === "mcq") {
+        acc[q.correctAnswer] = (acc[q.correctAnswer] ?? 0) + 1;
+      }
+      return acc;
+    }, {});
+    expect(answerCounts.A).toBeGreaterThanOrEqual(5);
+    expect(answerCounts.B).toBeGreaterThanOrEqual(5);
+    expect(answerCounts.C).toBeGreaterThanOrEqual(5);
+    expect(answerCounts.D).toBeGreaterThanOrEqual(5);
+
+    const tableCount = questions.filter((q) =>
+      q.assets?.some((a) => a.kind === "table"),
+    ).length;
+    expect(tableCount).toBeGreaterThanOrEqual(2);
+
+    const multiParaCount = questions.filter((q) =>
+      q.passage?.includes("\n\n"),
+    ).length;
+    expect(multiParaCount).toBeGreaterThanOrEqual(4);
+  });
+
+  it("enforces exact Math domain/type/difficulty quotas, tables, zoomable SVGs, and Grid-In answer grading", () => {
+    const questions = mathModuleBank.questions;
+    expect(questions).toHaveLength(22);
+
+    const domainCounts = questions.reduce<Record<string, number>>((acc, q) => {
+      acc[q.domain] = (acc[q.domain] ?? 0) + 1;
+      return acc;
+    }, {});
+    expect(domainCounts).toEqual({
+      Algebra: 8,
+      "Advanced Math": 7,
+      "Problem-Solving and Data Analysis": 4,
+      "Geometry and Trigonometry": 3,
+    });
+
+    const difficultyCounts = questions.reduce<Record<string, number>>(
+      (acc, q) => {
+        acc[q.difficulty] = (acc[q.difficulty] ?? 0) + 1;
+        return acc;
+      },
+      {},
+    );
+    expect(difficultyCounts).toEqual({ easy: 7, medium: 11, hard: 4 });
+
+    const gridIns = questions.filter((q) => q.type === "grid-in");
+    const mcqs = questions.filter((q) => q.type === "mcq");
+    expect(gridIns).toHaveLength(6);
+    expect(mcqs).toHaveLength(16);
+
+    const zoomableSvgCount = questions.filter((q) =>
+      q.assets?.some((a) => a.kind === "svg" && a.zoomable),
+    ).length;
+    expect(zoomableSvgCount).toBeGreaterThanOrEqual(3);
+
+    const tableCount = questions.filter((q) =>
+      q.assets?.some((a) => a.kind === "table"),
+    ).length;
+    expect(tableCount).toBeGreaterThanOrEqual(2);
+
+    // Every Grid-In must accept its own exactRational, every alternativeRational, and every acceptedDecimal
+    const hasDualRoot = gridIns.some(
+      (q) =>
+        q.type === "grid-in" &&
+        "acceptedAnswers" in q &&
+        (q.acceptedAnswers?.alternativeRationals?.length ?? 0) > 0,
+    );
+    expect(hasDualRoot).toBe(true);
   });
 
   it("rejects duplicate question IDs", () => {

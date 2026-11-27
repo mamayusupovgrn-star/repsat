@@ -102,6 +102,10 @@ describe("Public Pages & Routing", () => {
         name: "About RepSAT & How It Works",
       }),
     ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Open-Source Notices" }),
+    ).toBeInTheDocument();
+    expect(screen.getByText(/THIRD_PARTY_NOTICES\.txt/)).toBeInTheDocument();
 
     const disclaimers = screen.getAllByText(TRADEMARK_DISCLAIMER);
     expect(disclaimers.length).toBeGreaterThanOrEqual(2);

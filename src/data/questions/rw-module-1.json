@@ -78,11 +78,31 @@
           "zoomable": false,
           "tableData": {
             "caption": "Seed Germination After 14 Days by Light Treatment (%)",
-            "headers": ["Species", "Red Light", "Blue Light", "White Light"],
+            "headers": [
+              "Species",
+              "Red Light",
+              "Blue Light",
+              "White Light"
+            ],
             "rows": [
-              ["Wild thyme", "64%", "82%", "78%"],
-              ["Desert sage", "76%", "58%", "74%"],
-              ["Meadow clover", "49%", "71%", "68%"]
+              [
+                "Wild thyme",
+                "64%",
+                "82%",
+                "78%"
+              ],
+              [
+                "Desert sage",
+                "76%",
+                "58%",
+                "74%"
+              ],
+              [
+                "Meadow clover",
+                "49%",
+                "71%",
+                "68%"
+              ]
             ]
           }
         }
@@ -195,6 +215,697 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B directly compares the two tree options across both cooling shade and irrigation demand, fulfilling the goal of highlighting a practical trade-off. Choices A and C mention only temperature measurements, and D omits both cooling and water usage."
+    },
+    {
+      "id": "RW1-07",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Before color photography became common in field botany, illustrators traveling with alpine expeditions carried compact cakes of dry watercolor pigment and sable brushes. Because living petals wilted within hours of picking, artists sketched specimen proportions quickly in pencil and mixed hues beside camp lanterns so future readers could identify rare saxifrages without relying on faded pressed leaves. These painted plates turned fleeting fieldwork into a ______ record of mountain flora.",
+      "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "hazardous"
+        },
+        {
+          "id": "B",
+          "text": "secretive"
+        },
+        {
+          "id": "C",
+          "text": "temporary"
+        },
+        {
+          "id": "D",
+          "text": "durable"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "The passage contrasts the painted plates with petals that wilted within hours and leaves that faded over time, explaining that the artwork preserved visual traits for future readers. \"Durable\" fits this contrast by describing a lasting record. Choices A, B, and C either contradict the lasting usefulness of the plates or introduce unsupported notions of danger and secrecy."
+    },
+    {
+      "id": "RW1-08",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "When the municipal library converted its second-floor reading room into a shared community media studio, several longtime patrons worried that editing booths and group workshops would overwhelm nearby quiet study tables. Librarians responded by installing acoustic felt panels along the glass partition and scheduling noisy audio recordings only after six o’clock. Within a month, attendance rose across both spaces, showing that planners can ______ competing civic needs through thoughtful spatial design.",
+      "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "reconcile"
+        },
+        {
+          "id": "B",
+          "text": "prohibit"
+        },
+        {
+          "id": "C",
+          "text": "exaggerate"
+        },
+        {
+          "id": "D",
+          "text": "postpone"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Both quiet study and media production thrived side by side once librarians added soundproofing and staggered noisy hours, meaning planners harmonized the competing demands. \"Reconcile\" accurately captures bringing opposing requirements into peaceful coexistence. Choices B, C, and D incorrectly suggest banning, worsening, or merely delaying the conflict."
+    },
+    {
+      "id": "RW1-09",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\n\nHistorians of navigation have often assumed that fourteenth-century Mediterranean portolan charts derived their remarkable coastal accuracy directly from compass-bearing logs kept aboard spice galleys. Because rhumb-line networks radiate geometrically from central wind roses across those calfskin maps, scholars argued that skippers must have plotted open-water angles systematically before drafting each shoreline.\n\nText 2\n\nCartographer Nadia Benali compared thirty surviving portolan charts against port-pilot notebooks listing harbor depths and headlands in sequential order. She found that local coastline outlines remained consistent even where magnetic declination would have warped long-distance compass bearings, suggesting that mapmakers stitched together localized coastal sketches inside a standard rhumb-line grid.",
+      "prompt": "Based on the texts, how would Nadia Benali (Text 2) most likely respond to the scholars discussed in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "By arguing that medieval mariners lacked magnetic compasses altogether on fourteenth-century spice galleys."
+        },
+        {
+          "id": "B",
+          "text": "By conceding that geometric wind roses served solely as decorative borders rather than visual grids."
+        },
+        {
+          "id": "C",
+          "text": "By proposing that coastal accuracy owed more to assembled local sketches than to open-water compass plotting."
+        },
+        {
+          "id": "D",
+          "text": "By demonstrating that port-pilot notebooks recorded fewer accurate harbor depths than previously believed."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Text 1 attributes portolan shoreline accuracy to open-water compass angles tied to rhumb lines, whereas Benali in Text 2 shows local outlines stayed consistent despite magnetic warping and were likely assembled from local sketches inside the grid. Choice C captures this alternative explanation accurately. Choices A, B, and D either overstate Benali’s claim or distort what Text 2 observes about pilot notebooks."
+    },
+    {
+      "id": "RW1-10",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Many volcanic towns rely on insulated district pipelines that circulate hot groundwater beneath public sidewalks during winter freezes. Rather than treating the cooled return flow as municipal waste, engineers in Reykjanes channel the lukewarm water through subterranean soil pipes beneath glasshouse beds, extending leafy-green harvests into January without extra electric heating lamps. This secondary loop illustrates how a single geothermal tap can support both civic road safety and local winter produce.",
+      "prompt": "Which choice best states the main purpose of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To warn coastal towns against routing sidewalk heating pipes near volcanic soil beds."
+        },
+        {
+          "id": "B",
+          "text": "To trace the early twentieth-century invention of geothermal glasshouses across northern Europe."
+        },
+        {
+          "id": "C",
+          "text": "To compare the electrical cost of winter grow lamps against deep steam turbines."
+        },
+        {
+          "id": "D",
+          "text": "To explain how a geothermal heating system serves two practical community uses in sequence."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "The passage describes a primary sidewalk de-icing loop followed by a secondary loop warming glasshouse soil beds, concluding that one geothermal source serves both public safety and agriculture. Choice D captures that explanatory purpose. Choices A, B, and C introduce warnings, historical surveys, or turbine comparisons absent from the text."
+    },
+    {
+      "id": "RW1-11",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Ceramicists firing iron-rich stoneware glazes must regulate kiln cooling almost as carefully as peak heat. When the chamber cools rapidly, iron oxides stay suspended in dark glass and yield a uniform matte sheen. When potters instead hold the kiln near nine hundred degrees Celsius for forty minutes, microscopic hematite crystals slowly separate and catch slanted gallery light, turning an otherwise somber black vessel into a surface that is subtly ______.",
+      "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "luminous"
+        },
+        {
+          "id": "B",
+          "text": "brittle"
+        },
+        {
+          "id": "C",
+          "text": "porous"
+        },
+        {
+          "id": "D",
+          "text": "illegible"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "The sentence contrasts an \"otherwise somber black\" surface with microscopic crystals that \"catch slanted gallery light.\" \"Luminous\" means softly glowing or reflecting light, completing that visual contrast cleanly. Choices B, C, and D refer to structural fragility, water absorption, or unreadable lettering, none of which align with reflecting light."
+    },
+    {
+      "id": "RW1-12",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\n\nBioacoustics researchers recording European blackbirds along busy ring roads observed that urban males sing at higher minimum frequencies than forest males do. Many ecologists concluded that city birds raise their pitch deliberately during heavy traffic hours so low-frequency rumble from delivery trucks does not mask their territorial calls.\n\nText 2\n\nWhen zoologist Henrik Lindqvist tracked the exact same banded city blackbirds across both commuter rush hours and car-free holiday mornings, he discovered that individuals sang at identical elevated pitches regardless of ambient noise levels. He notes that early-morning song habits learned during nestling development—rather than real-time adjustments to passing traffic—may fix urban birds into higher melodies.",
+      "prompt": "Which choice best describes the relationship between Text 1 and Text 2?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Text 2 confirms Text 1 by demonstrating that urban blackbirds switch frequencies whenever delivery trucks pass nearby."
+        },
+        {
+          "id": "B",
+          "text": "Text 2 broadens Text 1 by proving that forest blackbirds imitate the songs of neighboring urban populations."
+        },
+        {
+          "id": "C",
+          "text": "Text 2 dismisses the observation in Text 1 that city blackbirds sing at higher minimum frequencies than forest blackbirds."
+        },
+        {
+          "id": "D",
+          "text": "Text 2 accepts the pitch difference noted in Text 1 but proposes a developmental explanation instead of real-time vocal adjustment."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Lindqvist still observes elevated pitches among urban blackbirds, so he does not dispute Text 1’s empirical pattern; instead, because individuals keep that pitch even on car-free mornings, he attributes the trait to early song learning rather than active traffic-triggered shifting. Choice D states this relationship precisely. Choices A, B, and C either reverse Lindqvist’s finding or invent imitation among forest birds."
+    },
+    {
+      "id": "RW1-13",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "In 1769, astronomical expeditions sailed to coral atolls across the central Pacific to record Venus crossing the face of the Sun, hoping precise timing from distant latitudes would establish the distance between Earth and the Sun. Organizers outfitted observatories with twin pendulum clocks, copper quadrants, and blackened viewing lenses to guard against cloud glare. Yet even when skies remained clear, observers disagreed by up to twelve seconds on the exact instant Venus separated from the solar rim because atmospheric shimmer blurred the planet’s silhouette into an elongated drop. That optical distortion frustrated efforts to settle solar parallax from a single voyage.",
+      "prompt": "Which choice best states the function of the sentence beginning \"Yet even when skies remained clear\" in the overall structure of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It highlights how poorly calibrated pendulum clocks forced crews to abandon their Pacific observatory."
+        },
+        {
+          "id": "B",
+          "text": "It explains a subtle observational obstacle that prevented ideal weather from guaranteeing precise measurements."
+        },
+        {
+          "id": "C",
+          "text": "It marks a chronological transition from eighteenth-century optical instruments to modern satellite telemetry."
+        },
+        {
+          "id": "D",
+          "text": "It provides evidence that astronomers traveling to coral atolls misunderstood how planetary orbits operate."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "After detailing the careful instruments prepared for the 1769 transit, the \"Yet even when...\" sentence explains why favorable skies still could not guarantee exact timings: atmospheric distortion blurred the solar contact edge. Choice B describes that structural role accurately. Choices A, C, and D introduce unsupported claims about clock failure, modern satellites, or orbital ignorance."
+    },
+    {
+      "id": "RW1-14",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Across steep limestone slopes in eastern Crete, small stone retaining walls built without mortar have supported olive and almond groves for centuries. During intense winter cloudbursts, flat earthen hillsides often lose topsoil down gullies before roots can absorb moisture.\n\nHydrological surveys show that stepped terraces slow runoff velocity by breaking long inclines into level benches. Rainwater percolates downward behind each dry-stone wall, keeping deep root zones damp well into June without summer pump irrigation.",
+      "prompt": "According to the text, why do limestone terraces help keep orchard roots damp into June?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The waterproof mortar sealed between the terrace stones blocks winter rain from leaving the slope."
+        },
+        {
+          "id": "B",
+          "text": "Summer pump stations automatically refill upper benches whenever regional rainfall declines."
+        },
+        {
+          "id": "C",
+          "text": "Level stone benches slow storm runoff so rainwater sinks deeply into the soil."
+        },
+        {
+          "id": "D",
+          "text": "Olive trees shade lower gullies so moisture evaporates only from neighboring unplanted hills."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "The second paragraph explains that stepped terraces divide slopes into level benches that slow runoff and allow rainwater to percolate deep behind each dry-stone wall. Choice C paraphrases that mechanism faithfully. Choices A and B directly contradict \"built without mortar\" and \"without summer pump irrigation,\" while D invents a shading claim."
+    },
+    {
+      "id": "RW1-15",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Ecologist Mei-Ling Zhou noticed that migrating shorebirds crowded onto only a narrow band of muddy estuaries during autumn low tides while bypassing adjacent sandy beaches of equal length. Zhou hypothesized that lugworm burrows along the mudflats continuously turn over sediment and push buried bivalves and bristle worms toward the surface, making foraging dramatically more rewarding where burrow density is highest.",
+      "prompt": "Which finding, if true, would most directly support Zhou’s hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Across twelve tidal flats surveyed at low tide, shorebird feeding rates per minute rose closely alongside both lugworm burrow counts and shallow prey density."
+        },
+        {
+          "id": "B",
+          "text": "Migrating shorebirds arrived two weeks earlier in estuary bays whose surface water stayed warmer than nearby rocky headlands."
+        },
+        {
+          "id": "C",
+          "text": "Sandy beaches without lugworm burrows contained bright quartz pebbles that reflected afternoon sunlight onto the shoreline."
+        },
+        {
+          "id": "D",
+          "text": "Commercial bait harvesters avoided deep offshore sandbars whenever incoming tides rose rapidly."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Zhou proposes that dense lugworm burrows bring prey near the surface and boost shorebird foraging success on mudflats. Choice A directly links higher lugworm burrow counts to both increased shallow prey and faster shorebird feeding rates. Choices B, C, and D concern water temperature, pebbles, or bait harvesters without testing the burrow-to-prey feeding mechanism."
+    },
+    {
+      "id": "RW1-16",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Engineers evaluating a town microgrid compared seasonal electricity generation against local demand across three public buildings equipped with identical rooftop solar arrays. The municipal energy manager claimed that Community Center B relied least on external grid power during summer because it generated the highest single-season output of all three facilities.",
+      "assets": [
+        {
+          "id": "rw1-16-table",
+          "kind": "table",
+          "title": "Seasonal Solar Generation vs. Building Demand (MWh)",
+          "altText": "Table comparing winter generation, summer generation, and summer building demand in megawatt-hours across Library A, Community Center B, and School C.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Public Building Solar Microgrid Performance (MWh)",
+            "headers": [
+              "Facility",
+              "Winter Generation",
+              "Summer Generation",
+              "Summer Demand"
+            ],
+            "rows": [
+              [
+                "Library A",
+                "18",
+                "42",
+                "40"
+              ],
+              [
+                "Community Center B",
+                "21",
+                "54",
+                "80"
+              ],
+              [
+                "School C",
+                "16",
+                "38",
+                "35"
+              ]
+            ]
+          }
+        }
+      ],
+      "prompt": "Which finding from the table most effectively weakens the energy manager’s claim about Community Center B?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "School C generated 16 MWh during winter, which was lower than Community Center B’s 21 MWh."
+        },
+        {
+          "id": "B",
+          "text": "Library A increased its generation from 18 MWh in winter to 42 MWh in summer."
+        },
+        {
+          "id": "C",
+          "text": "Community Center B recorded higher winter solar output than either Library A or School C."
+        },
+        {
+          "id": "D",
+          "text": "Although Community Center B generated 54 MWh in summer, its summer demand reached 80 MWh, leaving a shortfall unlike Library A or School C."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Generating the most electricity does not minimize grid reliance when a facility consumes even more power. Community Center B produced 54 MWh against 80 MWh of summer demand (a 26 MWh deficit), whereas Library A (42 vs. 40 MWh) and School C (38 vs. 35 MWh) met their summer demand cleanly. Choice D identifies this critical deficit."
+    },
+    {
+      "id": "RW1-17",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "For decades, archaeologists excavating seasonal herding camps in the Caucasus assumed residents obtained all volcanic obsidian blades from a single nearby quarry eighty kilometers west, because tools across strata shared similar flaking scars. However, portable X-ray fluorescence scans of forty-five dated blades revealed a sharp chemical split.\n\nBlades discarded before 2500 BCE matched trace elements from the western quarry, whereas blades shaped after that date predominantly matched an eastern obsidian ridge separated by a steep mountain pass once deemed impassable to pack animals.",
+      "prompt": "Based on the text, what can most reasonably be inferred about regional exchange in the Caucasus after 2500 BCE?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Artisans in high-altitude camps completely replaced volcanic obsidian blades with cast copper tools."
+        },
+        {
+          "id": "B",
+          "text": "Travelers or traders moved obsidian across the eastern mountain pass despite earlier assumptions about its difficulty."
+        },
+        {
+          "id": "C",
+          "text": "The western quarry permanently collapsed during an earthquake around 2500 BCE, forcing herders to relocate."
+        },
+        {
+          "id": "D",
+          "text": "Portable X-ray fluorescence instruments identify tool flaking patterns more reliably than optical microscopes."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Because blades dated after 2500 BCE came predominantly from the eastern ridge across a steep pass once assumed impassable to pack animals, people clearly transported obsidian across that corridor. Choice B states this cautious inference cleanly. Choices A, C, and D introduce copper tools, earthquakes, or microscope claims not supported by the passage."
+    },
+    {
+      "id": "RW1-18",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Before updating gallery lighting for sixteenth-century dyed tapestries, textile conservator Samuel Osei tested four museum filter films over ninety days under identical gallery lux levels. He tracked each natural dye’s color-shift index after light exposure; lower index scores represent better color preservation. Osei argued that selecting whichever filter produced the lowest shifts in both madder red and weld yellow would provide optimal protection for every dye in his collection.",
+      "assets": [
+        {
+          "id": "rw1-18-table",
+          "kind": "table",
+          "title": "90-Day Color-Shift Index by Gallery Filter Film (Lower = Less Fading)",
+          "altText": "Table showing 90-day color-shift index measurements across four gallery filter films for madder red, weld yellow, and indigo blue dyes.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Dye Color-Shift Index Under Four Gallery Filter Films",
+            "headers": [
+              "Filter Film",
+              "Madder Red",
+              "Weld Yellow",
+              "Indigo Blue"
+            ],
+            "rows": [
+              [
+                "Standard Clear",
+                "6.4",
+                "8.9",
+                "7.2"
+              ],
+              [
+                "Amber UV-A",
+                "2.1",
+                "2.4",
+                "6.8"
+              ],
+              [
+                "Warm Neutral",
+                "3.0",
+                "3.1",
+                "2.5"
+              ],
+              [
+                "Cool Quartz",
+                "5.8",
+                "6.5",
+                "1.9"
+              ]
+            ]
+          }
+        }
+      ],
+      "prompt": "Which comparison from the table reveals a flaw in Osei’s assumption that minimizing fading in madder red and weld yellow ensures strong protection for all dyes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Amber UV-A yielded the lowest shifts for madder red (2.1) and weld yellow (2.4) yet allowed almost as much indigo blue fading (6.8) as Standard Clear (7.2)."
+        },
+        {
+          "id": "B",
+          "text": "Warm Neutral produced identical fading scores of 3.0 and 2.5 across weld yellow and madder red."
+        },
+        {
+          "id": "C",
+          "text": "Cool Quartz showed greater fading in madder red (5.8) than Amber UV-A showed in weld yellow (2.4)."
+        },
+        {
+          "id": "D",
+          "text": "Standard Clear caused less color shift in indigo blue (7.2) than in madder red (6.4)."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Amber UV-A achieves the lowest shift scores for madder red (2.1) and weld yellow (2.4), yet its indigo blue score (6.8) remains nearly as high as unfiltered Standard Clear (7.2) and far worse than Warm Neutral (2.5) or Cool Quartz (1.9). Choice A exposes that exact flaw in Osei’s selection rule. Choices B and D misread values from the table, and C does not test indigo protection."
+    },
+    {
+      "id": "RW1-19",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "During the summer of 1829, civil engineers carefully cut a stepped limestone bypass beside jagged rocky rapids along the upper river so heavy timber barges could descend safely to coastal shipyards. By pairing cast-iron sluice gates with cut granite ______ builders kept channel water levels steady through spring floods and dry August afternoons alike.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "weirs"
+        },
+        {
+          "id": "B",
+          "text": "weirs;"
+        },
+        {
+          "id": "C",
+          "text": "weirs,"
+        },
+        {
+          "id": "D",
+          "text": "weirs."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "The introductory prepositional phrase \"By pairing cast-iron sluice gates with cut granite weirs\" precedes the main independent clause \"builders kept channel water levels steady...\". A comma (Choice C) properly separates the introductory phrase from the main subject. Choices A, B, and D either omit required punctuation or place a semicolon or period after a fragment."
+    },
+    {
+      "id": "RW1-20",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Every October, volunteer naturalists press featherweight adhesive tags onto monarch butterflies resting along sheltered pine ridges before the insects migrate south. Because coastal wind currents shift overnight, field coordinators compare tag numbers logged across distant barrier islands to track how quickly the migrating butterfly flock adjusts ______ route over open water.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "their"
+        },
+        {
+          "id": "B",
+          "text": "there"
+        },
+        {
+          "id": "C",
+          "text": "it’s"
+        },
+        {
+          "id": "D",
+          "text": "its"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "The singular collective noun phrase \"the migrating butterfly flock\" governs the singular verb \"adjusts\" and therefore takes the singular possessive determiner \"its\" (Choice D). Choice A uses the plural determiner \"their,\" B is an adverb/pronoun of place (\"there\"), and C (\"it’s\") contracts \"it is.\""
+    },
+    {
+      "id": "RW1-21",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Architectural glass conservator Tomas Herrera lifts dark nineteenth-century coal soot from historic cathedral windows using thick poultices of deionized water and purified kaolin clay rather than acidic commercial sprays. Applied gently along brittle narrow lead ______ fragile cobalt-blue mineral pigment that harsh liquid solvents would otherwise strip away from painted panels.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "cames, Tomas Herrera preserves"
+        },
+        {
+          "id": "B",
+          "text": "cames, the purified clay poultice preserves"
+        },
+        {
+          "id": "C",
+          "text": "cames, stained glass workshops preserve"
+        },
+        {
+          "id": "D",
+          "text": "cames, medieval window panels preserve"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "The introductory participial phrase \"Applied gently along brittle lead cames\" must modify what is physically applied along the window seams—namely, \"the purified clay poultice\" (Choice B). Choices A, C, and D create dangling modifiers by placing a person, workshops, or window panels immediately after the comma."
+    },
+    {
+      "id": "RW1-22",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Every March, horticulturist Hannah Patel collects detailed seasonal grafting logs submitted by twelve family-owned apple orchards scattered across three mountain valleys. By aligning the participating ______ blossom dates beside daily air temperature logs from high ridge weather stations, she accurately forecasts whether late spring frosts will damage emerging buds before summer harvest.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "orchards’"
+        },
+        {
+          "id": "B",
+          "text": "orchard’s"
+        },
+        {
+          "id": "C",
+          "text": "orchards"
+        },
+        {
+          "id": "D",
+          "text": "orchards’s"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "The plural noun phrase \"twelve family-owned apple orchards\" requires the plural possessive form \"orchards’\" (Choice A) to modify \"blossom dates.\" Choice B is singular possessive (\"orchard’s\"), C lacks the possessive apostrophe altogether, and D adds a nonstandard \"-s\" after a plural ending in \"s.\""
+    },
+    {
+      "id": "RW1-23",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Timber preservationists inspecting historic covered bridges across northern New England often tap structural pine beams with rubber mallets to detect hidden internal rot before heavy snow loads arrive. Acoustic recordings gathered across fifty aging wooden spans ______ that dull, low-pitched echoes correlate strongly with moisture pockets concealed beneath sound paint.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "to demonstrate"
+        },
+        {
+          "id": "B",
+          "text": "having demonstrated"
+        },
+        {
+          "id": "C",
+          "text": "demonstrate"
+        },
+        {
+          "id": "D",
+          "text": "demonstrating"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "The plural subject \"Acoustic recordings\" (modified by \"gathered across fifty aging wooden spans\") requires a finite main verb to form a complete sentence. Only \"demonstrate\" (Choice C) supplies a finite plural verb; Choices A, B, and D are infinitive or participial forms that leave the sentence as a fragment."
+    },
+    {
+      "id": "RW1-24",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Purple sea urchins can graze dense underwater kelp forests down to bare rock barrens within a single winter season. Marine ecologists expected rebounding sea otter patrols along outer rocky inlets near Sitka to eliminate urchin populations completely within three years. ______ divers inspecting deep basalt crevices still counted clusters of mature urchins thriving safely beyond the otters’ reach.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Therefore,"
+        },
+        {
+          "id": "B",
+          "text": "However,"
+        },
+        {
+          "id": "C",
+          "text": "For example,"
+        },
+        {
+          "id": "D",
+          "text": "Similarly,"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "The second sentence states that ecologists expected sea otters to eliminate urchins completely, while the third sentence reports that clusters of urchins still survived in crevices. \"However,\" (Choice B) signals that direct contrast. Choices A, C, and D incorrectly indicate cause-and-effect, illustration, or similarity."
+    },
+    {
+      "id": "RW1-25",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Smooth cordgrass grows in dense intertidal meadows along sheltered estuaries, where its upright stems and matted roots baffle incoming tidal currents twice each day. Suspended clay and silt particles lose momentum as murky water filters slowly between the stalks and settle steadily onto the marsh floor. ______ tidal marshes anchored by healthy cordgrass often gain elevation rapidly enough to keep pace with gradual sea-level rise.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nevertheless,"
+        },
+        {
+          "id": "B",
+          "text": "By contrast,"
+        },
+        {
+          "id": "C",
+          "text": "On the other hand,"
+        },
+        {
+          "id": "D",
+          "text": "Consequently,"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Because cordgrass slows tidal currents and causes sediment to settle on the marsh floor, those wetlands gain elevation fast enough to keep up with rising seas. \"Consequently,\" (Choice D) clearly marks that causal outcome. Choices A, B, and C signal contrast or opposition rather than result."
+    },
+    {
+      "id": "RW1-26",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "While researching concert hall acoustics, a student has taken the following notes:\n\n• Nineteenth-century shoebox-shaped concert halls sound clear in part because parallel side walls send early lateral reflections toward listeners.\n\n• A wide municipal auditorium built in 1978 had sloping plaster walls that sent few early side reflections to rear balcony seats.\n\n• Acoustician Lukas Berg suspended angled birchwood baffles near the ceiling, increasing early lateral reflections by 35% and sharpening solo violin notes in the rear balcony.",
+      "prompt": "The student wants to explain the acoustic limitation Berg addressed and the measurable benefit of his modification. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nineteenth-century shoebox-shaped halls send early lateral sound reflections from parallel side walls toward listeners."
+        },
+        {
+          "id": "B",
+          "text": "During a renovation of a 1978 municipal auditorium, acoustician Lukas Berg mounted angled birchwood baffles along the ceiling."
+        },
+        {
+          "id": "C",
+          "text": "To compensate for sloping walls that gave rear balcony listeners weak side reflections, Lukas Berg suspended angled birchwood baffles that boosted early lateral reflections by 35% and clarified solo violin notes."
+        },
+        {
+          "id": "D",
+          "text": "Both 1978 municipal auditoriums and nineteenth-century shoebox-shaped halls rely on architectural surfaces to reflect violin sound."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C covers both parts of the student’s goal by naming the limitation (sloping walls giving rear seats weak side reflections) and the measured improvement (a 35% gain in early lateral reflections and clearer solo violin sound). Choices A, B, and D each omit either the problem, the modification’s measured effect, or both."
+    },
+    {
+      "id": "RW1-27",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Dendrochronologists dating historic wooden chapels in northern Norway rarely rely on oak benchmarks from southern Europe because boreal pines react differently to brief spring cold snaps. Laboratory curators instead construct regional timelines exclusively from slow-growing subarctic spruces rooted beside local fjords. ______ curators blend annual growth rings from living old-growth groves with submerged bog timbers to extend an unbroken calendar back eight centuries.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Specifically,"
+        },
+        {
+          "id": "B",
+          "text": "However,"
+        },
+        {
+          "id": "C",
+          "text": "Otherwise,"
+        },
+        {
+          "id": "D",
+          "text": "Even so,"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "The final sentence explains in concrete detail how curators assemble the fjord-spruce timelines introduced in the previous sentence (combining living groves with submerged bog timbers). \"Specifically,\" (Choice A) signals that direct elaboration. Choices B, C, and D incorrectly introduce contrast or hypothetical alternatives."
     }
   ]
 }

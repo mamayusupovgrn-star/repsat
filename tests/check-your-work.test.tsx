@@ -39,7 +39,7 @@ describe("Stage 7 Check Your Work & Submission Flow", () => {
     fireEvent.click(screen.getByRole("button", { name: "Mark for Review" }));
 
     // Open QuestionNavigator and jump to Check Your Work
-    fireEvent.click(screen.getByRole("button", { name: "Question 1 of 6" }));
+    fireEvent.click(screen.getByRole("button", { name: "Question 1 of 27" }));
     fireEvent.click(
       screen.getByRole("button", { name: "Go to Check Your Work" }),
     );
@@ -48,7 +48,7 @@ describe("Stage 7 Check Your Work & Submission Flow", () => {
       screen.getByRole("heading", { level: 2, name: "Check Your Work" }),
     ).toBeInTheDocument();
     expect(screen.getByText("Answered: 0")).toBeInTheDocument();
-    expect(screen.getByText("Unanswered: 6")).toBeInTheDocument();
+    expect(screen.getByText("Unanswered: 27")).toBeInTheDocument();
     expect(screen.getByText("Marked for Review: 1")).toBeInTheDocument();
 
     // Jump directly to Question 1 via tile and select an answer
@@ -58,23 +58,21 @@ describe("Stage 7 Check Your Work & Submission Flow", () => {
     fireEvent.click(q1Tile);
 
     expect(
-      screen.getByRole("button", { name: "Question 1 of 6" }),
+      screen.getByRole("button", { name: "Question 1 of 27" }),
     ).toBeInTheDocument();
     fireEvent.click(screen.getAllByRole("radio")[1]);
 
-    // Advance via Next to final question and click Check Your Work button
-    fireEvent.click(screen.getByRole("button", { name: "Next" })); // Q2
-    fireEvent.click(screen.getByRole("button", { name: "Next" })); // Q3
-    fireEvent.click(screen.getByRole("button", { name: "Next" })); // Q4
-    fireEvent.click(screen.getByRole("button", { name: "Next" })); // Q5
-    fireEvent.click(screen.getByRole("button", { name: "Next" })); // Q6
+    // Advance via Next to final question (Q27) and click Check Your Work button
+    for (let i = 0; i < 26; i += 1) {
+      fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    }
     fireEvent.click(screen.getByRole("button", { name: "Check Your Work" }));
 
     expect(
       screen.getByRole("heading", { level: 2, name: "Check Your Work" }),
     ).toBeInTheDocument();
     expect(screen.getByText("Answered: 1")).toBeInTheDocument();
-    expect(screen.getByText("Unanswered: 5")).toBeInTheDocument();
+    expect(screen.getByText("Unanswered: 26")).toBeInTheDocument();
     expect(screen.getByText("Marked for Review: 1")).toBeInTheDocument();
     expect(
       screen.getByRole("button", {
@@ -82,10 +80,10 @@ describe("Stage 7 Check Your Work & Submission Flow", () => {
       }),
     ).toBeInTheDocument();
 
-    // Back to Questions returns cleanly to Question 6
+    // Back to Questions returns cleanly to Question 27
     fireEvent.click(screen.getByRole("button", { name: "Back to Questions" }));
     expect(
-      screen.getByRole("button", { name: "Question 6 of 6" }),
+      screen.getByRole("button", { name: "Question 27 of 27" }),
     ).toBeInTheDocument();
 
     expect(errorSpy).not.toHaveBeenCalled();
@@ -96,7 +94,7 @@ describe("Stage 7 Check Your Work & Submission Flow", () => {
 
     // Answer Q1 correctly (RW1-01 correctAnswer = B)
     fireEvent.click(screen.getAllByRole("radio")[1]);
-    fireEvent.click(screen.getByRole("button", { name: "Question 1 of 6" }));
+    fireEvent.click(screen.getByRole("button", { name: "Question 1 of 27" }));
     fireEvent.click(
       screen.getByRole("button", { name: "Go to Check Your Work" }),
     );
@@ -106,7 +104,7 @@ describe("Stage 7 Check Your Work & Submission Flow", () => {
     const dialog = screen.getByRole("dialog", { name: "Submit this module?" });
     expect(dialog).toHaveAttribute("aria-modal", "true");
     expect(dialog).toHaveTextContent(
-      "You have 5 unanswered questions. Once you submit, your answers are locked and you will see your practice summary.",
+      "You have 26 unanswered questions. Once you submit, your answers are locked and you will see your practice summary.",
     );
 
     // Cancel keeps user on Check Your Work
@@ -128,8 +126,8 @@ describe("Stage 7 Check Your Work & Submission Flow", () => {
     expect(
       screen.getByRole("heading", { level: 2, name: "PRACTICE RUN COMPLETE" }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/1\s*\/\s*6/)).toBeInTheDocument();
-    expect(screen.getByText("16.7%")).toBeInTheDocument();
+    expect(screen.getByText(/1\s*\/\s*27/)).toBeInTheDocument();
+    expect(screen.getByText("3.7%")).toBeInTheDocument();
     expect(
       screen.getByText("Raw practice accuracy · not an official SAT score"),
     ).toBeInTheDocument();
@@ -201,14 +199,14 @@ describe("Stage 7 Check Your Work & Submission Flow", () => {
     expect(
       screen.queryByRole("region", { name: "Module directions" }),
     ).toBeNull();
-    expect(screen.getByText(/1\s*\/\s*6/)).toBeInTheDocument();
+    expect(screen.getByText(/1\s*\/\s*27/)).toBeInTheDocument();
 
     cleanup();
 
     // Case 2: Expiry while on CheckYourWorkScreen with Submit ConfirmDialog open
     vi.setSystemTime(start);
     renderRun("/run/rw?mode=timed", "rw");
-    fireEvent.click(screen.getByRole("button", { name: "Question 1 of 6" }));
+    fireEvent.click(screen.getByRole("button", { name: "Question 1 of 27" }));
     fireEvent.click(
       screen.getByRole("button", { name: "Go to Check Your Work" }),
     );

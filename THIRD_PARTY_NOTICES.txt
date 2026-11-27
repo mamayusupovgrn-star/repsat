@@ -1,0 +1,80 @@
+RepSAT V1 — Third-Party Open-Source Software Notices
+=====================================================
+
+This file lists the pinned open-source runtime and development packages used
+by RepSAT V1, along with the license identifiers and notices verified from the
+installed package metadata and license files in node_modules.
+
+1. Runtime Dependencies
+-----------------------
+
+- react (19.3.1)
+  License: MIT
+  Copyright (c) Meta Platforms, Inc. and affiliates.
+
+- react-dom (19.3.1)
+  License: MIT
+  Copyright (c) Meta Platforms, Inc. and affiliates.
+
+- react-router (8.5.2)
+  License: MIT
+  Copyright (c) React Training LLC 2015-2019; Remix Software Inc. 2020-2021;
+  Shopify Inc. 2022-2023.
+
+- lucide-react (1.75.0)
+  License: ISC
+  Copyright (c) 2026 Lucide Icons and Contributors.
+
+- katex (0.19.1)
+  License: MIT
+  Copyright (c) 2013-2020 Khan Academy and other contributors.
+
+- mathjs (15.2.0)
+  License: Apache-2.0
+  Copyright (C) 2013-2026 Jos de Jong <wjosdejong@gmail.com>
+  https://github.com/josdejong/mathjs
+
+  Includes bundled components disclosed in mathjs source headers and license
+  files:
+  * decimal.js (10.5.0) — MIT License
+    Copyright (c) 2025 Michael Mclaughlin <M8ch88l@gmail.com>
+    https://github.com/MikeMcl/decimal.js
+  * CSparse sparse matrix routines (e.g., csAmd.js, csLu.js, csChol.js) —
+    LGPL-2.1+
+    Copyright (c) 2006-2024, Timothy A. Davis, All Rights Reserved.
+    SPDX-License-Identifier: LGPL-2.1+
+    https://github.com/DrTimothyAldenDavis/SuiteSparse/tree/dev/CSparse/Source
+  Note: RepSAT bundles a restricted scientific calculator subset of mathjs
+  without user matrix mutation commands and reproduces this attribution
+  in accordance with Apache-2.0 and LGPL-2.1+ notice obligations.
+
+- @fontsource/roboto (5.3.0)
+  License: OFL-1.1 (SIL Open Font License, Version 1.1)
+  Copyright 2011 The Roboto Project Authors
+  (https://github.com/googlefonts/roboto-classic)
+
+- @fontsource/noto-serif (5.3.0)
+  License: OFL-1.1 (SIL Open Font License, Version 1.1)
+  Copyright 2022 The Noto Project Authors
+  (https://github.com/notofonts/latin-greek-cyrillic)
+
+- @fontsource/stix-two-text (5.3.0)
+  License: OFL-1.1 (SIL Open Font License, Version 1.1)
+  Copyright 2001-2021 The STIX Fonts Project Authors
+  (https://github.com/stipub/stixfonts)
+
+2. Build, Typechecking, Styling & Test Tooling (devDependencies)
+----------------------------------------------------------------
+
+- vite (8.3.8) — MIT
+- @vitejs/plugin-react (6.3.0) — MIT
+- typescript (7.0.2) — Apache-2.0
+- @types/react (19.3.3) — MIT
+- @types/react-dom (19.3.0) — MIT
+- @types/katex (0.16.8) — MIT
+- tailwindcss (4.3.5) — MIT
+- @tailwindcss/vite (4.3.5) — MIT
+- vitest (5.1.2) — MIT
+- jsdom (31.0.1) — MIT
+- @testing-library/react (16.3.3) — MIT
+- @testing-library/jest-dom (8.0.0) — MIT

@@ -86,7 +86,7 @@ describe("Stage 5 Exam Tools (Highlights, Cross-Out, Flag, Navigator, Intro Hint
     ).toHaveAttribute("aria-pressed", "true");
 
     // Open QuestionNavigator
-    const navTrigger = screen.getByRole("button", { name: "Question 1 of 6" });
+    const navTrigger = screen.getByRole("button", { name: "Question 1 of 27" });
     fireEvent.click(navTrigger);
 
     const navigatorDialog = screen.getByRole("dialog", {
@@ -126,7 +126,7 @@ describe("Stage 5 Exam Tools (Highlights, Cross-Out, Flag, Navigator, Intro Hint
       screen.queryByRole("dialog", { name: "Question Navigator" }),
     ).toBeNull();
     expect(
-      screen.getByRole("button", { name: "Question 3 of 6" }),
+      screen.getByRole("button", { name: "Question 3 of 27" }),
     ).toBeInTheDocument();
   });
 

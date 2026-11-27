@@ -38,7 +38,7 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
 
     expect(
-      screen.getByRole("button", { name: "Question 2 of 6" }),
+      screen.getByRole("button", { name: "Question 2 of 27" }),
     ).toBeInTheDocument();
 
     firstMount.unmount();
@@ -46,7 +46,7 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
     // Remount same route -> restores Q2, and navigating Back restores Q1 answer + flag
     renderApp("/run/rw?mode=untimed");
     expect(
-      screen.getByRole("button", { name: "Question 2 of 6" }),
+      screen.getByRole("button", { name: "Question 2 of 27" }),
     ).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Back" }));
@@ -174,7 +174,7 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
 
     // Answer M1-01 correctly (B) and submit
     fireEvent.click(screen.getAllByRole("radio")[1]);
-    fireEvent.click(screen.getByRole("button", { name: "Question 1 of 6" }));
+    fireEvent.click(screen.getByRole("button", { name: "Question 1 of 22" }));
     fireEvent.click(
       screen.getByRole("button", { name: "Go to Check Your Work" }),
     );
@@ -199,7 +199,7 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
     expect(
       screen.getByText("Saved only in this browser on this device."),
     ).toBeInTheDocument();
-    expect(screen.getByText(/1\s*\/\s*6\s*·\s*16\.7%/)).toBeInTheDocument();
+    expect(screen.getByText(/1\s*\/\s*22\s*·\s*4\.5%/)).toBeInTheDocument();
 
     // Click Review -> opens /review/:runId with full ModuleSummaryScreen + QuestionReviewModal
     fireEvent.click(screen.getByRole("link", { name: "Review" }));
@@ -212,11 +212,11 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
 
     fireEvent.click(screen.getByRole("button", { name: "Review Question 1" }));
     expect(
-      screen.getByRole("dialog", { name: "Question 1 of 6" }),
+      screen.getByRole("dialog", { name: "Question 1 of 22" }),
     ).toBeInTheDocument();
     fireEvent.click(
       within(
-        screen.getByRole("dialog", { name: "Question 1 of 6" }),
+        screen.getByRole("dialog", { name: "Question 1 of 22" }),
       ).getByRole("button", { name: "Close" }),
     );
 

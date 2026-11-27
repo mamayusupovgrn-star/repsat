@@ -95,7 +95,7 @@ describe("Stage 4 Question Rendering & SplitPane Layout", () => {
     // Navigate to Question 2 and verify choice B is unselected on Question 2
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
     expect(
-      screen.getByRole("button", { name: "Question 2 of 6" }),
+      screen.getByRole("button", { name: "Question 2 of 27" }),
     ).toBeInTheDocument();
     const radiosQ2 = screen.getAllByRole("radio");
     expect(radiosQ2[1]).toHaveAttribute("aria-checked", "false");
@@ -103,7 +103,7 @@ describe("Stage 4 Question Rendering & SplitPane Layout", () => {
     // Navigate Back to Question 1 and verify Choice B remains selected
     fireEvent.click(screen.getByRole("button", { name: "Back" }));
     expect(
-      screen.getByRole("button", { name: "Question 1 of 6" }),
+      screen.getByRole("button", { name: "Question 1 of 27" }),
     ).toBeInTheDocument();
     expect(screen.getAllByRole("radio")[1]).toHaveAttribute(
       "aria-checked",
