@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
-import { Clock } from "lucide-react";
+import { Clock, Lock } from "lucide-react";
 import type { QuestionAsset, RunType } from "../data/schemas/question-schema";
 import { getQuestionBank } from "../data/questions";
 import {
@@ -8,6 +8,7 @@ import {
   computeRemainingSeconds,
   createDeadlineEpochMs,
   FIVE_MINUTE_WARNING_SECONDS,
+  formatSecondsMMSS,
 } from "../engine/timer-engine";
 import {
   addOrReplaceHighlight,
@@ -16,6 +17,10 @@ import {
   type HighlightRecord,
   updateHighlight,
 } from "../engine/highlight-engine";
+import {
+  scoreCompletedRun,
+  type RunSubmissionResult,
+} from "../engine/scoring-engine";
 import { ExamHeader } from "../components/exam/ExamHeader";
 import { ExamFooter } from "../components/exam/ExamFooter";
 import { ConfirmDialog } from "../components/exam/ConfirmDialog";
@@ -29,6 +34,7 @@ import {
   type CalculatorState,
 } from "../components/tools/ScientificCalculator";
 import { ReferenceSheetModal } from "../components/tools/ReferenceSheetModal";
+import { CheckYourWorkScreen } from "../components/summary/CheckYourWorkScreen";
 
 export interface ExamRunPageProps {
   runType: RunType;
@@ -64,6 +70,9 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
   const bank = getQuestionBank(runType);
   const totalQuestions = bank.questions.length;
 
+  // Capture launch timestamp once so elapsed time and deadline share the exact origin.
+  const [startedAtEpochMs] = useState<number>(() => Date.now());
+
   // Mode Lock: captured once on initial mount so changing query params mid-run never switches modes.
   const [timingMode] = useState<"timed" | "untimed">(() => {
     if (runType === "intro") return "untimed";
@@ -75,7 +84,10 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
     if (timingMode !== "timed" || bank.defaultDurationSeconds === null) {
       return null;
     }
-    return createDeadlineEpochMs(Date.now(), bank.defaultDurationSeconds);
+    return createDeadlineEpochMs(
+      startedAtEpochMs,
+      bank.defaultDurationSeconds,
+    );
   });
 
   const [remainingSeconds, setRemainingSeconds] = useState<number | null>(() =>
@@ -89,6 +101,14 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
   const fiveMinAlertShownRef = useRef(false);
   const [isExpired, setIsExpired] = useState(false);
 
+  const [view, setView] = useState<"question" | "check-your-work" | "submitted">(
+    "question",
+  );
+  const [submitDialogOpen, setSubmitDialogOpen] = useState(false);
+  const [submissionResult, setSubmissionResult] =
+    useState<RunSubmissionResult | null>(null);
+  const submissionLockRef = useRef(false);
+
   const [directionsOpen, setDirectionsOpen] = useState(false);
   const [exitDialogOpen, setExitDialogOpen] = useState(false);
   const [navigatorOpen, setNavigatorOpen] = useState(false);
@@ -97,6 +117,9 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
   const [attempts, setAttempts] = useState<
     Record<string, QuestionAttemptState>
   >({});
+  const attemptsRef = useRef(attempts);
+  attemptsRef.current = attempts;
+
   const [highlights, setHighlights] = useState<
     Record<string, HighlightRecord[]>
   >({});
@@ -126,29 +149,60 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
     triggerEl: HTMLElement | null;
   } | null>(null);
 
-  const [placeholderNotice, setPlaceholderNotice] = useState<string | null>(
-    null,
+  const isLocked = isExpired || view === "submitted";
+
+  const finalizeRun = useCallback(
+    (expiredByTimer: boolean) => {
+      if (submissionLockRef.current) return;
+      submissionLockRef.current = true;
+
+      const result = scoreCompletedRun({
+        bank,
+        timingMode,
+        attempts: attemptsRef.current,
+        startedAtEpochMs,
+        submittedAtEpochMs: Date.now(),
+        expiredByTimer,
+      });
+
+      setSubmissionResult(result);
+      if (expiredByTimer) {
+        setIsExpired(true);
+      }
+      setView("submitted");
+      setTimerHidden(false);
+      setFiveMinAlertVisible(false);
+      setDirectionsOpen(false);
+      setExitDialogOpen(false);
+      setSubmitDialogOpen(false);
+      setNavigatorOpen(false);
+      setCalculatorOpen(false);
+      setReferenceSheetOpen(false);
+      setZoomedAssetState(null);
+    },
+    [bank, timingMode, startedAtEpochMs],
   );
 
+  const finalizeRunRef = useRef(finalizeRun);
+  finalizeRunRef.current = finalizeRun;
+
   useEffect(() => {
-    if (timingMode !== "timed" || deadlineEpochMs === null) {
+    if (
+      timingMode !== "timed" ||
+      deadlineEpochMs === null ||
+      view === "submitted" ||
+      submissionLockRef.current
+    ) {
       return;
     }
 
     const syncTimer = (): boolean => {
+      if (submissionLockRef.current) return true;
       const remaining = computeRemainingSeconds(deadlineEpochMs, Date.now());
       setRemainingSeconds(remaining);
 
       if (remaining === 0) {
-        setIsExpired(true);
-        setTimerHidden(false);
-        setFiveMinAlertVisible(false);
-        setDirectionsOpen(false);
-        setExitDialogOpen(false);
-        setNavigatorOpen(false);
-        setCalculatorOpen(false);
-        setReferenceSheetOpen(false);
-        setZoomedAssetState(null);
+        finalizeRunRef.current(true);
         return true;
       }
 
@@ -186,10 +240,10 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
       window.removeEventListener("focus", handleResumeSync);
       document.removeEventListener("visibilitychange", handleResumeSync);
     };
-  }, [timingMode, deadlineEpochMs]);
+  }, [timingMode, deadlineEpochMs, view]);
 
   const handleToggleTimerHidden = useCallback(() => {
-    if (isExpired) return;
+    if (isLocked) return;
     if (
       timingMode === "timed" &&
       remainingSeconds !== null &&
@@ -199,12 +253,12 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
       return;
     }
     setTimerHidden((prev) => !prev);
-  }, [isExpired, timingMode, remainingSeconds]);
+  }, [isLocked, timingMode, remainingSeconds]);
 
   const handleToggleDirections = useCallback(() => {
-    if (isExpired) return;
+    if (isLocked) return;
     setDirectionsOpen((prev) => !prev);
-  }, [isExpired]);
+  }, [isLocked]);
 
   const handleCloseDirections = useCallback(() => {
     setDirectionsOpen(false);
@@ -215,9 +269,13 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
   }, []);
 
   const handleRequestExit = useCallback(() => {
+    if (view === "submitted") {
+      navigate("/");
+      return;
+    }
     setNavigatorOpen(false);
     setExitDialogOpen(true);
-  }, []);
+  }, [view, navigate]);
 
   const handleCancelExit = useCallback(() => {
     setExitDialogOpen(false);
@@ -229,23 +287,40 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
   }, [navigate]);
 
   const handleBack = useCallback(() => {
-    if (isExpired) return;
-    setPlaceholderNotice(null);
+    if (isLocked) return;
     setNavigatorOpen(false);
     setCurrentIndex((prev) => Math.max(0, prev - 1));
     setToolUsage((u) => (u.usedNavigation ? u : { ...u, usedNavigation: true }));
-  }, [isExpired]);
+  }, [isLocked]);
 
   const handleGoToCheckYourWork = useCallback(() => {
-    if (isExpired) return;
-    setPlaceholderNotice("Check Your Work screen will be wired in Stage 7.");
-  }, [isExpired]);
+    if (isLocked) return;
+    setNavigatorOpen(false);
+    setView("check-your-work");
+  }, [isLocked]);
+
+  const handleBackToQuestions = useCallback(() => {
+    if (isLocked) return;
+    setView("question");
+  }, [isLocked]);
+
+  const handleRequestSubmit = useCallback(() => {
+    if (isLocked) return;
+    setSubmitDialogOpen(true);
+  }, [isLocked]);
+
+  const handleCancelSubmit = useCallback(() => {
+    setSubmitDialogOpen(false);
+  }, []);
+
+  const handleConfirmSubmit = useCallback(() => {
+    finalizeRun(false);
+  }, [finalizeRun]);
 
   const handleNext = useCallback(() => {
-    if (isExpired) return;
+    if (isLocked) return;
     setNavigatorOpen(false);
     if (currentIndex < totalQuestions - 1) {
-      setPlaceholderNotice(null);
       setCurrentIndex((prev) => Math.min(totalQuestions - 1, prev + 1));
       setToolUsage((u) =>
         u.usedNavigation ? u : { ...u, usedNavigation: true },
@@ -253,12 +328,12 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
     } else {
       handleGoToCheckYourWork();
     }
-  }, [isExpired, currentIndex, totalQuestions, handleGoToCheckYourWork]);
+  }, [isLocked, currentIndex, totalQuestions, handleGoToCheckYourWork]);
 
   const handleToggleNavigator = useCallback(() => {
-    if (isExpired) return;
+    if (isLocked) return;
     setNavigatorOpen((prev) => !prev);
-  }, [isExpired]);
+  }, [isLocked]);
 
   const handleCloseNavigator = useCallback(() => {
     setNavigatorOpen(false);
@@ -266,15 +341,15 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
 
   const handleSelectQuestion = useCallback(
     (index: number) => {
-      if (isExpired) return;
+      if (isLocked) return;
       const clamped = Math.max(0, Math.min(totalQuestions - 1, index));
-      setPlaceholderNotice(null);
       setCurrentIndex(clamped);
+      setView("question");
       setToolUsage((u) =>
         u.usedNavigation ? u : { ...u, usedNavigation: true },
       );
     },
-    [isExpired, totalQuestions],
+    [isLocked, totalQuestions],
   );
 
   const currentQuestion = bank.questions[currentIndex];
@@ -284,7 +359,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
 
   const handleAnswerChange = useCallback(
     (value: string | null) => {
-      if (isExpired) return;
+      if (isLocked) return;
       setAttempts((prev) => {
         const existing = prev[currentQuestionId] ?? DEFAULT_ATTEMPT;
         if (value && existing.crossedOutChoices.includes(value as "A" | "B" | "C" | "D")) {
@@ -308,11 +383,11 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
         );
       }
     },
-    [isExpired, currentQuestionId, currentQuestion.type],
+    [isLocked, currentQuestionId, currentQuestion.type],
   );
 
   const handleToggleFlag = useCallback(() => {
-    if (isExpired) return;
+    if (isLocked) return;
     setAttempts((prev) => {
       const existing = prev[currentQuestionId] ?? DEFAULT_ATTEMPT;
       const nextFlagged = !existing.flagged;
@@ -330,16 +405,16 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
         },
       };
     });
-  }, [isExpired, currentQuestionId]);
+  }, [isLocked, currentQuestionId]);
 
   const handleToggleCrossOutMode = useCallback(() => {
-    if (isExpired) return;
+    if (isLocked) return;
     setCrossOutMode((prev) => !prev);
-  }, [isExpired]);
+  }, [isLocked]);
 
   const handleToggleCrossOutChoice = useCallback(
     (choiceId: "A" | "B" | "C" | "D") => {
-      if (isExpired) return;
+      if (isLocked) return;
       setAttempts((prev) => {
         const existing = prev[currentQuestionId] ?? DEFAULT_ATTEMPT;
         const undoSnapshot = [...existing.crossedOutChoices];
@@ -372,11 +447,11 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
         };
       });
     },
-    [isExpired, currentQuestionId],
+    [isLocked, currentQuestionId],
   );
 
   const handleUndoCrossOut = useCallback(() => {
-    if (isExpired) return;
+    if (isLocked) return;
     setAttempts((prev) => {
       const existing = prev[currentQuestionId] ?? DEFAULT_ATTEMPT;
       if (existing.crossOutUndoStack.length === 0) {
@@ -394,11 +469,11 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
         },
       };
     });
-  }, [isExpired, currentQuestionId]);
+  }, [isLocked, currentQuestionId]);
 
   const handleAddHighlight = useCallback(
     (incoming: Omit<HighlightRecord, "id"> & { id?: string }) => {
-      if (isExpired || currentQuestion.section !== "rw") return;
+      if (isLocked || currentQuestion.section !== "rw") return;
       setHighlights((prev) => ({
         ...prev,
         [currentQuestionId]: addOrReplaceHighlight(
@@ -411,12 +486,12 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
         highlightsCreated: u.highlightsCreated + 1,
       }));
     },
-    [isExpired, currentQuestion.section, currentQuestionId],
+    [isLocked, currentQuestion.section, currentQuestionId],
   );
 
   const handleUpdateHighlight = useCallback(
     (id: string, patch: { color?: HighlightColor; note?: string }) => {
-      if (isExpired || currentQuestion.section !== "rw") return;
+      if (isLocked || currentQuestion.section !== "rw") return;
       setHighlights((prev) => ({
         ...prev,
         [currentQuestionId]: updateHighlight(
@@ -426,12 +501,12 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
         ),
       }));
     },
-    [isExpired, currentQuestion.section, currentQuestionId],
+    [isLocked, currentQuestion.section, currentQuestionId],
   );
 
   const handleDeleteHighlight = useCallback(
     (id: string) => {
-      if (isExpired || currentQuestion.section !== "rw") return;
+      if (isLocked || currentQuestion.section !== "rw") return;
       setHighlights((prev) => ({
         ...prev,
         [currentQuestionId]: deleteHighlight(
@@ -440,7 +515,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
         ),
       }));
     },
-    [isExpired, currentQuestion.section, currentQuestionId],
+    [isLocked, currentQuestion.section, currentQuestionId],
   );
 
   const handleDismissHint = useCallback((questionId: string) => {
@@ -454,7 +529,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
   }, []);
 
   const handleToggleCalculator = useCallback(() => {
-    if (isExpired) return;
+    if (isLocked) return;
     setCalculatorOpen((prev) => {
       const next = !prev;
       if (next) {
@@ -465,14 +540,14 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
       }
       return next;
     });
-  }, [isExpired]);
+  }, [isLocked]);
 
   const handleCloseCalculator = useCallback(() => {
     setCalculatorOpen(false);
   }, []);
 
   const handleToggleReferenceSheet = useCallback(() => {
-    if (isExpired) return;
+    if (isLocked) return;
     setReferenceSheetOpen((prev) => {
       const next = !prev;
       if (next) {
@@ -483,7 +558,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
       }
       return next;
     });
-  }, [isExpired]);
+  }, [isLocked]);
 
   const handleCloseReferenceSheet = useCallback(() => {
     setReferenceSheetOpen(false);
@@ -491,13 +566,13 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
 
   const handleZoomAsset = useCallback(
     (asset: QuestionAsset, triggerElement?: HTMLElement | null) => {
-      if (isExpired) return;
+      if (isLocked) return;
       setZoomedAssetState({
         asset,
         triggerEl: triggerElement ?? null,
       });
     },
-    [isExpired],
+    [isLocked],
   );
 
   const handleCloseZoomModal = useCallback(() => {
@@ -521,6 +596,11 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
     [bank.questions, attempts],
   );
 
+  const unansweredCount = useMemo(
+    () => navigatorItems.filter((item) => !item.answered).length,
+    [navigatorItems],
+  );
+
   const currentQuestionNumber = currentIndex + 1;
   const showMathTools =
     runType === "math" || currentQuestion.section === "math";
@@ -535,24 +615,22 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
       ? "Timed runs cannot be paused. Exiting now will mark this run as incomplete and return you to the homepage."
       : "Leaving now will return you to the homepage.";
 
-  const expiredBanner = isExpired ? (
-    <div
-      role="alert"
-      className="mx-auto flex w-full max-w-[760px] flex-wrap items-center justify-between gap-4 rounded-[8px] border border-[var(--color-error-text)] bg-[var(--color-error-bg)] px-5 py-4 text-[15px] font-medium text-[var(--color-error-text)]"
-    >
-      <div className="flex items-center gap-2.5">
-        <Clock size={20} strokeWidth={2} aria-hidden="true" />
-        <span>Time expired — your module was submitted automatically.</span>
-      </div>
+  const submitDialogTitle =
+    runType === "intro" ? "Finish the Intro Mini-Run?" : "Submit this module?";
 
-      <Link
-        to="/"
-        className="inline-flex min-h-[40px] items-center justify-center rounded-[6px] bg-[var(--color-brand-primary)] px-4 py-2 text-[14px] font-medium text-white no-underline transition-colors hover:bg-[var(--color-brand-primary-hover)]"
-      >
-        Back to Home
-      </Link>
-    </div>
-  ) : null;
+  const submitDialogBody =
+    runType === "intro"
+      ? "This introductory run is unscored. You can still review the 4 answers on the next screen."
+      : unansweredCount === 0
+        ? "Once you submit, your answers are locked and you will see your practice summary."
+        : `You have ${unansweredCount} unanswered ${
+            unansweredCount === 1 ? "question" : "questions"
+          }. Once you submit, your answers are locked and you will see your practice summary.`;
+
+  const submitDialogCancelLabel =
+    runType === "intro" ? "Keep Exploring" : "Keep Reviewing";
+  const submitDialogConfirmLabel =
+    runType === "intro" ? "Finish Intro Run" : "Submit Module";
 
   const questionPaneElement = (
     <QuestionPane
@@ -560,7 +638,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
       question={currentQuestion}
       questionNumber={currentQuestionNumber}
       answer={currentAttempt.answer}
-      disabled={isExpired}
+      disabled={isLocked}
       flagged={currentAttempt.flagged}
       crossOutMode={crossOutMode}
       crossedOutChoices={currentAttempt.crossedOutChoices}
@@ -593,28 +671,120 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
         onCloseDirections={handleCloseDirections}
         fiveMinAlertVisible={fiveMinAlertVisible}
         onDismissFiveMinAlert={handleDismissFiveMinAlert}
-        isExpired={isExpired}
-        isLocked={isExpired}
+        isExpired={isLocked}
+        isLocked={isLocked}
         showMathTools={showMathTools}
-        calculatorOpen={calculatorOpen && showMathTools && !isExpired}
-        referenceSheetOpen={referenceSheetOpen && showMathTools && !isExpired}
+        calculatorOpen={calculatorOpen && showMathTools && !isLocked}
+        referenceSheetOpen={referenceSheetOpen && showMathTools && !isLocked}
         onToggleCalculator={handleToggleCalculator}
         onToggleReferenceSheet={handleToggleReferenceSheet}
         onRequestExit={handleRequestExit}
       />
 
-      {isSplitLayout ? (
-        <main className="flex w-full flex-1 flex-col bg-[var(--color-bg-page)]">
-          {expiredBanner && (
-            <div className="px-4 pt-4 md:px-6">{expiredBanner}</div>
-          )}
+      {view === "submitted" && submissionResult ? (
+        <main className="mx-auto flex w-full max-w-[1040px] flex-1 flex-col justify-center px-4 py-6 md:px-6 md:py-8">
+          <section
+            aria-labelledby="submitted-run-heading"
+            className="mx-auto w-full max-w-[720px] rounded-[8px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-5 md:p-7"
+          >
+            {submissionResult.expiredByTimer && (
+              <div
+                role="alert"
+                className="mb-5 flex items-center gap-2.5 rounded-[6px] border border-[var(--color-error-text)] bg-[var(--color-error-bg)] px-4 py-3 text-[15px] font-medium text-[var(--color-error-text)]"
+              >
+                <Clock
+                  size={20}
+                  strokeWidth={2}
+                  aria-hidden="true"
+                  className="shrink-0"
+                />
+                <span>
+                  Time expired — your module was submitted automatically.
+                </span>
+              </div>
+            )}
 
-          {placeholderNotice && !isExpired && (
-            <div className="border-b border-[var(--color-border-subtle)] bg-[var(--color-brand-soft)] px-4 py-2 text-center text-[14px] font-medium text-[var(--color-brand-navy)] md:px-6">
-              {placeholderNotice}
+            <div className="mb-2 inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--color-text-secondary)]">
+              <Lock size={16} strokeWidth={2} aria-hidden="true" />
+              <span>{submissionResult.moduleTitle}</span>
             </div>
-          )}
 
+            {submissionResult.runType === "intro" ? (
+              <>
+                <h2
+                  id="submitted-run-heading"
+                  className="text-[24px] font-bold leading-tight text-[var(--color-brand-navy)]"
+                >
+                  You&apos;re ready for your next run.
+                </h2>
+
+                <p className="mt-2.5 text-[15px] font-normal leading-[1.6] text-[var(--color-text-secondary)]">
+                  You completed {submissionResult.answeredCount} of{" "}
+                  {submissionResult.totalQuestions} questions in this untimed
+                  introductory orientation run (
+                  {formatSecondsMMSS(submissionResult.elapsedSeconds)} elapsed).
+                </p>
+              </>
+            ) : (
+              <>
+                <h2
+                  id="submitted-run-heading"
+                  className="text-[24px] font-bold leading-tight text-[var(--color-brand-navy)]"
+                >
+                  Module Submitted
+                </h2>
+
+                <div className="mt-4 rounded-[8px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-page)] p-4">
+                  <p className="text-[28px] font-bold leading-tight text-[var(--color-brand-navy)] [font-variant-numeric:tabular-nums]">
+                    {submissionResult.correctCount} /{" "}
+                    {submissionResult.totalQuestions}
+                    <span className="ml-2.5 text-[20px] text-[var(--color-brand-primary)]">
+                      {submissionResult.accuracyPercent}%
+                    </span>
+                  </p>
+
+                  <p className="mt-1 text-[14px] font-medium text-[var(--color-text-secondary)]">
+                    Raw practice accuracy · not an official SAT score
+                  </p>
+
+                  <p className="mt-3 text-[14px] text-[var(--color-text-primary)]">
+                    Elapsed time:{" "}
+                    <strong className="[font-variant-numeric:tabular-nums]">
+                      {formatSecondsMMSS(submissionResult.elapsedSeconds)}
+                    </strong>{" "}
+                    · Answered: <strong>{submissionResult.answeredCount}</strong>{" "}
+                    · Unanswered:{" "}
+                    <strong>{submissionResult.unansweredCount}</strong>
+                  </p>
+                </div>
+              </>
+            )}
+
+            <div className="mt-6">
+              <Link
+                to="/"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] bg-[var(--color-brand-primary)] px-5 py-2.5 text-[15px] font-medium text-white no-underline transition-colors hover:bg-[var(--color-brand-primary-hover)]"
+              >
+                Back to Home
+              </Link>
+            </div>
+          </section>
+        </main>
+      ) : view === "check-your-work" ? (
+        <main className="flex w-full flex-1 flex-col bg-[var(--color-bg-page)]">
+          <CheckYourWorkScreen
+            moduleTitle={bank.title}
+            runType={runType}
+            questions={bank.questions}
+            attempts={attempts}
+            disabled={isLocked}
+            onSelectQuestion={handleSelectQuestion}
+            onBackToQuestions={handleBackToQuestions}
+            onRequestSubmit={handleRequestSubmit}
+          />
+        </main>
+      ) : isSplitLayout ? (
+        <main className="flex w-full flex-1 flex-col bg-[var(--color-bg-page)]">
           <SplitPane
             leftLabel={
               currentQuestion.section === "rw" ? "Passage" : "Figure / Table"
@@ -627,7 +797,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
                 assets={currentQuestion.assets}
                 enableHighlights={currentQuestion.section === "rw"}
                 highlights={currentHighlights}
-                disabled={isExpired}
+                disabled={isLocked}
                 onAddHighlight={handleAddHighlight}
                 onUpdateHighlight={handleUpdateHighlight}
                 onDeleteHighlight={handleDeleteHighlight}
@@ -639,39 +809,33 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
         </main>
       ) : (
         <main className="mx-auto flex w-full max-w-[1040px] flex-1 flex-col justify-center gap-5 px-4 py-6 md:px-6 md:py-8">
-          {expiredBanner}
-
           <section
             aria-label="Math question workspace"
             className="mx-auto w-full max-w-[760px] rounded-[8px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-4 md:p-6"
           >
             {questionPaneElement}
-
-            {placeholderNotice && !isExpired && (
-              <p className="mt-4 rounded-[6px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-page)] px-3.5 py-2.5 text-[14px] font-medium text-[var(--color-brand-navy)]">
-                {placeholderNotice}
-              </p>
-            )}
           </section>
         </main>
       )}
 
-      <ExamFooter
-        currentIndex={currentIndex}
-        totalQuestions={totalQuestions}
-        isLocked={isExpired}
-        navigatorOpen={navigatorOpen}
-        navigatorItems={navigatorItems}
-        onToggleNavigator={handleToggleNavigator}
-        onCloseNavigator={handleCloseNavigator}
-        onSelectQuestion={handleSelectQuestion}
-        onGoToCheckYourWork={handleGoToCheckYourWork}
-        onBack={handleBack}
-        onNext={handleNext}
-      />
+      {view === "question" && (
+        <ExamFooter
+          currentIndex={currentIndex}
+          totalQuestions={totalQuestions}
+          isLocked={isLocked}
+          navigatorOpen={navigatorOpen}
+          navigatorItems={navigatorItems}
+          onToggleNavigator={handleToggleNavigator}
+          onCloseNavigator={handleCloseNavigator}
+          onSelectQuestion={handleSelectQuestion}
+          onGoToCheckYourWork={handleGoToCheckYourWork}
+          onBack={handleBack}
+          onNext={handleNext}
+        />
+      )}
 
       <ScientificCalculator
-        isOpen={calculatorOpen && showMathTools && !isExpired}
+        isOpen={calculatorOpen && showMathTools && !isLocked}
         state={calculatorState}
         onStateChange={setCalculatorState}
         onClose={handleCloseCalculator}
@@ -680,16 +844,27 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
       />
 
       <ReferenceSheetModal
-        isOpen={referenceSheetOpen && showMathTools && !isExpired}
+        isOpen={referenceSheetOpen && showMathTools && !isLocked}
         onClose={handleCloseReferenceSheet}
         zIndex={topPanel === "reference" ? 41 : 40}
         onBringToFront={() => setTopPanel("reference")}
       />
 
       <DiagramZoomModal
-        asset={isExpired ? null : (zoomedAssetState?.asset ?? null)}
+        asset={isLocked ? null : (zoomedAssetState?.asset ?? null)}
         returnFocusTo={zoomedAssetState?.triggerEl ?? null}
         onClose={handleCloseZoomModal}
+      />
+
+      <ConfirmDialog
+        isOpen={submitDialogOpen && !isLocked}
+        title={submitDialogTitle}
+        body={submitDialogBody}
+        cancelLabel={submitDialogCancelLabel}
+        confirmLabel={submitDialogConfirmLabel}
+        confirmVariant="primary"
+        onCancel={handleCancelSubmit}
+        onConfirm={handleConfirmSubmit}
       />
 
       <ConfirmDialog

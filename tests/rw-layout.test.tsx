@@ -174,7 +174,7 @@ describe("Stage 4 Question Rendering & SplitPane Layout", () => {
       screen.getByRole("img", { name: /Right triangle ABC/i }),
     ).toBeInTheDocument();
 
-    // Expire the 35-minute timer -> radio choices lock
+    // Expire the 35-minute timer -> module locks and submits automatically
     act(() => {
       vi.advanceTimersByTime(35 * 60 * 1000 + 250);
     });
@@ -182,8 +182,10 @@ describe("Stage 4 Question Rendering & SplitPane Layout", () => {
     expect(screen.getByRole("alert")).toHaveTextContent(
       "Time expired — your module was submitted automatically.",
     );
-    screen.getAllByRole("radio").forEach((radio) => {
-      expect(radio).toBeDisabled();
-    });
+    expect(
+      screen.getByRole("heading", { level: 2, name: "Module Submitted" }),
+    ).toBeInTheDocument();
+    expect(screen.queryAllByRole("radio")).toHaveLength(0);
+    expect(screen.getByRole("button", { name: "Calculator" })).toBeDisabled();
   });
 });

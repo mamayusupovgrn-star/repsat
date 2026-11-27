@@ -97,7 +97,7 @@ describe("Stage 3 Exam Shell", () => {
       "5 minutes remaining.",
     );
 
-    // Advance past remaining 5 minutes -> expired & locked
+    // Advance past remaining 5 minutes -> expired, locked & auto-submitted
     act(() => {
       vi.advanceTimersByTime(5 * 60 * 1000 + 250);
     });
@@ -105,8 +105,10 @@ describe("Stage 3 Exam Shell", () => {
     expect(screen.getByRole("alert")).toHaveTextContent(
       "Time expired — your module was submitted automatically.",
     );
-    expect(screen.getByRole("button", { name: "Back" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Next" })).toBeDisabled();
+    expect(screen.getByRole("heading", { level: 2, name: "Module Submitted" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Directions" })).toBeDisabled();
+    expect(screen.queryByRole("button", { name: "Back" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Next" })).toBeNull();
     expect(errorSpy).not.toHaveBeenCalled();
   });
 
