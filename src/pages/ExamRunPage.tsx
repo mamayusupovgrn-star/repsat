@@ -1,6 +1,5 @@
 import { useCallback, useEffect, useMemo, useRef, useState } from "react";
-import { Link, useNavigate, useSearchParams } from "react-router";
-import { Clock, Lock } from "lucide-react";
+import { useNavigate, useSearchParams } from "react-router";
 import type { QuestionAsset, RunType } from "../data/schemas/question-schema";
 import { getQuestionBank } from "../data/questions";
 import {
@@ -8,7 +7,6 @@ import {
   computeRemainingSeconds,
   createDeadlineEpochMs,
   FIVE_MINUTE_WARNING_SECONDS,
-  formatSecondsMMSS,
 } from "../engine/timer-engine";
 import {
   addOrReplaceHighlight,
@@ -35,6 +33,11 @@ import {
 } from "../components/tools/ScientificCalculator";
 import { ReferenceSheetModal } from "../components/tools/ReferenceSheetModal";
 import { CheckYourWorkScreen } from "../components/summary/CheckYourWorkScreen";
+import {
+  ModuleSummaryScreen,
+  type ToolUsageStats,
+} from "../components/summary/ModuleSummaryScreen";
+import { MiniRunCompleteScreen } from "../components/summary/MiniRunCompleteScreen";
 
 export interface ExamRunPageProps {
   runType: RunType;
@@ -47,16 +50,6 @@ interface QuestionAttemptState {
   crossOutUndoStack: Array<Array<"A" | "B" | "C" | "D">>;
 }
 
-interface ToolUsageState {
-  usedNavigation: boolean;
-  highlightsCreated: number;
-  crossOutsUsed: number;
-  questionsFlagged: number;
-  calculatorOpened: boolean;
-  referenceSheetOpened: boolean;
-  gridInEntered: boolean;
-}
-
 const DEFAULT_ATTEMPT: QuestionAttemptState = {
   answer: null,
   flagged: false,
@@ -64,24 +57,47 @@ const DEFAULT_ATTEMPT: QuestionAttemptState = {
   crossOutUndoStack: [],
 };
 
+const INITIAL_TOOL_USAGE: ToolUsageStats = {
+  usedNavigation: false,
+  highlightsCreated: 0,
+  crossOutsUsed: 0,
+  questionsFlagged: 0,
+  calculatorOpened: false,
+  referenceSheetOpened: false,
+  gridInEntered: false,
+};
+
+function resolveInitialTimingMode(
+  runType: RunType,
+  modeParam: string | null,
+): "timed" | "untimed" {
+  if (runType === "intro") return "untimed";
+  return modeParam === "untimed" ? "untimed" : "timed";
+}
+
 export function ExamRunPage({ runType }: ExamRunPageProps) {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   const bank = getQuestionBank(runType);
   const totalQuestions = bank.questions.length;
 
-  // Capture launch timestamp once so elapsed time and deadline share the exact origin.
-  const [startedAtEpochMs] = useState<number>(() => Date.now());
+  // Capture launch timestamp once per run so elapsed time and deadline share the exact origin.
+  const [startedAtEpochMs, setStartedAtEpochMs] = useState<number>(() =>
+    Date.now(),
+  );
 
-  // Mode Lock: captured once on initial mount so changing query params mid-run never switches modes.
-  const [timingMode] = useState<"timed" | "untimed">(() => {
-    if (runType === "intro") return "untimed";
-    return searchParams.get("mode") === "untimed" ? "untimed" : "timed";
-  });
+  // Mode Lock: captured once on run launch so changing query params mid-run never switches modes.
+  const [timingMode, setTimingMode] = useState<"timed" | "untimed">(() =>
+    resolveInitialTimingMode(runType, searchParams.get("mode")),
+  );
 
-  // Anti-pause deadline timestamp: stored once on launch, never mutated or paused.
-  const [deadlineEpochMs] = useState<number | null>(() => {
-    if (timingMode !== "timed" || bank.defaultDurationSeconds === null) {
+  // Anti-pause deadline timestamp: stored once per run launch, never mutated or paused.
+  const [deadlineEpochMs, setDeadlineEpochMs] = useState<number | null>(() => {
+    const initialMode = resolveInitialTimingMode(
+      runType,
+      searchParams.get("mode"),
+    );
+    if (initialMode !== "timed" || bank.defaultDurationSeconds === null) {
       return null;
     }
     return createDeadlineEpochMs(
@@ -126,15 +142,8 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
   const [crossOutMode, setCrossOutMode] = useState(false);
   const [dismissedHints, setDismissedHints] = useState<string[]>([]);
   const [tipsSkipped, setTipsSkipped] = useState(false);
-  const [, setToolUsage] = useState<ToolUsageState>({
-    usedNavigation: false,
-    highlightsCreated: 0,
-    crossOutsUsed: 0,
-    questionsFlagged: 0,
-    calculatorOpened: false,
-    referenceSheetOpened: false,
-    gridInEntered: false,
-  });
+  const [toolUsage, setToolUsage] =
+    useState<ToolUsageStats>(INITIAL_TOOL_USAGE);
 
   const [calculatorOpen, setCalculatorOpen] = useState(false);
   const [referenceSheetOpen, setReferenceSheetOpen] = useState(false);
@@ -148,6 +157,61 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
     asset: QuestionAsset;
     triggerEl: HTMLElement | null;
   } | null>(null);
+
+  const prevRunTypeRef = useRef<RunType>(runType);
+
+  const resetRunState = useCallback(
+    (nextMode: "timed" | "untimed", durationSeconds: number | null) => {
+      const freshStart = Date.now();
+      const freshDeadline =
+        nextMode === "timed" && durationSeconds !== null
+          ? createDeadlineEpochMs(freshStart, durationSeconds)
+          : null;
+
+      submissionLockRef.current = false;
+      fiveMinAlertShownRef.current = false;
+      setStartedAtEpochMs(freshStart);
+      setTimingMode(nextMode);
+      setDeadlineEpochMs(freshDeadline);
+      setRemainingSeconds(
+        freshDeadline === null
+          ? null
+          : computeRemainingSeconds(freshDeadline, freshStart),
+      );
+      setTimerHidden(false);
+      setFiveMinAlertVisible(false);
+      setIsExpired(false);
+      setSubmissionResult(null);
+      setView("question");
+      setCurrentIndex(0);
+      setAttempts({});
+      setHighlights({});
+      setCrossOutMode(false);
+      setDirectionsOpen(false);
+      setNavigatorOpen(false);
+      setSubmitDialogOpen(false);
+      setExitDialogOpen(false);
+      setCalculatorOpen(false);
+      setReferenceSheetOpen(false);
+      setCalculatorState(INITIAL_CALCULATOR_STATE);
+      setZoomedAssetState(null);
+      setToolUsage(INITIAL_TOOL_USAGE);
+    },
+    [],
+  );
+
+  // When switching between /run/intro, /run/rw, or /run/math while mounted, reset cleanly for the new module
+  useEffect(() => {
+    if (prevRunTypeRef.current === runType) return;
+    prevRunTypeRef.current = runType;
+    const nextBank = getQuestionBank(runType);
+    const nextMode = resolveInitialTimingMode(runType, searchParams.get("mode"));
+    resetRunState(nextMode, nextBank.defaultDurationSeconds);
+  }, [runType, searchParams, resetRunState]);
+
+  const handleOneMoreRun = useCallback(() => {
+    resetRunState(timingMode, bank.defaultDurationSeconds);
+  }, [resetRunState, timingMode, bank.defaultDurationSeconds]);
 
   const isLocked = isExpired || view === "submitted";
 
@@ -682,93 +746,21 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
       />
 
       {view === "submitted" && submissionResult ? (
-        <main className="mx-auto flex w-full max-w-[1040px] flex-1 flex-col justify-center px-4 py-6 md:px-6 md:py-8">
-          <section
-            aria-labelledby="submitted-run-heading"
-            className="mx-auto w-full max-w-[720px] rounded-[8px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-5 md:p-7"
-          >
-            {submissionResult.expiredByTimer && (
-              <div
-                role="alert"
-                className="mb-5 flex items-center gap-2.5 rounded-[6px] border border-[var(--color-error-text)] bg-[var(--color-error-bg)] px-4 py-3 text-[15px] font-medium text-[var(--color-error-text)]"
-              >
-                <Clock
-                  size={20}
-                  strokeWidth={2}
-                  aria-hidden="true"
-                  className="shrink-0"
-                />
-                <span>
-                  Time expired — your module was submitted automatically.
-                </span>
-              </div>
-            )}
-
-            <div className="mb-2 inline-flex items-center gap-1.5 text-[13px] font-medium text-[var(--color-text-secondary)]">
-              <Lock size={16} strokeWidth={2} aria-hidden="true" />
-              <span>{submissionResult.moduleTitle}</span>
-            </div>
-
-            {submissionResult.runType === "intro" ? (
-              <>
-                <h2
-                  id="submitted-run-heading"
-                  className="text-[24px] font-bold leading-tight text-[var(--color-brand-navy)]"
-                >
-                  You&apos;re ready for your next run.
-                </h2>
-
-                <p className="mt-2.5 text-[15px] font-normal leading-[1.6] text-[var(--color-text-secondary)]">
-                  You completed {submissionResult.answeredCount} of{" "}
-                  {submissionResult.totalQuestions} questions in this untimed
-                  introductory orientation run (
-                  {formatSecondsMMSS(submissionResult.elapsedSeconds)} elapsed).
-                </p>
-              </>
-            ) : (
-              <>
-                <h2
-                  id="submitted-run-heading"
-                  className="text-[24px] font-bold leading-tight text-[var(--color-brand-navy)]"
-                >
-                  Module Submitted
-                </h2>
-
-                <div className="mt-4 rounded-[8px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-page)] p-4">
-                  <p className="text-[28px] font-bold leading-tight text-[var(--color-brand-navy)] [font-variant-numeric:tabular-nums]">
-                    {submissionResult.correctCount} /{" "}
-                    {submissionResult.totalQuestions}
-                    <span className="ml-2.5 text-[20px] text-[var(--color-brand-primary)]">
-                      {submissionResult.accuracyPercent}%
-                    </span>
-                  </p>
-
-                  <p className="mt-1 text-[14px] font-medium text-[var(--color-text-secondary)]">
-                    Raw practice accuracy · not an official SAT score
-                  </p>
-
-                  <p className="mt-3 text-[14px] text-[var(--color-text-primary)]">
-                    Elapsed time:{" "}
-                    <strong className="[font-variant-numeric:tabular-nums]">
-                      {formatSecondsMMSS(submissionResult.elapsedSeconds)}
-                    </strong>{" "}
-                    · Answered: <strong>{submissionResult.answeredCount}</strong>{" "}
-                    · Unanswered:{" "}
-                    <strong>{submissionResult.unansweredCount}</strong>
-                  </p>
-                </div>
-              </>
-            )}
-
-            <div className="mt-6">
-              <Link
-                to="/"
-                className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] bg-[var(--color-brand-primary)] px-5 py-2.5 text-[15px] font-medium text-white no-underline transition-colors hover:bg-[var(--color-brand-primary-hover)]"
-              >
-                Back to Home
-              </Link>
-            </div>
-          </section>
+        <main className="flex w-full flex-1 flex-col bg-[var(--color-bg-page)]">
+          {submissionResult.runType === "intro" ? (
+            <MiniRunCompleteScreen
+              result={submissionResult}
+              questions={bank.questions}
+              toolUsage={toolUsage}
+            />
+          ) : (
+            <ModuleSummaryScreen
+              result={submissionResult}
+              questions={bank.questions}
+              toolUsage={toolUsage}
+              onOneMoreRun={handleOneMoreRun}
+            />
+          )}
         </main>
       ) : view === "check-your-work" ? (
         <main className="flex w-full flex-1 flex-col bg-[var(--color-bg-page)]">

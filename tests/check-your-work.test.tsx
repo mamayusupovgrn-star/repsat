@@ -126,7 +126,7 @@ describe("Stage 7 Check Your Work & Submission Flow", () => {
     );
 
     expect(
-      screen.getByRole("heading", { level: 2, name: "Module Submitted" }),
+      screen.getByRole("heading", { level: 2, name: "PRACTICE RUN COMPLETE" }),
     ).toBeInTheDocument();
     expect(screen.getByText(/1\s*\/\s*6/)).toBeInTheDocument();
     expect(screen.getByText("16.7%")).toBeInTheDocument();
@@ -171,7 +171,7 @@ describe("Stage 7 Check Your Work & Submission Flow", () => {
       }),
     ).toBeInTheDocument();
     expect(screen.queryByText(/%/)).toBeNull();
-    expect(screen.queryByText(/Module Submitted/)).toBeNull();
+    expect(screen.queryByText(/PRACTICE RUN COMPLETE/)).toBeNull();
     expect(
       screen.queryByText("Raw practice accuracy · not an official SAT score"),
     ).toBeNull();
@@ -228,7 +228,7 @@ describe("Stage 7 Check Your Work & Submission Flow", () => {
       "Time expired — your module was submitted automatically.",
     );
     expect(
-      screen.getByRole("heading", { level: 2, name: "Module Submitted" }),
+      screen.getByRole("heading", { level: 2, name: "PRACTICE RUN COMPLETE" }),
     ).toBeInTheDocument();
   });
 });
