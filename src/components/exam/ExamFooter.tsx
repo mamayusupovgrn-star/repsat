@@ -1,23 +1,41 @@
-import { ChevronLeft, ChevronRight, Flag } from "lucide-react";
+import { useRef } from "react";
+import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Flag } from "lucide-react";
 import { FEEDBACK_FORM_URL } from "../../config/site";
+import {
+  QuestionNavigator,
+  type QuestionNavigatorItem,
+} from "./QuestionNavigator";
 
 export interface ExamFooterProps {
   currentIndex: number;
   totalQuestions: number;
   isLocked: boolean;
+  navigatorOpen: boolean;
+  navigatorItems: QuestionNavigatorItem[];
+  onToggleNavigator: () => void;
+  onCloseNavigator: () => void;
+  onSelectQuestion: (index: number) => void;
+  onGoToCheckYourWork: () => void;
   onBack: () => void;
   onNext: () => void;
-  onQuestionButtonClick?: () => void;
 }
+
+const NAVIGATOR_POPOVER_ID = "question-navigator-popover";
 
 export function ExamFooter({
   currentIndex,
   totalQuestions,
   isLocked,
+  navigatorOpen,
+  navigatorItems,
+  onToggleNavigator,
+  onCloseNavigator,
+  onSelectQuestion,
+  onGoToCheckYourWork,
   onBack,
   onNext,
-  onQuestionButtonClick,
 }: ExamFooterProps) {
+  const triggerRef = useRef<HTMLButtonElement>(null);
   const currentNumber = currentIndex + 1;
   const isFirst = currentIndex === 0;
   const isLast = currentIndex >= totalQuestions - 1;
@@ -43,18 +61,38 @@ export function ExamFooter({
           </a>
         </div>
 
-        {/* Center: Question X of N placeholder button */}
-        <div className="md:justify-self-center">
+        {/* Center: Question X of N + QuestionNavigator Popover */}
+        <div className="relative md:justify-self-center">
           <button
+            ref={triggerRef}
             type="button"
             aria-label={`Question ${currentNumber} of ${totalQuestions}`}
-            title="Question navigator (available in Stage 5)"
+            aria-expanded={navigatorOpen}
+            aria-controls={NAVIGATOR_POPOVER_ID}
             disabled={isLocked}
-            onClick={onQuestionButtonClick}
-            className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-[6px] border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] px-3.5 py-2 text-[14px] font-medium text-[var(--color-brand-navy)] transition-colors hover:bg-[var(--color-brand-soft)] disabled:cursor-not-allowed disabled:opacity-50 md:min-h-[40px]"
+            onClick={onToggleNavigator}
+            className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-[6px] border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] px-3.5 py-2 text-[14px] font-medium text-[var(--color-brand-navy)] transition-colors hover:bg-[var(--color-brand-soft)] disabled:cursor-not-allowed disabled:opacity-50 md:min-h-[40px]"
           >
-            Question {currentNumber} of {totalQuestions}
+            <span>
+              Question {currentNumber} of {totalQuestions}
+            </span>
+            {navigatorOpen ? (
+              <ChevronDown size={16} strokeWidth={2} aria-hidden="true" />
+            ) : (
+              <ChevronUp size={16} strokeWidth={2} aria-hidden="true" />
+            )}
           </button>
+
+          <QuestionNavigator
+            id={NAVIGATOR_POPOVER_ID}
+            isOpen={navigatorOpen && !isLocked}
+            currentIndex={currentIndex}
+            items={navigatorItems}
+            onSelectQuestion={onSelectQuestion}
+            onGoToCheckYourWork={onGoToCheckYourWork}
+            onClose={onCloseNavigator}
+            triggerRef={triggerRef}
+          />
         </div>
 
         {/* Right: Back + Next / Check Your Work */}

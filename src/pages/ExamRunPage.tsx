@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { Link, useNavigate, useSearchParams } from "react-router";
 import { Clock } from "lucide-react";
 import type { RunType } from "../data/schemas/question-schema";
@@ -9,6 +9,13 @@ import {
   createDeadlineEpochMs,
   FIVE_MINUTE_WARNING_SECONDS,
 } from "../engine/timer-engine";
+import {
+  addOrReplaceHighlight,
+  deleteHighlight,
+  type HighlightColor,
+  type HighlightRecord,
+  updateHighlight,
+} from "../engine/highlight-engine";
 import { ExamHeader } from "../components/exam/ExamHeader";
 import { ExamFooter } from "../components/exam/ExamFooter";
 import { ConfirmDialog } from "../components/exam/ConfirmDialog";
@@ -19,6 +26,27 @@ import { QuestionPane } from "../components/exam/QuestionPane";
 export interface ExamRunPageProps {
   runType: RunType;
 }
+
+interface QuestionAttemptState {
+  answer: string | null;
+  flagged: boolean;
+  crossedOutChoices: Array<"A" | "B" | "C" | "D">;
+  crossOutUndoStack: Array<Array<"A" | "B" | "C" | "D">>;
+}
+
+interface ToolUsageState {
+  usedNavigation: boolean;
+  highlightsCreated: number;
+  crossOutsUsed: number;
+  questionsFlagged: number;
+}
+
+const DEFAULT_ATTEMPT: QuestionAttemptState = {
+  answer: null,
+  flagged: false,
+  crossedOutChoices: [],
+  crossOutUndoStack: [],
+};
 
 export function ExamRunPage({ runType }: ExamRunPageProps) {
   const navigate = useNavigate();
@@ -53,8 +81,25 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
 
   const [directionsOpen, setDirectionsOpen] = useState(false);
   const [exitDialogOpen, setExitDialogOpen] = useState(false);
+  const [navigatorOpen, setNavigatorOpen] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [answers, setAnswers] = useState<Record<string, string | null>>({});
+
+  const [attempts, setAttempts] = useState<
+    Record<string, QuestionAttemptState>
+  >({});
+  const [highlights, setHighlights] = useState<
+    Record<string, HighlightRecord[]>
+  >({});
+  const [crossOutMode, setCrossOutMode] = useState(false);
+  const [dismissedHints, setDismissedHints] = useState<string[]>([]);
+  const [tipsSkipped, setTipsSkipped] = useState(false);
+  const [, setToolUsage] = useState<ToolUsageState>({
+    usedNavigation: false,
+    highlightsCreated: 0,
+    crossOutsUsed: 0,
+    questionsFlagged: 0,
+  });
+
   const [placeholderNotice, setPlaceholderNotice] = useState<string | null>(
     null,
   );
@@ -74,6 +119,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
         setFiveMinAlertVisible(false);
         setDirectionsOpen(false);
         setExitDialogOpen(false);
+        setNavigatorOpen(false);
         return true;
       }
 
@@ -140,6 +186,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
   }, []);
 
   const handleRequestExit = useCallback(() => {
+    setNavigatorOpen(false);
     setExitDialogOpen(true);
   }, []);
 
@@ -155,31 +202,236 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
   const handleBack = useCallback(() => {
     if (isExpired) return;
     setPlaceholderNotice(null);
+    setNavigatorOpen(false);
     setCurrentIndex((prev) => Math.max(0, prev - 1));
+    setToolUsage((u) => (u.usedNavigation ? u : { ...u, usedNavigation: true }));
+  }, [isExpired]);
+
+  const handleGoToCheckYourWork = useCallback(() => {
+    if (isExpired) return;
+    setPlaceholderNotice("Check Your Work screen will be wired in Stage 7.");
   }, [isExpired]);
 
   const handleNext = useCallback(() => {
     if (isExpired) return;
+    setNavigatorOpen(false);
     if (currentIndex < totalQuestions - 1) {
       setPlaceholderNotice(null);
       setCurrentIndex((prev) => Math.min(totalQuestions - 1, prev + 1));
-    } else {
-      setPlaceholderNotice(
-        "Check Your Work screen will be wired in Stage 7.",
+      setToolUsage((u) =>
+        u.usedNavigation ? u : { ...u, usedNavigation: true },
       );
+    } else {
+      handleGoToCheckYourWork();
     }
-  }, [isExpired, currentIndex, totalQuestions]);
+  }, [isExpired, currentIndex, totalQuestions, handleGoToCheckYourWork]);
 
-  const handleQuestionButtonClick = useCallback(() => {
+  const handleToggleNavigator = useCallback(() => {
     if (isExpired) return;
-    setPlaceholderNotice((prev) =>
-      prev === "Question navigator grid will be wired in Stage 5."
-        ? null
-        : "Question navigator grid will be wired in Stage 5.",
-    );
+    setNavigatorOpen((prev) => !prev);
   }, [isExpired]);
 
+  const handleCloseNavigator = useCallback(() => {
+    setNavigatorOpen(false);
+  }, []);
+
+  const handleSelectQuestion = useCallback(
+    (index: number) => {
+      if (isExpired) return;
+      const clamped = Math.max(0, Math.min(totalQuestions - 1, index));
+      setPlaceholderNotice(null);
+      setCurrentIndex(clamped);
+      setToolUsage((u) =>
+        u.usedNavigation ? u : { ...u, usedNavigation: true },
+      );
+    },
+    [isExpired, totalQuestions],
+  );
+
   const currentQuestion = bank.questions[currentIndex];
+  const currentQuestionId = currentQuestion.id;
+  const currentAttempt = attempts[currentQuestionId] ?? DEFAULT_ATTEMPT;
+  const currentHighlights = highlights[currentQuestionId] ?? [];
+
+  const handleAnswerChange = useCallback(
+    (value: string | null) => {
+      if (isExpired) return;
+      setAttempts((prev) => {
+        const existing = prev[currentQuestionId] ?? DEFAULT_ATTEMPT;
+        if (value && existing.crossedOutChoices.includes(value as "A" | "B" | "C" | "D")) {
+          return prev;
+        }
+        return {
+          ...prev,
+          [currentQuestionId]: {
+            ...existing,
+            answer: value,
+          },
+        };
+      });
+    },
+    [isExpired, currentQuestionId],
+  );
+
+  const handleToggleFlag = useCallback(() => {
+    if (isExpired) return;
+    setAttempts((prev) => {
+      const existing = prev[currentQuestionId] ?? DEFAULT_ATTEMPT;
+      const nextFlagged = !existing.flagged;
+      if (nextFlagged) {
+        setToolUsage((u) => ({
+          ...u,
+          questionsFlagged: u.questionsFlagged + 1,
+        }));
+      }
+      return {
+        ...prev,
+        [currentQuestionId]: {
+          ...existing,
+          flagged: nextFlagged,
+        },
+      };
+    });
+  }, [isExpired, currentQuestionId]);
+
+  const handleToggleCrossOutMode = useCallback(() => {
+    if (isExpired) return;
+    setCrossOutMode((prev) => !prev);
+  }, [isExpired]);
+
+  const handleToggleCrossOutChoice = useCallback(
+    (choiceId: "A" | "B" | "C" | "D") => {
+      if (isExpired) return;
+      setAttempts((prev) => {
+        const existing = prev[currentQuestionId] ?? DEFAULT_ATTEMPT;
+        const undoSnapshot = [...existing.crossedOutChoices];
+        const isAlreadyCrossed = existing.crossedOutChoices.includes(choiceId);
+
+        const nextCrossedOut = isAlreadyCrossed
+          ? existing.crossedOutChoices.filter((id) => id !== choiceId)
+          : [...existing.crossedOutChoices, choiceId];
+
+        const nextAnswer =
+          !isAlreadyCrossed && existing.answer === choiceId
+            ? null
+            : existing.answer;
+
+        if (!isAlreadyCrossed) {
+          setToolUsage((u) => ({
+            ...u,
+            crossOutsUsed: u.crossOutsUsed + 1,
+          }));
+        }
+
+        return {
+          ...prev,
+          [currentQuestionId]: {
+            ...existing,
+            answer: nextAnswer,
+            crossedOutChoices: nextCrossedOut,
+            crossOutUndoStack: [...existing.crossOutUndoStack, undoSnapshot],
+          },
+        };
+      });
+    },
+    [isExpired, currentQuestionId],
+  );
+
+  const handleUndoCrossOut = useCallback(() => {
+    if (isExpired) return;
+    setAttempts((prev) => {
+      const existing = prev[currentQuestionId] ?? DEFAULT_ATTEMPT;
+      if (existing.crossOutUndoStack.length === 0) {
+        return prev;
+      }
+      const nextStack = existing.crossOutUndoStack.slice(0, -1);
+      const restored =
+        existing.crossOutUndoStack[existing.crossOutUndoStack.length - 1];
+      return {
+        ...prev,
+        [currentQuestionId]: {
+          ...existing,
+          crossedOutChoices: restored,
+          crossOutUndoStack: nextStack,
+        },
+      };
+    });
+  }, [isExpired, currentQuestionId]);
+
+  const handleAddHighlight = useCallback(
+    (incoming: Omit<HighlightRecord, "id"> & { id?: string }) => {
+      if (isExpired || currentQuestion.section !== "rw") return;
+      setHighlights((prev) => ({
+        ...prev,
+        [currentQuestionId]: addOrReplaceHighlight(
+          prev[currentQuestionId] ?? [],
+          incoming,
+        ),
+      }));
+      setToolUsage((u) => ({
+        ...u,
+        highlightsCreated: u.highlightsCreated + 1,
+      }));
+    },
+    [isExpired, currentQuestion.section, currentQuestionId],
+  );
+
+  const handleUpdateHighlight = useCallback(
+    (id: string, patch: { color?: HighlightColor; note?: string }) => {
+      if (isExpired || currentQuestion.section !== "rw") return;
+      setHighlights((prev) => ({
+        ...prev,
+        [currentQuestionId]: updateHighlight(
+          prev[currentQuestionId] ?? [],
+          id,
+          patch,
+        ),
+      }));
+    },
+    [isExpired, currentQuestion.section, currentQuestionId],
+  );
+
+  const handleDeleteHighlight = useCallback(
+    (id: string) => {
+      if (isExpired || currentQuestion.section !== "rw") return;
+      setHighlights((prev) => ({
+        ...prev,
+        [currentQuestionId]: deleteHighlight(
+          prev[currentQuestionId] ?? [],
+          id,
+        ),
+      }));
+    },
+    [isExpired, currentQuestion.section, currentQuestionId],
+  );
+
+  const handleDismissHint = useCallback((questionId: string) => {
+    setDismissedHints((prev) =>
+      prev.includes(questionId) ? prev : [...prev, questionId],
+    );
+  }, []);
+
+  const handleSkipTips = useCallback(() => {
+    setTipsSkipped(true);
+  }, []);
+
+  const navigatorItems = useMemo(
+    () =>
+      bank.questions.map((q, idx) => {
+        const att = attempts[q.id];
+        const rawAns = att?.answer;
+        const answered =
+          rawAns !== null && rawAns !== undefined && rawAns.trim() !== "";
+        return {
+          id: q.id,
+          number: idx + 1,
+          answered,
+          flagged: att?.flagged ?? false,
+        };
+      }),
+    [bank.questions, attempts],
+  );
+
   const currentQuestionNumber = currentIndex + 1;
   const showMathTools =
     runType === "math" || currentQuestion.section === "math";
@@ -188,18 +440,6 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
   const isSplitLayout =
     currentQuestion.section === "rw" ||
     (currentQuestion.section === "math" && hasAssets);
-
-  const handleAnswerChange = useCallback(
-    (value: string | null) => {
-      if (isExpired) return;
-      const qId = bank.questions[currentIndex].id;
-      setAnswers((prev) => ({
-        ...prev,
-        [qId]: value,
-      }));
-    },
-    [isExpired, bank.questions, currentIndex],
-  );
 
   const exitDialogBody =
     timingMode === "timed"
@@ -224,6 +464,29 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
       </Link>
     </div>
   ) : null;
+
+  const questionPaneElement = (
+    <QuestionPane
+      runType={runType}
+      question={currentQuestion}
+      questionNumber={currentQuestionNumber}
+      answer={currentAttempt.answer}
+      disabled={isExpired}
+      flagged={currentAttempt.flagged}
+      crossOutMode={crossOutMode}
+      crossedOutChoices={currentAttempt.crossedOutChoices}
+      canUndoCrossOut={currentAttempt.crossOutUndoStack.length > 0}
+      dismissedHints={dismissedHints}
+      tipsSkipped={tipsSkipped}
+      onAnswerChange={handleAnswerChange}
+      onToggleFlag={handleToggleFlag}
+      onToggleCrossOutMode={handleToggleCrossOutMode}
+      onToggleCrossOutChoice={handleToggleCrossOutChoice}
+      onUndoCrossOut={handleUndoCrossOut}
+      onDismissHint={handleDismissHint}
+      onSkipTips={handleSkipTips}
+    />
+  );
 
   return (
     <div className="flex min-h-screen flex-col bg-[var(--color-bg-page)]">
@@ -265,19 +528,18 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
             rightLabel="Question"
             left={
               <PassagePane
+                questionId={currentQuestionId}
                 passage={currentQuestion.passage}
                 assets={currentQuestion.assets}
-              />
-            }
-            right={
-              <QuestionPane
-                question={currentQuestion}
-                questionNumber={currentQuestionNumber}
-                answer={answers[currentQuestion.id] ?? null}
+                enableHighlights={currentQuestion.section === "rw"}
+                highlights={currentHighlights}
                 disabled={isExpired}
-                onAnswerChange={handleAnswerChange}
+                onAddHighlight={handleAddHighlight}
+                onUpdateHighlight={handleUpdateHighlight}
+                onDeleteHighlight={handleDeleteHighlight}
               />
             }
+            right={questionPaneElement}
           />
         </main>
       ) : (
@@ -288,13 +550,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
             aria-label="Math question workspace"
             className="mx-auto w-full max-w-[760px] rounded-[8px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-4 md:p-6"
           >
-            <QuestionPane
-              question={currentQuestion}
-              questionNumber={currentQuestionNumber}
-              answer={answers[currentQuestion.id] ?? null}
-              disabled={isExpired}
-              onAnswerChange={handleAnswerChange}
-            />
+            {questionPaneElement}
 
             {placeholderNotice && !isExpired && (
               <p className="mt-4 rounded-[6px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-page)] px-3.5 py-2.5 text-[14px] font-medium text-[var(--color-brand-navy)]">
@@ -309,9 +565,14 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
         currentIndex={currentIndex}
         totalQuestions={totalQuestions}
         isLocked={isExpired}
+        navigatorOpen={navigatorOpen}
+        navigatorItems={navigatorItems}
+        onToggleNavigator={handleToggleNavigator}
+        onCloseNavigator={handleCloseNavigator}
+        onSelectQuestion={handleSelectQuestion}
+        onGoToCheckYourWork={handleGoToCheckYourWork}
         onBack={handleBack}
         onNext={handleNext}
-        onQuestionButtonClick={handleQuestionButtonClick}
       />
 
       <ConfirmDialog
