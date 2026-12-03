@@ -139,51 +139,51 @@ export function ModuleSummaryScreen({
       {/* 1. Score Hero Card */}
       <section
         aria-labelledby="summary-eyebrow-heading"
-        className="rounded-[8px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-5 md:p-6"
+        className="rounded-[16px] lg-glass lg-reveal lg-stagger-0 p-5 md:p-6"
       >
         <div className="flex flex-wrap items-center justify-between gap-2">
           <h2
             id="summary-eyebrow-heading"
-            className="text-[12px] font-bold tracking-[0.08em] uppercase text-[var(--color-brand-primary)]"
+            className="text-[12px] font-bold tracking-[0.08em] uppercase text-[#2563EB]"
           >
             PRACTICE RUN COMPLETE
           </h2>
 
-          <span className="inline-flex items-center rounded-full border border-[var(--color-border-subtle)] bg-[var(--color-bg-page)] px-3 py-1 text-[12px] font-medium text-[var(--color-brand-navy)]">
+          <span className="inline-flex items-center rounded-full border border-[rgba(15,23,42,0.08)] bg-white/80 px-3 py-1 text-[12px] font-medium text-[#0F172A]">
             {result.moduleTitle} ·{" "}
             {result.timingMode === "timed" ? "Timed Mode" : "Untimed Mode"}
           </span>
         </div>
 
         <div className="mt-3 flex flex-wrap items-baseline gap-3">
-          <p className="text-[32px] font-bold leading-none text-[var(--color-brand-navy)] [font-variant-numeric:tabular-nums] md:text-[40px]">
+          <p className="text-[32px] font-bold leading-none text-[#0F172A] [font-variant-numeric:tabular-nums] md:text-[40px]">
             {result.correctCount} / {result.totalQuestions}
           </p>
-          <p className="text-[22px] font-bold leading-none text-[var(--color-brand-primary)] [font-variant-numeric:tabular-nums]">
+          <p className="text-[22px] font-bold leading-none text-[#2563EB] [font-variant-numeric:tabular-nums]">
             {result.accuracyPercent}%
           </p>
         </div>
 
-        <p className="mt-2 text-[14px] font-normal text-[var(--color-text-secondary)]">
+        <p className="mt-2 text-[14px] font-normal text-[#475569]">
           Raw practice accuracy · not an official SAT score
         </p>
 
         {/* Pacing 2-Column Strip */}
         <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
-          <div className="rounded-[6px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-page)] px-4 py-3.5">
-            <p className="text-[13px] font-medium text-[var(--color-text-secondary)]">
+          <div className="rounded-[12px] border border-[rgba(15,23,42,0.08)] bg-white/80 px-4 py-3.5">
+            <p className="text-[13px] font-medium text-[#475569]">
               Time spent
             </p>
-            <p className="mt-1 text-[18px] font-bold text-[var(--color-brand-navy)] [font-variant-numeric:tabular-nums]">
+            <p className="mt-1 text-[18px] font-bold text-[#0F172A] [font-variant-numeric:tabular-nums]">
               {formatDurationReadable(result.elapsedSeconds)}
             </p>
           </div>
 
-          <div className="rounded-[6px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-page)] px-4 py-3.5">
-            <p className="text-[13px] font-medium text-[var(--color-text-secondary)]">
+          <div className="rounded-[12px] border border-[rgba(15,23,42,0.08)] bg-white/80 px-4 py-3.5">
+            <p className="text-[13px] font-medium text-[#475569]">
               Average per question
             </p>
-            <p className="mt-1 text-[18px] font-bold text-[var(--color-brand-navy)] [font-variant-numeric:tabular-nums]">
+            <p className="mt-1 text-[18px] font-bold text-[#0F172A] [font-variant-numeric:tabular-nums]">
               {formatDurationReadable(result.averageSecondsPerQuestion)}
             </p>
           </div>
@@ -193,12 +193,12 @@ export function ModuleSummaryScreen({
       {/* 2. Tools Used Card (Secondary, Non-Scored) */}
       <section
         aria-labelledby="tools-used-heading"
-        className="rounded-[8px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-5 md:p-6"
+        className="rounded-[16px] lg-glass lg-reveal lg-stagger-1 p-5 md:p-6"
       >
-        <div className="rounded-[6px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-page)] px-4 py-3.5">
+        <div className="rounded-[12px] border border-[rgba(15,23,42,0.08)] bg-white/75 px-4 py-3.5">
           <h3
             id="tools-used-heading"
-            className="text-[14px] font-bold text-[var(--color-brand-navy)]"
+            className="text-[14px] font-bold text-[#0F172A]"
           >
             Tools used
           </h3>
@@ -241,11 +241,11 @@ export function ModuleSummaryScreen({
       {/* 3. Question Review Card */}
       <section
         aria-labelledby="question-review-heading"
-        className="rounded-[8px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-5 md:p-6"
+        className="rounded-[16px] lg-glass lg-reveal lg-stagger-2 p-5 md:p-6"
       >
         <h3
           id="question-review-heading"
-          className="text-[18px] font-bold text-[var(--color-brand-navy)]"
+          className="text-[18px] font-bold text-[#0F172A]"
         >
           Question review
         </h3>
@@ -264,10 +264,8 @@ export function ModuleSummaryScreen({
                 aria-label={`${tab.label} (${tab.count})`}
                 aria-pressed={isActive}
                 onClick={() => setFilter(tab.id)}
-                className={`inline-flex min-h-[36px] cursor-pointer items-center gap-1 rounded-[6px] px-3.5 py-1.5 text-[14px] transition-colors ${
-                  isActive
-                    ? "border-2 border-[var(--color-brand-primary)] bg-[var(--color-brand-soft)] font-bold text-[var(--color-brand-navy)]"
-                    : "border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] font-medium text-[var(--color-text-primary)] hover:bg-[var(--color-brand-soft)]"
+                className={`inline-flex min-h-[36px] cursor-pointer items-center gap-1 rounded-full px-3.5 py-1.5 text-[14px] ${
+                  isActive ? "lg-btn-active font-bold" : "lg-btn-secondary font-medium"
                 }`}
               >
                 <span>{tab.label}</span>{" "}
@@ -278,7 +276,7 @@ export function ModuleSummaryScreen({
         </div>
 
         {filteredResults.length === 0 ? (
-          <p className="rounded-[6px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-page)] px-4 py-4 text-[14px] text-[var(--color-text-secondary)]">
+          <p className="rounded-[12px] border border-[rgba(15,23,42,0.08)] bg-white/75 px-4 py-4 text-[14px] text-[#475569]">
             No questions match this filter.
           </p>
         ) : (
@@ -288,26 +286,26 @@ export function ModuleSummaryScreen({
               return (
                 <div
                   key={item.questionId}
-                  className="flex flex-wrap items-center justify-between gap-3 rounded-[6px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] px-4 py-3 transition-colors hover:border-[var(--color-brand-primary)]"
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-[12px] border border-[rgba(15,23,42,0.08)] bg-white/85 px-4 py-3 transition-colors hover:border-[#93C5FD]"
                 >
                   <div className="min-w-0 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-[15px] font-bold text-[var(--color-brand-navy)]">
+                      <span className="text-[15px] font-bold text-[#0F172A]">
                         Question {item.questionNumber}
                       </span>
-                      <span className="text-[13px] font-normal text-[var(--color-text-secondary)]">
+                      <span className="text-[13px] font-normal text-[#475569]">
                         {item.domain}
                       </span>
                     </div>
 
-                    <p className="text-[13px] text-[var(--color-text-secondary)]">
+                    <p className="text-[13px] text-[#475569]">
                       <span>Your answer: </span>
-                      <strong className="text-[var(--color-text-primary)]">
+                      <strong className="text-[#0F172A]">
                         {item.submittedAnswer ?? "No answer submitted"}
                       </strong>
                       <span className="mx-1.5">·</span>
                       <span>Correct answer: </span>
-                      <strong className="text-[var(--color-text-primary)]">
+                      <strong className="text-[#0F172A]">
                         <MathText text={item.correctAnswerDisplay} />
                       </strong>
                     </p>
@@ -330,7 +328,7 @@ export function ModuleSummaryScreen({
                         triggerElRef.current = event.currentTarget;
                         setActiveReviewIndex(questionIndex);
                       }}
-                      className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[6px] border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] px-3 py-1.5 text-[13px] font-medium text-[var(--color-brand-navy)] transition-colors hover:bg-[var(--color-brand-soft)]"
+                      className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[12px] lg-btn-secondary px-3 py-1.5 text-[13px] font-medium"
                     >
                       <BookOpen
                         size={14}
@@ -348,11 +346,11 @@ export function ModuleSummaryScreen({
       </section>
 
       {/* 4. Action Row */}
-      <div className="flex flex-wrap items-center gap-3">
+      <div className="flex flex-wrap items-center gap-3 lg-reveal lg-stagger-3">
         <button
           type="button"
           onClick={onOneMoreRun}
-          className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[6px] bg-[var(--color-brand-primary)] px-5 py-2.5 text-[15px] font-medium text-white transition-colors hover:bg-[var(--color-brand-primary-hover)]"
+          className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[12px] lg-btn-primary px-5 py-2.5 text-[15px] font-medium"
         >
           <RotateCcw size={16} strokeWidth={2} aria-hidden="true" />
           <span>One More Run →</span>
@@ -362,7 +360,7 @@ export function ModuleSummaryScreen({
           <button
             type="button"
             onClick={onSwitchModule}
-            className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[6px] border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] px-[18px] py-2.5 text-[15px] font-medium text-[var(--color-brand-navy)] transition-colors hover:bg-[var(--color-brand-soft)]"
+            className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[12px] lg-btn-secondary px-[18px] py-2.5 text-[15px] font-medium"
           >
             <span>{otherModuleLabel}</span>
             <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
@@ -370,7 +368,7 @@ export function ModuleSummaryScreen({
         ) : (
           <Link
             to={otherModulePath}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-[6px] border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] px-[18px] py-2.5 text-[15px] font-medium text-[var(--color-brand-navy)] no-underline transition-colors hover:bg-[var(--color-brand-soft)]"
+            className="inline-flex min-h-[44px] items-center gap-2 rounded-[12px] lg-btn-secondary px-[18px] py-2.5 text-[15px] font-medium no-underline"
           >
             <span>{otherModuleLabel}</span>
             <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
@@ -379,7 +377,7 @@ export function ModuleSummaryScreen({
 
         <Link
           to="/"
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-[6px] border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] px-[18px] py-2.5 text-[15px] font-medium text-[var(--color-brand-navy)] no-underline transition-colors hover:bg-[var(--color-brand-soft)]"
+          className="inline-flex min-h-[44px] items-center gap-2 rounded-[12px] lg-btn-secondary px-[18px] py-2.5 text-[15px] font-medium no-underline"
         >
           <Home size={16} strokeWidth={2} aria-hidden="true" />
           <span>Back to Home</span>

@@ -84,14 +84,13 @@ export function QuestionNavigator({
       style={{
         width: 360,
         maxWidth: "calc(100vw - 24px)",
-        boxShadow: "0 10px 30px rgba(27, 34, 100, 0.16)",
       }}
-      className="fixed bottom-[72px] left-1/2 z-40 -translate-x-1/2 rounded-[8px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-5"
+      className="fixed bottom-[72px] left-1/2 z-40 rounded-[16px] lg-glass-floating lg-enter-popover p-5"
     >
       <div className="flex items-center justify-between gap-2">
         <h2
           id={headingId}
-          className="text-[16px] font-bold text-[var(--color-brand-navy)]"
+          className="text-[16px] font-bold text-[#0F172A]"
         >
           Question Navigator
         </h2>
@@ -103,14 +102,14 @@ export function QuestionNavigator({
             onClose();
             triggerRef.current?.focus();
           }}
-          className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[6px] text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-brand-soft)] hover:text-[var(--color-brand-navy)]"
+          className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[10px] text-[#475569] transition-colors hover:bg-[#EFF6FF] hover:text-[#0F172A]"
         >
           <X size={18} strokeWidth={2} aria-hidden="true" />
         </button>
       </div>
 
       {/* Legend (non-color redundancy) */}
-      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 border-b border-[var(--color-border-subtle)] pb-3 text-[12px] font-medium text-[var(--color-text-secondary)]">
+      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 border-b border-[rgba(15,23,42,0.08)] pb-3 text-[12px] font-medium text-[#475569]">
         <span className="inline-flex items-center gap-1">
           <MapPin
             size={14}
@@ -173,14 +172,14 @@ export function QuestionNavigator({
               style={
                 isCurrent
                   ? {
-                      boxShadow: "0 0 0 2px #FFFFFF, 0 0 0 4px #1B2264",
+                      boxShadow: "0 0 0 2px #FFFFFF, 0 0 0 4px #2563EB",
                     }
                   : undefined
               }
-              className={`relative flex h-[44px] w-[44px] cursor-pointer items-center justify-center rounded-[6px] text-[14px] font-bold transition-colors ${
+              className={`relative flex h-[44px] w-[44px] cursor-pointer items-center justify-center rounded-[12px] text-[14px] font-bold ${
                 item.answered
-                  ? "border border-[var(--color-brand-primary)] bg-[var(--color-brand-primary)] text-white hover:bg-[var(--color-brand-primary-hover)]"
-                  : "border border-dashed border-[var(--color-border-control)] bg-[var(--color-bg-surface)] text-[var(--color-text-primary)] hover:bg-[var(--color-brand-soft)]"
+                  ? "lg-btn-primary"
+                  : "lg-btn-secondary border-dashed"
               }`}
             >
               <span>{item.number}</span>
@@ -207,14 +206,14 @@ export function QuestionNavigator({
         })}
       </div>
 
-      <div className="mt-4 border-t border-[var(--color-border-subtle)] pt-3">
+      <div className="mt-4 border-t border-[rgba(15,23,42,0.08)] pt-3">
         <button
           type="button"
           onClick={() => {
             onGoToCheckYourWork();
             onClose();
           }}
-          className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-[6px] bg-[var(--color-brand-primary)] px-4 py-2 text-[14px] font-medium text-white transition-colors hover:bg-[var(--color-brand-primary-hover)]"
+          className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-[12px] lg-btn-primary px-4 py-2 text-[14px] font-medium"
         >
           Go to Check Your Work
         </button>

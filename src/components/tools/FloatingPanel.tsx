@@ -205,12 +205,12 @@ export function FloatingPanel({
       aria-label={title}
       onPointerDown={() => onBringToFront?.()}
       style={desktopStyle}
-      className="fixed bottom-0 left-0 right-0 flex max-h-[75vh] flex-col overflow-hidden rounded-t-[12px] border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] shadow-[0_12px_32px_rgba(27,34,100,0.18)] md:right-auto md:bottom-auto md:max-h-none md:rounded-[8px]"
+      className="fixed bottom-0 left-0 right-0 flex max-h-[75vh] flex-col overflow-hidden rounded-t-[16px] lg-glass-floating lg-enter-modal md:right-auto md:bottom-auto md:max-h-none md:rounded-[16px]"
     >
       {/* Draggable header bar */}
       <div
         onPointerDown={handleHeaderPointerDown}
-        className={`flex select-none items-center justify-between gap-2 bg-[var(--color-brand-navy)] px-3.5 py-2.5 text-white ${
+        className={`flex select-none items-center justify-between gap-2 border-b border-[rgba(15,23,42,0.08)] bg-[linear-gradient(180deg,#1E293B_0%,#0F172A_100%)] px-3.5 py-2.5 text-white ${
           isDesktop
             ? dragging
               ? "cursor-grabbing"

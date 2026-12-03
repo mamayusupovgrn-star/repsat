@@ -103,14 +103,13 @@ export function HighlightPopover({
         left: clampedLeft,
         width: 280,
         maxWidth: "calc(100vw - 32px)",
-        boxShadow: "0 8px 24px rgba(27, 34, 100, 0.14)",
       }}
-      className="z-40 rounded-[8px] border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] p-3"
+      className="z-40 rounded-[16px] lg-glass-floating lg-enter-modal p-3.5"
     >
       <div className="flex items-center justify-between gap-2">
         <h3
           id={headingId}
-          className="text-[14px] font-bold text-[var(--color-brand-navy)]"
+          className="text-[14px] font-bold text-[#0F172A]"
         >
           {mode === "create" ? "Highlight & Note" : "Edit Highlight"}
         </h3>
@@ -118,7 +117,7 @@ export function HighlightPopover({
           type="button"
           aria-label="Cancel"
           onClick={onCancel}
-          className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[6px] text-[var(--color-text-secondary)] transition-colors hover:bg-[var(--color-brand-soft)] hover:text-[var(--color-brand-navy)]"
+          className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[8px] text-[#475569] transition-colors hover:bg-[#EFF6FF] hover:text-[#0F172A]"
         >
           <X size={16} strokeWidth={2} aria-hidden="true" />
         </button>
@@ -167,7 +166,7 @@ export function HighlightPopover({
           value={note}
           placeholder="Add a short note (optional)"
           onChange={(e) => setNote(e.target.value)}
-          className="w-full rounded-[6px] border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] px-2.5 py-2 text-[14px] font-normal text-[var(--color-text-primary)] placeholder:text-[var(--color-text-secondary)]"
+          className="w-full lg-input-well px-2.5 py-2 text-[14px] font-normal text-[#0F172A] placeholder:text-[#475569]"
         />
       </div>
 
@@ -177,7 +176,7 @@ export function HighlightPopover({
           <button
             type="button"
             onClick={onDelete}
-            className="inline-flex min-h-[36px] cursor-pointer items-center gap-1 rounded-[6px] border border-[var(--color-error-text)] bg-[var(--color-error-bg)] px-2.5 py-1.5 text-[13px] font-medium text-[var(--color-error-text)] transition-opacity hover:opacity-90"
+            className="inline-flex min-h-[36px] cursor-pointer items-center gap-1 rounded-[10px] border border-[var(--color-error-text)] bg-[var(--color-error-bg)] px-2.5 py-1.5 text-[13px] font-medium text-[var(--color-error-text)] transition-opacity hover:opacity-90"
           >
             <Trash2 size={14} strokeWidth={2} aria-hidden="true" />
             <span>Delete highlight</span>
@@ -190,14 +189,14 @@ export function HighlightPopover({
           <button
             type="button"
             onClick={onCancel}
-            className="inline-flex min-h-[36px] cursor-pointer items-center justify-center rounded-[6px] border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] px-3 py-1.5 text-[13px] font-medium text-[var(--color-brand-navy)] transition-colors hover:bg-[var(--color-brand-soft)]"
+            className="inline-flex min-h-[36px] cursor-pointer items-center justify-center rounded-[10px] lg-btn-secondary px-3 py-1.5 text-[13px] font-medium"
           >
             Cancel
           </button>
           <button
             type="button"
             onClick={() => onSave(color, note.trim().slice(0, 240))}
-            className="inline-flex min-h-[36px] cursor-pointer items-center justify-center rounded-[6px] bg-[var(--color-brand-primary)] px-3 py-1.5 text-[13px] font-medium text-white transition-colors hover:bg-[var(--color-brand-primary-hover)]"
+            className="inline-flex min-h-[36px] cursor-pointer items-center justify-center rounded-[10px] lg-btn-primary px-3 py-1.5 text-[13px] font-medium"
           >
             Save
           </button>

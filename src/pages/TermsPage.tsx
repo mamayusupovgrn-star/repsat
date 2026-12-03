@@ -3,20 +3,20 @@ import { PublicFooter } from "../components/layout/PublicFooter";
 
 export function TermsPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--color-bg-page)]">
+    <div className="flex min-h-screen flex-col lg-canvas">
       <PublicHeader />
 
       <main className="mx-auto w-full max-w-[1040px] flex-1 px-4 py-8 md:px-6 md:py-12">
         <div className="max-w-[760px] space-y-8">
-          <header>
-            <h1 className="text-[1.875rem] font-bold leading-[1.2] text-[var(--color-brand-navy)] md:text-[2.25rem]">
+          <header className="lg-reveal lg-stagger-0">
+            <h1 className="text-[1.875rem] font-bold leading-[1.2] text-[#0F172A] md:text-[2.25rem]">
               Terms of Use
             </h1>
           </header>
 
           <section
             aria-labelledby="independent-tool-heading"
-            className="rounded-[8px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-5 md:p-6"
+            className="rounded-[16px] lg-glass p-5 md:p-6 lg-reveal lg-stagger-1"
           >
             <h2
               id="independent-tool-heading"
@@ -35,7 +35,7 @@ export function TermsPage() {
 
           <section
             aria-labelledby="no-score-claims-heading"
-            className="rounded-[8px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-5 md:p-6"
+            className="rounded-[16px] lg-glass p-5 md:p-6 lg-reveal lg-stagger-2"
           >
             <h2
               id="no-score-claims-heading"
@@ -54,7 +54,7 @@ export function TermsPage() {
 
           <section
             aria-labelledby="original-content-heading"
-            className="rounded-[8px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-5 md:p-6"
+            className="rounded-[16px] lg-glass p-5 md:p-6 lg-reveal lg-stagger-3"
           >
             <h2
               id="original-content-heading"
@@ -73,7 +73,7 @@ export function TermsPage() {
 
           <section
             aria-labelledby="appropriate-use-heading"
-            className="rounded-[8px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-5 md:p-6"
+            className="rounded-[16px] lg-glass p-5 md:p-6 lg-reveal lg-stagger-4"
           >
             <h2
               id="appropriate-use-heading"

@@ -48,7 +48,7 @@ export function RecentRunsList({ runs, onRequestClear }: RecentRunsListProps) {
         <button
           type="button"
           onClick={onRequestClear}
-          className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-[6px] border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] px-3.5 py-2 text-[14px] font-medium text-[var(--color-error-text)] transition-colors hover:bg-[var(--color-error-bg)]"
+          className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-[12px] lg-btn-secondary px-3.5 py-2 text-[14px] font-medium text-[var(--color-error-text)] hover:bg-[var(--color-error-bg)]"
         >
           <Trash2 size={16} strokeWidth={2} aria-hidden="true" />
           <span>Clear History</span>
@@ -56,37 +56,37 @@ export function RecentRunsList({ runs, onRequestClear }: RecentRunsListProps) {
       </div>
 
       <ul className="mt-4 space-y-2.5">
-        {runs.map((run) => (
+        {runs.map((run, idx) => (
           <li
             key={run.runId}
-            className="flex flex-wrap items-center justify-between gap-3 rounded-[8px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] px-[18px] py-3.5"
+            className={`flex flex-wrap items-center justify-between gap-3 rounded-[16px] lg-glass lg-card-interactive lg-reveal lg-stagger-${Math.min(idx, 4)} px-[18px] py-3.5`}
           >
             <div className="min-w-0 space-y-1">
               <div className="flex flex-wrap items-center gap-2">
-                <span className="text-[16px] font-bold text-[var(--color-brand-navy)]">
+                <span className="text-[16px] font-bold text-[#0F172A]">
                   {run.moduleTitle}
                 </span>
 
-                <span className="inline-flex items-center rounded-full bg-[var(--color-brand-soft)] px-2 py-0.5 text-[12px] font-medium text-[var(--color-brand-navy)]">
+                <span className="inline-flex items-center rounded-full border border-[rgba(37,99,235,0.18)] bg-[#EFF6FF] px-2.5 py-0.5 text-[12px] font-medium text-[#1D4ED8]">
                   {run.timingMode === "timed" ? "Timed" : "Untimed"}
                 </span>
               </div>
 
-              <p className="text-[13px] font-normal text-[var(--color-text-secondary)] [font-variant-numeric:tabular-nums]">
+              <p className="text-[13px] font-normal text-[#475569] [font-variant-numeric:tabular-nums]">
                 {formatSavedDate(run.completedAtEpochMs)} ·{" "}
                 {formatDurationReadable(run.elapsedSeconds)}
               </p>
             </div>
 
             <div className="flex flex-wrap items-center gap-4">
-              <p className="text-[15px] font-bold text-[var(--color-brand-navy)] [font-variant-numeric:tabular-nums]">
+              <p className="text-[15px] font-bold text-[#0F172A] [font-variant-numeric:tabular-nums]">
                 {run.correctCount} / {run.totalQuestions} · {run.accuracyPercent}
                 %
               </p>
 
               <Link
                 to={`/review/${run.runId}`}
-                className="inline-flex min-h-[40px] items-center justify-center rounded-[6px] border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] px-3.5 py-2 text-[14px] font-medium text-[var(--color-brand-navy)] no-underline transition-colors hover:bg-[var(--color-brand-soft)]"
+                className="inline-flex min-h-[40px] items-center justify-center rounded-[12px] lg-btn-secondary px-3.5 py-2 text-[14px] font-medium no-underline"
               >
                 Review
               </Link>

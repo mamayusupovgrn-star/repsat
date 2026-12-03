@@ -39,7 +39,7 @@ export function ReferenceSheetModal({
               {section.items.map((item) => (
                 <article
                   key={item.id}
-                  className="flex flex-col justify-between rounded-[6px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-page)] p-3"
+                  className="flex flex-col justify-between rounded-[12px] border border-[rgba(15,23,42,0.08)] bg-[rgba(255,255,255,0.78)] p-3 shadow-[inset_0_1px_0_0_#FFFFFF]"
                 >
                   <div>
                     <h4 className="text-[14px] font-bold text-[var(--color-brand-navy)]">

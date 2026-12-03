@@ -7,20 +7,20 @@ import { FEEDBACK_FORM_URL, SECONDARY_PHRASE } from "../config/site";
 
 export function AboutPage() {
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--color-bg-page)]">
+    <div className="flex min-h-screen flex-col lg-canvas">
       <PublicHeader />
 
       <main className="mx-auto w-full max-w-[1040px] flex-1 px-4 py-8 md:px-6 md:py-12">
         <div className="max-w-[760px] space-y-8">
-          <header>
-            <h1 className="text-[1.875rem] font-bold leading-[1.2] text-[var(--color-brand-navy)] md:text-[2.25rem]">
+          <header className="lg-reveal lg-stagger-0">
+            <h1 className="text-[1.875rem] font-bold leading-[1.2] text-[#0F172A] md:text-[2.25rem]">
               About RepSAT &amp; How It Works
             </h1>
           </header>
 
           <section
             aria-labelledby="why-repsat-heading"
-            className="rounded-[8px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-5 md:p-6"
+            className="rounded-[16px] lg-glass p-5 md:p-6 lg-reveal lg-stagger-1"
           >
             <h2
               id="why-repsat-heading"
@@ -45,7 +45,7 @@ export function AboutPage() {
 
           <section
             aria-labelledby="how-to-start-heading"
-            className="rounded-[8px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-5 md:p-6"
+            className="rounded-[16px] lg-glass p-5 md:p-6 lg-reveal lg-stagger-2"
           >
             <h2
               id="how-to-start-heading"
@@ -74,7 +74,7 @@ export function AboutPage() {
 
           <section
             aria-labelledby="v1-includes-heading"
-            className="rounded-[8px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-5 md:p-6"
+            className="rounded-[16px] lg-glass p-5 md:p-6 lg-reveal lg-stagger-3"
           >
             <h2
               id="v1-includes-heading"
@@ -108,7 +108,7 @@ export function AboutPage() {
 
           <section
             aria-labelledby="open-source-notices-heading"
-            className="rounded-[8px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-5 md:p-6"
+            className="rounded-[16px] lg-glass p-5 md:p-6 lg-reveal lg-stagger-4"
           >
             <h2
               id="open-source-notices-heading"
@@ -161,7 +161,7 @@ export function AboutPage() {
           <div className="flex flex-wrap items-center gap-4 pt-1">
             <Link
               to="/run/intro"
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[6px] bg-[var(--color-brand-primary)] px-5 py-3 text-[16px] font-medium text-white no-underline transition-colors hover:bg-[var(--color-brand-primary-hover)]"
+              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] lg-btn-primary px-5 py-3 text-[16px] font-medium no-underline"
             >
               <span>Start Intro Run — 4 Questions</span>
               <ArrowRight size={20} strokeWidth={2} aria-hidden="true" />
@@ -171,13 +171,13 @@ export function AboutPage() {
               href={FEEDBACK_FORM_URL}
               target="_blank"
               rel="noopener noreferrer"
-              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[6px] border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] px-4 py-[10px] text-[15px] font-medium text-[var(--color-brand-navy)] no-underline transition-colors hover:bg-[var(--color-brand-soft)]"
+              className="inline-flex min-h-[44px] items-center justify-center gap-1.5 rounded-[12px] lg-btn-secondary px-4 py-[10px] text-[15px] font-medium no-underline"
             >
               <span>Report an issue / Give feedback</span>
               <ExternalLink
                 size={16}
                 strokeWidth={2}
-                className="shrink-0 text-[var(--color-brand-primary)]"
+                className="shrink-0 text-[#2563EB]"
                 aria-hidden="true"
               />
             </a>

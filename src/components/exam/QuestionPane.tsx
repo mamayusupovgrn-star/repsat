@@ -49,12 +49,12 @@ export function QuestionPane({
   return (
     <div>
       {/* Question Header & Toolbar */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--color-border-subtle)] pb-3">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(15,23,42,0.08)] pb-3">
         <div className="flex items-center gap-2.5">
-          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[4px] bg-[var(--color-brand-navy)] text-[14px] font-bold text-white">
+          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[8px] bg-[#0F172A] text-[14px] font-bold text-white shadow-sm">
             {questionNumber}
           </span>
-          <span className="text-[13px] font-medium text-[var(--color-text-secondary)]">
+          <span className="text-[13px] font-medium text-[#475569]">
             {question.domain}
           </span>
         </div>
@@ -67,8 +67,8 @@ export function QuestionPane({
             onClick={onToggleFlag}
             className={
               flagged
-                ? "inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[6px] border border-[var(--color-warning-text)] bg-[var(--color-warning-bg)] px-3 py-1.5 text-[13px] font-bold text-[var(--color-warning-text)] transition-colors disabled:cursor-not-allowed disabled:opacity-60"
-                : "inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[6px] border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] px-3 py-1.5 text-[13px] font-medium text-[var(--color-brand-navy)] transition-colors hover:bg-[var(--color-brand-soft)] disabled:cursor-not-allowed disabled:opacity-60"
+                ? "inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[12px] border border-[var(--color-warning-text)] bg-[var(--color-warning-bg)] px-3 py-1.5 text-[13px] font-bold text-[var(--color-warning-text)] transition-transform duration-180 active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-60"
+                : "inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[12px] lg-btn-secondary px-3 py-1.5 text-[13px] font-medium disabled:cursor-not-allowed disabled:opacity-60"
             }
           >
             <Flag
@@ -89,8 +89,8 @@ export function QuestionPane({
                 onClick={onToggleCrossOutMode}
                 className={
                   crossOutMode
-                    ? "inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[6px] border-2 border-[var(--color-brand-primary)] bg-[var(--color-brand-soft)] px-[11px] py-[5px] text-[13px] font-bold text-[var(--color-brand-navy)] transition-colors disabled:cursor-not-allowed disabled:opacity-60"
-                    : "inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[6px] border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] px-3 py-1.5 text-[13px] font-medium text-[var(--color-brand-navy)] transition-colors hover:bg-[var(--color-brand-soft)] disabled:cursor-not-allowed disabled:opacity-60"
+                    ? "inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[12px] lg-btn-active px-3 py-1.5 text-[13px] font-bold disabled:cursor-not-allowed disabled:opacity-60"
+                    : "inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[12px] lg-btn-secondary px-3 py-1.5 text-[13px] font-medium disabled:cursor-not-allowed disabled:opacity-60"
                 }
               >
                 <Strikethrough size={16} strokeWidth={2} aria-hidden="true" />
@@ -101,7 +101,7 @@ export function QuestionPane({
                 type="button"
                 disabled={disabled || !canUndoCrossOut}
                 onClick={onUndoCrossOut}
-                className="inline-flex min-h-[36px] cursor-pointer items-center gap-1 rounded-[6px] border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] px-2.5 py-1.5 text-[13px] font-medium text-[var(--color-brand-navy)] transition-colors hover:bg-[var(--color-brand-soft)] disabled:cursor-not-allowed disabled:border-[var(--color-border-subtle)] disabled:text-[var(--color-text-secondary)] disabled:opacity-60 disabled:hover:bg-[var(--color-bg-surface)]"
+                className="inline-flex min-h-[36px] cursor-pointer items-center gap-1 rounded-[12px] lg-btn-secondary px-2.5 py-1.5 text-[13px] font-medium disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Undo2 size={16} strokeWidth={2} aria-hidden="true" />
                 <span>Undo</span>

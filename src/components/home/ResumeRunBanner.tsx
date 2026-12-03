@@ -70,7 +70,7 @@ export function ResumeRunBanner({
       aria-labelledby="resume-run-heading"
       className="mx-auto mt-4 w-full max-w-[1040px] px-4 md:px-6"
     >
-      <div className="flex flex-wrap items-center justify-between gap-4 rounded-[8px] border border-[var(--color-warning-text)] border-l-4 bg-[var(--color-warning-bg)] px-4 py-3.5 md:px-5 md:py-4">
+      <div className="flex flex-wrap items-center justify-between gap-4 rounded-[16px] lg-glass border-l-4 border-l-[var(--color-warning-text)] bg-[rgba(255,244,214,0.82)] px-4 py-3.5 md:px-5 md:py-4 lg-reveal lg-stagger-0">
         <div className="min-w-0 space-y-1">
           <div className="flex items-center gap-2">
             {activeRun.timingMode === "timed" ? (
@@ -126,7 +126,7 @@ export function ResumeRunBanner({
           <button
             type="button"
             onClick={onResume}
-            className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-[6px] bg-[var(--color-brand-primary)] px-[18px] py-2.5 text-[14px] font-medium text-white transition-colors hover:bg-[var(--color-brand-primary-hover)]"
+            className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-[12px] lg-btn-primary px-[18px] py-2.5 text-[14px] font-medium"
           >
             Resume
           </button>
@@ -134,7 +134,7 @@ export function ResumeRunBanner({
           <button
             type="button"
             onClick={onRequestDiscard}
-            className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-[6px] border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] px-4 py-2.5 text-[14px] font-medium text-[var(--color-error-text)] transition-colors hover:bg-[var(--color-error-bg)]"
+            className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-[12px] lg-btn-secondary px-4 py-2.5 text-[14px] font-medium text-[var(--color-error-text)] hover:bg-[var(--color-error-bg)]"
           >
             Discard
           </button>

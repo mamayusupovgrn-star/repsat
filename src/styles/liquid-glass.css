@@ -1,0 +1,394 @@
+:root {
+  /* V1.1 Tactile Liquid Glass Palette */
+  --lg-canvas-bg: #F3F6FB;
+  --lg-ink-primary: #0F172A;
+  --lg-ink-secondary: #475569;
+
+  /* Map base theme tokens cleanly to V1.1 palette & high-contrast ink */
+  --color-bg-page: #F3F6FB;
+  --color-text-primary: #0F172A;
+  --color-text-secondary: #475569;
+  --color-brand-primary: #2563EB;
+  --color-brand-primary-hover: #1D4ED8;
+  --color-brand-soft: #EFF6FF;
+  --focus-ring: 2px solid #2563EB;
+  --focus-offset: 2px;
+
+  /* Surface Fills & Blurs */
+  --lg-glass-fill: rgba(255, 255, 255, 0.68);
+  --lg-glass-blur: blur(18px) saturate(180%);
+  --lg-floating-fill: rgba(255, 255, 255, 0.82);
+  --lg-floating-blur: blur(22px) saturate(190%);
+  --lg-paper-fill: rgba(255, 255, 255, 0.96);
+  --lg-paper-blur: blur(10px);
+
+  /* Borders & Elevation Shadows */
+  --lg-border-rim: rgba(15, 23, 42, 0.08);
+  --lg-shadow-glass:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.92),
+    inset 0 -1px 0 0 rgba(15, 23, 42, 0.03),
+    0 14px 34px -10px rgba(15, 23, 42, 0.09),
+    0 3px 8px -2px rgba(15, 23, 42, 0.04);
+  --lg-shadow-floating:
+    inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
+    0 24px 48px -12px rgba(15, 23, 42, 0.16),
+    0 6px 16px -4px rgba(15, 23, 42, 0.06);
+  --lg-shadow-paper:
+    inset 0 1px 0 0 #FFFFFF,
+    0 10px 28px -8px rgba(15, 23, 42, 0.07),
+    0 2px 6px -1px rgba(15, 23, 42, 0.04);
+
+  /* Radii */
+  --lg-radius-card: 16px;
+  --lg-radius-tile: 12px;
+  --lg-radius-pill: 9999px;
+
+  /* Motion */
+  --lg-ease: cubic-bezier(0.22, 1, 0.36, 1);
+  --lg-dur-press: 180ms;
+  --lg-dur-modal: 240ms;
+  --lg-dur-reveal: 300ms;
+}
+
+/* Global Ambient Gradient Canvas */
+html,
+body,
+.lg-canvas {
+  background-color: var(--lg-canvas-bg);
+  background-image:
+    radial-gradient(900px circle at 12% 8%, rgba(37, 99, 235, 0.09) 0%, rgba(37, 99, 235, 0) 65%),
+    radial-gradient(820px circle at 88% 14%, rgba(79, 70, 229, 0.07) 0%, rgba(79, 70, 229, 0) 62%),
+    radial-gradient(960px circle at 50% 95%, rgba(14, 165, 233, 0.06) 0%, rgba(14, 165, 233, 0) 70%);
+  background-attachment: fixed;
+  color: var(--lg-ink-primary);
+}
+
+/* Preserve High-Contrast Focus Ring */
+a:focus-visible,
+button:focus-visible,
+input:focus-visible,
+select:focus-visible,
+textarea:focus-visible,
+[tabindex]:focus-visible {
+  outline: 2px solid #2563EB;
+  outline-offset: 2px;
+}
+
+/* Fixed Micro-Noise Grain Texture Overlay */
+.lg-grain-overlay {
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 50;
+  opacity: 0.025;
+  mix-blend-mode: multiply;
+  background-repeat: repeat;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='180' height='180' viewBox='0 0 180 180'%3E%3Cfilter id='lg-noise'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.8' numOctaves='3' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23lg-noise)'/%3E%3C/svg%3E");
+}
+
+@layer components {
+  /* Standard Liquid Glass Surface */
+  .lg-glass {
+    background-color: var(--lg-glass-fill);
+    -webkit-backdrop-filter: var(--lg-glass-blur);
+    backdrop-filter: var(--lg-glass-blur);
+    border: 1px solid var(--lg-border-rim);
+    box-shadow: var(--lg-shadow-glass);
+  }
+
+  /* Sticky/Relative Chrome Bar using ::before blur layer so position:fixed children stay viewport-anchored */
+  .lg-glass-chrome {
+    position: relative;
+    border-color: var(--lg-border-rim);
+    box-shadow: var(--lg-shadow-glass);
+  }
+
+  .lg-glass-chrome::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-color: var(--lg-glass-fill);
+    -webkit-backdrop-filter: var(--lg-glass-blur);
+    backdrop-filter: var(--lg-glass-blur);
+    pointer-events: none;
+  }
+
+  /* Elevated Floating Glass (Calculator, Reference Sheet, Navigator, Modals) */
+  .lg-glass-floating {
+    background-color: var(--lg-floating-fill);
+    -webkit-backdrop-filter: var(--lg-floating-blur);
+    backdrop-filter: var(--lg-floating-blur);
+    border: 1px solid var(--lg-border-rim);
+    box-shadow: var(--lg-shadow-floating);
+  }
+
+  /* High-Contrast Frosted Paper Surface (Active Exam Passage & Question Panes) */
+  .lg-paper {
+    background-color: var(--lg-paper-fill);
+    -webkit-backdrop-filter: var(--lg-paper-blur);
+    backdrop-filter: var(--lg-paper-blur);
+    border: 1px solid var(--lg-border-rim);
+    box-shadow: var(--lg-shadow-paper);
+  }
+
+  /* Frosted Paper Pane via ::before blur layer so fixed HighlightPopover remains viewport-anchored */
+  .lg-paper-pane {
+    position: relative;
+    isolation: isolate;
+    border: 1px solid var(--lg-border-rim);
+    border-radius: var(--lg-radius-card);
+    box-shadow: var(--lg-shadow-paper);
+  }
+
+  .lg-paper-pane::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    z-index: -1;
+    border-radius: inherit;
+    background-color: var(--lg-paper-fill);
+    -webkit-backdrop-filter: var(--lg-paper-blur);
+    backdrop-filter: var(--lg-paper-blur);
+    pointer-events: none;
+  }
+
+  /* Sculpted Buttons & Controls */
+  .lg-btn-primary {
+    background: linear-gradient(180deg, #2563EB 0%, #1D4ED8 100%);
+    color: #FFFFFF;
+    border: 1px solid #1E40AF;
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.28),
+      0 8px 20px -6px rgba(37, 99, 235, 0.45);
+    transition:
+      transform var(--lg-dur-press) var(--lg-ease),
+      box-shadow var(--lg-dur-press) var(--lg-ease),
+      background var(--lg-dur-press) var(--lg-ease);
+  }
+
+  .lg-btn-primary:hover:not(:disabled) {
+    background: linear-gradient(180deg, #3B82F6 0%, #2563EB 100%);
+    transform: translateY(-2px);
+  }
+
+  .lg-btn-primary:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+
+  .lg-btn-secondary {
+    background-color: rgba(255, 255, 255, 0.74);
+    color: var(--lg-ink-primary);
+    border: 1px solid rgba(15, 23, 42, 0.10);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
+      0 4px 12px -4px rgba(15, 23, 42, 0.07);
+    transition:
+      transform var(--lg-dur-press) var(--lg-ease),
+      box-shadow var(--lg-dur-press) var(--lg-ease),
+      background-color var(--lg-dur-press) var(--lg-ease),
+      border-color var(--lg-dur-press) var(--lg-ease);
+  }
+
+  .lg-btn-secondary:hover:not(:disabled) {
+    background-color: rgba(255, 255, 255, 0.94);
+    transform: translateY(-2px);
+  }
+
+  .lg-btn-secondary:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+
+  .lg-btn-active {
+    background-color: #EFF6FF;
+    color: #1D4ED8;
+    border: 1.5px solid #2563EB;
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
+      0 6px 16px -4px rgba(37, 99, 235, 0.18);
+    transition:
+      transform var(--lg-dur-press) var(--lg-ease),
+      box-shadow var(--lg-dur-press) var(--lg-ease),
+      background-color var(--lg-dur-press) var(--lg-ease);
+  }
+
+  .lg-btn-active:hover:not(:disabled) {
+    transform: translateY(-2px);
+  }
+
+  .lg-btn-active:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+
+  /* Sculpted Answer Choice Tiles */
+  .lg-option-tile {
+    background-color: #FFFFFF;
+    border: 1.5px solid rgba(15, 23, 42, 0.10);
+    border-radius: var(--lg-radius-tile);
+    box-shadow:
+      inset 0 1px 0 0 #FFFFFF,
+      0 2px 6px -1px rgba(15, 23, 42, 0.04);
+    transition:
+      transform var(--lg-dur-press) var(--lg-ease),
+      box-shadow var(--lg-dur-press) var(--lg-ease),
+      background-color var(--lg-dur-press) var(--lg-ease),
+      border-color var(--lg-dur-press) var(--lg-ease);
+  }
+
+  .lg-option-tile:hover:not(:disabled):not(.lg-option-selected):not(.lg-option-crossed) {
+    border-color: #93C5FD;
+    background-color: #F8FAFC;
+    box-shadow: 0 8px 18px -6px rgba(37, 99, 235, 0.12);
+    transform: translateY(-2px);
+  }
+
+  .lg-option-tile:active:not(:disabled):not(.lg-option-crossed) {
+    transform: scale(0.985);
+  }
+
+  .lg-option-selected {
+    background-color: #EFF6FF;
+    border: 1.5px solid #2563EB;
+    border-radius: var(--lg-radius-tile);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.9),
+      0 6px 16px -4px rgba(37, 99, 235, 0.18);
+    transition:
+      transform var(--lg-dur-press) var(--lg-ease),
+      box-shadow var(--lg-dur-press) var(--lg-ease),
+      background-color var(--lg-dur-press) var(--lg-ease);
+  }
+
+  .lg-option-selected:active:not(:disabled) {
+    transform: scale(0.985);
+  }
+
+  .lg-option-crossed {
+    background-color: #F8FAFC;
+    border: 1.5px solid rgba(15, 23, 42, 0.08);
+    border-radius: var(--lg-radius-tile);
+    box-shadow: none;
+  }
+
+  /* Recessed Grid-In & Calculator Input Well */
+  .lg-input-well {
+    background-color: #F8FAFC;
+    border: 1.5px solid rgba(15, 23, 42, 0.14);
+    border-radius: var(--lg-radius-tile);
+    box-shadow: inset 0 2px 4px 0 rgba(15, 23, 42, 0.05);
+    transition:
+      border-color var(--lg-dur-press) var(--lg-ease),
+      box-shadow var(--lg-dur-press) var(--lg-ease);
+  }
+
+  .lg-input-well:focus,
+  .lg-input-well:focus-within {
+    border-color: #2563EB;
+    box-shadow:
+      inset 0 1px 2px 0 rgba(15, 23, 42, 0.03),
+      0 0 0 3px rgba(37, 99, 235, 0.18);
+  }
+
+  .lg-input-well-error {
+    border-color: var(--color-error-text);
+    box-shadow:
+      inset 0 1px 2px 0 rgba(180, 35, 54, 0.06),
+      0 0 0 3px rgba(180, 35, 54, 0.14);
+  }
+
+  /* Hover Lift Cards */
+  .lg-card-interactive {
+    transition:
+      transform var(--lg-dur-press) var(--lg-ease),
+      box-shadow var(--lg-dur-press) var(--lg-ease),
+      border-color var(--lg-dur-press) var(--lg-ease);
+  }
+
+  .lg-card-interactive:hover {
+    transform: translateY(-2px);
+    box-shadow:
+      inset 0 1px 0 0 rgba(255, 255, 255, 0.95),
+      0 20px 40px -12px rgba(15, 23, 42, 0.13),
+      0 6px 14px -4px rgba(15, 23, 42, 0.06);
+  }
+
+  .lg-card-interactive:active {
+    transform: scale(0.985);
+  }
+
+  .lg-enter-modal {
+    animation: lgModalEnter var(--lg-dur-modal) var(--lg-ease) both;
+  }
+
+  .lg-enter-popover {
+    animation: lgPopoverCenterEnter var(--lg-dur-modal) var(--lg-ease) both;
+  }
+
+  .lg-reveal {
+    animation: lgRevealEnter var(--lg-dur-reveal) var(--lg-ease) both;
+  }
+
+  .lg-stagger-0 { animation-delay: 0ms; }
+  .lg-stagger-1 { animation-delay: 40ms; }
+  .lg-stagger-2 { animation-delay: 80ms; }
+  .lg-stagger-3 { animation-delay: 120ms; }
+  .lg-stagger-4 { animation-delay: 160ms; }
+}
+
+@keyframes lgModalEnter {
+  from {
+    opacity: 0;
+    transform: translateY(6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+@keyframes lgPopoverCenterEnter {
+  from {
+    opacity: 0;
+    transform: translateX(-50%) translateY(6px) scale(0.97);
+  }
+  to {
+    opacity: 1;
+    transform: translateX(-50%) translateY(0) scale(1);
+  }
+}
+
+@keyframes lgRevealEnter {
+  from {
+    opacity: 0;
+    transform: translateY(8px);
+  }
+  to {
+    opacity: 1;
+    transform: none;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+
+  .lg-btn-primary:hover,
+  .lg-btn-primary:active,
+  .lg-btn-secondary:hover,
+  .lg-btn-secondary:active,
+  .lg-btn-active:hover,
+  .lg-btn-active:active,
+  .lg-option-tile:hover,
+  .lg-option-tile:active,
+  .lg-option-selected:active,
+  .lg-card-interactive:hover,
+  .lg-card-interactive:active {
+    transform: none !important;
+  }
+}

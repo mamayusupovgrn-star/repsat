@@ -55,21 +55,21 @@ export function RehearseStrip() {
       </h2>
 
       <div className="mt-5 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(180px,1fr))]">
-        {REHEARSE_ITEMS.map(({ title, description, Icon }) => (
+        {REHEARSE_ITEMS.map(({ title, description, Icon }, idx) => (
           <article
             key={title}
-            className="rounded-[8px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-4"
+            className={`rounded-[16px] lg-glass p-4 lg-reveal lg-stagger-${Math.min(idx, 4)}`}
           >
             <Icon
               size={20}
               strokeWidth={2}
-              className="text-[var(--color-brand-primary)]"
+              className="text-[#2563EB]"
               aria-hidden="true"
             />
-            <h3 className="mt-3 text-[15px] font-bold leading-[1.3] text-[var(--color-brand-navy)]">
+            <h3 className="mt-3 text-[15px] font-bold leading-[1.3] text-[#0F172A]">
               {title}
             </h3>
-            <p className="mt-1.5 text-[0.875rem] font-normal leading-[1.5] text-[var(--color-text-secondary)]">
+            <p className="mt-1.5 text-[0.875rem] font-normal leading-[1.5] text-[#475569]">
               {description}
             </p>
           </article>

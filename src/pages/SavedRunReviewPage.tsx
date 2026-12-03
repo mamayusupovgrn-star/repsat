@@ -24,23 +24,23 @@ export function SavedRunReviewPage() {
 
   if (!record || record.runType === "intro") {
     return (
-      <div className="flex min-h-screen flex-col bg-[var(--color-bg-page)]">
+      <div className="flex min-h-screen flex-col lg-canvas">
         <PublicHeader />
 
         <main className="mx-auto flex w-full max-w-[1040px] flex-1 flex-col justify-center px-4 py-12 md:px-6">
-          <section className="mx-auto w-full max-w-[640px] rounded-[8px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-6 md:p-7">
+          <section className="mx-auto w-full max-w-[640px] rounded-[16px] lg-glass p-6 md:p-7 lg-reveal lg-stagger-0">
             <FileQuestion
               size={28}
               strokeWidth={2}
               aria-hidden="true"
-              className="text-[var(--color-brand-primary)]"
+              className="text-[#2563EB]"
             />
 
-            <h1 className="mt-3 text-[24px] font-bold leading-tight text-[var(--color-brand-navy)]">
+            <h1 className="mt-3 text-[24px] font-bold leading-tight text-[#0F172A]">
               Saved run not found
             </h1>
 
-            <p className="mt-2.5 text-[15px] font-normal leading-[1.6] text-[var(--color-text-secondary)]">
+            <p className="mt-2.5 text-[15px] font-normal leading-[1.6] text-[#475569]">
               This practice run is no longer stored in this browser. Practice
               history is saved locally on this device only.
             </p>
@@ -48,7 +48,7 @@ export function SavedRunReviewPage() {
             <div className="mt-6">
               <Link
                 to="/"
-                className="inline-flex min-h-[44px] items-center justify-center rounded-[6px] bg-[var(--color-brand-primary)] px-5 py-2.5 text-[15px] font-medium text-white no-underline transition-colors hover:bg-[var(--color-brand-primary-hover)]"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-[12px] lg-btn-primary px-5 py-2.5 text-[15px] font-medium no-underline"
               >
                 Back to Home
               </Link>
@@ -87,7 +87,7 @@ export function SavedRunReviewPage() {
   });
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--color-bg-page)]">
+    <div className="flex min-h-screen flex-col lg-canvas">
       <PublicHeader />
 
       <main className="mx-auto w-full max-w-[1040px] flex-1 px-4 pt-6 pb-10 md:px-6">
@@ -95,18 +95,18 @@ export function SavedRunReviewPage() {
           <div className="space-y-1">
             <Link
               to="/"
-              className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--color-brand-primary)] no-underline hover:underline"
+              className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[#2563EB] no-underline hover:underline"
             >
               <ArrowLeft size={16} strokeWidth={2} aria-hidden="true" />
               <span>Back to Home</span>
             </Link>
 
-            <h1 className="text-[22px] font-bold leading-tight text-[var(--color-brand-navy)]">
+            <h1 className="text-[22px] font-bold leading-tight text-[#0F172A]">
               Saved Run Review
             </h1>
           </div>
 
-          <p className="text-[13px] font-normal text-[var(--color-text-secondary)]">
+          <p className="text-[13px] font-normal text-[#475569]">
             Completed {formatCompletionDateTime(record.completedAtEpochMs)}
           </p>
         </div>

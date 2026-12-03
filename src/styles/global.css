@@ -1,10 +1,11 @@
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./fonts.css";
+@import "./liquid-glass.css";
 
 html,
 body {
-  background-color: var(--color-bg-page);
+  background-color: var(--lg-canvas-bg, var(--color-bg-page));
   color: var(--color-text-primary);
   font-family: var(--font-ui);
   font-size: 16px;

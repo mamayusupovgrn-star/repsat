@@ -63,11 +63,11 @@ export function ExamHeader({
 
   return (
     <div className="sticky top-0 z-30 w-full">
-      <header className="w-full border-b border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] px-4 py-2.5 md:px-6">
+      <header className="w-full border-b lg-glass-chrome px-4 py-2.5 md:px-6">
         <div className="mx-auto flex min-h-[44px] w-full max-w-[1440px] flex-wrap items-center justify-between gap-x-3 gap-y-2 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4">
           {/* Left: Module title + Directions toggle */}
           <div className="flex min-w-0 items-center gap-3 md:justify-self-start">
-            <h1 className="truncate text-[16px] font-bold leading-tight text-[var(--color-brand-navy)]">
+            <h1 className="truncate text-[16px] font-bold leading-tight text-[#0F172A]">
               {moduleTitle}
             </h1>
 
@@ -77,7 +77,9 @@ export function ExamHeader({
               aria-controls={directionsPanelId}
               onClick={onToggleDirections}
               disabled={locked}
-              className="inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-1.5 rounded-[6px] border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] px-3.5 py-2 text-[14px] font-medium text-[var(--color-brand-navy)] transition-colors hover:bg-[var(--color-brand-soft)] disabled:cursor-not-allowed disabled:opacity-50 md:min-h-[40px]"
+              className={`inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-1.5 rounded-[12px] px-3.5 py-2 text-[14px] disabled:cursor-not-allowed disabled:opacity-50 md:min-h-[40px] ${
+                directionsOpen ? "lg-btn-active font-bold" : "lg-btn-secondary font-medium"
+              }`}
             >
               <span>Directions</span>
               {directionsOpen ? (
@@ -110,10 +112,8 @@ export function ExamHeader({
                   aria-pressed={calculatorOpen}
                   disabled={locked}
                   onClick={() => onToggleCalculator?.()}
-                  className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[6px] text-[14px] text-[var(--color-brand-navy)] transition-colors disabled:cursor-not-allowed disabled:opacity-50 md:min-h-[40px] ${
-                    calculatorOpen
-                      ? "border-2 border-[var(--color-brand-primary)] bg-[var(--color-brand-soft)] px-[13px] py-[7px] font-bold"
-                      : "border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] px-3.5 py-2 font-medium hover:bg-[var(--color-brand-soft)]"
+                  className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[12px] px-3.5 py-2 text-[14px] disabled:cursor-not-allowed disabled:opacity-50 md:min-h-[40px] ${
+                    calculatorOpen ? "lg-btn-active font-bold" : "lg-btn-secondary font-medium"
                   }`}
                 >
                   <Calculator size={18} strokeWidth={2} aria-hidden="true" />
@@ -125,10 +125,10 @@ export function ExamHeader({
                   aria-pressed={referenceSheetOpen}
                   disabled={locked}
                   onClick={() => onToggleReferenceSheet?.()}
-                  className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[6px] text-[14px] text-[var(--color-brand-navy)] transition-colors disabled:cursor-not-allowed disabled:opacity-50 md:min-h-[40px] ${
+                  className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[12px] px-3.5 py-2 text-[14px] disabled:cursor-not-allowed disabled:opacity-50 md:min-h-[40px] ${
                     referenceSheetOpen
-                      ? "border-2 border-[var(--color-brand-primary)] bg-[var(--color-brand-soft)] px-[13px] py-[7px] font-bold"
-                      : "border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] px-3.5 py-2 font-medium hover:bg-[var(--color-brand-soft)]"
+                      ? "lg-btn-active font-bold"
+                      : "lg-btn-secondary font-medium"
                   }`}
                 >
                   <BookOpen size={18} strokeWidth={2} aria-hidden="true" />
@@ -140,7 +140,7 @@ export function ExamHeader({
             <button
               type="button"
               onClick={onRequestExit}
-              className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[6px] border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] px-3.5 py-2 text-[14px] font-medium text-[var(--color-brand-navy)] transition-colors hover:bg-[var(--color-brand-soft)] md:min-h-[40px]"
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[12px] lg-btn-secondary px-3.5 py-2 text-[14px] font-medium md:min-h-[40px]"
             >
               <LogOut size={18} strokeWidth={2} aria-hidden="true" />
               <span>Exit Run</span>

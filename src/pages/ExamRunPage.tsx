@@ -915,7 +915,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
   );
 
   return (
-    <div className="flex min-h-screen flex-col bg-[var(--color-bg-page)]">
+    <div className="flex min-h-screen flex-col lg-canvas">
       <ExamHeader
         runType={runType}
         moduleTitle={bank.title}
@@ -973,7 +973,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
       )}
 
       {view === "submitted" && submissionResult ? (
-        <main className="flex w-full flex-1 flex-col bg-[var(--color-bg-page)]">
+        <main className="flex w-full flex-1 flex-col bg-transparent">
           {submissionResult.runType === "intro" ? (
             <MiniRunCompleteScreen
               result={submissionResult}
@@ -990,7 +990,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
           )}
         </main>
       ) : view === "check-your-work" ? (
-        <main className="flex w-full flex-1 flex-col bg-[var(--color-bg-page)]">
+        <main className="flex w-full flex-1 flex-col bg-transparent">
           <CheckYourWorkScreen
             moduleTitle={bank.title}
             runType={runType}
@@ -1003,7 +1003,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
           />
         </main>
       ) : isSplitLayout ? (
-        <main className="flex w-full flex-1 flex-col bg-[var(--color-bg-page)]">
+        <main className="flex w-full flex-1 flex-col bg-transparent">
           <SplitPane
             leftLabel={
               currentQuestion.section === "rw" ? "Passage" : "Figure / Table"
@@ -1030,7 +1030,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
         <main className="mx-auto flex w-full max-w-[1040px] flex-1 flex-col justify-center gap-5 px-4 py-6 md:px-6 md:py-8">
           <section
             aria-label="Math question workspace"
-            className="mx-auto w-full max-w-[760px] rounded-[8px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] p-4 md:p-6"
+            className="mx-auto w-full max-w-[760px] rounded-[16px] lg-paper p-5 md:p-7"
           >
             {questionPaneElement}
           </section>

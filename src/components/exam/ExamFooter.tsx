@@ -41,7 +41,7 @@ export function ExamFooter({
   const isLast = currentIndex >= totalQuestions - 1;
 
   return (
-    <footer className="sticky bottom-0 z-20 w-full border-t border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] px-4 py-2.5 md:px-6">
+    <footer className="sticky bottom-0 z-20 w-full border-t lg-glass-chrome px-4 py-2.5 md:px-6">
       <div className="mx-auto flex min-h-[40px] w-full max-w-[1440px] flex-wrap items-center justify-between gap-2 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4">
         {/* Left: Report an issue */}
         <div className="flex items-center md:justify-self-start">
@@ -49,12 +49,12 @@ export function ExamFooter({
             href={FEEDBACK_FORM_URL}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[6px] text-[14px] font-medium text-[var(--color-brand-navy)] no-underline hover:text-[var(--color-brand-primary)] hover:underline md:min-h-[40px]"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-[8px] text-[14px] font-medium text-[#0F172A] no-underline hover:text-[#2563EB] hover:underline md:min-h-[40px]"
           >
             <Flag
               size={18}
               strokeWidth={2}
-              className="shrink-0 text-[var(--color-brand-primary)]"
+              className="shrink-0 text-[#2563EB]"
               aria-hidden="true"
             />
             <span>Report an issue</span>
@@ -71,7 +71,7 @@ export function ExamFooter({
             aria-controls={NAVIGATOR_POPOVER_ID}
             disabled={isLocked}
             onClick={onToggleNavigator}
-            className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-[6px] border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] px-3.5 py-2 text-[14px] font-medium text-[var(--color-brand-navy)] transition-colors hover:bg-[var(--color-brand-soft)] disabled:cursor-not-allowed disabled:opacity-50 md:min-h-[40px]"
+            className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-full lg-btn-secondary px-4 py-2 text-[14px] font-medium disabled:cursor-not-allowed disabled:opacity-50 md:min-h-[40px]"
           >
             <span>
               Question {currentNumber} of {totalQuestions}
@@ -101,7 +101,7 @@ export function ExamFooter({
             type="button"
             disabled={isFirst || isLocked}
             onClick={onBack}
-            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-[6px] border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] px-3.5 py-2 text-[14px] font-medium text-[var(--color-brand-navy)] transition-colors hover:bg-[var(--color-brand-soft)] disabled:cursor-not-allowed disabled:opacity-50 md:min-h-[40px]"
+            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-[12px] lg-btn-secondary px-3.5 py-2 text-[14px] font-medium disabled:cursor-not-allowed disabled:opacity-50 md:min-h-[40px]"
           >
             <ChevronLeft size={18} strokeWidth={2} aria-hidden="true" />
             <span>Back</span>
@@ -111,7 +111,7 @@ export function ExamFooter({
             type="button"
             disabled={isLocked}
             onClick={onNext}
-            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-[6px] bg-[var(--color-brand-primary)] px-4 py-2 text-[14px] font-medium text-white transition-colors hover:bg-[var(--color-brand-primary-hover)] disabled:cursor-not-allowed disabled:opacity-50 md:min-h-[40px]"
+            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-[12px] lg-btn-primary px-4 py-2 text-[14px] font-medium disabled:cursor-not-allowed disabled:opacity-50 md:min-h-[40px]"
           >
             <span>{isLast ? "Check Your Work" : "Next"}</span>
             <ChevronRight size={18} strokeWidth={2} aria-hidden="true" />

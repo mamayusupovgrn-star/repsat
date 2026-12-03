@@ -36,25 +36,25 @@ export function McqOptions({
         let cardClassName: string;
         if (isCrossedOut) {
           cardClassName =
-            "flex min-h-[52px] flex-1 cursor-not-allowed items-start gap-3.5 rounded-[8px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-page)] px-4 py-3 text-left transition-colors disabled:opacity-60";
+            "flex min-h-[52px] flex-1 cursor-not-allowed items-start gap-3.5 lg-option-crossed px-4 py-3 text-left disabled:opacity-60";
         } else if (isSelected) {
           cardClassName =
-            "flex min-h-[52px] flex-1 cursor-pointer items-start gap-3.5 rounded-[8px] border-2 border-[var(--color-brand-primary)] bg-[var(--color-brand-soft)] px-[15px] py-[11px] text-left transition-colors disabled:cursor-not-allowed disabled:opacity-60";
+            "flex min-h-[52px] flex-1 cursor-pointer items-start gap-3.5 lg-option-selected px-4 py-3 text-left disabled:cursor-not-allowed disabled:opacity-60";
         } else {
           cardClassName =
-            "flex min-h-[52px] flex-1 cursor-pointer items-start gap-3.5 rounded-[8px] border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] px-4 py-3 text-left transition-colors hover:border-[var(--color-brand-primary)] hover:bg-[var(--color-bg-page)] disabled:cursor-not-allowed disabled:opacity-60 disabled:hover:border-[var(--color-border-control)] disabled:hover:bg-[var(--color-bg-surface)]";
+            "flex min-h-[52px] flex-1 cursor-pointer items-start gap-3.5 lg-option-tile px-4 py-3 text-left disabled:cursor-not-allowed disabled:opacity-60";
         }
 
         let badgeClassName: string;
         if (isCrossedOut) {
           badgeClassName =
-            "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--color-border-subtle)] bg-[var(--color-bg-page)] text-[14px] font-bold text-[var(--color-text-secondary)]";
+            "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[rgba(15,23,42,0.12)] bg-[#F8FAFC] text-[14px] font-bold text-[#475569]";
         } else if (isSelected) {
           badgeClassName =
-            "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--color-brand-primary)] bg-[var(--color-brand-primary)] text-[14px] font-bold text-white";
+            "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#1E40AF] bg-[#2563EB] text-[14px] font-bold text-white";
         } else {
           badgeClassName =
-            "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] text-[14px] font-bold text-[var(--color-brand-navy)]";
+            "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[rgba(15,23,42,0.16)] bg-[#FFFFFF] text-[14px] font-bold text-[#0F172A]";
         }
 
         return (
@@ -104,7 +104,7 @@ export function McqOptions({
                 }
                 aria-pressed={isCrossedOut}
                 onClick={() => onToggleCrossOut(choice.id)}
-                className="inline-flex min-h-[44px] min-w-[44px] shrink-0 cursor-pointer items-center justify-center self-center rounded-[6px] border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] text-[var(--color-brand-navy)] transition-colors hover:bg-[var(--color-brand-soft)] md:min-h-[36px] md:min-w-[36px]"
+                className="inline-flex min-h-[44px] min-w-[44px] shrink-0 cursor-pointer items-center justify-center self-center rounded-[12px] lg-btn-secondary md:min-h-[36px] md:min-w-[36px]"
               >
                 {isCrossedOut ? (
                   <RotateCcw size={16} strokeWidth={2} aria-hidden="true" />

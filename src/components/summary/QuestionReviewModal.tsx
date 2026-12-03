@@ -149,7 +149,7 @@ export function QuestionReviewModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(27,34,100,0.5)] p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(15,23,42,0.42)] p-4 backdrop-blur-[4px]"
       onClick={(event) => {
         if (event.target === event.currentTarget) {
           onClose();
@@ -162,15 +162,15 @@ export function QuestionReviewModal({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="flex max-h-[90vh] w-[calc(100%-32px)] max-w-[820px] flex-col overflow-hidden rounded-[8px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] shadow-lg focus:outline-none"
+        className="flex max-h-[90vh] w-[calc(100%-32px)] max-w-[820px] flex-col overflow-hidden rounded-[16px] lg-glass-floating lg-enter-modal focus:outline-none"
       >
         {/* Sticky Header */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] px-5 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(15,23,42,0.08)] bg-[rgba(255,255,255,0.65)] px-5 py-4">
           <div className="min-w-0 space-y-1">
             <div className="flex flex-wrap items-center gap-2">
               <h2
                 id={titleId}
-                className="text-[18px] font-bold leading-snug text-[var(--color-brand-navy)]"
+                className="text-[18px] font-bold leading-snug text-[#0F172A]"
               >
                 Question {activeIndex + 1} of {questions.length}
               </h2>
@@ -185,7 +185,7 @@ export function QuestionReviewModal({
               )}
             </div>
 
-            <p className="text-[13px] font-medium text-[var(--color-text-secondary)]">
+            <p className="text-[13px] font-medium text-[#475569]">
               {question.domain} · {difficultyLabel}
             </p>
           </div>
@@ -194,7 +194,7 @@ export function QuestionReviewModal({
             type="button"
             aria-label="Close question review"
             onClick={onClose}
-            className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[6px] border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] text-[var(--color-brand-navy)] transition-colors hover:bg-[var(--color-brand-soft)]"
+            className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[12px] lg-btn-secondary"
           >
             <X size={18} strokeWidth={2} aria-hidden="true" />
           </button>
@@ -203,7 +203,7 @@ export function QuestionReviewModal({
         {/* Scrollable Body */}
         <div ref={bodyRef} className="flex-1 space-y-5 overflow-y-auto px-5 py-5">
           {hasPassageOrAssets && (
-            <div className="rounded-[8px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-page)] p-4">
+            <div className="rounded-[12px] lg-paper p-4">
               <PassagePane
                 questionId={question.id}
                 passage={question.passage}
@@ -335,13 +335,13 @@ export function QuestionReviewModal({
         </div>
 
         {/* Sticky Footer */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--color-border-subtle)] bg-[var(--color-bg-surface)] px-5 py-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[rgba(15,23,42,0.08)] bg-[rgba(255,255,255,0.65)] px-5 py-3.5">
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               disabled={activeIndex <= 0}
               onClick={() => onSelectIndex(Math.max(0, activeIndex - 1))}
-              className="inline-flex min-h-[40px] cursor-pointer items-center gap-1 rounded-[6px] border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] px-3 py-1.5 text-[14px] font-medium text-[var(--color-brand-navy)] transition-colors hover:bg-[var(--color-brand-soft)] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex min-h-[40px] cursor-pointer items-center gap-1 rounded-[12px] lg-btn-secondary px-3 py-1.5 text-[14px] font-medium disabled:cursor-not-allowed disabled:opacity-50"
             >
               <ChevronLeft size={16} strokeWidth={2} aria-hidden="true" />
               <span>Previous Question</span>
@@ -353,7 +353,7 @@ export function QuestionReviewModal({
               onClick={() =>
                 onSelectIndex(Math.min(questions.length - 1, activeIndex + 1))
               }
-              className="inline-flex min-h-[40px] cursor-pointer items-center gap-1 rounded-[6px] border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] px-3 py-1.5 text-[14px] font-medium text-[var(--color-brand-navy)] transition-colors hover:bg-[var(--color-brand-soft)] disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex min-h-[40px] cursor-pointer items-center gap-1 rounded-[12px] lg-btn-secondary px-3 py-1.5 text-[14px] font-medium disabled:cursor-not-allowed disabled:opacity-50"
             >
               <span>Next Question</span>
               <ChevronRight size={16} strokeWidth={2} aria-hidden="true" />
@@ -364,7 +364,7 @@ export function QuestionReviewModal({
             ref={closeButtonRef}
             type="button"
             onClick={onClose}
-            className="inline-flex min-h-[40px] cursor-pointer items-center justify-center rounded-[6px] bg-[var(--color-brand-primary)] px-4 py-2 text-[14px] font-medium text-white transition-colors hover:bg-[var(--color-brand-primary-hover)]"
+            className="inline-flex min-h-[40px] cursor-pointer items-center justify-center rounded-[12px] lg-btn-primary px-4 py-2 text-[14px] font-medium"
           >
             Close
           </button>
