@@ -15,9 +15,13 @@ body {
   padding: 0;
 }
 
-@media (prefers-reduced-motion: no-preference) {
+html {
+  scroll-behavior: smooth;
+}
+
+@media (prefers-reduced-motion: reduce) {
   html {
-    scroll-behavior: smooth;
+    scroll-behavior: auto;
   }
 }
 

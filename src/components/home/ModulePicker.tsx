@@ -53,7 +53,11 @@ export function ModulePicker({ onStartModule }: ModulePickerProps = {}) {
   };
 
   return (
-    <section id="modules" aria-labelledby="modules-heading" className="scroll-mt-24">
+    <section
+      id="modules"
+      aria-labelledby="modules-heading"
+      className="scroll-mt-[96px]"
+    >
       <div className="flex flex-wrap items-end justify-between gap-4">
         <h2 id="modules-heading" className="lg-section-h2">
           Choose a Practice Run
@@ -73,6 +77,14 @@ export function ModulePicker({ onStartModule }: ModulePickerProps = {}) {
             aria-labelledby="timing-mode-label"
             className="lg-segmented-track"
           >
+            <span
+              aria-hidden="true"
+              className={
+                timingMode === "untimed"
+                  ? "lg-segmented-thumb lg-segmented-thumb-right"
+                  : "lg-segmented-thumb"
+              }
+            />
             <button
               ref={timedButtonRef}
               type="button"

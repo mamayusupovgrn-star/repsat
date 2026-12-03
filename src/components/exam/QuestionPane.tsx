@@ -48,7 +48,8 @@ export function QuestionPane({
 }: QuestionPaneProps) {
   return (
     <div>
-      {/* Question Header & Toolbar */}
+      <div key={question.id} className="lg-question-enter">
+        {/* Question Header & Toolbar */}
       <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(15,23,42,0.08)] pb-3">
         <div className="flex items-center gap-2.5">
           <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[8px] bg-[#0F172A] text-[14px] font-bold text-white shadow-sm">
@@ -147,6 +148,7 @@ export function QuestionPane({
           onChange={onAnswerChange}
         />
       )}
+      </div>
     </div>
   );
 }

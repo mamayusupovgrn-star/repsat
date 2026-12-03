@@ -245,7 +245,8 @@ export function PassagePane({
 
   return (
     <div className="space-y-5">
-      {enableHighlights && paragraphSegments.length > 0 && (
+      <div key={questionId} className="lg-question-enter space-y-5">
+        {enableHighlights && paragraphSegments.length > 0 && (
         <div
           ref={passageTextRef}
           onMouseUp={handlePassageMouseUp}
@@ -344,6 +345,7 @@ export function PassagePane({
         assets.map((asset) => (
           <DiagramFrame key={asset.id} asset={asset} onZoom={onZoomAsset} />
         ))}
+      </div>
 
       {enableHighlights && popover && !disabled && (
         <HighlightPopover

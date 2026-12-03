@@ -7,8 +7,8 @@ import { Calculator, Highlighter } from "lucide-react";
 export function HeroWorkspacePreview() {
   return (
     <div aria-hidden="true" className="lg-preview-stage select-none">
-      <div className="lg-preview-orb-cobalt" />
-      <div className="lg-preview-orb-sky" />
+      <div className="lg-preview-orb-1" />
+      <div className="lg-preview-orb-2" />
 
       <div className="lg-preview-frame p-3.5 sm:p-4">
         {/* Top Mini Chrome Bar */}
