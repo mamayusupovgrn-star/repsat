@@ -1,0 +1,6 @@
+[build.environment]
+  # NODE_VERSION is stored as a secret-flagged variable, but its value is just a
+  # Node.js version number that legitimately appears in package.json,
+  # package-lock.json and the docs. Exclude it from secrets scanning so those
+  # matches don't fail the deploy. Real secrets are still scanned.
+  SECRETS_SCAN_OMIT_KEYS = "NODE_VERSION"
