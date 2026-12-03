@@ -4,6 +4,7 @@ import { AlertTriangle, ArrowRight, Monitor, X } from "lucide-react";
 import { PublicHeader } from "../components/layout/PublicHeader";
 import { PublicFooter } from "../components/layout/PublicFooter";
 import { ModulePicker } from "../components/home/ModulePicker";
+import { HeroWorkspacePreview } from "../components/home/HeroWorkspacePreview";
 import { RehearseStrip } from "../components/home/RehearseStrip";
 import { ResumeRunBanner } from "../components/home/ResumeRunBanner";
 import { RecentRunsList } from "../components/home/RecentRunsList";
@@ -110,7 +111,7 @@ export function HomePage() {
       <PublicHeader />
 
       {recoveryVisible && (
-        <div className="mx-auto mt-4 w-full max-w-[1040px] px-4 md:px-6">
+        <div className="mx-auto mt-4 w-full max-w-[1120px] px-4 md:px-6">
           <div
             role="status"
             aria-live="polite"
@@ -149,54 +150,55 @@ export function HomePage() {
         />
       )}
 
-      <main className="mx-auto w-full max-w-[1040px] flex-1 space-y-12 px-4 py-8 md:space-y-14 md:px-6 md:py-12">
+      <main className="mx-auto w-full max-w-[1120px] flex-1 space-y-12 px-4 py-8 md:space-y-16 md:px-6 md:py-12">
         {/* Hero Section */}
         <section
           aria-labelledby="hero-heading"
-          className="rounded-[16px] lg-glass p-6 md:p-8 lg-reveal lg-stagger-0"
+          className="lg-hero-grid pt-2 md:pt-4 lg-reveal lg-stagger-0"
         >
-          <h1
-            id="hero-heading"
-            className="text-[1.875rem] font-bold leading-[1.15] text-[#0F172A] md:text-[2.5rem]"
-          >
-            One More Run.
-          </h1>
+          <div>
+            <h1 id="hero-heading" className="lg-display-h1">
+              One More Run.
+            </h1>
 
-          <p className="mt-4 max-w-[680px] text-[1rem] font-normal leading-[1.6] text-[#0F172A] md:text-[1.125rem]">
-            Rehearse the Digital SAT testing experience — timing, navigation,
-            and tools — so the interface feels familiar before test day.
-          </p>
+            <p className="lg-hero-sub mt-5">
+              Rehearse the Digital SAT testing experience — timing, navigation,
+              and tools — so the interface feels familiar before test day.
+            </p>
 
-          <div className="mt-6 flex flex-wrap items-center gap-3">
-            <Link
-              to="/run/intro"
-              onClick={handleHeroIntroClick}
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] lg-btn-primary px-5 py-3 text-[16px] font-medium no-underline"
-            >
-              <span>Start Intro Run — 4 Questions</span>
-              <ArrowRight size={20} strokeWidth={2} aria-hidden="true" />
-            </Link>
+            <div className="mt-7 flex flex-wrap items-center gap-3">
+              <Link
+                to="/run/intro"
+                onClick={handleHeroIntroClick}
+                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] lg-btn-primary px-5 py-3 text-[16px] font-medium no-underline"
+              >
+                <span>Start Intro Run — 4 Questions</span>
+                <ArrowRight size={20} strokeWidth={2} aria-hidden="true" />
+              </Link>
 
-            <a
-              href="#modules"
-              className="inline-flex min-h-[44px] items-center justify-center rounded-[12px] lg-btn-secondary px-4 py-[10px] text-[15px] font-medium no-underline"
-            >
-              Explore Full Modules
-            </a>
+              <a
+                href="#modules"
+                className="inline-flex min-h-[44px] items-center justify-center rounded-[12px] lg-btn-secondary px-4 py-[10px] text-[15px] font-medium no-underline"
+              >
+                Explore Full Modules
+              </a>
+            </div>
+
+            <p className="mt-4 flex items-start gap-2 text-[0.875rem] font-normal leading-[1.5] text-[#475569] sm:items-center">
+              <Monitor
+                size={16}
+                strokeWidth={2}
+                className="mt-0.5 shrink-0 text-[#2563EB] sm:mt-0"
+                aria-hidden="true"
+              />
+              <span>
+                Recommended on desktop or tablet for the most realistic
+                split-screen rehearsal.
+              </span>
+            </p>
           </div>
 
-          <p className="mt-4 flex items-start gap-2 text-[0.875rem] font-normal leading-[1.5] text-[#475569] sm:items-center">
-            <Monitor
-              size={16}
-              strokeWidth={2}
-              className="mt-0.5 shrink-0 text-[#2563EB] sm:mt-0"
-              aria-hidden="true"
-            />
-            <span>
-              Recommended on desktop or tablet for the most realistic
-              split-screen rehearsal.
-            </span>
-          </p>
+          <HeroWorkspacePreview />
         </section>
 
         <div className="lg-reveal lg-stagger-1">

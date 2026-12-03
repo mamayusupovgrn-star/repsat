@@ -47,26 +47,20 @@ const REHEARSE_ITEMS: RehearseItem[] = [
 export function RehearseStrip() {
   return (
     <section aria-labelledby="rehearse-heading">
-      <h2
-        id="rehearse-heading"
-        className="text-[1.5rem] font-bold leading-[1.25] text-[var(--color-brand-navy)]"
-      >
+      <h2 id="rehearse-heading" className="lg-section-h2">
         What You&apos;ll Rehearse
       </h2>
 
-      <div className="mt-5 grid gap-4 [grid-template-columns:repeat(auto-fit,minmax(180px,1fr))]">
+      <div className="mt-5 grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-5">
         {REHEARSE_ITEMS.map(({ title, description, Icon }, idx) => (
           <article
             key={title}
-            className={`rounded-[16px] lg-glass p-4 lg-reveal lg-stagger-${Math.min(idx, 4)}`}
+            className={`lg-card-rehearse p-4 md:p-[18px] lg-reveal lg-stagger-${Math.min(idx, 4)}`}
           >
-            <Icon
-              size={20}
-              strokeWidth={2}
-              className="text-[#2563EB]"
-              aria-hidden="true"
-            />
-            <h3 className="mt-3 text-[15px] font-bold leading-[1.3] text-[#0F172A]">
+            <span className="lg-icon-well-rehearse" aria-hidden="true">
+              <Icon size={18} strokeWidth={2} />
+            </span>
+            <h3 className="mt-3.5 text-[15px] font-bold leading-[1.3] tracking-[-0.015em] text-[#0F172A]">
               {title}
             </h3>
             <p className="mt-1.5 text-[0.875rem] font-normal leading-[1.5] text-[#475569]">

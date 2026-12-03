@@ -53,88 +53,80 @@ export function ModulePicker({ onStartModule }: ModulePickerProps = {}) {
   };
 
   return (
-    <section id="modules" aria-labelledby="modules-heading" className="scroll-mt-6">
-      <h2
-        id="modules-heading"
-        className="text-[1.5rem] font-bold leading-[1.25] text-[var(--color-brand-navy)]"
-      >
-        Choose a Practice Run
-      </h2>
+    <section id="modules" aria-labelledby="modules-heading" className="scroll-mt-24">
+      <div className="flex flex-wrap items-end justify-between gap-4">
+        <h2 id="modules-heading" className="lg-section-h2">
+          Choose a Practice Run
+        </h2>
 
-      {/* Shared Timing Mode Selector */}
-      <div className="mt-4">
-        <p
-          id="timing-mode-label"
-          className="text-[0.875rem] font-medium leading-[1.5] text-[var(--color-brand-navy)]"
-        >
-          Full-Module Timing Mode
-        </p>
+        {/* Shared Timing Mode Selector */}
+        <div className="flex max-w-full flex-col gap-1.5 md:items-end">
+          <p
+            id="timing-mode-label"
+            className="text-[0.875rem] font-medium leading-[1.4] text-[#334155]"
+          >
+            Full-Module Timing Mode
+          </p>
 
-        <div
-          role="radiogroup"
-          aria-labelledby="timing-mode-label"
-          className="mt-2 inline-flex max-w-full flex-wrap gap-2"
-        >
-          <button
-            ref={timedButtonRef}
-            type="button"
-            role="radio"
-            aria-checked={timingMode === "timed"}
-            onClick={() => setTimingMode("timed")}
-            onKeyDown={(e) => handleRadioKeyDown(e, "timed")}
-            className={
-              timingMode === "timed"
-                ? "min-h-[44px] cursor-pointer rounded-full lg-btn-active px-4 py-2 text-[15px] font-bold"
-                : "min-h-[44px] cursor-pointer rounded-full lg-btn-secondary px-4 py-2 text-[15px] font-medium"
-            }
+          <div
+            role="radiogroup"
+            aria-labelledby="timing-mode-label"
+            className="lg-segmented-track"
           >
-            Timed Mode (Standard)
-          </button>
-          <button
-            ref={untimedButtonRef}
-            type="button"
-            role="radio"
-            aria-checked={timingMode === "untimed"}
-            onClick={() => setTimingMode("untimed")}
-            onKeyDown={(e) => handleRadioKeyDown(e, "untimed")}
-            className={
-              timingMode === "untimed"
-                ? "min-h-[44px] cursor-pointer rounded-full lg-btn-active px-4 py-2 text-[15px] font-bold"
-                : "min-h-[44px] cursor-pointer rounded-full lg-btn-secondary px-4 py-2 text-[15px] font-medium"
-            }
-          >
-            Untimed Mode
-          </button>
+            <button
+              ref={timedButtonRef}
+              type="button"
+              role="radio"
+              aria-checked={timingMode === "timed"}
+              onClick={() => setTimingMode("timed")}
+              onKeyDown={(e) => handleRadioKeyDown(e, "timed")}
+              className={`lg-segmented-btn ${
+                timingMode === "timed" ? "lg-segmented-btn-active" : ""
+              }`}
+            >
+              Timed Mode (Standard)
+            </button>
+            <button
+              ref={untimedButtonRef}
+              type="button"
+              role="radio"
+              aria-checked={timingMode === "untimed"}
+              onClick={() => setTimingMode("untimed")}
+              onKeyDown={(e) => handleRadioKeyDown(e, "untimed")}
+              className={`lg-segmented-btn ${
+                timingMode === "untimed" ? "lg-segmented-btn-active" : ""
+              }`}
+            >
+              Untimed Mode
+            </button>
+          </div>
         </div>
-
-        <p className="mt-2 text-[0.875rem] font-normal leading-[1.5] text-[var(--color-text-secondary)]">
-          Applies to Reading &amp; Writing and Math modules. The Intro Mini-Run
-          is always untimed.
-        </p>
       </div>
 
+      <p className="mt-2.5 text-[0.875rem] font-normal leading-[1.5] text-[#475569] md:text-right">
+        Applies to Reading &amp; Writing and Math modules. The Intro Mini-Run is
+        always untimed.
+      </p>
+
       {/* Module Cards */}
-      <div className="mt-6 grid grid-cols-1 gap-5 md:grid-cols-2 lg:grid-cols-3">
+      <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-3">
         {/* Card 1 — Intro Mini-Run */}
-        <article className="flex flex-col justify-between rounded-[16px] lg-glass lg-card-interactive lg-reveal lg-stagger-1 border-t-4 border-t-[var(--color-brand-accent)] p-5 md:col-span-2 md:p-6 lg:col-span-1">
+        <article className="flex flex-col justify-between lg-card-featured lg-reveal lg-stagger-1 p-5 md:p-6">
           <div>
-            <div className="flex items-center gap-2.5">
-              <Compass
-                size={22}
-                strokeWidth={2}
-                className="shrink-0 text-[#2563EB]"
-                aria-hidden="true"
-              />
-              <h3 className="text-[1.125rem] font-bold leading-[1.3] text-[#0F172A]">
-                Intro Mini-Run
-              </h3>
+            <div className="flex items-center gap-3">
+              <span className="lg-icon-well-module" aria-hidden="true">
+                <Compass size={20} strokeWidth={2} />
+              </span>
+              <h3 className="lg-card-h3">Intro Mini-Run</h3>
             </div>
 
-            <p className="mt-2 text-[0.875rem] font-medium leading-[1.5] text-[#475569]">
-              4 Questions · Untimed (~3–5 min)
-            </p>
+            <div className="mt-3.5">
+              <span className="lg-meta-pill">
+                4 Questions · Untimed (~3–5 min)
+              </span>
+            </div>
 
-            <p className="mt-3 text-[1rem] font-normal leading-[1.6] text-[#0F172A]">
+            <p className="mt-3.5 text-[0.9375rem] font-normal leading-[1.6] text-[#0F172A]">
               Quick orientation across 2 Reading &amp; Writing and 2 Math items
               with gentle, dismissible tool hints. Unscored.
             </p>
@@ -153,27 +145,24 @@ export function ModulePicker({ onStartModule }: ModulePickerProps = {}) {
         </article>
 
         {/* Card 2 — Reading & Writing Module */}
-        <article className="flex flex-col justify-between rounded-[16px] lg-glass lg-card-interactive lg-reveal lg-stagger-2 p-5 md:p-6">
+        <article className="flex flex-col justify-between lg-card-module lg-reveal lg-stagger-2 p-5 md:p-6">
           <div>
-            <div className="flex items-center gap-2.5">
-              <BookOpen
-                size={22}
-                strokeWidth={2}
-                className="shrink-0 text-[#2563EB]"
-                aria-hidden="true"
-              />
-              <h3 className="text-[1.125rem] font-bold leading-[1.3] text-[#0F172A]">
-                Reading &amp; Writing Module
-              </h3>
+            <div className="flex items-center gap-3">
+              <span className="lg-icon-well-module" aria-hidden="true">
+                <BookOpen size={20} strokeWidth={2} />
+              </span>
+              <h3 className="lg-card-h3">Reading &amp; Writing Module</h3>
             </div>
 
-            <p className="mt-2 text-[0.875rem] font-medium leading-[1.5] text-[#475569]">
-              {timingMode === "timed"
-                ? "27 Questions · 32:00"
-                : "27 Questions · Untimed"}
-            </p>
+            <div className="mt-3.5">
+              <span className="lg-meta-pill">
+                {timingMode === "timed"
+                  ? "27 Questions · 32:00"
+                  : "27 Questions · Untimed"}
+              </span>
+            </div>
 
-            <p className="mt-3 text-[1rem] font-normal leading-[1.6] text-[#0F172A]">
+            <p className="mt-3.5 text-[0.9375rem] font-normal leading-[1.6] text-[#0F172A]">
               Practice split-screen passages, highlights and notes, Cross-Out
               Mode, Mark for Review, and end-of-module review.
             </p>
@@ -197,27 +186,24 @@ export function ModulePicker({ onStartModule }: ModulePickerProps = {}) {
         </article>
 
         {/* Card 3 — Math Module */}
-        <article className="flex flex-col justify-between rounded-[16px] lg-glass lg-card-interactive lg-reveal lg-stagger-3 p-5 md:p-6">
+        <article className="flex flex-col justify-between lg-card-module lg-reveal lg-stagger-3 p-5 md:p-6">
           <div>
-            <div className="flex items-center gap-2.5">
-              <Calculator
-                size={22}
-                strokeWidth={2}
-                className="shrink-0 text-[#2563EB]"
-                aria-hidden="true"
-              />
-              <h3 className="text-[1.125rem] font-bold leading-[1.3] text-[#0F172A]">
-                Math Module
-              </h3>
+            <div className="flex items-center gap-3">
+              <span className="lg-icon-well-module" aria-hidden="true">
+                <Calculator size={20} strokeWidth={2} />
+              </span>
+              <h3 className="lg-card-h3">Math Module</h3>
             </div>
 
-            <p className="mt-2 text-[0.875rem] font-medium leading-[1.5] text-[#475569]">
-              {timingMode === "timed"
-                ? "22 Questions · 35:00"
-                : "22 Questions · Untimed"}
-            </p>
+            <div className="mt-3.5">
+              <span className="lg-meta-pill">
+                {timingMode === "timed"
+                  ? "22 Questions · 35:00"
+                  : "22 Questions · Untimed"}
+              </span>
+            </div>
 
-            <p className="mt-3 text-[1rem] font-normal leading-[1.6] text-[#0F172A]">
+            <p className="mt-3.5 text-[0.9375rem] font-normal leading-[1.6] text-[#0F172A]">
               Rehearse multiple-choice and Student-Produced Response grid-ins
               with the floating scientific calculator and reference sheet.
             </p>
