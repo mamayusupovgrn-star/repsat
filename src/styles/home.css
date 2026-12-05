@@ -59,6 +59,8 @@
   font-weight: 600;
   text-decoration: none;
   white-space: nowrap;
+  /* soft corners to sit with the glass; exam controls stay square */
+  border-radius: 14px;
 }
 
 .h-btn svg {
@@ -82,12 +84,22 @@
 }
 
 /* ---------- Header (no bar) ---------- */
+/* A frosted-glass pill that floats over the page as you scroll */
 .h-header {
+  position: sticky;
+  top: 12px;
+  z-index: 40;
   display: flex;
   align-items: center;
   justify-content: space-between;
   gap: 12px;
-  padding: 20px var(--margin) 0;
+  margin: 12px var(--margin) 0;
+  padding: 6px 8px 6px 14px;
+  border-radius: 18px;
+  background-color: rgba(255, 255, 255, 0.55);
+  -webkit-backdrop-filter: blur(18px) saturate(1.6);
+  backdrop-filter: blur(18px) saturate(1.6);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.75), 0 12px 32px -20px rgba(11, 16, 51, 0.45); /* taste-skill-ignore: the header floats over content */
 }
 
 .h-wordmark {
@@ -118,6 +130,7 @@
   font-size: 15px;
   font-weight: 500;
   text-decoration: none;
+  white-space: nowrap;
   transition: color var(--dur-ui) var(--ease-out);
 }
 
@@ -128,6 +141,10 @@
 @media (max-width: 560px) {
   .h-nav-link.h-nav-optional {
     display: none;
+  }
+
+  .h-nav-link {
+    padding: 0 8px;
   }
 }
 
@@ -176,7 +193,7 @@
 
 .h-statement {
   margin: 0;
-  padding-top: clamp(40px, 9vh, 120px);
+  padding-top: clamp(32px, 6vh, 96px);
   /* "ONE MORE" measures 4.04em in Big Shoulders: size it to the text column
      so the statement is two lines at every width. */
   font-size: min(26rem, calc((100vw - 2 * var(--margin) - 16px) / 4.12));
@@ -198,13 +215,28 @@
   display: inline-block;
 }
 
+/* "RUN." carries the exam's yellow highlight */
+.h-line-right > span {
+  position: relative;
+  isolation: isolate;
+}
+
+.h-line-right > span::before {
+  content: "";
+  position: absolute;
+  inset: 0 -0.03em 0.03em;
+  z-index: -1;
+  background-color: var(--signal);
+  transform-origin: left center;
+}
+
 .h-hero-foot {
   display: grid;
   grid-template-columns: minmax(0, 1fr) auto;
   align-items: end;
   gap: 24px 48px;
   margin-top: auto;
-  padding-top: clamp(32px, 7vh, 96px);
+  padding-top: clamp(24px, 4vh, 64px);
 }
 
 .h-hero-sentence {
@@ -218,6 +250,62 @@
   gap: 8px;
   margin-top: 12px;
   color: var(--ink-soft);
+}
+
+/* Device advice is only for phone visitors */
+@media (min-width: 768px) {
+  .h-hero-note {
+    display: none;
+  }
+}
+
+/* "38 days to your SAT" */
+.h-countdown {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 16px;
+  margin-top: 20px;
+}
+
+.h-countdown-line {
+  margin: 0;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--step-lead);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.h-countdown-num {
+  display: inline-block;
+  padding: 0.04em 0.18em 0;
+  background-color: var(--signal);
+  font-variant-numeric: tabular-nums;
+}
+
+.h-countdown-label {
+  font-size: var(--step-body);
+  font-weight: 600;
+  color: var(--ink);
+}
+
+.h-countdown-input {
+  min-height: 44px;
+  padding: 0 12px;
+  font: inherit;
+  color: var(--ink);
+}
+
+.h-countdown-action {
+  min-height: 44px;
+  padding: 0;
+  border: 0;
+  background: none;
+  font-size: var(--step-small);
+  font-weight: 500;
+  cursor: pointer;
 }
 
 @media (max-width: 767px) {
@@ -254,8 +342,51 @@
   animation-delay: 110ms;
 }
 
+/* Once the lines land, a highlighter stroke runs behind "RUN." */
+.h-motion .h-line-right > span::before {
+  animation: hHighlight 520ms cubic-bezier(0.65, 0, 0.35, 1) 820ms both;
+}
+
 .h-motion .h-hero-foot {
   animation: hFadeUp 700ms var(--ease-out) 380ms both;
+}
+
+@keyframes hHighlight {
+  from { transform: scaleX(0); }
+  to { transform: none; }
+}
+
+/* Public pages sit on test-day scratch paper; exam screens stay plain */
+.h-paper {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='11' cy='11' r='1' fill='%230b1033' fill-opacity='0.16'/%3E%3C/svg%3E");
+}
+
+/* One highlighted word per section heading, in the exam's highlighter colours */
+.h-mark {
+  position: relative;
+  isolation: isolate;
+  white-space: nowrap;
+}
+
+.h-mark::before {
+  content: "";
+  position: absolute;
+  inset: 0.04em -0.06em 0;
+  z-index: -1;
+  background-color: var(--color-hl-yellow);
+  transform-origin: left center;
+}
+
+.h-mark[data-tone="blue"]::before { background-color: var(--color-hl-blue); }
+.h-mark[data-tone="pink"]::before { background-color: var(--color-hl-pink); }
+
+.h-motion .h-mark::before {
+  transform: scaleX(0);
+  transition: transform 520ms cubic-bezier(0.65, 0, 0.35, 1) 420ms;
+}
+
+.h-motion .is-in .h-mark::before {
+  transform: none;
 }
 
 @keyframes hLineRise {
@@ -283,9 +414,73 @@
   transform: none;
 }
 
+/* ---------- Liquid layer: highlighter ink drifting behind glass ---------- */
+.h-liquid {
+  position: relative;
+  isolation: isolate;
+}
+
+.h-ink {
+  position: absolute;
+  inset: -120px 0 0;
+  z-index: -1;
+  overflow: clip;
+  pointer-events: none;
+}
+
+.h-ink span {
+  position: absolute;
+  width: 44vw;
+  aspect-ratio: 1;
+  border-radius: 50%;
+  filter: blur(clamp(60px, 8vw, 120px));
+  opacity: 0.5;
+  will-change: transform;
+}
+
+.h-ink span:nth-child(1) {
+  top: 2%;
+  left: -10%;
+  background-color: var(--signal);
+  animation: hDriftA 26s ease-in-out infinite alternate;
+}
+
+.h-ink span:nth-child(2) {
+  top: 14%;
+  right: -12%;
+  background-color: var(--blob-blue);
+  animation: hDriftB 31s ease-in-out infinite alternate;
+}
+
+.h-ink span:nth-child(3) {
+  top: 52%;
+  left: 24%;
+  background-color: var(--blob-pink);
+  opacity: 0.4;
+  animation: hDriftC 28s ease-in-out infinite alternate;
+}
+
+@keyframes hDriftA {
+  to { transform: translate(18vw, 22vh) scale(1.15); }
+}
+
+@keyframes hDriftB {
+  to { transform: translate(-16vw, 30vh) scale(0.9); }
+}
+
+@keyframes hDriftC {
+  to { transform: translate(20vw, -18vh) scale(1.2); }
+}
+
+@media (max-width: 767px) {
+  .h-ink span {
+    width: 80vw;
+  }
+}
+
 /* ---------- Modules table ---------- */
 .h-modules {
-  background-color: var(--surface);
+  background-color: transparent;
   padding-block: clamp(72px, 9vw, 140px);
   scroll-margin-top: 0;
 }
@@ -310,12 +505,19 @@
   list-style: none;
 }
 
+/* Each module is a glass card over the ink */
 .h-row {
   display: grid;
-  grid-template-columns: 30% 22% minmax(0, 1fr) auto;
+  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) clamp(220px, 19vw, 260px);
   align-items: center;
   gap: 8px 24px;
-  padding: clamp(18px, 2vw, 28px) 0;
+  margin-bottom: 12px;
+  padding: clamp(18px, 2vw, 28px) clamp(18px, 2.4vw, 32px);
+  border-radius: 20px;
+  background-color: rgba(255, 255, 255, 0.5);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  backdrop-filter: blur(16px) saturate(1.5);
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8); /* taste-skill-ignore: glass edge highlight, not a drop shadow */
   font-size: clamp(1.25rem, 0.7rem + 1.5vw, 2.125rem);
   line-height: 1.15;
   font-weight: 500;
@@ -330,8 +532,7 @@
   line-height: inherit;
 }
 
-.h-row .h-row-meta,
-.h-row .h-row-desc {
+.h-row .h-row-meta {
   font-size: var(--step-lead);
   line-height: 1.3;
 }
@@ -340,12 +541,8 @@
   font-variant-numeric: tabular-nums;
 }
 
-.h-row-desc {
-  color: var(--ink-soft);
-}
-
 .h-row .h-btn {
-  min-width: 220px;
+  width: 100%;
 }
 
 .h-part-head {
@@ -385,14 +582,12 @@
     grid-template-columns: minmax(0, 1fr) auto;
     grid-template-areas:
       "name btn"
-      "meta btn"
-      "desc btn";
+      "meta btn";
     row-gap: 4px;
   }
 
   .h-row h3 { grid-area: name; }
   .h-row .h-row-meta { grid-area: meta; font-size: var(--step-body); }
-  .h-row .h-row-desc { grid-area: desc; font-size: var(--step-body); }
   .h-row .h-row-action { grid-area: btn; }
   .h-row .h-btn { min-width: 0; }
 
@@ -410,7 +605,7 @@
 @media (max-width: 639px) {
   .h-row {
     grid-template-columns: 1fr;
-    grid-template-areas: "name" "meta" "desc" "btn";
+    grid-template-areas: "name" "meta" "btn";
   }
 
   .h-row .h-row-action { margin-top: 12px; }
@@ -629,7 +824,7 @@
 }
 
 .h-band {
-  background-color: var(--ground);
+  background-color: transparent;
   transition: background-color 360ms var(--ease-out);
 }
 
@@ -667,14 +862,8 @@
   padding-bottom: clamp(40px, 5vw, 72px);
 }
 
-.h-band-detail > p {
-  margin: 0;
-  max-width: 36ch;
-  font-size: var(--step-lead);
-  line-height: 1.35;
-}
-
 .h-band-figure {
+  grid-column: -2 / -1;
   justify-self: end;
   width: min(100%, 600px);
 }
@@ -893,20 +1082,23 @@
 
 .h-faq-text {
   grid-column: 5 / -1;
-  columns: 2;
-  column-gap: 56px;
+  max-width: 62ch;
 }
 
+/* One question per row: the question at lead size, its answer below */
 .h-faq-text p {
-  margin: 0 0 20px;
-  break-inside: avoid;
-  font-size: 17px;
+  margin: 0 0 32px;
+  font-size: var(--step-body);
   line-height: 1.55;
   color: var(--ink);
 }
 
 .h-faq-text strong {
+  display: block;
+  margin-bottom: 6px;
+  font-size: var(--step-lead);
   font-weight: 650;
+  line-height: 1.25;
 }
 
 @media (max-width: 899px) {
@@ -915,13 +1107,8 @@
     grid-column: 1 / -1;
   }
 
-  .h-faq-text {
-    columns: 1;
-  }
-
   .h-faq-text p {
-    font-size: 16px;
-    margin-bottom: 18px;
+    margin-bottom: 24px;
   }
 }
 
@@ -932,7 +1119,9 @@
   flex-direction: column;
   background-color: var(--ink);
   color: #ffffff;
-  overflow: hidden;
+  /* clip, not hidden: hidden would make the footer its own scroller and freeze the wordmark fill */
+  overflow: clip;
+  view-timeline: --footer block;
 }
 
 
@@ -1003,7 +1192,7 @@
 
 .h-footer-legal p {
   margin: 0;
-  font-size: 13px;
+  font-size: 16px;
   line-height: 1.5;
 }
 
@@ -1027,6 +1216,34 @@
 .h-footer[data-variant="compact"] .h-footer-name {
   font-size: 22vw;
 }
+
+/* The wordmark starts as an outline; a solid copy is uncovered left to right
+   as the page ends. Browsers without scroll timelines keep the solid wordmark. */
+@supports (animation-timeline: view()) {
+  .h-motion .h-footer-name {
+    position: relative;
+    width: fit-content;
+    color: transparent;
+    -webkit-text-stroke: 2px #ffffff;
+  }
+
+  .h-motion .h-footer-name::after {
+    content: attr(data-text);
+    position: absolute;
+    inset: 0;
+    padding-inline: inherit;
+    color: #ffffff;
+    animation: hNameFill linear both;
+    animation-timeline: --footer;
+    animation-range: entry 60% entry 100%;
+  }
+}
+
+@keyframes hNameFill {
+  from { clip-path: inset(-0.3em 100% -0.3em 0); }
+  to { clip-path: inset(-0.3em 0 -0.3em 0); }
+}
+
 
 @media (max-width: 767px) {
   .h-footer-invite,
@@ -1063,7 +1280,9 @@
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
+  .h-ink span,
   .h-motion .h-line > span,
+  .h-motion .h-line-right > span::before,
   .h-motion .h-hero-foot,
   .h-motion .h-band-detail {
     animation: none;

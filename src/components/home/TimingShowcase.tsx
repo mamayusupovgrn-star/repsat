@@ -78,18 +78,8 @@ export function TimingShowcase() {
     >
       <div className="h-grid h-wrap h-timing-top">
         <h2 id="timing-heading" className="h-head" data-reveal>
-          Timed like test day
+          Timed like <span className="h-mark" data-tone="blue">test day</span>
         </h2>
-        <p
-          className="h-body"
-          data-reveal
-          style={{ "--i": 1 } as React.CSSProperties}
-        >
-          The clock counts down to a fixed deadline, so closing the tab
-          doesn&rsquo;t pause it. Hide it if it distracts you; with five
-          minutes left it comes back by itself and stays. When time runs out,
-          your answers are submitted for you.
-        </p>
       </div>
 
       <div className="h-grid h-wrap h-specimens">

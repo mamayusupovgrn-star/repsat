@@ -3,6 +3,7 @@ import { ArrowRight, ArrowUpRight } from "lucide-react";
 import { DocLayout, DocSection } from "../components/layout/DocLayout";
 import { LegalDisclaimer } from "../components/layout/LegalDisclaimer";
 import { WorkspaceFragment } from "../components/home/WorkspaceFragment";
+import { FaqSection } from "../components/home/FaqSection";
 import {
   CalculatorFragment,
   CrossOutFragment,
@@ -17,35 +18,38 @@ export function AboutPage() {
       title="About RepSAT & How It Works"
       lead="A free rehearsal room for the digital SAT: the timer, the split screen and the tools, so none of them is new on test day."
       closing={
-        <section
-          aria-labelledby="about-start-heading"
-          className="d-band"
-        >
-          <div className="h-wrap h-grid d-band-inner">
-            <h2 id="about-start-heading" className="h-head" data-reveal>
-              Start with four questions.
-            </h2>
-            <div
-              className="d-cta"
-              data-reveal
-              style={{ "--i": 1 } as React.CSSProperties}
-            >
-              <Link to="/run/intro" className="h-btn ui-btn-primary">
-                <span>Start Intro Run — 4 Questions</span>
-                <ArrowRight size={20} strokeWidth={2} aria-hidden="true" />
-              </Link>
-              <a
-                href={FEEDBACK_FORM_URL}
-                target="_blank"
-                rel="noopener noreferrer"
-                className="h-btn d-btn-plain"
+        <>
+          <FaqSection />
+          <section
+            aria-labelledby="about-start-heading"
+            className="d-band"
+          >
+            <div className="h-wrap h-grid d-band-inner">
+              <h2 id="about-start-heading" className="h-head" data-reveal>
+                Start with four questions.
+              </h2>
+              <div
+                className="d-cta"
+                data-reveal
+                style={{ "--i": 1 } as React.CSSProperties}
               >
-                <span>Report an issue / Give feedback</span>
-                <ArrowUpRight size={18} strokeWidth={2} aria-hidden="true" />
-              </a>
+                <Link to="/run/intro" className="h-btn ui-btn-primary">
+                  <span>Start Intro Run — 4 Questions</span>
+                  <ArrowRight size={20} strokeWidth={2} aria-hidden="true" />
+                </Link>
+                <a
+                  href={FEEDBACK_FORM_URL}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="h-btn d-btn-plain"
+                >
+                  <span>Report an issue / Give feedback</span>
+                  <ArrowUpRight size={18} strokeWidth={2} aria-hidden="true" />
+                </a>
+              </div>
             </div>
-          </div>
-        </section>
+          </section>
+        </>
       }
     >
       <figure className="d-figure" data-reveal>

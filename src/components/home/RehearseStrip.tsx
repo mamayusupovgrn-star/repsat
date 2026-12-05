@@ -6,7 +6,6 @@ type BandTone = "yellow" | "blue" | "pink" | "green" | "indigo";
 interface ToolBand {
   id: string;
   sentence: string;
-  consequence: string;
   tone: BandTone;
   figure: ReactNode;
 }
@@ -186,40 +185,30 @@ const TOOL_BANDS: ToolBand[] = [
   {
     id: "timer",
     sentence: "Hide the timer until it matters.",
-    consequence:
-      "It comes back by itself at 05:00 with a heads-up, and stays visible to the end.",
     tone: "yellow",
     figure: <TimerFragment />,
   },
   {
     id: "highlight",
     sentence: "Highlight passages in three colors.",
-    consequence:
-      "Yellow, blue or pink, plus a note of up to 240 characters on any highlight.",
     tone: "blue",
     figure: <HighlightFragment />,
   },
   {
     id: "crossout",
     sentence: "Cross out answers you've ruled out.",
-    consequence:
-      "Undo brings the last one back, and a crossed-out answer can't stay selected.",
     tone: "pink",
     figure: <CrossOutFragment />,
   },
   {
     id: "flag",
     sentence: "Flag questions to revisit later.",
-    consequence:
-      "Flags show in the question menu and on the Check Your Work grid before you submit.",
     tone: "green",
     figure: <FlagFragment />,
   },
   {
     id: "calculator",
     sentence: "Keep a calculator one click away.",
-    consequence:
-      "Scientific, in degrees or radians, and it remembers your last 5 results.",
     tone: "indigo",
     figure: <CalculatorFragment />,
   },
@@ -230,6 +219,8 @@ export function RehearseStrip() {
     timer: true,
     highlight: true,
     crossout: true,
+    flag: true,
+    calculator: true,
   });
 
   const toggle = (id: string) =>
@@ -239,7 +230,7 @@ export function RehearseStrip() {
     <section aria-labelledby="rehearse-heading" className="h-tools">
       <div className="h-grid h-wrap h-tools-intro">
         <h2 id="rehearse-heading" className="h-head" data-reveal>
-          What You'll Rehearse
+          What You'll <span className="h-mark" data-tone="pink">Rehearse</span>
         </h2>
         <p
           className="h-lead"
@@ -283,7 +274,6 @@ export function RehearseStrip() {
 
               {isOn && (
                 <div className="h-band-detail">
-                  <p>{band.consequence}</p>
                   <div className="h-band-figure">{band.figure}</div>
                 </div>
               )}

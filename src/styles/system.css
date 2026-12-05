@@ -278,6 +278,7 @@
   /* ---------- Segmented control (timing mode) ---------- */
   .ui-segmented-track {
     position: relative;
+    border-radius: 14px;
     display: inline-grid;
     grid-template-columns: 1fr 1fr;
     background-color: var(--surface-2);
@@ -291,6 +292,7 @@
     bottom: 4px;
     left: 4px;
     width: calc(50% - 4px);
+    border-radius: 10px;
     background-color: var(--ink);
     transition: transform 260ms var(--ease-out);
   }
@@ -326,6 +328,7 @@
      its label is measured (and read) against ink, not the track. */
   .ui-segmented-btn-active,
   .ui-segmented-btn-active:hover {
+    border-radius: 10px;
     color: #ffffff;
     background-color: var(--ink);
     transition:

@@ -24,6 +24,10 @@
   --accent-line: #9aabeb;
   --signal: #fedb00;
 
+  /* Liquid background blobs: saturated versions of the highlighter colours */
+  --blob-blue: #8fb3ff;
+  --blob-pink: #ff9cc6;
+
   /* Highlighter colours (also the colour fields of the homepage) */
   --color-hl-yellow: #fff1a8;
   --color-hl-blue: #d6e6ff;

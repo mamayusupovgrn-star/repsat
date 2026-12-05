@@ -4,6 +4,7 @@ import type { HighlightRecord } from "../engine/highlight-engine";
 export const ACTIVE_RUN_STORAGE_KEY = "repsat:v1:active-run";
 export const RUN_HISTORY_STORAGE_KEY = "repsat:v1:history";
 export const MAX_SAVED_RUNS = 10;
+export const TEST_DATE_STORAGE_KEY = "repsat:v1:test-date";
 
 export type TimingMode = "timed" | "untimed";
 

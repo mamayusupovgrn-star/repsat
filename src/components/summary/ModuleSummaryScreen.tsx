@@ -16,7 +16,10 @@ import type {
   GradedQuestionResult,
   RunSubmissionResult,
 } from "../../engine/scoring-engine";
-import type { ToolUsageStats } from "../../storage/storage-schema";
+import type {
+  CompletedRunRecord,
+  ToolUsageStats,
+} from "../../storage/storage-schema";
 import { MathText } from "../exam/MathText";
 import { LegalDisclaimer } from "../layout/LegalDisclaimer";
 import { QuestionReviewModal } from "./QuestionReviewModal";
@@ -29,6 +32,8 @@ export interface ModuleSummaryScreenProps {
   toolUsage: ToolUsageStats;
   onOneMoreRun: () => void;
   onSwitchModule?: () => void;
+  /** The previous saved run of the same module, for "since your last run". */
+  previousRun?: Pick<CompletedRunRecord, "correctCount" | "elapsedSeconds"> | null;
 }
 
 type ReviewFilter = "all" | "incorrect" | "unanswered" | "flagged";
@@ -40,6 +45,31 @@ export function formatDurationReadable(totalSeconds: number): string {
   const mins = Math.floor(clamped / 60);
   const secs = clamped % 60;
   return `${mins} min ${String(secs).padStart(2, "0")} sec`;
+}
+
+type RunNumbers = Pick<CompletedRunRecord, "correctCount" | "elapsedSeconds">;
+
+/** "+3 correct · 2 min 10 sec faster" compared with the previous run of the module. */
+export function describeChangeSinceLastRun(
+  current: RunNumbers,
+  previous: RunNumbers,
+): string {
+  const parts: string[] = [];
+  if (current.correctCount !== null && previous.correctCount !== null) {
+    const delta = current.correctCount - previous.correctCount;
+    parts.push(
+      delta === 0
+        ? "Same score"
+        : `${delta > 0 ? "+" : "−"}${Math.abs(delta)} correct`,
+    );
+  }
+  const seconds = Math.round(current.elapsedSeconds - previous.elapsedSeconds);
+  parts.push(
+    seconds === 0
+      ? "same time"
+      : `${formatDurationReadable(Math.abs(seconds))} ${seconds < 0 ? "faster" : "slower"}`,
+  );
+  return parts.join(" · ");
 }
 
 function OutcomeBadge({ outcome }: { outcome: GradedQuestionResult["outcome"] }) {
@@ -73,6 +103,7 @@ export function ModuleSummaryScreen({
   toolUsage,
   onOneMoreRun,
   onSwitchModule,
+  previousRun = null,
 }: ModuleSummaryScreenProps) {
   const [filter, setFilter] = useState<ReviewFilter>("all");
   const [activeReviewIndex, setActiveReviewIndex] = useState<number | null>(
@@ -169,7 +200,9 @@ export function ModuleSummaryScreen({
         </p>
 
         {/* Pacing 2-Column Strip */}
-        <div className="mt-5 grid grid-cols-1 gap-3 sm:grid-cols-2">
+        <div
+          className={`mt-5 grid grid-cols-1 gap-3 ${previousRun ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}
+        >
           <div className="rounded-none bg-white/10 px-4 py-3.5">
             <p className="text-[13px] font-medium text-white/75">
               Time spent
@@ -187,6 +220,17 @@ export function ModuleSummaryScreen({
               {formatDurationReadable(result.averageSecondsPerQuestion)}
             </p>
           </div>
+
+          {previousRun && (
+            <div className="rounded-none bg-white/10 px-4 py-3.5">
+              <p className="text-[13px] font-medium text-white/75">
+                Since your last run
+              </p>
+              <p className="mt-1 text-[18px] font-bold text-[var(--signal)] [font-variant-numeric:tabular-nums]">
+                {describeChangeSinceLastRun(result, previousRun)}
+              </p>
+            </div>
+          )}
         </div>
       </section>
 

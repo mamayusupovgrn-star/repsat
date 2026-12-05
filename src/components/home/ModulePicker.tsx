@@ -11,7 +11,6 @@ export interface ModulePickerProps {
 interface ModuleRow {
   title: string;
   meta: (mode: TimingMode) => string;
-  description: string;
   actionLabel: string;
   href: (mode: TimingMode) => string;
 }
@@ -20,7 +19,6 @@ const MODULE_ROWS: ModuleRow[] = [
   {
     title: "Intro Mini-Run",
     meta: () => "4 Questions · Untimed (~3–5 min)",
-    description: "Two reading, two math, with tips. Unscored.",
     actionLabel: "Start Intro Run",
     href: () => "/run/intro",
   },
@@ -28,7 +26,6 @@ const MODULE_ROWS: ModuleRow[] = [
     title: "Reading & Writing Module",
     meta: (mode) =>
       mode === "timed" ? "27 Questions · 32:00" : "27 Questions · Untimed",
-    description: "Passages, highlights, cross-out, review.",
     actionLabel: "Start R&W Module",
     href: (mode) => `/run/rw?mode=${mode}`,
   },
@@ -36,7 +33,6 @@ const MODULE_ROWS: ModuleRow[] = [
     title: "Math Module",
     meta: (mode) =>
       mode === "timed" ? "22 Questions · 35:00" : "22 Questions · Untimed",
-    description: "Calculator, reference sheet, grid-ins.",
     actionLabel: "Start Math Module",
     href: (mode) => `/run/math?mode=${mode}`,
   },
@@ -90,7 +86,7 @@ export function ModulePicker({ onStartModule }: ModulePickerProps = {}) {
     <section id="modules" aria-labelledby="modules-heading">
       <div className="h-modules-top">
         <h2 id="modules-heading" className="h-head m-0" data-reveal>
-          Choose a Practice Run
+          Choose a <span className="h-mark">Practice Run</span>
         </h2>
 
         <div className="h-timing-control" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
@@ -157,7 +153,6 @@ export function ModulePicker({ onStartModule }: ModulePickerProps = {}) {
             >
               <h3>{row.title}</h3>
               <p className="h-row-meta">{row.meta(timingMode)}</p>
-              <p className="h-row-desc">{row.description}</p>
               <div className="h-row-action">
                 <Link
                   to={href}
@@ -173,10 +168,6 @@ export function ModulePicker({ onStartModule }: ModulePickerProps = {}) {
         })}
       </ol>
 
-      <p className="h-small m-0 mt-6 text-[var(--ink-soft)]">
-        Each module is one module-length practice run, not a full-length
-        adaptive test.
-      </p>
     </section>
   );
 }

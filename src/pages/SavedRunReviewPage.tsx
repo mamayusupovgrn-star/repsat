@@ -2,7 +2,11 @@ import { Link, useNavigate, useParams } from "react-router";
 import { ArrowLeft, FileQuestion } from "lucide-react";
 import { getQuestionBank } from "../data/questions";
 import { scoreCompletedRun } from "../engine/scoring-engine";
-import { getCompletedRunById } from "../storage/storage-service";
+import {
+  findPreviousRun,
+  getCompletedRunById,
+  loadRunHistory,
+} from "../storage/storage-service";
 import { PublicHeader } from "../components/layout/PublicHeader";
 import { PublicFooter } from "../components/layout/PublicFooter";
 import { ModuleSummaryScreen } from "../components/summary/ModuleSummaryScreen";
@@ -115,6 +119,11 @@ export function SavedRunReviewPage() {
           result={reconstructedResult}
           questions={bank.questions}
           toolUsage={record.toolUsage}
+          previousRun={findPreviousRun(
+            loadRunHistory().runs,
+            record.runId,
+            record.runType,
+          )}
           onOneMoreRun={() =>
             navigate(`/run/${record.runType}?mode=${record.timingMode}`)
           }

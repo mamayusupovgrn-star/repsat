@@ -9,8 +9,8 @@ import { ResumeRunBanner } from "../components/home/ResumeRunBanner";
 import { RecentRunsList } from "../components/home/RecentRunsList";
 import { TimingShowcase } from "../components/home/TimingShowcase";
 import { WorkspaceFragment } from "../components/home/WorkspaceFragment";
-import { FaqSection } from "../components/home/FaqSection";
 import { useScrollReveal } from "../components/home/useScrollReveal";
+import { TestDateCountdown } from "../components/home/TestDateCountdown";
 import { ConfirmDialog } from "../components/exam/ConfirmDialog";
 import type {
   ActiveRunState,
@@ -114,7 +114,7 @@ export function HomePage() {
   return (
     <div
       ref={rootRef}
-      className={`flex min-h-svh flex-col ui-canvas${motionEnabled ? " h-motion" : ""}`}
+      className={`flex min-h-svh flex-col ui-canvas h-paper${motionEnabled ? " h-motion" : ""}`}
     >
       {recoveryVisible && (
         <div
@@ -156,48 +156,57 @@ export function HomePage() {
       <PublicHeader />
 
       <main className="flex-1">
-        <section aria-labelledby="hero-heading" className="h-hero">
-          <h1 id="hero-heading" className="h-display h-statement">
-            <span className="h-line">
-              <span>One More</span>
-            </span>{" "}
-            <span className="h-line h-line-right">
-              <span>Run.</span>
-            </span>
-          </h1>
-
-          <div className="h-hero-foot">
-            <div>
-              <p className="h-lead h-hero-sentence m-0">
-                Rehearse the digital SAT&rsquo;s timer, tools and screens in
-                your browser. Free, with no account.
-              </p>
-              <p className="h-small h-hero-note m-0">
-                <Monitor size={16} strokeWidth={2} aria-hidden="true" />
-                <span>
-                  Best on a desktop or tablet, where the split screen matches
-                  test day.
-                </span>
-              </p>
-            </div>
-
-            <Link
-              to="/run/intro"
-              onClick={handleHeroIntroClick}
-              className="h-btn ui-btn-primary"
-            >
-              <span>Start Intro Run — 4 Questions</span>
-              <ArrowRight size={20} strokeWidth={2} aria-hidden="true" />
-            </Link>
+        <div className="h-liquid">
+          <div className="h-ink" aria-hidden="true">
+            <span />
+            <span />
+            <span />
           </div>
-        </section>
 
-        <div className="h-modules h-wrap">
-          <ModulePicker onStartModule={handleStartModule} />
-          <RecentRunsList
-            runs={recentRuns}
-            onRequestClear={() => setClearHistoryDialogOpen(true)}
-          />
+          <section aria-labelledby="hero-heading" className="h-hero">
+            <h1 id="hero-heading" className="h-display h-statement">
+              <span className="h-line">
+                <span>One More</span>
+              </span>{" "}
+              <span className="h-line h-line-right">
+                <span>Run.</span>
+              </span>
+            </h1>
+
+            <div className="h-hero-foot">
+              <div>
+                <p className="h-lead h-hero-sentence m-0">
+                  Rehearse the digital SAT&rsquo;s timer, tools and screens in
+                  your browser. Free, with no account.
+                </p>
+                <TestDateCountdown />
+                <p className="h-small h-hero-note m-0">
+                  <Monitor size={16} strokeWidth={2} aria-hidden="true" />
+                  <span>
+                    Works on your phone. A laptop or tablet matches test day
+                    best.
+                  </span>
+                </p>
+              </div>
+
+              <Link
+                to="/run/intro"
+                onClick={handleHeroIntroClick}
+                className="h-btn ui-btn-primary"
+              >
+                <span>Start Intro Run — 4 Questions</span>
+                <ArrowRight size={20} strokeWidth={2} aria-hidden="true" />
+              </Link>
+            </div>
+          </section>
+
+          <div className="h-modules h-wrap">
+            <ModulePicker onStartModule={handleStartModule} />
+            <RecentRunsList
+              runs={recentRuns}
+              onRequestClear={() => setClearHistoryDialogOpen(true)}
+            />
+          </div>
         </div>
 
         <section aria-label="The exam workspace" className="h-workspace h-wrap">
@@ -215,7 +224,6 @@ export function HomePage() {
 
         <TimingShowcase />
         <RehearseStrip />
-        <FaqSection />
       </main>
 
       <PublicFooter variant="home" />

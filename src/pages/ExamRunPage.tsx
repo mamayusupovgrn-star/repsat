@@ -22,6 +22,7 @@ import {
 } from "../engine/scoring-engine";
 import type {
   ActiveRunState,
+  CompletedRunRecord,
   QuestionAttemptState,
   ToolUsageStats,
 } from "../storage/storage-schema";
@@ -30,6 +31,7 @@ import {
   loadActiveRun,
   saveActiveRun,
   saveCompletedRun,
+  findPreviousRun,
 } from "../storage/storage-service";
 import { ExamHeader } from "../components/exam/ExamHeader";
 import { ExamFooter } from "../components/exam/ExamFooter";
@@ -229,6 +231,9 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
   const [submitDialogOpen, setSubmitDialogOpen] = useState(false);
   const [submissionResult, setSubmissionResult] =
     useState<RunSubmissionResult | null>(null);
+  const [previousRun, setPreviousRun] = useState<CompletedRunRecord | null>(
+    null,
+  );
   const submissionLockRef = useRef(false);
 
   const [directionsOpen, setDirectionsOpen] = useState(false);
@@ -355,7 +360,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
             flaggedQuestionIds.push(item.questionId);
           }
         }
-        saveCompletedRun({
+        const savedRuns = saveCompletedRun({
           schemaVersion: 1,
           runId: runIdRef.current,
           runType: bank.bankId,
@@ -371,6 +376,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
           submittedAnswers,
           flaggedQuestionIds,
         });
+        setPreviousRun(findPreviousRun(savedRuns, runIdRef.current, bank.bankId));
       }
 
       setSubmissionResult(result);
@@ -986,6 +992,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
               questions={bank.questions}
               toolUsage={toolUsage}
               onOneMoreRun={handleOneMoreRun}
+              previousRun={previousRun}
             />
           )}
         </main>

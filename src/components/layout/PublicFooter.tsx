@@ -45,7 +45,7 @@ export function PublicFooter({ variant = "compact" }: PublicFooterProps) {
         <p>{COMPLEMENT_STATEMENT}</p>
       </div>
 
-      <p className="h-display h-footer-name" aria-hidden="true">
+      <p className="h-display h-footer-name" aria-hidden="true" data-text={SITE_NAME}>
         {SITE_NAME}
       </p>
     </footer>

@@ -5,7 +5,7 @@ import { PublicFooter } from "../components/layout/PublicFooter";
 
 export function NotFoundPage() {
   return (
-    <div className="flex min-h-svh flex-col ui-canvas">
+    <div className="flex min-h-svh flex-col ui-canvas h-paper">
       <PublicHeader />
 
       <main className="flex-1">

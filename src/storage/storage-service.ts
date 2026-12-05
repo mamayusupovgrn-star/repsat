@@ -3,6 +3,7 @@ import {
   ACTIVE_RUN_STORAGE_KEY,
   MAX_SAVED_RUNS,
   RUN_HISTORY_STORAGE_KEY,
+  TEST_DATE_STORAGE_KEY,
   type ActiveRunState,
   type CompletedRunRecord,
   type QuestionAttemptState,
@@ -370,4 +371,52 @@ export function clearRunHistory(): void {
   } catch {
     // Ignore storage removal errors
   }
+}
+
+/**
+ * The most recent earlier run of the same module, from history ordered newest
+ * first. Returns null if the run is not in history or has no predecessor.
+ */
+export function findPreviousRun(
+  runs: CompletedRunRecord[],
+  runId: string,
+  runType: CompletedRunRecord["runType"],
+): CompletedRunRecord | null {
+  const index = runs.findIndex((run) => run.runId === runId);
+  if (index === -1) return null;
+  return runs.slice(index + 1).find((run) => run.runType === runType) ?? null;
+}
+
+const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;
+
+/** The student's SAT date as YYYY-MM-DD, or null if unset or malformed. */
+export function loadTestDate(): string | null {
+  const storage = getLocalStorageSafely();
+  if (!storage) return null;
+  try {
+    const value = storage.getItem(TEST_DATE_STORAGE_KEY);
+    return value && ISO_DATE_PATTERN.test(value) ? value : null;
+  } catch {
+    return null;
+  }
+}
+
+export function saveTestDate(isoDate: string): void {
+  if (!ISO_DATE_PATTERN.test(isoDate)) return;
+  const storage = getLocalStorageSafely();
+  if (!storage) return;
+  try {
+    storage.setItem(TEST_DATE_STORAGE_KEY, isoDate);
+  } catch {
+    // Fail safely on QuotaExceededError
+  }
+}
+
+/** Whole calendar days from `now` (local time) to a YYYY-MM-DD date; negative once it has passed. */
+export function daysUntilTestDate(isoDate: string, now: Date): number {
+  const [year, month, day] = isoDate.split("-").map(Number);
+  const target = new Date(year, month - 1, day);
+  const today = new Date(now.getFullYear(), now.getMonth(), now.getDate());
+  // round, not floor: a DST shift makes some days 23 or 25 hours long
+  return Math.round((target.getTime() - today.getTime()) / 86_400_000);
 }
