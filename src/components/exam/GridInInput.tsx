@@ -45,15 +45,15 @@ export function GridInInput({
       {/* Directions Box */}
       <section
         aria-label="Student-Produced Response Directions"
-        className="rounded-[12px] border border-[rgba(15,23,42,0.08)] bg-[#F8FAFC] px-4 py-3.5"
+        className="rounded-none border border-[var(--line)] bg-[var(--ground)] px-4 py-3.5"
       >
-        <h3 className="text-[15px] font-bold text-[#0F172A]">
+        <h3 className="text-[15px] font-bold text-[var(--ink)]">
           Student-Produced Response
         </h3>
-        <p className="mt-1 text-[14px] font-bold text-[#0F172A]">
+        <p className="mt-1 text-[14px] font-bold text-[var(--ink)]">
           Directions
         </p>
-        <ul className="mt-1.5 list-disc space-y-1 pl-5 text-[14px] leading-[1.5] text-[#0F172A]">
+        <ul className="mt-1.5 list-disc space-y-1 pl-5 text-[14px] leading-[1.5] text-[var(--ink)]">
           <li>
             Enter up to <strong>5 characters</strong> for positive answers, or{" "}
             <strong>6 characters</strong> for negative answers (including the
@@ -91,15 +91,15 @@ export function GridInInput({
           disabled={disabled}
           aria-invalid={rejectedReason !== null}
           onChange={handleInputChange}
-          className={`mt-2 h-[48px] w-full max-w-[220px] lg-input-well px-3.5 text-[20px] font-bold text-[#0F172A] [font-variant-numeric:tabular-nums] focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 ${
-            rejectedReason !== null ? "lg-input-well-error" : ""
+          className={`mt-2 h-[48px] w-full max-w-[220px] ui-input-well px-3.5 text-[20px] font-bold text-[var(--ink)] [font-variant-numeric:tabular-nums] focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 ${
+            rejectedReason !== null ? "ui-input-well-error" : ""
           }`}
         />
 
         {rejectedReason !== null && (
           <div
             role="alert"
-            className="mt-2.5 flex items-start gap-2 rounded-[12px] border border-[var(--color-error-text)] bg-[var(--color-error-bg)] px-3 py-2 text-[13px] font-medium text-[var(--color-error-text)]"
+            className="mt-2.5 flex items-start gap-2 rounded-none border border-[var(--color-error-text)] bg-[var(--color-error-bg)] px-3 py-2 text-[13px] font-medium text-[var(--color-error-text)]"
           >
             <AlertCircle
               size={16}
@@ -113,8 +113,8 @@ export function GridInInput({
       </div>
 
       {/* Non-Judgmental Answer Preview Box */}
-      <div className="rounded-[12px] border border-[rgba(37,99,235,0.18)] bg-[#EFF6FF] px-4 py-3">
-        <p className="text-[13px] font-bold text-[#0F172A]">
+      <div className="rounded-none border border-[var(--accent-line)] bg-[var(--accent-soft)] px-4 py-3">
+        <p className="text-[13px] font-bold text-[var(--ink)]">
           Answer Preview
         </p>
 

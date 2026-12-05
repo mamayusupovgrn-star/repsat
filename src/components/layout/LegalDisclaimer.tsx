@@ -7,16 +7,9 @@ export interface LegalDisclaimerProps {
 export function LegalDisclaimer({ variant = "footer" }: LegalDisclaimerProps) {
   if (variant === "inline") {
     return (
-      <aside
-        aria-label="Trademark and companion notice"
-        className="rounded-[16px] lg-glass p-4 md:p-5"
-      >
-        <p className="text-[0.875rem] font-normal leading-[1.6] text-[#475569]">
-          {TRADEMARK_DISCLAIMER}
-        </p>
-        <p className="mt-2 text-[0.875rem] font-medium leading-[1.6] text-[#0F172A]">
-          {COMPLEMENT_STATEMENT}
-        </p>
+      <aside aria-label="Trademark and companion notice" className="d-notice">
+        <p>{TRADEMARK_DISCLAIMER}</p>
+        <p>{COMPLEMENT_STATEMENT}</p>
       </aside>
     );
   }

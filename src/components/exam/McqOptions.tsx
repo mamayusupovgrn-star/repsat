@@ -36,25 +36,25 @@ export function McqOptions({
         let cardClassName: string;
         if (isCrossedOut) {
           cardClassName =
-            "flex min-h-[52px] flex-1 cursor-not-allowed items-start gap-3.5 lg-option-crossed px-4 py-3 text-left disabled:opacity-60";
+            "flex min-h-[52px] flex-1 cursor-not-allowed items-start gap-3.5 ui-option-crossed px-4 py-3 text-left disabled:opacity-60";
         } else if (isSelected) {
           cardClassName =
-            "flex min-h-[52px] flex-1 cursor-pointer items-start gap-3.5 lg-option-selected px-4 py-3 text-left disabled:cursor-not-allowed disabled:opacity-60";
+            "flex min-h-[52px] flex-1 cursor-pointer items-start gap-3.5 ui-option-selected px-4 py-3 text-left disabled:cursor-not-allowed disabled:opacity-60";
         } else {
           cardClassName =
-            "flex min-h-[52px] flex-1 cursor-pointer items-start gap-3.5 lg-option-tile px-4 py-3 text-left disabled:cursor-not-allowed disabled:opacity-60";
+            "flex min-h-[52px] flex-1 cursor-pointer items-start gap-3.5 ui-option-tile px-4 py-3 text-left disabled:cursor-not-allowed disabled:opacity-60";
         }
 
         let badgeClassName: string;
         if (isCrossedOut) {
           badgeClassName =
-            "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[rgba(15,23,42,0.12)] bg-[#F8FAFC] text-[14px] font-bold text-[#475569]";
+            "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--ground)] text-[14px] font-bold text-[var(--ink-soft)]";
         } else if (isSelected) {
           badgeClassName =
-            "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[#1E40AF] bg-[#2563EB] text-[14px] font-bold text-white";
+            "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--accent-strong)] bg-[var(--accent)] text-[14px] font-bold text-white";
         } else {
           badgeClassName =
-            "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[rgba(15,23,42,0.16)] bg-[#FFFFFF] text-[14px] font-bold text-[#0F172A]";
+            "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--surface)] text-[14px] font-bold text-[var(--ink)]";
         }
 
         return (
@@ -82,8 +82,8 @@ export function McqOptions({
               <span
                 className={
                   isCrossedOut
-                    ? "pt-0.5 font-[var(--font-reading)] text-[1rem] font-normal leading-[1.6] text-[var(--color-text-secondary)] line-through"
-                    : "pt-0.5 font-[var(--font-reading)] text-[1rem] font-normal leading-[1.6] text-[var(--color-text-primary)]"
+                    ? "pt-0.5 font-reading text-[1rem] font-normal leading-[1.6] text-[var(--color-text-secondary)] line-through"
+                    : "pt-0.5 font-reading text-[1rem] font-normal leading-[1.6] text-[var(--color-text-primary)]"
                 }
               >
                 <MathText text={choice.text} />
@@ -104,7 +104,7 @@ export function McqOptions({
                 }
                 aria-pressed={isCrossedOut}
                 onClick={() => onToggleCrossOut(choice.id)}
-                className="inline-flex min-h-[44px] min-w-[44px] shrink-0 cursor-pointer items-center justify-center self-center rounded-[12px] lg-btn-secondary md:min-h-[36px] md:min-w-[36px]"
+                className="inline-flex min-h-[44px] min-w-[44px] shrink-0 cursor-pointer items-center justify-center self-center rounded-none ui-btn-secondary md:min-h-[36px] md:min-w-[36px]"
               >
                 {isCrossedOut ? (
                   <RotateCcw size={16} strokeWidth={2} aria-hidden="true" />

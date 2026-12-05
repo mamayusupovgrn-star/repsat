@@ -5,22 +5,19 @@ import { PublicFooter } from "../components/layout/PublicFooter";
 
 export function NotFoundPage() {
   return (
-    <div className="flex min-h-screen flex-col lg-canvas">
+    <div className="flex min-h-svh flex-col ui-canvas">
       <PublicHeader />
 
-      <main className="mx-auto flex w-full max-w-[1040px] flex-1 flex-col justify-center px-4 py-12 md:px-6">
-        <section className="max-w-[560px] rounded-[16px] lg-glass p-5 md:p-6 lg-reveal lg-stagger-0">
-          <h1 className="text-[1.875rem] font-bold leading-[1.2] text-[#0F172A] md:text-[2.25rem]">
+      <main className="flex-1">
+        <section className="h-wrap d-missing">
+          <h1 className="h-display d-title ui-reveal ui-stagger-0">
             Page Not Found
           </h1>
-          <p className="mt-3 text-[1rem] font-normal leading-[1.6] text-[#0F172A]">
+          <p className="h-lead ui-reveal ui-stagger-1">
             The page you requested does not exist or may have been moved.
           </p>
-          <div className="mt-6">
-            <Link
-              to="/"
-              className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] lg-btn-primary px-5 py-3 text-[16px] font-medium no-underline"
-            >
+          <div className="ui-reveal ui-stagger-2">
+            <Link to="/" className="h-btn ui-btn-primary">
               <span>Return to Home</span>
               <ArrowRight size={20} strokeWidth={2} aria-hidden="true" />
             </Link>

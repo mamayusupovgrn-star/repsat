@@ -111,7 +111,7 @@ function getHighlightStyle(record: HighlightRecord): React.CSSProperties {
   }
 
   if (record.note.length > 0 && record.color !== "underline") {
-    base.borderBottom = "2px dotted #1B2264";
+    base.borderBottom = "2px dotted var(--ink)";
   }
 
   return base;
@@ -245,7 +245,7 @@ export function PassagePane({
 
   return (
     <div className="space-y-5">
-      <div key={questionId} className="lg-question-enter space-y-5">
+      <div key={questionId} className="ui-question-enter space-y-5">
         {enableHighlights && paragraphSegments.length > 0 && (
         <div
           ref={passageTextRef}
@@ -258,7 +258,7 @@ export function PassagePane({
               <p
                 key={`${questionId}-p-${pIdx}`}
                 data-para-start={paraStart}
-                className="font-[var(--font-reading)] text-[1.0625rem] font-normal leading-[1.7] text-[var(--color-text-primary)]"
+                className="font-reading text-[1.0625rem] font-normal leading-[1.7] text-[var(--color-text-primary)]"
               >
                 {segments.map((seg) => {
                   const key = `${seg.startOffset}-${seg.endOffset}`;
@@ -332,7 +332,7 @@ export function PassagePane({
           {plainParagraphs.map((paragraph, idx) => (
             <p
               key={idx}
-              className="font-[var(--font-reading)] text-[1.0625rem] font-normal leading-[1.7] text-[var(--color-text-primary)]"
+              className="font-reading text-[1.0625rem] font-normal leading-[1.7] text-[var(--color-text-primary)]"
             >
               <MathText text={paragraph} />
             </p>

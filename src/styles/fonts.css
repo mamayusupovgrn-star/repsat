@@ -1,13 +1,14 @@
-/* Roboto — UI, navigation, buttons, headings */
-@import "@fontsource/roboto/400.css";
-@import "@fontsource/roboto/500.css";
-@import "@fontsource/roboto/700.css";
+/* Big Shoulders — display headlines, timer specimens (self-hosted, variable) */
+@import "@fontsource-variable/big-shoulders/wght.css";
 
-/* Noto Serif — Passages, question prompts, answer choices */
+/* Public Sans — UI, navigation, buttons, body copy (self-hosted, variable) */
+@import "@fontsource-variable/public-sans/wght.css";
+
+/* Noto Serif — passages, question prompts, answer choices */
 @import "@fontsource/noto-serif/400.css";
 @import "@fontsource/noto-serif/700.css";
 
-/* STIX Two Text — Supporting math typography */
+/* STIX Two Text — supporting math typography */
 @import "@fontsource/stix-two-text/400.css";
 @import "@fontsource/stix-two-text/600.css";
 @import "@fontsource/stix-two-text/400-italic.css";

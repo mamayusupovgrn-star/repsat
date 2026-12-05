@@ -190,7 +190,7 @@ export function ScientificCalculator({
             type="button"
             onClick={handleToggleAngleMode}
             aria-label={`Angle mode ${state.angleMode}. Toggle DEG or RAD`}
-            className="inline-flex min-h-[28px] cursor-pointer items-center rounded-full lg-btn-active px-3 py-1 text-[12px] font-bold"
+            className="inline-flex min-h-[28px] cursor-pointer items-center rounded-none ui-btn-active px-3 py-1 text-[12px] font-bold"
           >
             {state.angleMode}
           </button>
@@ -199,7 +199,7 @@ export function ScientificCalculator({
             <div
               role="group"
               aria-label="Result format"
-              className="inline-flex overflow-hidden rounded-full border border-[#2563EB]"
+              className="inline-flex overflow-hidden rounded-none border border-[var(--accent)]"
             >
               <button
                 type="button"
@@ -209,8 +209,8 @@ export function ScientificCalculator({
                 }
                 className={`cursor-pointer px-3 py-1 text-[12px] font-bold transition-colors ${
                   state.displayFormat === "DEC"
-                    ? "bg-[#2563EB] text-white"
-                    : "bg-[#EFF6FF] text-[#1D4ED8] hover:bg-[#DBEAFE]"
+                    ? "bg-[var(--accent)] text-white"
+                    : "bg-[var(--accent-soft)] text-[var(--accent-strong)] hover:bg-[var(--accent-soft)]"
                 }`}
               >
                 Dec
@@ -223,8 +223,8 @@ export function ScientificCalculator({
                 }
                 className={`cursor-pointer px-3 py-1 text-[12px] font-bold transition-colors ${
                   state.displayFormat === "FRAC"
-                    ? "bg-[#2563EB] text-white"
-                    : "bg-[#EFF6FF] text-[#1D4ED8] hover:bg-[#DBEAFE]"
+                    ? "bg-[var(--accent)] text-white"
+                    : "bg-[var(--accent-soft)] text-[var(--accent-strong)] hover:bg-[var(--accent-soft)]"
                 }`}
               >
                 Frac
@@ -234,7 +234,7 @@ export function ScientificCalculator({
         </div>
 
         {/* Expression Input + Result Display */}
-        <div className="lg-input-well px-3 py-2.5">
+        <div className="ui-input-well px-3 py-2.5">
           <input
             type="text"
             aria-label="Calculator expression"
@@ -250,21 +250,21 @@ export function ScientificCalculator({
                 handleEvaluate();
               }
             }}
-            className="w-full bg-transparent text-[15px] font-normal text-[#0F172A] placeholder:text-[#475569] focus:outline-none"
+            className="w-full bg-transparent text-[15px] font-normal text-[var(--ink)] placeholder:text-[var(--ink-soft)] focus:outline-none"
           />
 
           <div className="mt-1.5 min-h-[28px] text-right">
             {state.lastResult && !state.lastResult.ok ? (
               <p
                 role="status"
-                className="inline-block rounded-full bg-[var(--color-error-bg)] px-2.5 py-0.5 text-[14px] font-bold text-[var(--color-error-text)]"
+                className="inline-block rounded-none bg-[var(--color-error-bg)] px-2.5 py-0.5 text-[14px] font-bold text-[var(--color-error-text)]"
               >
                 {state.lastResult.error}
               </p>
             ) : formattedResult !== null ? (
               <p
                 data-testid="calculator-result"
-                className="text-[20px] font-bold text-[#0F172A] [font-variant-numeric:tabular-nums]"
+                className="text-[20px] font-bold text-[var(--ink)] [font-variant-numeric:tabular-nums]"
               >
                 {formattedResult}
               </p>
@@ -281,10 +281,10 @@ export function ScientificCalculator({
           {KEYPAD_BUTTONS.map((btn) => {
             const colorClasses =
               btn.kind === "equals"
-                ? "lg-btn-primary"
+                ? "ui-btn-primary"
                 : btn.kind === "fn"
-                  ? "border border-[rgba(37,99,235,0.16)] bg-[#EFF6FF] text-[#1D4ED8] hover:bg-[#DBEAFE] transition-transform duration-180 active:scale-[0.985]"
-                  : "lg-btn-secondary";
+                  ? "border border-[var(--accent-line)] bg-[var(--accent-soft)] text-[var(--accent-strong)] hover:bg-[var(--accent-soft)] transition-transform duration-180 active:scale-[0.985]"
+                  : "ui-btn-secondary";
 
             return (
               <button
@@ -292,7 +292,7 @@ export function ScientificCalculator({
                 type="button"
                 aria-label={btn.ariaLabel ?? btn.label}
                 onClick={() => handleButtonPress(btn)}
-                className={`inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-[10px] px-1.5 text-[14px] font-medium md:min-h-[40px] ${
+                className={`inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-none px-1.5 text-[14px] font-medium md:min-h-[40px] ${
                   btn.colSpan2 ? "col-span-2" : ""
                 } ${colorClasses}`}
               >
@@ -340,7 +340,7 @@ export function ScientificCalculator({
                         },
                       }))
                     }
-                    className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-[4px] border border-[var(--color-border-subtle)] bg-[var(--color-bg-page)] px-2.5 py-1.5 text-left text-[13px] transition-colors hover:bg-[var(--color-brand-soft)]"
+                    className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-none border border-[var(--color-border-subtle)] bg-[var(--color-bg-page)] px-2.5 py-1.5 text-left text-[13px] transition-colors hover:bg-[var(--color-brand-soft)]"
                   >
                     <span className="truncate text-[var(--color-text-primary)]">
                       {item.expression}

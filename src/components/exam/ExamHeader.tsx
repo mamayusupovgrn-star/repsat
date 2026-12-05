@@ -63,11 +63,11 @@ export function ExamHeader({
 
   return (
     <div className="sticky top-0 z-30 w-full">
-      <header className="w-full border-b lg-glass-chrome px-4 py-2.5 md:px-6">
+      <header className="w-full x-bar px-4 py-2.5 md:px-6">
         <div className="mx-auto flex min-h-[44px] w-full max-w-[1440px] flex-wrap items-center justify-between gap-x-3 gap-y-2 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4">
           {/* Left: Module title + Directions toggle */}
           <div className="flex min-w-0 items-center gap-3 md:justify-self-start">
-            <h1 className="truncate text-[16px] font-bold leading-tight text-[#0F172A]">
+            <h1 className="truncate text-[16px] font-bold leading-tight text-white">
               {moduleTitle}
             </h1>
 
@@ -77,8 +77,8 @@ export function ExamHeader({
               aria-controls={directionsPanelId}
               onClick={onToggleDirections}
               disabled={locked}
-              className={`inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-1.5 rounded-[12px] px-3.5 py-2 text-[14px] disabled:cursor-not-allowed disabled:opacity-50 md:min-h-[40px] ${
-                directionsOpen ? "lg-btn-active font-bold" : "lg-btn-secondary font-medium"
+              className={`inline-flex min-h-[44px] shrink-0 cursor-pointer items-center gap-1.5 rounded-none px-3.5 py-2 text-[14px] disabled:cursor-not-allowed disabled:opacity-50 md:min-h-[40px] ${
+                directionsOpen ? "x-chip x-chip-on font-bold" : "x-chip font-medium"
               }`}
             >
               <span>Directions</span>
@@ -112,12 +112,12 @@ export function ExamHeader({
                   aria-pressed={calculatorOpen}
                   disabled={locked}
                   onClick={() => onToggleCalculator?.()}
-                  className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[12px] px-3.5 py-2 text-[14px] disabled:cursor-not-allowed disabled:opacity-50 md:min-h-[40px] ${
-                    calculatorOpen ? "lg-btn-active font-bold" : "lg-btn-secondary font-medium"
+                  className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-none px-3.5 py-2 text-[14px] disabled:cursor-not-allowed disabled:opacity-50 md:min-h-[40px] ${
+                    calculatorOpen ? "x-chip x-chip-on font-bold" : "x-chip font-medium"
                   }`}
                 >
                   <Calculator size={18} strokeWidth={2} aria-hidden="true" />
-                  <span>Calculator</span>
+                  <span className="max-md:sr-only">Calculator</span>
                 </button>
 
                 <button
@@ -125,14 +125,14 @@ export function ExamHeader({
                   aria-pressed={referenceSheetOpen}
                   disabled={locked}
                   onClick={() => onToggleReferenceSheet?.()}
-                  className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[12px] px-3.5 py-2 text-[14px] disabled:cursor-not-allowed disabled:opacity-50 md:min-h-[40px] ${
+                  className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-none px-3.5 py-2 text-[14px] disabled:cursor-not-allowed disabled:opacity-50 md:min-h-[40px] ${
                     referenceSheetOpen
-                      ? "lg-btn-active font-bold"
-                      : "lg-btn-secondary font-medium"
+                      ? "x-chip x-chip-on font-bold"
+                      : "x-chip font-medium"
                   }`}
                 >
                   <BookOpen size={18} strokeWidth={2} aria-hidden="true" />
-                  <span>Reference Sheet</span>
+                  <span className="max-md:sr-only">Reference Sheet</span>
                 </button>
               </>
             )}
@@ -140,10 +140,10 @@ export function ExamHeader({
             <button
               type="button"
               onClick={onRequestExit}
-              className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-[12px] lg-btn-secondary px-3.5 py-2 text-[14px] font-medium md:min-h-[40px]"
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-none x-chip px-3.5 py-2 text-[14px] font-medium md:min-h-[40px]"
             >
               <LogOut size={18} strokeWidth={2} aria-hidden="true" />
-              <span>Exit Run</span>
+              <span className="max-md:sr-only">Exit Run</span>
             </button>
           </div>
         </div>
@@ -160,9 +160,9 @@ export function ExamHeader({
         <div
           role="status"
           aria-live="polite"
-          className="w-full border-b border-[var(--color-warning-text)] bg-[var(--color-warning-bg)] px-4 py-2.5 md:px-6"
+          className="w-full bg-[var(--signal)] px-4 py-2.5 md:px-6"
         >
-          <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-3 text-[14px] font-medium text-[var(--color-warning-text)]">
+          <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-3 text-[14px] font-semibold text-[var(--ink)]">
             <div className="flex items-center gap-2">
               <AlertTriangle size={18} strokeWidth={2} aria-hidden="true" />
               <span>5 minutes remaining.</span>
@@ -171,7 +171,7 @@ export function ExamHeader({
               type="button"
               aria-label="Dismiss 5-minute alert"
               onClick={onDismissFiveMinAlert}
-              className="inline-flex min-h-[36px] min-w-[36px] cursor-pointer items-center justify-center rounded-[6px] text-[var(--color-warning-text)] transition-colors hover:bg-black/5"
+              className="inline-flex min-h-[36px] min-w-[36px] cursor-pointer items-center justify-center rounded-none text-[var(--ink)] transition-colors hover:bg-black/10"
             >
               <X size={18} strokeWidth={2} aria-hidden="true" />
             </button>

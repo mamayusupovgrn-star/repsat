@@ -76,15 +76,15 @@ export function SplitPane({
   return (
     <div className="flex w-full flex-1 flex-col overflow-x-hidden">
       {/* Mobile (<768px) sticky segmented switcher */}
-      <div className="sticky top-0 z-10 flex w-full gap-2 border-b lg-glass-chrome px-4 py-2 md:hidden">
+      <div className="sticky top-0 z-10 flex w-full gap-2 ui-glass-chrome px-4 py-2 md:hidden">
         <button
           type="button"
           aria-pressed={mobileTab === "left"}
           onClick={() => setMobileTab("left")}
           className={
             mobileTab === "left"
-              ? "min-h-[44px] flex-1 cursor-pointer rounded-full lg-btn-active px-3 py-2 text-[14px] font-bold"
-              : "min-h-[44px] flex-1 cursor-pointer rounded-full lg-btn-secondary px-3 py-2 text-[14px] font-medium text-[#475569]"
+              ? "min-h-[44px] flex-1 cursor-pointer rounded-none ui-btn-primary px-3 py-2 text-[14px] font-bold"
+              : "min-h-[44px] flex-1 cursor-pointer rounded-none ui-btn-secondary px-3 py-2 text-[14px] font-medium"
           }
         >
           {leftLabel}
@@ -96,8 +96,8 @@ export function SplitPane({
           onClick={() => setMobileTab("right")}
           className={
             mobileTab === "right"
-              ? "min-h-[44px] flex-1 cursor-pointer rounded-full lg-btn-active px-3 py-2 text-[14px] font-bold"
-              : "min-h-[44px] flex-1 cursor-pointer rounded-full lg-btn-secondary px-3 py-2 text-[14px] font-medium text-[#475569]"
+              ? "min-h-[44px] flex-1 cursor-pointer rounded-none ui-btn-primary px-3 py-2 text-[14px] font-bold"
+              : "min-h-[44px] flex-1 cursor-pointer rounded-none ui-btn-secondary px-3 py-2 text-[14px] font-medium"
           }
         >
           {rightLabel}
@@ -114,7 +114,7 @@ export function SplitPane({
           style={{ ["--split-left" as string]: `${leftPercent}%` }}
           className={`${
             mobileTab === "left" ? "block" : "hidden"
-          } lg-paper-pane w-full px-4 py-5 md:block md:w-[var(--split-left)] md:min-w-[320px] md:shrink-0 md:overflow-y-auto md:px-[28px] md:py-[24px]`}
+          } ui-paper-pane w-full px-4 py-5 md:block md:w-[var(--split-left)] md:min-w-[320px] md:shrink-0 md:overflow-y-auto md:px-[28px] md:py-[24px]`}
         >
           {left}
         </div>
@@ -139,8 +139,8 @@ export function SplitPane({
             aria-hidden="true"
             className={`h-16 w-[4px] rounded-full transition-colors duration-180 ${
               isDragging
-                ? "bg-[#2563EB]"
-                : "bg-[rgba(15,23,42,0.18)] group-hover:bg-[#2563EB] group-focus-visible:bg-[#2563EB]"
+                ? "bg-[var(--accent)]"
+                : "bg-[rgba(15,23,42,0.18)] group-hover:bg-[var(--accent)] group-focus-visible:bg-[var(--accent)]"
             }`}
           />
         </div>
@@ -149,7 +149,7 @@ export function SplitPane({
         <div
           className={`${
             mobileTab === "right" ? "block" : "hidden"
-          } lg-paper-pane w-full flex-1 px-4 py-5 md:block md:min-w-[320px] md:overflow-y-auto md:px-[28px] md:py-[24px]`}
+          } ui-paper-pane w-full flex-1 px-4 py-5 md:block md:min-w-[320px] md:overflow-y-auto md:px-[28px] md:py-[24px]`}
         >
           {right}
         </div>

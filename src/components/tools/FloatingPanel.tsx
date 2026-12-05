@@ -205,12 +205,12 @@ export function FloatingPanel({
       aria-label={title}
       onPointerDown={() => onBringToFront?.()}
       style={desktopStyle}
-      className="fixed bottom-0 left-0 right-0 flex max-h-[75vh] flex-col overflow-hidden rounded-t-[16px] lg-glass-floating lg-enter-modal md:right-auto md:bottom-auto md:max-h-none md:rounded-[16px]"
+      className="fixed bottom-0 left-0 right-0 flex max-h-[75vh] flex-col overflow-hidden rounded-none ui-glass-floating ui-enter-modal md:right-auto md:bottom-auto md:max-h-none md:rounded-none"
     >
       {/* Draggable header bar */}
       <div
         onPointerDown={handleHeaderPointerDown}
-        className={`flex select-none items-center justify-between gap-2 border-b border-[rgba(15,23,42,0.08)] bg-[linear-gradient(180deg,#1E293B_0%,#0F172A_100%)] px-3.5 py-2.5 text-white ${
+        className={`flex select-none items-center justify-between gap-2 x-bar px-3.5 py-2.5 text-white ${
           isDesktop
             ? dragging
               ? "cursor-grabbing"
@@ -238,7 +238,7 @@ export function FloatingPanel({
             aria-label={minimized ? `Expand ${title}` : `Minimize ${title}`}
             aria-expanded={!minimized}
             onClick={() => setMinimized((prev) => !prev)}
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[4px] text-white transition-colors hover:bg-[var(--color-brand-primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white"
+            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-none text-white transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white"
           >
             <Minus size={16} strokeWidth={2} aria-hidden="true" />
           </button>
@@ -247,7 +247,7 @@ export function FloatingPanel({
             type="button"
             aria-label={`Close ${title}`}
             onClick={onClose}
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-[4px] text-white transition-colors hover:bg-[var(--color-brand-primary)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white"
+            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-none text-white transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white"
           >
             <X size={16} strokeWidth={2} aria-hidden="true" />
           </button>

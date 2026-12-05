@@ -30,7 +30,7 @@ const FOCUSABLE_SELECTOR =
 function OutcomeBadge({ outcome }: { outcome: GradedQuestionResult["outcome"] }) {
   if (outcome === "correct") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full border border-[var(--color-success-text)] bg-[var(--color-success-bg)] px-2.5 py-1 text-[12px] font-bold text-[var(--color-success-text)]">
+      <span className="inline-flex items-center gap-1 rounded-none border border-[var(--color-success-text)] bg-[var(--color-success-bg)] px-2.5 py-1 text-[12px] font-bold text-[var(--color-success-text)]">
         <CheckCircle2 size={14} strokeWidth={2} aria-hidden="true" />
         <span>Correct</span>
       </span>
@@ -38,14 +38,14 @@ function OutcomeBadge({ outcome }: { outcome: GradedQuestionResult["outcome"] })
   }
   if (outcome === "incorrect") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-full border border-[var(--color-error-text)] bg-[var(--color-error-bg)] px-2.5 py-1 text-[12px] font-bold text-[var(--color-error-text)]">
+      <span className="inline-flex items-center gap-1 rounded-none border border-[var(--color-error-text)] bg-[var(--color-error-bg)] px-2.5 py-1 text-[12px] font-bold text-[var(--color-error-text)]">
         <XCircle size={14} strokeWidth={2} aria-hidden="true" />
         <span>Incorrect</span>
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1 rounded-full border border-[var(--color-border-control)] bg-[var(--color-bg-page)] px-2.5 py-1 text-[12px] font-bold text-[var(--color-text-secondary)]">
+    <span className="inline-flex items-center gap-1 rounded-none border border-[var(--color-border-control)] bg-[var(--color-bg-page)] px-2.5 py-1 text-[12px] font-bold text-[var(--color-text-secondary)]">
       <MinusCircle size={14} strokeWidth={2} aria-hidden="true" />
       <span>Unanswered</span>
     </span>
@@ -149,7 +149,7 @@ export function QuestionReviewModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(15,23,42,0.42)] p-4 backdrop-blur-[4px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(11,16,51,0.55)] p-4"
       onClick={(event) => {
         if (event.target === event.currentTarget) {
           onClose();
@@ -162,15 +162,15 @@ export function QuestionReviewModal({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="flex max-h-[90vh] w-[calc(100%-32px)] max-w-[820px] flex-col overflow-hidden rounded-[16px] lg-glass-floating lg-enter-modal focus:outline-none"
+        className="flex max-h-[90vh] w-[calc(100%-32px)] max-w-[820px] flex-col overflow-hidden rounded-none ui-glass-floating ui-enter-modal focus:outline-none"
       >
         {/* Sticky Header */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[rgba(15,23,42,0.08)] bg-[rgba(255,255,255,0.65)] px-5 py-4">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-b border-[var(--line)] bg-[var(--surface)] px-5 py-4">
           <div className="min-w-0 space-y-1">
             <div className="flex flex-wrap items-center gap-2">
               <h2
                 id={titleId}
-                className="text-[18px] font-bold leading-snug text-[#0F172A]"
+                className="text-[18px] font-bold leading-snug text-[var(--ink)]"
               >
                 Question {activeIndex + 1} of {questions.length}
               </h2>
@@ -178,14 +178,14 @@ export function QuestionReviewModal({
               {!unscoredMode && <OutcomeBadge outcome={result.outcome} />}
 
               {result.flagged && (
-                <span className="inline-flex items-center gap-1 rounded-full border border-[var(--color-warning-text)] bg-[var(--color-warning-bg)] px-2.5 py-0.5 text-[12px] font-bold text-[var(--color-warning-text)]">
+                <span className="inline-flex items-center gap-1 rounded-none border border-[var(--color-warning-text)] bg-[var(--color-warning-bg)] px-2.5 py-0.5 text-[12px] font-bold text-[var(--color-warning-text)]">
                   <Flag size={12} strokeWidth={2} aria-hidden="true" />
                   <span>Marked for Review</span>
                 </span>
               )}
             </div>
 
-            <p className="text-[13px] font-medium text-[#475569]">
+            <p className="text-[13px] font-medium text-[var(--ink-soft)]">
               {question.domain} · {difficultyLabel}
             </p>
           </div>
@@ -194,7 +194,7 @@ export function QuestionReviewModal({
             type="button"
             aria-label="Close question review"
             onClick={onClose}
-            className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-[12px] lg-btn-secondary"
+            className="inline-flex h-9 w-9 shrink-0 cursor-pointer items-center justify-center rounded-none ui-btn-secondary"
           >
             <X size={18} strokeWidth={2} aria-hidden="true" />
           </button>
@@ -203,7 +203,7 @@ export function QuestionReviewModal({
         {/* Scrollable Body */}
         <div ref={bodyRef} className="flex-1 space-y-5 overflow-y-auto px-5 py-5">
           {hasPassageOrAssets && (
-            <div className="rounded-[12px] lg-paper p-4">
+            <div className="rounded-none ui-paper p-4">
               <PassagePane
                 questionId={question.id}
                 passage={question.passage}
@@ -214,7 +214,7 @@ export function QuestionReviewModal({
           )}
 
           {/* Prompt */}
-          <div className="font-[var(--font-reading)] text-[1rem] font-normal leading-[1.65] text-[var(--color-text-primary)]">
+          <div className="font-reading text-[1rem] font-normal leading-[1.65] text-[var(--color-text-primary)]">
             <MathText text={question.prompt} />
           </div>
 
@@ -246,19 +246,19 @@ export function QuestionReviewModal({
                 return (
                   <div
                     key={choice.id}
-                    className={`flex flex-wrap items-start justify-between gap-3 rounded-[6px] px-4 py-3 ${rowStyle}`}
+                    className={`flex flex-wrap items-start justify-between gap-3 rounded-none px-4 py-3 ${rowStyle}`}
                   >
                     <div className="flex min-w-0 flex-1 items-start gap-3">
                       <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--color-border-control)] bg-[var(--color-bg-surface)] text-[13px] font-bold text-[var(--color-brand-navy)]">
                         {choice.id}
                       </span>
-                      <span className="pt-0.5 font-[var(--font-reading)] text-[15px] leading-[1.5] text-[var(--color-text-primary)]">
+                      <span className="pt-0.5 font-reading text-[15px] leading-[1.5] text-[var(--color-text-primary)]">
                         <MathText text={choice.text} />
                       </span>
                     </div>
 
                     {isStudentCorrect && (
-                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--color-bg-surface)] px-2.5 py-1 text-[12px] font-bold text-[var(--color-success-text)]">
+                      <span className="inline-flex shrink-0 items-center gap-1 rounded-none bg-[var(--color-bg-surface)] px-2.5 py-1 text-[12px] font-bold text-[var(--color-success-text)]">
                         <CheckCircle2
                           size={14}
                           strokeWidth={2}
@@ -269,7 +269,7 @@ export function QuestionReviewModal({
                     )}
 
                     {isCorrect && !isSelected && (
-                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--color-bg-surface)] px-2.5 py-1 text-[12px] font-bold text-[var(--color-success-text)]">
+                      <span className="inline-flex shrink-0 items-center gap-1 rounded-none bg-[var(--color-bg-surface)] px-2.5 py-1 text-[12px] font-bold text-[var(--color-success-text)]">
                         <CheckCircle2
                           size={14}
                           strokeWidth={2}
@@ -280,7 +280,7 @@ export function QuestionReviewModal({
                     )}
 
                     {isStudentWrong && (
-                      <span className="inline-flex shrink-0 items-center gap-1 rounded-full bg-[var(--color-bg-surface)] px-2.5 py-1 text-[12px] font-bold text-[var(--color-error-text)]">
+                      <span className="inline-flex shrink-0 items-center gap-1 rounded-none bg-[var(--color-bg-surface)] px-2.5 py-1 text-[12px] font-bold text-[var(--color-error-text)]">
                         <XCircle
                           size={14}
                           strokeWidth={2}
@@ -296,7 +296,7 @@ export function QuestionReviewModal({
           ) : (
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
               <div
-                className={`rounded-[6px] p-3.5 ${
+                className={`rounded-none p-3.5 ${
                   result.outcome === "correct"
                     ? "border-2 border-[var(--color-success-text)] bg-[var(--color-success-bg)]"
                     : result.outcome === "incorrect"
@@ -312,7 +312,7 @@ export function QuestionReviewModal({
                 </p>
               </div>
 
-              <div className="rounded-[6px] border-2 border-[var(--color-success-text)] bg-[var(--color-success-bg)] p-3.5">
+              <div className="rounded-none border-2 border-[var(--color-success-text)] bg-[var(--color-success-bg)] p-3.5">
                 <p className="text-[13px] font-bold text-[var(--color-success-text)]">
                   Correct answer
                 </p>
@@ -324,24 +324,24 @@ export function QuestionReviewModal({
           )}
 
           {/* Explanation Box */}
-          <div className="rounded-[6px] border-l-4 border-[var(--color-brand-primary)] bg-[var(--color-brand-soft)] px-4 py-3.5">
+          <div className="rounded-none bg-[var(--accent-soft)] px-4 py-3.5">
             <h3 className="text-[14px] font-bold text-[var(--color-brand-navy)]">
               Explanation
             </h3>
-            <p className="mt-1.5 font-[var(--font-reading)] text-[15px] font-normal leading-[1.6] text-[var(--color-text-primary)]">
+            <p className="mt-1.5 font-reading text-[15px] font-normal leading-[1.6] text-[var(--color-text-primary)]">
               <MathText text={question.explanation} />
             </p>
           </div>
         </div>
 
         {/* Sticky Footer */}
-        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[rgba(15,23,42,0.08)] bg-[rgba(255,255,255,0.65)] px-5 py-3.5">
+        <div className="flex flex-wrap items-center justify-between gap-3 border-t border-[var(--line)] bg-[var(--surface)] px-5 py-3.5">
           <div className="flex flex-wrap items-center gap-2">
             <button
               type="button"
               disabled={activeIndex <= 0}
               onClick={() => onSelectIndex(Math.max(0, activeIndex - 1))}
-              className="inline-flex min-h-[40px] cursor-pointer items-center gap-1 rounded-[12px] lg-btn-secondary px-3 py-1.5 text-[14px] font-medium disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex min-h-[40px] cursor-pointer items-center gap-1 rounded-none ui-btn-secondary px-3 py-1.5 text-[14px] font-medium disabled:cursor-not-allowed disabled:opacity-50"
             >
               <ChevronLeft size={16} strokeWidth={2} aria-hidden="true" />
               <span>Previous Question</span>
@@ -353,7 +353,7 @@ export function QuestionReviewModal({
               onClick={() =>
                 onSelectIndex(Math.min(questions.length - 1, activeIndex + 1))
               }
-              className="inline-flex min-h-[40px] cursor-pointer items-center gap-1 rounded-[12px] lg-btn-secondary px-3 py-1.5 text-[14px] font-medium disabled:cursor-not-allowed disabled:opacity-50"
+              className="inline-flex min-h-[40px] cursor-pointer items-center gap-1 rounded-none ui-btn-secondary px-3 py-1.5 text-[14px] font-medium disabled:cursor-not-allowed disabled:opacity-50"
             >
               <span>Next Question</span>
               <ChevronRight size={16} strokeWidth={2} aria-hidden="true" />
@@ -364,7 +364,7 @@ export function QuestionReviewModal({
             ref={closeButtonRef}
             type="button"
             onClick={onClose}
-            className="inline-flex min-h-[40px] cursor-pointer items-center justify-center rounded-[12px] lg-btn-primary px-4 py-2 text-[14px] font-medium"
+            className="inline-flex min-h-[40px] cursor-pointer items-center justify-center rounded-none ui-btn-primary px-4 py-2 text-[14px] font-medium"
           >
             Close
           </button>

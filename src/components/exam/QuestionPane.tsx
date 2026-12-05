@@ -48,14 +48,14 @@ export function QuestionPane({
 }: QuestionPaneProps) {
   return (
     <div>
-      <div key={question.id} className="lg-question-enter">
+      <div key={question.id} className="ui-question-enter">
         {/* Question Header & Toolbar */}
-      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[rgba(15,23,42,0.08)] pb-3">
+      <div className="mb-4 flex flex-wrap items-center justify-between gap-2 border-b border-[var(--line)] pb-3">
         <div className="flex items-center gap-2.5">
-          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-[8px] bg-[#0F172A] text-[14px] font-bold text-white shadow-sm">
+          <span className="inline-flex h-7 w-7 shrink-0 items-center justify-center rounded-none bg-[var(--ink)] text-[14px] font-bold text-white">
             {questionNumber}
           </span>
-          <span className="text-[13px] font-medium text-[#475569]">
+          <span className="text-[13px] font-medium text-[var(--ink-soft)]">
             {question.domain}
           </span>
         </div>
@@ -68,8 +68,8 @@ export function QuestionPane({
             onClick={onToggleFlag}
             className={
               flagged
-                ? "inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[12px] border border-[var(--color-warning-text)] bg-[var(--color-warning-bg)] px-3 py-1.5 text-[13px] font-bold text-[var(--color-warning-text)] transition-transform duration-180 active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-60"
-                : "inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[12px] lg-btn-secondary px-3 py-1.5 text-[13px] font-medium disabled:cursor-not-allowed disabled:opacity-60"
+                ? "inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-none border border-[var(--color-warning-text)] bg-[var(--color-warning-bg)] px-3 py-1.5 text-[13px] font-bold text-[var(--color-warning-text)] transition-transform duration-180 active:scale-[0.985] disabled:cursor-not-allowed disabled:opacity-60"
+                : "inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-none ui-btn-secondary px-3 py-1.5 text-[13px] font-medium disabled:cursor-not-allowed disabled:opacity-60"
             }
           >
             <Flag
@@ -90,8 +90,8 @@ export function QuestionPane({
                 onClick={onToggleCrossOutMode}
                 className={
                   crossOutMode
-                    ? "inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[12px] lg-btn-active px-3 py-1.5 text-[13px] font-bold disabled:cursor-not-allowed disabled:opacity-60"
-                    : "inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[12px] lg-btn-secondary px-3 py-1.5 text-[13px] font-medium disabled:cursor-not-allowed disabled:opacity-60"
+                    ? "inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-none ui-btn-active px-3 py-1.5 text-[13px] font-bold disabled:cursor-not-allowed disabled:opacity-60"
+                    : "inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-none ui-btn-secondary px-3 py-1.5 text-[13px] font-medium disabled:cursor-not-allowed disabled:opacity-60"
                 }
               >
                 <Strikethrough size={16} strokeWidth={2} aria-hidden="true" />
@@ -102,7 +102,7 @@ export function QuestionPane({
                 type="button"
                 disabled={disabled || !canUndoCrossOut}
                 onClick={onUndoCrossOut}
-                className="inline-flex min-h-[36px] cursor-pointer items-center gap-1 rounded-[12px] lg-btn-secondary px-2.5 py-1.5 text-[13px] font-medium disabled:cursor-not-allowed disabled:opacity-50"
+                className="inline-flex min-h-[36px] cursor-pointer items-center gap-1 rounded-none ui-btn-secondary px-2.5 py-1.5 text-[13px] font-medium disabled:cursor-not-allowed disabled:opacity-50"
               >
                 <Undo2 size={16} strokeWidth={2} aria-hidden="true" />
                 <span>Undo</span>
@@ -124,7 +124,7 @@ export function QuestionPane({
       />
 
       {/* Prompt */}
-      <div className="font-[var(--font-reading)] text-[1rem] font-normal leading-[1.65] text-[var(--color-text-primary)]">
+      <div className="font-reading text-[1rem] font-normal leading-[1.65] text-[var(--color-text-primary)]">
         <MathText text={question.prompt} />
       </div>
 
