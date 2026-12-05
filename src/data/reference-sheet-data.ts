@@ -81,8 +81,8 @@ export const MATH_REFERENCE_SECTIONS: readonly ReferenceSection[] = [
         svgMarkup: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 100" width="132" height="100" role="presentation">
   <polygon points="18,74 104,74 104,22" fill="#E6EDF8" stroke="#1B2264" stroke-width="1.5" stroke-linejoin="round" />
   <polyline points="96,74 96,66 104,66" fill="none" stroke="#324DC7" stroke-width="1.5" />
-  <text x="36" y="69" font-family="Roboto, sans-serif" font-size="10" fill="#324DC7">30°</text>
-  <text x="86" y="42" font-family="Roboto, sans-serif" font-size="10" fill="#324DC7">60°</text>
+  <text x="36" y="69" font-family="Public Sans Variable, sans-serif" font-size="10" fill="#324DC7">30°</text>
+  <text x="86" y="42" font-family="Public Sans Variable, sans-serif" font-size="10" fill="#324DC7">60°</text>
   <text x="61" y="89" text-anchor="middle" font-family="STIX Two Text, Georgia, serif" font-size="12" fill="#202124">x√3</text>
   <text x="115" y="52" text-anchor="middle" font-family="STIX Two Text, Georgia, serif" font-size="12" font-style="italic" fill="#202124">x</text>
   <text x="54" y="41" text-anchor="middle" font-family="STIX Two Text, Georgia, serif" font-size="12" fill="#202124">2x</text>
@@ -97,8 +97,8 @@ export const MATH_REFERENCE_SECTIONS: readonly ReferenceSection[] = [
         svgMarkup: `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 132 100" width="132" height="100" role="presentation">
   <polygon points="30,76 90,76 90,18" fill="#E6EDF8" stroke="#1B2264" stroke-width="1.5" stroke-linejoin="round" />
   <polyline points="82,76 82,68 90,68" fill="none" stroke="#324DC7" stroke-width="1.5" />
-  <text x="42" y="71" font-family="Roboto, sans-serif" font-size="10" fill="#324DC7">45°</text>
-  <text x="72" y="42" font-family="Roboto, sans-serif" font-size="10" fill="#324DC7">45°</text>
+  <text x="42" y="71" font-family="Public Sans Variable, sans-serif" font-size="10" fill="#324DC7">45°</text>
+  <text x="72" y="42" font-family="Public Sans Variable, sans-serif" font-size="10" fill="#324DC7">45°</text>
   <text x="60" y="91" text-anchor="middle" font-family="STIX Two Text, Georgia, serif" font-size="12" font-style="italic" fill="#202124">s</text>
   <text x="100" y="50" text-anchor="middle" font-family="STIX Two Text, Georgia, serif" font-size="12" font-style="italic" fill="#202124">s</text>
   <text x="49" y="40" text-anchor="middle" font-family="STIX Two Text, Georgia, serif" font-size="12" fill="#202124">s√2</text>

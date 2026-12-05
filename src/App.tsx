@@ -11,7 +11,7 @@ import { NotFoundPage } from "./pages/NotFoundPage";
 function RouteReveal({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
   return (
-    <div key={pathname} className="lg-route-enter">
+    <div key={pathname} className="ui-route-enter">
       {children}
     </div>
   );

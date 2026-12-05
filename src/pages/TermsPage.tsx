@@ -1,98 +1,52 @@
-import { PublicHeader } from "../components/layout/PublicHeader";
-import { PublicFooter } from "../components/layout/PublicFooter";
+import { DocLayout, DocSection } from "../components/layout/DocLayout";
 
 export function TermsPage() {
   return (
-    <div className="flex min-h-screen flex-col lg-canvas">
-      <PublicHeader />
+    <DocLayout
+      title="Terms of Use"
+      lead="Free for personal study, provided as it is, and independent of the College Board."
+    >
+      <DocSection id="independent-tool-heading" heading="Independent Practice Tool">
+        <p>
+          RepSAT is an independent, free educational web application built to
+          help students rehearse digital test mechanics. RepSAT is not
+          affiliated with, endorsed by, or sponsored by the College Board, and
+          it is designed to complement official Bluebook™ practice rather than
+          replace it.
+        </p>
+      </DocSection>
 
-      <main className="mx-auto w-full max-w-[1040px] flex-1 px-4 py-8 md:px-6 md:py-12">
-        <div className="max-w-[760px] space-y-8">
-          <header className="lg-reveal lg-stagger-0">
-            <h1 className="text-[1.875rem] font-bold leading-[1.2] text-[#0F172A] md:text-[2.25rem]">
-              Terms of Use
-            </h1>
-          </header>
+      <DocSection id="no-score-claims-heading" heading="No Official Score Claims">
+        <p>
+          V1 practice modules are standalone, module-length practice runs, not
+          full-length or adaptive Digital SAT exams. End-of-run summaries
+          report raw practice accuracy (correct count and percentage) only.
+          RepSAT does not calculate official 400–1600 scaled SAT scores and
+          makes no score predictions or guarantees.
+        </p>
+      </DocSection>
 
-          <section
-            aria-labelledby="independent-tool-heading"
-            className="rounded-[16px] lg-glass p-5 md:p-6 lg-reveal lg-stagger-1"
-          >
-            <h2
-              id="independent-tool-heading"
-              className="text-[1.5rem] font-bold leading-[1.25] text-[var(--color-brand-navy)]"
-            >
-              Independent Practice Tool
-            </h2>
-            <p className="mt-3 text-[1rem] font-normal leading-[1.6] text-[var(--color-text-primary)]">
-              RepSAT is an independent, free educational web application built
-              to help students rehearse digital test mechanics. RepSAT is not
-              affiliated with, endorsed by, or sponsored by the College Board,
-              and it is designed to complement official Bluebook™ practice
-              rather than replace it.
-            </p>
-          </section>
+      <DocSection id="original-content-heading" heading="Original Content">
+        <p>
+          All passages, questions, explanations, SVG diagrams, reference
+          graphics and user interface code in RepSAT are original works created
+          for this application. Official College Board test questions and
+          Bluebook™ screenshots are not included or reproduced.
+        </p>
+      </DocSection>
 
-          <section
-            aria-labelledby="no-score-claims-heading"
-            className="rounded-[16px] lg-glass p-5 md:p-6 lg-reveal lg-stagger-2"
-          >
-            <h2
-              id="no-score-claims-heading"
-              className="text-[1.5rem] font-bold leading-[1.25] text-[var(--color-brand-navy)]"
-            >
-              No Official Score Claims
-            </h2>
-            <p className="mt-3 text-[1rem] font-normal leading-[1.6] text-[var(--color-text-primary)]">
-              V1 practice modules are standalone, module-length practice runs —
-              not full-length or adaptive Digital SAT exams. End-of-run
-              summaries report raw practice accuracy (correct count and
-              percentage) only. RepSAT does not calculate official 400–1600
-              scaled SAT scores and makes no score predictions or guarantees.
-            </p>
-          </section>
-
-          <section
-            aria-labelledby="original-content-heading"
-            className="rounded-[16px] lg-glass p-5 md:p-6 lg-reveal lg-stagger-3"
-          >
-            <h2
-              id="original-content-heading"
-              className="text-[1.5rem] font-bold leading-[1.25] text-[var(--color-brand-navy)]"
-            >
-              Original Content
-            </h2>
-            <p className="mt-3 text-[1rem] font-normal leading-[1.6] text-[var(--color-text-primary)]">
-              All passages, questions, explanations, SVG diagrams, reference
-              graphics, and user interface code in RepSAT are original works
-              created for this application. Official College Board test
-              questions and Bluebook™ screenshots are not included or
-              reproduced.
-            </p>
-          </section>
-
-          <section
-            aria-labelledby="appropriate-use-heading"
-            className="rounded-[16px] lg-glass p-5 md:p-6 lg-reveal lg-stagger-4"
-          >
-            <h2
-              id="appropriate-use-heading"
-              className="text-[1.5rem] font-bold leading-[1.25] text-[var(--color-brand-navy)]"
-            >
-              Appropriate Use &amp; Limitations
-            </h2>
-            <p className="mt-3 text-[1rem] font-normal leading-[1.6] text-[var(--color-text-primary)]">
-              RepSAT is provided free of charge for personal, non-commercial
-              study on an &ldquo;as-is&rdquo; basis without warranties of
-              uninterrupted availability or error-free operation. Because run
-              data resides locally in your browser storage, clearing browser
-              data or switching devices may erase saved progress.
-            </p>
-          </section>
-        </div>
-      </main>
-
-      <PublicFooter />
-    </div>
+      <DocSection
+        id="appropriate-use-heading"
+        heading={<>Appropriate Use &amp; Limitations</>}
+      >
+        <p>
+          RepSAT is provided free of charge for personal, non-commercial study
+          on an &ldquo;as-is&rdquo; basis, without warranties of uninterrupted
+          availability or error-free operation. Because run data lives in your
+          browser storage, clearing browser data or switching devices may erase
+          saved progress.
+        </p>
+      </DocSection>
+    </DocLayout>
   );
 }

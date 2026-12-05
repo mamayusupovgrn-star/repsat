@@ -1,13 +1,16 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { AlertTriangle, ArrowRight, Monitor, X } from "lucide-react";
 import { PublicHeader } from "../components/layout/PublicHeader";
 import { PublicFooter } from "../components/layout/PublicFooter";
 import { ModulePicker } from "../components/home/ModulePicker";
-import { HeroWorkspacePreview } from "../components/home/HeroWorkspacePreview";
 import { RehearseStrip } from "../components/home/RehearseStrip";
 import { ResumeRunBanner } from "../components/home/ResumeRunBanner";
 import { RecentRunsList } from "../components/home/RecentRunsList";
+import { TimingShowcase } from "../components/home/TimingShowcase";
+import { WorkspaceFragment } from "../components/home/WorkspaceFragment";
+import { FaqSection } from "../components/home/FaqSection";
+import { useScrollReveal } from "../components/home/useScrollReveal";
 import { ConfirmDialog } from "../components/exam/ConfirmDialog";
 import type {
   ActiveRunState,
@@ -28,6 +31,8 @@ function getActiveModuleName(runType: ActiveRunState["runType"]): string {
 
 export function HomePage() {
   const navigate = useNavigate();
+  const rootRef = useRef<HTMLDivElement>(null);
+  const motionEnabled = useScrollReveal(rootRef);
 
   const [initialBoot] = useState(() => ({
     activeResult: loadActiveRun(),
@@ -107,38 +112,36 @@ export function HomePage() {
   };
 
   return (
-    <div className="flex min-h-screen flex-col lg-canvas">
-      <PublicHeader />
-
+    <div
+      ref={rootRef}
+      className={`flex min-h-svh flex-col ui-canvas${motionEnabled ? " h-motion" : ""}`}
+    >
       {recoveryVisible && (
-        <div className="mx-auto mt-4 w-full max-w-[1120px] px-4 md:px-6">
-          <div
-            role="status"
-            aria-live="polite"
-            className="flex items-center justify-between gap-3 rounded-[6px] border border-[var(--color-warning-text)] bg-[var(--color-warning-bg)] px-4 py-2.5 text-[14px] font-medium text-[var(--color-warning-text)]"
-          >
-            <div className="flex items-center gap-2">
-              <AlertTriangle
-                size={18}
-                strokeWidth={2}
-                aria-hidden="true"
-                className="shrink-0"
-              />
-              <span>
-                We reset a corrupted browser save so RepSAT can continue
-                normally.
-              </span>
-            </div>
-
-            <button
-              type="button"
-              aria-label="Dismiss recovery notice"
-              onClick={() => setRecoveryVisible(false)}
-              className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[6px] text-[var(--color-warning-text)] transition-colors hover:bg-black/5"
-            >
-              <X size={16} strokeWidth={2} aria-hidden="true" />
-            </button>
+        <div
+          role="status"
+          aria-live="polite"
+          className="flex items-center justify-between gap-3 bg-[var(--color-warning-bg)] px-[var(--margin)] py-2.5 text-[15px] font-medium text-[var(--color-warning-text)]"
+        >
+          <div className="flex items-center gap-2">
+            <AlertTriangle
+              size={18}
+              strokeWidth={2}
+              aria-hidden="true"
+              className="shrink-0"
+            />
+            <span>
+              We reset a corrupted browser save so RepSAT can continue normally.
+            </span>
           </div>
+
+          <button
+            type="button"
+            aria-label="Dismiss recovery notice"
+            onClick={() => setRecoveryVisible(false)}
+            className="inline-flex h-10 w-10 shrink-0 cursor-pointer items-center justify-center border-0 bg-transparent text-[var(--color-warning-text)] transition-colors hover:bg-black/5"
+          >
+            <X size={18} strokeWidth={2} aria-hidden="true" />
+          </button>
         </div>
       )}
 
@@ -150,74 +153,72 @@ export function HomePage() {
         />
       )}
 
-      <main className="mx-auto w-full max-w-[1120px] flex-1 space-y-12 px-4 py-8 md:space-y-16 md:px-6 md:py-12">
-        {/* Hero Section */}
-        <section
-          aria-labelledby="hero-heading"
-          className="lg-hero-grid pt-2 md:pt-4 lg-reveal lg-stagger-0"
-        >
-          <div>
-            <h1 id="hero-heading" className="lg-display-h1">
-              One More Run.
-            </h1>
+      <PublicHeader />
 
-            <p className="lg-hero-sub mt-5">
-              Rehearse the Digital SAT testing experience — timing, navigation,
-              and tools — so the interface feels familiar before test day.
-            </p>
+      <main className="flex-1">
+        <section aria-labelledby="hero-heading" className="h-hero">
+          <h1 id="hero-heading" className="h-display h-statement">
+            <span className="h-line">
+              <span>One More</span>
+            </span>{" "}
+            <span className="h-line h-line-right">
+              <span>Run.</span>
+            </span>
+          </h1>
 
-            <div className="mt-7 flex flex-wrap items-center gap-3">
-              <Link
-                to="/run/intro"
-                onClick={handleHeroIntroClick}
-                className="inline-flex min-h-[44px] items-center justify-center gap-2 rounded-[12px] lg-btn-primary px-5 py-3 text-[16px] font-medium no-underline"
-              >
-                <span>Start Intro Run — 4 Questions</span>
-                <ArrowRight size={20} strokeWidth={2} aria-hidden="true" />
-              </Link>
-
-              <a
-                href="#modules"
-                className="inline-flex min-h-[44px] items-center justify-center rounded-[12px] lg-btn-secondary px-4 py-[10px] text-[15px] font-medium no-underline"
-              >
-                Explore Full Modules
-              </a>
+          <div className="h-hero-foot">
+            <div>
+              <p className="h-lead h-hero-sentence m-0">
+                Rehearse the digital SAT&rsquo;s timer, tools and screens in
+                your browser. Free, with no account.
+              </p>
+              <p className="h-small h-hero-note m-0">
+                <Monitor size={16} strokeWidth={2} aria-hidden="true" />
+                <span>
+                  Best on a desktop or tablet, where the split screen matches
+                  test day.
+                </span>
+              </p>
             </div>
 
-            <p className="mt-4 flex items-start gap-2 text-[0.875rem] font-normal leading-[1.5] text-[#475569] sm:items-center">
-              <Monitor
-                size={16}
-                strokeWidth={2}
-                className="mt-0.5 shrink-0 text-[#2563EB] sm:mt-0"
-                aria-hidden="true"
-              />
-              <span>
-                Recommended on desktop or tablet for the most realistic
-                split-screen rehearsal.
-              </span>
-            </p>
+            <Link
+              to="/run/intro"
+              onClick={handleHeroIntroClick}
+              className="h-btn ui-btn-primary"
+            >
+              <span>Start Intro Run — 4 Questions</span>
+              <ArrowRight size={20} strokeWidth={2} aria-hidden="true" />
+            </Link>
           </div>
-
-          <HeroWorkspacePreview />
         </section>
 
-        <div className="lg-reveal lg-stagger-1">
+        <div className="h-modules h-wrap">
           <ModulePicker onStartModule={handleStartModule} />
-        </div>
-
-        <div className="lg-reveal lg-stagger-2">
-          <RehearseStrip />
-        </div>
-
-        <div className="lg-reveal lg-stagger-3">
           <RecentRunsList
             runs={recentRuns}
             onRequestClear={() => setClearHistoryDialogOpen(true)}
           />
         </div>
+
+        <section aria-label="The exam workspace" className="h-workspace h-wrap">
+          <div data-reveal>
+            <WorkspaceFragment />
+          </div>
+          <div className="h-workspace-caption h-small" data-reveal>
+            <span>
+              The real Reading &amp; Writing workspace: passage on the left,
+              question on the right.
+            </span>
+            <span>Highlight, cross out, flag, move on.</span>
+          </div>
+        </section>
+
+        <TimingShowcase />
+        <RehearseStrip />
+        <FaqSection />
       </main>
 
-      <PublicFooter />
+      <PublicFooter variant="home" />
 
       <ConfirmDialog
         isOpen={discardDialogOpen}

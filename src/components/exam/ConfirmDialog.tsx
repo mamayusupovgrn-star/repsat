@@ -81,12 +81,12 @@ export function ConfirmDialog({
 
   const confirmClasses =
     confirmVariant === "destructive"
-      ? "inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-[12px] bg-[var(--color-error-text)] px-4 py-2 text-[14px] font-medium text-white shadow-[0_6px_16px_-4px_rgba(180,35,54,0.35)] transition-transform duration-180 hover:-translate-y-0.5 active:scale-[0.985] md:min-h-[40px]"
-      : "inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-[12px] lg-btn-primary px-4 py-2 text-[14px] font-medium md:min-h-[40px]";
+      ? "inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-none bg-[var(--color-error-text)] px-4 py-2 text-[14px] font-medium text-white transition-transform duration-180 hover:-translate-y-0.5 active:scale-[0.985] md:min-h-[40px]"
+      : "inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-none ui-btn-primary px-4 py-2 text-[14px] font-medium md:min-h-[40px]";
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(15,23,42,0.40)] p-4 backdrop-blur-[4px]"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(11,16,51,0.55)] p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) {
           onCancel();
@@ -99,18 +99,18 @@ export function ConfirmDialog({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={bodyId}
-        className="w-[calc(100%-32px)] max-w-[440px] rounded-[16px] lg-glass-floating lg-enter-modal p-6"
+        className="w-[calc(100%-32px)] max-w-[440px] rounded-none ui-glass-floating ui-enter-modal p-6"
       >
         <h2
           id={titleId}
-          className="text-[18px] font-bold leading-[1.3] text-[#0F172A]"
+          className="text-[18px] font-bold leading-[1.3] text-[var(--ink)]"
         >
           {title}
         </h2>
 
         <p
           id={bodyId}
-          className="mt-3 text-[15px] font-normal leading-[1.6] text-[#0F172A]"
+          className="mt-3 text-[15px] font-normal leading-[1.6] text-[var(--ink)]"
         >
           {body}
         </p>
@@ -120,7 +120,7 @@ export function ConfirmDialog({
             ref={cancelButtonRef}
             type="button"
             onClick={onCancel}
-            className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-[12px] lg-btn-secondary px-3.5 py-2 text-[14px] font-medium md:min-h-[40px]"
+            className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-none ui-btn-secondary px-3.5 py-2 text-[14px] font-medium md:min-h-[40px]"
           >
             {cancelLabel}
           </button>

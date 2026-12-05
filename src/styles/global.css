@@ -1,18 +1,42 @@
 @import "tailwindcss";
 @import "./tokens.css";
 @import "./fonts.css";
-@import "./liquid-glass.css";
+@import "./system.css";
+@import "./home.css";
+
+/* Expose tokens to Tailwind utilities: bg-ink, text-ink-soft, font-display … */
+@theme inline {
+  --color-ground: var(--ground);
+  --color-surface: var(--surface);
+  --color-surface-2: var(--surface-2);
+  --color-surface-3: var(--surface-3);
+  --color-ink: var(--ink);
+  --color-ink-soft: var(--ink-soft);
+  --color-line: var(--line);
+  --color-line-strong: var(--line-strong);
+  --color-accent: var(--accent);
+  --color-accent-strong: var(--accent-strong);
+  --color-accent-soft: var(--accent-soft);
+  --color-signal: var(--signal);
+  --font-display: var(--font-display);
+  --font-ui: var(--font-ui);
+  --font-reading: var(--font-reading);
+  --font-math: var(--font-math-support);
+}
 
 html,
 body {
-  background-color: var(--lg-canvas-bg, var(--color-bg-page));
-  color: var(--color-text-primary);
+  background-color: var(--ground);
+  color: var(--ink);
   font-family: var(--font-ui);
   font-size: 16px;
   line-height: 1.5;
   overflow-x: hidden;
   margin: 0;
   padding: 0;
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+  text-rendering: optimizeLegibility;
 }
 
 html {
@@ -29,6 +53,11 @@ html {
 *::before,
 *::after {
   box-sizing: border-box;
+}
+
+::selection {
+  background-color: var(--signal);
+  color: var(--ink);
 }
 
 a:focus-visible,

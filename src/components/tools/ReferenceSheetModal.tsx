@@ -39,7 +39,7 @@ export function ReferenceSheetModal({
               {section.items.map((item) => (
                 <article
                   key={item.id}
-                  className="flex flex-col justify-between rounded-[12px] border border-[rgba(15,23,42,0.08)] bg-[rgba(255,255,255,0.78)] p-3 shadow-[inset_0_1px_0_0_#FFFFFF]"
+                  className="flex flex-col justify-between rounded-none border border-[var(--line)] bg-[var(--surface)] p-3"
                 >
                   <div>
                     <h4 className="text-[14px] font-bold text-[var(--color-brand-navy)]">
@@ -67,7 +67,7 @@ export function ReferenceSheetModal({
                     ))}
 
                     {item.caption && (
-                      <p className="font-[var(--font-math-support)] text-[14px] leading-[1.45] text-[var(--color-text-primary)]">
+                      <p className="font-math text-[14px] leading-[1.45] text-[var(--color-text-primary)]">
                         <MathText text={item.caption} />
                       </p>
                     )}

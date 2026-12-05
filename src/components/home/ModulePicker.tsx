@@ -1,12 +1,46 @@
 import { useRef, useState } from "react";
 import { Link } from "react-router";
-import { ArrowRight, BookOpen, Calculator, Compass } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 
 type TimingMode = "timed" | "untimed";
 
 export interface ModulePickerProps {
   onStartModule?: (targetUrl: string) => void;
 }
+
+interface ModuleRow {
+  title: string;
+  meta: (mode: TimingMode) => string;
+  description: string;
+  actionLabel: string;
+  href: (mode: TimingMode) => string;
+}
+
+const MODULE_ROWS: ModuleRow[] = [
+  {
+    title: "Intro Mini-Run",
+    meta: () => "4 Questions · Untimed (~3–5 min)",
+    description: "Two reading, two math, with tips. Unscored.",
+    actionLabel: "Start Intro Run",
+    href: () => "/run/intro",
+  },
+  {
+    title: "Reading & Writing Module",
+    meta: (mode) =>
+      mode === "timed" ? "27 Questions · 32:00" : "27 Questions · Untimed",
+    description: "Passages, highlights, cross-out, review.",
+    actionLabel: "Start R&W Module",
+    href: (mode) => `/run/rw?mode=${mode}`,
+  },
+  {
+    title: "Math Module",
+    meta: (mode) =>
+      mode === "timed" ? "22 Questions · 35:00" : "22 Questions · Untimed",
+    description: "Calculator, reference sheet, grid-ins.",
+    actionLabel: "Start Math Module",
+    href: (mode) => `/run/math?mode=${mode}`,
+  },
+];
 
 export function ModulePicker({ onStartModule }: ModulePickerProps = {}) {
   const [timingMode, setTimingMode] = useState<TimingMode>("timed");
@@ -53,36 +87,28 @@ export function ModulePicker({ onStartModule }: ModulePickerProps = {}) {
   };
 
   return (
-    <section
-      id="modules"
-      aria-labelledby="modules-heading"
-      className="scroll-mt-[96px]"
-    >
-      <div className="flex flex-wrap items-end justify-between gap-4">
-        <h2 id="modules-heading" className="lg-section-h2">
+    <section id="modules" aria-labelledby="modules-heading">
+      <div className="h-modules-top">
+        <h2 id="modules-heading" className="h-head m-0" data-reveal>
           Choose a Practice Run
         </h2>
 
-        {/* Shared Timing Mode Selector */}
-        <div className="flex max-w-full flex-col gap-1.5 md:items-end">
-          <p
-            id="timing-mode-label"
-            className="text-[0.875rem] font-medium leading-[1.4] text-[#334155]"
-          >
-            Full-Module Timing Mode
+        <div className="h-timing-control" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
+          <p id="timing-mode-label" className="h-small m-0 font-semibold">
+            Timing for full modules
           </p>
 
           <div
             role="radiogroup"
             aria-labelledby="timing-mode-label"
-            className="lg-segmented-track"
+            className="ui-segmented-track"
           >
             <span
               aria-hidden="true"
               className={
                 timingMode === "untimed"
-                  ? "lg-segmented-thumb lg-segmented-thumb-right"
-                  : "lg-segmented-thumb"
+                  ? "ui-segmented-thumb ui-segmented-thumb-right"
+                  : "ui-segmented-thumb"
               }
             />
             <button
@@ -92,8 +118,8 @@ export function ModulePicker({ onStartModule }: ModulePickerProps = {}) {
               aria-checked={timingMode === "timed"}
               onClick={() => setTimingMode("timed")}
               onKeyDown={(e) => handleRadioKeyDown(e, "timed")}
-              className={`lg-segmented-btn ${
-                timingMode === "timed" ? "lg-segmented-btn-active" : ""
+              className={`ui-segmented-btn ${
+                timingMode === "timed" ? "ui-segmented-btn-active" : ""
               }`}
             >
               Timed Mode (Standard)
@@ -105,139 +131,52 @@ export function ModulePicker({ onStartModule }: ModulePickerProps = {}) {
               aria-checked={timingMode === "untimed"}
               onClick={() => setTimingMode("untimed")}
               onKeyDown={(e) => handleRadioKeyDown(e, "untimed")}
-              className={`lg-segmented-btn ${
-                timingMode === "untimed" ? "lg-segmented-btn-active" : ""
+              className={`ui-segmented-btn ${
+                timingMode === "untimed" ? "ui-segmented-btn-active" : ""
               }`}
             >
               Untimed Mode
             </button>
           </div>
+
+          <p className="h-small m-0 text-[var(--ink-soft)]">
+            The Intro Mini-Run is always untimed.
+          </p>
         </div>
       </div>
 
-      <p className="mt-2.5 text-[0.875rem] font-normal leading-[1.5] text-[#475569] md:text-right">
-        Applies to Reading &amp; Writing and Math modules. The Intro Mini-Run is
-        always untimed.
+      <ol className="h-rows">
+        {MODULE_ROWS.map((row, index) => {
+          const href = row.href(timingMode);
+          return (
+            <li
+              key={row.title}
+              className="h-row"
+              data-reveal
+              style={{ "--i": index } as React.CSSProperties}
+            >
+              <h3>{row.title}</h3>
+              <p className="h-row-meta">{row.meta(timingMode)}</p>
+              <p className="h-row-desc">{row.description}</p>
+              <div className="h-row-action">
+                <Link
+                  to={href}
+                  onClick={(e) => handleLinkClick(e, href)}
+                  className="h-btn ui-btn-primary"
+                >
+                  <span>{row.actionLabel}</span>
+                  <ArrowRight size={20} strokeWidth={2} aria-hidden="true" />
+                </Link>
+              </div>
+            </li>
+          );
+        })}
+      </ol>
+
+      <p className="h-small m-0 mt-6 text-[var(--ink-soft)]">
+        Each module is one module-length practice run, not a full-length
+        adaptive test.
       </p>
-
-      {/* Module Cards */}
-      <div className="mt-6 grid grid-cols-1 gap-5 lg:grid-cols-3">
-        {/* Card 1 — Intro Mini-Run */}
-        <article className="flex flex-col justify-between lg-card-featured lg-reveal lg-stagger-1 p-5 md:p-6">
-          <div>
-            <div className="flex items-center gap-3">
-              <span className="lg-icon-well-module" aria-hidden="true">
-                <Compass size={20} strokeWidth={2} />
-              </span>
-              <h3 className="lg-card-h3">Intro Mini-Run</h3>
-            </div>
-
-            <div className="mt-3.5">
-              <span className="lg-meta-pill">
-                4 Questions · Untimed (~3–5 min)
-              </span>
-            </div>
-
-            <p className="mt-3.5 text-[0.9375rem] font-normal leading-[1.6] text-[#0F172A]">
-              Quick orientation across 2 Reading &amp; Writing and 2 Math items
-              with gentle, dismissible tool hints. Unscored.
-            </p>
-          </div>
-
-          <div className="mt-6">
-            <Link
-              to="/run/intro"
-              onClick={(e) => handleLinkClick(e, "/run/intro")}
-              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[12px] lg-btn-primary px-5 py-3 text-[16px] font-medium no-underline"
-            >
-              <span>Start Intro Run</span>
-              <ArrowRight size={20} strokeWidth={2} aria-hidden="true" />
-            </Link>
-          </div>
-        </article>
-
-        {/* Card 2 — Reading & Writing Module */}
-        <article className="flex flex-col justify-between lg-card-module lg-reveal lg-stagger-2 p-5 md:p-6">
-          <div>
-            <div className="flex items-center gap-3">
-              <span className="lg-icon-well-module" aria-hidden="true">
-                <BookOpen size={20} strokeWidth={2} />
-              </span>
-              <h3 className="lg-card-h3">Reading &amp; Writing Module</h3>
-            </div>
-
-            <div className="mt-3.5">
-              <span className="lg-meta-pill">
-                {timingMode === "timed"
-                  ? "27 Questions · 32:00"
-                  : "27 Questions · Untimed"}
-              </span>
-            </div>
-
-            <p className="mt-3.5 text-[0.9375rem] font-normal leading-[1.6] text-[#0F172A]">
-              Practice split-screen passages, highlights and notes, Cross-Out
-              Mode, Mark for Review, and end-of-module review.
-            </p>
-
-            <p className="mt-3 text-[0.875rem] font-normal leading-[1.5] text-[#475569]">
-              Single module-length practice run (not a full-length adaptive
-              test).
-            </p>
-          </div>
-
-          <div className="mt-6">
-            <Link
-              to={`/run/rw?mode=${timingMode}`}
-              onClick={(e) => handleLinkClick(e, `/run/rw?mode=${timingMode}`)}
-              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[12px] lg-btn-secondary px-4 py-[10px] text-[15px] font-medium no-underline"
-            >
-              <span>Start R&amp;W Module</span>
-              <ArrowRight size={20} strokeWidth={2} aria-hidden="true" />
-            </Link>
-          </div>
-        </article>
-
-        {/* Card 3 — Math Module */}
-        <article className="flex flex-col justify-between lg-card-module lg-reveal lg-stagger-3 p-5 md:p-6">
-          <div>
-            <div className="flex items-center gap-3">
-              <span className="lg-icon-well-module" aria-hidden="true">
-                <Calculator size={20} strokeWidth={2} />
-              </span>
-              <h3 className="lg-card-h3">Math Module</h3>
-            </div>
-
-            <div className="mt-3.5">
-              <span className="lg-meta-pill">
-                {timingMode === "timed"
-                  ? "22 Questions · 35:00"
-                  : "22 Questions · Untimed"}
-              </span>
-            </div>
-
-            <p className="mt-3.5 text-[0.9375rem] font-normal leading-[1.6] text-[#0F172A]">
-              Rehearse multiple-choice and Student-Produced Response grid-ins
-              with the floating scientific calculator and reference sheet.
-            </p>
-
-            <p className="mt-3 text-[0.875rem] font-normal leading-[1.5] text-[#475569]">
-              Single module-length practice run (not a full-length adaptive
-              test).
-            </p>
-          </div>
-
-          <div className="mt-6">
-            <Link
-              to={`/run/math?mode=${timingMode}`}
-              onClick={(e) => handleLinkClick(e, `/run/math?mode=${timingMode}`)}
-              className="inline-flex min-h-[44px] w-full items-center justify-center gap-2 rounded-[12px] lg-btn-secondary px-4 py-[10px] text-[15px] font-medium no-underline"
-            >
-              <span>Start Math Module</span>
-              <ArrowRight size={20} strokeWidth={2} aria-hidden="true" />
-            </Link>
-          </div>
-        </article>
-      </div>
     </section>
   );
 }

@@ -1,38 +1,79 @@
+/*
+ * RepSAT design tokens — v2 "One More Run" system.
+ * Flat colour, square corners, tone steps instead of lines and shadows.
+ * Every component references these variables, never raw hex.
+ */
 :root {
+  /* Ground, surfaces and ink */
+  --ground: #f3f4f7;
+  --surface: #ffffff;
+  --surface-2: #e9ebf0;
+  --surface-3: #dcdfe6;
+  --ink: #0b1033;
+  --ink-soft: #4a5168;
+  --ink-faint: #6b7186;
+
+  /* Lines are reserved for form fields, tables and exam controls */
+  --line: #cdd1da;
+  --line-strong: #7a8297;
+
   /* Brand */
-  --color-brand-primary: #324DC7;
-  --color-brand-primary-hover: #273FA8;
-  --color-brand-navy: #1B2264;
-  --color-brand-soft: #E6EDF8;
-  --color-brand-accent: #FEDB00;
+  --accent: #2e47c2;
+  --accent-strong: #233799;
+  --accent-soft: #e4e9fb;
+  --accent-line: #9aabeb;
+  --signal: #fedb00;
 
-  /* Neutrals (Light Mode Only in V1) */
-  --color-bg-page: #FAFAFA;
-  --color-bg-surface: #FFFFFF;
-  --color-text-primary: #202124;
-  --color-text-secondary: #6F747C;
-  --color-border-subtle: #C8CCD2;
-  --color-border-control: #7C8794;
+  /* Highlighter colours (also the colour fields of the homepage) */
+  --color-hl-yellow: #fff1a8;
+  --color-hl-blue: #d6e6ff;
+  --color-hl-pink: #ffd6e7;
+  --color-hl-green: #d9f2e1;
 
-  /* Semantic States (All text >= 4.5:1 on white / surface) */
-  --color-success-text: #176B3A;
-  --color-success-bg: #EAF5EE;
-  --color-error-text: #B42336;
-  --color-error-bg: #FCECEE;
-  --color-warning-text: #8A5A00;
-  --color-warning-bg: #FFF4D6;
+  /* Semantic states (text >= 4.5:1 on white) */
+  --color-success-text: #176b3a;
+  --color-success-bg: #eaf5ee;
+  --color-error-text: #b42336;
+  --color-error-bg: #fcecee;
+  --color-warning-text: #8a5a00;
+  --color-warning-bg: #fff4d6;
 
-  /* R&W Passage Highlights */
-  --color-hl-yellow: #FFF1A8;
-  --color-hl-blue: #D6E6FF;
-  --color-hl-pink: #FFD6E7;
+  /* Legacy names kept so older components resolve to the new palette */
+  --color-brand-primary: var(--accent);
+  --color-brand-primary-hover: var(--accent-strong);
+  --color-brand-navy: var(--ink);
+  --color-brand-soft: var(--accent-soft);
+  --color-brand-accent: var(--signal);
+  --color-bg-page: var(--ground);
+  --color-bg-surface: var(--surface);
+  --color-text-primary: var(--ink);
+  --color-text-secondary: var(--ink-soft);
+  --color-border-subtle: var(--line);
+  --color-border-control: var(--line-strong);
 
   /* Typography */
-  --font-ui: "Roboto", system-ui, -apple-system, sans-serif;
+  --font-display: "Big Shoulders Variable", "Arial Narrow", system-ui, sans-serif;
+  --font-ui: "Public Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-reading: "Noto Serif", Georgia, serif;
   --font-math-support: "STIX Two Text", "Noto Serif", Georgia, serif;
 
-  /* Focus Ring */
-  --focus-ring: 2px solid #324DC7;
+  /* Type steps (homepage uses five; app screens reuse small/body/lead) */
+  --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
+  --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
+  --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  --step-head: clamp(2.5rem, 1.2rem + 5vw, 5.5rem);
+
+  /* Layout */
+  --margin: clamp(16px, 2.2vw, 32px);
+  --section-gap: clamp(96px, 12vw, 200px);
+
+  /* Focus ring */
+  --focus-ring: 3px solid var(--accent);
   --focus-offset: 2px;
+
+  /* Motion */
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --dur-press: 140ms;
+  --dur-ui: 200ms;
+  --dur-reveal: 700ms;
 }

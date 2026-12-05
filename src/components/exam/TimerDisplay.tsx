@@ -27,7 +27,7 @@ export function TimerDisplay({
   if (runType === "intro") {
     return (
       <div className="flex items-center justify-center">
-        <span className="inline-flex items-center rounded-full border border-[rgba(15,23,42,0.08)] bg-[rgba(255,255,255,0.72)] px-3.5 py-1 text-[14px] font-medium text-[#0F172A]">
+        <span className="inline-flex min-h-[36px] items-center x-label px-3.5 py-1 text-[14px] font-medium">
           Question {currentQuestionNumber} of {totalQuestions} · Untimed
         </span>
       </div>
@@ -37,7 +37,7 @@ export function TimerDisplay({
   if (timingMode === "untimed") {
     return (
       <div className="flex items-center justify-center">
-        <span className="inline-flex items-center rounded-full border border-[rgba(15,23,42,0.08)] bg-[rgba(255,255,255,0.72)] px-3.5 py-1 text-[14px] font-medium text-[#0F172A]">
+        <span className="inline-flex min-h-[36px] items-center x-label px-3.5 py-1 text-[14px] font-medium">
           Untimed Practice
         </span>
       </div>
@@ -51,10 +51,10 @@ export function TimerDisplay({
   if (isWarning) {
     return (
       <div className="flex items-center justify-center gap-2">
-        <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-warning-text)] bg-[var(--color-warning-bg)] px-3.5 py-1 text-[var(--color-warning-text)]">
+        <div className="inline-flex min-h-[40px] items-center gap-1.5 x-timer-warn px-3.5 py-1">
           <Clock size={18} strokeWidth={2} aria-hidden="true" />
           <span className="sr-only">5 minutes or less remaining: </span>
-          <span className="tabular-timer inline-block min-w-[72px] text-center text-[20px] leading-none">
+          <span className="tabular-timer inline-block min-w-[72px] text-center text-[22px] leading-none">
             {formatSecondsMMSS(seconds)}
           </span>
         </div>
@@ -66,7 +66,7 @@ export function TimerDisplay({
     <div className="flex items-center justify-center gap-2.5">
       {timerHidden ? (
         <>
-          <span className="inline-block min-w-[92px] text-center text-[14px] font-medium text-[#475569]">
+          <span className="inline-block min-w-[92px] text-center text-[14px] font-medium text-white/75">
             Timer hidden
           </span>
           {allowHide && (
@@ -74,7 +74,7 @@ export function TimerDisplay({
               type="button"
               aria-label="Show timer"
               onClick={onToggleHidden}
-              className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full lg-btn-secondary px-3.5 py-2 text-[14px] font-medium md:min-h-[40px]"
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 x-chip px-3.5 py-2 text-[14px] font-medium md:min-h-[40px]"
             >
               <Eye size={18} strokeWidth={2} aria-hidden="true" />
               <span>Show Timer</span>
@@ -83,7 +83,7 @@ export function TimerDisplay({
         </>
       ) : (
         <>
-          <span className="tabular-timer inline-block min-w-[72px] text-center text-[20px] leading-none text-[#0F172A]">
+          <span className="tabular-timer inline-block min-w-[72px] text-center text-[22px] leading-none text-white">
             {formatSecondsMMSS(seconds)}
           </span>
           {allowHide && (
@@ -91,7 +91,7 @@ export function TimerDisplay({
               type="button"
               aria-label="Hide timer"
               onClick={onToggleHidden}
-              className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-full lg-btn-secondary px-3.5 py-2 text-[14px] font-medium md:min-h-[40px]"
+              className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 x-chip px-3.5 py-2 text-[14px] font-medium md:min-h-[40px]"
             >
               <EyeOff size={18} strokeWidth={2} aria-hidden="true" />
               <span>Hide</span>

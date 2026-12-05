@@ -43,13 +43,13 @@ export function MiniRunHint({
   return (
     <aside
       aria-label="Guided tip"
-      className="mb-4 flex flex-wrap items-start justify-between gap-2 rounded-[12px] border border-[rgba(37,99,235,0.2)] border-l-4 border-l-[#2563EB] bg-[#EFF6FF] px-[14px] py-[10px] text-[14px] font-normal leading-[1.5] text-[#0F172A] lg-enter-modal"
+      className="mb-4 flex flex-wrap items-start justify-between gap-2 rounded-none bg-[var(--accent-soft)] px-[14px] py-[10px] text-[14px] font-normal leading-[1.5] text-[var(--ink)] ui-enter-modal"
     >
       <div className="flex min-w-0 flex-1 items-start gap-2">
         <Lightbulb
           size={16}
           strokeWidth={2}
-          className="mt-0.5 shrink-0 text-[#2563EB]"
+          className="mt-0.5 shrink-0 text-[var(--accent)]"
           aria-hidden="true"
         />
         <p>{hintText}</p>
@@ -60,7 +60,7 @@ export function MiniRunHint({
           type="button"
           disabled={disabled}
           onClick={onSkipTips}
-          className="cursor-pointer rounded px-1.5 py-0.5 text-[13px] font-medium text-[#2563EB] underline hover:text-[#1D4ED8] disabled:cursor-not-allowed disabled:opacity-50"
+          className="cursor-pointer rounded-none px-1.5 py-0.5 text-[13px] font-medium text-[var(--accent)] underline hover:text-[var(--accent-strong)] disabled:cursor-not-allowed disabled:opacity-50"
         >
           Skip tips
         </button>
@@ -70,7 +70,7 @@ export function MiniRunHint({
           aria-label="Dismiss tip"
           disabled={disabled}
           onClick={() => onDismissHint(questionId)}
-          className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-[8px] text-[#0F172A] transition-colors hover:bg-black/5 disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-none text-[var(--ink)] transition-colors hover:bg-black/5 disabled:cursor-not-allowed disabled:opacity-50"
         >
           <X size={16} strokeWidth={2} aria-hidden="true" />
         </button>

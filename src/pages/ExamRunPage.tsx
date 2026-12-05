@@ -915,7 +915,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
   );
 
   return (
-    <div className="flex min-h-screen flex-col lg-canvas">
+    <div className="flex min-h-svh flex-col ui-canvas">
       <ExamHeader
         runType={runType}
         moduleTitle={bank.title}
@@ -944,7 +944,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
         <div
           role="status"
           aria-live="polite"
-          className="w-full border-b border-[var(--color-warning-text)] bg-[var(--color-warning-bg)] px-4 py-2.5 md:px-6"
+          className="w-full bg-[var(--color-warning-bg)] px-4 py-2.5 md:px-6"
         >
           <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-3 text-[14px] font-medium text-[var(--color-warning-text)]">
             <div className="flex items-center gap-2">
@@ -964,7 +964,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
               type="button"
               aria-label="Dismiss recovery notice"
               onClick={() => setRecoveryVisible(false)}
-              className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-[6px] text-[var(--color-warning-text)] transition-colors hover:bg-black/5"
+              className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-none text-[var(--color-warning-text)] transition-colors hover:bg-black/5"
             >
               <X size={16} strokeWidth={2} aria-hidden="true" />
             </button>
@@ -1030,7 +1030,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
         <main className="mx-auto flex w-full max-w-[1040px] flex-1 flex-col justify-center gap-5 px-4 py-6 md:px-6 md:py-8">
           <section
             aria-label="Math question workspace"
-            className="mx-auto w-full max-w-[760px] rounded-[16px] lg-paper p-5 md:p-7"
+            className="mx-auto w-full max-w-[760px] rounded-none ui-paper p-5 md:p-7"
           >
             {questionPaneElement}
           </section>
