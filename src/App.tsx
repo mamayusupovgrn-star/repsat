@@ -1,4 +1,4 @@
-import type { ReactNode } from "react";
+import { ViewTransition, type ReactNode } from "react";
 import { Route, Routes, useLocation } from "react-router";
 import { HomePage } from "./pages/HomePage";
 import { AboutPage } from "./pages/AboutPage";
@@ -10,10 +10,11 @@ import { NotFoundPage } from "./pages/NotFoundPage";
 
 function RouteReveal({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
+  // Keyed by path, so a navigation (run in a transition by the router) exits one page and enters the next
   return (
-    <div key={pathname} className="ui-route-enter">
-      {children}
-    </div>
+    <ViewTransition key={pathname} enter="page-in" exit="page-out" default="none">
+      <div className="ui-route-enter">{children}</div>
+    </ViewTransition>
   );
 }
 
@@ -54,12 +55,27 @@ export default function App() {
       />
       <Route
         path="/run/intro"
-        element={<ExamRunPage key="intro" runType="intro" />}
+        element={
+          <RouteReveal>
+            <ExamRunPage key="intro" runType="intro" />
+          </RouteReveal>
+        }
       />
-      <Route path="/run/rw" element={<ExamRunPage key="rw" runType="rw" />} />
+      <Route
+        path="/run/rw"
+        element={
+          <RouteReveal>
+            <ExamRunPage key="rw" runType="rw" />
+          </RouteReveal>
+        }
+      />
       <Route
         path="/run/math"
-        element={<ExamRunPage key="math" runType="math" />}
+        element={
+          <RouteReveal>
+            <ExamRunPage key="math" runType="math" />
+          </RouteReveal>
+        }
       />
       <Route
         path="/review/:runId"

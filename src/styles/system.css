@@ -39,7 +39,7 @@
 
   /* Exam chrome: the ink bar at the top of every run */
   .x-bar {
-    background-color: var(--ink);
+    background-color: var(--navy);
     color: #ffffff;
   }
 
@@ -69,7 +69,7 @@
   .x-chip-on,
   .x-chip-on:hover:not(:disabled) {
     background-color: #ffffff;
-    color: var(--ink);
+    color: var(--navy);
   }
 
   .x-label {
@@ -79,7 +79,7 @@
 
   .x-timer-warn {
     background-color: var(--signal);
-    color: var(--ink);
+    color: var(--navy);
   }
 
   /* Things that truly float: calculator, reference sheet, navigator, dialogs, popovers */
@@ -105,7 +105,7 @@
 
   .ui-btn-primary {
     background-color: var(--ink);
-    color: #ffffff;
+    color: var(--on-ink);
   }
 
   .ui-btn-primary:hover:not(:disabled) {
@@ -329,7 +329,7 @@
   .ui-segmented-btn-active,
   .ui-segmented-btn-active:hover {
     border-radius: 10px;
-    color: #ffffff;
+    color: var(--on-ink);
     background-color: var(--ink);
     transition:
       color var(--dur-ui) var(--ease-out),
@@ -408,5 +408,43 @@
   .ui-btn-ghost:active,
   .ui-option-tile:active {
     transform: none;
+  }
+}
+
+/* Page changes (App.tsx RouteReveal): the old page lifts away, the new one rises in.
+   The header has its own name, so it stays put; a run's score morphs between list and review. */
+@media (prefers-reduced-motion: no-preference) {
+  ::view-transition-old(.page-out) {
+    animation: uiVtOut 180ms ease-in both;
+  }
+
+  ::view-transition-new(.page-in) {
+    animation: uiVtIn 360ms var(--ease-out) both;
+  }
+
+  ::view-transition-group(*) {
+    animation-duration: 360ms;
+    animation-timing-function: var(--ease-out);
+  }
+
+  /* The view transition already fades the page in; don't fade it twice */
+  html:active-view-transition .ui-route-enter {
+    animation: none;
+  }
+}
+
+@keyframes uiVtOut {
+  to { opacity: 0; transform: translateY(-8px); }
+}
+
+@keyframes uiVtIn {
+  from { opacity: 0; transform: translateY(16px); }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  ::view-transition-group(*),
+  ::view-transition-old(*),
+  ::view-transition-new(*) {
+    animation: none !important;
   }
 }

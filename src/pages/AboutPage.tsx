@@ -22,7 +22,7 @@ export function AboutPage() {
           <FaqSection />
           <section
             aria-labelledby="about-start-heading"
-            className="d-band"
+            className="d-band theme-light"
           >
             <div className="h-wrap h-grid d-band-inner">
               <h2 id="about-start-heading" className="h-head" data-reveal>

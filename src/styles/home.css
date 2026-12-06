@@ -86,6 +86,7 @@
 /* ---------- Header (no bar) ---------- */
 /* A frosted-glass pill that floats over the page as you scroll */
 .h-header {
+  view-transition-name: site-header;
   position: sticky;
   top: 12px;
   z-index: 40;
@@ -96,10 +97,10 @@
   margin: 12px var(--margin) 0;
   padding: 6px 8px 6px 14px;
   border-radius: 18px;
-  background-color: rgba(255, 255, 255, 0.55);
+  background-color: var(--glass);
   -webkit-backdrop-filter: blur(18px) saturate(1.6);
   backdrop-filter: blur(18px) saturate(1.6);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.75), 0 12px 32px -20px rgba(11, 16, 51, 0.45); /* taste-skill-ignore: the header floats over content */
+  box-shadow: inset 0 0 0 1px var(--glass-edge), 0 12px 32px -20px rgba(11, 16, 51, 0.45); /* taste-skill-ignore: the header floats over content */
 }
 
 .h-wordmark {
@@ -150,7 +151,7 @@
 
 /* ---------- Resume strip ---------- */
 .h-resume {
-  background-color: var(--ink);
+  background-color: var(--navy);
   color: #ffffff;
 }
 
@@ -174,7 +175,7 @@
 
 .h-resume-primary {
   background-color: var(--signal);
-  color: var(--ink);
+  color: var(--navy);
 }
 
 .h-resume-primary:hover {
@@ -514,10 +515,10 @@
   margin-bottom: 12px;
   padding: clamp(18px, 2vw, 28px) clamp(18px, 2.4vw, 32px);
   border-radius: 20px;
-  background-color: rgba(255, 255, 255, 0.5);
+  background-color: var(--glass);
   -webkit-backdrop-filter: blur(16px) saturate(1.5);
   backdrop-filter: blur(16px) saturate(1.5);
-  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.8); /* taste-skill-ignore: glass edge highlight, not a drop shadow */
+  box-shadow: inset 0 0 0 1px var(--glass-edge); /* taste-skill-ignore: glass edge highlight, not a drop shadow */
   font-size: clamp(1.25rem, 0.7rem + 1.5vw, 2.125rem);
   line-height: 1.15;
   font-weight: 500;
@@ -634,7 +635,7 @@
   justify-content: space-between;
   gap: 12px;
   padding: 10px 16px;
-  background-color: var(--ink);
+  background-color: var(--navy);
   color: #ffffff;
   font-size: 14px;
   font-weight: 600;
@@ -790,7 +791,7 @@
   }
 
   .h-specimen + .h-specimen {
-    background-color: var(--ink);
+    background-color: var(--navy);
     color: var(--signal);
     margin-inline: calc(var(--margin) * -1);
     padding-inline: var(--margin);
@@ -900,7 +901,7 @@
   width: 40px;
   height: 40px;
   border-radius: 9999px;
-  background-color: #ffffff;
+  background-color: var(--surface);
   transition: transform 260ms var(--ease-out);
 }
 
@@ -970,7 +971,7 @@
   justify-content: space-between;
   gap: 10px;
   padding: 10px 14px;
-  background-color: var(--ink);
+  background-color: var(--navy);
   color: #ffffff;
   font-weight: 600;
 }
@@ -1041,8 +1042,8 @@
 }
 
 .h-ui-tile[data-answered="true"] {
-  border: 2px solid var(--ink);
-  background-color: var(--ink);
+  border: 2px solid var(--navy);
+  background-color: var(--navy);
   color: #ffffff;
 }
 
@@ -1117,7 +1118,7 @@
   position: relative;
   display: flex;
   flex-direction: column;
-  background-color: var(--ink);
+  background-color: var(--navy);
   color: #ffffff;
   /* clip, not hidden: hidden would make the footer its own scroller and freeze the wordmark fill */
   overflow: clip;
@@ -1172,7 +1173,7 @@
 
 .h-footer-cta {
   background-color: var(--signal);
-  color: var(--ink);
+  color: var(--navy);
   transition: background-color var(--dur-ui) var(--ease-out);
 }
 
@@ -1539,4 +1540,212 @@
   .d-tool:nth-child(n) {
     grid-column: 1 / -1;
   }
+}
+
+/* ---------- Results screen (after a module) ---------- */
+/* Fixed to the viewport: the results column is narrow, so a box-sized layer showed its clipped edges */
+.r-ink {
+  position: fixed;
+  inset: 0;
+}
+
+.r-score {
+  border-radius: 24px;
+}
+
+/* Yellow highlighter stroke runs under the score once it has counted up */
+.r-score-num {
+  position: relative;
+  width: fit-content;
+}
+
+.r-score-num::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: 2px;
+  height: 0.1em;
+  background-color: var(--signal);
+  transform-origin: left center;
+  animation: hHighlight 520ms cubic-bezier(0.65, 0, 0.35, 1) 820ms both;
+}
+
+.r-best {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 14px 6px;
+  border-radius: 12px;
+  background-color: var(--signal);
+  color: var(--navy);
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--step-lead);
+  line-height: 1;
+  text-transform: uppercase;
+  animation: rPop 520ms var(--ease-out) 1100ms both;
+}
+
+@keyframes rPop {
+  from { opacity: 0; transform: scale(0.8); }
+  60% { opacity: 1; transform: scale(1.06); }
+  to { opacity: 1; transform: none; }
+}
+
+.r-glass {
+  border-radius: 22px;
+  background-color: var(--glass);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  backdrop-filter: blur(16px) saturate(1.5);
+  box-shadow: inset 0 0 0 1px var(--glass-edge); /* taste-skill-ignore: glass edge highlight, not a drop shadow */
+}
+
+.r-item {
+  border-radius: 14px;
+  background-color: var(--glass-strong);
+  transition: background-color var(--dur-ui) var(--ease-out);
+}
+
+.r-item:hover {
+  background-color: var(--surface);
+}
+
+.r-share {
+  background-color: var(--signal);
+  color: var(--navy);
+  transition:
+    background-color var(--dur-ui) var(--ease-out),
+    transform var(--dur-press) var(--ease-out);
+}
+
+.r-share:hover:not(:disabled) {
+  background-color: #ffe74d;
+}
+
+.r-share:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.r-share:disabled {
+  cursor: progress;
+  opacity: 0.7;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .r-score-num::after,
+  .r-best {
+    animation: none;
+  }
+}
+
+/* ---------- Score trend per module (Recent Runs) ---------- */
+.h-trends {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
+  gap: 12px;
+  margin: 16px 0 8px;
+}
+
+.h-trend {
+  padding: 20px 24px;
+  border-radius: 20px;
+  background-color: var(--glass);
+  -webkit-backdrop-filter: blur(16px) saturate(1.5);
+  backdrop-filter: blur(16px) saturate(1.5);
+  box-shadow: inset 0 0 0 1px var(--glass-edge); /* taste-skill-ignore: glass edge highlight, not a drop shadow */
+}
+
+.h-trend-label {
+  margin: 0 0 8px;
+  font-family: var(--font-display);
+  font-weight: 800;
+  font-size: var(--step-lead);
+  line-height: 1;
+  text-transform: uppercase;
+  color: var(--ink);
+}
+
+.h-trend-line {
+  display: block;
+  width: 100%;
+  max-width: 320px;
+  height: auto;
+  overflow: visible;
+}
+
+.h-trend-line polyline {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 3;
+  stroke-linejoin: round;
+  stroke-linecap: round;
+}
+
+.h-trend-line circle {
+  fill: var(--signal);
+  stroke: var(--ink);
+  stroke-width: 3;
+}
+
+.h-trend-figures {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 4px 16px;
+  margin: 10px 0 0;
+  font-size: var(--step-body);
+  font-variant-numeric: tabular-nums;
+  color: var(--ink);
+}
+
+.h-trend-change {
+  font-weight: 650;
+}
+
+/* No runs yet: a dashed, faded line that the first module will draw for real */
+.h-trend-empty {
+  max-width: 520px;
+}
+
+.h-trend-empty .h-trend-line polyline {
+  stroke: var(--ink-faint);
+  stroke-dasharray: 2 9;
+}
+
+.h-trend-empty .h-trend-line circle {
+  fill: var(--signal);
+}
+
+/* ---------- Night study theme extras (tokens live in tokens.css) ---------- */
+@media (prefers-color-scheme: dark) {
+  /* Behind the app (overscroll, short pages) */
+  html:has(.theme-auto),
+  html:has(.theme-auto) body {
+    background-color: #0a0e26;
+  }
+
+  .theme-auto.h-paper {
+    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='11' cy='11' r='1' fill='%23ffffff' fill-opacity='0.09'/%3E%3C/svg%3E");
+  }
+
+  /* Words on a solid yellow highlight keep dark ink; light text on yellow is unreadable */
+  .theme-auto .h-line-right > span,
+  .theme-auto .h-countdown-num {
+    color: #0b1033;
+  }
+
+  /* "RUN." stays light on the dark ground until the highlighter reaches it */
+  .theme-auto.h-motion .h-line-right > span {
+    animation: hInkOnSignal 520ms cubic-bezier(0.65, 0, 0.35, 1) 820ms both;
+  }
+
+  /* Highlighter ink glows on dark paper, so it needs less of it */
+  .theme-auto .h-ink span {
+    opacity: 0.32;
+  }
+}
+
+@keyframes hInkOnSignal {
+  0%, 45% { color: var(--ink); }
+  55%, 100% { color: #0b1033; }
 }

@@ -374,17 +374,17 @@ export function clearRunHistory(): void {
 }
 
 /**
- * The most recent earlier run of the same module, from history ordered newest
- * first. Returns null if the run is not in history or has no predecessor.
+ * Earlier runs of the same module, newest first, from history ordered newest
+ * first. Empty if the run is not in history or has no predecessors.
  */
-export function findPreviousRun(
+export function findEarlierRuns(
   runs: CompletedRunRecord[],
   runId: string,
   runType: CompletedRunRecord["runType"],
-): CompletedRunRecord | null {
+): CompletedRunRecord[] {
   const index = runs.findIndex((run) => run.runId === runId);
-  if (index === -1) return null;
-  return runs.slice(index + 1).find((run) => run.runType === runType) ?? null;
+  if (index === -1) return [];
+  return runs.slice(index + 1).filter((run) => run.runType === runType);
 }
 
 const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;

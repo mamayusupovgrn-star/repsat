@@ -31,7 +31,7 @@ import {
   loadActiveRun,
   saveActiveRun,
   saveCompletedRun,
-  findPreviousRun,
+  findEarlierRuns,
 } from "../storage/storage-service";
 import { ExamHeader } from "../components/exam/ExamHeader";
 import { ExamFooter } from "../components/exam/ExamFooter";
@@ -231,9 +231,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
   const [submitDialogOpen, setSubmitDialogOpen] = useState(false);
   const [submissionResult, setSubmissionResult] =
     useState<RunSubmissionResult | null>(null);
-  const [previousRun, setPreviousRun] = useState<CompletedRunRecord | null>(
-    null,
-  );
+  const [earlierRuns, setEarlierRuns] = useState<CompletedRunRecord[]>([]);
   const submissionLockRef = useRef(false);
 
   const [directionsOpen, setDirectionsOpen] = useState(false);
@@ -376,7 +374,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
           submittedAnswers,
           flaggedQuestionIds,
         });
-        setPreviousRun(findPreviousRun(savedRuns, runIdRef.current, bank.bankId));
+        setEarlierRuns(findEarlierRuns(savedRuns, runIdRef.current, bank.bankId));
       }
 
       setSubmissionResult(result);
@@ -992,7 +990,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
               questions={bank.questions}
               toolUsage={toolUsage}
               onOneMoreRun={handleOneMoreRun}
-              previousRun={previousRun}
+              earlierRuns={earlierRuns}
             />
           )}
         </main>

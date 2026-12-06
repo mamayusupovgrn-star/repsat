@@ -74,7 +74,7 @@ export function TimingShowcase() {
     <section
       ref={sectionRef}
       aria-labelledby="timing-heading"
-      className="h-timing"
+      className="h-timing theme-light"
     >
       <div className="h-grid h-wrap h-timing-top">
         <h2 id="timing-heading" className="h-head" data-reveal>

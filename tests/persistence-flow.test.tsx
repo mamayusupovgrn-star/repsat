@@ -199,7 +199,10 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
     expect(
       screen.getByText("Saved only in this browser on this device."),
     ).toBeInTheDocument();
-    expect(screen.getByText(/1\s*\/\s*22\s*·\s*4\.5%/)).toBeInTheDocument();
+    // Score sits in its own element (it morphs into the review page score)
+    expect(screen.getByText(/1\s*\/\s*22/).parentElement).toHaveTextContent(
+      /1\s*\/\s*22\s*·\s*4\.5%/,
+    );
 
     // Click Review -> opens /review/:runId with full ModuleSummaryScreen + QuestionReviewModal
     fireEvent.click(screen.getByRole("link", { name: "Review" }));
@@ -230,9 +233,8 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
       within(clearDialog).getByRole("button", { name: "Clear History" }),
     );
 
-    expect(
-      screen.queryByRole("heading", { level: 2, name: "Recent Runs" }),
-    ).toBeNull();
+    expect(screen.getByText(/your score starts this line/)).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Review" })).toBeNull();
   });
 
   it("excludes completed Intro Mini-Runs from Recent Runs history", () => {
@@ -252,8 +254,7 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
     introMount.unmount();
 
     renderApp("/");
-    expect(
-      screen.queryByRole("heading", { level: 2, name: "Recent Runs" }),
-    ).toBeNull();
+    expect(screen.getByText(/your score starts this line/)).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: "Review" })).toBeNull();
   });
 });

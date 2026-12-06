@@ -41,7 +41,7 @@ const DEMO_HIGHLIGHTS: HighlightRecord[] = [
  */
 export function WorkspaceFragment() {
   return (
-    <div className="h-frame" data-ui aria-hidden="true" inert>
+    <div className="h-frame theme-light" data-ui aria-hidden="true" inert>
       <div className="h-frame-bar">
         <div className="flex items-center gap-3">
           <span>Reading &amp; Writing Module</span>
@@ -100,7 +100,7 @@ export function WorkspaceFragment() {
         </span>
         <span className="inline-flex items-center gap-2">
           <span className="px-3 py-1.5 text-[var(--ink-soft)]">Back</span>
-          <span className="bg-[var(--ink)] px-4 py-1.5 text-white">Next</span>
+          <span className="bg-[var(--navy)] px-4 py-1.5 text-white">Next</span>
         </span>
       </div>
     </div>

@@ -14,7 +14,7 @@ interface ToolBand {
 
 export function TimerFragment() {
   return (
-    <div className="h-ui" data-ui aria-hidden="true">
+    <div className="h-ui theme-light" data-ui aria-hidden="true">
       <div className="h-ui-bar">
         <span>Reading &amp; Writing Module</span>
         <span className="text-[22px] font-bold [font-variant-numeric:tabular-nums]">
@@ -43,7 +43,7 @@ export function TimerFragment() {
 
 export function HighlightFragment() {
   return (
-    <div className="h-ui" data-ui aria-hidden="true">
+    <div className="h-ui theme-light" data-ui aria-hidden="true">
       <div className="h-ui-pad">
         <p className="h-ui-reading m-0">
           Marine biologists noticed that underwater microphones captured{" "}
@@ -69,7 +69,7 @@ export function HighlightFragment() {
           <span className="flex-1 border-2 border-[var(--line-strong)] bg-white px-2.5 py-1.5 text-[13px]">
             Source of the sound?
           </span>
-          <span className="bg-[var(--ink)] px-3 py-1.5 text-[13px] font-semibold text-white">
+          <span className="bg-[var(--navy)] px-3 py-1.5 text-[13px] font-semibold text-white">
             Save
           </span>
         </div>
@@ -80,7 +80,7 @@ export function HighlightFragment() {
 
 export function CrossOutFragment() {
   return (
-    <div className="h-ui" data-ui aria-hidden="true">
+    <div className="h-ui theme-light" data-ui aria-hidden="true">
       <div className="flex items-center justify-between gap-2 px-4 pt-4">
         <span className="inline-flex items-center gap-1.5 bg-[var(--accent-soft)] px-2.5 py-1.5 text-[13px] font-semibold text-[var(--accent-strong)] outline-2 outline-[var(--accent)] -outline-offset-2">
           <Strikethrough size={14} strokeWidth={2.5} />
@@ -125,7 +125,7 @@ export function FlagFragment() {
     { n: 12, answered: true },
   ];
   return (
-    <div className="h-ui" data-ui aria-hidden="true">
+    <div className="h-ui theme-light" data-ui aria-hidden="true">
       <div className="h-ui-pad">
         <p className="m-0 text-[15px] font-bold">Check Your Work</p>
         <p className="m-0 mt-0.5 text-[13px] text-[var(--ink-soft)]">
@@ -155,7 +155,7 @@ export function FlagFragment() {
 export function CalculatorFragment() {
   const keys = ["sin", "cos", "tan", "(", ")", "7", "8", "9", "÷", "√", "4", "5", "6", "×", "^"];
   return (
-    <div className="h-ui" data-ui aria-hidden="true">
+    <div className="h-ui theme-light" data-ui aria-hidden="true">
       <div className="h-ui-bar">
         <span>Scientific Calculator</span>
         <span className="bg-white px-2 py-0.5 text-[12px] font-bold text-[var(--ink)]">

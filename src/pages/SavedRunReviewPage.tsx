@@ -3,7 +3,7 @@ import { ArrowLeft, FileQuestion } from "lucide-react";
 import { getQuestionBank } from "../data/questions";
 import { scoreCompletedRun } from "../engine/scoring-engine";
 import {
-  findPreviousRun,
+  findEarlierRuns,
   getCompletedRunById,
   loadRunHistory,
 } from "../storage/storage-service";
@@ -28,7 +28,7 @@ export function SavedRunReviewPage() {
 
   if (!record || record.runType === "intro") {
     return (
-      <div className="flex min-h-svh flex-col ui-canvas">
+      <div className="flex min-h-svh flex-col ui-canvas theme-auto">
         <PublicHeader />
 
         <main className="mx-auto flex w-full max-w-[1040px] flex-1 flex-col justify-center px-4 py-12 md:px-6">
@@ -91,11 +91,11 @@ export function SavedRunReviewPage() {
   });
 
   return (
-    <div className="flex min-h-svh flex-col ui-canvas">
+    <div className="flex min-h-svh flex-col ui-canvas theme-auto">
       <PublicHeader />
 
       <main className="mx-auto w-full max-w-[1040px] flex-1 px-4 pt-6 pb-10 md:px-6">
-        <div className="mx-auto mb-2 flex w-[calc(100%-32px)] max-w-[880px] flex-wrap items-center justify-between gap-3 md:w-full">
+        <div className="relative z-[1] mx-auto mb-2 flex w-[calc(100%-32px)] max-w-[880px] flex-wrap items-center justify-between gap-3 md:w-full">
           <div className="space-y-1">
             <Link
               to="/"
@@ -119,7 +119,8 @@ export function SavedRunReviewPage() {
           result={reconstructedResult}
           questions={bank.questions}
           toolUsage={record.toolUsage}
-          previousRun={findPreviousRun(
+          scoreTransitionName={`score-${record.runId}`}
+          earlierRuns={findEarlierRuns(
             loadRunHistory().runs,
             record.runId,
             record.runType,

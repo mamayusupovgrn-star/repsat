@@ -114,7 +114,7 @@ export function HomePage() {
   return (
     <div
       ref={rootRef}
-      className={`flex min-h-svh flex-col ui-canvas h-paper${motionEnabled ? " h-motion" : ""}`}
+      className={`flex min-h-svh flex-col ui-canvas h-paper theme-auto${motionEnabled ? " h-motion" : ""}`}
     >
       {recoveryVisible && (
         <div

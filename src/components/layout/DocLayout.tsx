@@ -19,7 +19,7 @@ export function DocLayout({ title, lead, children, closing }: DocLayoutProps) {
   return (
     <div
       ref={rootRef}
-      className={`flex min-h-svh flex-col ui-canvas h-paper${motionEnabled ? " h-motion" : ""}`}
+      className={`flex min-h-svh flex-col ui-canvas h-paper theme-auto${motionEnabled ? " h-motion" : ""}`}
     >
       <PublicHeader />
 
