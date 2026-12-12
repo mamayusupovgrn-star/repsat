@@ -3,6 +3,7 @@
 @import "./fonts.css";
 @import "./system.css";
 @import "./home.css";
+@import "./app.css";
 
 /* Expose tokens to Tailwind utilities: bg-ink, text-ink-soft, font-display … */
 @theme inline {

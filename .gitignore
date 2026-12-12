@@ -6,3 +6,10 @@ dist/
 # Design-review scratch output
 .taste-skill/
 .playwright-mcp/
+
+# Local reference material, never commit
+tutor questions/
+1_SAT_Testing/
+
+# TypeScript incremental build cache
+*.tsbuildinfo

@@ -1,0 +1,54 @@
+import { useState } from "react";
+import { Link, useNavigate } from "react-router";
+import { Feedback, PlayerFrame, PracticePlayer } from "../components/practice/PracticePlayer";
+import { findQuestion } from "../data/questions";
+import { recordActivity } from "../progress/activity";
+import { loadDailyAttempts, pickDailyQuestion, saveDailyAttempt } from "../progress/daily";
+import { toIsoDay } from "../progress/dates";
+import { addMistakes } from "../progress/mistakes";
+
+export function DailyPage() {
+  const navigate = useNavigate();
+  // Read once: answering today's question must not swap the screen mid-flow
+  const [day] = useState(() => {
+    const today = toIsoDay(new Date());
+    return { today, question: pickDailyQuestion(today), attempt: loadDailyAttempts()[today] };
+  });
+  const exit = () => navigate("/");
+
+  if (day.attempt) {
+    const answered = findQuestion(day.attempt.questionId) ?? day.question;
+    return (
+      <PlayerFrame title="Daily question" onExit={exit}>
+        <section className="a-card a-summary a-rise" aria-labelledby="daily-done">
+          <h1 id="daily-done" className="a-h1">
+            You answered today's question
+          </h1>
+          <p className="a-lede">Come back tomorrow for a new question</p>
+          <Feedback question={answered} correct={day.attempt.correct} />
+          <Link to="/" className="a-btn a-btn-primary">
+            Back to Today
+          </Link>
+        </section>
+      </PlayerFrame>
+    );
+  }
+
+  return (
+    <PracticePlayer
+      title="Daily question"
+      questions={[day.question]}
+      finishLabel="Back to Today"
+      onExit={exit}
+      onResult={(question, answer, correct) => {
+        saveDailyAttempt(day.today, { questionId: question.id, answer, correct });
+        recordActivity(day.today, 1);
+        if (!correct) {
+          addMistakes([question.id], day.today);
+          return "Added to your mistakes, so it comes back for another try. Your streak still counts.";
+        }
+        return "Today counts toward your streak.";
+      }}
+    />
+  );
+}

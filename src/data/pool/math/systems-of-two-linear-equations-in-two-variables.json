@@ -1,0 +1,469 @@
+{
+  "skill": "Systems of two linear equations in two variables",
+  "section": "math",
+  "domain": "Algebra",
+  "questions": [
+    {
+      "id": "M-0073",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "$$y = 3x$$ $$x + y = 24$$ The solution to the given system of equations is $(x, y)$. What is the value of $x$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$4$"
+        },
+        {
+          "id": "B",
+          "text": "$6$"
+        },
+        {
+          "id": "C",
+          "text": "$8$"
+        },
+        {
+          "id": "D",
+          "text": "$18$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Substitute $3x$ for $y$ in the second equation: $x + 3x = 24$, so $4x = 24$ and $x = 6$. Choice A is incorrect; $4$ is the coefficient of $x$ after combining like terms, not the value of $x$. Choice C is incorrect and may result from dividing $24$ by $3$ instead of by $4$. Choice D is incorrect; this is the value of $y$, not $x$."
+    },
+    {
+      "id": "M-0074",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "$$x - y = 5$$ $$x + y = 17$$ If $(x, y)$ is the solution to the given system of equations, what is the value of $x$?",
+      "acceptedAnswers": {
+        "exactRational": "11",
+        "acceptedDecimals": [
+          "11"
+        ],
+        "displayAnswer": "11"
+      },
+      "explanation": "Adding the two equations eliminates $y$: $(x - y) + (x + y) = 5 + 17$, so $2x = 22$ and $x = 11$."
+    },
+    {
+      "id": "M-0075",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A school store sells pencils for $\\$1$ each and notebooks for $\\$3$ each. Priya bought a total of $10$ pencils and notebooks and spent $\\$18$. Which system of equations can be used to find the number of pencils, $p$, and the number of notebooks, $n$, that Priya bought?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$$p + n = 10$$ $$p + 3n = 18$$"
+        },
+        {
+          "id": "B",
+          "text": "$$p + n = 18$$ $$p + 3n = 10$$"
+        },
+        {
+          "id": "C",
+          "text": "$$p + n = 10$$ $$3p + n = 18$$"
+        },
+        {
+          "id": "D",
+          "text": "$$p + n = 18$$ $$3p + n = 10$$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Priya bought $10$ items in all, so $p + n = 10$. The pencils cost $1p$ dollars and the notebooks cost $3n$ dollars, for a total of $18$ dollars, so $p + 3n = 18$. Choice B is incorrect; it switches the total number of items and the total cost. Choice C is incorrect; it attaches the notebook price to the pencils. Choice D is incorrect; it makes both of these errors."
+    },
+    {
+      "id": "M-0076",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "$$y = 2x - 1$$ $$y = -x + 8$$ What is the solution $(x, y)$ to the given system of equations?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\left(\\frac{7}{3}, \\frac{11}{3}\\right)$"
+        },
+        {
+          "id": "B",
+          "text": "$(3, 5)$"
+        },
+        {
+          "id": "C",
+          "text": "$(5, 3)$"
+        },
+        {
+          "id": "D",
+          "text": "$(9, 17)$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Since both expressions equal $y$, set them equal: $2x - 1 = -x + 8$. Adding $x$ and $1$ to both sides gives $3x = 9$, so $x = 3$. Then $y = 2(3) - 1 = 5$. Choice A is incorrect and may result from writing $3x = 8 - 1$ instead of $3x = 8 + 1$. Choice C is incorrect; it reverses the $x$- and $y$-values. Choice D is incorrect and may result from stopping at $3x = 9$ and using $9$ as $x$."
+    },
+    {
+      "id": "M-0077",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "$$y = 4x + 3$$ $$y = 4x - 5$$ How many solutions does the given system of equations have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Zero"
+        },
+        {
+          "id": "B",
+          "text": "Exactly one"
+        },
+        {
+          "id": "C",
+          "text": "Exactly two"
+        },
+        {
+          "id": "D",
+          "text": "Infinitely many"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Both lines have slope $4$ but different $y$-intercepts ($3$ and $-5$), so they are parallel and never intersect. Setting the equations equal confirms this: $4x + 3 = 4x - 5$ gives $3 = -5$, which is false. Choice B is incorrect; exactly one solution requires different slopes. Choice C is incorrect; two distinct lines can't intersect at exactly two points. Choice D is incorrect; infinitely many solutions require the same line, but the intercepts differ."
+    },
+    {
+      "id": "M-0078",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The sum of two numbers is $40$, and the larger number is $14$ more than the smaller number. What is the larger number?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$13$"
+        },
+        {
+          "id": "B",
+          "text": "$26$"
+        },
+        {
+          "id": "C",
+          "text": "$27$"
+        },
+        {
+          "id": "D",
+          "text": "$54$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Let $L$ be the larger number and $S$ the smaller. Then $L + S = 40$ and $L - S = 14$. Adding the equations gives $2L = 54$, so $L = 27$. Choice A is incorrect; this is the smaller number. Choice B is incorrect and may result from subtracting $14$ from $40$. Choice D is incorrect; this is $2L$, before dividing by $2$."
+    },
+    {
+      "id": "M-0079",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "$$3x + 4y = 23$$ $$5x - 4y = 1$$ The solution to the given system of equations is $(x, y)$. What is the value of $y$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$3$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{7}{2}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{13}{2}$"
+        },
+        {
+          "id": "D",
+          "text": "$14$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Adding the equations eliminates $y$: $8x = 24$, so $x = 3$. Substituting into the first equation gives $9 + 4y = 23$, so $4y = 14$ and $y = \\frac{14}{4} = \\frac{7}{2}$. Choice A is incorrect; this is the value of $x$. Choice C is incorrect and may result from adding $9$ instead of subtracting it ($4y = 26$). Choice D is incorrect; this is the value of $4y$, not $y$."
+    },
+    {
+      "id": "M-0080",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A florist sells roses for $\\$3$ each and tulips for $\\$2$ each. A customer buys $18$ of these flowers for a total of $\\$44$. How many roses did the customer buy?",
+      "acceptedAnswers": {
+        "exactRational": "8",
+        "acceptedDecimals": [
+          "8"
+        ],
+        "displayAnswer": "8"
+      },
+      "explanation": "Let $r$ be the number of roses and $t$ the number of tulips. Then $r + t = 18$ and $3r + 2t = 44$. Multiplying the first equation by $2$ gives $2r + 2t = 36$; subtracting this from the second equation gives $r = 8$. (The customer bought $10$ tulips: $3(8) + 2(10) = 44$.)"
+    },
+    {
+      "id": "M-0081",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "$$y = \\frac{1}{2}x + 1$$ $$4x - 2y = 16$$ If $(x, y)$ is the solution to the given system of equations, what is the value of $y$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{10}{3}$"
+        },
+        {
+          "id": "C",
+          "text": "$4$"
+        },
+        {
+          "id": "D",
+          "text": "$10$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Substitute the first equation into the second: $4x - 2\\left(\\frac{1}{2}x + 1\\right) = 16$, which simplifies to $4x - x - 2 = 16$, or $3x = 18$, so $x = 6$. Then $y = \\frac{1}{2}(6) + 1 = 4$. Choice A is incorrect and may result from finding $x = 6$ correctly but then computing $\\frac{1}{2}(6) - 1$. Choice B is incorrect and may result from distributing $-2$ as $-x + 2$, which gives $3x = 14$. Choice D is incorrect and may result from using $y = x + 1$, ignoring the coefficient $\\frac{1}{2}$."
+    },
+    {
+      "id": "M-0082",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Which of the following equations, when paired with $3x - y = 4$, forms a system of two linear equations that has no solution?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$6x - 2y = 8$"
+        },
+        {
+          "id": "B",
+          "text": "$3x + y = 4$"
+        },
+        {
+          "id": "C",
+          "text": "$x - 3y = 4$"
+        },
+        {
+          "id": "D",
+          "text": "$6x - 2y = 5$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. A system has no solution when the lines are parallel but distinct. Dividing $6x - 2y = 5$ by $2$ gives $3x - y = \\frac{5}{2}$: the left side matches $3x - y$ but the constant differs from $4$, so no $(x, y)$ satisfies both. Choice A is incorrect; $6x - 2y = 8$ is $2(3x - y) = 2(4)$, the same line, giving infinitely many solutions. Choices B and C are incorrect; each has a slope different from $3$, so each line intersects $3x - y = 4$ at exactly one point."
+    },
+    {
+      "id": "M-0083",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "$$2x + 5y = 34$$ $$y = x - 3$$ The solution to the given system of equations is $(x, y)$. What is the value of $x$?",
+      "acceptedAnswers": {
+        "exactRational": "7",
+        "acceptedDecimals": [
+          "7"
+        ],
+        "displayAnswer": "7"
+      },
+      "explanation": "Substitute $x - 3$ for $y$ in the first equation: $2x + 5(x - 3) = 34$. This gives $7x - 15 = 34$, so $7x = 49$ and $x = 7$. (Then $y = 4$, and $2(7) + 5(4) = 34$.)"
+    },
+    {
+      "id": "M-0084",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A car rental company offers two plans. Plan A costs $\\$20$ plus $\\$0.50$ per mile driven. Plan B costs $\\$35$ plus $\\$0.25$ per mile driven. For how many miles driven will the two plans cost the same amount?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$30$"
+        },
+        {
+          "id": "B",
+          "text": "$50$"
+        },
+        {
+          "id": "C",
+          "text": "$60$"
+        },
+        {
+          "id": "D",
+          "text": "$220$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Let $c$ be the cost and $m$ the number of miles. Plan A gives $c = 20 + 0.50m$ and Plan B gives $c = 35 + 0.25m$. Setting these equal: $20 + 0.50m = 35 + 0.25m$, so $0.25m = 15$ and $m = 60$. Choice A is incorrect and may result from dividing $15$ by $0.50$. Choice B is incorrect; $\\$50$ is the cost of each plan at $60$ miles, not the number of miles. Choice D is incorrect and may result from adding the fixed fees, $55$, and dividing by $0.25$."
+    },
+    {
+      "id": "M-0085",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "$$\\frac{2}{3}x - \\frac{1}{4}y = 5$$ $$kx - 3y = 7$$ In the given system of equations, $k$ is a constant. If the system has no solution, what is the value of $k$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-8$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{1}{2}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{14}{15}$"
+        },
+        {
+          "id": "D",
+          "text": "$8$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. A system of two linear equations has no solution when the $x$- and $y$-coefficients are proportional but the constants are not. Multiplying the first equation by $12$ gives $8x - 3y = 60$. Its $y$-coefficient now matches the second equation's, so the $x$-coefficients must also match: $k = 8$. Because $60 \\neq 7$, the lines are parallel and distinct, so the system has no solution. Choice A is incorrect and may result from a sign error. Choice B is incorrect and may result from scaling by $\\frac{3}{4}$ instead of $12$. Choice C is incorrect and may result from using the ratio of the constants, $\\frac{7}{5}$, which would make the equations equivalent rather than parallel."
+    },
+    {
+      "id": "M-0086",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "$$9x + 4y = 40$$ $$6x + 7y = 25$$ If $(x, y)$ is the solution to the given system of equations, what is the value of $x - y$?",
+      "acceptedAnswers": {
+        "exactRational": "5",
+        "acceptedDecimals": [
+          "5"
+        ],
+        "displayAnswer": "5"
+      },
+      "explanation": "Subtracting the second equation from the first gives $(9x - 6x) + (4y - 7y) = 40 - 25$, or $3x - 3y = 15$. Dividing both sides by $3$ gives $x - y = 5$. (Solving for $x$ and $y$ individually is unnecessary and leads to fractions.)"
+    },
+    {
+      "id": "M-0087",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "$$ax + 6y = 10$$ $$\\frac{1}{2}x + \\frac{3}{4}y = b$$ In the given system of equations, $a$ and $b$ are constants. If the system has infinitely many solutions, what is the value of $b$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{4}{5}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{5}{4}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{15}{2}$"
+        },
+        {
+          "id": "D",
+          "text": "$80$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. For infinitely many solutions, one equation must be a constant multiple of the other. Multiplying the second equation by $8$ gives $4x + 6y = 8b$. Its $y$-coefficient matches the first equation's, so the constants must also match: $8b = 10$, so $b = \\frac{10}{8} = \\frac{5}{4}$ (and $a = 4$). Choice A is incorrect; it is the reciprocal of $b$. Choice C is incorrect and may result from multiplying $10$ by $\\frac{3}{4}$. Choice D is incorrect and may result from multiplying $10$ by $8$ instead of dividing."
+    },
+    {
+      "id": "M-0088",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A chemist mixes a $10\\%$ saline solution with a $25\\%$ saline solution to make $60$ liters of a $20\\%$ saline solution. How many liters of the $10\\%$ solution does the chemist use?",
+      "acceptedAnswers": {
+        "exactRational": "20",
+        "acceptedDecimals": [
+          "20"
+        ],
+        "displayAnswer": "20"
+      },
+      "explanation": "Let $p$ be the liters of $10\\%$ solution and $q$ the liters of $25\\%$ solution. Then $p + q = 60$, and the amount of salt gives $0.10p + 0.25q = 0.20(60) = 12$. Substituting $q = 60 - p$: $0.10p + 15 - 0.25p = 12$, so $-0.15p = -3$ and $p = 20$. (Check: $0.10(20) + 0.25(40) = 2 + 10 = 12$.)"
+    },
+    {
+      "id": "M-0089",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "$$\\frac{x}{2} + \\frac{y}{3} = 4$$ $$\\frac{x}{3} + \\frac{y}{2} = 6$$ If $(x, y)$ is the solution to the given system of equations, what is the value of $x + y$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$0$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{25}{3}$"
+        },
+        {
+          "id": "C",
+          "text": "$10$"
+        },
+        {
+          "id": "D",
+          "text": "$12$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Adding the equations gives $\\left(\\frac{1}{2} + \\frac{1}{3}\\right)x + \\left(\\frac{1}{3} + \\frac{1}{2}\\right)y = 10$, or $\\frac{5}{6}(x + y) = 10$. Multiplying both sides by $\\frac{6}{5}$ gives $x + y = 12$. Choice A is incorrect; this is the value of $x$. Choice B is incorrect and may result from multiplying $10$ by $\\frac{5}{6}$ instead of dividing. Choice C is incorrect; it is the sum of the right-hand sides, which equals $\\frac{5}{6}(x + y)$, not $x + y$."
+    },
+    {
+      "id": "M-0090",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A theater sold $420$ tickets for a performance. Adult tickets cost $\\$15$ each and student tickets cost $\\$9$ each. If ticket sales totaled $\\$5{,}400$, how many more adult tickets than student tickets were sold?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$120$"
+        },
+        {
+          "id": "B",
+          "text": "$150$"
+        },
+        {
+          "id": "C",
+          "text": "$270$"
+        },
+        {
+          "id": "D",
+          "text": "$420$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Let $a$ be the number of adult tickets and $s$ the number of student tickets. Then $a + s = 420$ and $15a + 9s = 5{,}400$. Multiplying the first equation by $9$ gives $9a + 9s = 3{,}780$; subtracting from the second gives $6a = 1{,}620$, so $a = 270$ and $s = 150$. The difference is $270 - 150 = 120$. Choice B is incorrect; this is the number of student tickets. Choice C is incorrect; this is the number of adult tickets. Choice D is incorrect; this is the total number of tickets."
+    }
+  ]
+}

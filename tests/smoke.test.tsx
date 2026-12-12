@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import { BrowserRouter } from "react-router";
 import App from "../src/App";
 import { COMPLEMENT_STATEMENT, TRADEMARK_DISCLAIMER } from "../src/config/site";
@@ -19,12 +19,16 @@ describe("Stage 2 Smoke Test", () => {
       </BrowserRouter>,
     );
 
-    expect(
-      screen.getByRole("heading", { level: 1, name: "One More Run." }),
-    ).toBeInTheDocument();
-    expect(
-      screen.getByRole("link", { name: "Start Intro Run — 4 Questions" }),
-    ).toHaveAttribute("href", "/run/intro");
+    const nav = screen.getByRole("navigation", { name: "Primary" });
+    for (const [name, href] of [
+      ["Today", "/"],
+      ["Practice", "/practice"],
+      ["Mistakes", "/mistakes"],
+      ["Progress", "/progress"],
+    ]) {
+      expect(within(nav).getByRole("link", { name })).toHaveAttribute("href", href);
+    }
+    expect(within(nav).getByRole("link", { name: "Today" })).toHaveAttribute("aria-current", "page");
     expect(screen.getByText(TRADEMARK_DISCLAIMER)).toBeInTheDocument();
     expect(screen.getByText(COMPLEMENT_STATEMENT)).toBeInTheDocument();
     expect(errorSpy).not.toHaveBeenCalled();

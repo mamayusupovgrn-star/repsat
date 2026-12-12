@@ -97,41 +97,40 @@
 }
 
 /*
- * Night study theme: follows the device setting on the public pages (`theme-auto`).
+ * Night study theme on the public pages (`theme-auto`). <html data-theme> is set by src/theme.ts
+ * from the header switch: Auto follows the device, or Light / Dark.
  * The exam itself stays light, like test day.
  */
-@media (prefers-color-scheme: dark) {
-  .theme-auto {
-    color-scheme: dark;
-    --ground: #0a0e26;
-    --surface: #141a3d;
-    --surface-2: #1d2452;
-    --surface-3: #283066;
-    --ink: #eef0fa;
-    --ink-soft: #b9bfd9;
-    --ink-faint: #8e95b4;
-    --line: #2f3770;
-    --line-strong: #6b74a6;
-    --accent: #9db0ff;
-    --accent-strong: #c3cfff;
-    --accent-soft: #1f2a66;
-    --accent-line: #4a5bb8;
-    --navy: #161d4f;
-    --on-ink: #0b1033;
-    --blob-blue: #3d5bd9;
-    --blob-pink: #c2417f;
-    --color-hl-yellow: rgba(254, 219, 0, 0.3);
-    --color-hl-blue: rgba(110, 150, 255, 0.32);
-    --color-hl-pink: rgba(255, 110, 170, 0.3);
-    --color-hl-green: rgba(80, 200, 130, 0.28);
-    --color-success-text: #6fdc9b;
-    --color-success-bg: #12301f;
-    --color-error-text: #ff8a98;
-    --color-error-bg: #3a1420;
-    --color-warning-text: #ffcf5c;
-    --color-warning-bg: #3a2c05;
-    --glass: rgba(20, 26, 61, 0.55);
-    --glass-strong: rgba(29, 36, 82, 0.85);
-    --glass-edge: rgba(255, 255, 255, 0.08);
-  }
+[data-theme="dark"] .theme-auto {
+  color-scheme: dark;
+  --ground: #0a0e26;
+  --surface: #141a3d;
+  --surface-2: #1d2452;
+  --surface-3: #283066;
+  --ink: #eef0fa;
+  --ink-soft: #b9bfd9;
+  --ink-faint: #8e95b4;
+  --line: #2f3770;
+  --line-strong: #6b74a6;
+  --accent: #9db0ff;
+  --accent-strong: #c3cfff;
+  --accent-soft: #1f2a66;
+  --accent-line: #4a5bb8;
+  --navy: #161d4f;
+  --on-ink: #0b1033;
+  --blob-blue: #3d5bd9;
+  --blob-pink: #c2417f;
+  --color-hl-yellow: rgba(254, 219, 0, 0.3);
+  --color-hl-blue: rgba(110, 150, 255, 0.32);
+  --color-hl-pink: rgba(255, 110, 170, 0.3);
+  --color-hl-green: rgba(80, 200, 130, 0.28);
+  --color-success-text: #6fdc9b;
+  --color-success-bg: #12301f;
+  --color-error-text: #ff8a98;
+  --color-error-bg: #3a1420;
+  --color-warning-text: #ffcf5c;
+  --color-warning-bg: #3a2c05;
+  --glass: rgba(20, 26, 61, 0.55);
+  --glass-strong: rgba(29, 36, 82, 0.85);
+  --glass-edge: rgba(255, 255, 255, 0.08);
 }

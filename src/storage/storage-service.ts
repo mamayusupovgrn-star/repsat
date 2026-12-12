@@ -92,6 +92,14 @@ function isValidActiveRun(raw: unknown): raw is ActiveRunState {
   if (raw.runType !== "intro" && raw.runType !== "rw" && raw.runType !== "math") {
     return false;
   }
+  if (
+    raw.moduleNumber !== undefined &&
+    raw.moduleNumber !== 1 &&
+    raw.moduleNumber !== 2 &&
+    raw.moduleNumber !== 3
+  ) {
+    return false;
+  }
   if (raw.timingMode !== "timed" && raw.timingMode !== "untimed") return false;
   if (
     typeof raw.startedAtEpochMs !== "number" ||
@@ -152,6 +160,14 @@ function isValidCompletedRunRecord(raw: unknown): raw is CompletedRunRecord {
   if (raw.schemaVersion !== 1) return false;
   if (typeof raw.runId !== "string" || raw.runId.length === 0) return false;
   if (raw.runType !== "rw" && raw.runType !== "math") return false;
+  if (
+    raw.moduleNumber !== undefined &&
+    raw.moduleNumber !== 1 &&
+    raw.moduleNumber !== 2 &&
+    raw.moduleNumber !== 3
+  ) {
+    return false;
+  }
   if (typeof raw.moduleTitle !== "string" || raw.moduleTitle.length === 0) {
     return false;
   }
@@ -319,7 +335,20 @@ export function loadRunHistory(): {
   } catch {
     // Ignore storage removal errors
   }
+  historyResetPending = true;
   return { runs: [], corrupted: true };
+}
+
+// The first read (App's backfill) wipes a corrupted history; this keeps the notice for the page that shows it
+let historyResetPending = false;
+
+/** True after a corrupted history was wiped this session, until the notice is dismissed */
+export function historyWasReset(): boolean {
+  return historyResetPending;
+}
+
+export function acknowledgeHistoryReset(): void {
+  historyResetPending = false;
 }
 
 /**

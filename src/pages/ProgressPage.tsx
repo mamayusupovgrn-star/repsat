@@ -1,0 +1,53 @@
+import { useState } from "react";
+import { ConfirmDialog } from "../components/exam/ConfirmDialog";
+import { RecentRunsList } from "../components/home/RecentRunsList";
+import { ActivityCalendar } from "../components/progress/ActivityCalendar";
+import { DifficultySplit } from "../components/progress/DifficultySplit";
+import { StatsRow } from "../components/progress/StatsRow";
+import { TopicAccuracy } from "../components/progress/TopicAccuracy";
+import { computeStreak, loadActivity } from "../progress/activity";
+import { toIsoDay } from "../progress/dates";
+import { buildDifficultyStats, buildDomainStats, buildPracticeStats } from "../progress/stats";
+import type { CompletedRunRecord } from "../storage/storage-schema";
+import { clearRunHistory, loadRunHistory } from "../storage/storage-service";
+
+export function ProgressPage() {
+  const [runs, setRuns] = useState<CompletedRunRecord[]>(() => loadRunHistory().runs);
+  const [clearDialogOpen, setClearDialogOpen] = useState(false);
+  const [today] = useState(() => toIsoDay(new Date()));
+  const [log] = useState(loadActivity);
+
+  return (
+    <div className="a-page a-progress-page">
+      <div className="a-page-head">
+        <div>
+          <h1 className="a-h1">Progress</h1>
+          <p className="a-lede">Built from the runs saved in this browser.</p>
+        </div>
+      </div>
+
+      <StatsRow stats={buildPracticeStats(runs)} />
+      <TopicAccuracy stats={buildDomainStats(runs)} />
+      <div className="a-split">
+        <DifficultySplit stats={buildDifficultyStats(runs)} />
+        <ActivityCalendar log={log} today={today} streak={computeStreak(log, today)} />
+      </div>
+      <RecentRunsList runs={runs} onRequestClear={() => setClearDialogOpen(true)} />
+
+      <ConfirmDialog
+        isOpen={clearDialogOpen}
+        title="Clear all recent runs?"
+        body="This will permanently remove your saved practice history from this browser."
+        cancelLabel="Cancel"
+        confirmLabel="Clear History"
+        confirmVariant="destructive"
+        onCancel={() => setClearDialogOpen(false)}
+        onConfirm={() => {
+          clearRunHistory();
+          setRuns([]);
+          setClearDialogOpen(false);
+        }}
+      />
+    </div>
+  );
+}

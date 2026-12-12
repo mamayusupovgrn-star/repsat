@@ -3,6 +3,7 @@ import {
   computeRemainingSeconds,
   formatSecondsMMSS,
 } from "../../engine/timer-engine";
+import { getQuestionBank } from "../../data/questions";
 import type { ActiveRunState } from "../../storage/storage-schema";
 
 export interface ResumeRunBannerProps {
@@ -11,10 +12,11 @@ export interface ResumeRunBannerProps {
   onRequestDiscard: () => void;
 }
 
-function getModuleDisplayTitle(runType: ActiveRunState["runType"]): string {
-  if (runType === "intro") return "Intro Mini-Run";
-  if (runType === "rw") return "Reading & Writing Module";
-  return "Math Module";
+function getModuleDisplayTitle(
+  runType: ActiveRunState["runType"],
+  moduleNumber?: ActiveRunState["moduleNumber"],
+): string {
+  return getQuestionBank(runType, moduleNumber).title;
 }
 
 export function ResumeRunBanner({
@@ -58,7 +60,7 @@ export function ResumeRunBanner({
     };
   }, [activeRun.timingMode, activeRun.deadlineEpochMs]);
 
-  const moduleTitle = getModuleDisplayTitle(activeRun.runType);
+  const moduleTitle = getModuleDisplayTitle(activeRun.runType, activeRun.moduleNumber);
   const isExpiredTimed =
     activeRun.timingMode === "timed" &&
     remainingSeconds !== null &&
@@ -70,13 +72,13 @@ export function ResumeRunBanner({
         <div className="min-w-0">
           <h2
             id="resume-run-heading"
-            className="m-0 text-[17px] font-semibold leading-snug"
+            className="h-resume-title"
           >
             You have an unfinished practice run.
           </h2>
 
-          <p className="m-0 mt-0.5 text-[15px] leading-[1.5] text-white/80">
-            <span className="font-medium text-white">{moduleTitle}</span>
+          <p className="h-resume-meta">
+            <span className="h-resume-strong">{moduleTitle}</span>
             <span className="mx-2" aria-hidden="true">
               ·
             </span>
@@ -88,12 +90,12 @@ export function ResumeRunBanner({
             </span>
             {activeRun.timingMode === "timed" && remainingSeconds !== null ? (
               isExpiredTimed ? (
-                <span className="font-semibold text-[var(--signal)]">
+                <span className="h-resume-strong">
                   Time expired — open to view submitted summary
                 </span>
               ) : (
                 <span>
-                  <strong className="ui-tabular font-semibold text-white">
+                  <strong className="ui-tabular h-resume-strong">
                     {formatSecondsMMSS(remainingSeconds)}
                   </strong>{" "}
                   remaining
@@ -107,11 +109,11 @@ export function ResumeRunBanner({
           </p>
         </div>
 
-        <div className="flex flex-wrap items-center gap-2">
+        <div className="h-resume-actions">
           <button
             type="button"
             onClick={onResume}
-            className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-none border-0 px-5 text-[15px] font-semibold h-resume-primary"
+            className="rs-btn rs-btn-primary rs-btn-sm"
           >
             Resume
           </button>
@@ -119,7 +121,7 @@ export function ResumeRunBanner({
           <button
             type="button"
             onClick={onRequestDiscard}
-            className="inline-flex min-h-[44px] items-center justify-center rounded-none border-0 ui-btn-secondary px-5 text-[15px] font-semibold"
+            className="rs-btn rs-btn-ghost rs-btn-sm"
           >
             Discard
           </button>

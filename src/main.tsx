@@ -4,6 +4,9 @@ import { ScrollRestoration, createBrowserRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import "./styles/global.css";
 import App from "./App";
+import { startTheme } from "./theme";
+
+startTheme();
 
 // Data router: it runs navigations inside startTransition, which is what <ViewTransition> animates
 const router = createBrowserRouter([

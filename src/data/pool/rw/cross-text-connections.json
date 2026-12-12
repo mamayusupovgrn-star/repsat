@@ -1,0 +1,547 @@
+{
+  "skill": "Cross-Text Connections",
+  "section": "rw",
+  "domain": "Craft and Structure",
+  "questions": [
+    {
+      "id": "RW-0001",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Text 1\nMany city planners assume that planting trees along streets is the most effective way to lower summer temperatures in crowded neighborhoods. Trees shade the pavement and release water vapor through their leaves, both of which cool the surrounding air.\n\nText 2\nEngineer Lucia Ferrante compared city blocks that had recently added street trees with blocks whose owners had painted their rooftops white. During the following summer, the white-roof blocks cooled by about as much as the tree-lined blocks did, and the roof coatings cost far less to apply. Ferrante concludes that reflective roofs deserve at least as much attention from planners as trees do.",
+      "prompt": "Based on the texts, how would Lucia Ferrante (Text 2) most likely respond to the assumption in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "She would agree with it, since the tree-lined blocks in her study did cool during the summer."
+        },
+        {
+          "id": "B",
+          "text": "She would question it, since white roofs cooled city blocks about as much as trees did."
+        },
+        {
+          "id": "C",
+          "text": "She would reject it, since trees trap heat near the pavement and warm the surrounding air."
+        },
+        {
+          "id": "D",
+          "text": "She would agree with it, since the white roof coatings in her study were costly to apply."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Text 1 says planners assume trees are \"the most effective way\" to cool neighborhoods. Ferrante found that white-roof blocks cooled \"by about as much as\" tree-lined blocks, so she would question whether trees are clearly the most effective option. Choice A is incorrect because, although the tree-lined blocks did cool, Ferrante uses that result to show that roofs matched trees, not that trees are best. Choice C is incorrect because Ferrante never says trees warm the air; the tree-lined blocks cooled. Choice D is incorrect because Text 2 says the coatings \"cost far less to apply.\""
+    },
+    {
+      "id": "RW-0002",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Text 1\nBiologists have often described the honeybee waggle dance, a looping run that tells nestmates where food can be found, as a pure instinct. In this view, a bee performs the dance correctly the first time it tries, without any practice or example.\n\nText 2\nResearcher Hana Okafor raised young honeybees in hives where they never saw older bees dance. When these bees began foraging, their dances still pointed nestmates in roughly the right direction toward food, but they signaled the distance to the food incorrectly far more often than bees raised normally. Okafor concludes that watching experienced dancers helps young bees refine the dance.",
+      "prompt": "Based on the texts, the biologists in Text 1 and Hana Okafor in Text 2 would most likely agree with which statement?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Honeybees learn the waggle dance by watching older bees perform it."
+        },
+        {
+          "id": "B",
+          "text": "Young honeybees begin foraging only after they have watched other bees dance."
+        },
+        {
+          "id": "C",
+          "text": "Bees raised apart from dancing bees signal the distance to food accurately."
+        },
+        {
+          "id": "D",
+          "text": "The waggle dance gives other bees information about the location of food sources."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Text 1 describes the dance as a run \"that tells nestmates where food can be found,\" and Okafor's study measures how well dances signal the direction and distance to food. Both accept that the dance conveys where food is. Choice A is incorrect because Text 1 says the dance needs no practice or example, and Okafor says only that watching refines a dance that isolated bees could already perform. Choice B is incorrect because Okafor's isolated bees foraged without ever seeing a dance. Choice C is incorrect because Okafor found that isolated bees signaled distance incorrectly far more often."
+    },
+    {
+      "id": "RW-0003",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Text 1\nSome preservationists argue that a damaged historic building should be stabilized but otherwise left as it is found. Rebuilding missing walls or towers, they say, produces a structure that visitors will mistake for the original, erasing the building's real history.\n\nText 2\nArchitect Tomasz Wrobel argues that careful reconstruction can be honest as long as new work is easy to tell apart from old work. When he restored a ruined chapel, he used pale brick for every rebuilt section, so that visitors could see at a glance which parts of the walls were original and which were modern additions.",
+      "prompt": "Which choice best describes a difference in how the preservationists in Text 1 and Tomasz Wrobel in Text 2 view the rebuilding of missing parts of historic buildings?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The preservationists think rebuilding misleads visitors, whereas Wrobel thinks it can be honest if new work stands out."
+        },
+        {
+          "id": "B",
+          "text": "The preservationists think rebuilding is too costly to justify, whereas Wrobel thinks pale brick makes it affordable."
+        },
+        {
+          "id": "C",
+          "text": "The preservationists favor using pale brick for repairs, whereas Wrobel favors materials that closely match the original."
+        },
+        {
+          "id": "D",
+          "text": "The preservationists doubt that visitors care about history, whereas Wrobel thinks visitors want to understand a building's past."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The preservationists in Text 1 say rebuilding produces a structure that visitors \"will mistake for the original.\" Wrobel argues that reconstruction \"can be honest\" when new work is easy to distinguish, as with his pale brick. Choice B is incorrect because neither text discusses cost. Choice C is incorrect because the pale brick is Wrobel's choice, and the preservationists oppose rebuilding altogether. Choice D is incorrect because the preservationists worry that visitors will be misled about a building's history, which suggests they think visitors care about it."
+    },
+    {
+      "id": "RW-0004",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Text 1\nEcologists studying the decline of storm petrels on Corran Island have blamed commercial fishing boats working nearby. The boats, they argue, have reduced the supply of small fish that adult petrels catch and carry back to feed their chicks.\n\nText 2\nBiologist Ines Matos placed motion-activated cameras at petrel nests on Corran Island. The cameras repeatedly recorded invasive rats entering the burrows at night and eating the eggs. In a section of the island where rats were trapped and removed, nests produced nearly three times as many chicks as nests elsewhere. Matos argues that rats, rather than fishing, are chiefly responsible for the decline.",
+      "prompt": "Based on the texts, how would Ines Matos (Text 2) most likely respond to the ecologists' explanation in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "By agreeing that reduced fish supplies caused the decline of the petrels"
+        },
+        {
+          "id": "B",
+          "text": "By pointing out that small fish near Corran Island have become more plentiful"
+        },
+        {
+          "id": "C",
+          "text": "By arguing that egg predation by invasive rats better explains the decline"
+        },
+        {
+          "id": "D",
+          "text": "By acknowledging that her cameras disturbed the petrels and led to nest abandonment"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Text 1's ecologists blame fishing boats, but Matos's camera footage and trapping results lead her to argue that \"rats, rather than fishing, are chiefly responsible.\" Choice A is incorrect because it restates Text 1's explanation, which Matos rejects. Choice B is incorrect because Matos says nothing about fish numbers. Choice D is incorrect because nothing in Text 2 suggests the cameras harmed the birds; she treats the footage as evidence."
+    },
+    {
+      "id": "RW-0005",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Text 1\nWhen Britain introduced a uniform penny postage rate in 1840, the number of letters sent through the mail rose dramatically. Historian Margaret Hale argues that merchants and banks drove most of this growth, since they could now send invoices, receipts, and notices to customers cheaply and often.\n\nText 2\nHistorian Daniel Osei examined thousands of surviving letters from the 1840s and found that a large share were written by servants, miners, and factory workers to relatives living in distant towns. Osei contends that cheap postage changed the private lives of working families as much as it changed the way businesses operated.",
+      "prompt": "Based on the texts, Margaret Hale (Text 1) and Daniel Osei (Text 2) would most likely agree with which statement?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Working families wrote more of the letters sent after 1840 than businesses did."
+        },
+        {
+          "id": "B",
+          "text": "The 1840 postage rate caused the number of letters sent in Britain to rise."
+        },
+        {
+          "id": "C",
+          "text": "Merchants and banks gained more from the 1840 postage rate than working families did."
+        },
+        {
+          "id": "D",
+          "text": "Few letters written by working people in 1840s Britain have survived."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Text 1 states that letters \"rose dramatically\" after the penny rate, and Hale explains the growth by pointing to businesses. Osei argues that cheap postage changed how working families communicated. Both accept that the rate increased letter writing; they differ about who drove the increase. Choice A is incorrect because Osei says only that \"a large share\" came from workers, and Hale credits businesses with most of the growth. Choice C is incorrect because this is Hale's view, which Osei disputes. Choice D is incorrect because Osei examined \"thousands of surviving letters\" written largely by working people."
+    },
+    {
+      "id": "RW-0006",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Text 1\nSome child-safety advocates argue that playgrounds should remove tall climbing structures. Falls from high equipment are a leading cause of playground injuries, they note, so lowering or removing such structures is a simple way to keep children safe.\n\nText 2\nEducation researcher Priya Lal observed children at playgrounds that kept tall climbing frames. She found that most children climbed only as high as they felt comfortable and gradually went higher over several weeks, while serious injuries remained rare. Lal argues that challenging equipment teaches children to judge their own abilities, a skill they cannot practice on structures that pose no challenge.",
+      "prompt": "Which choice best describes a difference in how the advocates in Text 1 and Priya Lal in Text 2 view tall climbing structures?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The advocates think that children prefer tall structures, whereas Lal thinks that children avoid them."
+        },
+        {
+          "id": "B",
+          "text": "The advocates think tall structures help children learn their limits, whereas Lal thinks such structures mainly cause injuries."
+        },
+        {
+          "id": "C",
+          "text": "The advocates think that climbing structures could safely be taller, whereas Lal thinks that they should be lowered."
+        },
+        {
+          "id": "D",
+          "text": "The advocates see tall structures mainly as an injury risk, whereas Lal sees them as a way for children to build judgment."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The advocates in Text 1 want tall structures removed because falls from them cause injuries. Lal argues that such equipment \"teaches children to judge their own abilities.\" Choice A is incorrect because neither text says what children prefer; Lal's subjects did climb. Choice B is incorrect because it reverses the two positions. Choice C is incorrect because the advocates want structures lowered or removed, not made taller, and Lal does not call for lowering them."
+    },
+    {
+      "id": "RW-0007",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\nArchaeologist Daniel Haddad has argued that the large ceramic jars uncovered at the Bronze Age settlement of Tell Rasha were used to store grain. He points out that nearly all of the jars were found in rooms directly beside the settlement's granary, a location that would have made them convenient for holding surplus harvests.\n\nText 2\nChemist Selin Aydin analyzed residues scraped from the interiors of forty Tell Rasha jars. Most contained compounds that form when barley ferments, and many had been coated on the inside with a thin layer of beeswax, a common way of making a vessel hold liquid without leaking. Aydin concludes that the jars were used for brewing a barley beverage.",
+      "prompt": "Based on the texts, how would Selin Aydin (Text 2) most likely respond to Daniel Haddad's argument in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "She would argue that the residues and linings point to brewing rather than grain storage."
+        },
+        {
+          "id": "B",
+          "text": "She would agree that the jars stored dry grain but argue that the grain was brewed elsewhere in the settlement."
+        },
+        {
+          "id": "C",
+          "text": "She would question whether the jars were found in rooms close to the settlement's granary."
+        },
+        {
+          "id": "D",
+          "text": "She would argue that the beeswax linings were meant to keep the stored grain dry."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Haddad infers a storage function from the jars' location. Aydin found fermentation compounds and beeswax linings that let vessels \"hold liquid without leaking,\" so she would argue that the jars were used for brewing rather than merely storing grain. Choice B is incorrect because Aydin's residues come from inside the jars, indicating that fermentation happened in them. Choice C is incorrect because Aydin never disputes where the jars were found; a location near the granary is consistent with brewing, which also uses grain. Choice D is incorrect because Text 2 presents beeswax as a way to hold liquid, not to protect dry grain."
+    },
+    {
+      "id": "RW-0008",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\nTranslator Irene Castell insists that a translation of a rhymed poem must keep the original's rhyme scheme, even if doing so requires sacrificing some literal meaning. For Castell, a poem's sound is inseparable from what it means, so a translation that abandons rhyme gives readers only half of the poem.\n\nText 2\nTranslator Kenji Mori takes the opposite approach to rhymed verse: he renders each line as literally as possible and does not attempt to rhyme. Because he worries that readers will miss what the original sounds like, however, Mori adds notes beside each poem describing its rhyme scheme and quoting key lines in the original language so that readers can hear them for themselves.",
+      "prompt": "Based on the texts, Castell (Text 1) and Mori (Text 2) would most likely agree with which statement?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Translators should give up literal meaning when necessary to preserve a poem's rhyme."
+        },
+        {
+          "id": "B",
+          "text": "Explanatory notes are an effective way to convey a poem's sound to readers."
+        },
+        {
+          "id": "C",
+          "text": "A translation should give readers a sense of what the original poem sounds like."
+        },
+        {
+          "id": "D",
+          "text": "A translated poem is incomplete unless readers can consult the original language."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Castell keeps rhyme because a poem's sound is \"inseparable from what it means.\" Mori does not rhyme, but he adds notes so readers won't miss \"what the original sounds like.\" Both therefore think a translation should convey the original's sound, though they do so differently. Choice A is incorrect because only Castell accepts this sacrifice; Mori renders each line \"as literally as possible.\" Choice B is incorrect because notes are Mori's method; Castell believes the rhyme itself should be reproduced. Choice D is incorrect because only Mori supplies lines in the original language, and Castell believes a rhymed translation can convey the poem on its own."
+    },
+    {
+      "id": "RW-0009",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\nOrnithologists tracking the pale-throated warbler found that the birds now reach their northern breeding grounds about ten days earlier than they did in the 1980s. The team concluded that the warblers have adjusted to warmer springs, ensuring that their chicks still hatch when the caterpillars that parents feed them are most plentiful.\n\nText 2\nEcologist Ruth Adeyemi measured caterpillar abundance in the same breeding forests over the same period. She found that the caterpillar peak now arrives about eighteen days earlier than it did in the 1980s. As a result, she argues, most warbler chicks now hatch well after the peak has passed, when food is already becoming scarce.",
+      "prompt": "Based on the texts, how would Ruth Adeyemi (Text 2) most likely respond to the ornithologists' conclusion in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "She would question the evidence that warblers now reach their breeding grounds earlier than in the 1980s."
+        },
+        {
+          "id": "B",
+          "text": "She would argue that the caterpillar peak has shifted by fewer days than warbler arrival has."
+        },
+        {
+          "id": "C",
+          "text": "She would agree that warbler chicks still hatch when caterpillars are most abundant."
+        },
+        {
+          "id": "D",
+          "text": "She would accept the earlier arrival but dispute that it keeps chicks in step with their food."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Adeyemi does not challenge the ornithologists' finding that the warblers arrive ten days earlier. But because she found that the caterpillar peak moved eighteen days earlier, she argues that chicks now hatch \"well after the peak has passed,\" which contradicts the conclusion that chicks still hatch when food is plentiful. Choice A is incorrect because Adeyemi gives no reason to doubt the arrival data; this overstates her disagreement. Choice B is incorrect because it reverses her finding: the caterpillar peak shifted eighteen days, more than the warblers' ten-day shift. Choice C is incorrect because it states Text 1's conclusion, which Adeyemi disputes."
+    },
+    {
+      "id": "RW-0010",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\nEconomist Laura Brandt argues that a four-day workweek would benefit nearly every kind of employer. Workers who are less fatigued accomplish more in each hour, she reasons, so a firm that cuts weekly hours by a fifth should see little or no decline in total output while also reducing employee turnover.\n\nText 2\nResearcher Omar Siddiqui followed sixty firms that adopted a four-day week. In offices where staff completed self-contained projects, output per hour rose enough to offset the lost day. But hospitals, call centers, and other workplaces that needed staff present at all hours had to hire additional employees to cover the missing shifts, which raised their costs considerably.",
+      "prompt": "Which choice best describes a difference in how Brandt (Text 1) and Siddiqui (Text 2) view the four-day workweek?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Brandt expects it to reduce what workers accomplish each hour, whereas Siddiqui found that it raised hourly output in offices."
+        },
+        {
+          "id": "B",
+          "text": "Brandt sees benefits for nearly all kinds of employers, whereas Siddiqui finds that the effects vary by type of work."
+        },
+        {
+          "id": "C",
+          "text": "Brandt focuses mainly on reducing employee turnover, whereas Siddiqui focuses mainly on the total number of hours worked."
+        },
+        {
+          "id": "D",
+          "text": "Brandt favors adopting it gradually across industries, whereas Siddiqui recommends that hospitals avoid adopting it."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Brandt says the four-day week \"would benefit nearly every kind of employer.\" Siddiqui found that it worked in offices with self-contained projects but raised costs for workplaces that needed round-the-clock staffing, so its effects vary with the type of work. Choice A is incorrect because Brandt argues that output per hour rises, the same effect Siddiqui observed in offices. Choice C is incorrect because turnover is only one of Brandt's points, and Siddiqui focuses on output and costs. Choice D is incorrect because neither author discusses gradual adoption, and Siddiqui reports higher costs without recommending against adoption."
+    },
+    {
+      "id": "RW-0011",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\nPsychologists have argued that offering consumers a very large number of options tends to discourage buying. Comparing dozens of similar products takes considerable effort, the reasoning goes, so shoppers faced with many choices often put off the decision and leave without purchasing anything.\n\nText 2\nMarketing researcher Amara Byun ran shopping experiments in which participants chose among either six or thirty varieties of a product. Participants who were unfamiliar with the product category bought less often when given thirty options. But participants who already knew what features they wanted bought just as often from the larger selection, and sometimes more often, because they were likelier to find an exact match.",
+      "prompt": "Based on the texts, how would Amara Byun (Text 2) most likely respond to the argument in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "By arguing that the effect depends on how well shoppers already know what they want before shopping"
+        },
+        {
+          "id": "B",
+          "text": "By agreeing that large assortments reduce purchases among shoppers in general"
+        },
+        {
+          "id": "C",
+          "text": "By arguing that larger assortments increase purchases regardless of shoppers' familiarity"
+        },
+        {
+          "id": "D",
+          "text": "By arguing that comparing many similar products takes less effort than psychologists claim"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Text 1 presents choice overload as a general effect. Byun found it only among shoppers unfamiliar with the category; shoppers who already knew what they wanted bought as often or more often from thirty options. She would therefore argue that the effect depends on prior knowledge. Choice B is incorrect because it restates Text 1's general claim, which Byun's results limit to unfamiliar shoppers. Choice C is incorrect because unfamiliar shoppers in her study did buy less from the large selection. Choice D is incorrect because Byun says nothing about how much effort comparison takes."
+    },
+    {
+      "id": "RW-0012",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\nNeuroscientist Paolo Ricci and his team argue that an octopus's ability to change its skin color to match its background is controlled by the brain. The animal's eyes gather information about the colors and patterns around it, they explain, and the brain then signals muscles in the skin to expand or shrink pigment-filled sacs accordingly.\n\nText 2\nBiologist Nadia Petrov found that octopus skin contains light-sensitive proteins similar to those in the animal's eyes. When she shone light on small patches of skin that had been separated from any nerve connection to the brain, the pigment sacs in those patches still expanded. Petrov suggests that the skin may itself detect light and contribute to the animal's color changes.",
+      "prompt": "Based on the texts, Ricci and his team (Text 1) and Petrov (Text 2) would most likely agree with which statement?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An octopus's color changes depend only on information gathered by its eyes."
+        },
+        {
+          "id": "B",
+          "text": "Octopus skin can detect light without input from the eyes or the brain."
+        },
+        {
+          "id": "C",
+          "text": "Octopuses change color by altering the size of pigment-filled sacs in their skin."
+        },
+        {
+          "id": "D",
+          "text": "Octopuses cannot perceive the colors and patterns of their surroundings."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Text 1 says color change happens when muscles \"expand or shrink pigment-filled sacs,\" and Petrov observed pigment sacs expanding in response to light. Both accept that the size of these sacs produces color change. Choice A is incorrect because Petrov suggests that the skin itself may detect light and contribute, so she would not say color change depends only on the eyes. Choice B is incorrect because this is Petrov's suggestion; Ricci's team credits the eyes and brain. Choice D is incorrect because Text 1 says the eyes gather information about the colors and patterns around the animal, and Petrov does not dispute this."
+    },
+    {
+      "id": "RW-0013",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nMany archaeologists have reasoned that large ancient monuments, such as massive earthen mounds, could have been built only by societies with powerful rulers capable of commanding the labor of thousands. Accordingly, the presence of such a monument at a site is frequently taken as evidence that the society that built it was organized under a centralized authority.\n\nText 2\nBy dating soil layers within the great mound at Arroyo Seco, archaeologist Reyna Castillo determined that it was raised in more than forty separate episodes over roughly three centuries. Each episode added a layer that a few dozen people could have completed in several days, and the episodes coincide with evidence of seasonal feasts. Castillo cautions that powerful leaders may have existed elsewhere, but she maintains that a monument's size alone cannot establish their presence.",
+      "prompt": "Based on the texts, how would Castillo (Text 2) most likely respond to the underlying assumption in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "She would argue that it underestimates the labor the Arroyo Seco mound required, since building continued for three centuries."
+        },
+        {
+          "id": "B",
+          "text": "She would accept it as generally sound but treat Arroyo Seco as an exception, since its builders gathered for seasonal feasts."
+        },
+        {
+          "id": "C",
+          "text": "She would argue that it mistakes a gathering place for a monument, since the mound mainly served as a site for seasonal feasts."
+        },
+        {
+          "id": "D",
+          "text": "She would contend that it treats a monument's overall size as a measure of the workforce needed at any one time."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Text 1 assumes that a very large monument implies rulers \"commanding the labor of thousands.\" Castillo found that the Arroyo Seco mound, though large, was built in more than forty episodes that each needed only \"a few dozen people.\" Its total size therefore says little about how many workers had to be organized at once, which is why she maintains that size alone cannot establish powerful leaders. Choice A is incorrect because it reverses the direction of her critique: the three centuries of construction show that less labor was needed at any time, not more. Choice B is incorrect because Castillo does not endorse the assumption; she allows that leaders \"may have existed elsewhere\" but says that size alone \"cannot establish\" them anywhere. Choice C is incorrect because Text 2 says only that the building episodes coincided with feasts; it never denies that the mound is a monument."
+    },
+    {
+      "id": "RW-0014",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nArt historian Leon Varga contends that chemical analysis of pigments has made traditional connoisseurship, the practice of attributing paintings by studying their style, largely obsolete. If a painting attributed to an artist contains a pigment that was not manufactured until after the artist's death, the attribution is impossible. Such tests, Varga argues, settle questions of authorship that even the most experienced expert eye cannot.\n\nText 2\nConservator Helena Marsh agrees that pigment analysis can decisively rule out an attribution. Yet she notes that it cannot confirm one: an artist's students, assistants, and contemporary imitators typically used the same pigments the artist did. When a painting's materials fit the period, Marsh argues, deciding whether the master or a member of the workshop painted it still depends on close study of brushwork and composition.",
+      "prompt": "Which choice best describes a difference in how Varga (Text 1) and Marsh (Text 2) view the chemical analysis of pigments?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Varga thinks it can show that a painting postdates an artist's death, whereas Marsh thinks it can show which workshop member painted a work."
+        },
+        {
+          "id": "B",
+          "text": "Varga thinks it can resolve authorship on its own, whereas Marsh thinks it can disprove an attribution but not establish one."
+        },
+        {
+          "id": "C",
+          "text": "Varga thinks it has made expert judgment unnecessary, whereas Marsh thinks expert judgment is more reliable than chemical tests."
+        },
+        {
+          "id": "D",
+          "text": "Varga thinks it can prove that an attribution is impossible, whereas Marsh thinks it can decisively rule an attribution out."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Varga says pigment tests \"settle questions of authorship\" and make connoisseurship largely obsolete. Marsh agrees the tests can rule out an attribution but says they \"cannot confirm one,\" because students and imitators used the same pigments. The difference, then, is that Varga treats the method as sufficient while Marsh sees it as able to disprove but not prove. Choice A is incorrect because, although its description of Varga fits Text 1, Marsh says pigment analysis cannot distinguish the master from the workshop; stylistic study is needed for that. Choice C is incorrect because, although its description of Varga is accurate, Marsh does not rank expert judgment above chemical tests in general; she agrees the tests are decisive when they rule an attribution out. Choice D is incorrect because both halves describe the same view: Marsh explicitly agrees that the tests can rule out an attribution, so this is a point of agreement, not a difference."
+    },
+    {
+      "id": "RW-0015",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nAfter a severe marine heat wave, biologist Andrea Lowe and colleagues found that corals from reefs where water temperatures naturally swing widely each day survived at much higher rates than corals from reefs with steady temperatures. The team proposes that damaged reefs be restored by transplanting fragments of these heat-tolerant corals, which they expect to withstand the hotter seas of coming decades.\n\nText 2\nGeneticist Mira Okonkwo cautions that heat-tolerant coral strains frequently grow more slowly than other strains, likely because maintaining heat resistance consumes energy. A reef rebuilt solely from such corals might survive future heat waves yet take far longer to regain the complex structure that shelters fish. Okonkwo therefore recommends planting mixtures that pair heat-tolerant corals with faster-growing ones.",
+      "prompt": "Based on the texts, Lowe and her colleagues (Text 1) and Okonkwo (Text 2) would most likely agree with which statement?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Restored reefs should be built from the corals most likely to survive future heat waves."
+        },
+        {
+          "id": "B",
+          "text": "Restoration plans should weigh how fast corals grow as well as how well they tolerate heat."
+        },
+        {
+          "id": "C",
+          "text": "Reef restoration plans should include corals that are tolerant of high water temperatures."
+        },
+        {
+          "id": "D",
+          "text": "Corals from reefs with variable temperatures grow more slowly than corals from steady reefs."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Lowe's team proposes restoring reefs by transplanting heat-tolerant corals, and Okonkwo recommends mixtures that pair heat-tolerant corals with faster-growing ones. Although they disagree about the mix, both include heat-tolerant corals in restoration. Choice A is incorrect because, although it matches Text 1's proposal, Okonkwo warns that reefs built solely from such corals would be slow to regain their structure. Choice B is incorrect because this is Okonkwo's point alone; Lowe's team considers only survival and does not discuss growth rates. Choice D is incorrect because Text 1 says nothing about the growth of corals from variable reefs, and Okonkwo speaks of heat-tolerant strains generally, not of corals from particular reefs."
+    },
+    {
+      "id": "RW-0016",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nHistorians often estimate past literacy rates by counting how many brides and grooms could sign their names in parish marriage registers rather than making a mark. Using this method, historian Agnes Whitlock concludes that fewer than one-third of women in the county of Hallam could read in 1750, since only about thirty percent of brides there signed their names.\n\nText 2\nHistorian Rafael Duarte points out that in eighteenth-century England, children were typically taught to read first and to write only later, often after years of schooling that many girls never received. Reading was commonly learned at home, from parents or from religious instruction. As a result, Duarte argues, many people who could not sign a register were nonetheless able to read, so signature counts reveal writing ability more directly than reading ability.",
+      "prompt": "Based on the texts, how would Duarte (Text 2) most likely respond to Whitlock's conclusion in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "He would argue that it reflects writing ability and so underestimates how many women in Hallam could read."
+        },
+        {
+          "id": "B",
+          "text": "He would argue that it overstates literacy, since some brides could sign their names without being able to read."
+        },
+        {
+          "id": "C",
+          "text": "He would accept it as an estimate of reading ability but question whether it also applies to men."
+        },
+        {
+          "id": "D",
+          "text": "He would argue that the registers recorded too few marriages to support an estimate for the county."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Whitlock treats signatures as a measure of reading. Duarte argues that reading was taught before writing, so many people who could not sign \"were nonetheless able to read.\" Signature counts therefore track writing more closely, and the share of readers was likely higher than thirty percent. Choice B is incorrect because Duarte argues that signatures miss readers, not that signers couldn't read; this reverses the direction of his criticism. Choice C is incorrect because Duarte challenges the figure as a measure of reading, and Text 2 says nothing about men. Choice D is incorrect because Duarte questions what signatures measure, not how many marriages the registers recorded."
+    },
+    {
+      "id": "RW-0017",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nFor decades, planetary scientists held that giant gas planets can form only far from their stars, beyond the point where water freezes into ice. There, abundant ice supplies the solid material needed to build a massive core quickly. Planets known as hot Jupiters, giants that orbit very close to their stars, must therefore have formed far out and later migrated inward.\n\nText 2\nAstrophysicist Leila Haddadi ran simulations of planet-forming disks with a wide range of compositions. In disks unusually rich in dust, solid material near the star accumulated fast enough to build a giant planet's core without ice. Haddadi concludes that some hot Jupiters probably formed close to their stars, although she agrees that inward migration remains the likeliest history for most of them.",
+      "prompt": "Based on the texts, how would Haddadi (Text 2) most likely respond to the claim in Text 1 that hot Jupiters must have formed far from their stars?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "She would reject it, since her simulations show that ice is not needed to build a giant planet's core."
+        },
+        {
+          "id": "B",
+          "text": "She would accept it for most hot Jupiters but not for those that formed in disks unusually rich in ice."
+        },
+        {
+          "id": "C",
+          "text": "She would argue that it overstates migration, since most hot Jupiters formed near their stars."
+        },
+        {
+          "id": "D",
+          "text": "She would accept it as a description of the usual case but not as a rule without exceptions."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Text 1 says hot Jupiters \"must\" have formed far out and migrated. Haddadi agrees that migration is \"the likeliest history for most of them,\" so she accepts the claim for the typical case, but her simulations lead her to conclude that \"some\" probably formed close to their stars, so the claim does not hold for every hot Jupiter. Choice A is incorrect because, although her simulations did build a core without ice, she still agrees that most hot Jupiters migrated; calling her response a rejection overstates the disagreement. Choice B is incorrect because, although it correctly says she accepts the claim for most hot Jupiters, the exceptions she identifies come from disks rich in dust, where cores formed without ice. Choice C is incorrect because it reverses her proportions: she thinks only some hot Jupiters formed near their stars."
+    },
+    {
+      "id": "RW-0018",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nAnalyzing decades of patent records, economists Tobias Engel and Mariam Qureshi found that inventors who worked in the same building produced more highly cited patents than teams spread across different sites. They attribute the difference to chance encounters, such as hallway conversations and shared lunches, which expose colleagues to ideas they would not have sought out.\n\nText 2\nStudying engineering firms that shifted to fully remote work, economist Ji-woo Han found that their teams filed as many patents as before. Fewer of those patents, however, drew on technical fields outside a team's own specialty. Han argues that remote teams remain effective at improving ideas already within their expertise, but that they lose the unplanned contact that leads people to combine knowledge from distant fields.",
+      "prompt": "Based on the texts, Engel and Qureshi (Text 1) and Han (Text 2) would most likely agree with which statement?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Teams that share a workplace produce more influential patents than teams that do not."
+        },
+        {
+          "id": "B",
+          "text": "Chance contact between colleagues exposes them to ideas they would not otherwise encounter."
+        },
+        {
+          "id": "C",
+          "text": "Shifting to remote work does not reduce the number of patents that teams file."
+        },
+        {
+          "id": "D",
+          "text": "Working in the same building improves teams' ability to refine ideas within their specialty."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Engel and Qureshi credit \"chance encounters\" with exposing colleagues to ideas they would not have sought out, and Han argues that remote teams lose \"the unplanned contact\" that leads people to combine knowledge from distant fields. Both see unplanned contact as exposing colleagues to ideas they would not otherwise meet. Choice A is incorrect because, although it matches Text 1's finding, Han measured how many patents were filed and which fields they drew on, not how often they were cited. Choice C is incorrect because this is Han's finding alone; Engel and Qureshi compare citations, not the number of patents filed. Choice D is incorrect because it applies the benefit of shared workplaces to the wrong kind of work: Han says remote teams \"remain effective\" at refining ideas within their expertise."
+    }
+  ]
+}

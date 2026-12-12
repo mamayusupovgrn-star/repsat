@@ -1,8 +1,27 @@
 import { describe, expect, it } from "vitest";
 import miniRunBank from "../src/data/questions/mini-run.json";
-import rwModuleBank from "../src/data/questions/rw-module-1.json";
-import mathModuleBank from "../src/data/questions/math-module-1.json";
+import rwModuleBank1 from "../src/data/questions/rw-module-1.json";
+import rwModuleBank2 from "../src/data/questions/rw-module-2.json";
+import rwModuleBank3 from "../src/data/questions/rw-module-3.json";
+import mathModuleBank1 from "../src/data/questions/math-module-1.json";
+import mathModuleBank2 from "../src/data/questions/math-module-2.json";
+import mathModuleBank3 from "../src/data/questions/math-module-3.json";
+import { findQuestion, getQuestionBank } from "../src/data/questions";
 import { validateQuestionBank } from "../src/data/schemas/validate-bank";
+import type { GridInAnswerSpec } from "../src/data/schemas/question-schema";
+import { gradeGridInAnswer } from "../src/engine/grid-in-validator";
+
+const RW_BANKS = [
+  ["rw-module-1.json", rwModuleBank1],
+  ["rw-module-2.json", rwModuleBank2],
+  ["rw-module-3.json", rwModuleBank3],
+] as const;
+
+const MATH_BANKS = [
+  ["math-module-1.json", mathModuleBank1],
+  ["math-module-2.json", mathModuleBank2],
+  ["math-module-3.json", mathModuleBank3],
+] as const;
 
 describe("Question Banks & Schema Validator", () => {
   it("validates mini-run.json with strictCount: true and 0 issues", () => {
@@ -11,20 +30,39 @@ describe("Question Banks & Schema Validator", () => {
     expect(result.valid).toBe(true);
   });
 
-  it("validates full rw-module-1.json (27) and math-module-1.json (22) with strictCount: true and 0 issues", () => {
-    const rwResult = validateQuestionBank(rwModuleBank, { strictCount: true });
-    expect(rwResult.issues).toEqual([]);
-    expect(rwResult.valid).toBe(true);
-
-    const mathResult = validateQuestionBank(mathModuleBank, {
-      strictCount: true,
-    });
-    expect(mathResult.issues).toEqual([]);
-    expect(mathResult.valid).toBe(true);
+  it("validates all 3 full R&W banks (27 each) and 3 full Math banks (22 each) with strictCount: true and 0 issues", () => {
+    for (const [, bank] of [...RW_BANKS, ...MATH_BANKS]) {
+      const result = validateQuestionBank(bank, { strictCount: true });
+      expect(result.issues).toEqual([]);
+      expect(result.valid).toBe(true);
+    }
   });
 
-  it("enforces exact R&W domain/difficulty quotas, multi-paragraph passages, tables, and balanced keys", () => {
-    const questions = rwModuleBank.questions;
+  it("maintains 151 globally unique question IDs resolvable through getQuestionBank and findQuestion", () => {
+    const allBanks = [
+      miniRunBank,
+      ...RW_BANKS.map(([, b]) => b),
+      ...MATH_BANKS.map(([, b]) => b),
+    ];
+    const seen = new Set<string>();
+    for (const bank of allBanks) {
+      for (const q of bank.questions) {
+        expect(seen.has(q.id)).toBe(false);
+        seen.add(q.id);
+        expect(findQuestion(q.id)?.id).toBe(q.id);
+      }
+    }
+    expect(seen.size).toBe(151);
+    expect(getQuestionBank("rw", 1).title).toBe("Reading & Writing Module");
+    expect(getQuestionBank("rw", 2).title).toBe("Reading & Writing Module 2");
+    expect(getQuestionBank("rw", 3).title).toBe("Reading & Writing Module 3");
+    expect(getQuestionBank("math", 1).title).toBe("Math Module");
+    expect(getQuestionBank("math", 2).title).toBe("Math Module 2");
+    expect(getQuestionBank("math", 3).title).toBe("Math Module 3");
+  });
+
+  it.each(RW_BANKS)("enforces exact R&W quotas for %s", (_, bank) => {
+    const questions = bank.questions;
     expect(questions).toHaveLength(27);
 
     const domainCounts = questions.reduce<Record<string, number>>((acc, q) => {
@@ -69,8 +107,8 @@ describe("Question Banks & Schema Validator", () => {
     expect(multiParaCount).toBeGreaterThanOrEqual(4);
   });
 
-  it("enforces exact Math domain/type/difficulty quotas, tables, zoomable SVGs, and Grid-In answer grading", () => {
-    const questions = mathModuleBank.questions;
+  it.each(MATH_BANKS)("enforces exact Math quotas for %s", (_, bank) => {
+    const questions = bank.questions;
     expect(questions).toHaveLength(22);
 
     const domainCounts = questions.reduce<Record<string, number>>((acc, q) => {
@@ -118,6 +156,13 @@ describe("Question Banks & Schema Validator", () => {
     expect(hasDualRoot).toBe(true);
   });
 
+  it("accepts the full-width SAT decimal for a repeating negative grid-in answer", () => {
+    const m312 = mathModuleBank3.questions.find((q) => q.id === "M3-12");
+    const spec = (m312 as { acceptedAnswers: GridInAnswerSpec }).acceptedAnswers;
+    expect(gradeGridInAnswer("-.8333", spec)).toBe(true);
+    expect(gradeGridInAnswer("-0.833", spec)).toBe(true);
+  });
+
   it("rejects duplicate question IDs", () => {
     const cloned = structuredClone(miniRunBank);
     cloned.questions[1].id = cloned.questions[0].id;
@@ -141,7 +186,7 @@ describe("Question Banks & Schema Validator", () => {
   });
 
   it("rejects missing asset altText", () => {
-    const cloned = structuredClone(mathModuleBank);
+    const cloned = structuredClone(mathModuleBank1);
     const questionWithAsset = cloned.questions.find(
       (q) => Array.isArray(q.assets) && q.assets.length > 0,
     );

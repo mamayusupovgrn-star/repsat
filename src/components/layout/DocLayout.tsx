@@ -1,7 +1,4 @@
-import { useRef, type CSSProperties, type ReactNode } from "react";
-import { PublicHeader } from "./PublicHeader";
-import { PublicFooter } from "./PublicFooter";
-import { useScrollReveal } from "../home/useScrollReveal";
+import type { CSSProperties, ReactNode } from "react";
 
 interface DocLayoutProps {
   title: string;
@@ -11,19 +8,11 @@ interface DocLayoutProps {
   closing?: ReactNode;
 }
 
-/** Shared frame for the text pages: About, Privacy, Terms. */
+/** Shared frame for the text pages (About, Privacy, Terms), inside the app shell. */
 export function DocLayout({ title, lead, children, closing }: DocLayoutProps) {
-  const rootRef = useRef<HTMLDivElement>(null);
-  const motionEnabled = useScrollReveal(rootRef);
-
   return (
-    <div
-      ref={rootRef}
-      className={`flex min-h-svh flex-col ui-canvas h-paper theme-auto${motionEnabled ? " h-motion" : ""}`}
-    >
-      <PublicHeader />
-
-      <main className="flex-1">
+    <div className="a-doc">
+      <div>
         <header className="h-wrap d-hero">
           <h1 className="h-display d-title ui-reveal ui-stagger-0">{title}</h1>
           {lead && (
@@ -33,9 +22,7 @@ export function DocLayout({ title, lead, children, closing }: DocLayoutProps) {
 
         <div className="h-wrap d-body">{children}</div>
         {closing}
-      </main>
-
-      <PublicFooter />
+      </div>
     </div>
   );
 }

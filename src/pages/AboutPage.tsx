@@ -4,12 +4,8 @@ import { DocLayout, DocSection } from "../components/layout/DocLayout";
 import { LegalDisclaimer } from "../components/layout/LegalDisclaimer";
 import { WorkspaceFragment } from "../components/home/WorkspaceFragment";
 import { FaqSection } from "../components/home/FaqSection";
-import {
-  CalculatorFragment,
-  CrossOutFragment,
-  FlagFragment,
-  HighlightFragment,
-} from "../components/home/RehearseStrip";
+import { RehearseStrip } from "../components/home/RehearseStrip";
+import { TimingShowcase } from "../components/home/TimingShowcase";
 import { FEEDBACK_FORM_URL, SECONDARY_PHRASE } from "../config/site";
 
 export function AboutPage() {
@@ -19,7 +15,53 @@ export function AboutPage() {
       lead="A free rehearsal room for the digital SAT: the timer, the split screen and the tools, so none of them is new on test day."
       closing={
         <>
+          <TimingShowcase />
+          <RehearseStrip />
           <FaqSection />
+          <div className="h-wrap d-body">
+            <DocSection id="open-source-notices-heading" heading="Open-Source Notices">
+              <p>
+                RepSAT runs entirely in your browser, using open-source libraries and
+                self-hosted fonts:
+              </p>
+              <ul>
+                <li>
+                  <strong>React</strong> (19.3.1, MIT) and{" "}
+                  <strong>React Router</strong> (8.5.2, MIT) for routing and
+                  application state.
+                </li>
+                <li>
+                  <strong>KaTeX</strong> (0.19.1, MIT) for bundled mathematical
+                  expression rendering.
+                </li>
+                <li>
+                  <strong>Math.js</strong> (15.2.0, Apache-2.0), which includes{" "}
+                  <code>decimal.js</code> (MIT) and CSparse sparse-matrix routines
+                  (LGPL-2.1+), powering the scientific calculator.
+                </li>
+                <li>
+                  <strong>Lucide React</strong> (1.75.0, ISC) for interface icons.
+                </li>
+                <li>
+                  <strong>
+                    Fontsource Geist, Big Shoulders, Public Sans, Noto Serif and
+                    STIX Two Text
+                  </strong>{" "}
+                  (5.3.x, SIL Open Font License 1.1) for offline typography.
+                </li>
+              </ul>
+              <p className="d-note">
+                Full pinned package versions and license attributions are recorded in{" "}
+                <code>THIRD_PARTY_NOTICES.txt</code>.
+              </p>
+            </DocSection>
+
+            <div className="h-grid d-section">
+              <div className="d-text">
+                <LegalDisclaimer variant="inline" />
+              </div>
+          </div>
+          </div>
           <section
             aria-labelledby="about-start-heading"
             className="d-band theme-light"
@@ -120,63 +162,6 @@ export function AboutPage() {
         </ul>
       </DocSection>
 
-      <div className="h-grid d-tools" aria-hidden="true">
-        <div className="d-tool" data-reveal>
-          <HighlightFragment />
-        </div>
-        <div className="d-tool" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
-          <CrossOutFragment />
-        </div>
-        <div className="d-tool" data-reveal>
-          <FlagFragment />
-        </div>
-        <div className="d-tool" data-reveal style={{ "--i": 1 } as React.CSSProperties}>
-          <CalculatorFragment />
-        </div>
-      </div>
-
-      <DocSection id="open-source-notices-heading" heading="Open-Source Notices">
-        <p>
-          RepSAT runs entirely in your browser, using open-source libraries and
-          self-hosted fonts:
-        </p>
-        <ul>
-          <li>
-            <strong>React</strong> (19.3.1, MIT) and{" "}
-            <strong>React Router</strong> (8.5.2, MIT) for routing and
-            application state.
-          </li>
-          <li>
-            <strong>KaTeX</strong> (0.19.1, MIT) for bundled mathematical
-            expression rendering.
-          </li>
-          <li>
-            <strong>Math.js</strong> (15.2.0, Apache-2.0), which includes{" "}
-            <code>decimal.js</code> (MIT) and CSparse sparse-matrix routines
-            (LGPL-2.1+), powering the scientific calculator.
-          </li>
-          <li>
-            <strong>Lucide React</strong> (1.75.0, ISC) for interface icons.
-          </li>
-          <li>
-            <strong>
-              Fontsource Big Shoulders, Public Sans, Noto Serif and STIX Two
-              Text
-            </strong>{" "}
-            (5.3.0, SIL Open Font License 1.1) for offline typography.
-          </li>
-        </ul>
-        <p className="d-note">
-          Full pinned package versions and license attributions are recorded in{" "}
-          <code>THIRD_PARTY_NOTICES.txt</code>.
-        </p>
-      </DocSection>
-
-      <div className="h-grid d-section">
-        <div className="d-text">
-          <LegalDisclaimer variant="inline" />
-        </div>
-      </div>
     </DocLayout>
   );
 }

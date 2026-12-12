@@ -1,0 +1,879 @@
+{
+  "bankId": "rw",
+  "version": "1.0.0",
+  "title": "Reading & Writing Module 3",
+  "defaultDurationSeconds": 1920,
+  "questions": [
+    {
+      "id": "RW3-01",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Because the nineteenth-century printmaker Utagawa Hiroshige carved woodblocks depicting rainstorms and snowy bridges with delicate gradients of Prussian blue, Parisian painters eagerly collected his portfolios. Rather than mimicking flat medieval backgrounds, artists like Vincent van Gogh drew bold cropped horizons and diagonal downpours to ______ their own canvases with fresh movement.",
+      "prompt": "Which choice completes the text with the most logical and precise word?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "infuse"
+        },
+        {
+          "id": "B",
+          "text": "conceal"
+        },
+        {
+          "id": "C",
+          "text": "pacify"
+        },
+        {
+          "id": "D",
+          "text": "evict"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A (\"infuse,\" meaning fill or imbue) matches how painters adopted Hiroshige's compositional motifs to fill their paintings with dynamic movement. Choices B, C, and D make no sense in the context of artistic inspiration."
+    },
+    {
+      "id": "RW3-02",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Glaciologists studying Antarctica's Dry Valleys observe that seasonal winds descending from polar plateaus blow so dry that exposed snowbanks vanish directly into water vapor without passing through a liquid state—an abrupt phase transition that leaves gravelly valley floors almost ______ of standing puddles.",
+      "prompt": "Which choice completes the text with the most logical and precise word?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "guilty"
+        },
+        {
+          "id": "B",
+          "text": "fond"
+        },
+        {
+          "id": "C",
+          "text": "devoid"
+        },
+        {
+          "id": "D",
+          "text": "capable"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C (\"devoid,\" meaning completely lacking or free from) pairs naturally with \"of standing puddles\" because snow sublimates directly to vapor without melting into liquid water. Choices B, A, and D do not fit the scientific description."
+    },
+    {
+      "id": "RW3-03",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Linguists tracing maritime trade pidgins note that words borrowed between sixteenth-century Atlantic sailors rarely followed strict textbook grammar. Spoken hastily across noisy wooden decks during cargo loading, shipboard vocabularies prioritized practical speed over scholarly elegance, forming a ______ toolkit designed for immediate coordination.",
+      "prompt": "Which choice completes the text with the most logical and precise word?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "reclusive"
+        },
+        {
+          "id": "B",
+          "text": "ceremonial"
+        },
+        {
+          "id": "C",
+          "text": "frivolous"
+        },
+        {
+          "id": "D",
+          "text": "utilitarian"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D (\"utilitarian,\" meaning practical and functional rather than decorative) aligns with prioritizing \"practical speed over scholarly elegance\" for cargo coordination. Choices B, C, and A contradict utilitarian function."
+    },
+    {
+      "id": "RW3-04",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Though museum visitors often envision ancient Roman marble statues as austere pale monochrome sculptures, infrared imaging and X-ray analysis reveal traces of cinnabar red, Egyptian blue, and gold leaf along tunic folds. Far from being minimalist monuments, classical portraits once bore ______ pigments meant to be visible across bustling civic squares.",
+      "prompt": "Which choice completes the text with the most logical and precise word?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "subdued"
+        },
+        {
+          "id": "B",
+          "text": "resplendent"
+        },
+        {
+          "id": "C",
+          "text": "transient"
+        },
+        {
+          "id": "D",
+          "text": "monotonous"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B (\"resplendent,\" meaning brightly colored and dazzling) contrasts with \"austere pale monochrome\" and captures the effect of red, blue, and gold leaf visible across public plazas. Choices A and D imply dullness, while Choice C means short-lived."
+    },
+    {
+      "id": "RW3-05",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "When farmers rotate shallow-rooted wheat fields with deep taproot alfalfa every third season, the alfalfa stems pierce dense clay hardpan layers buried two feet underground. After the crop is harvested, decaying roots leave vertical bio-channels that allow autumn rainwater to soak downward instead of washing topsoil off hillsides.",
+      "prompt": "Which choice best states the main purpose of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To criticize agricultural subsidies that encourage continuous wheat monoculture"
+        },
+        {
+          "id": "B",
+          "text": "To explain how deep-rooted crop rotation improves soil water infiltration and limits erosion"
+        },
+        {
+          "id": "C",
+          "text": "To compare the nutritional yield per acre of winter wheat and dried alfalfa hay"
+        },
+        {
+          "id": "D",
+          "text": "To trace the historical origin of clay hardpan formations across river valleys"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B captures the passage's explanation of how rotating wheat with deep-rooted alfalfa creates soil channels that absorb rain and curb topsoil runoff. Choices A, C, and D mention subsidies, nutrition, or geologic history not present in the passage."
+    },
+    {
+      "id": "RW3-06",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "For decades, paleobotanists debated why fossilized ginkgo leaves recovered from Cretaceous rocks near Arctic bays showed thick waxy cuticles nearly identical to those of sunlit subtropical trees. Some scholars suspected warm-weather species drifted north as detached driftwood.\n\nAnalyzing intact root beds beneath those leaf mats, Dr. Priya Narayanan established that whole ginkgo groves genuinely rooted at seventy-five degrees north latitude, using dense wax layers to conserve scarce moisture through months of continuous summer daylight.",
+      "prompt": "Which choice best describes the relationship between the first and second paragraphs?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The first paragraph evaluates laboratory wax-extraction tools, and the second paragraph recommends a cheaper field test."
+        },
+        {
+          "id": "B",
+          "text": "The first paragraph details how Arctic currents formed petroleum deposits, and the second paragraph warns against drilling near ginkgo groves."
+        },
+        {
+          "id": "C",
+          "text": "The first paragraph summarizes Dr. Narayanan's personal expedition diary, and the second paragraph challenges her measurements."
+        },
+        {
+          "id": "D",
+          "text": "The first paragraph introduces an existing paleobotanical debate and a competing explanation, and the second paragraph presents fossil root evidence settling how the trees thrived locally."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D accurately describes the text structure: Paragraph 1 introduces the mystery over waxy Arctic ginkgo fossils and the driftwood hypothesis, and Paragraph 2 presents Dr. Narayanan's intact-root evidence proving local growth and explaining why wax was beneficial under continuous summer light."
+    },
+    {
+      "id": "RW3-07",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nMusicologist Samuel Lind maintains that strict rhythmic notation in printed classical scores leaves little room for interpretive flexibility without distorting a composer's design. He insists that musicians honoring historical authenticity must hold metronomic tempo steady across every variation unless explicit tempo markings state otherwise.\n\nText 2\nExamining early acoustic wax-cylinder recordings made by Romantic composers and their direct pupils between 1898 and 1912, pianist Elena Kovacs measured pronounced tempo fluctuations—subtle speeding and stretching of phrase peaks—even across measures marked with zero printed tempo changes. She argues that written scores served only as an outline supporting living elastic timing.",
+      "prompt": "Based on the texts, how would Elena Kovacs (Text 2) most likely respond to Samuel Lind's assertion in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "By citing early composer recordings demonstrating that elastic tempo variations occurred routinely even when scores omitted explicit tempo markings."
+        },
+        {
+          "id": "B",
+          "text": "By agreeing that wax cylinders degraded too quickly to preserve any reliable pitch or rhythmic detail."
+        },
+        {
+          "id": "C",
+          "text": "By arguing that modern digital metronomes were already widely used in European salons prior to 1900."
+        },
+        {
+          "id": "D",
+          "text": "By recommending that orchestras delete all printed dynamic markings from modern editions."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A directly links Kovacs's historical recording evidence—composers and pupils flexing tempo across unmarked bars—to refute Lind's claim that strict unvarying tempo is required whenever scores lack written markings."
+    },
+    {
+      "id": "RW3-08",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "In high-altitude Tibetan marshes, cushion-shaped moss plants form tight convex mounds rising just centimeters above frozen gravel. Microclimate probes placed inside those dense cushions recorded daytime leaf temperatures up to twelve degrees Celsius warmer than surrounding air. Paradoxically, neighboring tall grasses fared far worse during spring freezes: swaying loosely above the wind-sheltered boundary layer, thin grass blades lost warmth almost instantly after sunset, whereas compact cushions sheltered tender buds inside trapped pockets of solar heat.",
+      "prompt": "Which choice best states the function of the third sentence (\"Paradoxically... solar heat\") in the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It illustrates how cushion geometry outperforms taller foliage by contrasting rapid heat loss in exposed grasses with heat retention inside compact mounds."
+        },
+        {
+          "id": "B",
+          "text": "It warns that taller marsh grasses will soon displace moss mounds unless grazing livestock return."
+        },
+        {
+          "id": "C",
+          "text": "It challenges the calibration accuracy of microclimate temperature sensors placed below snowlines."
+        },
+        {
+          "id": "D",
+          "text": "It explains why Tibetan marshes receive less winter precipitation than lowland river deltas."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A explains the contrast presented in Sentence 3: even though taller grasses rise higher toward sunlight, they chill rapidly in wind, proving why compact ground-hugging cushions gain their thermal advantage."
+    },
+    {
+      "id": "RW3-09",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Before modern weather satellites tracked Atlantic hurricanes from space, coastal island telegraph stations along the Lesser Antilles played a vital early-warning role. Whenever barometer needles dipped sharply alongside heavy northeast ground swells, local observers tapped coded alerts onto undersea cables—often giving mainland ports two days to lash harbor schooners before gale winds hit.",
+      "prompt": "According to the text, what warning signals prompted Antilles telegraph operators to transmit storm alerts?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Satellite cloud photographs relayed from naval cruisers"
+        },
+        {
+          "id": "B",
+          "text": "Rapid drops in barometric air pressure paired with heavy northeast ocean swells"
+        },
+        {
+          "id": "C",
+          "text": "Sudden flock migrations of shorebirds flying southward at dusk"
+        },
+        {
+          "id": "D",
+          "text": "Rising harbor water temperatures along rocky piers"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B directly reflects the second sentence: telegraph observers dispatched alerts whenever barometer readings fell sharply alongside heavy northeast swells. Choices A, C, and D do not appear in the text."
+    },
+    {
+      "id": "RW3-10",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Public health planners surveying regional walkability noticed a recurring flaw in pedestrian master plans: districts boasting wide decorative sidewalks still saw scant foot traffic when shops sat far back behind multi-lane surface parking lots. By contrast, narrower shaded streets lined with ground-floor storefronts, visible storefront windows, and frequent crosswalks maintained triple the afternoon pedestrian counts even in comparable residential densities.",
+      "prompt": "Which choice best states the main idea of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Suburban surface parking lots increase afternoon foot traffic by drawing regional commuters."
+        },
+        {
+          "id": "B",
+          "text": "Wider decorative sidewalks raise retail rents so steeply that small neighborhood grocers relocate."
+        },
+        {
+          "id": "C",
+          "text": "Active pedestrian life depends more on close building frontage, shade, and safe crossings than on sidewalk width alone."
+        },
+        {
+          "id": "D",
+          "text": "Public health departments should ban residential zoning along historic narrow streets."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C captures the central finding contrasting wide sidewalks fronted by large parking lots (low foot traffic) with shaded, storefront-lined streets with frequent crosswalks (triple the foot traffic)."
+    },
+    {
+      "id": "RW3-11",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "A maritime museum evaluated four conservation lighting setups for nineteenth-century watercolor charts. Curators sought a lamp spectrum that matched natural daylight color accuracy (a Color Rendering Index of 90 or above) while keeping annual ultraviolet exposure as low as possible so vegetable pigments would not fade.",
+      "prompt": "Based on the table, which lighting setup best meets both goals of the museum curators?",
+      "assets": [
+        {
+          "id": "RW3-11-T1",
+          "kind": "table",
+          "title": "Museum Gallery Lamp Specifications for Pigmented Charts",
+          "altText": "Table comparing four museum gallery lamps by color rendering index, ultraviolet output, and annual pigment fade index.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Conservation Lamp Evaluation Results",
+            "headers": [
+              "Lamp Setup",
+              "Color Rendering Index (CRI)",
+              "UV Output (µW/lumen)",
+              "Measured Fade Index"
+            ],
+            "rows": [
+              [
+                "Unfiltered Halogen",
+                "98",
+                "115",
+                "7.8"
+              ],
+              [
+                "UV-Filtered Tungsten",
+                "96",
+                "34",
+                "3.2"
+              ],
+              [
+                "Standard Warm LED",
+                "84",
+                "3",
+                "1.1"
+              ],
+              [
+                "Conservation Narrow-Band LED",
+                "95",
+                "2",
+                "0.9"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Unfiltered Halogen, because it achieves the highest CRI score of 98."
+        },
+        {
+          "id": "B",
+          "text": "Standard Warm LED, because its CRI score is 84 and its fade index is 1.1."
+        },
+        {
+          "id": "C",
+          "text": "Conservation Narrow-Band LED, because it achieves a CRI of 95 (above 90) alongside the lowest UV output at 2 µW/lumen."
+        },
+        {
+          "id": "D",
+          "text": "UV-Filtered Tungsten, because its UV output drops to 34 µW/lumen."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C satisfies both criteria: CRI >= 90 (95) and the lowest UV output (2 µW/lumen, with a 0.9 fade index). Standard Warm LED falls below the 90 CRI threshold (84), while Halogen and Tungsten emit far more UV."
+    },
+    {
+      "id": "RW3-12",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "A regional transit agency introduced flat $2 all-day bus passes across four bus routes in April, expecting route ridership to climb steeply wherever average ticket prices dropped most sharply compared with prior zone fares.",
+      "prompt": "Which finding from the table most directly challenges the agency's expectation?",
+      "assets": [
+        {
+          "id": "RW3-12-T1",
+          "kind": "table",
+          "title": "Ridership Change After $2 Flat Fare Rollout Across Four Bus Routes",
+          "altText": "Table showing prior average fare, peak headway in minutes, and ridership change percent across four routes.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Six-Month Post-Rollout Route Performance",
+            "headers": [
+              "Route",
+              "Prior Avg Fare ($)",
+              "Peak Headway (min)",
+              "Ridership Change (%)"
+            ],
+            "rows": [
+              [
+                "Route 4 Express",
+                "4.50",
+                "45",
+                "+3"
+              ],
+              [
+                "Route 11 Crosstown",
+                "2.40",
+                "8",
+                "+24"
+              ],
+              [
+                "Route 19 Harbor",
+                "3.20",
+                "15",
+                "+14"
+              ],
+              [
+                "Route 27 Loop",
+                "4.80",
+                "50",
+                "+2"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Route 19 Harbor lowered its average fare from $3.20 to $2.00 and gained 14 percent more riders."
+        },
+        {
+          "id": "B",
+          "text": "Route 4 Express and Route 27 Loop experienced the largest fare drops—from $4.50 and $4.80 down to $2.00—yet logged only tiny ridership gains (+3% and +2%), whereas Route 11 Crosstown saw the smallest price cut yet posted the biggest surge (+24%)."
+        },
+        {
+          "id": "C",
+          "text": "Peak wait times along Route 11 Crosstown remained brief at eight minutes throughout the trial period."
+        },
+        {
+          "id": "D",
+          "text": "All four bus routes experienced positive ridership growth within six months of April."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B directly shows the inverse of the agency's prediction: routes with the steepest fare discounts (Routes 4 and 27, likely constrained by slow 45–50 minute headways) barely grew, while high-frequency Route 11 surged +24% despite the smallest discount."
+    },
+    {
+      "id": "RW3-13",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Cognitive psychologist Dr. Kenji Sato contends that students retain procedural geometry proofs far better when they hand-sketch rough diagrams and explain missing steps aloud to themselves than when they highlight polished step-by-step solutions printed in textbook margins. Self-explanation, Sato argues, forces learners to notice gaps in their own mental chain of reasoning.",
+      "prompt": "Which finding from a classroom experiment, if true, would best support Dr. Sato's argument?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Twelfth-grade students randomly assigned to sketch unlabeled triangles and narrate why each angle rule holds scored thirty percent higher on novel transfer problems a week later than peers who highlighted completed printed proofs."
+        },
+        {
+          "id": "B",
+          "text": "Students given neon blue highlighters remembered printed chapter titles slightly better than students using yellow ink."
+        },
+        {
+          "id": "C",
+          "text": "Surveyed teachers reported that printed geometry textbooks weigh less than digital tablet workbooks."
+        },
+        {
+          "id": "D",
+          "text": "Honors students who spent three extra hours memorizing theorem names solved routine drills slightly faster on Friday."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A provides controlled experimental evidence comparing the exact two study methods in Sato's hypothesis (self-sketching + narrating reasoning vs. highlighting completed proofs) and showing superior transfer retention a week later."
+    },
+    {
+      "id": "RW3-14",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "On volcanic oceanic islands far from continental mainlands, native lizards frequently evolve dramatically broader jaws and eat fruit pulp or flowers alongside insects—traits rarely seen in their strictly insectivorous mainland cousins. Field biologists observe that isolated island chains harbor few large fruit-eating birds or mammals, freeing omnivorous lizards to step into unexploited seed-dispersal roles without fierce vertebrate competitors.",
+      "prompt": "Based on the text, why are mainland relatives of those island lizards less likely to rely heavily on fruit diets?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Mainland forests produce too few fleshy fruits to support reptile digestion."
+        },
+        {
+          "id": "B",
+          "text": "Large fruit-eating birds and mammals already dominate mainland fruit niches, leaving fierce competition for lizards."
+        },
+        {
+          "id": "C",
+          "text": "Mainland lizards lack jaw muscles strong enough to capture hard-shelled beetles."
+        },
+        {
+          "id": "D",
+          "text": "Oceanic winds blow flowering seeds away from continental rainforests."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B draws the clean inference: on islands, fewer large frugivorous birds/mammals leave fruit niches open, whereas mainland ecosystems have those competitors occupying fruit resources. Choices A, C, and D misstate or invent details."
+    },
+    {
+      "id": "RW3-15",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Historians investigating seventeenth-century Dutch landscape paintings noticed an intriguing discrepancy: surviving inventory ledgers list hundreds of winter skating scenes priced affordably for bakers and shoemakers, yet modern chemical cross-sections show costly ultramarine blue pigment—ground from imported Afghan lapis lazuli—dusted lightly across distant ice skies. Studio records suggest workshop masters blended tiny fractions of precious lapis into cheaper smalt blue and delegated routine background washes to apprentices. Consequently, humble workshops could capture luminous atmospheric depth while ______.",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "keeping finished canvases priced within reach of ordinary townspeople."
+        },
+        {
+          "id": "B",
+          "text": "banning junior apprentices from grinding pigments inside guild studios."
+        },
+        {
+          "id": "C",
+          "text": "abandoning winter skating motifs in favor of miniature royal portraits."
+        },
+        {
+          "id": "D",
+          "text": "shipping finished paintings directly back to lapis mines in Central Asia."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A reconciles the paradox introduced in Sentence 1: diluting scarce lapis with inexpensive smalt and apprentice labor explains how painters achieved expensive optical effects while still keeping paintings affordable for tradespeople like bakers and shoemakers."
+    },
+    {
+      "id": "RW3-16",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Self-taught engineer Emily Warren Roebling stepped in to manage daily structural inspections on the Brooklyn Bridge after her husband became bedridden in ______ steady leadership guided suspension cable installation until the span opened in 1883.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1872 and,"
+        },
+        {
+          "id": "B",
+          "text": "1872,"
+        },
+        {
+          "id": "C",
+          "text": "1872"
+        },
+        {
+          "id": "D",
+          "text": "1872;"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Two full independent clauses (\"Self-taught engineer... 1872\" and \"her steady leadership... 1883\") must be separated cleanly; a semicolon (Choice D) prevents the comma splice in B, the fused sentence in C, and the misplaced comma in A."
+    },
+    {
+      "id": "RW3-17",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "The library's oldest atlas is too delicate to scan without careful preparation. Each of the fragile parchment sea charts housed inside the climate-controlled vault ______ protective acid-free linen interleaving before curators digitize the atlas.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "receives"
+        },
+        {
+          "id": "B",
+          "text": "receive"
+        },
+        {
+          "id": "C",
+          "text": "are receiving"
+        },
+        {
+          "id": "D",
+          "text": "were receiving"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "The indefinite pronoun subject \"Each\" is grammatically singular regardless of the plural object \"charts\" inside the prepositional phrase \"of the fragile parchment sea charts.\" Thus singular \"receives\" (Choice A) agrees with \"Each\" and fits the present tense of \"digitize.\""
+    },
+    {
+      "id": "RW3-18",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "When migrating humpback whales pass deep submarine canyons off Monterey Bay, ______ low-frequency songs echo across underwater cliffs for miles. Researchers have placed an underwater microphone in the bay to record them.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "they're"
+        },
+        {
+          "id": "B",
+          "text": "its"
+        },
+        {
+          "id": "C",
+          "text": "there"
+        },
+        {
+          "id": "D",
+          "text": "their"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D provides the plural possessive determiner \"their\" referring back to plural \"migrating humpback whales.\" Choice A is \"they are,\" Choice B is singular, and Choice C is an adverb of place."
+    },
+    {
+      "id": "RW3-19",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Kiwi spend their days in burrows and forage only after dark, which makes them hard to film. Hoping to capture clear close-up photographs of shy nocturnal kiwi birds without startling them, ______ mounted silent infrared trail cameras beside mossy fern roots.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "mossy New Zealand conservation trails"
+        },
+        {
+          "id": "B",
+          "text": "two field photographers"
+        },
+        {
+          "id": "C",
+          "text": "a battery of telephoto glass lenses"
+        },
+        {
+          "id": "D",
+          "text": "wildlife documentary budgets"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "The opening participial phrase \"Hoping to capture clear close-up photographs...\" logically describes human actors capable of \"hoping\"—specifically \"two field photographers\" (Choice B). Choices A, C, and D create absurd dangling modifiers."
+    },
+    {
+      "id": "RW3-20",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Geologists mapping ancient shoreline terraces above Lake Bonneville noticed a curious ______ gravel ridges carved thousands of years ago sit nearly three hundred meters higher than modern valley highways.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "feature,"
+        },
+        {
+          "id": "B",
+          "text": "feature"
+        },
+        {
+          "id": "C",
+          "text": "feature:"
+        },
+        {
+          "id": "D",
+          "text": "feature; and"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "A colon (Choice C) properly introduces a second clause that directly explains and specifies what the \"curious feature\" is. Choice A creates a comma splice, Choice B creates a run-on, and Choice D misuses a semicolon before \"and\" without a full coordinating clause need."
+    },
+    {
+      "id": "RW3-21",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "The 1952 X-ray diffraction photograph known as Photo 51—captured by chemist Rosalind Franklin and doctoral researcher Raymond Gosling at King's College ______ the crisp X-shaped pattern proving DNA adopts a helical geometry.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "London revealed"
+        },
+        {
+          "id": "B",
+          "text": "London, revealed"
+        },
+        {
+          "id": "C",
+          "text": "London—revealed"
+        },
+        {
+          "id": "D",
+          "text": "London; revealed"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "An em-dash opens the nonessential parenthetical modifier after \"Photo 51,\" so a matching em-dash must close it after \"London\" before the main verb \"revealed\" (Choice C). Pairing a dash with a comma (B), nothing (A), or a semicolon (D) breaks standard pair punctuation."
+    },
+    {
+      "id": "RW3-22",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Along northern Japan's steep cedar hillsides, forestry cooperative members still harvest snow-bent timber without heavy bulldozers; instead, wooden sledges guided down packed snow tracks haul felled logs cleanly, ______ delicate fern understories intact for the following spring.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "leave"
+        },
+        {
+          "id": "B",
+          "text": "leaving"
+        },
+        {
+          "id": "C",
+          "text": "left"
+        },
+        {
+          "id": "D",
+          "text": "and left"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B uses the present participial phrase \"leaving delicate fern understories intact\" following a comma to express the ongoing result of hauling logs on snow sledges. Choices A, C, and D create grammatical faults (comma splice/wrong tense)."
+    },
+    {
+      "id": "RW3-23",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Seagrass meadows growing in shallow coastal bays trap floating sediment particles with ribbon-like blades, keeping estuarine water remarkably clear. ______ sprawling underwater root mats anchor sandy seafloors against heavy autumn storm surges.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "By contrast,"
+        },
+        {
+          "id": "B",
+          "text": "Specifically,"
+        },
+        {
+          "id": "C",
+          "text": "Even so,"
+        },
+        {
+          "id": "D",
+          "text": "In addition,"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D (\"In addition,\") adds a second ecological benefit of seagrass meadows (stabilizing seafloors against storms) alongside trapping sediment. Choices A and C show contrast, and Choice B falsely frames erosion protection as a specific instance of trapping suspended silt."
+    },
+    {
+      "id": "RW3-24",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Building inspectors traditionally assumed heavy timber columns lose structural strength rapidly during high-rise fires. ______ full-scale furnace trials show that a thin outer crust chars into dense carbon insulation, protecting the load-bearing wood core for hours.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Therefore,"
+        },
+        {
+          "id": "B",
+          "text": "Similarly,"
+        },
+        {
+          "id": "C",
+          "text": "However,"
+        },
+        {
+          "id": "D",
+          "text": "For instance,"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C (\"However,\") signals the direct contrast between inspectors' traditional assumption of rapid failure and furnace data showing outer charring actually insulates and preserves structural strength. Choices A, B, and D express result, similarity, or example rather than opposition."
+    },
+    {
+      "id": "RW3-25",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "While researching early mechanical clocks, a student has taken the following notes:\n\n• Water clocks (clepsydras) used dripping vessels to track time in ancient Greece and Song-dynasty China.\n• In colder winter climates, frozen water frequently stalled clepsydra valves and ruined accuracy.\n• Around 1280, European cathedral craftsmen invented weight-driven verge-and-foliot escapements driven by descending iron weights.\n• Weight-driven gears ticked reliably inside unheated bell towers even during sub-zero winters.",
+      "prompt": "The student wants to explain why cathedral builders replaced water clocks with weight-driven escapements in cold regions. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Clepsydras originated in ancient Greece and Song-dynasty China centuries before 1280."
+        },
+        {
+          "id": "B",
+          "text": "Ancient water clocks used dripping vessels to keep time before cathedral bell towers were widely built."
+        },
+        {
+          "id": "C",
+          "text": "Weight-driven verge-and-foliot escapements relied on descending iron weights introduced around 1280."
+        },
+        {
+          "id": "D",
+          "text": "Because water inside clepsydras often froze and stalled valves during cold winters, thirteenth-century European craftsmen adopted weight-driven escapements that ran reliably in unheated bell towers."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D directly links the freezing problem of water clocks with the cold-weather reliability advantage of weight-driven escapements. Choices A, C, and B mention historical timing or hardware without explaining why freezing prompted the replacement."
+    },
+    {
+      "id": "RW3-26",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "While researching acoustic ecology, a student has taken the following notes:\n\n• Bioacousticians recorded snapping shrimp choruses across fifteen coral reef plots in Panama.\n• Healthy stony reefs pulsed with sharp crackling snaps reaching 185 decibels, creating an audible underwater beacon.\n• Degraded bleached reefs nearby registered over seventy percent quieter across the same summer survey.\n• Free-swimming larval reef fish swam directly toward speakers broadcasting healthy shrimp recordings rather than silent tanks.",
+      "prompt": "The student wants to emphasize how reef degradation disrupts young fish seeking settlement habitats. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Snapping shrimp choruses on healthy Panamanian coral reefs generate crackling acoustic pulses measuring up to 185 decibels."
+        },
+        {
+          "id": "B",
+          "text": "Bioacousticians recorded underwater sound levels at fifteen Panamanian reef sites using submersible hydrophones."
+        },
+        {
+          "id": "C",
+          "text": "Because larval fish navigate toward loud 185-decibel shrimp choruses, bleached reefs—more than seventy percent quieter—lose the acoustic beacons that guide settling fish home."
+        },
+        {
+          "id": "D",
+          "text": "In laboratory trials, free-swimming reef fish larvae preferred tanks with underwater speakers over silent containers."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C connects both key facts from the notes to answer the goal: larval fish follow healthy shrimp sound beacons, so a 70%+ noise drop on degraded bleached reefs disrupts fish homing. Choices A, B, and D leave out either the degradation drop or its ecological impact on homing fish."
+    },
+    {
+      "id": "RW3-27",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Botanists cultivating commercial vanilla vines outside coastal Mexico struggled for decades because pollinating orchids by hand required opening delicate blooms during a brief morning window. In 1841, twelve-year-old enslaved apprentice Edmond Albius on Réunion Island discovered a swift thumb-and-bamboo-splinter method lifting the tiny membrane separating stamen from stigma. ______ island plantations were soon pollinating thousands of blossoms every sunrise, launching global vanilla harvests.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Despite this,"
+        },
+        {
+          "id": "B",
+          "text": "As a result,"
+        },
+        {
+          "id": "C",
+          "text": "For example,"
+        },
+        {
+          "id": "D",
+          "text": "By comparison,"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B (\"As a result,\") directly links Edmond Albius's swift hand-pollination technique to its outcome—plantations pollinating thousands of blooms per day and sparking global production. Choices A, C, and D signal contrast, illustration, or comparison rather than causation."
+    }
+  ]
+}

@@ -139,7 +139,7 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
       lastSavedAtEpochMs: start,
     });
 
-    renderApp("/");
+    renderApp("/practice");
 
     expect(
       screen.getByRole("heading", {
@@ -169,7 +169,7 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
     ).toBeInTheDocument();
   });
 
-  it("saves completed Math module to Recent Runs on /, opens /review/:runId with modal, and clears history cleanly", () => {
+  it("saves completed Math module to Recent Runs on /progress, opens /review/:runId with modal, and clears history cleanly", () => {
     const mathMount = renderApp("/run/math?mode=untimed");
 
     // Answer M1-01 correctly (B) and submit
@@ -191,8 +191,8 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
 
     mathMount.unmount();
 
-    // Navigate to "/" -> Recent Runs shows saved Math module
-    renderApp("/");
+    // Navigate to /progress -> Recent Runs shows saved Math module
+    renderApp("/progress");
     expect(
       screen.getByRole("heading", { level: 2, name: "Recent Runs" }),
     ).toBeInTheDocument();
@@ -200,7 +200,9 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
       screen.getByText("Saved only in this browser on this device."),
     ).toBeInTheDocument();
     // Score sits in its own element (it morphs into the review page score)
-    expect(screen.getByText(/1\s*\/\s*22/).parentElement).toHaveTextContent(
+    // The Math card also shows "Last 1/22", so look inside Recent Runs
+    const recent = screen.getByRole("heading", { level: 2, name: "Recent Runs" }).closest("section")!;
+    expect(within(recent).getByText(/1\s*\/\s*22/).parentElement).toHaveTextContent(
       /1\s*\/\s*22\s*·\s*4\.5%/,
     );
 
@@ -223,8 +225,8 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
       ).getByRole("button", { name: "Close" }),
     );
 
-    // Return Home and Clear History
-    fireEvent.click(screen.getAllByRole("link", { name: /Back to Home/i })[0]);
+    // Return to Progress and Clear History
+    fireEvent.click(screen.getAllByRole("link", { name: /Back to Progress/i })[0]);
     fireEvent.click(screen.getByRole("button", { name: "Clear History" }));
     const clearDialog = screen.getByRole("dialog", {
       name: "Clear all recent runs?",
@@ -253,8 +255,56 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
     expect(window.localStorage.getItem(ACTIVE_RUN_STORAGE_KEY)).toBeNull();
     introMount.unmount();
 
-    renderApp("/");
+    renderApp("/progress");
     expect(screen.getByText(/your score starts this line/)).toBeInTheDocument();
     expect(screen.queryByRole("link", { name: "Review" })).toBeNull();
+  });
+
+  it("persists, resumes, and reviews Set 2 R&W and Set 3 Math runs with exact set headings", () => {
+    const rw2Mount = renderApp("/run/rw?mode=untimed&module=2");
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Reading & Writing Module 2" }),
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getAllByRole("radio")[1]);
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    rw2Mount.unmount();
+
+    renderApp("/practice");
+    expect(screen.getByText("Reading & Writing Module 2")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Resume" }));
+
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Reading & Writing Module 2" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("button", { name: "Question 2 of 27" }),
+    ).toBeInTheDocument();
+
+    // Start fresh Set 3 Math run, answer M3-01 (C), submit, and inspect Saved Run Review
+    cleanup();
+    const math3Mount = renderApp("/run/math?mode=untimed&module=3");
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Math Module 3" }),
+    ).toBeInTheDocument();
+
+    fireEvent.click(screen.getAllByRole("radio")[2]);
+    fireEvent.click(screen.getByRole("button", { name: "Question 1 of 22" }));
+    fireEvent.click(screen.getByRole("button", { name: "Go to Check Your Work" }));
+    fireEvent.click(screen.getByRole("button", { name: "Submit Module" }));
+    fireEvent.click(
+      within(
+        screen.getByRole("dialog", { name: "Submit this module?" }),
+      ).getByRole("button", { name: "Submit Module" }),
+    );
+
+    math3Mount.unmount();
+
+    renderApp("/progress");
+    expect(screen.getByText(/Math Module 3/)).toBeInTheDocument();
+    fireEvent.click(screen.getAllByRole("link", { name: "Review" })[0]);
+    expect(
+      screen.getByRole("heading", { level: 1, name: "Saved Run Review" }),
+    ).toBeInTheDocument();
   });
 });

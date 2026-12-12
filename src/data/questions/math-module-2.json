@@ -1,0 +1,681 @@
+{
+  "bankId": "math",
+  "version": "1.0.0",
+  "title": "Math Module 2",
+  "defaultDurationSeconds": 2100,
+  "questions": [
+    {
+      "id": "M2-01",
+      "section": "math",
+      "domain": "Algebra",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Line $k$ in the $xy$-plane passes through the points $(-2, 9)$ and $(4, -3)$. Which equation represents line $k$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$y = -2x + 1$"
+        },
+        {
+          "id": "B",
+          "text": "$y = -\\frac{1}{2}x + 8$"
+        },
+        {
+          "id": "C",
+          "text": "$y = -2x + 5$"
+        },
+        {
+          "id": "D",
+          "text": "$y = 2x + 13$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Compute the slope: $m = \\frac{-3 - 9}{4 - (-2)} = \\frac{-12}{6} = -2$. Substituting $(4, -3)$ into $y = -2x + b$ gives $-3 = -2(4) + b$, so $b = 5$. Thus $y = -2x + 5$."
+    },
+    {
+      "id": "M2-02",
+      "section": "math",
+      "domain": "Algebra",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "If $4(2p - 3) + 5 = 3p + 28$, what is the value of $p$?",
+      "acceptedAnswers": {
+        "exactRational": "7",
+        "acceptedDecimals": [
+          "7"
+        ],
+        "displayAnswer": "7"
+      },
+      "explanation": "Distributing gives $8p - 12 + 5 = 3p + 28$, which simplifies to $8p - 7 = 3p + 28$. Subtracting $3p$ and adding $7$ yields $5p = 35$, so $p = 7$."
+    },
+    {
+      "id": "M2-03",
+      "section": "math",
+      "domain": "Advanced Math",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Which expression is equivalent to $(5x^3 - 2x^2 + 7x) - (3x^3 - 6x^2 + 4x)$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2x^3 + 4x^2 + 3x$"
+        },
+        {
+          "id": "B",
+          "text": "$2x^3 - 8x^2 + 3x$"
+        },
+        {
+          "id": "C",
+          "text": "$2x^3 + 4x^2 + 11x$"
+        },
+        {
+          "id": "D",
+          "text": "$8x^3 - 8x^2 + 3x$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Distribute the negative sign across the second polynomial: $5x^3 - 2x^2 + 7x - 3x^3 + 6x^2 - 4x$. Combining like terms gives $(5 - 3)x^3 + (-2 + 6)x^2 + (7 - 4)x = 2x^3 + 4x^2 + 3x$."
+    },
+    {
+      "id": "M2-04",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Based on the table, if one coffee bag sold on Tuesday is selected at random, what is the probability that it was Colombian Roast?",
+      "assets": [
+        {
+          "id": "M2-04-T1",
+          "kind": "table",
+          "title": "Coffee Bags Sold by Roast Type",
+          "altText": "Table listing Monday, Tuesday, and Wednesday coffee bag sales across Light Roast, Colombian Roast, Sumatra Blend, and Espresso Dark.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Bakery Coffee Roastery Weekly Bag Sales (Mon–Wed)",
+            "headers": [
+              "Roast Type",
+              "Monday",
+              "Tuesday",
+              "Wednesday"
+            ],
+            "rows": [
+              [
+                "Light Roast",
+                "22",
+                "18",
+                "20"
+              ],
+              [
+                "Colombian Roast",
+                "30",
+                "36",
+                "34"
+              ],
+              [
+                "Sumatra Blend",
+                "16",
+                "14",
+                "18"
+              ],
+              [
+                "Espresso Dark",
+                "12",
+                "12",
+                "18"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{9}{50}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{9}{40}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{9}{25}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{9}{20}$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "On Tuesday, the total number of bags sold was $18 + 36 + 14 + 12 = 80$. Of those, $36$ were Colombian Roast, giving probability $\\frac{36}{80} = \\frac{9}{20}$."
+    },
+    {
+      "id": "M2-05",
+      "section": "math",
+      "domain": "Algebra",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A community theater rents its rehearsal hall for a flat setup fee of 180 dollars plus 25 dollars per hour of rehearsal time. If a group receives a total rental bill of 355 dollars, how many hours of rehearsal were booked?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$5$"
+        },
+        {
+          "id": "B",
+          "text": "$7$"
+        },
+        {
+          "id": "C",
+          "text": "$14$"
+        },
+        {
+          "id": "D",
+          "text": "$17$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Let $h$ be the number of hours. Solving $25h + 180 = 355$ gives $25h = 175$, so $h = 7$."
+    },
+    {
+      "id": "M2-06",
+      "section": "math",
+      "domain": "Advanced Math",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A botanist tracks an invasive moss colony that initially covers $120$ square centimeters of a greenhouse tray and doubles in area every $4$ days. Which equation models the moss area $A$, in square centimeters, after $d$ days?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$A = 120(2)^{4d}$"
+        },
+        {
+          "id": "B",
+          "text": "$A = 120(2)^{d/4}$"
+        },
+        {
+          "id": "C",
+          "text": "$A = 120(4)^{d/2}$"
+        },
+        {
+          "id": "D",
+          "text": "$A = 120 + 2(d/4)$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Since the area doubles (factor of $2$) each time $d$ increases by $4$ days, the exponent is $\\frac{d}{4}$, giving $A = 120(2)^{d/4}$."
+    },
+    {
+      "id": "M2-07",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In the figure, lines $m$ and $n$ are parallel and intersected by transversal $t$. What is the value of $x$?",
+      "assets": [
+        {
+          "id": "M2-07-SVG1",
+          "kind": "svg",
+          "title": "Parallel Lines m and n Cut by Transversal t",
+          "altText": "Two parallel lines m and n intersected by transversal t forming two consecutive interior angles labeled (4x + 18) degrees and (2x - 6) degrees.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 360 240\" width=\"360\" height=\"240\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"360\" height=\"240\" fill=\"#FAFAFA\"/><line x1=\"36\" y1=\"80\" x2=\"324\" y2=\"80\" stroke=\"#1B2264\" stroke-width=\"2.5\"/><line x1=\"36\" y1=\"168\" x2=\"324\" y2=\"168\" stroke=\"#1B2264\" stroke-width=\"2.5\"/><polyline points=\"292,75 300,80 292,85\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"2\"/><polyline points=\"292,163 300,168 292,173\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"245\" y1=\"25\" x2=\"96\" y2=\"218\" stroke=\"#324DC7\" stroke-width=\"2.5\"/><path d=\"M 202 80 L 224 80 A 22 22 0 0 1 189 97 Z\" fill=\"#E6EDF8\" stroke=\"#324DC7\" stroke-width=\"1.8\"/><path d=\"M 134 168 L 156 168 A 22 22 0 0 0 147 151 Z\" fill=\"#E6EDF8\" stroke=\"#324DC7\" stroke-width=\"1.8\"/><text x=\"40\" y=\"70\" font-family=\"Roboto, sans-serif\" font-size=\"14\" font-style=\"italic\" font-weight=\"700\" fill=\"#1B2264\">m</text><text x=\"40\" y=\"158\" font-family=\"Roboto, sans-serif\" font-size=\"14\" font-style=\"italic\" font-weight=\"700\" fill=\"#1B2264\">n</text><text x=\"252\" y=\"34\" font-family=\"Roboto, sans-serif\" font-size=\"14\" font-style=\"italic\" font-weight=\"700\" fill=\"#324DC7\">t</text><text x=\"218\" y=\"108\" font-family=\"Roboto, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#202124\">(4x + 18)°</text><text x=\"164\" y=\"156\" font-family=\"Roboto, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#202124\">(2x - 6)°</text><text x=\"348\" y=\"228\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12.5\" font-style=\"italic\" fill=\"#6F747C\">Note: Figure not drawn to scale.</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$28$"
+        },
+        {
+          "id": "B",
+          "text": "$30$"
+        },
+        {
+          "id": "C",
+          "text": "$32$"
+        },
+        {
+          "id": "D",
+          "text": "$50$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Consecutive interior angles formed by parallel lines and a transversal are supplementary: $(4x + 18) + (2x - 6) = 180$. Combining like terms yields $6x + 12 = 180$, so $6x = 168$ and $x = 28$."
+    },
+    {
+      "id": "M2-08",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A cycling shop purchases helmets at a wholesale price of 32 dollars each, increases the wholesale price by $75\\%$ to set the retail tag price, and later applies a $20\\%$ seasonal discount to the retail tag price. What is the discounted price, in dollars, of one helmet?",
+      "acceptedAnswers": {
+        "exactRational": "224/5",
+        "acceptedDecimals": [
+          "44.8",
+          "44.80"
+        ],
+        "displayAnswer": "44.8 (or 224/5)"
+      },
+      "explanation": "Increasing 32 dollars by $75\\%$ gives $32 \\times 1.75 = 56$ dollars. Applying a $20\\%$ discount leaves $80\\%$ of the retail price: $56 \\times 0.80 = 44.8$ dollars (or $\\frac{224}{5}$)."
+    },
+    {
+      "id": "M2-09",
+      "section": "math",
+      "domain": "Algebra",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The graph of the linear function $y = f(x)$ is shown in the $xy$-plane, passing through $(0, 3)$ and $(4, 1)$. If $g(x) = f(x) + 4$, what is the $x$-intercept of the graph of $y = g(x)$?",
+      "assets": [
+        {
+          "id": "M2-09-SVG1",
+          "kind": "svg",
+          "title": "Graph of Linear Function y = f(x)",
+          "altText": "Line y = f(x) graphed on a coordinate grid passing through (0, 3) and (4, 1).",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 340 260\" width=\"340\" height=\"260\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"340\" height=\"260\" fill=\"#FAFAFA\"/><g stroke=\"#E2E6EC\" stroke-width=\"1\"><line x1=\"30\" y1=\"25\" x2=\"30\" y2=\"235\"/><line x1=\"60\" y1=\"25\" x2=\"60\" y2=\"235\"/><line x1=\"120\" y1=\"25\" x2=\"120\" y2=\"235\"/><line x1=\"150\" y1=\"25\" x2=\"150\" y2=\"235\"/><line x1=\"180\" y1=\"25\" x2=\"180\" y2=\"235\"/><line x1=\"210\" y1=\"25\" x2=\"210\" y2=\"235\"/><line x1=\"240\" y1=\"25\" x2=\"240\" y2=\"235\"/><line x1=\"270\" y1=\"25\" x2=\"270\" y2=\"235\"/><line x1=\"300\" y1=\"25\" x2=\"300\" y2=\"235\"/><line x1=\"20\" y1=\"25\" x2=\"310\" y2=\"25\"/><line x1=\"20\" y1=\"55\" x2=\"310\" y2=\"55\"/><line x1=\"20\" y1=\"85\" x2=\"310\" y2=\"85\"/><line x1=\"20\" y1=\"115\" x2=\"310\" y2=\"115\"/><line x1=\"20\" y1=\"145\" x2=\"310\" y2=\"145\"/><line x1=\"20\" y1=\"205\" x2=\"310\" y2=\"205\"/><line x1=\"20\" y1=\"235\" x2=\"310\" y2=\"235\"/></g><line x1=\"20\" y1=\"175\" x2=\"315\" y2=\"175\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"90\" y1=\"240\" x2=\"90\" y2=\"20\" stroke=\"#1B2264\" stroke-width=\"2\"/><text x=\"318\" y=\"179\" font-family=\"Roboto, sans-serif\" font-size=\"13\" font-style=\"italic\" font-weight=\"700\" fill=\"#1B2264\">x</text><text x=\"86\" y=\"15\" font-family=\"Roboto, sans-serif\" font-size=\"13\" font-style=\"italic\" font-weight=\"700\" fill=\"#1B2264\">y</text><text x=\"146\" y=\"191\" font-family=\"Roboto, sans-serif\" font-size=\"11.5\" fill=\"#6F747C\">2</text><text x=\"206\" y=\"191\" font-family=\"Roboto, sans-serif\" font-size=\"11.5\" fill=\"#6F747C\">4</text><text x=\"266\" y=\"191\" font-family=\"Roboto, sans-serif\" font-size=\"11.5\" fill=\"#6F747C\">6</text><text x=\"74\" y=\"149\" font-family=\"Roboto, sans-serif\" font-size=\"11.5\" fill=\"#6F747C\">1</text><text x=\"74\" y=\"119\" font-family=\"Roboto, sans-serif\" font-size=\"11.5\" fill=\"#6F747C\">2</text><text x=\"74\" y=\"89\" font-family=\"Roboto, sans-serif\" font-size=\"11.5\" fill=\"#6F747C\">3</text><text x=\"74\" y=\"59\" font-family=\"Roboto, sans-serif\" font-size=\"11.5\" fill=\"#6F747C\">4</text><line x1=\"30\" y1=\"55\" x2=\"300\" y2=\"190\" stroke=\"#324DC7\" stroke-width=\"2.8\"/><circle cx=\"90\" cy=\"85\" r=\"4.5\" fill=\"#1B2264\"/><circle cx=\"210\" cy=\"145\" r=\"4.5\" fill=\"#1B2264\"/><text x=\"98\" y=\"75\" font-family=\"Roboto, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#1B2264\">(0, 3)</text><text x=\"216\" y=\"137\" font-family=\"Roboto, sans-serif\" font-size=\"12.5\" font-weight=\"700\" fill=\"#1B2264\">(4, 1)</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$(6, 0)$"
+        },
+        {
+          "id": "B",
+          "text": "$(7, 0)$"
+        },
+        {
+          "id": "C",
+          "text": "$(14, 0)$"
+        },
+        {
+          "id": "D",
+          "text": "$(0, 7)$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "The slope of $f$ is $m = \\frac{1 - 3}{4 - 0} = -\\frac{1}{2}$ and its $y$-intercept is $3$, so $f(x) = -\\frac{1}{2}x + 3$. Shifting up by $4$ gives $g(x) = -\\frac{1}{2}x + 7$. Setting $g(x) = 0$ yields $\\frac{1}{2}x = 7$, so $x = 14$, giving $(14, 0)$."
+    },
+    {
+      "id": "M2-10",
+      "section": "math",
+      "domain": "Algebra",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "If $3x - 2y = 19$ and $5x + 6y = 13$, what is the value of $x - y$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$3$"
+        },
+        {
+          "id": "B",
+          "text": "$7$"
+        },
+        {
+          "id": "C",
+          "text": "$9$"
+        },
+        {
+          "id": "D",
+          "text": "$11$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Multiply $3x - 2y = 19$ by $3$ to get $9x - 6y = 57$, then add $5x + 6y = 13$ to obtain $14x = 70$, so $x = 5$. Substituting $x = 5$ into $3(5) - 2y = 19$ gives $-2y = 4$, or $y = -2$. Therefore, $x - y = 5 - (-2) = 7$."
+    },
+    {
+      "id": "M2-11",
+      "section": "math",
+      "domain": "Advanced Math",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The quadratic function $f$ is defined by $f(x) = x^2 - 16x + 71$. For what value of $x$ does $f(x)$ reach its minimum value?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-16$"
+        },
+        {
+          "id": "B",
+          "text": "$-8$"
+        },
+        {
+          "id": "C",
+          "text": "$7$"
+        },
+        {
+          "id": "D",
+          "text": "$8$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Because the leading coefficient is positive ($1$), $f(x) = x^2 - 16x + 71$ reaches its minimum at the vertex $x$-coordinate $x = -\\frac{b}{2a} = -\\frac{-16}{2(1)} = 8$ (where the minimum value is $f(8) = 7$)."
+    },
+    {
+      "id": "M2-12",
+      "section": "math",
+      "domain": "Advanced Math",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "$$8x^2 - 14x - 15 = 0$$ What is one possible solution to the given equation?",
+      "acceptedAnswers": {
+        "exactRational": "5/2",
+        "acceptedDecimals": [
+          "2.5",
+          "-0.75"
+        ],
+        "displayAnswer": "5/2 (or 2.5), or -3/4 (or -0.75)",
+        "alternativeRationals": [
+          "-3/4"
+        ]
+      },
+      "explanation": "Factoring the quadratic yields $(2x - 5)(4x + 3) = 0$. Setting each factor to zero gives $x = \\frac{5}{2}$ (or $2.5$) and $x = -\\frac{3}{4}$ (or $-0.75$)."
+    },
+    {
+      "id": "M2-13",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The frequency table summarizes the heights, in centimeters, of $20$ greenhouse seedlings. What is the positive difference between the mean height and the median height of the $20$ seedlings?",
+      "assets": [
+        {
+          "id": "M2-13-T1",
+          "kind": "table",
+          "title": "Heights of 20 Greenhouse Seedlings",
+          "altText": "Frequency table showing heights 12, 15, 18, 21, and 24 cm with counts 3, 6, 6, 3, and 2.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Seedling Height Distribution",
+            "headers": [
+              "Height (cm)",
+              "Number of Seedlings"
+            ],
+            "rows": [
+              [
+                "12",
+                "3"
+              ],
+              [
+                "15",
+                "6"
+              ],
+              [
+                "18",
+                "6"
+              ],
+              [
+                "21",
+                "3"
+              ],
+              [
+                "24",
+                "2"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$0.75$"
+        },
+        {
+          "id": "B",
+          "text": "$1.25$"
+        },
+        {
+          "id": "C",
+          "text": "$1.50$"
+        },
+        {
+          "id": "D",
+          "text": "$3.00$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Compute the mean: $\\frac{12(3) + 15(6) + 18(6) + 21(3) + 24(2)}{20} = \\frac{36 + 90 + 108 + 63 + 48}{20} = \\frac{345}{20} = 17.25$. With $20$ ordered measurements, positions $10$ and $11$ both equal $18$, so the median is $18$. Their positive difference is $18 - 17.25 = 0.75$."
+    },
+    {
+      "id": "M2-14",
+      "section": "math",
+      "domain": "Algebra",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "For what negative integer value of $n$ does $\\frac{1}{2}|3n + 7| = 10$?",
+      "acceptedAnswers": {
+        "exactRational": "-9",
+        "acceptedDecimals": [
+          "-9"
+        ],
+        "displayAnswer": "-9"
+      },
+      "explanation": "Multiplying both sides by $2$ gives $|3n + 7| = 20$. Either $3n + 7 = 20$ (giving non-integer $n = \\frac{13}{3}$) or $3n + 7 = -20$, which gives $3n = -27$ and $n = -9$."
+    },
+    {
+      "id": "M2-15",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In the circle with center $O$ shown, the radius is $18$ and the length of minor arc $AB$ is $5\\pi$. What is the measure, in degrees, of central angle $AOB$?",
+      "assets": [
+        {
+          "id": "M2-15-SVG1",
+          "kind": "svg",
+          "title": "Circle Center O with Minor Arc AB",
+          "altText": "Circle centered at O with radius OA = 18 and highlighted minor arc AB of length 5 pi.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 320 250\" width=\"320\" height=\"250\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"320\" height=\"250\" fill=\"#FAFAFA\"/><circle cx=\"160\" cy=\"125\" r=\"80\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"2\"/><path d=\"M 160 125 L 240 125 A 80 80 0 0 0 211.4 63.7 Z\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><path d=\"M 240 125 A 80 80 0 0 0 211.4 63.7\" fill=\"none\" stroke=\"#324DC7\" stroke-width=\"4.5\"/><circle cx=\"160\" cy=\"125\" r=\"4\" fill=\"#1B2264\"/><text x=\"142\" y=\"130\" font-family=\"Roboto, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1B2264\">O</text><text x=\"247\" y=\"130\" font-family=\"Roboto, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1B2264\">A</text><text x=\"217\" y=\"57\" font-family=\"Roboto, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1B2264\">B</text><text x=\"193\" y=\"143\" font-family=\"Roboto, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#202124\">18</text><text x=\"236\" y=\"88\" font-family=\"Roboto, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#324DC7\">5π</text><text x=\"308\" y=\"236\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12.5\" font-style=\"italic\" fill=\"#6F747C\">Note: Figure not drawn to scale.</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$25^\\circ$"
+        },
+        {
+          "id": "B",
+          "text": "$40^\\circ$"
+        },
+        {
+          "id": "C",
+          "text": "$50^\\circ$"
+        },
+        {
+          "id": "D",
+          "text": "$100^\\circ$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "The full circumference is $2\\pi(18) = 36\\pi$. Arc $AB$ represents $\\frac{5\\pi}{36\\pi} = \\frac{5}{36}$ of the full $360^\\circ$ circle, so $\\angle AOB = \\frac{5}{36} \\cdot 360^\\circ = 50^\\circ$."
+    },
+    {
+      "id": "M2-16",
+      "section": "math",
+      "domain": "Advanced Math",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "For positive real numbers $x$ and $y$, which expression is equivalent to $(x^{2/3} y^{-1/2})^6$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$x^4 y^3$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{x^{12}}{y^3}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{x^4}{y^{1/3}}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{x^4}{y^3}$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Applying the power-of-a-power rule $(a^m)^n = a^{mn}$ gives $x^{(2/3)\\cdot 6} y^{(-1/2)\\cdot 6} = x^4 y^{-3} = \\frac{x^4}{y^3}$."
+    },
+    {
+      "id": "M2-17",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A random survey of $400$ registered households in a coastal county found that $62\\%$ support constructing a municipal tidal barrier, with a margin of error of $4.5$ percentage points at the $95\\%$ confidence level. Which conclusion is best supported by this poll?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At least $95\\%$ of households in the county will vote in favor of the barrier."
+        },
+        {
+          "id": "B",
+          "text": "Exactly $4.5\\%$ of sampled households declined to share an opinion."
+        },
+        {
+          "id": "C",
+          "text": "It is plausible that between $57.5\\%$ and $66.5\\%$ of all registered households in the coastal county support the tidal barrier."
+        },
+        {
+          "id": "D",
+          "text": "Surveying $400$ additional residents will reduce support below $57.5\\%$."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Subtracting and adding the $4.5$-point margin of error to $62\\%$ gives a plausible population proportion interval from $57.5\\%$ to $66.5\\%$ for all registered households in the sampled county."
+    },
+    {
+      "id": "M2-18",
+      "section": "math",
+      "domain": "Algebra",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Line $\\ell$ in the $xy$-plane is defined by $4x - 5y = 20$. Line $m$ is perpendicular to line $\\ell$ and passes through the point $(8, -3)$. Which equation represents line $m$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$5x - 4y = 52$"
+        },
+        {
+          "id": "B",
+          "text": "$5x + 4y = 28$"
+        },
+        {
+          "id": "C",
+          "text": "$4x + 5y = 17$"
+        },
+        {
+          "id": "D",
+          "text": "$5x + 4y = 52$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Rewriting $4x - 5y = 20$ as $y = \\frac{4}{5}x - 4$ shows line $\\ell$ has slope $\\frac{4}{5}$, so perpendicular line $m$ has negative reciprocal slope $-\\frac{5}{4}$. Using $(8, -3)$: $y + 3 = -\\frac{5}{4}(x - 8)$, or $4y + 12 = -5x + 40$, which simplifies to $5x + 4y = 28$."
+    },
+    {
+      "id": "M2-19",
+      "section": "math",
+      "domain": "Advanced Math",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A quadratic function $f$ has zeros at $x = 2$ and $x = 10$, and its graph passes through the point $(4, -24)$. What is the minimum value of $f(x)$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-32$"
+        },
+        {
+          "id": "B",
+          "text": "$-24$"
+        },
+        {
+          "id": "C",
+          "text": "$-16$"
+        },
+        {
+          "id": "D",
+          "text": "$6$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Write $f(x) = a(x - 2)(x - 10)$. Substituting $(4, -24)$ gives $-24 = a(2)(-6) = -12a$, so $a = 2$. By symmetry, the vertex lies midway between $2$ and $10$ at $x = 6$, yielding minimum value $f(6) = 2(4)(-4) = -32$."
+    },
+    {
+      "id": "M2-20",
+      "section": "math",
+      "domain": "Algebra",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In the system of linear equations $$6x + 5y = 18$$ $$4x + py = 12$$ $p$ is a constant. If the system has infinitely many solutions, what is the value of $p$?",
+      "acceptedAnswers": {
+        "exactRational": "10/3",
+        "acceptedDecimals": [
+          "3.33",
+          "3.333"
+        ],
+        "displayAnswer": "10/3 (or 3.333)"
+      },
+      "explanation": "For infinitely many solutions, the two equations must be proportional. Dividing $6x + 5y = 18$ by $\\frac{3}{2}$ (multiplying by $\\frac{2}{3}$) produces $4x + \\frac{10}{3}y = 12$. Matching coefficients of $y$ gives $p = \\frac{10}{3}$ (approximately $3.333$)."
+    },
+    {
+      "id": "M2-21",
+      "section": "math",
+      "domain": "Advanced Math",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "After firing completes, the internal temperature $T(m)$, in degrees Celsius, of a ceramic kiln is modeled by $T(m) = 24 + 900(0.81)^{m/6}$ for $m \\ge 0$ minutes. Which equivalent expression reveals the decay factor applied every $3$ minutes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$T(m) = 24 + 900(0.405)^{m/3}$"
+        },
+        {
+          "id": "B",
+          "text": "$T(m) = 24 + 900(0.6561)^{m/3}$"
+        },
+        {
+          "id": "C",
+          "text": "$T(m) = 24 + 900(0.90)^{3m}$"
+        },
+        {
+          "id": "D",
+          "text": "$T(m) = 24 + 900(0.90)^{m/3}$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Because $0.81 = (0.90)^2$, rewriting the exponent gives $(0.81)^{m/6} = \\left((0.90)^2\\right)^{m/6} = (0.90)^{2m/6} = (0.90)^{m/3}$, showing a $0.90$ decay factor every $3$ minutes."
+    },
+    {
+      "id": "M2-22",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In right triangle $ABC$ shown, $\\angle ABC = 90^\\circ$, $AB = 9$, $BC = 12$, and $BD$ is the altitude drawn from $B$ perpendicular to hypotenuse $AC$. What is the length of $BD$?",
+      "assets": [
+        {
+          "id": "M2-22-SVG1",
+          "kind": "svg",
+          "title": "Right Triangle ABC with Altitude BD",
+          "altText": "Right triangle ABC with right angle at B, horizontal hypotenuse AC, leg AB = 9, leg BC = 12, and altitude BD perpendicular to AC.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 360 250\" width=\"360\" height=\"250\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"360\" height=\"250\" fill=\"#FAFAFA\"/><polygon points=\"55,190 141.4,74.8 295,190\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><line x1=\"141.4\" y1=\"74.8\" x2=\"141.4\" y2=\"190\" stroke=\"#324DC7\" stroke-width=\"2.2\" stroke-dasharray=\"5,4\"/><polyline points=\"141.4,175 156.4,175 156.4,190\" fill=\"none\" stroke=\"#324DC7\" stroke-width=\"2\"/><polyline points=\"133.0,86.0 144.2,94.4 152.6,83.2\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"2\"/><text x=\"39\" y=\"195\" font-family=\"Roboto, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1B2264\">A</text><text x=\"137\" y=\"63\" font-family=\"Roboto, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1B2264\">B</text><text x=\"303\" y=\"195\" font-family=\"Roboto, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1B2264\">C</text><text x=\"137\" y=\"210\" font-family=\"Roboto, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#324DC7\">D</text><text x=\"80\" y=\"124\" font-family=\"Roboto, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#202124\">9</text><text x=\"228\" y=\"124\" font-family=\"Roboto, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#202124\">12</text><text x=\"348\" y=\"236\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12.5\" font-style=\"italic\" fill=\"#6F747C\">Note: Figure not drawn to scale.</text></svg>"
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "36/5",
+        "acceptedDecimals": [
+          "7.2",
+          "7.20"
+        ],
+        "displayAnswer": "36/5 (or 7.2)"
+      },
+      "explanation": "By the Pythagorean theorem, $AC = \\sqrt{9^2 + 12^2} = \\sqrt{225} = 15$. Computing area two ways gives $\\frac{1}{2}(AB)(BC) = \\frac{1}{2}(AC)(BD)$, so $9 \\cdot 12 = 15 \\cdot BD$, yielding $BD = \\frac{108}{15} = \\frac{36}{5} = 7.2$."
+    }
+  ]
+}

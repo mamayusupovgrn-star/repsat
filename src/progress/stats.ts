@@ -1,0 +1,116 @@
+import { findQuestion } from "../data/questions";
+import type { DifficultyLevel, SectionType } from "../data/schemas/question-schema";
+import { gradeSingleQuestion } from "../engine/scoring-engine";
+import type { CompletedRunRecord } from "../storage/storage-schema";
+
+export type AccuracyTone = "low" | "mid" | "high";
+
+export function accuracyTone(pct: number): AccuracyTone {
+  if (pct < 60) return "low";
+  if (pct < 80) return "mid";
+  return "high";
+}
+
+const TONE_LABELS = { low: "Needs work", mid: "On track", high: "Strong" } as const;
+
+export function accuracyLabel(pct: number): (typeof TONE_LABELS)[AccuracyTone] {
+  return TONE_LABELS[accuracyTone(pct)];
+}
+
+/** Test-day seconds per question: 32 min / 27 and 35 min / 22 */
+export const TEST_DAY_PACE = { rw: 71, math: 95 } as const;
+
+export interface GradedAnswer {
+  questionId: string;
+  section: SectionType;
+  domain: string;
+  difficulty: DifficultyLevel;
+  correct: boolean;
+}
+
+export function gradeRun(run: CompletedRunRecord): GradedAnswer[] {
+  const graded: GradedAnswer[] = [];
+  for (const [questionId, answer] of Object.entries(run.submittedAnswers)) {
+    const question = findQuestion(questionId);
+    if (!question) continue;
+    graded.push({
+      questionId,
+      section: question.section,
+      domain: question.domain,
+      difficulty: question.difficulty,
+      correct: gradeSingleQuestion(question, answer).outcome === "correct",
+    });
+  }
+  return graded;
+}
+
+const percent = (correct: number, attempted: number) => Math.round((correct / attempted) * 100);
+
+export interface DomainStat {
+  section: SectionType;
+  domain: string;
+  attempted: number;
+  correct: number;
+  accuracy: number;
+}
+
+export function buildDomainStats(runs: CompletedRunRecord[]): DomainStat[] {
+  const byDomain = new Map<string, DomainStat>();
+  for (const answer of runs.flatMap(gradeRun)) {
+    const stat = byDomain.get(answer.domain) ?? {
+      section: answer.section,
+      domain: answer.domain,
+      attempted: 0,
+      correct: 0,
+      accuracy: 0,
+    };
+    stat.attempted += 1;
+    if (answer.correct) stat.correct += 1;
+    byDomain.set(answer.domain, stat);
+  }
+  return [...byDomain.values()]
+    .map((stat) => ({ ...stat, accuracy: percent(stat.correct, stat.attempted) }))
+    .sort((a, b) => a.accuracy - b.accuracy || b.attempted - a.attempted);
+}
+
+export type DifficultyStats = Record<DifficultyLevel, { attempted: number; correct: number; accuracy: number | null }>;
+
+export function buildDifficultyStats(runs: CompletedRunRecord[]): DifficultyStats {
+  const stats: DifficultyStats = {
+    easy: { attempted: 0, correct: 0, accuracy: null },
+    medium: { attempted: 0, correct: 0, accuracy: null },
+    hard: { attempted: 0, correct: 0, accuracy: null },
+  };
+  for (const answer of runs.flatMap(gradeRun)) {
+    stats[answer.difficulty].attempted += 1;
+    if (answer.correct) stats[answer.difficulty].correct += 1;
+  }
+  for (const level of Object.values(stats)) {
+    level.accuracy = level.attempted > 0 ? percent(level.correct, level.attempted) : null;
+  }
+  return stats;
+}
+
+export interface PracticeStats {
+  runs: number;
+  seconds: number;
+  accuracy: number | null;
+  pace: { rw: number | null; math: number | null };
+}
+
+export function buildPracticeStats(runs: CompletedRunRecord[]): PracticeStats {
+  const pace = (section: SectionType) => {
+    const own = runs.filter((run) => run.runType === section);
+    const questions = own.reduce((sum, run) => sum + run.totalQuestions, 0);
+    return questions > 0 ? Math.round(own.reduce((sum, run) => sum + run.elapsedSeconds, 0) / questions) : null;
+  };
+  const scored = runs.filter((run) => run.correctCount !== null);
+  const totalQuestions = scored.reduce((sum, run) => sum + run.totalQuestions, 0);
+  const totalCorrect = scored.reduce((sum, run) => sum + (run.correctCount ?? 0), 0);
+  return {
+    runs: runs.length,
+    seconds: runs.reduce((sum, run) => sum + run.elapsedSeconds, 0),
+    accuracy: totalQuestions > 0 ? percent(totalCorrect, totalQuestions) : null,
+    pace: { rw: pace("rw"), math: pace("math") },
+  };
+}

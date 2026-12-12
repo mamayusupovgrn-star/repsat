@@ -10,27 +10,27 @@
       "domain": "Algebra",
       "difficulty": "easy",
       "type": "mcq",
-      "prompt": "A line in the $xy$-plane passes through the points $(2, 5)$ and $(6, 17)$. Which ordered pair represents the $y$-intercept of this line?",
+      "prompt": "Line $r$ in the $xy$-plane passes through the points $(3, 1)$ and $(7, 13)$. Which ordered pair represents the $y$-intercept of line $r$?",
       "choices": [
         {
           "id": "A",
-          "text": "$(0, -3)$"
+          "text": "$(0, -11)$"
         },
         {
           "id": "B",
-          "text": "$(0, -1)$"
+          "text": "$(0, -8)$"
         },
         {
           "id": "C",
-          "text": "$(0, 1)$"
+          "text": "$(0, -3)$"
         },
         {
           "id": "D",
-          "text": "$(0, 3)$"
+          "text": "$(0, 8)$"
         }
       ],
       "correctAnswer": "B",
-      "explanation": "First compute the slope: $m = \\frac{17 - 5}{6 - 2} = \\frac{12}{4} = 3$. Substituting $(2, 5)$ into $y = 3x + b$ gives $5 = 3(2) + b$, so $b = -1$. Therefore, the $y$-intercept is $(0, -1)$."
+      "explanation": "Find the slope of line $r$: $m = \\frac{13 - 1}{7 - 3} = \\frac{12}{4} = 3$. Substituting $(3, 1)$ into $y = 3x + b$ gives $1 = 3(3) + b$, so $b = 1 - 9 = -8$. Thus, the $y$-intercept is $(0, -8)$."
     },
     {
       "id": "M1-02",
@@ -38,7 +38,7 @@
       "domain": "Algebra",
       "difficulty": "medium",
       "type": "grid-in",
-      "prompt": "In the equation $6k + 5 = 3$, what value of $k$ satisfies the equation?",
+      "prompt": "What value of $t$ satisfies the equation $9t + 11 = 8$?",
       "acceptedAnswers": {
         "exactRational": "-1/3",
         "acceptedDecimals": [
@@ -48,7 +48,7 @@
         ],
         "displayAnswer": "-1/3 (or -0.333)"
       },
-      "explanation": "Subtract $5$ from both sides of $6k + 5 = 3$ to get $6k = -2$. Dividing both sides by $6$ gives $k = -\\frac{2}{6} = -\\frac{1}{3}$ (or $-0.333$ / $-.3333$)."
+      "explanation": "Subtract $11$ from both sides of $9t + 11 = 8$ to get $9t = -3$. Dividing both sides by $9$ and simplifying yields $t = -\\frac{3}{9} = -\\frac{1}{3}$ (or $-0.333$ / $-.3333$)."
     },
     {
       "id": "M1-03",
@@ -56,27 +56,27 @@
       "domain": "Advanced Math",
       "difficulty": "medium",
       "type": "mcq",
-      "prompt": "The quadratic function $f(x) = 2(x - 3)^2 - 8$ models the vertical displacement of a spring. What are the solutions to $$f(x) = 0?$$",
+      "prompt": "What are the solutions to the equation $$3(x - 4)^2 - 27 = 0?$$",
       "choices": [
         {
           "id": "A",
-          "text": "$x = -5$ and $x = -1$"
+          "text": "$x = -7$ and $x = 1$"
         },
         {
           "id": "B",
-          "text": "$x = 1$ and $x = 5$"
+          "text": "$x = 1$ and $x = 7$"
         },
         {
           "id": "C",
-          "text": "$x = 2$ and $x = 4$"
+          "text": "$x = 4$ and $x = 9$"
         },
         {
           "id": "D",
-          "text": "$x = 3$ and $x = 8$"
+          "text": "$x = -1$ and $x = 7$"
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Set $2(x - 3)^2 - 8 = 0$. Add $8$ to both sides and divide by $2$ to obtain $(x - 3)^2 = 4$. Taking the square root gives $x - 3 = \\pm 2$, so $x = 1$ and $x = 5$."
+      "explanation": "Add $27$ to both sides to get $3(x - 4)^2 = 27$, then divide by $3$ to get $(x - 4)^2 = 9$. Taking the square root gives $x - 4 = 3$ or $x - 4 = -3$, so $x = 7$ or $x = 1$."
     },
     {
       "id": "M1-04",
@@ -84,65 +84,50 @@
       "domain": "Problem-Solving and Data Analysis",
       "difficulty": "medium",
       "type": "mcq",
+      "prompt": "Based on the table, if one visitor who entered the museum in the afternoon is selected at random, what is the probability that this visitor attended the planetarium show?",
       "assets": [
         {
-          "id": "m1-04-table",
+          "id": "M1-04-T1",
           "kind": "table",
-          "title": "Bicycle Rentals by Station",
-          "altText": "Table of weekday and weekend bicycle rentals across North Pier, Oak Plaza, and River Market stations totaling 1,000 rides.",
+          "title": "Saturday Museum Visitor Attendance by Entry Time",
+          "altText": "Two-way table of 160 Saturday museum visitors classified by morning or afternoon entry and whether they attended the planetarium show.",
           "zoomable": false,
           "tableData": {
-            "caption": "Quarterly Bicycle Rentals by Station",
+            "caption": "Saturday Museum Visitors by Entry Period and Planetarium Attendance",
             "headers": [
-              "Station",
-              "Weekday Rides",
-              "Weekend Rides",
+              "Entry Period",
+              "Attended Planetarium",
+              "Did Not Attend",
               "Total"
             ],
             "rows": [
-              [
-                "North Pier",
-                "140",
-                "210",
-                "350"
-              ],
-              [
-                "Oak Plaza",
-                "180",
-                "120",
-                "300"
-              ],
-              [
-                "River Market",
-                "130",
-                "220",
-                "350"
-              ]
+              ["Morning", "35", "25", "60"],
+              ["Afternoon", "64", "36", "100"],
+              ["Total", "99", "61", "160"]
             ]
           }
         }
       ],
-      "prompt": "Based on the table, if one ride from Oak Plaza is selected at random, what fraction of Oak Plaza rides occurred on a weekend?",
       "choices": [
         {
           "id": "A",
-          "text": "$\\frac{3}{25}$"
-        },
-        {
-          "id": "B",
           "text": "$\\frac{2}{5}$"
         },
         {
+          "id": "B",
+          "text": "$\\frac{64}{99}$"
+        },
+        {
           "id": "C",
-          "text": "$\\frac{12}{55}$"
+          "text": "$\\frac{16}{25}$"
         },
         {
           "id": "D",
-          "text": "$\\frac{3}{5}$"
+          "text": "$\\frac{7}{12}$"
         }
       ],
-      "correctAnswer": "B",
-      "explanation": "Oak Plaza recorded $300$ total rides, of which $120$ occurred on a weekend. Therefore, the conditional fraction is $\\frac{120}{300} = \\frac{2}{5}$."
+      "correctAnswer": "C",
+      "explanation": "Restricting to visitors who entered in the afternoon gives a denominator of $100$. Of those $100$ afternoon visitors, $64$ attended the planetarium show, so the conditional probability is $\\frac{64}{100} = \\frac{16}{25}$."
     },
     {
       "id": "M1-05",
@@ -150,37 +135,37 @@
       "domain": "Geometry and Trigonometry",
       "difficulty": "hard",
       "type": "mcq",
+      "prompt": "In right triangle $ABC$ shown, $\\angle C = 90^\\circ$, $AC = 30$, and $BC = 16$. What is the value of $\\sin A + \\cos B$?",
       "assets": [
         {
-          "id": "m1-05-triangle",
+          "id": "M1-05-SVG1",
           "kind": "svg",
           "title": "Right Triangle ABC",
-          "altText": "Right triangle ABC with right angle at C, horizontal base AC of length 12, and vertical side BC of length 5.",
+          "altText": "Right triangle ABC with right angle at C (bottom-left), vertical side AC labeled 30, horizontal side BC labeled 16, and hypotenuse AB.",
           "zoomable": true,
-          "svgMarkup": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 210\" width=\"300\" height=\"196\" role=\"presentation\"><polygon points=\"50,165 250,165 250,55\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><polyline points=\"234,165 234,149 250,149\" fill=\"none\" stroke=\"#324DC7\" stroke-width=\"2\"/><text x=\"36\" y=\"174\" font-family=\"Public Sans Variable, sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#1B2264\">A</text><text x=\"256\" y=\"56\" font-family=\"Public Sans Variable, sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#1B2264\">B</text><text x=\"256\" y=\"174\" font-family=\"Public Sans Variable, sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#1B2264\">C</text><text x=\"150\" y=\"188\" text-anchor=\"middle\" font-family=\"Public Sans Variable, sans-serif\" font-size=\"15\" font-weight=\"500\" fill=\"#202124\">12</text><text x=\"266\" y=\"114\" font-family=\"Public Sans Variable, sans-serif\" font-size=\"15\" font-weight=\"500\" fill=\"#202124\">5</text></svg>"
+          "svgMarkup": "<svg viewBox=\"0 0 360 250\" width=\"360\" height=\"250\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"360\" height=\"250\" fill=\"#FAFAFA\"/><polygon points=\"70,35 70,195 280,195\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><polyline points=\"70,175 90,175 90,195\" fill=\"none\" stroke=\"#324DC7\" stroke-width=\"2\"/><text x=\"54\" y=\"32\" font-family=\"Roboto, sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#1B2264\">A</text><text x=\"288\" y=\"202\" font-family=\"Roboto, sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#1B2264\">B</text><text x=\"50\" y=\"205\" font-family=\"Roboto, sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#1B2264\">C</text><text x=\"32\" y=\"120\" font-family=\"Roboto, sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#202124\">30</text><text x=\"166\" y=\"222\" font-family=\"Roboto, sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#202124\">16</text><text x=\"195\" y=\"238\" font-family=\"Roboto, sans-serif\" font-size=\"13\" font-style=\"italic\" fill=\"#6F747C\">Note: Figure not drawn to scale.</text></svg>"
         }
       ],
-      "prompt": "In right triangle $ABC$ shown, $\\angle C = 90^\\circ$, $AC = 12$, and $BC = 5$. What is the value of $\\sin A$?",
       "choices": [
         {
           "id": "A",
-          "text": "$\\frac{5}{13}$"
+          "text": "$\\frac{16}{17}$"
         },
         {
           "id": "B",
-          "text": "$\\frac{12}{13}$"
+          "text": "$\\frac{15}{17}$"
         },
         {
           "id": "C",
-          "text": "$\\frac{5}{12}$"
+          "text": "$\\frac{23}{17}$"
         },
         {
           "id": "D",
-          "text": "$\\frac{12}{5}$"
+          "text": "$\\frac{30}{17}$"
         }
       ],
       "correctAnswer": "A",
-      "explanation": "By the Pythagorean theorem, hypotenuse $AB = \\sqrt{12^2 + 5^2} = \\sqrt{144 + 25} = \\sqrt{169} = 13$. Because $\\sin A$ equals the ratio of the side opposite $\\angle A$ ($BC = 5$) to the hypotenuse ($AB = 13$), $\\sin A = \\frac{5}{13}$."
+      "explanation": "By the Pythagorean theorem, $AB = \\sqrt{30^2 + 16^2} = \\sqrt{900 + 256} = \\sqrt{1156} = 34$. Relative to angle $A$, the opposite side is $BC = 16$, so $\\sin A = \\frac{16}{34} = \\frac{8}{17}$. Because $A$ and $B$ are complementary acute angles, $\\cos B = \\sin A = \\frac{8}{17}$. Therefore, $\\sin A + \\cos B = \\frac{8}{17} + \\frac{8}{17} = \\frac{16}{17}$."
     },
     {
       "id": "M1-06",
@@ -188,15 +173,15 @@
       "domain": "Advanced Math",
       "difficulty": "hard",
       "type": "grid-in",
-      "prompt": "If $\\frac{2}{p} + \\frac{3}{p} = 2$, where $p \\neq 0$, what is the value of $p$?",
+      "prompt": "If $\\frac{5}{y - 1} + \\frac{3}{y - 1} = \\frac{16}{5}$, where $y \\neq 1$, what is the value of $y$?",
       "acceptedAnswers": {
-        "exactRational": "5/2",
+        "exactRational": "7/2",
         "acceptedDecimals": [
-          "2.5"
+          "3.5"
         ],
-        "displayAnswer": "5/2 (or 2.5)"
+        "displayAnswer": "7/2 (or 3.5)"
       },
-      "explanation": "Combine the fractions on the left side: $\\frac{2 + 3}{p} = \\frac{5}{p} = 2$. Multiplying both sides by $p$ gives $5 = 2p$, so $p = \\frac{5}{2}$ (or $2.5$)."
+      "explanation": "Combine the fractions on the left side: $\\frac{8}{y - 1} = \\frac{16}{5}$. Cross-multiplying gives $16(y - 1) = 40$, so $y - 1 = \\frac{40}{16} = \\frac{5}{2}$. Adding $1$ gives $y = \\frac{5}{2} + \\frac{2}{2} = \\frac{7}{2}$ (or $3.5$)."
     },
     {
       "id": "M1-07",
@@ -204,27 +189,27 @@
       "domain": "Algebra",
       "difficulty": "easy",
       "type": "mcq",
-      "prompt": "A community print shop charges a flat setup fee of $18$ dollars plus $0.45$ dollars for each poster printed. If a customer’s total bill before tax was $54$ dollars, how many posters did the customer have printed?",
+      "prompt": "A pottery workshop charges a flat glaze fee of $24$ dollars plus $11$ dollars per hour of kiln time. Which equation models the total cost $C$, in dollars, for $h$ hours of kiln time?",
       "choices": [
         {
           "id": "A",
-          "text": "$40$"
+          "text": "$C = 24h + 11$"
         },
         {
           "id": "B",
-          "text": "$60$"
+          "text": "$C = 35h$"
         },
         {
           "id": "C",
-          "text": "$80$"
+          "text": "$C = 11h - 24$"
         },
         {
           "id": "D",
-          "text": "$120$"
+          "text": "$C = 11h + 24$"
         }
       ],
-      "correctAnswer": "C",
-      "explanation": "Let $p$ be the number of posters printed. The total cost before tax gives $18 + 0.45p = 54$, so $0.45p = 36$. Dividing both sides by $0.45$ yields $p = \\frac{36}{0.45} = 80$."
+      "correctAnswer": "D",
+      "explanation": "The variable rate is $11$ dollars per hour ($11h$), and the one-time glaze fee is $24$ dollars. Adding them gives $C = 11h + 24$."
     },
     {
       "id": "M1-08",
@@ -232,13 +217,15 @@
       "domain": "Algebra",
       "difficulty": "easy",
       "type": "grid-in",
-      "prompt": "If $5x - 14 = 3x + 22$, what is the value of $x$?",
+      "prompt": "If $7x - 19 = 4x + 23$, what is the value of $x$?",
       "acceptedAnswers": {
-        "exactRational": "18",
-        "acceptedDecimals": [],
-        "displayAnswer": "18"
+        "exactRational": "14",
+        "acceptedDecimals": [
+          "14"
+        ],
+        "displayAnswer": "14"
       },
-      "explanation": "Subtract $3x$ from both sides to get $2x - 14 = 22$, then add $14$ to both sides to get $2x = 36$. Dividing by $2$ yields $x = 18$."
+      "explanation": "Subtract $4x$ from both sides to get $3x - 19 = 23$, then add $19$ to get $3x = 42$. Dividing by $3$ yields $x = 14$."
     },
     {
       "id": "M1-09",
@@ -246,27 +233,27 @@
       "domain": "Algebra",
       "difficulty": "easy",
       "type": "mcq",
-      "prompt": "The function $f$ is defined by $f(x) = -\\frac{3}{4}x + 9$. In the $xy$-plane, what is the $x$-coordinate of the $x$-intercept of the graph of $y = f(x)$?",
+      "prompt": "The linear function $g$ is defined by $g(x) = -\\frac{2}{5}x + 17$. What is the value of $g(20)$?",
       "choices": [
         {
           "id": "A",
-          "text": "$-12$"
-        },
-        {
-          "id": "B",
-          "text": "$-\\frac{27}{4}$"
-        },
-        {
-          "id": "C",
           "text": "$9$"
         },
         {
+          "id": "B",
+          "text": "$13$"
+        },
+        {
+          "id": "C",
+          "text": "$25$"
+        },
+        {
           "id": "D",
-          "text": "$12$"
+          "text": "$-23$"
         }
       ],
-      "correctAnswer": "D",
-      "explanation": "At the $x$-intercept, $f(x) = 0$. Setting $-\\frac{3}{4}x + 9 = 0$ gives $\\frac{3}{4}x = 9$, and multiplying both sides by $\\frac{4}{3}$ gives $x = 12$."
+      "correctAnswer": "A",
+      "explanation": "Substitute $x = 20$ into $g(x)$: $g(20) = -\\frac{2}{5}(20) + 17 = -8 + 17 = 9$."
     },
     {
       "id": "M1-10",
@@ -274,11 +261,11 @@
       "domain": "Algebra",
       "difficulty": "medium",
       "type": "mcq",
-      "prompt": "If $3x + 2y = 22$ and $x - 2y = 2$, what is the value of $x + y$?",
+      "prompt": "If $5x - 3y = 31$ and $x + 9y = 17$, what is the value of $x + y$?",
       "choices": [
         {
           "id": "A",
-          "text": "$8$"
+          "text": "$4$"
         },
         {
           "id": "B",
@@ -286,15 +273,15 @@
         },
         {
           "id": "C",
-          "text": "$4$"
+          "text": "$8$"
         },
         {
           "id": "D",
-          "text": "$2$"
+          "text": "$12$"
         }
       ],
-      "correctAnswer": "A",
-      "explanation": "Adding the two equations eliminates $y$: $(3x + 2y) + (x - 2y) = 22 + 2$, which simplifies to $4x = 24$, so $x = 6$. Substituting $x = 6$ into $x - 2y = 2$ gives $6 - 2y = 2$, so $y = 2$ and $x + y = 8$."
+      "correctAnswer": "C",
+      "explanation": "Adding the two equations directly cancels the unequal coefficients cleanly: $(5x + x) + (-3y + 9y) = 31 + 17$, which simplifies to $6x + 6y = 48$. Dividing every term by $6$ yields $x + y = 8$."
     },
     {
       "id": "M1-11",
@@ -302,27 +289,27 @@
       "domain": "Algebra",
       "difficulty": "medium",
       "type": "mcq",
-      "prompt": "Line $p$ in the $xy$-plane is defined by $4x - 5y = 20$. Line $q$ is perpendicular to line $p$ and passes through the point $(0, 6)$. Which equation defines line $q$?",
+      "prompt": "Line $p$ in the $xy$-plane is defined by $3x + 6y = 24$. Line $q$ is perpendicular to line $p$ and passes through $(1, -5)$. What is the $y$-intercept of line $q$?",
       "choices": [
         {
           "id": "A",
-          "text": "$y = \\frac{4}{5}x + 6$"
+          "text": "$(0, -\\frac{9}{2})$"
         },
         {
           "id": "B",
-          "text": "$y = \\frac{5}{4}x + 6$"
+          "text": "$(0, -3)$"
         },
         {
           "id": "C",
-          "text": "$y = -\\frac{5}{4}x + 6$"
+          "text": "$(0, -5)$"
         },
         {
           "id": "D",
-          "text": "$y = -\\frac{4}{5}x + 6$"
+          "text": "$(0, -7)$"
         }
       ],
-      "correctAnswer": "C",
-      "explanation": "Rewriting $4x - 5y = 20$ in slope-intercept form gives $y = \\frac{4}{5}x - 4$, so line $p$ has slope $\\frac{4}{5}$. A perpendicular line has negative reciprocal slope $-\\frac{5}{4}$, and passing through $(0, 6)$ gives y-intercept $6$, so $y = -\\frac{5}{4}x + 6$."
+      "correctAnswer": "D",
+      "explanation": "Rewrite line $p$ as $6y = -3x + 24$, or $y = -\\frac{1}{2}x + 4$, so its slope is $-\\frac{1}{2}$. A perpendicular line has negative reciprocal slope $2$. Substituting $(1, -5)$ into $y = 2x + b$ gives $-5 = 2(1) + b$, so $b = -7$ and the $y$-intercept is $(0, -7)$."
     },
     {
       "id": "M1-12",
@@ -330,27 +317,27 @@
       "domain": "Algebra",
       "difficulty": "hard",
       "type": "mcq",
-      "prompt": "In the system of linear equations $6x - 9y = 15$ and $ax + 6y = b$, where $a$ and $b$ are constants, the system has infinitely many solutions. What is the value of $a + b$?",
+      "prompt": "In the system of equations $kx - 12y = 20$ and $15x - 18y = 30$, $k$ is a constant. If the system has infinitely many solutions, what is the value of $k$?",
       "choices": [
         {
           "id": "A",
-          "text": "$14$"
+          "text": "$8$"
         },
         {
           "id": "B",
-          "text": "$6$"
+          "text": "$10$"
         },
         {
           "id": "C",
-          "text": "$-6$"
+          "text": "$12$"
         },
         {
           "id": "D",
-          "text": "$-14$"
+          "text": "$18$"
         }
       ],
-      "correctAnswer": "D",
-      "explanation": "For infinitely many solutions, the two equations must be scalar multiples. Dividing $6x - 9y = 15$ by $-\\frac{3}{2}$ turns $-9y$ into $+6y$: $\\frac{6}{-3/2}x + 6y = \\frac{15}{-3/2}$, or $-4x + 6y = -10$. Thus $a = -4$, $b = -10$, and $a + b = -14$."
+      "correctAnswer": "B",
+      "explanation": "A linear system has infinitely many solutions when both equations represent the same line. Multiply the second equation by $\\frac{2}{3}$ so its $y$-term and constant match the first: $10x - 12y = 20$. Comparing $kx - 12y = 20$ gives $k = 10$."
     },
     {
       "id": "M1-13",
@@ -358,27 +345,27 @@
       "domain": "Advanced Math",
       "difficulty": "easy",
       "type": "mcq",
-      "prompt": "Which expression is equivalent to $(3x^2 - 2x + 5) - (x^2 - 7x + 1)$?",
+      "prompt": "Which expression is equivalent to $(4x^2 + 3x - 7) - (2x^2 - 5x + 4)$?",
       "choices": [
         {
           "id": "A",
-          "text": "$2x^2 + 5x + 4$"
+          "text": "$2x^2 + 8x - 11$"
         },
         {
           "id": "B",
-          "text": "$2x^2 - 9x + 6$"
+          "text": "$2x^2 - 2x - 11$"
         },
         {
           "id": "C",
-          "text": "$2x^2 - 9x + 4$"
+          "text": "$2x^2 + 8x - 3$"
         },
         {
           "id": "D",
-          "text": "$4x^2 + 5x + 4$"
+          "text": "$6x^2 - 2x - 3$"
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Distribute the negative sign across the second polynomial to get $3x^2 - 2x + 5 - x^2 + 7x - 1$. Combining like terms yields $(3 - 1)x^2 + (-2 + 7)x + (5 - 1) = 2x^2 + 5x + 4$."
+      "explanation": "Distribute the negative sign across the second polynomial: $4x^2 + 3x - 7 - 2x^2 + 5x - 4$. Combining like terms gives $(4x^2 - 2x^2) + (3x + 5x) + (-7 - 4) = 2x^2 + 8x - 11$."
     },
     {
       "id": "M1-14",
@@ -386,27 +373,37 @@
       "domain": "Advanced Math",
       "difficulty": "medium",
       "type": "mcq",
-      "prompt": "A quadratic function is defined by $g(x) = x^2 - 10x + 29$. What is the minimum value of $g(x)$?",
+      "prompt": "The graph of the quadratic function $y = f(x)$ in the $xy$-plane passes through $(0, 0)$ and $(4, 0)$ with vertex at $(2, -4)$, as shown. What is the value of $f(5)$?",
+      "assets": [
+        {
+          "id": "M1-14-SVG1",
+          "kind": "svg",
+          "title": "Parabola y = f(x) in the xy-Plane",
+          "altText": "Coordinate plane showing a parabola opening upward through x-intercepts (0, 0) and (4, 0) with vertex marked at (2, -4).",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 360 250\" width=\"360\" height=\"250\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"360\" height=\"250\" fill=\"#FAFAFA\"/><g stroke=\"#C8CCD2\" stroke-width=\"1\"><line x1=\"40\" y1=\"50\" x2=\"320\" y2=\"50\"/><line x1=\"40\" y1=\"130\" x2=\"320\" y2=\"130\"/><line x1=\"40\" y1=\"170\" x2=\"320\" y2=\"170\"/><line x1=\"40\" y1=\"210\" x2=\"320\" y2=\"210\"/><line x1=\"140\" y1=\"30\" x2=\"140\" y2=\"230\"/><line x1=\"180\" y1=\"30\" x2=\"180\" y2=\"230\"/><line x1=\"220\" y1=\"30\" x2=\"220\" y2=\"230\"/><line x1=\"260\" y1=\"30\" x2=\"260\" y2=\"230\"/></g><line x1=\"40\" y1=\"90\" x2=\"320\" y2=\"90\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"100\" y1=\"25\" x2=\"100\" y2=\"235\" stroke=\"#1B2264\" stroke-width=\"2\"/><path d=\"M 76,32 Q 180,308 284,32\" fill=\"none\" stroke=\"#324DC7\" stroke-width=\"2.75\"/><circle cx=\"100\" cy=\"90\" r=\"4.5\" fill=\"#1B2264\"/><circle cx=\"180\" cy=\"170\" r=\"4.5\" fill=\"#1B2264\"/><circle cx=\"260\" cy=\"90\" r=\"4.5\" fill=\"#1B2264\"/><text x=\"325\" y=\"94\" font-family=\"Roboto, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#1B2264\">x</text><text x=\"96\" y=\"20\" font-family=\"Roboto, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#1B2264\">y</text><text x=\"186\" y=\"186\" font-family=\"Roboto, sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#202124\">(2, -4)</text><text x=\"266\" y=\"108\" font-family=\"Roboto, sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#202124\">(4, 0)</text></svg>"
+        }
+      ],
       "choices": [
         {
           "id": "A",
-          "text": "$-5$"
+          "text": "$-3$"
         },
         {
           "id": "B",
-          "text": "$2$"
+          "text": "$1$"
         },
         {
           "id": "C",
-          "text": "$4$"
+          "text": "$3$"
         },
         {
           "id": "D",
           "text": "$5$"
         }
       ],
-      "correctAnswer": "C",
-      "explanation": "Completing the square rewrites $g(x) = (x^2 - 10x + 25) + 29 - 25 = (x - 5)^2 + 4$. Since $(x - 5)^2 \\ge 0$ for all real $x$, the minimum value of $g(x)$ is $4$ (at $x = 5$)."
+      "correctAnswer": "D",
+      "explanation": "Write vertex form $f(x) = a(x - 2)^2 - 4$. Substituting $(0, 0)$ gives $0 = a(-2)^2 - 4$, so $4a = 4$ and $a = 1$. Evaluating $f(x) = (x - 2)^2 - 4$ at $x = 5$ gives $f(5) = (5 - 2)^2 - 4 = 9 - 4 = 5$."
     },
     {
       "id": "M1-15",
@@ -414,27 +411,27 @@
       "domain": "Advanced Math",
       "difficulty": "medium",
       "type": "mcq",
-      "prompt": "A wetland restoration team monitors a marsh plant population modeled by $P(t) = 320(1.06)^{t/4}$, where $t$ represents the number of years since 2020. Which statement is the best interpretation of $1.06$ in this model?",
+      "prompt": "A wildlife ecologist models a desert tortoise population $t$ years after 2020 with $P(t) = 420(1.06)^{\\frac{t}{4}}$. Which statement is the best interpretation of $1.06$ in this model?",
       "choices": [
         {
           "id": "A",
-          "text": "The plant population grows by $6\\%$ each year after 2020."
+          "text": "The population increases by $6$ tortoises every $4$ years."
         },
         {
           "id": "B",
-          "text": "The plant population grows by $6\\%$ every $4$ years after 2020."
+          "text": "The initial population in 2020 was $1.06$ times $420$."
         },
         {
           "id": "C",
-          "text": "The initial plant population in 2020 was $106$ plants."
+          "text": "Every $4$ years, the modeled population increases by $6\\%$."
         },
         {
           "id": "D",
-          "text": "The plant population multiplies by $4$ every $6$ years after 2020."
+          "text": "Every $1$ year, the modeled population increases by $6\\%$."
         }
       ],
-      "correctAnswer": "B",
-      "explanation": "The base $1.06 = 1 + 0.06$ applies once every time the exponent $\\frac{t}{4}$ increases by $1$, which happens whenever $t$ increases by $4$ years. Therefore, the population grows by $6\\%$ every $4$ years."
+      "correctAnswer": "C",
+      "explanation": "The exponent $\\frac{t}{4}$ increases by $1$ every $4$ years, multiplying $P(t)$ by $1.06 = 1 + 0.06$. That represents a $6\\%$ multiplicative increase every $4$ years."
     },
     {
       "id": "M1-16",
@@ -442,18 +439,19 @@
       "domain": "Advanced Math",
       "difficulty": "medium",
       "type": "grid-in",
-      "prompt": "What is one possible solution to the equation $(2x - 7)(x - 3) = 0$?",
+      "prompt": "$$2x^2 - 11x + 12 = 0$$ What is one possible solution to the given equation?",
       "acceptedAnswers": {
-        "exactRational": "7/2",
-        "alternativeRationals": [
-          "3"
-        ],
+        "exactRational": "4",
         "acceptedDecimals": [
-          "3.5"
+          "1.5",
+          "4"
         ],
-        "displayAnswer": "7/2 (or 3.5) or 3"
+        "displayAnswer": "4 or 3/2 (1.5)",
+        "alternativeRationals": [
+          "3/2"
+        ]
       },
-      "explanation": "By the zero product property, either $2x - 7 = 0$ or $x - 3 = 0$. Solving gives $x = \\frac{7}{2}$ (or $3.5$) or $x = 3$; either positive value satisfies the equation."
+      "explanation": "Factor the quadratic: $(2x - 3)(x - 4) = 0$. Setting each factor equal to $0$ yields $x = \\frac{3}{2}$ ($1.5$) or $x = 4$. Either solution is accepted."
     },
     {
       "id": "M1-17",
@@ -461,15 +459,15 @@
       "domain": "Advanced Math",
       "difficulty": "medium",
       "type": "mcq",
-      "prompt": "What value of $x$ satisfies the equation $\\sqrt{2x + 11} = x - 2$?",
+      "prompt": "What value of $x$ satisfies the equation $\\sqrt{6x + 19} = x + 2$?",
       "choices": [
         {
           "id": "A",
-          "text": "$-1$"
+          "text": "$-3$"
         },
         {
           "id": "B",
-          "text": "$3$"
+          "text": "$-3$ and $5$"
         },
         {
           "id": "C",
@@ -480,8 +478,8 @@
           "text": "$7$"
         }
       ],
-      "correctAnswer": "D",
-      "explanation": "Squaring both sides yields $2x + 11 = (x - 2)^2 = x^2 - 4x + 4$, so $x^2 - 6x - 7 = 0$, or $(x - 7)(x + 1) = 0$. Checking both roots shows $x = -1$ gives $\\sqrt{9} = -3$ (extraneous), whereas $x = 7$ satisfies $\\sqrt{25} = 5$."
+      "correctAnswer": "C",
+      "explanation": "Square both sides to obtain $6x + 19 = (x + 2)^2 = x^2 + 4x + 4$, which simplifies to $x^2 - 2x - 15 = (x - 5)(x + 3) = 0$. Checking both candidates shows $x = -3$ gives $\\sqrt{1} = -1$ (false), whereas $x = 5$ gives $\\sqrt{49} = 7$ (true). Thus, $x = 5$ is the sole valid solution."
     },
     {
       "id": "M1-18",
@@ -489,27 +487,27 @@
       "domain": "Problem-Solving and Data Analysis",
       "difficulty": "easy",
       "type": "mcq",
-      "prompt": "During an autumn book drive, volunteers collected $140$ hardcover books in September. In October, the volunteers collected $15\\%$ more hardcover books than in September. How many hardcover books did they collect in October?",
+      "prompt": "A bookstore raises the wholesale price of a hardcover atlas by $40\\%$ to set its shelf price, and then offers a $25\\%$ seasonal discount off the shelf price. The discounted shelf price is what percent of the original wholesale price?",
       "choices": [
         {
           "id": "A",
-          "text": "$154$"
+          "text": "$115\\%$"
         },
         {
           "id": "B",
-          "text": "$155$"
+          "text": "$105\\%$"
         },
         {
           "id": "C",
-          "text": "$161$"
+          "text": "$100\\%$"
         },
         {
           "id": "D",
-          "text": "$165$"
+          "text": "$95\\%$"
         }
       ],
-      "correctAnswer": "C",
-      "explanation": "An increase of $15\\%$ over $140$ books adds $0.15 \\times 140 = 21$ books. Thus, the October total is $140 + 21 = 161$ books."
+      "correctAnswer": "B",
+      "explanation": "Let the original wholesale price be $P$. A $40\\%$ markup gives a shelf price of $1.40P$, and a $25\\%$ discount multiplies that by $0.75$: $1.40 \\times 0.75P = 1.05P$, which is $105\\%$ of the wholesale price."
     },
     {
       "id": "M1-19",
@@ -517,69 +515,50 @@
       "domain": "Problem-Solving and Data Analysis",
       "difficulty": "easy",
       "type": "mcq",
+      "prompt": "The frequency table summarizes the scores earned by $25$ students on a $10$-point lab quiz. What is the median quiz score?",
       "assets": [
         {
-          "id": "m1-19-table",
+          "id": "M1-19-T1",
           "kind": "table",
-          "title": "Park Trail Visits by Time of Day and Mode",
-          "altText": "Two-way table categorizing 200 park trail visits by morning or afternoon across bicycle, running, and walking modes.",
+          "title": "Lab Quiz Scores for 25 Students",
+          "altText": "Frequency table listing lab quiz scores 6 through 10 with frequencies 2, 4, 8, 7, and 4 totaling 25 students.",
           "zoomable": false,
           "tableData": {
-            "caption": "Recorded Park Trail Visits (200 Total)",
+            "caption": "Distribution of 10-Point Lab Quiz Scores (n = 25)",
             "headers": [
-              "Time of Day",
-              "Bicycle",
-              "Running",
-              "Walking",
-              "Total"
+              "Quiz Score",
+              "Number of Students"
             ],
             "rows": [
-              [
-                "Morning",
-                "44",
-                "32",
-                "24",
-                "100"
-              ],
-              [
-                "Afternoon",
-                "36",
-                "18",
-                "46",
-                "100"
-              ],
-              [
-                "Total",
-                "80",
-                "50",
-                "70",
-                "200"
-              ]
+              ["6", "2"],
+              ["7", "4"],
+              ["8", "8"],
+              ["9", "7"],
+              ["10", "4"]
             ]
           }
         }
       ],
-      "prompt": "Of the recorded bicycle visits in the table, what percentage occurred in the afternoon?",
       "choices": [
         {
           "id": "A",
-          "text": "$18\\%$"
+          "text": "$4$"
         },
         {
           "id": "B",
-          "text": "$36\\%$"
+          "text": "$7$"
         },
         {
           "id": "C",
-          "text": "$40\\%$"
+          "text": "$7.5$"
         },
         {
           "id": "D",
-          "text": "$45\\%$"
+          "text": "$8$"
         }
       ],
       "correctAnswer": "D",
-      "explanation": "The Bicycle column lists $80$ total visits, of which $36$ occurred in the afternoon. Therefore, the conditional percentage is $\\frac{36}{80} = 0.45 = 45\\%$."
+      "explanation": "For $25$ ordered scores, the median is the $13$th value. Scores of $6$ and $7$ account for $2 + 4 = 6$ students, and scores of $8$ span positions $7$ through $14$. Thus, the $13$th score is $8$."
     },
     {
       "id": "M1-20",
@@ -587,16 +566,15 @@
       "domain": "Problem-Solving and Data Analysis",
       "difficulty": "medium",
       "type": "grid-in",
-      "prompt": "A lab solution requires a constant ratio of $3$ grams of mineral salt for every $4$ liters of distilled water. How many grams of mineral salt are needed per $1$ liter of distilled water?",
+      "prompt": "A courier electric bicycle travels at an average speed of $18$ kilometers per hour. At this rate, how many meters does the bicycle travel in $25$ seconds? ($1\\text{ kilometer} = 1{,}000\\text{ meters}$)",
       "acceptedAnswers": {
-        "exactRational": "3/4",
+        "exactRational": "125",
         "acceptedDecimals": [
-          "0.75",
-          ".75"
+          "125"
         ],
-        "displayAnswer": "3/4 (or 0.75)"
+        "displayAnswer": "125"
       },
-      "explanation": "Dividing $3$ grams of salt equally among $4$ liters of distilled water gives a unit rate of $\\frac{3}{4}$ grams (or $0.75$ grams) of salt per liter."
+      "explanation": "Convert $18$ kilometers per hour to meters per second: $18\\text{ km/h} \\times \\frac{1{,}000\\text{ m}}{1\\text{ km}} \\times \\frac{1\\text{ h}}{3{,}600\\text{ s}} = 5\\text{ meters per second}$. Over $25$ seconds, the bicycle travels $5 \\times 25 = 125$ meters."
     },
     {
       "id": "M1-21",
@@ -604,37 +582,37 @@
       "domain": "Geometry and Trigonometry",
       "difficulty": "medium",
       "type": "mcq",
+      "prompt": "In the circle with center $O$ shown, the radius is $12$ and central angle $\\angle POQ$ measures $75^\\circ$. What is the length of minor arc $\\widehat{PQ}$?",
       "assets": [
         {
-          "id": "m1-21-parallel",
+          "id": "M1-21-SVG1",
           "kind": "svg",
-          "title": "Parallel Lines Cut by Transversal",
-          "altText": "Two horizontal parallel lines l and m intersected by transversal t, with upper-right acute angle at line l labeled (2x + 14) degrees and lower-right obtuse angle at line m labeled 112 degrees.",
+          "title": "Circle O with Central Angle POQ",
+          "altText": "Circle centered at O with radii OP and OQ of length 12 forming a 75-degree central angle subtending minor arc PQ.",
           "zoomable": true,
-          "svgMarkup": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 210\" width=\"300\" height=\"196\" role=\"presentation\"><line x1=\"28\" y1=\"65\" x2=\"290\" y2=\"65\" stroke=\"#1B2264\" stroke-width=\"2.5\"/><line x1=\"28\" y1=\"145\" x2=\"290\" y2=\"145\" stroke=\"#1B2264\" stroke-width=\"2.5\"/><polyline points=\"52,59 60,65 52,71\" fill=\"none\" stroke=\"#324DC7\" stroke-width=\"2\"/><polyline points=\"52,139 60,145 52,151\" fill=\"none\" stroke=\"#324DC7\" stroke-width=\"2\"/><line x1=\"75\" y1=\"190\" x2=\"235\" y2=\"20\" stroke=\"#1B2264\" stroke-width=\"2.5\"/><path d=\"M 206.3 50.4 A 20 20 0 0 1 212.6 65\" fill=\"none\" stroke=\"#324DC7\" stroke-width=\"2\"/><path d=\"M 143.4 145 A 26 26 0 0 1 101.0 162.5\" fill=\"none\" stroke=\"#324DC7\" stroke-width=\"2\"/><text x=\"298\" y=\"69\" font-family=\"Public Sans Variable, sans-serif\" font-size=\"14\" font-style=\"italic\" font-weight=\"700\" fill=\"#1B2264\">l</text><text x=\"298\" y=\"149\" font-family=\"Public Sans Variable, sans-serif\" font-size=\"14\" font-style=\"italic\" font-weight=\"700\" fill=\"#1B2264\">m</text><text x=\"242\" y=\"24\" font-family=\"Public Sans Variable, sans-serif\" font-size=\"14\" font-style=\"italic\" font-weight=\"700\" fill=\"#1B2264\">t</text><text x=\"218\" y=\"52\" font-family=\"Public Sans Variable, sans-serif\" font-size=\"13\" font-weight=\"500\" fill=\"#202124\">(2x + 14)°</text><text x=\"130\" y=\"176\" font-family=\"Public Sans Variable, sans-serif\" font-size=\"13\" font-weight=\"500\" fill=\"#202124\">112°</text></svg>"
+          "svgMarkup": "<svg viewBox=\"0 0 360 250\" width=\"360\" height=\"250\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"360\" height=\"250\" fill=\"#FAFAFA\"/><circle cx=\"180\" cy=\"125\" r=\"82\" fill=\"#FFFFFF\" stroke=\"#1B2264\" stroke-width=\"2.5\"/><path d=\"M 180,125 L 262,125 A 82,82 0 0,0 201,46 Z\" fill=\"#E6EDF8\" stroke=\"#324DC7\" stroke-width=\"2.5\"/><path d=\"M 210,125 A 30,30 0 0,0 188,96\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"125\" r=\"3.5\" fill=\"#1B2264\"/><text x=\"164\" y=\"138\" font-family=\"Roboto, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1B2264\">O</text><text x=\"268\" y=\"130\" font-family=\"Roboto, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1B2264\">P</text><text x=\"196\" y=\"38\" font-family=\"Roboto, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1B2264\">Q</text><text x=\"216\" y=\"112\" font-family=\"Roboto, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#324DC7\">75°</text><text x=\"216\" y=\"142\" font-family=\"Roboto, sans-serif\" font-size=\"14\" font-weight=\"600\" fill=\"#202124\">12</text></svg>"
         }
       ],
-      "prompt": "In the figure shown, line $l$ is parallel to line $m$, and transversal line $t$ intersects both lines. Based on the labeled angle measures, what is the value of $x$?",
       "choices": [
         {
           "id": "A",
-          "text": "$27$"
+          "text": "$5\\pi$"
         },
         {
           "id": "B",
-          "text": "$34$"
+          "text": "$10\\pi$"
         },
         {
           "id": "C",
-          "text": "$49$"
+          "text": "$15\\pi$"
         },
         {
           "id": "D",
-          "text": "$54$"
+          "text": "$30\\pi$"
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Because lines $l$ and $m$ are parallel, the upper-right acute angle above line $m$ corresponds to $(2x + 14)^\\circ$ and forms a linear pair along transversal $t$ with the $112^\\circ$ angle. Setting $(2x + 14) + 112 = 180$ gives $2x + 126 = 180$, so $2x = 54$ and $x = 27$."
+      "explanation": "The full circumference is $C = 2\\pi r = 2\\pi(12) = 24\\pi$. Minor arc $\\widehat{PQ}$ spans $\\frac{75^\\circ}{360^\\circ} = \\frac{5}{24}$ of the circle, so its length is $\\frac{5}{24}(24\\pi) = 5\\pi$."
     },
     {
       "id": "M1-22",
@@ -642,23 +620,25 @@
       "domain": "Geometry and Trigonometry",
       "difficulty": "hard",
       "type": "grid-in",
+      "prompt": "Right circular cylinder $A$ has radius $r$ and height $h$. Right circular cylinder $B$ has a radius that is $50\\%$ greater than $r$ and a height that is $20\\%$ less than $h$. The volume of cylinder $B$ is $k$ times the volume of cylinder $A$. What is the value of $k$?",
       "assets": [
         {
-          "id": "m1-22-triangles",
+          "id": "M1-22-SVG1",
           "kind": "svg",
-          "title": "Similar Right Triangles ACD and ABE",
-          "altText": "Nested right triangles ACD and ABE sharing vertex A, with right angles at D and E, AD equal to 8, DE equal to 12, and vertical side CD equal to 6.",
+          "title": "Right Circular Cylinders A and B",
+          "altText": "Diagram comparing Cylinder A with radius r and height h beside Cylinder B with radius 1.5r and height 0.8h.",
           "zoomable": true,
-          "svgMarkup": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 215\" width=\"300\" height=\"202\" role=\"presentation\"><polygon points=\"40,175 120,175 120,115\" fill=\"#F4F7FC\" stroke=\"#1B2264\" stroke-width=\"2\"/><polygon points=\"120,115 240,25 240,175 120,175\" fill=\"#DCE6F7\" stroke=\"#1B2264\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><polyline points=\"110,175 110,165 120,165\" fill=\"none\" stroke=\"#324DC7\" stroke-width=\"2\"/><polyline points=\"230,175 230,165 240,165\" fill=\"none\" stroke=\"#324DC7\" stroke-width=\"2\"/><text x=\"27\" y=\"181\" font-family=\"Public Sans Variable, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1B2264\">A</text><text x=\"247\" y=\"29\" font-family=\"Public Sans Variable, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1B2264\">B</text><text x=\"111\" y=\"106\" font-family=\"Public Sans Variable, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1B2264\">C</text><text x=\"120\" y=\"196\" text-anchor=\"middle\" font-family=\"Public Sans Variable, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1B2264\">D</text><text x=\"240\" y=\"196\" text-anchor=\"middle\" font-family=\"Public Sans Variable, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1B2264\">E</text><text x=\"80\" y=\"194\" text-anchor=\"middle\" font-family=\"Public Sans Variable, sans-serif\" font-size=\"14\" font-weight=\"500\" fill=\"#202124\">8</text><text x=\"180\" y=\"194\" text-anchor=\"middle\" font-family=\"Public Sans Variable, sans-serif\" font-size=\"14\" font-weight=\"500\" fill=\"#202124\">12</text><text x=\"106\" y=\"148\" text-anchor=\"end\" font-family=\"Public Sans Variable, sans-serif\" font-size=\"14\" font-weight=\"500\" fill=\"#202124\">6</text></svg>"
+          "svgMarkup": "<svg viewBox=\"0 0 360 240\" width=\"360\" height=\"240\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"360\" height=\"240\" fill=\"#FAFAFA\"/><ellipse cx=\"95\" cy=\"175\" rx=\"36\" ry=\"12\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><rect x=\"59\" y=\"65\" width=\"72\" height=\"110\" fill=\"#E6EDF8\" stroke=\"none\"/><line x1=\"59\" y1=\"65\" x2=\"59\" y2=\"175\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"131\" y1=\"65\" x2=\"131\" y2=\"175\" stroke=\"#1B2264\" stroke-width=\"2\"/><ellipse cx=\"95\" cy=\"65\" rx=\"36\" ry=\"12\" fill=\"#FFFFFF\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"95\" y1=\"65\" x2=\"131\" y2=\"65\" stroke=\"#324DC7\" stroke-width=\"2\"/><circle cx=\"95\" cy=\"65\" r=\"2.5\" fill=\"#324DC7\"/><line x1=\"95\" y1=\"46\" x2=\"131\" y2=\"46\" stroke=\"#324DC7\" stroke-width=\"1.5\" stroke-dasharray=\"3 2\"/><text x=\"110\" y=\"40\" font-family=\"Roboto, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#324DC7\">r</text><text x=\"42\" y=\"124\" font-family=\"Roboto, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#202124\">h</text><text x=\"65\" y=\"212\" font-family=\"Roboto, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1B2264\">Cylinder A</text><ellipse cx=\"250\" cy=\"175\" rx=\"54\" ry=\"16\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><rect x=\"196\" y=\"87\" width=\"108\" height=\"88\" fill=\"#E6EDF8\" stroke=\"none\"/><line x1=\"196\" y1=\"87\" x2=\"196\" y2=\"175\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"304\" y1=\"87\" x2=\"304\" y2=\"175\" stroke=\"#1B2264\" stroke-width=\"2\"/><ellipse cx=\"250\" cy=\"87\" rx=\"54\" ry=\"16\" fill=\"#FFFFFF\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"250\" y1=\"87\" x2=\"304\" y2=\"87\" stroke=\"#324DC7\" stroke-width=\"2\"/><circle cx=\"250\" cy=\"87\" r=\"2.5\" fill=\"#324DC7\"/><line x1=\"250\" y1=\"62\" x2=\"304\" y2=\"62\" stroke=\"#324DC7\" stroke-width=\"1.5\" stroke-dasharray=\"3 2\"/><text x=\"266\" y=\"56\" font-family=\"Roboto, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#324DC7\">1.5r</text><text x=\"311\" y=\"135\" font-family=\"Roboto, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#202124\">0.8h</text><text x=\"218\" y=\"212\" font-family=\"Roboto, sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1B2264\">Cylinder B</text></svg>"
         }
       ],
-      "prompt": "In the figure shown, points $C$ and $D$ lie on segments $AB$ and $AE$, respectively, and $\\angle ADC = \\angle AEB = 90^\\circ$. Given $AD = 8$, $DE = 12$, and $CD = 6$, what is the perimeter of quadrilateral $BCDE$?",
       "acceptedAnswers": {
-        "exactRational": "48",
-        "acceptedDecimals": [],
-        "displayAnswer": "48"
+        "exactRational": "9/5",
+        "acceptedDecimals": [
+          "1.8"
+        ],
+        "displayAnswer": "9/5 (or 1.8)"
       },
-      "explanation": "In right triangle $ACD$, $AC = \\sqrt{8^2 + 6^2} = 10$. Since $\\triangle ACD \\sim \\triangle ABE$ and $AE = 8 + 12 = 20$, the scale factor is $\\frac{20}{8} = 2.5$, giving $BE = 2.5(6) = 15$ and $AB = 2.5(10) = 25$, so $BC = 25 - 10 = 15$. Thus the perimeter of $BCDE$ is $15 + 6 + 12 + 15 = 48$."
+      "explanation": "The volume of Cylinder A is $V_A = \\pi r^2 h$. Cylinder B has radius $1.5r = \\frac{3}{2}r$ and height $0.8h = \\frac{4}{5}h$, so $V_B = \\pi\\left(\\frac{3}{2}r\\right)^2\\left(\\frac{4}{5}h\\right) = \\pi \\cdot \\frac{9}{4}r^2 \\cdot \\frac{4}{5}h = \\frac{9}{5}\\pi r^2 h$. Therefore, $k = \\frac{9}{5}$ (or $1.8$)."
     }
   ]
 }

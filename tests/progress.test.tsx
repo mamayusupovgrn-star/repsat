@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router";
 import App from "../src/App";
 import {
   TEST_DATE_STORAGE_KEY,
+  THEME_STORAGE_KEY,
   type CompletedRunRecord,
 } from "../src/storage/storage-schema";
 import {
@@ -17,6 +18,7 @@ import {
   isNewPersonalBest,
 } from "../src/components/summary/ModuleSummaryScreen";
 import { buildModuleTrends } from "../src/components/home/RecentRunsList";
+import { buildPracticePlan } from "../src/components/home/TestDateCard";
 
 function run(runId: string, runType: CompletedRunRecord["runType"]) {
   return { runId, runType } as CompletedRunRecord;
@@ -113,14 +115,46 @@ describe("Test-day countdown and since-last-run", () => {
       String(tomorrow.getDate()).padStart(2, "0"),
     ].join("-");
 
-    fireEvent.change(screen.getByLabelText("When is your SAT?"), {
+    fireEvent.click(screen.getByRole("button", { name: "Set your SAT date" }));
+    fireEvent.click(screen.getByRole("button", { name: "School Day or another date" }));
+    fireEvent.change(screen.getByLabelText("Other date"), {
       target: { value: iso },
     });
 
-    expect(screen.getByText(/day to your SAT/)).toBeInTheDocument();
+    expect(screen.getByText(/day to go/)).toBeInTheDocument();
+    expect(screen.getByText(/0 of 3 runs/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /1 day to your SAT/ })).toHaveAttribute("aria-expanded", "true");
     expect(window.localStorage.getItem(TEST_DATE_STORAGE_KEY)).toBe(iso);
 
     fireEvent.click(screen.getByRole("button", { name: "Change date" }));
-    expect(screen.getByLabelText("When is your SAT?")).toHaveValue(iso);
+    expect(screen.getByRole("heading", { name: "When is your SAT?" })).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(screen.getByText(/day to go/)).toBeInTheDocument();
+  });
+
+  it("plans runs from the days left and this week's history", () => {
+    const now = new Date(2027, 0, 10, 12);
+    const runs = [
+      { completedAtEpochMs: now.getTime() - 86_400_000 },
+      { completedAtEpochMs: now.getTime() - 3 * 86_400_000 },
+      { completedAtEpochMs: now.getTime() - 9 * 86_400_000 },
+    ];
+    expect(buildPracticePlan(56, runs, now)).toEqual({ runsThisWeek: 2, runsAhead: 24 });
+    expect(buildPracticePlan(1, [], now)).toEqual({ runsThisWeek: 0, runsAhead: 1 });
+  });
+
+  it("remembers the theme chosen in the header switch", () => {
+    render(
+      <MemoryRouter initialEntries={["/"]}>
+        <App />
+      </MemoryRouter>,
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Dark theme" }));
+    expect(document.documentElement.dataset.theme).toBe("dark");
+    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe("dark");
+    expect(screen.getByRole("button", { name: "Dark theme" })).toHaveAttribute("aria-pressed", "true");
+
+    fireEvent.click(screen.getByRole("button", { name: "Match device theme" }));
+    expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBeNull();
   });
 });

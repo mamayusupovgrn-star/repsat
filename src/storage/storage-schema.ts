@@ -1,10 +1,15 @@
+import type { ModuleNumber } from "../data/questions";
 import type { RunType } from "../data/schemas/question-schema";
 import type { HighlightRecord } from "../engine/highlight-engine";
 
 export const ACTIVE_RUN_STORAGE_KEY = "repsat:v1:active-run";
 export const RUN_HISTORY_STORAGE_KEY = "repsat:v1:history";
-export const MAX_SAVED_RUNS = 10;
+export const MAX_SAVED_RUNS = 50;
 export const TEST_DATE_STORAGE_KEY = "repsat:v1:test-date";
+export const THEME_STORAGE_KEY = "repsat:v1:theme";
+export const ACTIVITY_STORAGE_KEY = "repsat:v1:activity";
+export const MISTAKES_STORAGE_KEY = "repsat:v1:mistakes";
+export const DAILY_STORAGE_KEY = "repsat:v1:daily";
 
 export type TimingMode = "timed" | "untimed";
 
@@ -29,6 +34,8 @@ export interface ActiveRunState {
   schemaVersion: 1;
   runId: string;
   runType: RunType;
+  /** Practice set number (1–3) for R&W and Math; defaults to 1 when omitted */
+  moduleNumber?: ModuleNumber;
   timingMode: TimingMode;
   startedAtEpochMs: number;
   /** Absolute epoch ms deadline in timed mode; null in untimed mode */
@@ -49,6 +56,8 @@ export interface CompletedRunRecord {
   schemaVersion: 1;
   runId: string;
   runType: "intro" | "rw" | "math";
+  /** Practice set number (1–3); omitted on older saves (treated as Set 1) */
+  moduleNumber?: ModuleNumber;
   moduleTitle: string;
   timingMode: TimingMode;
   completedAtEpochMs: number;

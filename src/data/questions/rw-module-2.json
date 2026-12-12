@@ -1,0 +1,879 @@
+{
+  "bankId": "rw",
+  "version": "1.0.0",
+  "title": "Reading & Writing Module 2",
+  "defaultDurationSeconds": 1920,
+  "questions": [
+    {
+      "id": "RW2-01",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "For years, the botanical illustrations of nineteenth-century naturalist Ellen Hutchins remained largely forgotten in provincial archives, overshadowed by collections published under the names of male correspondents. Only after curators compiled letters showing how closely taxonomists had relied on her copperplate drawings did museums begin to grant her work overdue ______.",
+      "prompt": "Which choice completes the text with the most logical and precise word?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "immunity"
+        },
+        {
+          "id": "B",
+          "text": "recognition"
+        },
+        {
+          "id": "C",
+          "text": "custody"
+        },
+        {
+          "id": "D",
+          "text": "resistance"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B (\"recognition,\" meaning public acknowledgment of achievement) directly contrasts with Hutchins's work being \"largely forgotten\" and \"overshadowed.\" Choices A, C, and D do not fit the sense of scholarly credit being restored."
+    },
+    {
+      "id": "RW2-02",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Because desert tortoises spend more than ninety percent of the year sealed inside underground burrows to conserve water, surface foot surveys frequently ______ population sizes unless observers combine transect counts with fiber-optic burrow cameras.",
+      "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "replicate"
+        },
+        {
+          "id": "B",
+          "text": "justify"
+        },
+        {
+          "id": "C",
+          "text": "underestimate"
+        },
+        {
+          "id": "D",
+          "text": "accelerate"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C (\"underestimate\") explains why walking surveys on the surface miss most tortoises—animals hidden underground are omitted from surface headcounts. Choices A, B, and D do not describe undercounting hidden individuals."
+    },
+    {
+      "id": "RW2-03",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Art historians reviewing teaching notes from Bauhaus weaver Anni Albers observe that she wrote in an unusually ______ style when describing industrial looms: rather than cluttering her notes with florid metaphors, she laid out warp tensions and fiber counts in crisp, plain steps.",
+      "prompt": "Which choice completes the text with the most logical and precise word?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "sparing"
+        },
+        {
+          "id": "B",
+          "text": "ornate"
+        },
+        {
+          "id": "C",
+          "text": "ambiguous"
+        },
+        {
+          "id": "D",
+          "text": "hesitant"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A (\"sparing,\" meaning economical or restrained in phrasing) matches the contrast after the colon between avoiding \"florid metaphors\" and using \"crisp, plain steps.\" Choice B means the opposite, and Choices C and D contradict clear step-by-step instructions."
+    },
+    {
+      "id": "RW2-04",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Although the stone aqueduct curving above Segovia has carried mountain spring water for nearly two millennia, Roman masonry engineers never glued its granite blocks with lime mortar. Instead, precisely dressed stones lock tightly together under their own weight—a feat of friction that skeptics might assume would prove ______, yet has weathered countless Iberian winters intact.",
+      "prompt": "Which choice completes the text with the most logical and precise word?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "redundant"
+        },
+        {
+          "id": "B",
+          "text": "customary"
+        },
+        {
+          "id": "C",
+          "text": "lucrative"
+        },
+        {
+          "id": "D",
+          "text": "precarious"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D (\"precarious,\" meaning dangerously unstable or prone to collapse) fits why skeptics would doubt mortarless stonework, creating the contrast signaled by \"yet has weathered countless Iberian winters intact.\" Choices A, C, and B do not create this contrast in structural stability."
+    },
+    {
+      "id": "RW2-05",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Before electric refrigerators reached rural dairies in the 1920s, Vermont farmsteads carved foot-thick blocks from frozen ponds every January, dragging them by sled into sawdust-insulated icehouses. Because melting slowed inside compacted pine shavings, ice harvested in deep winter kept butter firm well into August heat waves.",
+      "prompt": "Which choice best states the main purpose of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To compare the operating costs of early electric refrigerators with sawdust icehouses"
+        },
+        {
+          "id": "B",
+          "text": "To explain how rural farms harvested and insulated pond ice for summer food preservation"
+        },
+        {
+          "id": "C",
+          "text": "To argue that Vermont farmers resisted adopting mechanical refrigeration during the 1920s"
+        },
+        {
+          "id": "D",
+          "text": "To describe why pond ice freezes thicker in northern valleys than near the coast"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B summarizes both sentences accurately: how winter pond ice was cut and stored in sawdust, and why that insulation kept dairy products cold until late summer. Choices A, C, and D introduce comparisons, resistance, or geography never discussed in the text."
+    },
+    {
+      "id": "RW2-06",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "When marine acoustician Dr. Mei-Ling Zhou deployed hydrophones beneath seasonal Arctic sea ice, she expected distant shipping engines to dominate the midnight audio logs. Instead, spectrograms captured long, descending trills—courtship songs of male bearded seals beneath solid floes.\n\nSubsequent cross-checks with drifting buoy tracks confirmed that seal vocalizations peaked whenever wind opened crack lines overhead, guiding researchers toward previously unmapped breeding areas.",
+      "prompt": "Which choice best describes the overall structure of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A researcher challenges a colleague's statistical method, then proposes a cheaper acoustic sensor."
+        },
+        {
+          "id": "B",
+          "text": "A scientist anticipates one underwater sound source, encounters an unexpected biological signal, and explains how that discovery aided wildlife mapping."
+        },
+        {
+          "id": "C",
+          "text": "An expedition abandons sea-ice fieldwork because harsh weather interferes with hydrophone clarity."
+        },
+        {
+          "id": "D",
+          "text": "A biologist traces a multi-decade decline in Arctic cod and connects it to warming ocean currents."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B tracks the two-paragraph progression: Zhou expected shipping noise, unexpectedly recorded bearded seal courtship trills instead, and combined those signals with buoy tracks to locate breeding areas. Choices A, C, and D misrepresent the text's events."
+    },
+    {
+      "id": "RW2-07",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nUrban planner Nadia Kowalski argues that widening arterial commuter highways relieves neighborhood congestion by giving delivery trucks and passenger cars extra lanes to merge smoothly. In a 2023 white paper, she projects that adding one lane along Metro Route 9 will cut peak-hour delays by eighteen percent over the following decade.\n\nText 2\nEconomist Mateo Alvarez analyzed twelve highway-widening projects across North America using mobile GPS pings collected five years before and after construction. Every corridor initially posted faster travel times, yet within thirty-six months induced commuter trips and longer suburban commutes filled all new capacity, returning peak speeds to their pre-expansion baseline.",
+      "prompt": "Based on the texts, how would Mateo Alvarez (Text 2) most likely respond to Nadia Kowalski's ten-year projection (Text 1)?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "He would caution that while Route 9 speeds may improve briefly after widening, induced driving demand is likely to erode those gains within a few years."
+        },
+        {
+          "id": "B",
+          "text": "He would agree that freight trucks rarely contribute to congestion along suburban highway corridors."
+        },
+        {
+          "id": "C",
+          "text": "He would contend that mobile GPS pings are unreliable for measuring traffic flow beyond three years."
+        },
+        {
+          "id": "D",
+          "text": "He would recommend narrowing Route 9 immediately because wider roads eliminate all public transit ridership."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A directly connects Alvarez's empirical pattern in Text 2—brief congestion relief followed within three years by induced trips refilling new lanes—to Kowalski's ten-year forecast. Choices B, C, and D invent claims absent from Text 2."
+    },
+    {
+      "id": "RW2-08",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Every spring, millions of painted lady butterflies undertake a multigenerational flight stretching from tropical West Africa across the Sahara and the Mediterranean into northern Europe. Because individual butterflies live only a few weeks, no single insect completes the entire circuit alone. Yet captive butterflies reared under constant European laboratory temperatures still orient consistently northward when placed inside flight simulators, suggesting that migratory compass direction is encoded genetically rather than learned from older cohorts.",
+      "prompt": "Which choice best states the function of the second sentence (\"Because individual... circuit alone\") in the text as a whole?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It defines the biological constraint that explains why seasonal navigation could not depend on experienced adults teaching younger butterflies."
+        },
+        {
+          "id": "B",
+          "text": "It introduces an exception showing that Mediterranean populations remain year-round without breeding."
+        },
+        {
+          "id": "C",
+          "text": "It criticizes laboratory simulators for cutting short the natural lifespan of migratory insects."
+        },
+        {
+          "id": "D",
+          "text": "It summarizes why climate shifts along the Sahara have altered annual butterfly counts."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A explains the logical bridge made by Sentence 2: because lifespans are only a few weeks, succeeding generations cannot follow experienced elders across the full journey, setting up Sentence 3's finding of genetic orientation. Choices B, C, and D misread the sentence's role."
+    },
+    {
+      "id": "RW2-09",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Unlike honeybees, which rely on visual nectar guides and smooth landings inside wide petals, native sweat bees foraging on closed-throat wildflowers must grasp slender anthers and vibrate their thoracic flight muscles at high frequencies. This rapid shaking—known as buzz pollination—loosens dry pollen grains trapped inside tubular pores that standard floral visits fail to release.",
+      "prompt": "According to the text, what does buzz pollination enable sweat bees to achieve on closed-throat wildflowers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Navigate back to underground nests using visual landmarks"
+        },
+        {
+          "id": "B",
+          "text": "Produce sweeter nectar reserves than domestic honeybee colonies"
+        },
+        {
+          "id": "C",
+          "text": "Protect flower petals from freezing overnight temperatures"
+        },
+        {
+          "id": "D",
+          "text": "Shake loose tightly held pollen grains that ordinary landings cannot extract"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D directly paraphrases the final sentence: thoracic vibrations shake out dry pollen grains sealed inside tubular pores that ordinary floral visits cannot release. Choices A, C, and B mention nesting, frost protection, and honey production not found in the passage."
+    },
+    {
+      "id": "RW2-10",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "In sixteenth-century Kyoto, ceramicists firing dark-glazed Raku bowls for tea ceremonies refused to mold vessels on fast potter's wheels. By hand-carving clay walls with bamboo spatulas—leaving irregular thumb ridges along the rim and thick foot rings below—artisans allowed brewed tea to stay warm in a drinker's palms without scorching bare fingertips.\n\nTea masters prized these subtle asymmetries not as accidental defects, but as deliberate tactile cues inviting guests to slow down and notice warmth and texture.",
+      "prompt": "Which choice best states the main idea of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Hand-carved irregularities in Raku bowls served both thermal comfort and aesthetic contemplation during tea ceremonies."
+        },
+        {
+          "id": "B",
+          "text": "Sixteenth-century Kyoto potters lacked access to dependable wooden potter's wheels until European imports arrived."
+        },
+        {
+          "id": "C",
+          "text": "Dark-glazed ceramics retained heat poorly unless paired with metal tea trays."
+        },
+        {
+          "id": "D",
+          "text": "Modern museum collectors prefer wheel-thrown porcelain over hand-shaped clay vessels."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A integrates both paragraphs: hand-carving kept tea warm without burning fingers and created deliberate tactile asymmetries appreciated by tea masters. Choices B, C, and D contradict or go beyond the passage."
+    },
+    {
+      "id": "RW2-11",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "A municipal water authority tested replacing bluegrass turf medians along four suburban avenues with deep-rooted native bunchgrass. Ecologists recorded summer irrigation usage and native pollinator sightings over two dry months, concluding that native bunchgrass dramatically cuts water demand while sustaining healthy urban insect visits.",
+      "prompt": "Which comparison from the table best supports the ecologists' conclusion?",
+      "assets": [
+        {
+          "id": "RW2-11-T1",
+          "kind": "table",
+          "title": "Summer Water Use and Pollinator Counts on Roadway Medians",
+          "altText": "Table comparing weekly irrigation in liters per square meter and pollinator visits per hour across four avenue medians planted with turf or native bunchgrass.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Mean Weekly Median Performance (July–August)",
+            "headers": [
+              "Avenue Median",
+              "Planting Cover",
+              "Irrigation (L/m² per week)",
+              "Pollinator Visits per Hour"
+            ],
+            "rows": [
+              [
+                "Oakridge Way",
+                "Kentucky bluegrass turf",
+                "38.0",
+                "4.2"
+              ],
+              [
+                "Linden Parkway",
+                "Kentucky bluegrass turf",
+                "35.5",
+                "5.1"
+              ],
+              [
+                "Cypress Boulevard",
+                "Native bunchgrass mix",
+                "9.2",
+                "19.8"
+              ],
+              [
+                "Alder Terrace",
+                "Native bunchgrass mix",
+                "10.4",
+                "22.3"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Oakridge Way needed slightly more water per square meter than Linden Parkway, at 38.0 liters versus 35.5 liters."
+        },
+        {
+          "id": "B",
+          "text": "Cypress Boulevard and Alder Terrace required roughly 9 to 10 liters of weekly irrigation per square meter while drawing roughly four to five times as many hourly pollinator visits as the two turf medians."
+        },
+        {
+          "id": "C",
+          "text": "Pollinator visits on Linden Parkway averaged 5.1 per hour, exceeding Oakridge Way's 4.2 visits per hour."
+        },
+        {
+          "id": "D",
+          "text": "All four avenue medians received less than 40 liters of weekly irrigation per square meter during August."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B directly compares both metrics tied to the ecologists' conclusion: the bunchgrass medians used roughly a quarter as much irrigation (9.2 and 10.4 vs. 38.0 and 35.5 L/m²) while attracting ~20–22 pollinator visits per hour vs. 4–5 on turf. Choices A, C, and D fail to contrast turf and bunchgrass across both outcomes."
+    },
+    {
+      "id": "RW2-12",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Software engineers auditing a remote weather-sensor network hypothesized that lithium battery packs drain strictly in proportion to low overnight air temperatures: colder stations should lose charge percentage more rapidly than warmer stations over a thirty-day winter trial.",
+      "prompt": "Which finding from the table most directly weakens the engineers' hypothesis?",
+      "assets": [
+        {
+          "id": "RW2-12-T1",
+          "kind": "table",
+          "title": "Thirty-Day Battery Drain Across Four Weather Stations",
+          "altText": "Table listing station elevation, mean overnight temperature, daily radio upload frequency, and 30-day battery drain percentage for four stations.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Winter Trial Telemetry (30 Days)",
+            "headers": [
+              "Station",
+              "Mean Overnight Temp (°C)",
+              "Daily Radio Uploads",
+              "30-Day Battery Drain (%)"
+            ],
+            "rows": [
+              [
+                "Pine Crest",
+                "-18",
+                "12",
+                "29"
+              ],
+              [
+                "Glacier Basin",
+                "-22",
+                "12",
+                "31"
+              ],
+              [
+                "Timberline Ridge",
+                "-6",
+                "96",
+                "54"
+              ],
+              [
+                "Valley Meadow",
+                "1",
+                "12",
+                "18"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Glacier Basin, with a mean overnight temperature of -22 °C, lost slightly more charge than Pine Crest at -18 °C."
+        },
+        {
+          "id": "B",
+          "text": "Valley Meadow experienced the mildest overnight temperatures and the lowest battery drain at 18 percent."
+        },
+        {
+          "id": "C",
+          "text": "Timberline Ridge was noticeably warmer overnight (-6 °C) than both Glacier Basin (-22 °C) and Pine Crest (-18 °C), yet lost 54 percent of its battery charge—nearly double the drain of those colder stations."
+        },
+        {
+          "id": "D",
+          "text": "Three of the four weather stations uploaded telemetry packets exactly twelve times per day."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C offers a direct counterexample to the claim that drain tracks strictly with cold overnight temperatures: Timberline Ridge was far warmer than Pine Crest and Glacier Basin yet lost almost twice as much charge (likely due to frequent radio uploads). Choices A and B support rather than weaken the temperature hypothesis."
+    },
+    {
+      "id": "RW2-13",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Many historic concert halls lined stage walls with thin oak paneling, leading acoustic consultants to assume that timber's porous grain naturally boosted warm bass resonance. Yet when Dr. Tomas Novak measured sound decay inside two newly constructed rehearsal rooms—one clad in solid seasoned oak and the other in heavy painted plaster of identical wall thickness and room volume—cellists and microphone arrays detected virtually indistinguishable low-frequency reverberation curves whenever panel mounting bolts stayed rigidly anchored.",
+      "prompt": "Which statement, if true, would most directly support Dr. Novak's conclusion that mounting method rather than wood species drives bass warmth?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Thin fiberglass panels installed loosely over hollow air cavities boost low-frequency decay just as much as oak panels installed the same way."
+        },
+        {
+          "id": "B",
+          "text": "Musicians consistently rated live cello recordings higher when stage lights used warm amber filters rather than cool white LEDs."
+        },
+        {
+          "id": "C",
+          "text": "Seasoned oak weighs substantially less per cubic meter than cast plaster of equal thickness."
+        },
+        {
+          "id": "D",
+          "text": "Older municipal concert halls often host more orchestral performances per season than modern concrete theaters."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A shows that when the mounting is the same, a non-wood panel produces the same bass boost as oak, so the mounting method, not the wood species, drives bass warmth. This matches the passage, where rigidly mounted oak behaved like plaster. Choices B, C, and D are irrelevant to structural acoustics."
+    },
+    {
+      "id": "RW2-14",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Biochemists breeding drought-tolerant sorghum notice that plants producing heavy white wax along their leaf sheaths reflect more midday sunlight and retain cooler internal leaf temperatures. However, heavy leaf wax does not automatically maximize grain harvests across every semi-arid farm. When morning coastal fog provides the only reliable summer moisture, slick waxy cuticles shed fine water droplets onto dusty soil before microscopic leaf pores can absorb surface condensation.",
+      "prompt": "Based on the text, what would likely happen if farmers planted heavily waxed sorghum along a fog-bound desert coastline receiving virtually no rainfall?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The crops would outproduce lightly waxed varieties by capturing extra fog droplets inside waxy layers."
+        },
+        {
+          "id": "B",
+          "text": "Leaf temperatures would climb sharply above inland desert levels due to coastal humidity."
+        },
+        {
+          "id": "C",
+          "text": "The plants would fail to benefit fully from coastal fog moisture because their waxy coats cause fine droplets to roll off before absorption."
+        },
+        {
+          "id": "D",
+          "text": "Sorghum stems would lose their white wax coating entirely within a single growing season."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C logically infers the trade-off described in the final sentence: where morning fog is the main water source, heavy wax causes droplets to run off onto dry soil instead of wetting leaf surfaces for uptake. Choices A, B, and D contradict the passage."
+    },
+    {
+      "id": "RW2-15",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Hydrologists mapping underground aquifers beneath central California noticed that winter snowmelt replenishes deep gravel beds steadily only along foothills where cobble floodplains remain unpaved and connected to meandering creeks. Where concrete drainage channels replaced natural gravel bars to speed peak storm runoff past towns, spring well measurements showed stagnant water tables even after heavy Sierra snowpacks. City engineers consequently realized that flood-control projects built solely for rapid downstream drainage often ______.",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "increase annual mountain snowfall across higher-elevation watersheds."
+        },
+        {
+          "id": "B",
+          "text": "prevent storm runoff from percolating into local underground water reserves."
+        },
+        {
+          "id": "C",
+          "text": "force urban residents to install residential wells inside paved basements."
+        },
+        {
+          "id": "D",
+          "text": "make concrete flood walls cheaper to maintain than earthen creek embankments."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B follows directly from the cause-and-effect chain: unpaved cobble floodplains allow snowmelt to seep down and recharge aquifers, whereas concrete channels whisk water past so rapidly that water tables fail to recover. Choices A, C, and D are unsupported."
+    },
+    {
+      "id": "RW2-16",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "In 1970, marine botanist Sylvia Earle led an all-female team inside the underwater habitat Tektite ______ their two-week stay documented twenty-six marine plant species never before recorded in the Virgin Islands.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "II,"
+        },
+        {
+          "id": "B",
+          "text": "II"
+        },
+        {
+          "id": "C",
+          "text": "II;"
+        },
+        {
+          "id": "D",
+          "text": "II and,"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C joins two complete independent clauses (\"marine botanist Sylvia Earle led... Tektite II\" and \"their two-week stay documented...\") with a semicolon. Choice A creates a comma splice, Choice B creates a fused sentence, and Choice D misplaces the comma after \"and.\""
+    },
+    {
+      "id": "RW2-17",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Neither the stained glass skylight above the atrium nor the oak reading tables along the east wall ______ restoration before the county library reopens in October.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "requires"
+        },
+        {
+          "id": "B",
+          "text": "are requiring"
+        },
+        {
+          "id": "C",
+          "text": "have required"
+        },
+        {
+          "id": "D",
+          "text": "require"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "With \"neither... nor,\" the verb agrees with the nearer subject—here, the plural noun \"tables\"—so the plural present verb \"require\" (Choice D) is required. Choice A is singular, and C and B shift tense or progressive aspect awkwardly against \"before the county library reopens.\""
+    },
+    {
+      "id": "RW2-18",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Before submitting the quarterly biodiversity survey to park supervisors, botanist Dr. Clara Okafor double-checked each pressed leaf label to confirm that ______ collection coordinates were accurate.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "its"
+        },
+        {
+          "id": "B",
+          "text": "it's"
+        },
+        {
+          "id": "C",
+          "text": "their"
+        },
+        {
+          "id": "D",
+          "text": "they're"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A uses the singular possessive determiner \"its\" to refer to the singular noun \"each pressed leaf label.\" Choice B (\"it's\") is a contraction of \"it is,\" while Choices C and D are plural forms that do not agree with singular \"each... label.\""
+    },
+    {
+      "id": "RW2-19",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Constructed from tightly woven reed bundles rather than timber planks, ______ carried Andean merchants safely across high-altitude Lake Titicaca for centuries before wooden skiffs arrived, and some families on the lake still build them today.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "local families braided buoyant totora boats that"
+        },
+        {
+          "id": "B",
+          "text": "Lake Titicaca communities launched totora boats that"
+        },
+        {
+          "id": "C",
+          "text": "buoyant totora boats"
+        },
+        {
+          "id": "D",
+          "text": "the craftsmanship behind totora boats"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "The introductory participial phrase \"Constructed from tightly woven reed bundles rather than timber planks\" must immediately precede the noun it modifies—namely \"buoyant totora boats\" (Choice C). Choices A, B, and D create dangling modifiers implying families, communities, or craftsmanship were constructed from reed bundles."
+    },
+    {
+      "id": "RW2-20",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Early astronomers observing Saturn through brass telescopes struggled to interpret the glowing ovals flanking the ______ it was Christiaan Huygens who realized in 1655 that those shifting projections formed a flat, detached ring.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "planet and"
+        },
+        {
+          "id": "B",
+          "text": "planet,"
+        },
+        {
+          "id": "C",
+          "text": "planet;"
+        },
+        {
+          "id": "D",
+          "text": "planet"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Two full independent clauses (\"Early astronomers...\" and \"it was Christiaan Huygens who realized...\") cannot be joined by a comma alone (Choice B), by \"and\" without a comma (Choice A), or without punctuation (Choice D). Choice C properly separates the two related independent clauses with a semicolon."
+    },
+    {
+      "id": "RW2-21",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Archival ledger books uncovered inside a former maritime customhouse in Antwerp ______ dozens of handwritten spice-cargo manifests dating back to the autumn of 1612. Historians are now using them to trace how pepper prices changed during the city's trading boom.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "contains"
+        },
+        {
+          "id": "B",
+          "text": "has contained"
+        },
+        {
+          "id": "C",
+          "text": "is containing"
+        },
+        {
+          "id": "D",
+          "text": "contain"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "The grammatical subject is plural \"books\" (\"Archival ledger books\"), modified by the participial phrase \"uncovered inside a former maritime customhouse in Antwerp.\" Choice D provides the matching plural verb \"contain,\" whereas A, B, and C are singular."
+    },
+    {
+      "id": "RW2-22",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "In her 1962 book Silent Spring, marine biologist Rachel ______ synthetic pesticides spread rapidly through freshwater food webs—prompted stricter federal oversight of agricultural chemicals. A decade later, the United States banned most uses of the pesticide DDT.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Carson—demonstrating with field case studies how"
+        },
+        {
+          "id": "B",
+          "text": "Carson, demonstrating with field case studies how"
+        },
+        {
+          "id": "C",
+          "text": "Carson demonstrated with field case studies how"
+        },
+        {
+          "id": "D",
+          "text": "Carson demonstrating with field case studies how"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Notice the closing em-dash right before \"prompted stricter federal oversight\": because the second dash closes a nonessential parenthetical modifier modifying \"Rachel Carson,\" the opening punctuation must also be a matching em-dash (Choice A). Choice B pairs a comma with a dash; Choice C turns the subject into a finite clause lacking a subject for \"prompted\"; Choice D omits the opening punctuation entirely."
+    },
+    {
+      "id": "RW2-23",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Honeyguide birds in East Africa lead human honey-hunters straight to wild bees' nests perched high inside hollow baobab trunks. Once collectors crack the hive with smoke and axes to gather golden comb, they leave chunks of nutritious beeswax behind on fallen logs; ______ the birds feast safely on wax without facing thousands of defensive stings alone.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "nonetheless,"
+        },
+        {
+          "id": "B",
+          "text": "similarly,"
+        },
+        {
+          "id": "C",
+          "text": "meanwhile,"
+        },
+        {
+          "id": "D",
+          "text": "in turn,"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D (\"in turn,\") captures the reciprocal exchange between hunters receiving directions and birds receiving beeswax in return. Choices A (\"nonetheless\"), B (\"similarly\"), and C (\"meanwhile\") fail to convey mutual exchange."
+    },
+    {
+      "id": "RW2-24",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Classical violin luthiers have spent three centuries admiring the varnish formulas of Antonio Stradivari, often crediting secret spruce sap mixtures for a violin's concert-hall projection. ______ X-ray tomography tests in 2021 revealed that wood density uniformity from slow alpine tree growth accounts for most tonal clarity, regardless of surface polish.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "For instance,"
+        },
+        {
+          "id": "B",
+          "text": "Therefore,"
+        },
+        {
+          "id": "C",
+          "text": "Furthermore,"
+        },
+        {
+          "id": "D",
+          "text": "However,"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D (\"However,\") signals the sharp contrast between traditional focus on varnish recipes and modern X-ray evidence pointing to wood density instead. Choices A, C, and B incorrectly imply continuation, addition, or consequence."
+    },
+    {
+      "id": "RW2-25",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "While researching sustainable brick manufacturing, a student has taken the following notes:\n\n• Traditional fired clay bricks require coal- or gas-heated kilns reaching 1,000 °C for several days.\n• Bio-brick researchers at Cape Town compressed crushed marine shells, sand, and harmless Sporosarcina bacteria inside room-temperature molds.\n• Over six days, bacteria secreted natural calcium carbonate that cemented loose grains into solid blocks.\n• Compression tests showed bio-bricks reached strength comparable to standard limestone building blocks.\n• Production generated zero kiln combustion emissions.",
+      "prompt": "The student wants to explain the mechanism by which bio-bricks harden without kiln heat. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Traditional fired clay bricks depend on multi-day heating at 1,000 °C, whereas Cape Town blocks avoid combustion emissions altogether."
+        },
+        {
+          "id": "B",
+          "text": "To harden Cape Town bio-bricks at room temperature, Sporosarcina bacteria secrete calcium carbonate over six days that naturally cements marine shell and sand particles together."
+        },
+        {
+          "id": "C",
+          "text": "Compression testing confirmed that marine-shell bio-bricks developed in Cape Town match standard limestone blocks in load-bearing strength."
+        },
+        {
+          "id": "D",
+          "text": "Marine shells and loose sand can be shaped inside room-temperature molds instead of traditional clay ovens."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B directly answers how bio-bricks harden without heat by naming the six-day bacterial secretion of calcium carbonate that binds grains inside room-temperature molds. Choices A, C, and D describe emissions, strength, or molding without explaining the hardening mechanism."
+    },
+    {
+      "id": "RW2-26",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "While researching urban canopy programs, a student has taken the following notes:\n\n• Between 2016 and 2022, city foresters planted 14,000 shade trees across two heat-prone neighborhoods in Phoenix, Arizona.\n• Satellite thermal imagery showed street-level asphalt temperatures dropped by 3.4 °C along blocks shaded by mature mesquite trees.\n• Newly planted young saplings along barren avenues cut asphalt temperatures by less than 0.4 °C during their first three summers.\n• Researchers concluded that shading parks immediately requires pairing sapling plantings with shaded pedestrian shelters.",
+      "prompt": "The student wants to contrast the immediate cooling effect of mature trees with that of newly planted saplings. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Phoenix city foresters planted 14,000 shade trees between 2016 and 2022 and recommended adding shaded pedestrian shelters in heat-prone districts."
+        },
+        {
+          "id": "B",
+          "text": "While mature mesquite canopies reduced street-level asphalt temperatures by 3.4 °C, young saplings cooled nearby pavement by less than 0.4 °C in their first three summers."
+        },
+        {
+          "id": "C",
+          "text": "Satellite thermal scans help municipal researchers track summer asphalt temperatures across different neighborhoods in Phoenix."
+        },
+        {
+          "id": "D",
+          "text": "Because young saplings cool streets gradually, 14,000 new mesquite trees were planted across two neighborhoods in Phoenix."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B explicitly contrasts both cooling figures from the notes—3.4 °C under mature mesquites versus under 0.4 °C from newly planted saplings. Choices A, C, and D omit the direct comparison."
+    },
+    {
+      "id": "RW2-27",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Early steel bridges spanning stormy mountain gorges were riveted together with thousands of red-hot iron fasteners hammered shut one at a time. Today, structural crews bolt prefabricated steel girders using calibrated torque wrenches in less than half the time; ______ high-strength steel bolts allow damaged span beams to be unfastened and replaced decades later without cutting structural steel.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "on the contrary,"
+        },
+        {
+          "id": "B",
+          "text": "as a result,"
+        },
+        {
+          "id": "C",
+          "text": "moreover,"
+        },
+        {
+          "id": "D",
+          "text": "nevertheless,"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C (\"moreover,\") adds a second advantage of modern steel bolts (future replaceability) after the first advantage (twice as fast to install). Choices A and D signal opposition, and Choice B misrepresents replaceability as a consequence of installation speed."
+    }
+  ]
+}

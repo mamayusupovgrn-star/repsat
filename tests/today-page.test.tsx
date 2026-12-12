@@ -1,0 +1,67 @@
+import { afterEach, describe, expect, it } from "vitest";
+import { cleanup, render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
+import App from "../src/App";
+import { greetingFor, suggestSection } from "../src/progress/today";
+import { RUN_HISTORY_STORAGE_KEY, type CompletedRunRecord } from "../src/storage/storage-schema";
+import { addMistakes } from "../src/progress/mistakes";
+import { toIsoDay } from "../src/progress/dates";
+
+afterEach(cleanup);
+
+function renderAt(path: string) {
+  return render(
+    <MemoryRouter initialEntries={[path]}>
+      <App />
+    </MemoryRouter>,
+  );
+}
+
+const run = (runType: "rw" | "math", completedAtEpochMs: number) =>
+  ({ runType, completedAtEpochMs }) as CompletedRunRecord;
+
+describe("Today helpers", () => {
+  it("greets by the hour", () => {
+    expect(greetingFor(new Date(2027, 0, 1, 9))).toBe("Good morning");
+    expect(greetingFor(new Date(2027, 0, 1, 12))).toBe("Good afternoon");
+    expect(greetingFor(new Date(2027, 0, 1, 18))).toBe("Good evening");
+  });
+
+  it("suggests the section practised least this week", () => {
+    const now = new Date(2027, 0, 10, 12);
+    expect(suggestSection([], now)).toBe("rw");
+    expect(suggestSection([run("rw", now.getTime() - 86_400_000)], now)).toBe("math");
+    // a run older than 7 days does not count
+    expect(suggestSection([run("rw", now.getTime() - 8 * 86_400_000)], now)).toBe("rw");
+  });
+});
+
+describe("Today page", () => {
+  it("greets the student and links the daily question", () => {
+    renderAt("/");
+    expect(screen.getByRole("heading", { level: 1, name: /Good (morning|afternoon|evening)/ })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /Daily question/ })).toHaveAttribute("href", "/daily");
+    expect(screen.getByText("No mistakes due")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "When is your SAT?" })).toBeInTheDocument();
+  });
+
+  it("shows the weak-topic empty state with no history", () => {
+    renderAt("/");
+    expect(screen.getByText("Finish a module to see your weak spots")).toBeInTheDocument();
+  });
+});
+
+describe("Today page edge cases", () => {
+  it("still shows the reset notice when the saved history was corrupted", () => {
+    localStorage.setItem(RUN_HISTORY_STORAGE_KEY, "{broken");
+    renderAt("/");
+    expect(screen.getByText(/We reset a corrupted browser save/)).toBeInTheDocument();
+  });
+
+  it("does not count queued mistakes whose question left the bank", () => {
+    addMistakes(["NOT-IN-BANK"], toIsoDay(new Date()));
+    renderAt("/");
+    expect(screen.queryByText(/Review 1 mistake/)).not.toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Mistakes" })).toBeInTheDocument();
+  });
+});

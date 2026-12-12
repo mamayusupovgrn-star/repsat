@@ -1,0 +1,504 @@
+{
+  "skill": "Linear equations in two variables",
+  "section": "math",
+  "domain": "Algebra",
+  "questions": [
+    {
+      "id": "M-0019",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A florist sells roses for $3$ dollars each and tulips for $2$ dollars each. On Monday, the florist sold $r$ roses and $t$ tulips for a total of $150$ dollars. Which equation represents this situation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$3r + 2t = 150$"
+        },
+        {
+          "id": "B",
+          "text": "$2r + 3t = 150$"
+        },
+        {
+          "id": "C",
+          "text": "$5(r + t) = 150$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{r}{3} + \\frac{t}{2} = 150$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Selling $r$ roses at $3$ dollars each earns $3r$ dollars, and selling $t$ tulips at $2$ dollars each earns $2t$ dollars. The total is $150$ dollars, so $3r + 2t = 150$. Choice B is incorrect because it pairs each price with the wrong flower. Choice C is incorrect because it charges $5$ dollars for every flower, adding the two prices together. Choice D is incorrect because it divides the number of each flower by its price instead of multiplying."
+    },
+    {
+      "id": "M-0020",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Which of the following points lies on the line with equation $2x + 5y = 20$ in the $xy$-plane?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$(5, 2)$"
+        },
+        {
+          "id": "B",
+          "text": "$(2, 5)$"
+        },
+        {
+          "id": "C",
+          "text": "$(0, 10)$"
+        },
+        {
+          "id": "D",
+          "text": "$(4, 0)$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Substituting $x = 5$ and $y = 2$ gives $2(5) + 5(2) = 10 + 10 = 20$, so $(5, 2)$ satisfies the equation and lies on the line. Choice B is incorrect because $2(2) + 5(5) = 29$, not $20$; it reverses the coordinates of the correct point. Choice C is incorrect because $2(0) + 5(10) = 50$; the $y$-intercept is found by dividing $20$ by $5$, not by $2$. Choice D is incorrect because $2(4) + 5(0) = 8$; the $x$-intercept is found by dividing $20$ by $2$, not by $5$."
+    },
+    {
+      "id": "M-0021",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "In the $xy$-plane, the graph of $5x - 2y = 30$ crosses the $x$-axis at the point $(a, 0)$. What is the value of $a$?",
+      "acceptedAnswers": {
+        "exactRational": "6",
+        "acceptedDecimals": [
+          "6"
+        ],
+        "displayAnswer": "6"
+      },
+      "explanation": "The graph crosses the $x$-axis where $y = 0$. Substituting $y = 0$ gives $5a - 2(0) = 30$, so $5a = 30$ and $a = 6$."
+    },
+    {
+      "id": "M-0022",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "What is the slope of the line with equation $3x - y = 7$ in the $xy$-plane?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-7$"
+        },
+        {
+          "id": "B",
+          "text": "$-3$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{1}{3}$"
+        },
+        {
+          "id": "D",
+          "text": "$3$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Solving the equation for $y$ gives $-y = -3x + 7$, so $y = 3x - 7$. In the form $y = mx + b$, the slope is $m = 3$. Choice A is incorrect because $-7$ is the $y$-coordinate of the $y$-intercept, not the slope. Choice B is incorrect because it takes the coefficient of $x$ from $y = -3x + 7$ without dividing both sides by $-1$. Choice C is incorrect because it is the reciprocal of the slope."
+    },
+    {
+      "id": "M-0023",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A community theater earned $480$ dollars from ticket sales for one performance. The equation $12a + 8c = 480$ represents this situation, where $a$ is the number of adult tickets sold and $c$ is the number of child tickets sold. What is the best interpretation of $8$ in this context?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The number of child tickets sold"
+        },
+        {
+          "id": "B",
+          "text": "The price, in dollars, of each child ticket"
+        },
+        {
+          "id": "C",
+          "text": "The total revenue, in dollars, from child tickets"
+        },
+        {
+          "id": "D",
+          "text": "The price, in dollars, of each adult ticket"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The term $8c$ is the revenue, in dollars, from $c$ child tickets. Because $c$ is a number of tickets, $8$ must be the number of dollars earned per child ticket, which is the price of each child ticket. Choice A is incorrect because the number of child tickets sold is represented by $c$. Choice C is incorrect because the total revenue from child tickets is $8c$, not $8$. Choice D is incorrect because the price of each adult ticket is $12$ dollars, the coefficient of $a$."
+    },
+    {
+      "id": "M-0024",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The point $(k, 4)$ lies on the line with equation $y = 3x - 11$ in the $xy$-plane. What is the value of $k$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-\\frac{7}{3}$"
+        },
+        {
+          "id": "B",
+          "text": "$1$"
+        },
+        {
+          "id": "C",
+          "text": "$5$"
+        },
+        {
+          "id": "D",
+          "text": "$23$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The point $(k, 4)$ has $x = k$ and $y = 4$. Substituting gives $4 = 3k - 11$, so $3k = 15$ and $k = 5$. Choice A is incorrect because it results from subtracting $11$ instead of adding it: $3k = 4 - 11$. Choice B is incorrect because it substitutes $4$ for $x$ instead of $y$: $3(4) - 11 = 1$. Choice D is incorrect because it substitutes $4$ for $x$ and adds $11$: $3(4) + 11 = 23$."
+    },
+    {
+      "id": "M-0025",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A school club spent exactly $240$ dollars on notebooks and binders. Each notebook cost $4$ dollars and each binder cost $6$ dollars. If the club bought $20$ binders, how many notebooks did the club buy?",
+      "acceptedAnswers": {
+        "exactRational": "30",
+        "acceptedDecimals": [
+          "30"
+        ],
+        "displayAnswer": "30"
+      },
+      "explanation": "Let $n$ be the number of notebooks and $b$ the number of binders. Then $4n + 6b = 240$. Substituting $b = 20$ gives $4n + 120 = 240$, so $4n = 120$ and $n = 30$."
+    },
+    {
+      "id": "M-0026",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The table shows several values of $x$ and their corresponding values of $y$. There is a linear relationship between $x$ and $y$. Which equation represents this relationship?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$y = 2x + 7$"
+        },
+        {
+          "id": "B",
+          "text": "$y = -2x + 11$"
+        },
+        {
+          "id": "C",
+          "text": "$y = -\\frac{1}{2}x + 7$"
+        },
+        {
+          "id": "D",
+          "text": "$y = -2x + 7$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. As $x$ increases by $3$, $y$ decreases by $6$, so the slope is $\\frac{5 - 11}{1 - (-2)} = \\frac{-6}{3} = -2$. Using $(1, 5)$ in $y = -2x + b$ gives $5 = -2 + b$, so $b = 7$ and $y = -2x + 7$. Checking: $-2(4) + 7 = -1$ and $-2(7) + 7 = -7$. Choice A is incorrect because the slope must be negative, since $y$ decreases as $x$ increases. Choice B is incorrect because it uses $11$, the value of $y$ when $x = -2$, as the $y$-intercept. Choice C is incorrect because it divides the change in $x$ by the change in $y$.",
+      "assets": [
+        {
+          "id": "LE2-08-T1",
+          "kind": "table",
+          "title": "Values of x and y",
+          "altText": "Table with x-values -2, 1, 4, 7 and corresponding y-values 11, 5, -1, -7.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Values of $x$ and $y$",
+            "headers": [
+              "$x$",
+              "$y$"
+            ],
+            "rows": [
+              [
+                "$-2$",
+                "$11$"
+              ],
+              [
+                "$1$",
+                "$5$"
+              ],
+              [
+                "$4$",
+                "$-1$"
+              ],
+              [
+                "$7$",
+                "$-7$"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "M-0027",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "Line $p$ in the $xy$-plane is parallel to the line with equation $6x - 9y = 5$ and passes through the point $(3, 1)$. If the $y$-intercept of line $p$ is $(0, b)$, what is the value of $b$?",
+      "acceptedAnswers": {
+        "exactRational": "-1",
+        "acceptedDecimals": [
+          "-1"
+        ],
+        "displayAnswer": "-1"
+      },
+      "explanation": "Solving $6x - 9y = 5$ for $y$ gives $y = \\frac{2}{3}x - \\frac{5}{9}$, so its slope is $\\frac{2}{3}$. Parallel lines have equal slopes, so line $p$ is $y = \\frac{2}{3}x + b$. Substituting $(3, 1)$ gives $1 = \\frac{2}{3}(3) + b = 2 + b$, so $b = -1$."
+    },
+    {
+      "id": "M-0028",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Marisol will spend her entire $60$-dollar café gift card on $x$ muffins and $y$ smoothies, as represented by $2.5x + 6y = 60$. The graph of this equation in the $xy$-plane has $y$-intercept $(0, 10)$. What is the best interpretation of this $y$-intercept?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "She can buy $24$ muffins if she buys no smoothies."
+        },
+        {
+          "id": "B",
+          "text": "She can buy $10$ smoothies if she buys no muffins."
+        },
+        {
+          "id": "C",
+          "text": "Each smoothie costs $6$ dollars."
+        },
+        {
+          "id": "D",
+          "text": "If she buys $10$ muffins, she cannot buy any smoothies."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The $y$-intercept $(0, 10)$ means $x = 0$ and $y = 10$: when Marisol buys $0$ muffins, she can buy $10$ smoothies, since $6(10) = 60$. Choice A is incorrect because it describes the $x$-intercept, $(24, 0)$. Choice C is incorrect because, although each smoothie does cost $6$ dollars, that is the coefficient of $y$, not the meaning of the $y$-intercept. Choice D is incorrect because it reverses the coordinates; $10$ muffins cost $25$ dollars, which leaves $35$ dollars for smoothies."
+    },
+    {
+      "id": "M-0029",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Line $n$ in the $xy$-plane is perpendicular to the line with equation $10x + 4y = 7$. What is the slope of line $n$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-\\frac{5}{2}$"
+        },
+        {
+          "id": "B",
+          "text": "$-\\frac{2}{5}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{2}{5}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{5}{2}$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Solving $10x + 4y = 7$ for $y$ gives $y = -\\frac{5}{2}x + \\frac{7}{4}$, so its slope is $-\\frac{5}{2}$. The slope of a perpendicular line is the negative reciprocal, $\\frac{2}{5}$. Choice A is incorrect because it is the slope of the given line, which would describe a parallel line. Choice B is incorrect because it takes the reciprocal without changing the sign. Choice D is incorrect because it changes the sign without taking the reciprocal."
+    },
+    {
+      "id": "M-0030",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A theater sells balcony seats for $30$ dollars each and floor seats for $45$ dollars each. The equation $30b + 45f = 9{,}000$ represents selling $b$ balcony and $f$ floor seats. If $6$ more floor seats are sold, how many fewer balcony seats must be sold to keep the same total revenue?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$4$"
+        },
+        {
+          "id": "B",
+          "text": "$6$"
+        },
+        {
+          "id": "C",
+          "text": "$9$"
+        },
+        {
+          "id": "D",
+          "text": "$15$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Selling $6$ more floor seats adds $45(6) = 270$ dollars. To keep the total unchanged, balcony revenue must drop by $270$ dollars, which is $\\frac{270}{30} = 9$ balcony seats. Choice A is incorrect because it computes $\\frac{30(6)}{45} = 4$, reversing the roles of the two prices. Choice B is incorrect because it assumes one balcony seat is removed for each floor seat added, ignoring the different prices. Choice D is incorrect because it adds the $6$ extra floor seats to the $9$ fewer balcony seats."
+    },
+    {
+      "id": "M-0031",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, line $r$ has equation $\\frac{3}{4}x - \\frac{2}{5}y = 1$. Line $s$ is perpendicular to line $r$ and passes through the point $(6, -1)$. Which equation represents line $s$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$8x + 15y = 33$"
+        },
+        {
+          "id": "B",
+          "text": "$8x - 15y = 63$"
+        },
+        {
+          "id": "C",
+          "text": "$15x + 8y = 82$"
+        },
+        {
+          "id": "D",
+          "text": "$15x - 8y = 98$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Solving $\\frac{3}{4}x - \\frac{2}{5}y = 1$ for $y$ gives $\\frac{2}{5}y = \\frac{3}{4}x - 1$, so $y = \\frac{15}{8}x - \\frac{5}{2}$. Line $r$ has slope $\\frac{15}{8}$, so line $s$ has slope $-\\frac{8}{15}$. A line with slope $-\\frac{8}{15}$ can be written as $8x + 15y = c$. Substituting $(6, -1)$ gives $c = 8(6) + 15(-1) = 33$, so line $s$ is $8x + 15y = 33$. Choice B is incorrect because it has slope $\\frac{8}{15}$, the reciprocal without the sign change. Choice C is incorrect because it has slope $-\\frac{15}{8}$, the sign change without the reciprocal. Choice D is incorrect because it has slope $\\frac{15}{8}$, so it is parallel to line $r$, not perpendicular."
+    },
+    {
+      "id": "M-0032",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In the $xy$-plane, line $t$ has an $x$-intercept of $(k, 0)$ and a $y$-intercept of $(0, 3k)$, where $k$ is a positive constant. If line $t$ passes through the point $(2, 9)$, what is the value of $k$?",
+      "acceptedAnswers": {
+        "exactRational": "5",
+        "acceptedDecimals": [
+          "5"
+        ],
+        "displayAnswer": "5"
+      },
+      "explanation": "The slope of line $t$ is $\\frac{3k - 0}{0 - k} = -3$, and its $y$-intercept is $3k$, so its equation is $y = -3x + 3k$. Substituting $(2, 9)$ gives $9 = -6 + 3k$, so $3k = 15$ and $k = 5$. Check: line $y = -3x + 15$ crosses the $x$-axis at $(5, 0)$ and the $y$-axis at $(0, 15)$."
+    },
+    {
+      "id": "M-0033",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, the graphs of $ax + 3y = 7$ and $4x + (a - 4)y = 2$, where $a$ is a constant, are parallel lines. Which of the following could be the value of $a$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-6$"
+        },
+        {
+          "id": "B",
+          "text": "$-2$"
+        },
+        {
+          "id": "C",
+          "text": "$2$"
+        },
+        {
+          "id": "D",
+          "text": "$4$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The first line has slope $-\\frac{a}{3}$. If $a \\neq 4$, the second line has slope $-\\frac{4}{a - 4}$. Parallel lines have equal slopes, so $\\frac{a}{3} = \\frac{4}{a - 4}$, which gives $a(a - 4) = 12$, or $a^2 - 4a - 12 = 0$. Factoring gives $(a - 6)(a + 2) = 0$, so $a = 6$ or $a = -2$. For $a = -2$, the lines are $-2x + 3y = 7$ and $4x - 6y = 2$ (equivalently $-2x + 3y = -1$), which are distinct parallel lines. Choices A and C are incorrect because they are the solutions of $a^2 + 4a - 12 = 0$, which results from a sign error when factoring or expanding. Choice D is incorrect because if $a = 4$, the second equation becomes $4x = 2$, a vertical line, which is not parallel to the first line."
+    },
+    {
+      "id": "M-0034",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A store sold $x$ packs of pens at $3.50$ dollars per pack and $y$ packs of markers at $5.25$ dollars per pack, for total revenue of $420$ dollars. This is represented by $3.5x + 5.25y = 420$. Which statement best interprets the slope of the graph of this equation in the $xy$-plane?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "For every $3$ additional packs of pens sold, $2$ fewer packs of markers are sold."
+        },
+        {
+          "id": "B",
+          "text": "For every $2$ additional packs of pens sold, $3$ fewer packs of markers are sold."
+        },
+        {
+          "id": "C",
+          "text": "For every $3$ additional packs of pens sold, $2$ additional packs of markers are sold."
+        },
+        {
+          "id": "D",
+          "text": "The store sold $\\frac{2}{3}$ as many packs of pens as packs of markers."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Solving for $y$ gives $y = -\\frac{3.5}{5.25}x + 80 = -\\frac{2}{3}x + 80$, so the slope is $-\\frac{2}{3}$. For total revenue to stay at $420$ dollars, each increase of $3$ in $x$ corresponds to a decrease of $2$ in $y$: $3$ more packs of pens add $10.50$ dollars, which is offset by $2$ fewer packs of markers. Choice B is incorrect because it describes a slope of $-\\frac{3}{2}$, inverting the ratio. Choice C is incorrect because it describes a positive slope; selling more of one item must mean selling fewer of the other. Choice D is incorrect because the slope describes a rate of change between $x$ and $y$, not a ratio of the quantities sold."
+    },
+    {
+      "id": "M-0035",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In the $xy$-plane, a line passes through the points $\\left(-\\frac{3}{2}, 4\\right)$ and $\\left(\\frac{5}{2}, -2\\right)$. What is the $x$-coordinate of the $x$-intercept of this line?",
+      "acceptedAnswers": {
+        "exactRational": "7/6",
+        "acceptedDecimals": [
+          "1.166",
+          "1.167"
+        ],
+        "displayAnswer": "7/6 (or 1.166, 1.167)"
+      },
+      "explanation": "The slope is $\\frac{-2 - 4}{\\frac{5}{2} - \\left(-\\frac{3}{2}\\right)} = \\frac{-6}{4} = -\\frac{3}{2}$. Using point-slope form with $\\left(-\\frac{3}{2}, 4\\right)$: $y - 4 = -\\frac{3}{2}\\left(x + \\frac{3}{2}\\right)$. Setting $y = 0$ gives $-4 = -\\frac{3}{2}\\left(x + \\frac{3}{2}\\right)$, so $x + \\frac{3}{2} = \\frac{8}{3}$ and $x = \\frac{8}{3} - \\frac{3}{2} = \\frac{7}{6}$."
+    },
+    {
+      "id": "M-0036",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, line $q$ has equation $kx + 5y = c$, where $k$ and $c$ are constants. Line $q$ is perpendicular to the line $2x - 3y = 7$ and has the same $x$-intercept as the line $4x + y = 12$. What is the value of $k + c$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-30$"
+        },
+        {
+          "id": "B",
+          "text": "$-\\frac{40}{3}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{21}{2}$"
+        },
+        {
+          "id": "D",
+          "text": "$30$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The line $2x - 3y = 7$ can be written as $y = \\frac{2}{3}x - \\frac{7}{3}$, so its slope is $\\frac{2}{3}$. Line $q$ can be written as $y = -\\frac{k}{5}x + \\frac{c}{5}$, so its slope is $-\\frac{k}{5}$. Perpendicular slopes are negative reciprocals, so $-\\frac{k}{5} = -\\frac{3}{2}$, and $k = \\frac{15}{2}$. The line $4x + y = 12$ crosses the $x$-axis where $y = 0$, at $(3, 0)$. Line $q$ must also pass through $(3, 0)$, so $\\frac{15}{2}(3) + 5(0) = c$, and $c = \\frac{45}{2}$. Therefore, $k + c = \\frac{15}{2} + \\frac{45}{2} = 30$. Choice A is incorrect because it takes the slope of line $q$ as $\\frac{k}{5}$ instead of $-\\frac{k}{5}$, giving $k = -\\frac{15}{2}$ and $c = -\\frac{45}{2}$. Choice B is incorrect because it makes line $q$ parallel, not perpendicular, to $2x - 3y = 7$: $k = -\\frac{10}{3}$ and $c = -10$. Choice C is incorrect because it uses the $x$-intercept, $3$, as the value of $c$ instead of substituting the point $(3, 0)$ into the equation of line $q$."
+    }
+  ]
+}

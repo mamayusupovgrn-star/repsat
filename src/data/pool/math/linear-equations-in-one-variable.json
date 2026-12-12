@@ -1,0 +1,481 @@
+{
+  "skill": "Linear equations in one variable",
+  "section": "math",
+  "domain": "Algebra",
+  "questions": [
+    {
+      "id": "M-0001",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "What value of $x$ is the solution to the equation $3x + 14 = 41$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$9$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{55}{3}$"
+        },
+        {
+          "id": "C",
+          "text": "$27$"
+        },
+        {
+          "id": "D",
+          "text": "$81$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Subtracting $14$ from both sides gives $3x = 27$, and dividing both sides by $3$ gives $x = 9$. Choice B is incorrect; it results from adding $14$ to $41$ instead of subtracting. Choice C is incorrect; this is the value of $3x$, not $x$. Choice D is incorrect; it results from multiplying $27$ by $3$ instead of dividing."
+    },
+    {
+      "id": "M-0002",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "If $\\frac{2}{3}y = 18$, what is the value of $y$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$9$"
+        },
+        {
+          "id": "B",
+          "text": "$12$"
+        },
+        {
+          "id": "C",
+          "text": "$27$"
+        },
+        {
+          "id": "D",
+          "text": "$54$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Multiplying both sides of the equation by $\\frac{3}{2}$, the reciprocal of $\\frac{2}{3}$, gives $y = 18 \\cdot \\frac{3}{2} = 27$. Choice A is incorrect; it results from dividing $18$ by $2$ and ignoring the $3$. Choice B is incorrect; it results from multiplying $18$ by $\\frac{2}{3}$ instead of dividing by it. Choice D is incorrect; it results from multiplying $18$ by $3$ and ignoring the $2$."
+    },
+    {
+      "id": "M-0003",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "What value of $n$ is the solution to the equation $6(n - 3) = 42$?",
+      "acceptedAnswers": {
+        "exactRational": "10",
+        "acceptedDecimals": [
+          "10"
+        ],
+        "displayAnswer": "10"
+      },
+      "explanation": "Dividing both sides of $6(n - 3) = 42$ by $6$ gives $n - 3 = 7$. Adding $3$ to both sides gives $n = 10$. (Alternatively, distribute to get $6n - 18 = 42$, so $6n = 60$ and $n = 10$.)"
+    },
+    {
+      "id": "M-0004",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A food pantry has $240$ pounds of rice and gives away $16$ pounds of rice each day. Which equation can be used to find $d$, the number of days after which the pantry will have $64$ pounds of rice remaining?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$240 - 16d = 64$"
+        },
+        {
+          "id": "B",
+          "text": "$64 - 16d = 240$"
+        },
+        {
+          "id": "C",
+          "text": "$240d - 16 = 64$"
+        },
+        {
+          "id": "D",
+          "text": "$16d = 240 + 64$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. After $d$ days, the pantry has given away $16d$ pounds of rice, so the amount remaining is $240 - 16d$ pounds. Setting this equal to $64$ gives $240 - 16d = 64$. Choice B is incorrect; it switches the starting amount and the remaining amount. Choice C is incorrect; it multiplies the starting amount, rather than the daily amount, by $d$. Choice D is incorrect; it adds the remaining amount to the starting amount instead of subtracting."
+    },
+    {
+      "id": "M-0005",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "If $x - 5 = 11$, what is the value of $3(x - 5)$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$16$"
+        },
+        {
+          "id": "B",
+          "text": "$33$"
+        },
+        {
+          "id": "C",
+          "text": "$43$"
+        },
+        {
+          "id": "D",
+          "text": "$48$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Since $x - 5 = 11$, substituting $11$ for $x - 5$ gives $3(x - 5) = 3(11) = 33$. Choice A is incorrect; this is the value of $x$. Choice C is incorrect; it is the value of $3x - 5$. Choice D is incorrect; it is the value of $3x$."
+    },
+    {
+      "id": "M-0006",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "What value of $y$ satisfies the equation $9y - 4 = 5y + 20$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{8}{7}$"
+        },
+        {
+          "id": "B",
+          "text": "$4$"
+        },
+        {
+          "id": "C",
+          "text": "$6$"
+        },
+        {
+          "id": "D",
+          "text": "$24$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Subtracting $5y$ from both sides gives $4y - 4 = 20$. Adding $4$ to both sides gives $4y = 24$, so $y = 6$. Choice A is incorrect; it results from adding $5y$ to the left side and subtracting $4$ from the right side ($14y = 16$). Choice B is incorrect; it results from subtracting $4$ from $20$ instead of adding ($4y = 16$). Choice D is incorrect; this is the value of $4y$, not $y$."
+    },
+    {
+      "id": "M-0007",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "What is the solution to the equation $\\frac{x}{3} + \\frac{x}{6} = 5$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{5}{2}$"
+        },
+        {
+          "id": "B",
+          "text": "$10$"
+        },
+        {
+          "id": "C",
+          "text": "$30$"
+        },
+        {
+          "id": "D",
+          "text": "$45$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Multiplying each term by $6$, the least common denominator, gives $2x + x = 30$, or $3x = 30$. Dividing both sides by $3$ gives $x = 10$. Choice A is incorrect; it results from combining $\\frac{x}{3} + \\frac{x}{6}$ into $2x$ instead of $\\frac{x}{2}$. Choice C is incorrect; it results from multiplying only the right side by $6$ and then treating the left side as $x$. Choice D is incorrect; it results from adding the denominators to get $\\frac{x}{9} = 5$."
+    },
+    {
+      "id": "M-0008",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "$$4(2x - 1) - 3(x - 5) = 27$$ What value of $x$ is the solution to the given equation?",
+      "acceptedAnswers": {
+        "exactRational": "16/5",
+        "acceptedDecimals": [
+          "3.2"
+        ],
+        "displayAnswer": "16/5 (or 3.2)"
+      },
+      "explanation": "Distributing gives $8x - 4 - 3x + 15 = 27$. Combining like terms gives $5x + 11 = 27$, so $5x = 16$ and $x = \\frac{16}{5}$, or $3.2$. Note that $-3(x - 5) = -3x + 15$; distributing the negative sign incorrectly as $-3x - 15$ would give the incorrect value $x = \\frac{46}{5}$."
+    },
+    {
+      "id": "M-0009",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "$$\\frac{2x + 3}{5} = \\frac{x + 4}{2}$$ What is the solution to the given equation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-14$"
+        },
+        {
+          "id": "B",
+          "text": "$-1$"
+        },
+        {
+          "id": "C",
+          "text": "$-\\frac{7}{8}$"
+        },
+        {
+          "id": "D",
+          "text": "$2$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Multiplying both sides by $10$ (or cross-multiplying) gives $2(2x + 3) = 5(x + 4)$. Distributing gives $4x + 6 = 5x + 20$. Subtracting $4x$ and $20$ from both sides gives $-14 = x$. Choice B is incorrect; it results from multiplying only the $x$-terms by $2$ and $5$, giving $4x + 3 = 5x + 4$. Choice C is incorrect; it results from multiplying each numerator by its own denominator, giving $5(2x + 3) = 2(x + 4)$. Choice D is incorrect; it results from distributing on the left side but not the right side, giving $4x + 6 = 5x + 4$."
+    },
+    {
+      "id": "M-0010",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A school robotics club has $\\$1{,}200$ in its account and spends $\\$75$ each week on parts. The equation $1{,}200 - 75w = 450$ represents this situation, where $w$ is the number of weeks. Which of the following is the best interpretation of the solution to the equation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The club will have spent all of its money after $10$ weeks."
+        },
+        {
+          "id": "B",
+          "text": "The club will have spent a total of $\\$450$ after $10$ weeks."
+        },
+        {
+          "id": "C",
+          "text": "The club will have $\\$450$ remaining in its account after $16$ weeks."
+        },
+        {
+          "id": "D",
+          "text": "The club will have $\\$450$ remaining in its account after $10$ weeks."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Solving $1{,}200 - 75w = 450$ gives $75w = 750$, so $w = 10$. The expression $1{,}200 - 75w$ represents the amount remaining in the account after $w$ weeks, so the solution means the club will have $\\$450$ remaining after $10$ weeks. Choice A is incorrect; after $10$ weeks the club still has $\\$450$. Choice B is incorrect; after $10$ weeks the club has spent $\\$750$, not $\\$450$. Choice C is incorrect; $16$ is the number of weeks it would take to spend all $\\$1{,}200$."
+    },
+    {
+      "id": "M-0011",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "$$4(3x + 2) - 2x = 10x + 8$$ How many solutions does the given equation have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Zero"
+        },
+        {
+          "id": "B",
+          "text": "Exactly one"
+        },
+        {
+          "id": "C",
+          "text": "Exactly two"
+        },
+        {
+          "id": "D",
+          "text": "Infinitely many"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Distributing gives $12x + 8 - 2x = 10x + 8$, which simplifies to $10x + 8 = 10x + 8$. Both sides are identical, so the equation is true for every value of $x$ and has infinitely many solutions. Choice A is incorrect; a linear equation has no solution only when the $x$-coefficients are equal but the constants differ. Choice B is incorrect; a linear equation has exactly one solution only when the coefficients of $x$ on the two sides differ. Choice C is incorrect; a linear equation in one variable cannot have exactly two solutions."
+    },
+    {
+      "id": "M-0012",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "Maya is saving to buy a bicycle that costs $\\$540$. She has already saved $\\$96$ and plans to save $\\$37$ each week. After how many weeks will Maya have saved exactly enough to buy the bicycle?",
+      "acceptedAnswers": {
+        "exactRational": "12",
+        "acceptedDecimals": [
+          "12"
+        ],
+        "displayAnswer": "12"
+      },
+      "explanation": "After $w$ weeks, Maya will have $96 + 37w$ dollars. Setting this equal to $540$ gives $96 + 37w = 540$. Subtracting $96$ from both sides gives $37w = 444$, so $w = 12$."
+    },
+    {
+      "id": "M-0013",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A store discounted the original price of a jacket by $20\\%$. A customer then used a coupon that took an additional $\\$6$ off the discounted price and paid $\\$66$ for the jacket. How many dollars greater was the jacket's original price than the amount the customer paid?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$16.50$"
+        },
+        {
+          "id": "B",
+          "text": "$18$"
+        },
+        {
+          "id": "C",
+          "text": "$20.40$"
+        },
+        {
+          "id": "D",
+          "text": "$24$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Let $p$ be the original price in dollars. The discounted price is $0.8p$, and after the coupon the customer paid $0.8p - 6$. So $0.8p - 6 = 66$, which gives $0.8p = 72$ and $p = 90$. The original price was $90 - 66 = 24$ dollars greater than the amount paid. Choice A is incorrect; it results from ignoring the coupon and solving $0.8p = 66$, so $p = 82.5$ and $82.5 - 66 = 16.5$. Choice B is incorrect; this is the amount of the $20\\%$ discount alone ($0.2 \\cdot 90 = 18$) and leaves out the $\\$6$ coupon. Choice C is incorrect; it results from increasing $72$ by $20\\%$ to get $86.4$ instead of dividing $72$ by $0.8$."
+    },
+    {
+      "id": "M-0014",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "$$\\frac{3}{4}(8x - p) = 6x - 15$$ In the given equation, $p$ is a constant. If the equation has infinitely many solutions, what is the value of $p$?",
+      "acceptedAnswers": {
+        "exactRational": "20",
+        "acceptedDecimals": [
+          "20"
+        ],
+        "displayAnswer": "20"
+      },
+      "explanation": "Distributing on the left side gives $6x - \\frac{3}{4}p = 6x - 15$. For the equation to have infinitely many solutions, the two sides must be identical. The $x$-terms already match, so the constants must also match: $-\\frac{3}{4}p = -15$. Multiplying both sides by $-\\frac{4}{3}$ gives $p = 20$."
+    },
+    {
+      "id": "M-0015",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "$$4(ax + 3) - 2 = 6x + b$$ In the given equation, $a$ and $b$ are constants. If the equation has no solution, which of the following must be true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$a = \\frac{3}{2}$ and $b = 10$"
+        },
+        {
+          "id": "B",
+          "text": "$a = \\frac{3}{2}$ and $b \\ne 10$"
+        },
+        {
+          "id": "C",
+          "text": "$a \\ne \\frac{3}{2}$ and $b = 10$"
+        },
+        {
+          "id": "D",
+          "text": "$a = 6$ and $b \\ne 10$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Distributing and combining like terms on the left side gives $4ax + 10 = 6x + b$. A linear equation has no solution when the coefficients of $x$ on the two sides are equal but the constant terms are different. So $4a = 6$, which gives $a = \\frac{3}{2}$, and $b \\ne 10$. Choice A is incorrect; if $a = \\frac{3}{2}$ and $b = 10$, the two sides are identical and the equation has infinitely many solutions. Choice C is incorrect; if $a \\ne \\frac{3}{2}$, the coefficients of $x$ differ and the equation has exactly one solution. Choice D is incorrect; it results from setting $a$ equal to $6$ without accounting for the factor of $4$ multiplying $ax$."
+    },
+    {
+      "id": "M-0016",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "Tank P contains $820$ liters of water and is being drained at a constant rate of $14$ liters per minute. At the same time, Tank Q, which contains $260$ liters of water, is being filled at a constant rate of $21$ liters per minute. How many liters of water will Tank P contain at the moment the two tanks contain equal amounts of water?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$16$"
+        },
+        {
+          "id": "B",
+          "text": "$560$"
+        },
+        {
+          "id": "C",
+          "text": "$596$"
+        },
+        {
+          "id": "D",
+          "text": "$1{,}940$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. After $t$ minutes, Tank P contains $820 - 14t$ liters and Tank Q contains $260 + 21t$ liters. Setting these equal gives $820 - 14t = 260 + 21t$, so $560 = 35t$ and $t = 16$. At that moment, Tank P contains $820 - 14(16) = 820 - 224 = 596$ liters (and Tank Q contains $260 + 21(16) = 596$ liters, which confirms the answer). Choice A is incorrect; this is the number of minutes, not the number of liters. Choice B is incorrect; this is the difference between the starting amounts. Choice D is incorrect; it results from treating both tanks as being filled, solving $820 + 14t = 260 + 21t$ to get $t = 80$, and finding $260 + 21(80)$."
+    },
+    {
+      "id": "M-0017",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "$$6(ax - 3) + 2x = 20x + b$$ In the given equation, $a$ and $b$ are constants. If the equation has infinitely many solutions, what is the value of $a + b$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-21$"
+        },
+        {
+          "id": "B",
+          "text": "$-15$"
+        },
+        {
+          "id": "C",
+          "text": "$-\\frac{44}{3}$"
+        },
+        {
+          "id": "D",
+          "text": "$21$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Distributing gives $6ax - 18 + 2x = 20x + b$, or $(6a + 2)x - 18 = 20x + b$. For infinitely many solutions, the coefficients of $x$ must be equal and the constants must be equal: $6a + 2 = 20$, so $a = 3$, and $b = -18$. Therefore $a + b = 3 + (-18) = -15$. Choice A is incorrect; it results from a sign error that gives $a = -3$. Choice C is incorrect; it results from ignoring the $2x$ term and solving $6a = 20$. Choice D is incorrect; it results from taking $b = 18$ instead of $-18$."
+    },
+    {
+      "id": "M-0018",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "$$\\frac{x - a}{b} = \\frac{x + 2a}{3b} + 1$$ In the given equation, $a$ and $b$ are positive constants. Which expression represents the solution to the equation in terms of $a$ and $b$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{-a + 3b}{2}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{5a + 1}{2}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{5a + b}{2}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{5a + 3b}{2}$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Multiplying every term by $3b$, the least common denominator, gives $3(x - a) = x + 2a + 3b$. Distributing gives $3x - 3a = x + 2a + 3b$. Subtracting $x$ from both sides and adding $3a$ to both sides gives $2x = 5a + 3b$, so $x = \\frac{5a + 3b}{2}$. Choice A is incorrect; it results from subtracting $3a$ from the right side instead of adding it. Choice B is incorrect; it results from not multiplying the constant $1$ by $3b$. Choice C is incorrect; it results from multiplying the constant $1$ by $b$ instead of $3b$."
+    }
+  ]
+}

@@ -229,7 +229,7 @@ describe("Stage 3 Exam Shell", () => {
     fireEvent.click(exitBtn);
     fireEvent.click(screen.getByRole("button", { name: "Exit to Home" }));
     expect(
-      screen.getByRole("heading", { level: 1, name: "One More Run." }),
+      screen.getByRole("heading", { level: 1, name: /Good (morning|afternoon|evening)/ }),
     ).toBeInTheDocument();
   });
 });

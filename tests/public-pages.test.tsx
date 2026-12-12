@@ -18,17 +18,13 @@ describe("Public Pages & Routing", () => {
     vi.restoreAllMocks();
   });
 
-  it("renders homepage with hero, all 3 module cards, rehearse strip, and footer disclaimer", () => {
+  it("renders /practice with the run picker as its heading, all 3 module cards, and footer disclaimer", () => {
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
-    renderRoute("/");
+    renderRoute("/practice");
 
     expect(
-      screen.getByRole("heading", { level: 1, name: "One More Run." }),
+      screen.getByRole("heading", { level: 1, name: "Choose a Practice Run" }),
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole("link", { name: "Start Intro Run — 4 Questions" }),
-    ).toHaveAttribute("href", "/run/intro");
-
     expect(
       screen.getByRole("heading", { level: 3, name: "Intro Mini-Run" }),
     ).toBeInTheDocument();
@@ -42,9 +38,10 @@ describe("Public Pages & Routing", () => {
       screen.getByRole("heading", { level: 3, name: "Math Module" }),
     ).toBeInTheDocument();
 
+    // Timing and tool demos now live on How It Works
     expect(
-      screen.getByRole("heading", { level: 2, name: "What You'll Rehearse" }),
-    ).toBeInTheDocument();
+      screen.queryByRole("heading", { level: 2, name: "What You'll Rehearse" }),
+    ).toBeNull();
 
     const footer = screen.getByRole("contentinfo");
     expect(within(footer).getByText(TRADEMARK_DISCLAIMER)).toBeInTheDocument();
@@ -53,7 +50,7 @@ describe("Public Pages & Routing", () => {
   });
 
   it("switches timing mode between Timed Mode (Standard) and Untimed Mode and updates module links", () => {
-    renderRoute("/");
+    renderRoute("/practice");
 
     const timedRadio = screen.getByRole("radio", {
       name: "Timed Mode (Standard)",
@@ -63,8 +60,8 @@ describe("Public Pages & Routing", () => {
     expect(timedRadio).toHaveAttribute("aria-checked", "true");
     expect(untimedRadio).toHaveAttribute("aria-checked", "false");
 
-    expect(screen.getByText("27 Questions · 32:00")).toBeInTheDocument();
-    expect(screen.getByText("22 Questions · 35:00")).toBeInTheDocument();
+    expect(screen.getByText("27 questions · 32 min")).toBeInTheDocument();
+    expect(screen.getByText("22 questions · 35 min")).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "Start Intro Run" }),
     ).toHaveAttribute("href", "/run/intro");
@@ -79,8 +76,8 @@ describe("Public Pages & Routing", () => {
 
     expect(timedRadio).toHaveAttribute("aria-checked", "false");
     expect(untimedRadio).toHaveAttribute("aria-checked", "true");
-    expect(screen.getByText("27 Questions · Untimed")).toBeInTheDocument();
-    expect(screen.getByText("22 Questions · Untimed")).toBeInTheDocument();
+    expect(screen.getByText("27 questions · untimed")).toBeInTheDocument();
+    expect(screen.getByText("22 questions · untimed")).toBeInTheDocument();
     expect(
       screen.getByRole("link", { name: "Start Intro Run" }),
     ).toHaveAttribute("href", "/run/intro");
@@ -90,6 +87,32 @@ describe("Public Pages & Routing", () => {
     expect(
       screen.getByRole("link", { name: "Start Math Module" }),
     ).toHaveAttribute("href", "/run/math?mode=untimed");
+  });
+
+  it("switches practice sets between Set 1, Set 2, and Set 3 independently for R&W and Math", () => {
+    renderRoute("/practice");
+
+    const rwSetGroup = screen.getByRole("radiogroup", {
+      name: "Reading & Writing Module practice set",
+    });
+    const mathSetGroup = screen.getByRole("radiogroup", {
+      name: "Math Module practice set",
+    });
+
+    fireEvent.click(within(rwSetGroup).getByRole("radio", { name: "Set 2" }));
+    fireEvent.click(within(mathSetGroup).getByRole("radio", { name: "Set 3" }));
+
+    expect(
+      screen.getByRole("link", { name: "Start R&W Module" }),
+    ).toHaveAttribute("href", "/run/rw?mode=timed&module=2");
+    expect(
+      screen.getByRole("link", { name: "Start Math Module" }),
+    ).toHaveAttribute("href", "/run/math?mode=timed&module=3");
+
+    fireEvent.click(screen.getByRole("radio", { name: "Untimed Mode" }));
+    expect(
+      screen.getByRole("link", { name: "Start R&W Module" }),
+    ).toHaveAttribute("href", "/run/rw?mode=untimed&module=2");
   });
 
   it("renders /about with exact heading, inline notice, and footer disclaimer", () => {
@@ -104,6 +127,9 @@ describe("Public Pages & Routing", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { level: 2, name: "Open-Source Notices" }),
+    ).toBeInTheDocument();
+    expect(
+      screen.getByRole("heading", { level: 2, name: "What You'll Rehearse" }),
     ).toBeInTheDocument();
     expect(screen.getByText(/THIRD_PARTY_NOTICES\.txt/)).toBeInTheDocument();
 

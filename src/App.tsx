@@ -1,16 +1,26 @@
-import { ViewTransition, type ReactNode } from "react";
+import { useState, ViewTransition, type ReactNode } from "react";
 import { Route, Routes, useLocation } from "react-router";
-import { HomePage } from "./pages/HomePage";
+import { AppShell } from "./components/app/AppShell";
+import { TodayPage } from "./pages/TodayPage";
+import { PracticePage } from "./pages/PracticePage";
+import { ProgressPage } from "./pages/ProgressPage";
+import { MistakesPage } from "./pages/MistakesPage";
+import { MistakeReviewPage } from "./pages/MistakeReviewPage";
+import { DailyPage } from "./pages/DailyPage";
 import { AboutPage } from "./pages/AboutPage";
 import { PrivacyPage } from "./pages/PrivacyPage";
 import { TermsPage } from "./pages/TermsPage";
 import { ExamRunPage } from "./pages/ExamRunPage";
 import { SavedRunReviewPage } from "./pages/SavedRunReviewPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
+import { loadRunHistory } from "./storage/storage-service";
+import { backfillActivity } from "./progress/activity";
+import { backfillMistakes } from "./progress/mistakes";
+import { toIsoDay } from "./progress/dates";
 
+/** Full-screen pages outside the shell get the same page transition */
 function RouteReveal({ children }: { children: ReactNode }) {
   const { pathname } = useLocation();
-  // Keyed by path, so a navigation (run in a transition by the router) exits one page and enters the next
   return (
     <ViewTransition key={pathname} enter="page-in" exit="page-out" default="none">
       <div className="ui-route-enter">{children}</div>
@@ -18,38 +28,44 @@ function RouteReveal({ children }: { children: ReactNode }) {
   );
 }
 
+/** Seeds the activity log and mistakes queue from older saved runs; a no-op once they exist */
+function backfillFromHistory() {
+  const { runs } = loadRunHistory();
+  backfillActivity(runs);
+  backfillMistakes(runs, toIsoDay(new Date()));
+  return true;
+}
+
 export default function App() {
+  // Before the first render, so every page (and a run finished on first visit) sees the seeded data
+  useState(backfillFromHistory);
+
   return (
     <Routes>
+      <Route element={<AppShell />}>
+        <Route path="/" element={<TodayPage />} />
+        <Route path="/practice" element={<PracticePage />} />
+        <Route path="/mistakes" element={<MistakesPage />} />
+        <Route path="/progress" element={<ProgressPage />} />
+        <Route path="/review/:runId" element={<SavedRunReviewPage />} />
+        <Route path="/about" element={<AboutPage />} />
+        <Route path="/privacy" element={<PrivacyPage />} />
+        <Route path="/terms" element={<TermsPage />} />
+        <Route path="*" element={<NotFoundPage />} />
+      </Route>
       <Route
-        path="/"
+        path="/daily"
         element={
           <RouteReveal>
-            <HomePage />
+            <DailyPage />
           </RouteReveal>
         }
       />
       <Route
-        path="/about"
+        path="/mistakes/review"
         element={
           <RouteReveal>
-            <AboutPage />
-          </RouteReveal>
-        }
-      />
-      <Route
-        path="/privacy"
-        element={
-          <RouteReveal>
-            <PrivacyPage />
-          </RouteReveal>
-        }
-      />
-      <Route
-        path="/terms"
-        element={
-          <RouteReveal>
-            <TermsPage />
+            <MistakeReviewPage />
           </RouteReveal>
         }
       />
@@ -74,22 +90,6 @@ export default function App() {
         element={
           <RouteReveal>
             <ExamRunPage key="math" runType="math" />
-          </RouteReveal>
-        }
-      />
-      <Route
-        path="/review/:runId"
-        element={
-          <RouteReveal>
-            <SavedRunReviewPage />
-          </RouteReveal>
-        }
-      />
-      <Route
-        path="*"
-        element={
-          <RouteReveal>
-            <NotFoundPage />
           </RouteReveal>
         }
       />

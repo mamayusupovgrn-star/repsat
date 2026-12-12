@@ -101,7 +101,7 @@ describe("storage-service", () => {
     expect(loadActiveRun()).toEqual({ run: null, corrupted: false });
   });
 
-  it("saves completed scored runs newest-first, caps strictly at 10, excludes intro runs, and clears history", () => {
+  it("saves completed scored runs newest-first, caps strictly at MAX_SAVED_RUNS, excludes intro runs, and clears history", () => {
     expect(loadRunHistory()).toEqual({ runs: [], corrupted: false });
 
     // Saving an intro run must be ignored
@@ -116,18 +116,18 @@ describe("storage-service", () => {
     );
     expect(loadRunHistory()).toEqual({ runs: [], corrupted: false });
 
-    // Save 12 scored runs -> strictly keeps newest 10 (12 down to 3)
-    for (let i = 1; i <= 12; i += 1) {
+    // Save cap + 2 scored runs -> strictly keeps the newest MAX_SAVED_RUNS
+    for (let i = 1; i <= MAX_SAVED_RUNS + 2; i += 1) {
       saveCompletedRun(makeCompletedRun(i));
     }
 
     const { runs, corrupted } = loadRunHistory();
     expect(corrupted).toBe(false);
     expect(runs).toHaveLength(MAX_SAVED_RUNS);
-    expect(runs[0].runId).toBe("completed-12");
-    expect(runs[9].runId).toBe("completed-3");
+    expect(runs[0].runId).toBe(`completed-${MAX_SAVED_RUNS + 2}`);
+    expect(runs[MAX_SAVED_RUNS - 1].runId).toBe("completed-3");
     expect(getCompletedRunById("completed-1")).toBeNull();
-    expect(getCompletedRunById("completed-12")?.runId).toBe("completed-12");
+    expect(getCompletedRunById("completed-3")?.runId).toBe("completed-3");
 
     clearRunHistory();
     expect(loadRunHistory()).toEqual({ runs: [], corrupted: false });

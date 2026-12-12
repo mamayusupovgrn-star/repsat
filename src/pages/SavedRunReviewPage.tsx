@@ -1,14 +1,12 @@
 import { Link, useNavigate, useParams } from "react-router";
 import { ArrowLeft, FileQuestion } from "lucide-react";
-import { getQuestionBank } from "../data/questions";
+import { getQuestionBank, moduleRunUrl } from "../data/questions";
 import { scoreCompletedRun } from "../engine/scoring-engine";
 import {
   findEarlierRuns,
   getCompletedRunById,
   loadRunHistory,
 } from "../storage/storage-service";
-import { PublicHeader } from "../components/layout/PublicHeader";
-import { PublicFooter } from "../components/layout/PublicFooter";
 import { ModuleSummaryScreen } from "../components/summary/ModuleSummaryScreen";
 
 function formatCompletionDateTime(epochMs: number): string {
@@ -28,10 +26,7 @@ export function SavedRunReviewPage() {
 
   if (!record || record.runType === "intro") {
     return (
-      <div className="flex min-h-svh flex-col ui-canvas theme-auto">
-        <PublicHeader />
-
-        <main className="mx-auto flex w-full max-w-[1040px] flex-1 flex-col justify-center px-4 py-12 md:px-6">
+      <div className="mx-auto flex w-full max-w-[1040px] flex-col justify-center px-4 py-12 md:px-6">
           <section className="mx-auto w-full max-w-[640px] rounded-none ui-glass p-6 md:p-7 ui-reveal ui-stagger-0">
             <FileQuestion
               size={28}
@@ -58,14 +53,11 @@ export function SavedRunReviewPage() {
               </Link>
             </div>
           </section>
-        </main>
-
-        <PublicFooter />
       </div>
     );
   }
 
-  const bank = getQuestionBank(record.runType);
+  const bank = getQuestionBank(record.runType, record.moduleNumber);
   const flaggedSet = new Set(record.flaggedQuestionIds ?? []);
   const reconstructedAttempts: Record<
     string,
@@ -91,18 +83,15 @@ export function SavedRunReviewPage() {
   });
 
   return (
-    <div className="flex min-h-svh flex-col ui-canvas theme-auto">
-      <PublicHeader />
-
-      <main className="mx-auto w-full max-w-[1040px] flex-1 px-4 pt-6 pb-10 md:px-6">
+    <div className="mx-auto w-full max-w-[1040px] px-4 pt-6 pb-10 md:px-6">
         <div className="relative z-[1] mx-auto mb-2 flex w-[calc(100%-32px)] max-w-[880px] flex-wrap items-center justify-between gap-3 md:w-full">
           <div className="space-y-1">
             <Link
-              to="/"
+              to="/progress"
               className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--accent)] no-underline hover:underline"
             >
               <ArrowLeft size={16} strokeWidth={2} aria-hidden="true" />
-              <span>Back to Home</span>
+              <span>Back to Progress</span>
             </Link>
 
             <h1 className="x-title">
@@ -126,12 +115,15 @@ export function SavedRunReviewPage() {
             record.runType,
           )}
           onOneMoreRun={() =>
-            navigate(`/run/${record.runType}?mode=${record.timingMode}`)
+            navigate(
+              moduleRunUrl(
+                record.runType,
+                record.timingMode,
+                record.moduleNumber,
+              ),
+            )
           }
         />
-      </main>
-
-      <PublicFooter />
     </div>
   );
 }

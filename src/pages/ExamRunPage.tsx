@@ -2,7 +2,11 @@ import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 import { AlertTriangle, X } from "lucide-react";
 import type { QuestionAsset, RunType } from "../data/schemas/question-schema";
-import { getQuestionBank } from "../data/questions";
+import {
+  getQuestionBank,
+  resolveModuleNumber,
+  type ModuleNumber,
+} from "../data/questions";
 import {
   canHideTimer,
   computeRemainingSeconds,
@@ -49,6 +53,7 @@ import { ReferenceSheetModal } from "../components/tools/ReferenceSheetModal";
 import { CheckYourWorkScreen } from "../components/summary/CheckYourWorkScreen";
 import { ModuleSummaryScreen } from "../components/summary/ModuleSummaryScreen";
 import { MiniRunCompleteScreen } from "../components/summary/MiniRunCompleteScreen";
+import { recordRunPractice } from "../progress/record";
 
 export interface ExamRunPageProps {
   runType: RunType;
@@ -104,6 +109,7 @@ interface HydratedBootSnapshot {
 
 function computeBootSnapshot(
   runType: RunType,
+  moduleNumber: ModuleNumber,
   modeParam: string | null,
   totalQuestions: number,
   defaultDurationSeconds: number | null,
@@ -111,7 +117,11 @@ function computeBootSnapshot(
   const { run: savedRun, corrupted } = loadActiveRun();
   const now = Date.now();
 
-  if (savedRun !== null && savedRun.runType === runType) {
+  if (
+    savedRun !== null &&
+    savedRun.runType === runType &&
+    resolveModuleNumber(savedRun.moduleNumber) === moduleNumber
+  ) {
     const remaining =
       savedRun.timingMode === "timed" && savedRun.deadlineEpochMs !== null
         ? computeRemainingSeconds(savedRun.deadlineEpochMs, now)
@@ -175,13 +185,16 @@ function computeBootSnapshot(
 export function ExamRunPage({ runType }: ExamRunPageProps) {
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const bank = getQuestionBank(runType);
+  const moduleNumber: ModuleNumber =
+    runType === "intro" ? 1 : resolveModuleNumber(searchParams.get("module"));
+  const bank = getQuestionBank(runType, moduleNumber);
   const totalQuestions = bank.questions.length;
 
   const bootRef = useRef<HydratedBootSnapshot | null>(null);
   if (bootRef.current === null) {
     bootRef.current = computeBootSnapshot(
       runType,
+      moduleNumber,
       searchParams.get("mode"),
       totalQuestions,
       bank.defaultDurationSeconds,
@@ -270,7 +283,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
     triggerEl: HTMLElement | null;
   } | null>(null);
 
-  const prevRunTypeRef = useRef<RunType>(runType);
+  const prevRunKeyRef = useRef<string>(`${runType}:${moduleNumber}`);
 
   const resetRunState = useCallback(
     (nextMode: "timed" | "untimed", durationSeconds: number | null) => {
@@ -317,14 +330,15 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
     [],
   );
 
-  // When switching between /run/intro, /run/rw, or /run/math while mounted, reset cleanly for the new module
+  // When switching between /run/intro, /run/rw, /run/math, or module sets while mounted, reset cleanly
   useEffect(() => {
-    if (prevRunTypeRef.current === runType) return;
-    prevRunTypeRef.current = runType;
-    const nextBank = getQuestionBank(runType);
+    const nextKey = `${runType}:${moduleNumber}`;
+    if (prevRunKeyRef.current === nextKey) return;
+    prevRunKeyRef.current = nextKey;
+    const nextBank = getQuestionBank(runType, moduleNumber);
     const nextMode = resolveInitialTimingMode(runType, searchParams.get("mode"));
     resetRunState(nextMode, nextBank.defaultDurationSeconds);
-  }, [runType, searchParams, resetRunState]);
+  }, [runType, moduleNumber, searchParams, resetRunState]);
 
   const handleOneMoreRun = useCallback(() => {
     resetRunState(timingMode, bank.defaultDurationSeconds);
@@ -362,6 +376,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
           schemaVersion: 1,
           runId: runIdRef.current,
           runType: bank.bankId,
+          moduleNumber,
           moduleTitle: bank.title,
           timingMode,
           completedAtEpochMs: submittedAtEpochMs,
@@ -374,6 +389,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
           submittedAnswers,
           flaggedQuestionIds,
         });
+        recordRunPractice(result, new Date(submittedAtEpochMs));
         setEarlierRuns(findEarlierRuns(savedRuns, runIdRef.current, bank.bankId));
       }
 
@@ -392,7 +408,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
       setReferenceSheetOpen(false);
       setZoomedAssetState(null);
     },
-    [bank, timingMode, startedAtEpochMs],
+    [bank, moduleNumber, timingMode, startedAtEpochMs],
   );
 
   const finalizeRunRef = useRef(finalizeRun);
@@ -414,6 +430,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
       schemaVersion: 1,
       runId,
       runType,
+      ...(runType !== "intro" ? { moduleNumber } : {}),
       timingMode,
       startedAtEpochMs,
       deadlineEpochMs,
@@ -433,6 +450,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
   }, [
     runId,
     runType,
+    moduleNumber,
     timingMode,
     startedAtEpochMs,
     deadlineEpochMs,

@@ -1,0 +1,567 @@
+{
+  "skill": "Linear functions",
+  "section": "math",
+  "domain": "Algebra",
+  "questions": [
+    {
+      "id": "M-0037",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The function $f$ is defined by $f(x) = 7x - 9$. What is the value of $f(-3)$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-30$"
+        },
+        {
+          "id": "B",
+          "text": "$-12$"
+        },
+        {
+          "id": "C",
+          "text": "$12$"
+        },
+        {
+          "id": "D",
+          "text": "$30$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Substituting $-3$ for $x$ gives $f(-3) = 7(-3) - 9 = -21 - 9 = -30$.\n\nChoice B is incorrect. This results from adding $9$ instead of subtracting it: $-21 + 9 = -12$.\n\nChoice C is incorrect. This results from substituting $3$ instead of $-3$: $7(3) - 9 = 12$.\n\nChoice D is incorrect. This is the opposite of the correct value."
+    },
+    {
+      "id": "M-0038",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "The function $h$ is defined by $h(x) = \\frac{x}{4} + 6$. For what value of $x$ is $h(x) = 11$?",
+      "acceptedAnswers": {
+        "exactRational": "20",
+        "acceptedDecimals": [
+          "20"
+        ],
+        "displayAnswer": "20"
+      },
+      "explanation": "Setting $h(x) = 11$ gives $\\frac{x}{4} + 6 = 11$. Subtracting $6$ from both sides gives $\\frac{x}{4} = 5$, and multiplying both sides by $4$ gives $x = 20$."
+    },
+    {
+      "id": "M-0039",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A plumber charges for a repair job according to the function $C(h) = 85h + 60$, where $C(h)$ is the total charge, in dollars, for a job that lasts $h$ hours. What is the best interpretation of $60$ in this context?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The charge, in dollars, for each hour of work"
+        },
+        {
+          "id": "B",
+          "text": "The total charge, in dollars, for a job that lasts $1$ hour"
+        },
+        {
+          "id": "C",
+          "text": "A fixed charge, in dollars, that does not depend on the number of hours worked"
+        },
+        {
+          "id": "D",
+          "text": "The number of hours a typical job lasts"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The constant term $60$ is the value of $C(h)$ when $h = 0$; it is added to every charge no matter how many hours the job lasts, so it represents a fixed charge, in dollars.\n\nChoice A is incorrect. The charge for each hour is the coefficient of $h$, which is $85$.\n\nChoice B is incorrect. The total charge for a $1$-hour job is $C(1) = 85 + 60 = 145$ dollars.\n\nChoice D is incorrect. The number $60$ is measured in dollars, not hours."
+    },
+    {
+      "id": "M-0040",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The table shows several values of $x$ and their corresponding values of $f(x)$ for the linear function $f$. Which equation defines $f$?",
+      "assets": [
+        {
+          "id": "LF-04-T1",
+          "kind": "table",
+          "title": "Values of the Linear Function f",
+          "altText": "Table with x values 0, 1, 2, 3 and f(x) values 5, 8, 11, 14.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Values of $x$ and $f(x)$",
+            "headers": [
+              "$x$",
+              "$f(x)$"
+            ],
+            "rows": [
+              [
+                "0",
+                "5"
+              ],
+              [
+                "1",
+                "8"
+              ],
+              [
+                "2",
+                "11"
+              ],
+              [
+                "3",
+                "14"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$f(x) = 5x + 3$"
+        },
+        {
+          "id": "B",
+          "text": "$f(x) = 3x + 5$"
+        },
+        {
+          "id": "C",
+          "text": "$f(x) = x + 5$"
+        },
+        {
+          "id": "D",
+          "text": "$f(x) = 8x$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. When $x = 0$, $f(x) = 5$, so the $y$-intercept is $5$. Each time $x$ increases by $1$, $f(x)$ increases by $3$, so the slope is $3$. Therefore $f(x) = 3x + 5$.\n\nChoice A is incorrect. This switches the slope and the $y$-intercept; it gives $f(0) = 3$, not $5$.\n\nChoice C is incorrect. This uses a slope of $1$; it gives $f(1) = 6$, not $8$.\n\nChoice D is incorrect. This matches only the point $(1, 8)$; it gives $f(0) = 0$, not $5$."
+    },
+    {
+      "id": "M-0041",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The graph of the linear function $f$ in the $xy$-plane has a slope of $-2$ and a $y$-intercept of $(0, 7)$. Which equation defines $f$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$f(x) = 7x - 2$"
+        },
+        {
+          "id": "B",
+          "text": "$f(x) = -2x - 7$"
+        },
+        {
+          "id": "C",
+          "text": "$f(x) = 2x + 7$"
+        },
+        {
+          "id": "D",
+          "text": "$f(x) = -2x + 7$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. A linear function with slope $m$ and $y$-intercept $(0, b)$ can be written as $f(x) = mx + b$. Here $m = -2$ and $b = 7$, so $f(x) = -2x + 7$.\n\nChoice A is incorrect. This switches the slope and the $y$-intercept.\n\nChoice B is incorrect. This has a $y$-intercept of $(0, -7)$.\n\nChoice C is incorrect. This has a slope of $2$."
+    },
+    {
+      "id": "M-0042",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The height $h(t)$, in centimeters, of a burning candle $t$ hours after it is lit is given by $h(t) = 24 - 1.5t$. What is the height of the candle, in centimeters, $6$ hours after it is lit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$9$"
+        },
+        {
+          "id": "B",
+          "text": "$15$"
+        },
+        {
+          "id": "C",
+          "text": "$18$"
+        },
+        {
+          "id": "D",
+          "text": "$33$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Substituting $6$ for $t$ gives $h(6) = 24 - 1.5(6) = 24 - 9 = 15$ centimeters.\n\nChoice A is incorrect. This is the amount the candle burns down in $6$ hours, not its remaining height.\n\nChoice C is incorrect. This results from subtracting $6$ from $24$ without multiplying by the rate $1.5$.\n\nChoice D is incorrect. This results from adding $9$ to $24$ instead of subtracting it."
+    },
+    {
+      "id": "M-0043",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "For the linear function $f$, $f(2) = 11$ and $f(6) = 23$. Which equation defines $f$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$f(x) = 3x + 11$"
+        },
+        {
+          "id": "B",
+          "text": "$f(x) = 6x - 1$"
+        },
+        {
+          "id": "C",
+          "text": "$f(x) = \\frac{1}{3}x + \\frac{31}{3}$"
+        },
+        {
+          "id": "D",
+          "text": "$f(x) = 3x + 5$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The slope of $f$ is $\\frac{23 - 11}{6 - 2} = \\frac{12}{4} = 3$, so $f(x) = 3x + b$. Since $f(2) = 11$, $3(2) + b = 11$, so $b = 5$. Therefore $f(x) = 3x + 5$. Check: $f(6) = 18 + 5 = 23$.\n\nChoice A is incorrect. This uses $11$, the value of $f(2)$, as the $y$-intercept; it gives $f(2) = 17$.\n\nChoice B is incorrect. This uses a slope of $\\frac{12}{2} = 6$; it gives $f(6) = 35$, not $23$.\n\nChoice C is incorrect. This uses the reciprocal of the slope, $\\frac{4}{12}$; it gives $f(6) = \\frac{37}{3}$, not $23$."
+    },
+    {
+      "id": "M-0044",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "The function $f$ is defined by $f(x) = 5x - 4$. The function $g$ is defined by $g(x) = f(x - 3) + 2$. What is the value of $g(7)$?",
+      "acceptedAnswers": {
+        "exactRational": "18",
+        "acceptedDecimals": [
+          "18"
+        ],
+        "displayAnswer": "18"
+      },
+      "explanation": "By the definition of $g$, $g(7) = f(7 - 3) + 2 = f(4) + 2$. Since $f(4) = 5(4) - 4 = 16$, it follows that $g(7) = 16 + 2 = 18$."
+    },
+    {
+      "id": "M-0045",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The table shows the volume $V$, in gallons, of water remaining in a tank $t$ minutes after the tank began draining. The volume is a linear function of time. Which equation defines $V$?",
+      "assets": [
+        {
+          "id": "LF-09-T1",
+          "kind": "table",
+          "title": "Water Remaining in a Draining Tank",
+          "altText": "Table with time 0, 5, 10, 15 minutes and volume 640, 580, 520, 460 gallons.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Volume of water remaining in the tank",
+            "headers": [
+              "Time, $t$ (minutes)",
+              "Volume, $V$ (gallons)"
+            ],
+            "rows": [
+              [
+                "0",
+                "640"
+              ],
+              [
+                "5",
+                "580"
+              ],
+              [
+                "10",
+                "520"
+              ],
+              [
+                "15",
+                "460"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$V = 640 - 12t$"
+        },
+        {
+          "id": "B",
+          "text": "$V = 640 - 60t$"
+        },
+        {
+          "id": "C",
+          "text": "$V = 580 - 12t$"
+        },
+        {
+          "id": "D",
+          "text": "$V = 640 - \\frac{1}{12}t$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. When $t = 0$, $V = 640$, so the constant term is $640$. Every $5$ minutes the volume decreases by $60$ gallons, so the rate is $\\frac{-60}{5} = -12$ gallons per minute. Therefore $V = 640 - 12t$.\n\nChoice B is incorrect. This treats the decrease of $60$ gallons as the decrease per minute, but $60$ gallons drain every $5$ minutes.\n\nChoice C is incorrect. This uses the volume after $5$ minutes, $580$, as the initial volume.\n\nChoice D is incorrect. This uses minutes per gallon, $\\frac{5}{60}$, instead of gallons per minute."
+    },
+    {
+      "id": "M-0046",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The function $f$ is defined by $f(x) = \\frac{2}{3}x - 8$. At which point does the graph of $y = f(x)$ in the $xy$-plane cross the $x$-axis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$(0, -8)$"
+        },
+        {
+          "id": "B",
+          "text": "$(-12, 0)$"
+        },
+        {
+          "id": "C",
+          "text": "$(12, 0)$"
+        },
+        {
+          "id": "D",
+          "text": "$\\left(\\frac{16}{3}, 0\\right)$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The graph crosses the $x$-axis where $f(x) = 0$. Solving $\\frac{2}{3}x - 8 = 0$ gives $\\frac{2}{3}x = 8$, so $x = 8 \\cdot \\frac{3}{2} = 12$. The point is $(12, 0)$.\n\nChoice A is incorrect. This is the $y$-intercept, where the graph crosses the $y$-axis.\n\nChoice B is incorrect. This results from a sign error when isolating $x$.\n\nChoice D is incorrect. This results from multiplying $8$ by $\\frac{2}{3}$ instead of dividing $8$ by $\\frac{2}{3}$."
+    },
+    {
+      "id": "M-0047",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A gym charges a one-time joining fee plus the same fee each month. The total amount a member has paid is $\\$214$ after $4$ months and $\\$430$ after $10$ months. What is the joining fee, in dollars?",
+      "acceptedAnswers": {
+        "exactRational": "70",
+        "acceptedDecimals": [
+          "70"
+        ],
+        "displayAnswer": "70"
+      },
+      "explanation": "The total paid is a linear function of the number of months. The monthly fee is the slope: $\\frac{430 - 214}{10 - 4} = \\frac{216}{6} = 36$ dollars per month. After $4$ months the member has paid $4(36) = 144$ dollars in monthly fees, so the joining fee is $214 - 144 = 70$ dollars."
+    },
+    {
+      "id": "M-0048",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A hiker walks down a trail at a constant rate. The function $E(t) = 2{,}450 - 18t$ gives the hiker's elevation, in feet, $t$ minutes after leaving a lookout point. What is the best interpretation of $18$ in this context?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The hiker's elevation at the lookout point is $18$ feet."
+        },
+        {
+          "id": "B",
+          "text": "The hiker's elevation decreases by $18$ feet each minute."
+        },
+        {
+          "id": "C",
+          "text": "The hiker reaches the end of the trail $18$ minutes after leaving the lookout point."
+        },
+        {
+          "id": "D",
+          "text": "The hiker's elevation increases by $18$ feet each minute."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The coefficient of $t$ is $-18$, so for each increase of $1$ minute in $t$, $E(t)$ changes by $-18$. That is, the elevation decreases by $18$ feet each minute.\n\nChoice A is incorrect. The elevation at the lookout point is $E(0) = 2{,}450$ feet.\n\nChoice C is incorrect. Nothing in the function gives when the trail ends, and $18$ is a rate in feet per minute, not a time.\n\nChoice D is incorrect. Because $18t$ is subtracted, the elevation decreases, not increases, as $t$ increases."
+    },
+    {
+      "id": "M-0049",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "For the linear function $f$, $f(3) = 2f(1)$ and $f(5) = 18$. What is the value of $f(10)$?",
+      "acceptedAnswers": {
+        "exactRational": "33",
+        "acceptedDecimals": [
+          "33"
+        ],
+        "displayAnswer": "33"
+      },
+      "explanation": "Write $f(x) = mx + b$. The condition $f(3) = 2f(1)$ gives $3m + b = 2(m + b)$, or $3m + b = 2m + 2b$, which simplifies to $m = b$. The condition $f(5) = 18$ gives $5m + b = 18$; substituting $b = m$ gives $6m = 18$, so $m = 3$ and $b = 3$. Therefore $f(x) = 3x + 3$ and $f(10) = 30 + 3 = 33$."
+    },
+    {
+      "id": "M-0050",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A bakery's weekly profit $P$, in dollars, from selling $x$ loaves of bread is modeled by the function $P(x) = 3.5x - 420$. The bakery breaks even in a week when its weekly profit is $\\$0$. Which expression represents the number of loaves the bakery must sell in a week, in addition to the number needed to break even, for its weekly profit to be $k$ dollars, where $k > 0$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$3.5k$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{k - 420}{3.5}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{k + 420}{3.5}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{k}{3.5}$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The bakery breaks even when $3.5x - 420 = 0$, or $x = \\frac{420}{3.5}$ loaves. Its weekly profit is $k$ dollars when $3.5x - 420 = k$, or $x = \\frac{k + 420}{3.5}$ loaves. The number of loaves beyond the break-even number is $\\frac{k + 420}{3.5} - \\frac{420}{3.5} = \\frac{k}{3.5}$. This makes sense in context: once the fixed costs are covered, each additional loaf adds $\\$3.50$ of profit, so $\\frac{k}{3.5}$ more loaves add $k$ dollars.\n\nChoice A is incorrect. This multiplies the profit by the profit per loaf instead of dividing by it, so the result is not a number of loaves.\n\nChoice B is incorrect. This solves $3.5x + 420 = k$, treating the fixed costs as added to the profit rather than subtracted.\n\nChoice C is incorrect. This is the total number of loaves needed for a profit of $k$ dollars, not the number in addition to the break-even number."
+    },
+    {
+      "id": "M-0051",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The functions $f$ and $g$ are linear, and $g(x) = f(2x - 1)$ for all values of $x$. The table shows three values of $x$ and their corresponding values of $g(x)$. Which equation defines $f$?",
+      "assets": [
+        {
+          "id": "LF-15-T1",
+          "kind": "table",
+          "title": "Values of the Linear Function g",
+          "altText": "Table with x values 1, 3, 6 and g(x) values -1, 11, 29.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Values of $x$ and $g(x)$",
+            "headers": [
+              "$x$",
+              "$g(x)$"
+            ],
+            "rows": [
+              [
+                "1",
+                "$-1$"
+              ],
+              [
+                "3",
+                "11"
+              ],
+              [
+                "6",
+                "29"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$f(x) = 3x - 4$"
+        },
+        {
+          "id": "B",
+          "text": "$f(x) = 3x - 10$"
+        },
+        {
+          "id": "C",
+          "text": "$f(x) = 6x - 7$"
+        },
+        {
+          "id": "D",
+          "text": "$f(x) = 12x - 13$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. From the table, as $x$ increases from $1$ to $3$, $g(x)$ increases from $-1$ to $11$, so the slope of $g$ is $\\frac{12}{2} = 6$. Then $g(1) = -1$ gives $g(x) = 6x - 7$, which also matches $g(6) = 29$. To find $f$, let $u = 2x - 1$, so $x = \\frac{u + 1}{2}$. Then $f(u) = g\\left(\\frac{u + 1}{2}\\right) = 6 \\cdot \\frac{u + 1}{2} - 7 = 3u - 4$, so $f(x) = 3x - 4$. Check: $f(2x - 1) = 3(2x - 1) - 4 = 6x - 7$.\n\nChoice B is incorrect. This substitutes $\\frac{x - 1}{2}$ into $g$, undoing the transformation in the wrong direction; then $f(2x - 1) = 6x - 13$.\n\nChoice C is incorrect. This is $g(x)$, not $f(x)$; then $f(2x - 1) = 12x - 13$.\n\nChoice D is incorrect. This applies the transformation to $g$ again, computing $g(2x - 1)$ instead of undoing it."
+    },
+    {
+      "id": "M-0052",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The function $f$ is defined by $f(x) = -2x + 5$. The function $g$ is defined by $g(x) = f(x - k) + 3$, where $k$ is a constant. If $g(x) = -2x + 20$ for all values of $x$, what is the value of $k$?",
+      "acceptedAnswers": {
+        "exactRational": "6",
+        "acceptedDecimals": [
+          "6"
+        ],
+        "displayAnswer": "6"
+      },
+      "explanation": "By the definition of $g$, $g(x) = -2(x - k) + 5 + 3 = -2x + 2k + 8$. Since $g(x) = -2x + 20$ for all $x$, the constant terms must be equal: $2k + 8 = 20$. Therefore $2k = 12$ and $k = 6$."
+    },
+    {
+      "id": "M-0053",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "For the linear function $f$, the graph of $y = f(x) + 3$ in the $xy$-plane passes through the point $(1, 10)$, and the graph of $y = f(2x)$ passes through the point $(3, 1)$. What is the value of $f(0)$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{41}{5}$"
+        },
+        {
+          "id": "B",
+          "text": "$10$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{59}{5}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{29}{2}$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Since $(1, 10)$ is on the graph of $y = f(x) + 3$, $f(1) + 3 = 10$, so $f(1) = 7$. Since $(3, 1)$ is on the graph of $y = f(2x)$, $f(2 \\cdot 3) = 1$, so $f(6) = 1$. The slope of $f$ is $\\frac{1 - 7}{6 - 1} = -\\frac{6}{5}$, so $f(0) = f(1) - \\left(-\\frac{6}{5}\\right) = 7 + \\frac{6}{5} = \\frac{41}{5}$.\n\nChoice B is incorrect. This results from using $f(3) = 1$ instead of $f(6) = 1$.\n\nChoice C is incorrect. This results from using $f(1) = 10$, ignoring the $+3$.\n\nChoice D is incorrect. This results from using both $f(1) = 10$ and $f(3) = 1$."
+    },
+    {
+      "id": "M-0054",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "For the linear function $f$, $f(x + 4) = f(x) + 10$ for all values of $x$, and $f(6) = 2$. Which equation defines $f$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$f(x) = 10x - 58$"
+        },
+        {
+          "id": "B",
+          "text": "$f(x) = \\frac{2}{5}x - \\frac{2}{5}$"
+        },
+        {
+          "id": "C",
+          "text": "$f(x) = \\frac{5}{2}x - 13$"
+        },
+        {
+          "id": "D",
+          "text": "$f(x) = \\frac{5}{2}x + 2$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Write $f(x) = mx + b$. Then $f(x + 4) = mx + 4m + b$, so the condition $f(x + 4) = f(x) + 10$ gives $4m = 10$, or $m = \\frac{5}{2}$. Since $f(6) = 2$, $\\frac{5}{2}(6) + b = 2$, so $15 + b = 2$ and $b = -13$. Therefore $f(x) = \\frac{5}{2}x - 13$.\n\nChoice A is incorrect. This treats $10$ as the change in $f(x)$ for each increase of $1$ in $x$, but $10$ is the change for each increase of $4$; it gives $f(x + 4) = f(x) + 40$.\n\nChoice B is incorrect. This uses the reciprocal of the slope, $\\frac{4}{10}$; it gives $f(x + 4) = f(x) + \\frac{8}{5}$.\n\nChoice D is incorrect. This uses $2$, the value of $f(6)$, as the $y$-intercept; it gives $f(6) = 17$, not $2$."
+    }
+  ]
+}

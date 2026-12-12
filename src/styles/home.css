@@ -63,6 +63,11 @@
   border-radius: 14px;
 }
 
+/* Long labels in narrow buttons must not squeeze the arrow */
+.h-btn svg {
+  flex-shrink: 0;
+}
+
 .h-btn svg {
   transition: transform var(--dur-ui) var(--ease-out);
 }
@@ -83,273 +88,49 @@
   color: var(--accent);
 }
 
-/* ---------- Header (no bar) ---------- */
-/* A frosted-glass pill that floats over the page as you scroll */
-.h-header {
-  view-transition-name: site-header;
-  position: sticky;
-  top: 12px;
-  z-index: 40;
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  margin: 12px var(--margin) 0;
-  padding: 6px 8px 6px 14px;
-  border-radius: 18px;
-  background-color: var(--glass);
-  -webkit-backdrop-filter: blur(18px) saturate(1.6);
-  backdrop-filter: blur(18px) saturate(1.6);
-  box-shadow: inset 0 0 0 1px var(--glass-edge), 0 12px 32px -20px rgba(11, 16, 51, 0.45); /* taste-skill-ignore: the header floats over content */
-}
-
-.h-wordmark {
+/* Auto / Light / Dark: three small icon buttons in the header */
+.h-theme {
   display: inline-flex;
-  align-items: center;
-  gap: 10px;
-  min-height: 44px;
-  color: var(--ink);
-  font-size: 17px;
-  font-weight: 700;
-  letter-spacing: -0.01em;
-  text-decoration: none;
-}
-
-.h-nav {
-  display: flex;
-  align-items: center;
   gap: 2px;
+  margin-left: 6px;
+  padding: 3px;
+  border-radius: 12px;
+  background-color: var(--surface-2);
 }
 
-.h-nav-link {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  min-height: 44px;
-  padding: 0 10px;
+.h-theme-btn {
+  display: inline-grid;
+  place-items: center;
+  width: 32px;
+  height: 32px;
+  border: 0;
+  border-radius: 9px;
+  background-color: transparent;
+  color: var(--ink-soft);
+  cursor: pointer;
+  transition:
+    background-color var(--dur-ui) var(--ease-out),
+    color var(--dur-ui) var(--ease-out);
+}
+
+.h-theme-btn:hover {
   color: var(--ink);
-  font-size: 15px;
-  font-weight: 500;
-  text-decoration: none;
-  white-space: nowrap;
-  transition: color var(--dur-ui) var(--ease-out);
 }
 
-.h-nav-link:hover {
-  color: var(--accent);
+.h-theme-btn[aria-pressed="true"] {
+  background-color: var(--ink);
+  color: var(--on-ink);
 }
 
 @media (max-width: 560px) {
-  .h-nav-link.h-nav-optional {
-    display: none;
+  .h-theme {
+    margin-left: 2px;
   }
 
-  .h-nav-link {
-    padding: 0 8px;
+  .h-theme-btn {
+    width: 28px;
+    height: 28px;
   }
-}
-
-/* ---------- Resume strip ---------- */
-.h-resume {
-  background-color: var(--navy);
-  color: #ffffff;
-}
-
-.h-resume-inner {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  justify-content: space-between;
-  gap: 12px 24px;
-  padding: 14px var(--margin);
-}
-
-.h-resume .ui-btn-secondary {
-  background-color: rgba(255, 255, 255, 0.12);
-  color: #ffffff;
-}
-
-.h-resume .ui-btn-secondary:hover:not(:disabled) {
-  background-color: rgba(255, 255, 255, 0.2);
-}
-
-.h-resume-primary {
-  background-color: var(--signal);
-  color: var(--navy);
-}
-
-.h-resume-primary:hover {
-  background-color: #ffe74d;
-}
-
-/* ---------- Hero ---------- */
-.h-hero {
-  display: flex;
-  flex-direction: column;
-  /* A full screen on landscape displays; on tall portrait tablets the
-     statement and its sentence stay together instead of a screen apart. */
-  min-height: min(calc(100svh - 64px), calc(72vw + 200px));
-  padding: 0 var(--margin) 28px;
-}
-
-.h-statement {
-  margin: 0;
-  padding-top: clamp(32px, 6vh, 96px);
-  /* "ONE MORE" measures 4.04em in Big Shoulders: size it to the text column
-     so the statement is two lines at every width. */
-  font-size: min(26rem, calc((100vw - 2 * var(--margin) - 16px) / 4.12));
-  line-height: 0.84;
-  color: var(--ink);
-}
-
-.h-line {
-  display: block;
-  overflow: hidden;
-  padding-bottom: 0.02em;
-}
-
-.h-line-right {
-  text-align: right;
-}
-
-.h-line > span {
-  display: inline-block;
-}
-
-/* "RUN." carries the exam's yellow highlight */
-.h-line-right > span {
-  position: relative;
-  isolation: isolate;
-}
-
-.h-line-right > span::before {
-  content: "";
-  position: absolute;
-  inset: 0 -0.03em 0.03em;
-  z-index: -1;
-  background-color: var(--signal);
-  transform-origin: left center;
-}
-
-.h-hero-foot {
-  display: grid;
-  grid-template-columns: minmax(0, 1fr) auto;
-  align-items: end;
-  gap: 24px 48px;
-  margin-top: auto;
-  padding-top: clamp(24px, 4vh, 64px);
-}
-
-.h-hero-sentence {
-  max-width: 44ch;
-  color: var(--ink);
-}
-
-.h-hero-note {
-  display: flex;
-  align-items: center;
-  gap: 8px;
-  margin-top: 12px;
-  color: var(--ink-soft);
-}
-
-/* Device advice is only for phone visitors */
-@media (min-width: 768px) {
-  .h-hero-note {
-    display: none;
-  }
-}
-
-/* "38 days to your SAT" */
-.h-countdown {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 8px 16px;
-  margin-top: 20px;
-}
-
-.h-countdown-line {
-  margin: 0;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: var(--step-lead);
-  line-height: 1;
-  text-transform: uppercase;
-  color: var(--ink);
-}
-
-.h-countdown-num {
-  display: inline-block;
-  padding: 0.04em 0.18em 0;
-  background-color: var(--signal);
-  font-variant-numeric: tabular-nums;
-}
-
-.h-countdown-label {
-  font-size: var(--step-body);
-  font-weight: 600;
-  color: var(--ink);
-}
-
-.h-countdown-input {
-  min-height: 44px;
-  padding: 0 12px;
-  font: inherit;
-  color: var(--ink);
-}
-
-.h-countdown-action {
-  min-height: 44px;
-  padding: 0;
-  border: 0;
-  background: none;
-  font-size: var(--step-small);
-  font-weight: 500;
-  cursor: pointer;
-}
-
-@media (max-width: 767px) {
-  .h-hero {
-    min-height: 0;
-    padding-bottom: 48px;
-  }
-
-  .h-statement {
-    line-height: 0.86;
-    padding-top: 9vh;
-  }
-
-  .h-line-right {
-    text-align: left;
-  }
-
-  .h-hero-foot {
-    grid-template-columns: 1fr;
-    gap: 20px;
-  }
-
-  .h-hero-foot .h-btn {
-    width: 100%;
-  }
-}
-
-/* Masked headline: each line rises from behind its own baseline */
-.h-motion .h-line > span {
-  animation: hLineRise 900ms var(--ease-out) both;
-}
-
-.h-motion .h-line + .h-line > span {
-  animation-delay: 110ms;
-}
-
-/* Once the lines land, a highlighter stroke runs behind "RUN." */
-.h-motion .h-line-right > span::before {
-  animation: hHighlight 520ms cubic-bezier(0.65, 0, 0.35, 1) 820ms both;
-}
-
-.h-motion .h-hero-foot {
-  animation: hFadeUp 700ms var(--ease-out) 380ms both;
 }
 
 @keyframes hHighlight {
@@ -388,11 +169,6 @@
 
 .h-motion .is-in .h-mark::before {
   transform: none;
-}
-
-@keyframes hLineRise {
-  from { transform: translateY(105%); }
-  to { transform: none; }
 }
 
 @keyframes hFadeUp {
@@ -479,147 +255,7 @@
   }
 }
 
-/* ---------- Modules table ---------- */
-.h-modules {
-  background-color: transparent;
-  padding-block: clamp(72px, 9vw, 140px);
-  scroll-margin-top: 0;
-}
-
-.h-modules-top {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: flex-end;
-  justify-content: space-between;
-  gap: 24px 48px;
-}
-
-.h-timing-control {
-  display: flex;
-  flex-direction: column;
-  gap: 8px;
-}
-
-.h-rows {
-  margin: clamp(40px, 5vw, 72px) 0 0;
-  padding: 0;
-  list-style: none;
-}
-
-/* Each module is a glass card over the ink */
-.h-row {
-  display: grid;
-  grid-template-columns: minmax(0, 1.3fr) minmax(0, 1fr) clamp(220px, 19vw, 260px);
-  align-items: center;
-  gap: 8px 24px;
-  margin-bottom: 12px;
-  padding: clamp(18px, 2vw, 28px) clamp(18px, 2.4vw, 32px);
-  border-radius: 20px;
-  background-color: var(--glass);
-  -webkit-backdrop-filter: blur(16px) saturate(1.5);
-  backdrop-filter: blur(16px) saturate(1.5);
-  box-shadow: inset 0 0 0 1px var(--glass-edge); /* taste-skill-ignore: glass edge highlight, not a drop shadow */
-  font-size: clamp(1.25rem, 0.7rem + 1.5vw, 2.125rem);
-  line-height: 1.15;
-  font-weight: 500;
-  color: var(--ink);
-}
-
-.h-row h3,
-.h-row p {
-  margin: 0;
-  font-size: inherit;
-  font-weight: inherit;
-  line-height: inherit;
-}
-
-.h-row .h-row-meta {
-  font-size: var(--step-lead);
-  line-height: 1.3;
-}
-
-.h-row-meta {
-  font-variant-numeric: tabular-nums;
-}
-
-.h-row .h-btn {
-  width: 100%;
-}
-
-.h-part-head {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: baseline;
-  justify-content: space-between;
-  gap: 8px 24px;
-  margin-top: clamp(56px, 7vw, 104px);
-  padding-bottom: 8px;
-}
-
-.h-part-head h2 {
-  margin: 0;
-  font-size: clamp(1.25rem, 0.7rem + 1.5vw, 2.125rem);
-  font-weight: 600;
-  color: var(--accent);
-}
-
-.h-run-row {
-  display: grid;
-  grid-template-columns: 18% 34% 22% minmax(0, 1fr) auto;
-  align-items: center;
-  gap: 6px 24px;
-  padding: 16px 0;
-  font-size: var(--step-lead);
-  line-height: 1.25;
-  font-variant-numeric: tabular-nums;
-}
-
-.h-run-soft {
-  color: var(--ink-soft);
-}
-
-@media (max-width: 1023px) {
-  .h-row {
-    grid-template-columns: minmax(0, 1fr) auto;
-    grid-template-areas:
-      "name btn"
-      "meta btn";
-    row-gap: 4px;
-  }
-
-  .h-row h3 { grid-area: name; }
-  .h-row .h-row-meta { grid-area: meta; font-size: var(--step-body); }
-  .h-row .h-row-action { grid-area: btn; }
-  .h-row .h-btn { min-width: 0; }
-
-  .h-run-row {
-    grid-template-columns: minmax(0, 1fr) auto;
-    font-size: var(--step-body);
-  }
-
-  .h-run-row > :nth-child(3),
-  .h-run-row > :nth-child(4) {
-    color: var(--ink-soft);
-  }
-}
-
-@media (max-width: 639px) {
-  .h-row {
-    grid-template-columns: 1fr;
-    grid-template-areas: "name" "meta" "btn";
-  }
-
-  .h-row .h-row-action { margin-top: 12px; }
-  .h-row .h-btn { width: 100%; }
-  .h-run-row { grid-template-columns: 1fr; gap: 2px; }
-  .h-run-row .h-run-action { margin-top: 8px; }
-}
-
-/* ---------- Workspace picture ---------- */
-.h-workspace {
-  padding-block: clamp(72px, 9vw, 140px);
-}
-
+/* ---------- Workspace picture (How It Works) ---------- */
 .h-frame {
   max-width: 1376px;
   margin-inline: auto;
@@ -683,16 +319,6 @@
   box-shadow: inset 0 2px 0 0 var(--ground); /* taste-skill-ignore: part of the exam UI picture */
   font-size: 14px;
   font-weight: 600;
-}
-
-.h-workspace-caption {
-  max-width: 1376px;
-  margin: 20px auto 0;
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 8px 32px;
-  color: var(--ink-soft);
 }
 
 @media (max-width: 767px) {
@@ -1131,28 +757,12 @@
   row-gap: 32px;
 }
 
-.h-footer-invite {
-  grid-column: 1 / span 7;
-}
-
-.h-footer-invite p {
-  margin: 0 0 28px;
-  font-size: var(--step-head);
-}
-
 .h-footer-links {
   grid-column: 10 / -1;
   display: flex;
   flex-direction: column;
   align-items: flex-start;
   gap: 2px;
-}
-
-.h-footer[data-variant="compact"] .h-footer-links {
-  grid-column: 1 / -1;
-  flex-direction: row;
-  flex-wrap: wrap;
-  column-gap: 24px;
 }
 
 .h-footer-links a {
@@ -1169,16 +779,6 @@
 
 .h-footer-links a:hover {
   color: var(--signal);
-}
-
-.h-footer-cta {
-  background-color: var(--signal);
-  color: var(--navy);
-  transition: background-color var(--dur-ui) var(--ease-out);
-}
-
-.h-footer-cta:hover {
-  background-color: #ffe74d;
 }
 
 .h-footer-legal {
@@ -1201,57 +801,7 @@
   text-align: right;
 }
 
-.h-footer-name {
-  display: block;
-  margin: 0;
-  padding-inline: var(--margin);
-  font-size: 29vw;
-  line-height: 0.8;
-  white-space: nowrap;
-  color: #ffffff;
-  transform: translateY(24%);
-  margin-top: -0.06em;
-  user-select: none;
-}
-
-.h-footer[data-variant="compact"] .h-footer-name {
-  font-size: 22vw;
-}
-
-/* The wordmark starts as an outline; a solid copy is uncovered left to right
-   as the page ends. Browsers without scroll timelines keep the solid wordmark. */
-@supports (animation-timeline: view()) {
-  .h-motion .h-footer-name {
-    position: relative;
-    width: fit-content;
-    color: transparent;
-    -webkit-text-stroke: 2px #ffffff;
-  }
-
-  .h-motion .h-footer-name::after {
-    content: attr(data-text);
-    position: absolute;
-    inset: 0;
-    padding-inline: inherit;
-    color: #ffffff;
-    animation: hNameFill linear both;
-    animation-timeline: --footer;
-    animation-range: entry 60% entry 100%;
-  }
-}
-
-@keyframes hNameFill {
-  from { clip-path: inset(-0.3em 100% -0.3em 0); }
-  to { clip-path: inset(-0.3em 0 -0.3em 0); }
-}
-
-
 @media (max-width: 767px) {
-  .h-footer-invite,
-  .h-footer-links {
-    grid-column: 1 / -1;
-  }
-
   .h-footer-links {
     flex-direction: row;
     flex-wrap: wrap;
@@ -1262,10 +812,6 @@
     font-size: 15px;
   }
 
-  .h-footer-invite .h-btn {
-    width: 100%;
-  }
-
   .h-footer-legal {
     grid-template-columns: 1fr;
   }
@@ -1273,18 +819,11 @@
   .h-footer-legal p:last-child {
     text-align: left;
   }
-
-  .h-footer-name {
-    font-size: 34vw;
-  }
 }
 
 /* ---------- Reduced motion ---------- */
 @media (prefers-reduced-motion: reduce) {
   .h-ink span,
-  .h-motion .h-line > span,
-  .h-motion .h-line-right > span::before,
-  .h-motion .h-hero-foot,
   .h-motion .h-band-detail {
     animation: none;
   }
@@ -1509,39 +1048,6 @@
   color: var(--ink-soft);
 }
 
-/* Tool pictures under "What V1 Includes": a 2×2 set on the text column */
-.d-tools {
-  row-gap: clamp(16px, 2vw, 32px);
-  padding-bottom: clamp(28px, 3.4vw, 52px);
-}
-
-.d-tool {
-  grid-column: span 6;
-  background-color: var(--surface-2);
-  padding: clamp(16px, 2.4vw, 40px);
-}
-
-.d-tool:nth-child(1) { grid-column: 5 / span 4; }
-.d-tool:nth-child(2) { grid-column: 9 / span 4; }
-.d-tool:nth-child(3) { grid-column: 5 / span 4; }
-.d-tool:nth-child(4) { grid-column: 9 / span 4; }
-
-.d-tool > .h-ui {
-  min-height: 240px;
-}
-
-@media (max-width: 899px) {
-  .d-tool:nth-child(n) {
-    grid-column: span 6;
-  }
-}
-
-@media (max-width: 559px) {
-  .d-tool:nth-child(n) {
-    grid-column: 1 / -1;
-  }
-}
-
 /* ---------- Results screen (after a module) ---------- */
 /* Fixed to the viewport: the results column is narrow, so a box-sized layer showed its clipped edges */
 .r-ink {
@@ -1638,114 +1144,18 @@
   }
 }
 
-/* ---------- Score trend per module (Recent Runs) ---------- */
-.h-trends {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 400px), 1fr));
-  gap: 12px;
-  margin: 16px 0 8px;
-}
-
-.h-trend {
-  padding: 20px 24px;
-  border-radius: 20px;
-  background-color: var(--glass);
-  -webkit-backdrop-filter: blur(16px) saturate(1.5);
-  backdrop-filter: blur(16px) saturate(1.5);
-  box-shadow: inset 0 0 0 1px var(--glass-edge); /* taste-skill-ignore: glass edge highlight, not a drop shadow */
-}
-
-.h-trend-label {
-  margin: 0 0 8px;
-  font-family: var(--font-display);
-  font-weight: 800;
-  font-size: var(--step-lead);
-  line-height: 1;
-  text-transform: uppercase;
-  color: var(--ink);
-}
-
-.h-trend-line {
-  display: block;
-  width: 100%;
-  max-width: 320px;
-  height: auto;
-  overflow: visible;
-}
-
-.h-trend-line polyline {
-  fill: none;
-  stroke: var(--ink);
-  stroke-width: 3;
-  stroke-linejoin: round;
-  stroke-linecap: round;
-}
-
-.h-trend-line circle {
-  fill: var(--signal);
-  stroke: var(--ink);
-  stroke-width: 3;
-}
-
-.h-trend-figures {
-  display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 4px 16px;
-  margin: 10px 0 0;
-  font-size: var(--step-body);
-  font-variant-numeric: tabular-nums;
-  color: var(--ink);
-}
-
-.h-trend-change {
-  font-weight: 650;
-}
-
-/* No runs yet: a dashed, faded line that the first module will draw for real */
-.h-trend-empty {
-  max-width: 520px;
-}
-
-.h-trend-empty .h-trend-line polyline {
-  stroke: var(--ink-faint);
-  stroke-dasharray: 2 9;
-}
-
-.h-trend-empty .h-trend-line circle {
-  fill: var(--signal);
-}
-
 /* ---------- Night study theme extras (tokens live in tokens.css) ---------- */
-@media (prefers-color-scheme: dark) {
-  /* Behind the app (overscroll, short pages) */
-  html:has(.theme-auto),
-  html:has(.theme-auto) body {
-    background-color: #0a0e26;
-  }
-
-  .theme-auto.h-paper {
-    background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='11' cy='11' r='1' fill='%23ffffff' fill-opacity='0.09'/%3E%3C/svg%3E");
-  }
-
-  /* Words on a solid yellow highlight keep dark ink; light text on yellow is unreadable */
-  .theme-auto .h-line-right > span,
-  .theme-auto .h-countdown-num {
-    color: #0b1033;
-  }
-
-  /* "RUN." stays light on the dark ground until the highlighter reaches it */
-  .theme-auto.h-motion .h-line-right > span {
-    animation: hInkOnSignal 520ms cubic-bezier(0.65, 0, 0.35, 1) 820ms both;
-  }
-
-  /* Highlighter ink glows on dark paper, so it needs less of it */
-  .theme-auto .h-ink span {
-    opacity: 0.32;
-  }
+/* Behind the app (overscroll, short pages) */
+html[data-theme="dark"]:has(.theme-auto),
+html[data-theme="dark"]:has(.theme-auto) body {
+  background-color: #0a0e26;
 }
 
-@keyframes hInkOnSignal {
-  0%, 45% { color: var(--ink); }
-  55%, 100% { color: #0b1033; }
+[data-theme="dark"] .theme-auto.h-paper {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='22' height='22'%3E%3Ccircle cx='11' cy='11' r='1' fill='%23ffffff' fill-opacity='0.09'/%3E%3C/svg%3E");
+}
+
+/* Highlighter ink glows on dark paper, so it needs less of it */
+[data-theme="dark"] .theme-auto .h-ink span {
+  opacity: 0.32;
 }
