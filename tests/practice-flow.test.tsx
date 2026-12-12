@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import App from "../src/App";
 import { getQuestionBank } from "../src/data/questions";
+import { POOL_TOPICS } from "../src/data/pool";
 import { computeStreak, loadActivity } from "../src/progress/activity";
 import { loadDailyAttempts, pickDailyQuestion } from "../src/progress/daily";
 import { addDays, toIsoDay } from "../src/progress/dates";
@@ -57,6 +58,39 @@ describe("Daily question", () => {
 
     renderAt("/daily");
     expect(screen.getByText("Come back tomorrow for a new question")).toBeInTheDocument();
+  });
+});
+
+describe("Practice by topic", () => {
+  it("lists every pool topic on the Practice page", () => {
+    renderAt("/practice");
+    for (const topic of POOL_TOPICS) {
+      expect(screen.getByRole("link", { name: `Practice ${topic.skill}` })).toHaveAttribute(
+        "href",
+        `/practice/topic/${topic.slug}`,
+      );
+    }
+  });
+
+  it("checks each answer, keeps misses for review and counts toward the streak", () => {
+    const today = toIsoDay(new Date());
+    const topic = POOL_TOPICS[0];
+    const [first] = topic.questions;
+    renderAt(`/practice/topic/${topic.slug}`);
+
+    expect(screen.getByText(`1 of ${topic.questions.length}`)).toBeInTheDocument();
+    answer(first, false);
+    fireEvent.click(screen.getByRole("button", { name: "Check" }));
+
+    expect(screen.getByText("Not quite")).toBeInTheDocument();
+    expect(screen.getByText("Added to your mistakes for another try.")).toBeInTheDocument();
+    expect(loadMistakes()[first.id]).toMatchObject({ box: 1 });
+    expect(computeStreak(loadActivity(), today).current).toBe(1);
+  });
+
+  it("sends an unknown topic back to Practice", () => {
+    renderAt("/practice/topic/not-a-topic");
+    expect(screen.getByRole("heading", { level: 1, name: "Choose a Practice Run" })).toBeInTheDocument();
   });
 });
 

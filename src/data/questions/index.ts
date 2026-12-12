@@ -4,6 +4,7 @@ import type {
   RunType,
   SectionType,
 } from "../schemas/question-schema";
+import { POOL_TOPICS } from "../pool";
 import miniRunRaw from "./mini-run.json";
 import rwModule1Raw from "./rw-module-1.json";
 import rwModule2Raw from "./rw-module-2.json";
@@ -63,14 +64,14 @@ export function getAllSectionQuestions(section: SectionType): Question[] {
   return MODULE_NUMBERS.flatMap((n) => modules[n].questions);
 }
 
-/** Looks a question up by id across every bank */
+/** Looks a question up by id across every bank and the topic pool */
 export function findQuestion(id: string): Question | undefined {
   const allBanks: QuestionBank[] = [
     ...MODULE_NUMBERS.map((n) => RW_MODULES[n]),
     ...MODULE_NUMBERS.map((n) => MATH_MODULES[n]),
     INTRO_BANK,
   ];
-  for (const bank of allBanks) {
+  for (const bank of [...allBanks, ...POOL_TOPICS]) {
     const question = bank.questions.find((q) => q.id === id);
     if (question) return question;
   }

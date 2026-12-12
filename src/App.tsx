@@ -7,6 +7,7 @@ import { ProgressPage } from "./pages/ProgressPage";
 import { MistakesPage } from "./pages/MistakesPage";
 import { MistakeReviewPage } from "./pages/MistakeReviewPage";
 import { DailyPage } from "./pages/DailyPage";
+import { TopicPracticePage } from "./pages/TopicPracticePage";
 import { AboutPage } from "./pages/AboutPage";
 import { PrivacyPage } from "./pages/PrivacyPage";
 import { TermsPage } from "./pages/TermsPage";
@@ -58,6 +59,14 @@ export default function App() {
         element={
           <RouteReveal>
             <DailyPage />
+          </RouteReveal>
+        }
+      />
+      <Route
+        path="/practice/topic/:slug"
+        element={
+          <RouteReveal>
+            <TopicPracticePage />
           </RouteReveal>
         }
       />

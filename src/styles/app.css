@@ -2067,8 +2067,13 @@ button.a-task:active {
   font-size: 14px;
 }
 
-/* ---------- Recent runs ---------- */
-.rs-recent {
+/* ---------- Topics and recent runs ---------- */
+.rs-topic-group + .rs-topic-group {
+  margin-top: 32px;
+}
+
+.rs-recent,
+.rs-topics {
   margin-top: clamp(64px, 8vw, 104px);
 }
 
