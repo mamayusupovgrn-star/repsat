@@ -166,6 +166,110 @@
       "explanation": "Choice C is correct. Subtracting $5y$ from both sides gives $4y - 4 = 20$. Adding $4$ to both sides gives $4y = 24$, so $y = 6$. Choice A is incorrect; it results from adding $5y$ to the left side and subtracting $4$ from the right side ($14y = 16$). Choice B is incorrect; it results from subtracting $4$ from $20$ instead of adding ($4y = 16$). Choice D is incorrect; this is the value of $4y$, not $y$."
     },
     {
+      "id": "M-0511",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Priya's phone data plan costs $30$ dollars per month plus $6$ dollars for each gigabyte of data she uses beyond the plan's limit. Last month her bill was $54$ dollars. How many gigabytes beyond the limit did Priya use last month?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$4$"
+        },
+        {
+          "id": "B",
+          "text": "$9$"
+        },
+        {
+          "id": "C",
+          "text": "$14$"
+        },
+        {
+          "id": "D",
+          "text": "$24$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Let $g$ be the number of gigabytes beyond the limit. The bill is the flat $30$ dollars plus $6$ dollars for each extra gigabyte, so $30 + 6g = 54$. Subtract $30$ from both sides: $6g = 24$. Divide by $6$: $g = 4$.\n\nChoice B is incorrect. This is $\\frac{54}{6}$, which ignores the flat $30$ dollar monthly charge.\n\nChoice C is incorrect. This is $\\frac{54 + 30}{6}$, which comes from adding the $30$ dollars to the bill instead of subtracting it.\n\nChoice D is incorrect. This is $54 - 30$, the amount Priya paid for extra data, in dollars. It still needs to be divided by $6$ dollars per gigabyte."
+    },
+    {
+      "id": "M-0512",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "What value of $x$ is the solution to the equation $1.2x - 0.8 = 4$?",
+      "acceptedAnswers": {
+        "exactRational": "4",
+        "acceptedDecimals": [
+          "4"
+        ],
+        "displayAnswer": "4"
+      },
+      "explanation": "Add $0.8$ to both sides: $1.2x = 4.8$. Divide both sides by $1.2$: $x = \\frac{4.8}{1.2} = 4$. Check: $1.2(4) - 0.8 = 4.8 - 0.8 = 4$."
+    },
+    {
+      "id": "M-0513",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "If $3x - 4 = 11$, what is the value of $6x - 8$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$5$"
+        },
+        {
+          "id": "B",
+          "text": "$11$"
+        },
+        {
+          "id": "C",
+          "text": "$22$"
+        },
+        {
+          "id": "D",
+          "text": "$30$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Notice that $6x - 8 = 2(3x - 4)$. Since $3x - 4 = 11$, it follows that $6x - 8 = 2(11) = 22$. You can also solve first: $3x = 15$, so $x = 5$ and $6(5) - 8 = 22$.\n\nChoice A is incorrect. This is the value of $x$, not the value of $6x - 8$.\n\nChoice B is incorrect. This is the value of $3x - 4$. The expression $6x - 8$ is twice that.\n\nChoice D is incorrect. This is the value of $6x$. The $8$ still needs to be subtracted."
+    },
+    {
+      "id": "M-0514",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "What value of $x$ is the solution to the equation $5(x + 2) = 2x + 31$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$3$"
+        },
+        {
+          "id": "B",
+          "text": "$7$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{29}{3}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{41}{3}$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Distribute the $5$ to get $5x + 10 = 2x + 31$. Subtract $2x$ from both sides: $3x + 10 = 31$. Subtract $10$ from both sides: $3x = 21$. Divide by $3$: $x = 7$. Check: $5(7 + 2) = 45$ and $2(7) + 31 = 45$.\n\nChoice A is incorrect. This comes from adding $2x$ to the left side instead of subtracting it, which gives $7x + 10 = 31$, so $7x = 21$ and $x = 3$.\n\nChoice C is incorrect. This comes from multiplying only the $x$ by $5$, which gives $5x + 2 = 2x + 31$, so $3x = 29$.\n\nChoice D is incorrect. This comes from adding $10$ to $31$ instead of subtracting it, which gives $3x = 41$."
+    },
+    {
       "id": "M-0007",
       "section": "math",
       "domain": "Algebra",
@@ -314,6 +418,110 @@
         "displayAnswer": "12"
       },
       "explanation": "After $w$ weeks, Maya will have $96 + 37w$ dollars. Setting this equal to $540$ gives $96 + 37w = 540$. Subtracting $96$ from both sides gives $37w = 444$, so $w = 12$."
+    },
+    {
+      "id": "M-0515",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "When a coffee roaster roasts green coffee beans, the roasted coffee weighs $85\\%$ of what the green beans weighed. The equation $0.85w = 34$ relates $w$, the weight, in pounds, of the green beans in one batch, to the weight of the roasted coffee the batch produces. Which of the following is the best interpretation of the solution to the equation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Roasting $34$ pounds of green beans produces $40$ pounds of roasted coffee."
+        },
+        {
+          "id": "B",
+          "text": "Roasting $39.1$ pounds of green beans produces $34$ pounds of roasted coffee."
+        },
+        {
+          "id": "C",
+          "text": "Roasting $40$ pounds of green beans produces $34$ pounds of roasted coffee."
+        },
+        {
+          "id": "D",
+          "text": "Roasting $40$ pounds of green beans reduces their weight by $34$ pounds."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. In the equation, $0.85w$ is the weight of roasted coffee made from $w$ pounds of green beans, so the equation says the batch produces $34$ pounds of roasted coffee. Dividing both sides by $0.85$ gives $w = \\frac{34}{0.85} = 40$. So the solution means that roasting $40$ pounds of green beans produces $34$ pounds of roasted coffee.\n\nChoice A is incorrect. This switches the roles of the two weights. Roasting makes the beans lighter, so the roasted coffee can't weigh more than the green beans.\n\nChoice B is incorrect. This comes from adding $15\\%$ to $34$ ($34 \\cdot 1.15 = 39.1$) instead of dividing $34$ by $0.85$. Roasting $39.1$ pounds of green beans would produce only about $33.2$ pounds of roasted coffee.\n\nChoice D is incorrect. The $34$ pounds is the weight of the roasted coffee that remains, not the weight lost. Roasting $40$ pounds of green beans reduces their weight by only $40 - 34 = 6$ pounds."
+    },
+    {
+      "id": "M-0516",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A hiker completed a $12$-mile trail in $5$ hours. She hiked the uphill section at an average speed of $2$ miles per hour and the rest of the trail, all downhill, at an average speed of $3$ miles per hour. How many miles long is the uphill section?",
+      "acceptedAnswers": {
+        "exactRational": "6",
+        "acceptedDecimals": [
+          "6"
+        ],
+        "displayAnswer": "6"
+      },
+      "explanation": "Let $u$ be the length, in miles, of the uphill section. Then the downhill section is $12 - u$ miles. Time equals distance divided by speed, so the uphill part took $\\frac{u}{2}$ hours and the downhill part took $\\frac{12 - u}{3}$ hours. The total time is $5$ hours: $\\frac{u}{2} + \\frac{12 - u}{3} = 5$. Multiply every term by $6$: $3u + 2(12 - u) = 30$, so $3u + 24 - 2u = 30$ and $u = 6$. Check: $6$ miles uphill takes $3$ hours and $6$ miles downhill takes $2$ hours, for a total of $5$ hours."
+    },
+    {
+      "id": "M-0517",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Which of the following equations has no solution?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$5(x - 2) + 3 = 5x - 7$"
+        },
+        {
+          "id": "B",
+          "text": "$5(x - 2) + 3 = 3x - 7$"
+        },
+        {
+          "id": "C",
+          "text": "$5(x - 2) + 3 = -5x + 7$"
+        },
+        {
+          "id": "D",
+          "text": "$5(x - 2) + 3 = 5x - 10$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The left side of every equation simplifies to $5(x - 2) + 3 = 5x - 10 + 3 = 5x - 7$. In choice D, the equation becomes $5x - 7 = 5x - 10$. Subtracting $5x$ from both sides gives $-7 = -10$, which is never true, so the equation has no solution. This happens because both sides have the same $x$-term but different constants.\n\nChoice A is incorrect. Both sides equal $5x - 7$, so every value of $x$ is a solution. The equation has infinitely many solutions, not none.\n\nChoice B is incorrect. The equation becomes $5x - 7 = 3x - 7$, so $2x = 0$ and $x = 0$. A solution of $0$ is still a solution; the equation has exactly one.\n\nChoice C is incorrect. The equation becomes $5x - 7 = -5x + 7$, so $10x = 14$ and $x = \\frac{7}{5}$. The $x$-terms have opposite signs, so they do not cancel, and the equation has exactly one solution."
+    },
+    {
+      "id": "M-0518",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "$$\\frac{x - 1}{4} - \\frac{x + 2}{6} = 2$$ What is the solution to the given equation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$9$"
+        },
+        {
+          "id": "B",
+          "text": "$23$"
+        },
+        {
+          "id": "C",
+          "text": "$27$"
+        },
+        {
+          "id": "D",
+          "text": "$31$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Multiply every term by $12$, the least common denominator: $3(x - 1) - 2(x + 2) = 24$. Distribute carefully, including the negative sign: $3x - 3 - 2x - 4 = 24$. Combine like terms: $x - 7 = 24$, so $x = 31$. Check: $\\frac{30}{4} - \\frac{33}{6} = 7.5 - 5.5 = 2$.\n\nChoice A is incorrect. This comes from multiplying the left side by $12$ but not the right side, which gives $x - 7 = 2$.\n\nChoice B is incorrect. This comes from distributing $-2$ over $(x + 2)$ as $-2x + 4$ instead of $-2x - 4$, which gives $x + 1 = 24$.\n\nChoice C is incorrect. This comes from multiplying only the $x$ terms in the numerators, which gives $3x - 1 - 2x - 2 = 24$, so $x - 3 = 24$."
     },
     {
       "id": "M-0013",
@@ -476,6 +684,110 @@
       ],
       "correctAnswer": "D",
       "explanation": "Choice D is correct. Multiplying every term by $3b$, the least common denominator, gives $3(x - a) = x + 2a + 3b$. Distributing gives $3x - 3a = x + 2a + 3b$. Subtracting $x$ from both sides and adding $3a$ to both sides gives $2x = 5a + 3b$, so $x = \\frac{5a + 3b}{2}$. Choice A is incorrect; it results from subtracting $3a$ from the right side instead of adding it. Choice B is incorrect; it results from not multiplying the constant $1$ by $3b$. Choice C is incorrect; it results from multiplying the constant $1$ by $b$ instead of $3b$."
+    },
+    {
+      "id": "M-0519",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The mean of the four numbers $x$, $2x + 1$, $3x - 4$ and $18$ is $7$ more than $x$. What is the value of $x$?",
+      "acceptedAnswers": {
+        "exactRational": "13/2",
+        "acceptedDecimals": [
+          "6.5"
+        ],
+        "displayAnswer": "13/2 (or 6.5)"
+      },
+      "explanation": "The sum of the four numbers is $x + (2x + 1) + (3x - 4) + 18 = 6x + 15$, so their mean is $\\frac{6x + 15}{4}$. The mean is $7$ more than $x$: $\\frac{6x + 15}{4} = x + 7$. Multiply both sides by $4$: $6x + 15 = 4x + 28$. Subtract $4x$ and $15$ from both sides: $2x = 13$, so $x = \\frac{13}{2}$, or $6.5$. Check: the numbers are $6.5$, $14$, $15.5$ and $18$, whose sum is $54$ and mean is $13.5$, which is $7$ more than $6.5$."
+    },
+    {
+      "id": "M-0520",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "$$\\frac{4x - 6}{3} = \\frac{2x - 3}{k}$$ In the given equation, $k$ is a nonzero constant. For what value of $k$ does the equation have infinitely many solutions?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{2}{3}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{3}{2}$"
+        },
+        {
+          "id": "C",
+          "text": "$3$"
+        },
+        {
+          "id": "D",
+          "text": "$6$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Notice that $4x - 6 = 2(2x - 3)$, so the left side is $\\frac{2}{3}(2x - 3)$ and the right side is $\\frac{1}{k}(2x - 3)$. The two sides are equal for every $x$ exactly when $\\frac{2}{3} = \\frac{1}{k}$, which gives $k = \\frac{3}{2}$. Check: $\\frac{2x - 3}{3/2} = \\frac{2(2x - 3)}{3} = \\frac{4x - 6}{3}$. For any other nonzero $k$, the equation is true only when $2x - 3 = 0$, so it has exactly one solution, $x = \\frac{3}{2}$.\n\nChoice A is incorrect. This is the reciprocal of the correct value. It comes from setting $k$ equal to the coefficient $\\frac{2}{3}$ instead of setting $\\frac{1}{k}$ equal to it.\n\nChoice C is incorrect. This makes the denominators match, but the numerators $4x - 6$ and $2x - 3$ are not equal, so the equation would have only the solution $x = \\frac{3}{2}$.\n\nChoice D is incorrect. This comes from multiplying the denominator $3$ by the factor $2$ instead of dividing by it. With $k = 6$, the right side is $\\frac{1}{4}$ of the left side, so the equation has only one solution."
+    },
+    {
+      "id": "M-0521",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "$$4(x - c) + 7 = x + 2c + 1$$ In the given equation, $c$ is a constant. For one value of $c$, the solution to the equation is $x = r$. For a greater value of $c$, the solution is $x = r + 6$. How much greater is the second value of $c$ than the first?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$3$"
+        },
+        {
+          "id": "B",
+          "text": "$6$"
+        },
+        {
+          "id": "C",
+          "text": "$12$"
+        },
+        {
+          "id": "D",
+          "text": "$18$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Solve the equation for $x$ in terms of $c$. Distribute: $4x - 4c + 7 = x + 2c + 1$. Subtract $x$ from both sides and add $4c$ to both sides: $3x + 7 = 6c + 1$, so $3x = 6c - 6$ and $x = 2c - 2$. This shows that each time $c$ increases by $1$, the solution increases by $2$. The solution increased by $6$, so $c$ increased by $\\frac{6}{2} = 3$. Check with numbers: when $c = 5$, the solution is $x = 8$; when $c = 8$, the solution is $x = 14$, which is $6$ more.\n\nChoice B is incorrect. This assumes the solution and $c$ change by the same amount. It also comes from multiplying only the $x$ by $4$, writing $4x - c + 7$, which gives $x = c - 2$.\n\nChoice C is incorrect. This comes from multiplying by $2$ instead of dividing: since $x = 2c - 2$, the change in $c$ is half the change in $x$, not twice it.\n\nChoice D is incorrect. This is how much $6c$ increases. From $3x = 6c - 6$, increasing $x$ by $6$ increases $3x$ and $6c$ by $18$, but that still needs to be divided by $6$ to get the change in $c$."
+    },
+    {
+      "id": "M-0522",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "For a concert, each advance ticket costs $p$ dollars, and each ticket bought at the door costs $25\\%$ more than an advance ticket. The concert sold $450$ advance tickets and $150$ door tickets, for total ticket sales of $20{,}400$ dollars. What is the value of $p$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$27.75$"
+        },
+        {
+          "id": "B",
+          "text": "$32$"
+        },
+        {
+          "id": "C",
+          "text": "$34$"
+        },
+        {
+          "id": "D",
+          "text": "$40$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. A door ticket costs $25\\%$ more than $p$, which is $1.25p$ dollars. Total sales are $450p + 150(1.25p) = 20{,}400$. Since $150(1.25p) = 187.5p$, the equation becomes $637.5p = 20{,}400$, so $p = \\frac{20{,}400}{637.5} = 32$. Check: door tickets cost $40$ dollars, and $450(32) + 150(40) = 14{,}400 + 6{,}000 = 20{,}400$.\n\nChoice A is incorrect. This comes from treating $25\\%$ more as $25$ dollars more: $450p + 150(p + 25) = 20{,}400$ gives $600p = 16{,}650$.\n\nChoice C is incorrect. This is $\\frac{20{,}400}{600}$, the average price of all $600$ tickets, which ignores that door tickets cost more.\n\nChoice D is incorrect. This is the price of a door ticket, $1.25(32)$, not the price $p$ of an advance ticket."
     }
   ]
 }

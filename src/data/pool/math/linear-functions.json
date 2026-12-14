@@ -200,6 +200,144 @@
       "explanation": "Choice B is correct. Substituting $6$ for $t$ gives $h(6) = 24 - 1.5(6) = 24 - 9 = 15$ centimeters.\n\nChoice A is incorrect. This is the amount the candle burns down in $6$ hours, not its remaining height.\n\nChoice C is incorrect. This results from subtracting $6$ from $24$ without multiplying by the rate $1.5$.\n\nChoice D is incorrect. This results from adding $9$ to $24$ instead of subtracting it."
     },
     {
+      "id": "M-0535",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A phone's battery is at $90\\%$ of full charge when the phone is unplugged, and the charge decreases by $6$ percentage points each hour. Which function gives the percent of full charge, $P(t)$, remaining $t$ hours after the phone is unplugged?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$P(t) = 90 - 6t$"
+        },
+        {
+          "id": "B",
+          "text": "$P(t) = 90 + 6t$"
+        },
+        {
+          "id": "C",
+          "text": "$P(t) = 6 - 90t$"
+        },
+        {
+          "id": "D",
+          "text": "$P(t) = 90 - \\frac{t}{6}$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The charge starts at $90$ when $t = 0$, so the constant term is $90$. The charge goes down by $6$ each hour, so after $t$ hours it has gone down by $6t$. That gives $P(t) = 90 - 6t$. For example, after $5$ hours the charge is $90 - 30 = 60$ percent.\n\nChoice B is incorrect. This adds $6$ percentage points each hour, so it describes a battery that is charging, not losing charge.\n\nChoice C is incorrect. This swaps the starting charge and the hourly change: it starts at $6$ percent and drops $90$ points each hour.\n\nChoice D is incorrect. This divides $t$ by $6$ instead of multiplying, so the charge would drop only $\\frac{1}{6}$ of a point each hour."
+    },
+    {
+      "id": "M-0536",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The function $f$ is defined by $f(x) = -3x + 14$. For what value of $x$ is $f(x) = -10$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-8$"
+        },
+        {
+          "id": "B",
+          "text": "$-\\frac{4}{3}$"
+        },
+        {
+          "id": "C",
+          "text": "$8$"
+        },
+        {
+          "id": "D",
+          "text": "$44$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Set the function equal to $-10$: $-3x + 14 = -10$. Subtract $14$ from both sides to get $-3x = -24$. Divide both sides by $-3$ to get $x = 8$. Check: $f(8) = -24 + 14 = -10$.\n\nChoice A is incorrect. This comes from a sign error when dividing $-24$ by $-3$; a negative divided by a negative is positive.\n\nChoice B is incorrect. This comes from adding $14$ to $-10$ instead of subtracting it, which gives $-3x = 4$.\n\nChoice D is incorrect. This is $f(-10)$, the output when the input is $-10$, not the input that makes the output $-10$."
+    },
+    {
+      "id": "M-0537",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "The function $f$ is defined by $f(x) = 4x + 7$. What is the value of $f(5) - f(2)$?",
+      "acceptedAnswers": {
+        "exactRational": "12",
+        "acceptedDecimals": [
+          "12"
+        ],
+        "displayAnswer": "12"
+      },
+      "explanation": "Evaluate each value: $f(5) = 4(5) + 7 = 27$ and $f(2) = 4(2) + 7 = 15$. So $f(5) - f(2) = 27 - 15 = 12$. You can also see this from the slope: the input increases by $3$, and each unit of input adds $4$ to the output, so the output increases by $4 \\cdot 3 = 12$."
+    },
+    {
+      "id": "M-0538",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "At a fish hatchery, the average length of a group of young trout is a linear function of the number of weeks after the group was first measured. According to the table, by how many millimeters does the average length increase each week?",
+      "assets": [
+        {
+          "id": "M-0538-T1",
+          "kind": "table",
+          "title": "Average Trout Length",
+          "altText": "A table with two columns, weeks after first measurement and average length in millimeters. 0 weeks: 25 millimeters. 2 weeks: 33 millimeters. 4 weeks: 41 millimeters. 6 weeks: 49 millimeters.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Average length of young trout",
+            "headers": [
+              "Weeks after first measurement",
+              "Average length (millimeters)"
+            ],
+            "rows": [
+              [
+                "0",
+                "25"
+              ],
+              [
+                "2",
+                "33"
+              ],
+              [
+                "4",
+                "41"
+              ],
+              [
+                "6",
+                "49"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2$"
+        },
+        {
+          "id": "B",
+          "text": "$4$"
+        },
+        {
+          "id": "C",
+          "text": "$8$"
+        },
+        {
+          "id": "D",
+          "text": "$25$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. From one row of the table to the next, the number of weeks increases by $2$ and the average length increases by $33 - 25 = 8$ millimeters. So the length increases by $\\frac{8}{2} = 4$ millimeters each week. The other rows agree: $41 - 33 = 8$ and $49 - 41 = 8$.\n\nChoice A is incorrect. This is the number of weeks between rows of the table, not the change in length.\n\nChoice C is incorrect. This is the increase in length over $2$ weeks, from one row to the next, not over $1$ week.\n\nChoice D is incorrect. This is the average length at the first measurement, not the weekly increase."
+    },
+    {
       "id": "M-0043",
       "section": "math",
       "domain": "Algebra",
@@ -384,6 +522,120 @@
       "explanation": "Choice B is correct. The coefficient of $t$ is $-18$, so for each increase of $1$ minute in $t$, $E(t)$ changes by $-18$. That is, the elevation decreases by $18$ feet each minute.\n\nChoice A is incorrect. The elevation at the lookout point is $E(0) = 2{,}450$ feet.\n\nChoice C is incorrect. Nothing in the function gives when the trail ends, and $18$ is a rate in feet per minute, not a time.\n\nChoice D is incorrect. Because $18t$ is subtracted, the elevation decreases, not increases, as $t$ increases."
     },
     {
+      "id": "M-0539",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The function $f$ is defined by $f(x) = -2x + 9$, and the function $g$ is defined by $g(x) = f(x - 4)$. What is the $y$-coordinate of the $y$-intercept of the graph of $y = g(x)$ in the $xy$-plane?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$1$"
+        },
+        {
+          "id": "B",
+          "text": "$9$"
+        },
+        {
+          "id": "C",
+          "text": "$13$"
+        },
+        {
+          "id": "D",
+          "text": "$17$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The $y$-intercept of the graph of $g$ is where $x = 0$, so find $g(0)$. By the definition of $g$, $g(0) = f(0 - 4) = f(-4) = -2(-4) + 9 = 8 + 9 = 17$. (Writing $g$ out fully gives $g(x) = -2(x - 4) + 9 = -2x + 17$.)\n\nChoice A is incorrect. This is $f(4)$, which comes from shifting the input in the wrong direction.\n\nChoice B is incorrect. This is the $y$-intercept of the graph of $f$; shifting the graph $4$ units to the right changes the $y$-intercept.\n\nChoice C is incorrect. This adds $4$ to the output of $f$, which is the result for $f(x) + 4$, not $f(x - 4)$."
+    },
+    {
+      "id": "M-0540",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A video streaming service has two plans. Plan 1 costs $12$ dollars per month plus $3$ dollars for each movie rented that month. Plan 2 costs $20$ dollars per month plus $1$ dollar for each movie rented that month. For how many movie rentals in a month is the total monthly cost the same for both plans?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2$"
+        },
+        {
+          "id": "B",
+          "text": "$4$"
+        },
+        {
+          "id": "C",
+          "text": "$8$"
+        },
+        {
+          "id": "D",
+          "text": "$16$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Let $n$ be the number of movies rented in a month. The monthly cost is $12 + 3n$ dollars for Plan 1 and $20 + n$ dollars for Plan 2. Setting them equal gives $12 + 3n = 20 + n$. Subtract $n$ and $12$ from both sides: $2n = 8$, so $n = 4$. Check: each plan costs $24$ dollars for $4$ rentals.\n\nChoice A is incorrect. This divides the difference in monthly fees, $8$, by $3 + 1 = 4$, adding the per-movie charges instead of subtracting them.\n\nChoice C is incorrect. This is the difference in the monthly fees, $20 - 12 = 8$, without dividing by the difference in the per-movie charges.\n\nChoice D is incorrect. This adds the monthly fees, $12 + 20 = 32$, and divides by $2$; the fees should be subtracted because they are on opposite sides of the equation."
+    },
+    {
+      "id": "M-0541",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "During marathon training, the length of a runner's weekly long run increases by the same amount each week. The long run is $9$ miles in week $2$ and $18$ miles in week $8$. At this rate, how many miles is the long run in week $10$?",
+      "acceptedAnswers": {
+        "exactRational": "21",
+        "acceptedDecimals": [
+          "21"
+        ],
+        "displayAnswer": "21"
+      },
+      "explanation": "From week $2$ to week $8$ is $6$ weeks, and the long run grows by $18 - 9 = 9$ miles. So it grows by $\\frac{9}{6} = 1.5$ miles each week. Week $10$ is $2$ weeks after week $8$, so the long run is $18 + 2(1.5) = 21$ miles. (Equivalently, the distance in week $w$ is $D(w) = 1.5w + 6$, and $D(10) = 15 + 6 = 21$.)"
+    },
+    {
+      "id": "M-0542",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "After a storm, the flow rate of a river decreased at a constant rate. The graph shows the flow rate $F(h)$, in cubic meters per second, $h$ hours after the flow peaked, for $0 \\le h \\le 12$. Which equation defines $F$?",
+      "assets": [
+        {
+          "id": "M-0542-SVG1",
+          "kind": "svg",
+          "title": "River Flow Rate After a Storm",
+          "altText": "A line graph in the coordinate plane. The horizontal axis is labeled Hours since peak flow and goes from 0 to 14, with tick labels every 2 hours. The vertical axis is labeled Flow rate (cubic meters per second) and goes from 0 to 300, with tick labels every 60 and grid lines every 30. A straight line segment goes from (0, 240) down to (12, 60). Marked points on the segment are (0, 240), (4, 180), (8, 120) and (12, 60).",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 450 312\" width=\"450\" height=\"312\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"450\" height=\"312\" fill=\"#FAFAFA\"/><line x1=\"70\" y1=\"20\" x2=\"70\" y2=\"260\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"70\" y=\"278\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"middle\">0</text><line x1=\"120\" y1=\"20\" x2=\"120\" y2=\"260\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"120\" y=\"278\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"middle\">2</text><line x1=\"170\" y1=\"20\" x2=\"170\" y2=\"260\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"170\" y=\"278\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"middle\">4</text><line x1=\"220\" y1=\"20\" x2=\"220\" y2=\"260\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"220\" y=\"278\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"middle\">6</text><line x1=\"270\" y1=\"20\" x2=\"270\" y2=\"260\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"270\" y=\"278\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"middle\">8</text><line x1=\"320\" y1=\"20\" x2=\"320\" y2=\"260\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"320\" y=\"278\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"middle\">10</text><line x1=\"370\" y1=\"20\" x2=\"370\" y2=\"260\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"370\" y=\"278\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"middle\">12</text><line x1=\"420\" y1=\"20\" x2=\"420\" y2=\"260\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"420\" y=\"278\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"middle\">14</text><line x1=\"70\" y1=\"260\" x2=\"420\" y2=\"260\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"62\" y=\"264\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"end\">0</text><line x1=\"70\" y1=\"236\" x2=\"420\" y2=\"236\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"70\" y1=\"212\" x2=\"420\" y2=\"212\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"62\" y=\"216\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"end\">60</text><line x1=\"70\" y1=\"188\" x2=\"420\" y2=\"188\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"70\" y1=\"164\" x2=\"420\" y2=\"164\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"62\" y=\"168\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"end\">120</text><line x1=\"70\" y1=\"140\" x2=\"420\" y2=\"140\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"70\" y1=\"116\" x2=\"420\" y2=\"116\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"62\" y=\"120\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"end\">180</text><line x1=\"70\" y1=\"92\" x2=\"420\" y2=\"92\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"70\" y1=\"68\" x2=\"420\" y2=\"68\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"62\" y=\"72\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"end\">240</text><line x1=\"70\" y1=\"44\" x2=\"420\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"70\" y1=\"20\" x2=\"420\" y2=\"20\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"62\" y=\"24\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"end\">300</text><line x1=\"70\" y1=\"260\" x2=\"420\" y2=\"260\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"70\" y1=\"20\" x2=\"70\" y2=\"260\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"70\" y1=\"68\" x2=\"370\" y2=\"212\" stroke=\"#324DC7\" stroke-width=\"2.5\"/><circle cx=\"70\" cy=\"68\" r=\"4\" fill=\"#324DC7\"/><circle cx=\"170\" cy=\"116\" r=\"4\" fill=\"#324DC7\"/><circle cx=\"270\" cy=\"164\" r=\"4\" fill=\"#324DC7\"/><circle cx=\"370\" cy=\"212\" r=\"4\" fill=\"#324DC7\"/><text x=\"245\" y=\"300\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#1B2264\" text-anchor=\"middle\">Hours since peak flow</text><text x=\"18\" y=\"140\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#1B2264\" text-anchor=\"middle\" transform=\"rotate(-90 18 140)\">Flow rate (cubic meters per second)</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$F(h) = 240 - 60h$"
+        },
+        {
+          "id": "B",
+          "text": "$F(h) = 240 + 15h$"
+        },
+        {
+          "id": "C",
+          "text": "$F(h) = 240 - 15h$"
+        },
+        {
+          "id": "D",
+          "text": "$F(h) = 240 - \\frac{1}{15}h$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The graph passes through $(0, 240)$, so the flow rate at the peak was $240$ cubic meters per second, and $240$ is the constant term. The graph also passes through $(4, 180)$, so the slope is $\\frac{180 - 240}{4 - 0} = \\frac{-60}{4} = -15$. That gives $F(h) = 240 - 15h$. Check with another marked point: $F(12) = 240 - 180 = 60$, which matches the graph.\n\nChoice A is incorrect. The flow rate drops $60$ cubic meters per second between marked points, but the marked points are $4$ hours apart, so $60$ is the drop over $4$ hours, not $1$ hour.\n\nChoice B is incorrect. This has the right size of slope but the wrong sign; it describes a flow rate that increases over time, but the graph goes down.\n\nChoice D is incorrect. This slope is the change in $h$ divided by the change in $F$, which is upside down. Slope is the change in output divided by the change in input."
+    },
+    {
       "id": "M-0049",
       "section": "math",
       "domain": "Algebra",
@@ -562,6 +814,140 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is correct. Write $f(x) = mx + b$. Then $f(x + 4) = mx + 4m + b$, so the condition $f(x + 4) = f(x) + 10$ gives $4m = 10$, or $m = \\frac{5}{2}$. Since $f(6) = 2$, $\\frac{5}{2}(6) + b = 2$, so $15 + b = 2$ and $b = -13$. Therefore $f(x) = \\frac{5}{2}x - 13$.\n\nChoice A is incorrect. This treats $10$ as the change in $f(x)$ for each increase of $1$ in $x$, but $10$ is the change for each increase of $4$; it gives $f(x + 4) = f(x) + 40$.\n\nChoice B is incorrect. This uses the reciprocal of the slope, $\\frac{4}{10}$; it gives $f(x + 4) = f(x) + \\frac{8}{5}$.\n\nChoice D is incorrect. This uses $2$, the value of $f(6)$, as the $y$-intercept; it gives $f(6) = 17$, not $2$."
+    },
+    {
+      "id": "M-0543",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The table shows three values of $x$ and their corresponding values of $f(x)$ for the linear function $f$, where $k$ is a constant. Which equation defines $f$?",
+      "assets": [
+        {
+          "id": "M-0543-T1",
+          "kind": "table",
+          "title": "Values of a Linear Function",
+          "altText": "A table with two columns, x and f of x. When x is 1, f of x is k. When x is 3, f of x is 2k. When x is 7, f of x is 20.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Values of f",
+            "headers": [
+              "x",
+              "f(x)"
+            ],
+            "rows": [
+              [
+                "1",
+                "k"
+              ],
+              [
+                "3",
+                "2k"
+              ],
+              [
+                "7",
+                "20"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$f(x) = 5x$"
+        },
+        {
+          "id": "B",
+          "text": "$f(x) = \\frac{2}{5}x + \\frac{23}{5}$"
+        },
+        {
+          "id": "C",
+          "text": "$f(x) = \\frac{5}{2}x + \\frac{5}{2}$"
+        },
+        {
+          "id": "D",
+          "text": "$f(x) = \\frac{5}{2}x + 5$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. From $x = 1$ to $x = 3$, the output goes from $k$ to $2k$, so the slope is $\\frac{2k - k}{3 - 1} = \\frac{k}{2}$. From $x = 3$ to $x = 7$, the input grows by $4$, so the output grows by $4 \\cdot \\frac{k}{2} = 2k$, which means $f(7) = 2k + 2k = 4k$. The table says $f(7) = 20$, so $4k = 20$ and $k = 5$. The slope is $\\frac{5}{2}$ and $f(1) = 5$, so $f(x) = 5 + \\frac{5}{2}(x - 1) = \\frac{5}{2}x + \\frac{5}{2}$. Check: $f(3) = \\frac{15}{2} + \\frac{5}{2} = 10 = 2k$ and $f(7) = \\frac{35}{2} + \\frac{5}{2} = 20$.\n\nChoice A is incorrect. This assumes the graph of $f$ passes through the origin because $f(1) = k = 5$. But then $f(3)$ would be $15$, not $2k = 10$.\n\nChoice B is incorrect. This line passes through $(1, 5)$, but its slope is the change in $x$ divided by the change in $f(x)$, which is upside down.\n\nChoice D is incorrect. This has the correct slope but uses $f(1) = 5$ as the $y$-intercept; the $y$-intercept is $f(0)$, not $f(1)$."
+    },
+    {
+      "id": "M-0544",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "At an apple orchard, the total charge, in dollars, to pick $p$ pounds of apples is $C(p) = ap + b$, where $a$ and $b$ are positive constants. For a certain positive number $k$, $C(k) = 30$ and $C(2k) = 51$. Which statement must be true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The value of $b$ is $21$."
+        },
+        {
+          "id": "B",
+          "text": "Picking $3k$ pounds of apples costs a total of $81$ dollars."
+        },
+        {
+          "id": "C",
+          "text": "Picking $3k$ pounds of apples costs a total of $90$ dollars."
+        },
+        {
+          "id": "D",
+          "text": "The value of $b$ is $9$."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Write both charges with the function: $C(k) = ak + b = 30$ and $C(2k) = 2ak + b = 51$. Subtracting the first equation from the second gives $ak = 21$. You can't find $a$ or $k$ on its own, but you don't need to: substitute $ak = 21$ into $ak + b = 30$ to get $21 + b = 30$, so $b = 9$.\n\nChoice A is incorrect. The difference $51 - 30 = 21$ is $ak$, the cost of the extra $k$ pounds, not the value of $b$.\n\nChoice B is incorrect. This assumes $C(3k) = C(k) + C(2k) = 30 + 51 = 81$, which counts $b$ twice. The actual charge is $C(3k) = 3ak + b = 3(21) + 9 = 72$ dollars.\n\nChoice C is incorrect. This triples $C(k)$, treating the charge as proportional to the weight. Because of the fixed amount $b$, the charge for $3k$ pounds is $3ak + b = 72$ dollars, not $3(30) = 90$."
+    },
+    {
+      "id": "M-0545",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "For the linear function $f$, $f(2k) = 9$ and $f(2k + 4) = 21$, where $k$ is a constant. What is the value of $f(2k - 6)$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-9$"
+        },
+        {
+          "id": "B",
+          "text": "$0$"
+        },
+        {
+          "id": "C",
+          "text": "$7$"
+        },
+        {
+          "id": "D",
+          "text": "$27$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The inputs $2k$ and $2k + 4$ differ by $4$, and the outputs differ by $21 - 9 = 12$, so the slope of $f$ is $\\frac{12}{4} = 3$. The input $2k - 6$ is $6$ less than $2k$, so the output is $3 \\cdot 6 = 18$ less than $f(2k)$: $f(2k - 6) = 9 - 18 = -9$. The value of $k$ is never needed.\n\nChoice B is incorrect. This treats the input as $3$ less than $2k$, as if $k$ went down by $3$ and the input changed by the same amount. The input $2k - 6$ is $6$ less than $2k$.\n\nChoice C is incorrect. This uses a slope of $\\frac{4}{12} = \\frac{1}{3}$, the change in input divided by the change in output, which gives $9 - 6 \\cdot \\frac{1}{3} = 7$.\n\nChoice D is incorrect. This moves in the wrong direction: $9 + 18 = 27$ is $f(2k + 6)$, not $f(2k - 6)$."
+    },
+    {
+      "id": "M-0546",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The functions $f$ and $g$ are defined by $f(x) = ax + 7$ and $g(x) = 2x + a$, where $a$ is a constant. In the $xy$-plane, the graphs of $y = f(x)$ and $y = g(x)$ intersect at a point with an $x$-coordinate of $3$. What is the $y$-coordinate of this point?",
+      "acceptedAnswers": {
+        "exactRational": "11/2",
+        "acceptedDecimals": [
+          "5.5"
+        ],
+        "displayAnswer": "11/2 (or 5.5)"
+      },
+      "explanation": "At the intersection the two functions have the same output, so $f(3) = g(3)$. That gives $3a + 7 = 6 + a$. Subtract $a$ and $7$ from both sides: $2a = -1$, so $a = -\\frac{1}{2}$. The $y$-coordinate is $g(3) = 2(3) + a = 6 - \\frac{1}{2} = \\frac{11}{2}$, or $5.5$. Check: $f(3) = -\\frac{3}{2} + 7 = \\frac{11}{2}$ as well."
     }
   ]
 }
