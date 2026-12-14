@@ -11,6 +11,8 @@ export interface McqOptionsProps {
   crossedOutChoices: Array<"A" | "B" | "C" | "D">;
   onSelect: (choiceId: "A" | "B" | "C" | "D") => void;
   onToggleCrossOut: (choiceId: "A" | "B" | "C" | "D") => void;
+  /** Practice only: once checked, tag the right choice and a wrong pick. The exam never sets it. */
+  reveal?: { correctId: string };
 }
 
 export function McqOptions({
@@ -22,6 +24,7 @@ export function McqOptions({
   crossedOutChoices,
   onSelect,
   onToggleCrossOut,
+  reveal,
 }: McqOptionsProps) {
   return (
     <div
@@ -32,6 +35,13 @@ export function McqOptions({
       {choices.map((choice) => {
         const isSelected = selectedChoiceId === choice.id;
         const isCrossedOut = crossedOutChoices.includes(choice.id);
+        const revealed = !reveal
+          ? undefined
+          : choice.id === reveal.correctId
+            ? "correct"
+            : isSelected
+              ? "wrong"
+              : "other";
 
         let cardClassName: string;
         if (isCrossedOut) {
@@ -61,6 +71,7 @@ export function McqOptions({
           <div
             key={`${questionId}-${choice.id}`}
             className="flex items-stretch gap-2"
+            data-reveal={revealed}
           >
             <button
               type="button"
@@ -92,6 +103,9 @@ export function McqOptions({
               {isCrossedOut && (
                 <span className="sr-only"> (crossed out)</span>
               )}
+
+              {revealed === "correct" && <span className="a-choice-tag">Correct answer</span>}
+              {revealed === "wrong" && <span className="a-choice-tag">Your answer</span>}
             </button>
 
             {crossOutMode && !disabled && (

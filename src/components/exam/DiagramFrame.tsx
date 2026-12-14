@@ -19,7 +19,7 @@ export function DiagramFrame({ asset, onZoom }: DiagramFrameProps) {
           <MathText text={caption || asset.title} />
         </figcaption>
 
-        <div className="overflow-x-auto rounded-none border border-[var(--line)] bg-white">
+        <div className="overflow-x-auto rounded-none border border-[var(--line)] bg-[var(--surface)]">
           <table
             aria-label={asset.altText}
             className="w-full border-collapse text-left text-[14px]"

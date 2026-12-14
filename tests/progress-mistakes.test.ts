@@ -3,10 +3,22 @@ import type { RunSubmissionResult } from "../src/engine/scoring-engine";
 import type { CompletedRunRecord } from "../src/storage/storage-schema";
 import { loadActivity } from "../src/progress/activity";
 import { toIsoDay } from "../src/progress/dates";
-import { addMistakes, answerMistake, backfillMistakes, dueMistakeIds, loadMistakes } from "../src/progress/mistakes";
+import { addMistakes, answerMistake, backfillMistakes, dueMistakeIds, loadMistakes, removeMistake, restoreMistake } from "../src/progress/mistakes";
 import { recordRunPractice } from "../src/progress/record";
 
 describe("mistake boxes", () => {
+  it("removes an entry and restores it exactly", () => {
+    addMistakes(["A", "B"], "2027-01-10");
+    answerMistake("A", true, "2027-01-10");
+    const entry = removeMistake("A");
+    expect(entry).toEqual({ box: 2, dueOn: "2027-01-13", addedOn: "2027-01-10" });
+    expect(loadMistakes().A).toBeUndefined();
+    expect(loadMistakes().B).toBeDefined();
+    restoreMistake("A", entry!);
+    expect(loadMistakes().A).toEqual(entry);
+    expect(removeMistake("missing")).toBeUndefined();
+  });
+
   it("puts a new mistake in box 1, due today", () => {
     addMistakes(["A"], "2027-01-10");
     expect(dueMistakeIds(loadMistakes(), "2027-01-10")).toEqual(["A"]);

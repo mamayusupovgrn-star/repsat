@@ -25,7 +25,7 @@ export function DailyPage() {
             You answered today's question
           </h1>
           <p className="a-lede">Come back tomorrow for a new question</p>
-          <Feedback question={answered} correct={day.attempt.correct} />
+          <Feedback question={answered} answer={day.attempt.answer} correct={day.attempt.correct} />
           <Link to="/" className="a-btn a-btn-primary">
             Back to Today
           </Link>

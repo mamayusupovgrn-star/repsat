@@ -7,7 +7,7 @@ import { POOL_TOPICS } from "../src/data/pool";
 import { computeStreak, loadActivity } from "../src/progress/activity";
 import { loadDailyAttempts, pickDailyQuestion } from "../src/progress/daily";
 import { addDays, toIsoDay } from "../src/progress/dates";
-import { addMistakes, loadMistakes } from "../src/progress/mistakes";
+import { addMistakes, answerMistake, loadMistakes } from "../src/progress/mistakes";
 import type { Question } from "../src/data/schemas/question-schema";
 
 afterEach(cleanup);
@@ -41,7 +41,7 @@ describe("Daily question", () => {
     answer(question, false);
     fireEvent.click(screen.getByRole("button", { name: "Check" }));
 
-    expect(screen.getByText("Not quite")).toBeInTheDocument();
+    expect(screen.getByText("Incorrect.")).toBeInTheDocument();
     expect(screen.getByText("Explanation")).toBeInTheDocument();
     expect(loadDailyAttempts()[today]).toMatchObject({ questionId: question.id, correct: false });
     expect(computeStreak(loadActivity(), today).current).toBe(1);
@@ -53,7 +53,7 @@ describe("Daily question", () => {
     renderAt("/daily");
     answer(pickDailyQuestion(today), true);
     fireEvent.click(screen.getByRole("button", { name: "Check" }));
-    expect(screen.getByText("Correct")).toBeInTheDocument();
+    expect(screen.getByText("Correct.", { selector: "strong" })).toBeInTheDocument();
     cleanup();
 
     renderAt("/daily");
@@ -78,11 +78,11 @@ describe("Practice by topic", () => {
     const [first] = topic.questions;
     renderAt(`/practice/topic/${topic.slug}`);
 
-    expect(screen.getByText(`1 of ${topic.questions.length}`)).toBeInTheDocument();
+    expect(screen.getAllByRole("button", { name: /^Question \d/ })).toHaveLength(topic.questions.length);
     answer(first, false);
     fireEvent.click(screen.getByRole("button", { name: "Check" }));
 
-    expect(screen.getByText("Not quite")).toBeInTheDocument();
+    expect(screen.getByText("Incorrect.")).toBeInTheDocument();
     expect(screen.getByText("Added to your mistakes for another try.")).toBeInTheDocument();
     expect(loadMistakes()[first.id]).toMatchObject({ box: 1 });
     expect(computeStreak(loadActivity(), today).current).toBe(1);
@@ -101,7 +101,72 @@ describe("Mistakes", () => {
     renderAt("/mistakes");
     expect(screen.getByRole("heading", { level: 1, name: "Mistakes" })).toBeInTheDocument();
     expect(screen.getByText("1 due today")).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: "Start review" })).toHaveAttribute("href", "/mistakes/review");
+    expect(screen.getByRole("link", { name: "Review Math (1)" })).toHaveAttribute("href", "/mistakes/review?section=math");
+  });
+
+  it("offers a review for each section that has questions due", () => {
+    const today = toIsoDay(new Date());
+    addMistakes([getQuestionBank("math").questions[0].id, getQuestionBank("rw").questions[0].id, getQuestionBank("rw").questions[1].id], today);
+    renderAt("/mistakes");
+    expect(screen.getByRole("link", { name: "Review R&W (2)" })).toHaveAttribute("href", "/mistakes/review?section=rw");
+    expect(screen.getByRole("link", { name: "Review Math (1)" })).toHaveAttribute("href", "/mistakes/review?section=math");
+  });
+
+  it("reviews only the chosen section", () => {
+    const today = toIsoDay(new Date());
+    const math = getQuestionBank("math").questions[0];
+    const [rw, rw2] = getQuestionBank("rw").questions;
+    addMistakes([math.id, rw.id, rw2.id], today);
+    renderAt("/mistakes/review?section=rw");
+    expect(screen.getAllByRole("button", { name: /^Question \d/ })).toHaveLength(2);
+    answer(rw, true);
+    fireEvent.click(screen.getByRole("button", { name: "Check" }));
+    expect(loadMistakes()[rw.id]).toMatchObject({ box: 2 });
+    expect(loadMistakes()[math.id]).toMatchObject({ box: 1, dueOn: today });
+  });
+
+  it("lets you practise early without moving the step", () => {
+    const today = toIsoDay(new Date());
+    const question = getQuestionBank("math").questions[0];
+    addMistakes([question.id], today);
+    answerMistake(question.id, true, today);
+    const before = loadMistakes()[question.id];
+
+    renderAt("/mistakes");
+    expect(screen.getByRole("link", { name: "Practise early" })).toHaveAttribute("href", "/mistakes/review?early=1");
+    cleanup();
+
+    renderAt("/mistakes/review?early=1");
+    answer(question, true);
+    fireEvent.click(screen.getByRole("button", { name: "Check" }));
+    expect(screen.getByText("Practice only. Its review schedule stays the same.")).toBeInTheDocument();
+    expect(loadMistakes()[question.id]).toEqual(before);
+  });
+
+  it("opens a single mistake to practise it", () => {
+    const today = toIsoDay(new Date());
+    const [first, second] = getQuestionBank("math").questions;
+    addMistakes([first.id, second.id], today);
+    renderAt(`/mistakes/review?id=${second.id}`);
+    expect(screen.queryByRole("button", { name: /^Question \d/ })).not.toBeInTheDocument();
+    answer(second, false);
+    fireEvent.click(screen.getByRole("button", { name: "Check" }));
+    expect(loadMistakes()[second.id]).toMatchObject({ box: 1, dueOn: today });
+  });
+
+  it("removes a mistake and puts it back with Undo", () => {
+    const today = toIsoDay(new Date());
+    const question = getQuestionBank("math").questions[0];
+    addMistakes([question.id], today);
+    renderAt("/mistakes");
+    expect(screen.getByRole("link", { name: /Practise this question/ })).toHaveAttribute("href", `/mistakes/review?id=${question.id}`);
+
+    fireEvent.click(screen.getByRole("button", { name: /^Remove/ }));
+    expect(loadMistakes()[question.id]).toBeUndefined();
+    expect(screen.getByText("Removed")).toBeInTheDocument();
+
+    fireEvent.click(screen.getByRole("button", { name: /^Undo/ }));
+    expect(loadMistakes()[question.id]).toMatchObject({ box: 1, dueOn: today });
   });
 
   it("moves a question up a step after a correct review", () => {
@@ -113,21 +178,76 @@ describe("Mistakes", () => {
     answer(question, true);
     fireEvent.click(screen.getByRole("button", { name: "Check" }));
 
-    expect(screen.getByText("Correct")).toBeInTheDocument();
+    expect(screen.getByText("Correct.", { selector: "strong" })).toBeInTheDocument();
     expect(loadMistakes()[question.id]).toMatchObject({ box: 2, dueOn: addDays(today, 3) });
   });
 
-  it("counts the question on screen, not the answers checked", () => {
+  it("marks the right choice and the wrong pick once checked", () => {
+    const today = toIsoDay(new Date());
+    const question = getQuestionBank("rw").questions[0];
+    if (question.type !== "mcq") throw new Error("expected a multiple-choice question");
+    addMistakes([question.id], today);
+    renderAt("/mistakes/review");
+
+    answer(question, false);
+    expect(screen.queryByText("Correct answer")).not.toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Check" }));
+
+    const radios = screen.getAllByRole("radio");
+    const picked = question.correctAnswer === "A" ? "B" : "A";
+    expect(radios["ABCD".indexOf(question.correctAnswer)]).toHaveTextContent("Correct answer");
+    expect(radios["ABCD".indexOf(picked)]).toHaveTextContent("Your answer");
+    expect(screen.getByText(`You chose ${picked}. The correct answer is ${question.correctAnswer}.`)).toBeInTheDocument();
+  });
+
+  it("moves on without checking and grades the rest when the set ends", () => {
     const today = toIsoDay(new Date());
     const [first, second] = getQuestionBank("math").questions;
     addMistakes([first.id, second.id], today);
     renderAt("/mistakes/review");
 
-    answer(first, true);
-    fireEvent.click(screen.getByRole("button", { name: "Check" }));
-    expect(screen.getByText("1 of 2")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /^Question 1/ })).toHaveAttribute("aria-current", "step");
+    answer(first, false);
     fireEvent.click(screen.getByRole("button", { name: /Next/ }));
-    expect(screen.getByText("2 of 2")).toBeInTheDocument();
+
+    // Not checked: no verdict, and the queue waits for the end of the set
+    expect(screen.getByRole("button", { name: /^Question 2/ })).toHaveAttribute("aria-current", "step");
+    expect(screen.queryByText("Incorrect.")).not.toBeInTheDocument();
+    expect(loadMistakes()[first.id]).toMatchObject({ box: 1, dueOn: today });
+
+    answer(second, true);
+    fireEvent.click(screen.getByRole("button", { name: /Finish review/ }));
+
+    expect(screen.getByRole("heading", { level: 1, name: "1 of 2 correct" })).toBeInTheDocument();
+    expect(loadMistakes()[first.id]).toMatchObject({ box: 1, dueOn: addDays(today, 1) });
+    expect(loadMistakes()[second.id]).toMatchObject({ box: 2 });
+  });
+
+  it("goes back to an earlier question with its answer kept", () => {
+    const today = toIsoDay(new Date());
+    const [first, second] = getQuestionBank("rw").questions;
+    addMistakes([first.id, second.id], today);
+    renderAt("/mistakes/review");
+
+    answer(first, true);
+    fireEvent.click(screen.getByRole("button", { name: /Next/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Back/ }));
+    if (first.type !== "mcq") throw new Error("expected a multiple-choice question");
+    expect(screen.getAllByRole("radio")["ABCD".indexOf(first.correctAnswer)]).toHaveAttribute("aria-checked", "true");
+  });
+
+  it("leaves a skipped question in the queue as it was", () => {
+    const today = toIsoDay(new Date());
+    const [first, second] = getQuestionBank("math").questions;
+    addMistakes([first.id, second.id], today);
+    renderAt("/mistakes/review");
+
+    fireEvent.click(screen.getByRole("button", { name: /Next/ }));
+    answer(second, true);
+    fireEvent.click(screen.getByRole("button", { name: /Finish review/ }));
+
+    expect(screen.getByText("Skipped")).toBeInTheDocument();
+    expect(loadMistakes()[first.id]).toMatchObject({ box: 1, dueOn: today });
   });
 
   it("says so when nothing is due", () => {

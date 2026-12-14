@@ -73,6 +73,20 @@ export function answerMistake(id: string, correct: boolean, today: string): "pro
   return outcome;
 }
 
+/** Takes a question out of the queue; returns its entry so it can be put back */
+export function removeMistake(id: string): MistakeEntry | undefined {
+  const queue = loadMistakes();
+  const entry = queue[id];
+  if (!entry) return undefined;
+  delete queue[id];
+  saveMistakes(queue);
+  return entry;
+}
+
+export function restoreMistake(id: string, entry: MistakeEntry): void {
+  saveMistakes({ ...loadMistakes(), [id]: entry });
+}
+
 export function dueMistakeIds(queue: MistakeQueue, today: string): string[] {
   return Object.entries(queue)
     .filter(([, entry]) => entry.dueOn <= today)

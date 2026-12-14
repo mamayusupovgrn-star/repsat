@@ -1,5 +1,5 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useNavigate, useSearchParams } from "react-router";
 import { PlayerFrame, PracticePlayer } from "../components/practice/PracticePlayer";
 import { findQuestion } from "../data/questions";
 import type { Question } from "../data/schemas/question-schema";
@@ -7,21 +7,39 @@ import { recordActivity } from "../progress/activity";
 import { toIsoDay } from "../progress/dates";
 import { answerMistake, dueMistakeIds, loadMistakes } from "../progress/mistakes";
 
+/**
+ * /mistakes/review            everything due (moves steps)
+ *   ?section=rw|math          only that section's due questions
+ *   ?early=1                  the whole queue, soonest first, practice only
+ *   ?id=<question id>         one queued question, practice only
+ */
 export function MistakeReviewPage() {
   const navigate = useNavigate();
+  const [params] = useSearchParams();
   // A snapshot: questions answered during the review must not drop out of the list mid-session
   const [session] = useState(() => {
     const today = toIsoDay(new Date());
-    const questions = dueMistakeIds(loadMistakes(), today)
+    const queue = loadMistakes();
+    const id = params.get("id");
+    const section = params.get("section");
+    const practiceOnly = id !== null || params.get("early") === "1";
+    const ids = id !== null
+      ? (queue[id] ? [id] : [])
+      : practiceOnly
+        ? Object.keys(queue).sort((a, b) => queue[a].dueOn.localeCompare(queue[b].dueOn))
+        : dueMistakeIds(queue, today);
+    const questions = ids
       .map(findQuestion)
-      .filter((question): question is Question => question !== undefined);
-    return { today, questions };
+      .filter((question): question is Question => question !== undefined)
+      .filter((question) => !section || question.section === section);
+    return { today, questions, practiceOnly };
   });
   const exit = () => navigate("/mistakes");
+  const title = session.practiceOnly ? "Mistakes practice" : "Mistakes review";
 
   if (session.questions.length === 0) {
     return (
-      <PlayerFrame title="Mistakes review" onExit={exit}>
+      <PlayerFrame title={title} onExit={exit}>
         <section className="a-card a-summary a-rise" aria-labelledby="review-empty">
           <h1 id="review-empty" className="a-h1">
             Nothing due. Nice work.
@@ -37,13 +55,14 @@ export function MistakeReviewPage() {
 
   return (
     <PracticePlayer
-      title="Mistakes review"
+      title={title}
       questions={session.questions}
-      finishLabel="Finish review"
+      finishLabel={session.practiceOnly ? "Finish practice" : "Finish review"}
       onExit={exit}
       onResult={(question, _answer, correct) => {
-        const outcome = answerMistake(question.id, correct, session.today);
         recordActivity(session.today, 1);
+        if (session.practiceOnly) return "Practice only. Its review schedule stays the same.";
+        const outcome = answerMistake(question.id, correct, session.today);
         if (outcome === "mastered") return "Mastered. It leaves your queue.";
         if (outcome === "reset") return "Back to step 1. It returns tomorrow.";
         const box = loadMistakes()[question.id]?.box;

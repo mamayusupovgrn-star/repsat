@@ -258,7 +258,7 @@ export function PassagePane({
               <p
                 key={`${questionId}-p-${pIdx}`}
                 data-para-start={paraStart}
-                className="font-reading text-[1.0625rem] font-normal leading-[1.7] text-[var(--color-text-primary)]"
+                className="whitespace-pre-line font-reading text-[1.0625rem] font-normal leading-[1.7] text-[var(--color-text-primary)]"
               >
                 {segments.map((seg) => {
                   const key = `${seg.startOffset}-${seg.endOffset}`;
@@ -332,7 +332,7 @@ export function PassagePane({
           {plainParagraphs.map((paragraph, idx) => (
             <p
               key={idx}
-              className="font-reading text-[1.0625rem] font-normal leading-[1.7] text-[var(--color-text-primary)]"
+              className="whitespace-pre-line font-reading text-[1.0625rem] font-normal leading-[1.7] text-[var(--color-text-primary)]"
             >
               <MathText text={paragraph} />
             </p>

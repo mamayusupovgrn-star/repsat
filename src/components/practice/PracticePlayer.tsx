@@ -1,24 +1,32 @@
-import { useRef, useState, type ReactNode } from "react";
-import { ArrowRight, Check, X } from "lucide-react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { ArrowLeft, ArrowRight, Bookmark, Clock, Strikethrough, X } from "lucide-react";
 import type { Question } from "../../data/schemas/question-schema";
 import { gradeSingleQuestion } from "../../engine/scoring-engine";
+import { GridInInput } from "../exam/GridInInput";
 import { MathText } from "../exam/MathText";
+import { McqOptions } from "../exam/McqOptions";
 import { PassagePane } from "../exam/PassagePane";
-import { QuestionPane } from "../exam/QuestionPane";
 
 type Choice = "A" | "B" | "C" | "D";
 
-/** Full-screen frame for practice: a close button, the title and a slim progress bar */
+export const DIFFICULTY = { easy: "Easy", medium: "Medium", hard: "Hard" } as const;
+
+/** A one-line preview: the passage when there is one (R&W prompts are generic), else the prompt */
+export function snippet(question: Question): string {
+  const text = (question.passage ?? question.prompt).replace(/[$*_]/g, "").replace(/\s+/g, " ").trim();
+  return text.length > 90 ? `${text.slice(0, 90).trimEnd()}…` : text;
+}
+
+/** Full-screen frame for practice: close button, title, optional centre content (the question boxes) */
 export function PlayerFrame({
   title,
-  progress,
+  center,
   onExit,
   children,
   footer,
 }: {
   title: string;
-  /** current: the question on screen (0-based); done: answers checked so far */
-  progress?: { current: number; done: number; total: number };
+  center?: ReactNode;
   onExit: () => void;
   children: ReactNode;
   footer?: ReactNode;
@@ -30,16 +38,7 @@ export function PlayerFrame({
           <X size={20} strokeWidth={2} aria-hidden="true" />
         </button>
         <p className="a-player-title">{title}</p>
-        {progress && (
-          <span className="a-sub a-num">
-            {progress.current + 1} of {progress.total}
-          </span>
-        )}
-        {progress && (
-          <span className="a-player-progress" aria-hidden="true">
-            <span style={{ "--pct": `${(progress.done / progress.total) * 100}%` } as React.CSSProperties} />
-          </span>
-        )}
+        {center}
       </header>
       <main id="main" className="a-player-main">
         {children}
@@ -49,25 +48,43 @@ export function PlayerFrame({
   );
 }
 
-/** What a checked answer looks like: verdict, the right answer, the explanation */
-export function Feedback({ question, correct, note }: { question: Question; correct: boolean; note?: string }) {
+/** "Incorrect. You chose C. The correct answer is B." in plain words */
+function resultSentence(question: Question, answer: string | null, correct: boolean): string {
+  if (correct) return "Correct.";
   const { correctAnswerDisplay } = gradeSingleQuestion(question, null);
+  const yours = answer?.trim()
+    ? `You ${question.type === "mcq" ? "chose" : "entered"} ${answer.trim()}. `
+    : "";
+  return `Incorrect. ${yours}The correct answer is ${correctAnswerDisplay}.`;
+}
+
+/** The verdict line, an optional note and the explanation, shown under a checked question */
+export function Feedback({
+  question,
+  answer,
+  correct,
+  note,
+}: {
+  question: Question;
+  answer: string | null;
+  correct: boolean;
+  note?: string;
+}) {
+  const [verdict, ...rest] = resultSentence(question, answer, correct).split(" ");
   return (
-    <div className="a-feedback" data-correct={correct} role="status">
-      <p className="a-feedback-verdict">
-        <span className="a-feedback-icon" aria-hidden="true">
-          {correct ? <Check size={16} strokeWidth={3} /> : <X size={16} strokeWidth={3} />}
-        </span>
-        {correct ? "Correct" : "Not quite"}
+    <div className="a-result">
+      <p className="a-result-line">
+        <strong data-correct={correct}>{verdict}</strong> {rest.join(" ")}
       </p>
-      <p className="a-feedback-answer">
-        Right answer: <strong>{correctAnswerDisplay}</strong>
-      </p>
-      {note && <p className="a-feedback-note">{note}</p>}
-      <h3 className="a-feedback-head">Explanation</h3>
-      <div className="a-feedback-text">
-        <MathText text={question.explanation} />
-      </div>
+      {note && <p className="a-result-note">{note}</p>}
+      <section className="a-explain" aria-labelledby={`explain-${question.id}`}>
+        <h3 id={`explain-${question.id}`} className="a-explain-head">
+          Explanation
+        </h3>
+        <div className="a-explain-text">
+          <MathText text={question.explanation} />
+        </div>
+      </section>
     </div>
   );
 }
@@ -75,78 +92,128 @@ export function Feedback({ question, correct, note }: { question: Question; corr
 export interface PracticePlayerProps {
   title: string;
   questions: Question[];
-  /** Called once per checked answer; may return a note such as "Next review in 3 days" */
+  /** Called once per graded answer; may return a note such as "Next review in 3 days" */
   onResult: (question: Question, answer: string | null, correct: boolean) => string | void;
   onExit: () => void;
   finishLabel: string;
 }
 
-interface Checked {
+interface Graded {
   correct: boolean;
   note?: string;
 }
 
-/** One question at a time: answer, Check, read the explanation, Next. No timer. */
+const isAnswered = (answer: string | null | undefined) => Boolean(answer && answer.trim() !== "");
+
+const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+
+/**
+ * Questions one at a time with Back, Check and Next. Check is optional: answers left
+ * unchecked are graded when the set ends, and unanswered ones are skipped.
+ * A one-question set (the daily question) is Check, then finish.
+ */
 export function PracticePlayer({ title, questions, onResult, onExit, finishLabel }: PracticePlayerProps) {
   const [index, setIndex] = useState(0);
-  const [answer, setAnswer] = useState<string | null>(null);
+  const [answers, setAnswers] = useState<Array<string | null>>(() => questions.map(() => null));
+  const [graded, setGraded] = useState<Array<Graded | undefined>>(() => questions.map(() => undefined));
+  const [crossedOut, setCrossedOut] = useState<Choice[][]>(() => questions.map(() => []));
+  const [bookmarked, setBookmarked] = useState<boolean[]>(() => questions.map(() => false));
+  const [seconds, setSeconds] = useState<number[]>(() => questions.map(() => 0));
   const [crossOutMode, setCrossOutMode] = useState(false);
-  const [crossedOut, setCrossedOut] = useState<Choice[]>([]);
-  const [flagged, setFlagged] = useState(false);
-  const [results, setResults] = useState<Checked[]>([]);
   const [finished, setFinished] = useState(false);
-  const feedbackRef = useRef<HTMLDivElement>(null);
+  const resultRef = useRef<HTMLDivElement>(null);
 
   const question = questions[index];
-  const checked = results[index];
+  const answer = answers[index];
+  const result = graded[index];
   const isLast = index === questions.length - 1;
+  const single = questions.length === 1;
 
-  const check = () => {
-    const correct = gradeSingleQuestion(question, answer).outcome === "correct";
-    const note = onResult(question, answer, correct) ?? undefined;
-    setResults((prev) => [...prev, { correct, note }]);
-    // Let the verdict render, then bring it into view
-    requestAnimationFrame(() => feedbackRef.current?.scrollIntoView?.({
-        behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-        block: "nearest",
-      }));
+  // A stopwatch per question, paused once it's graded
+  useEffect(() => {
+    if (finished || result) return;
+    const timer = window.setInterval(() => {
+      setSeconds((prev) => prev.map((value, i) => (i === index ? value + 1 : value)));
+    }, 1000);
+    return () => window.clearInterval(timer);
+  }, [index, finished, result]);
+
+  const update = <T,>(list: T[], at: number, value: T) => list.map((item, i) => (i === at ? value : item));
+
+  const grade = (at: number): Graded => {
+    const correct = gradeSingleQuestion(questions[at], answers[at]).outcome === "correct";
+    const note = onResult(questions[at], answers[at], correct) ?? undefined;
+    return { correct, note };
   };
 
-  const next = () => {
-    if (isLast) {
-      if (questions.length === 1) onExit();
-      else setFinished(true);
-      return;
-    }
-    setIndex(index + 1);
-    setAnswer(null);
-    setCrossedOut([]);
+  const goTo = (at: number) => {
+    setIndex(at);
     setCrossOutMode(false);
-    setFlagged(false);
     window.scrollTo?.({ top: 0 });
   };
 
+  const check = () => {
+    setGraded(update(graded, index, grade(index)));
+    // Let the result render, then bring it into view
+    requestAnimationFrame(() =>
+      resultRef.current?.scrollIntoView?.({
+        behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
+        block: "nearest",
+      }),
+    );
+  };
+
+  const finish = () => {
+    setGraded(graded.map((g, i) => g ?? (isAnswered(answers[i]) ? grade(i) : undefined)));
+    setFinished(true);
+    window.scrollTo?.({ top: 0 });
+  };
+
+  const next = () => {
+    if (single) onExit();
+    else if (isLast) finish();
+    else goTo(index + 1);
+  };
+
   if (finished) {
-    const right = results.filter((result) => result.correct).length;
+    const right = graded.filter((g) => g?.correct).length;
     return (
       <PlayerFrame title={title} onExit={onExit}>
         <section className="a-card a-summary a-rise" aria-labelledby="summary-title">
           <h1 id="summary-title" className="a-h1 a-num">
-            {right} of {questions.length} right
+            {right} of {questions.length} correct
           </h1>
-          <ul className="a-summary-list">
-            {questions.map((q, i) => (
-              <li key={q.id} data-correct={results[i]?.correct}>
-                <span className="a-feedback-icon" aria-hidden="true">
-                  {results[i]?.correct ? <Check size={14} strokeWidth={3} /> : <X size={14} strokeWidth={3} />}
-                </span>
-                <span>
-                  {q.domain}
-                  {results[i]?.note && <span className="a-sub"> · {results[i].note}</span>}
-                </span>
-              </li>
-            ))}
-          </ul>
+          <ol className="a-summary-list">
+            {questions.map((q, i) => {
+              const g = graded[i];
+              const state = g ? (g.correct ? "correct" : "wrong") : "skipped";
+              return (
+                <li key={q.id}>
+                  <button
+                    type="button"
+                    className="a-summary-row"
+                    data-state={state}
+                    onClick={() => {
+                      setFinished(false);
+                      goTo(i);
+                    }}
+                  >
+                    <span className="a-summary-num a-num">{i + 1}</span>
+                    <span className="a-summary-topic">
+                      {snippet(q)}
+                      <span className="a-sub">
+                        {q.domain}
+                        {g?.note && ` · ${g.note}`}
+                      </span>
+                    </span>
+                    <span className="a-summary-state">
+                      {state === "correct" ? "Correct" : state === "wrong" ? "Incorrect" : "Skipped"}
+                    </span>
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
           <button type="button" className="a-btn a-btn-primary" onClick={onExit}>
             Done
           </button>
@@ -156,25 +223,79 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
   }
 
   const hasLeft = Boolean(question.passage || question.assets?.length);
+  const answered = isAnswered(answer);
+
+  const center = (
+    <>
+      {!single && (
+        <nav className="a-qnav" aria-label="Questions">
+          <ol>
+            {questions.map((q, i) => {
+              const g = graded[i];
+              const state = g ? (g.correct ? "correct" : "wrong") : isAnswered(answers[i]) ? "answered" : "empty";
+              const label = { correct: "correct", wrong: "incorrect", answered: "answered", empty: "not answered" }[state];
+              return (
+                <li key={q.id}>
+                  <button
+                    type="button"
+                    className="a-qnav-box a-num"
+                    data-state={state}
+                    data-bookmarked={bookmarked[i] || undefined}
+                    aria-current={i === index ? "step" : undefined}
+                    aria-label={`Question ${i + 1}, ${label}${bookmarked[i] ? ", bookmarked" : ""}`}
+                    onClick={() => goTo(i)}
+                  >
+                    {i + 1}
+                  </button>
+                </li>
+              );
+            })}
+          </ol>
+        </nav>
+      )}
+      <span className="a-player-clock a-num" aria-label="Time on this question">
+        <Clock size={15} strokeWidth={2} aria-hidden="true" />
+        {clock(seconds[index])}
+      </span>
+    </>
+  );
 
   return (
     <PlayerFrame
       title={title}
-      progress={{ current: index, done: results.length, total: questions.length }}
+      center={center}
       onExit={onExit}
       footer={
-        checked ? (
-          <button type="button" className="a-btn a-btn-primary" onClick={next}>
-            <span>{isLast ? finishLabel : "Next"}</span>
-            <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />
-          </button>
-        ) : (
-          <button type="button" className="a-btn a-btn-primary" onClick={check} disabled={answer === null || answer.trim() === ""}>
-            Check
-          </button>
-        )
+        <>
+          {index > 0 && (
+            <button type="button" className="a-btn a-btn-ghost a-btn-back" onClick={() => goTo(index - 1)}>
+              <ArrowLeft size={18} strokeWidth={2} aria-hidden="true" />
+              <span>Back</span>
+            </button>
+          )}
+          <span className="a-player-bar-gap" />
+          {!result && (
+            <button
+              type="button"
+              className={single ? "a-btn a-btn-primary" : "a-btn a-btn-ghost"}
+              onClick={check}
+              disabled={!answered}
+            >
+              Check
+            </button>
+          )}
+          {(!single || result) && (
+            <button type="button" className="a-btn a-btn-primary" onClick={next}>
+              <span>{single || isLast ? finishLabel : "Next"}</span>
+              <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />
+            </button>
+          )}
+        </>
       }
     >
+      <p className="sr-only" role="status">
+        {result ? resultSentence(question, answer, result.correct) : ""}
+      </p>
       <div key={question.id} className="a-player-body a-rise" data-split={hasLeft}>
         {hasLeft && (
           <section className="a-card a-player-passage" aria-label={question.section === "rw" ? "Passage" : "Figure"}>
@@ -183,36 +304,73 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
               passage={question.passage}
               assets={question.assets}
               enableHighlights={false}
-              disabled={Boolean(checked)}
+              disabled={Boolean(result)}
             />
           </section>
         )}
-        <section className="a-card a-player-question" aria-label="Question">
-          <QuestionPane
-            runType={question.section}
-            question={question}
-            questionNumber={index + 1}
-            answer={answer}
-            disabled={Boolean(checked)}
-            flagged={flagged}
-            crossOutMode={crossOutMode}
-            crossedOutChoices={crossedOut}
-            canUndoCrossOut={false}
-            dismissedHints={[]}
-            tipsSkipped
-            onAnswerChange={setAnswer}
-            onToggleFlag={() => setFlagged(!flagged)}
-            onToggleCrossOutMode={() => setCrossOutMode(!crossOutMode)}
-            onToggleCrossOutChoice={(choice) =>
-              setCrossedOut((prev) => (prev.includes(choice) ? prev.filter((c) => c !== choice) : [...prev, choice]))
-            }
-            onUndoCrossOut={() => {}}
-            onDismissHint={() => {}}
-            onSkipTips={() => {}}
-          />
-          {checked && (
-            <div ref={feedbackRef}>
-              <Feedback question={question} correct={checked.correct} note={checked.note} />
+        <section className="a-card a-player-question" aria-labelledby="question-title">
+          <div className="a-q-head">
+            <h1 id="question-title" className="a-q-title">
+              Question {index + 1}
+            </h1>
+            <span className="a-q-topic">{question.domain}</span>
+            <span className="a-chip">{DIFFICULTY[question.difficulty]}</span>
+            <span className="a-q-tools">
+              <button
+                type="button"
+                className="a-icon-btn"
+                aria-label="Bookmark this question"
+                aria-pressed={bookmarked[index]}
+                onClick={() => setBookmarked(update(bookmarked, index, !bookmarked[index]))}
+              >
+                <Bookmark size={18} strokeWidth={2} aria-hidden="true" />
+              </button>
+              {question.type === "mcq" && !result && (
+                <button
+                  type="button"
+                  className="a-icon-btn"
+                  aria-label="Cross out choices"
+                  aria-pressed={crossOutMode}
+                  onClick={() => setCrossOutMode(!crossOutMode)}
+                >
+                  <Strikethrough size={18} strokeWidth={2} aria-hidden="true" />
+                </button>
+              )}
+            </span>
+          </div>
+
+          <div className="a-q-prompt">
+            <MathText text={question.prompt} />
+          </div>
+
+          {question.type === "mcq" ? (
+            <McqOptions
+              questionId={question.id}
+              choices={question.choices}
+              selectedChoiceId={answer}
+              disabled={Boolean(result)}
+              crossOutMode={crossOutMode}
+              crossedOutChoices={crossedOut[index]}
+              onSelect={(choice) => setAnswers(update(answers, index, choice))}
+              onToggleCrossOut={(choice) => {
+                const current = crossedOut[index];
+                const nextList = current.includes(choice) ? current.filter((c) => c !== choice) : [...current, choice];
+                setCrossedOut(update(crossedOut, index, nextList));
+              }}
+              reveal={result ? { correctId: question.correctAnswer } : undefined}
+            />
+          ) : (
+            <GridInInput
+              questionId={question.id}
+              value={answer}
+              disabled={Boolean(result)}
+              onChange={(value) => setAnswers(update(answers, index, value))}
+            />
+          )}
+
+          {result && (
+            <div ref={resultRef}>
+              <Feedback question={question} answer={answer} correct={result.correct} note={result.note} />
             </div>
           )}
         </section>
