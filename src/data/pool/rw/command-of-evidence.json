@@ -1,0 +1,1536 @@
+{
+  "skill": "Command of Evidence",
+  "section": "rw",
+  "domain": "Information and Ideas",
+  "questions": [
+    {
+      "id": "RW-0145",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "A rain garden is a shallow, planted area that collects rainwater flowing off roofs and driveways and lets it soak into the ground. City planner Lena Vogt claims that rain gardens greatly reduce the amount of rainwater that flows into storm drains. During one storm, she measured the rainwater reaching storm drains from four city blocks of similar size.",
+      "prompt": "Which choice best describes data from the table that support Vogt's claim?",
+      "assets": [
+        {
+          "id": "RW-0145-T1",
+          "kind": "table",
+          "title": "Rain Gardens and Storm Drain Runoff on Four City Blocks",
+          "altText": "Table listing four city blocks, the number of rain gardens on each block, and the liters of rainwater that reached storm drains from each block during one storm.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Rainwater Reaching Storm Drains During One Storm",
+            "headers": [
+              "City block",
+              "Number of rain gardens",
+              "Rainwater reaching storm drains (liters)"
+            ],
+            "rows": [
+              [
+                "Block 1",
+                "0",
+                "9,400"
+              ],
+              [
+                "Block 2",
+                "0",
+                "9,100"
+              ],
+              [
+                "Block 3",
+                "6",
+                "3,200"
+              ],
+              [
+                "Block 4",
+                "8",
+                "2,700"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each block with rain gardens sent less than 3,500 liters of rainwater into storm drains, while each block without them sent more than 9,000 liters."
+        },
+        {
+          "id": "B",
+          "text": "Blocks 3 and 4 had 6 and 8 rain gardens, respectively, for a total of 14 rain gardens, while Blocks 1 and 2 had none."
+        },
+        {
+          "id": "C",
+          "text": "Block 1 and Block 2, which had no rain gardens, sent 9,400 and 9,100 liters of rainwater into storm drains, respectively."
+        },
+        {
+          "id": "D",
+          "text": "Block 3, which had 6 rain gardens, sent more rainwater into storm drains than Block 1, which had no rain gardens."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Vogt claims rain gardens greatly reduce runoff, and A shows that the blocks with rain gardens (3,200 and 2,700 liters) sent far less water into storm drains than the blocks without them (9,400 and 9,100 liters). Choice B is incorrect because it only counts the rain gardens on each block and says nothing about how much water reached the storm drains. Choice C is incorrect because it gives runoff only for the blocks without rain gardens and doesn't compare it with runoff from the blocks that had them. Choice D is incorrect because it misreads the table: Block 3 sent 3,200 liters, which is much less than Block 1's 9,400 liters."
+    },
+    {
+      "id": "RW-0146",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Health researcher Imani Okafor wanted to know whether a later school start time helps teenagers get more sleep. She surveyed students at four high schools: two that start at 7:30 a.m. and two that start at 8:30 a.m. Okafor concluded that students at the later-starting schools sleep more, noting that ______",
+      "prompt": "Which choice most effectively uses data from the table to complete the statement?",
+      "assets": [
+        {
+          "id": "RW-0146-T1",
+          "kind": "table",
+          "title": "Start Times and Student Sleep at Four High Schools",
+          "altText": "Table listing four high schools, each school's start time, the number of students surveyed, and the average hours of sleep per night students reported.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Average Nightly Sleep Reported by Students",
+            "headers": [
+              "High school",
+              "Start time",
+              "Students surveyed",
+              "Average sleep per night (hours)"
+            ],
+            "rows": [
+              [
+                "Pinecrest",
+                "7:30 a.m.",
+                "320",
+                "6.8"
+              ],
+              [
+                "Lakeview",
+                "7:30 a.m.",
+                "410",
+                "7.0"
+              ],
+              [
+                "Hillside",
+                "8:30 a.m.",
+                "290",
+                "7.9"
+              ],
+              [
+                "Brookfield",
+                "8:30 a.m.",
+                "350",
+                "8.1"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Lakeview, one of the 7:30 a.m. schools, had 410 students surveyed, more than either of the 8:30 a.m. schools, which had 290 and 350 students surveyed."
+        },
+        {
+          "id": "B",
+          "text": "students at both 8:30 a.m. schools averaged more than 7.5 hours of sleep per night, while students at both 7:30 a.m. schools averaged 7.0 hours or less."
+        },
+        {
+          "id": "C",
+          "text": "students at Pinecrest and Lakeview, the two 7:30 a.m. schools, averaged 6.8 and 7.0 hours of sleep per night, respectively."
+        },
+        {
+          "id": "D",
+          "text": "students at Hillside, an 8:30 a.m. school, averaged less sleep per night than students at Lakeview, a 7:30 a.m. school, did."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Okafor's conclusion compares early and late start times, and B shows that students at both 8:30 a.m. schools (7.9 and 8.1 hours) slept more than students at both 7:30 a.m. schools (6.8 and 7.0 hours). Choice A is incorrect because the number of students surveyed at each school says nothing about how much those students slept. Choice C is incorrect because it gives sleep data for only the two early-starting schools and doesn't compare them with the later-starting schools. Choice D is incorrect because it misreads the table: Hillside students averaged 7.9 hours, which is more than Lakeview's 7.0 hours."
+    },
+    {
+      "id": "RW-0147",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Many towns hold weekly farmers markets where local growers sell food directly to shoppers. Market manager Grace Mwangi claims that the more vendors a farmers market has, the more shoppers it attracts. To check this claim, a student recorded the number of vendors and the average number of shoppers at four markets in one county.",
+      "prompt": "Which choice best describes data from the table that weaken Mwangi's claim?",
+      "assets": [
+        {
+          "id": "RW-0147-T1",
+          "kind": "table",
+          "title": "Vendors and Shoppers at Four Farmers Markets",
+          "altText": "Table listing four farmers markets, the number of vendors at each, and the average number of shoppers per market day.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Number of Vendors and Average Shoppers per Market Day",
+            "headers": [
+              "Market",
+              "Number of vendors",
+              "Average shoppers per market day"
+            ],
+            "rows": [
+              [
+                "Harbor Street",
+                "40",
+                "1,150"
+              ],
+              [
+                "Maple Park",
+                "25",
+                "780"
+              ],
+              [
+                "Old Mill",
+                "15",
+                "1,300"
+              ],
+              [
+                "Westgate",
+                "10",
+                "420"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Harbor Street had 40 vendors, more than any other market and four times as many as Westgate, which had 10."
+        },
+        {
+          "id": "B",
+          "text": "Westgate, which had only 10 vendors, drew an average of 420 shoppers per market day, fewer than any of the other three markets."
+        },
+        {
+          "id": "C",
+          "text": "Old Mill had only 15 vendors but drew an average of 1,300 shoppers per market day, more than Harbor Street, which had 40 vendors."
+        },
+        {
+          "id": "D",
+          "text": "Maple Park, which had 25 vendors, drew an average of 780 shoppers per market day."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Mwangi claims that markets with more vendors attract more shoppers, but C shows that Old Mill, with only 15 vendors, drew more shoppers on average (1,300 per market day) than Harbor Street did with 40 vendors (an average of 1,150). Choice A is incorrect because it only compares numbers of vendors and says nothing about shoppers. Choice B is incorrect because a market with the fewest vendors also drawing the fewest shoppers fits Mwangi's claim instead of weakening it. Choice D is incorrect because it gives the vendors and shoppers at just one market without comparing it with markets that had more or fewer vendors."
+    },
+    {
+      "id": "RW-0148",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "In the 1870s and 1880s, a popular kind of bicycle had a very large front wheel and a small back wheel. Riders sat high up and could be thrown forward if the bicycle stopped suddenly. In the 1880s, the safety bicycle appeared, with two wheels of similar size and a chain connecting the pedals to the back wheel. Historian Aiko Tanabe argues that this lower, steadier design helped cycling spread to many new riders.",
+      "prompt": "Which finding, if true, would most directly support Tanabe's argument?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Many people who had been afraid to ride high-wheeled bicycles began cycling once safety bicycles became available."
+        },
+        {
+          "id": "B",
+          "text": "Some racers on high-wheeled bicycles could reach high speeds on flat roads."
+        },
+        {
+          "id": "C",
+          "text": "The number of people who rode bicycles stayed about the same after safety bicycles became available."
+        },
+        {
+          "id": "D",
+          "text": "Several factories that built high-wheeled bicycles later began building safety bicycles."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Tanabe argues that the safer design of the safety bicycle brought in new riders, and A shows that people who were once too afraid to ride started cycling when safety bicycles arrived. Choice B is incorrect because the speed of racers on high-wheeled bicycles says nothing about whether the safety bicycle attracted new riders. Choice C is incorrect because if the number of riders stayed the same, the safety bicycle would not have spread cycling to many new people, which weakens the argument. Choice D is incorrect because which factories made safety bicycles doesn't show anything about who started riding them."
+    },
+    {
+      "id": "RW-0149",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Each bottlenose dolphin develops its own signature whistle, a sound that works much like a name. Marine biologist Rafael Medina hypothesizes that dolphins can recognize the signature whistles of their relatives. To test this idea, he plans to play recorded whistles through an underwater speaker and watch how nearby dolphins respond.",
+      "prompt": "Which finding, if true, would most directly support Medina's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Dolphins whistled more often during the day than at night."
+        },
+        {
+          "id": "B",
+          "text": "Young dolphins took several months to develop their own signature whistles."
+        },
+        {
+          "id": "C",
+          "text": "Dolphins responded the same way to whistles from relatives as to whistles from unrelated dolphins."
+        },
+        {
+          "id": "D",
+          "text": "Dolphins turned toward the speaker more often when it played a relative's whistle than when it played an unrelated dolphin's whistle."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Medina thinks dolphins can recognize their relatives' whistles, and D shows dolphins reacting differently, and more strongly, to a relative's whistle than to a stranger's, which is what recognition would look like. Choice A is incorrect because when dolphins whistle says nothing about whether they recognize relatives. Choice B is incorrect because how long it takes young dolphins to develop a whistle doesn't show whether other dolphins recognize it. Choice C is incorrect because reacting the same way to relatives and strangers would suggest dolphins can't tell the whistles apart, which weakens the hypothesis."
+    },
+    {
+      "id": "RW-0150",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "A solar cooker uses sunlight, often bounced off shiny reflective panels, to heat food or water without burning fuel. Engineering student Anjali Mehta claims that adding more reflective panels makes a solar cooker heat water faster. On one sunny afternoon, she timed four cookers as each heated one liter of water to 90 degrees Celsius.",
+      "prompt": "Which choice most effectively uses data from the table to support Mehta's claim?",
+      "assets": [
+        {
+          "id": "RW-0150-T1",
+          "kind": "table",
+          "title": "Heating Times for Four Solar Cookers",
+          "altText": "Table listing four solar cookers, the number of reflective panels on each, and the minutes each needed to heat one liter of water to 90 degrees Celsius.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Minutes Needed to Heat One Liter of Water to 90 Degrees Celsius",
+            "headers": [
+              "Cooker",
+              "Number of reflective panels",
+              "Heating time (minutes)"
+            ],
+            "rows": [
+              [
+                "Cooker 1",
+                "1",
+                "95"
+              ],
+              [
+                "Cooker 2",
+                "2",
+                "70"
+              ],
+              [
+                "Cooker 3",
+                "4",
+                "48"
+              ],
+              [
+                "Cooker 4",
+                "6",
+                "35"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Cooker 3 had 4 reflective panels, twice as many as Cooker 2, and Cooker 4 had 6, the most of any cooker."
+        },
+        {
+          "id": "B",
+          "text": "Cooker 1, which had only 1 reflective panel, heated the water in the shortest time of the four cookers."
+        },
+        {
+          "id": "C",
+          "text": "Each time the number of reflective panels went up, the heating time went down, from 95 minutes with 1 panel to 35 minutes with 6 panels."
+        },
+        {
+          "id": "D",
+          "text": "Cooker 3, which had 4 reflective panels, took 48 minutes to heat one liter of water to 90 degrees Celsius."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Mehta claims more panels means faster heating, and C shows that as the panels increased (1, 2, 4, 6), the heating time steadily dropped (95, 70, 48, 35 minutes). Choice A is incorrect because it only compares the numbers of panels on the cookers and says nothing about heating time. Choice B is incorrect because it misreads the table: Cooker 1 took 95 minutes, the longest time, not the shortest. Choice D is incorrect because it gives the panels and heating time for just one cooker without comparing it to cookers with more or fewer panels."
+    },
+    {
+      "id": "RW-0151",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Many geckos can run up walls and even hang upside down from ceilings. The toes of these geckos are covered with millions of tiny hairs. Biologist Kwame Mensah hypothesizes that these tiny hairs are what allow geckos to cling to smooth surfaces such as glass.",
+      "prompt": "Which finding, if true, would most directly weaken Mensah's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Geckos slipped off glass when the tiny hairs on their toes were covered with a thin coating."
+        },
+        {
+          "id": "B",
+          "text": "Geckos clung to glass just as firmly when the tiny hairs on their toes were covered with a thin coating as when the hairs were uncovered."
+        },
+        {
+          "id": "C",
+          "text": "Some kinds of geckos have longer toe hairs than other kinds of geckos."
+        },
+        {
+          "id": "D",
+          "text": "Many geckos are most active at night."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Mensah thinks the toe hairs are what let geckos cling, but B shows geckos gripping glass just as well when the hairs were covered, so the hairs would not seem to be the reason. Choice A is incorrect because geckos slipping when their hairs were covered would support the hypothesis, not weaken it. Choice C is incorrect because differences in hair length between kinds of geckos don't show whether the hairs are what make geckos cling. Choice D is incorrect because when geckos are active has nothing to do with how they cling to glass."
+    },
+    {
+      "id": "RW-0152",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Snow leopards live in cold, rocky mountains in Central Asia and have long, thick, furry tails. Wildlife researcher Tenzin Norbu hypothesizes that snow leopards use their tails to stay warm by wrapping them around their bodies and faces while they rest.",
+      "prompt": "Which finding, if true, would most directly support Norbu's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Snow leopards used their tails to keep their balance while leaping between rocks."
+        },
+        {
+          "id": "B",
+          "text": "Snow leopards wrapped their tails around their bodies just as often on warm days as on cold nights."
+        },
+        {
+          "id": "C",
+          "text": "Snow leopards often hunt wild sheep and goats on steep mountain slopes."
+        },
+        {
+          "id": "D",
+          "text": "Snow leopards wrapped their tails around their bodies more often while resting on cold nights than while resting on warm days."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Norbu thinks snow leopards wrap their tails around themselves to stay warm, and D shows they do this more often when it is cold, which is just what that idea predicts. Choice A is incorrect because using the tail for balance is a different purpose and says nothing about staying warm. Choice B is incorrect because if snow leopards wrapped their tails just as often in warm weather, the habit would not seem to be about warmth, which weakens the hypothesis. Choice C is incorrect because what and where snow leopards hunt has nothing to do with how they use their tails."
+    },
+    {
+      "id": "RW-0153",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Child development researcher Sofia Lindqvist hypothesized that toddlers who are read to aloud every day learn more words than toddlers who are read to less often. She asked parents of two-year-olds to record how often they read aloud to their children. Six months later, she counted how many words each child could say.",
+      "prompt": "Which finding from Lindqvist's study, if true, would most directly support her hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Most parents in the study said that they enjoyed reading aloud to their children."
+        },
+        {
+          "id": "B",
+          "text": "Children who were read to every day and children who were read to rarely could say about the same number of words."
+        },
+        {
+          "id": "C",
+          "text": "Children who were read to every day could say more words, on average, than children who were read to once a week or less."
+        },
+        {
+          "id": "D",
+          "text": "Picture books were the type of book that parents in the study read aloud most often."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Lindqvist expected daily reading to lead to more words, and C shows that children read to every day could say more words than children read to much less often. Choice A is incorrect because whether parents enjoyed reading aloud says nothing about how many words their children learned. Choice B is incorrect because if both groups knew about the same number of words, daily reading would not seem to help, which weakens the hypothesis. Choice D is incorrect because the kind of book parents chose doesn't compare children who were read to often with those who were read to rarely."
+    },
+    {
+      "id": "RW-0154",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Trees in places with distinct seasons add one growth ring to their trunks each year. In many dry regions, a ring is usually wider in a year with more rain. Researcher Mei Lin Ho measured four rings from an old pine tree and compared them with rainfall records. Ho concluded that the tree grew more in wetter years, noting that ______",
+      "prompt": "Which choice most effectively uses data from the table to complete the statement?",
+      "assets": [
+        {
+          "id": "RW-0154-T1",
+          "kind": "table",
+          "title": "Rainfall and Ring Width for One Pine Tree",
+          "altText": "Table listing four years, the rainfall in centimeters for each year, and the width in millimeters of the growth ring the pine tree formed that year.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Yearly Rainfall and Width of the Growth Ring Formed That Year",
+            "headers": [
+              "Year",
+              "Rainfall (centimeters)",
+              "Ring width (millimeters)"
+            ],
+            "rows": [
+              [
+                "1962",
+                "38",
+                "1.1"
+              ],
+              [
+                "1963",
+                "71",
+                "2.6"
+              ],
+              [
+                "1964",
+                "45",
+                "1.4"
+              ],
+              [
+                "1965",
+                "80",
+                "2.9"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "the rings from the two wettest years, 1963 and 1965, were wider than the rings from the two driest years, 1962 and 1964."
+        },
+        {
+          "id": "B",
+          "text": "1963 and 1965 each had more than 70 centimeters of rainfall, while 1962 and 1964 each had less than 50 centimeters."
+        },
+        {
+          "id": "C",
+          "text": "the ring from 1964, one of the two driest years, was wider than the ring from 1965, the wettest year."
+        },
+        {
+          "id": "D",
+          "text": "the ring from 1962, the first year in the table, was 1.1 millimeters wide."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Ho concluded that the tree grew more when it rained more, and A shows that the two wettest years (71 and 80 centimeters of rain) produced wider rings (2.6 and 2.9 millimeters) than the two driest years (38 and 45 centimeters, with rings of 1.1 and 1.4 millimeters). Choice B is incorrect because it compares only how much rain fell in the wet and dry years and says nothing about ring width, so it doesn't show how much the tree grew. Choice C is incorrect because it misreads the table: the 1964 ring was 1.4 millimeters wide, which is narrower than the 2.9-millimeter ring from 1965. Choice D is incorrect because it gives the width of just one ring without comparing wet and dry years."
+    },
+    {
+      "id": "RW-0155",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Urban planner Chidi Okafor claims that when ride-sharing services begin operating in a city, traffic congestion goes down because fewer residents own and drive private cars. To test this claim, Okafor gathered data on car ownership and on average downtown rush-hour travel time, a common measure of congestion, for four cities in the year before ride-sharing arrived and three years after.",
+      "prompt": "Which choice best describes data from the table that weaken Okafor's claim?",
+      "assets": [
+        {
+          "id": "RW-0155-T1",
+          "kind": "table",
+          "title": "Car Ownership and Rush-Hour Travel Time in Four Cities",
+          "altText": "Table listing four cities with private cars per 1,000 residents and average downtown rush-hour travel time in minutes, both in the year before ride-sharing arrived and three years after.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Before Ride-Sharing Arrived and Three Years After",
+            "headers": [
+              "City",
+              "Cars per 1,000 residents (before)",
+              "Cars per 1,000 residents (after)",
+              "Rush-hour travel time in minutes (before)",
+              "Rush-hour travel time in minutes (after)"
+            ],
+            "rows": [
+              [
+                "Linden",
+                "512",
+                "488",
+                "24",
+                "27"
+              ],
+              [
+                "Port Asha",
+                "430",
+                "419",
+                "31",
+                "33"
+              ],
+              [
+                "Varnek",
+                "565",
+                "541",
+                "19",
+                "22"
+              ],
+              [
+                "Calloway",
+                "478",
+                "470",
+                "27",
+                "28"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "In all four cities, there were fewer cars per 1,000 residents after ride-sharing arrived than before."
+        },
+        {
+          "id": "B",
+          "text": "Varnek had the shortest rush-hour travel time of the four cities both before and after ride-sharing arrived."
+        },
+        {
+          "id": "C",
+          "text": "In Port Asha, rush-hour travel time fell from 33 minutes to 31 minutes after ride-sharing arrived."
+        },
+        {
+          "id": "D",
+          "text": "In all four cities, rush-hour travel time was longer after ride-sharing arrived than before."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Okafor claims that congestion goes down once ride-sharing arrives, and the passage says rush-hour travel time measures congestion. Travel time went up in every city (for example, from 24 to 27 minutes in Linden), so congestion got worse, not better, which weakens the claim. Choice A is incorrect because fewer cars per resident fits the claim's reasoning; it doesn't weaken it. Choice B is incorrect because it compares the cities with one another instead of showing how congestion changed after ride-sharing arrived. Choice C is incorrect because it misreads the table: Port Asha's travel time rose from 31 to 33 minutes, and a drop would support the claim rather than weaken it."
+    },
+    {
+      "id": "RW-0156",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Ecologist Esteban Ortiz hypothesized that songbirds living near busy roads raise the lowest pitch of their songs so that the songs are not drowned out by low-pitched traffic noise. He recorded one songbird species at four sites with different levels of traffic noise and measured the lowest pitch the birds sang at each site. Ortiz concluded that the data support his hypothesis, noting that ______",
+      "prompt": "Which choice most effectively uses data from the table to complete the statement?",
+      "assets": [
+        {
+          "id": "RW-0156-T1",
+          "kind": "table",
+          "title": "Traffic Noise and Song Pitch at Four Sites",
+          "altText": "Table listing four sites with their average traffic noise in decibels, the lowest pitch of the birds' songs in kilohertz, and the number of songs per hour.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Average Traffic Noise, Lowest Song Pitch and Song Rate by Site",
+            "headers": [
+              "Site",
+              "Average traffic noise (decibels)",
+              "Lowest song pitch (kilohertz)",
+              "Songs per hour"
+            ],
+            "rows": [
+              [
+                "Quarry Lane",
+                "42",
+                "2.1",
+                "38"
+              ],
+              [
+                "Mill Park",
+                "51",
+                "2.4",
+                "41"
+              ],
+              [
+                "Harbor Road",
+                "63",
+                "2.9",
+                "36"
+              ],
+              [
+                "Ring Highway",
+                "72",
+                "3.3",
+                "39"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Ring Highway, at 72 decibels, had 30 more decibels of average traffic noise than Quarry Lane, at 42 decibels."
+        },
+        {
+          "id": "B",
+          "text": "the lowest song pitch at Harbor Road, where traffic noise averaged 63 decibels, was lower than the lowest song pitch at Mill Park, where it averaged 51 decibels."
+        },
+        {
+          "id": "C",
+          "text": "as average traffic noise rose from one site to the next, the lowest song pitch also rose, from 2.1 kilohertz at Quarry Lane to 3.3 kilohertz at Ring Highway."
+        },
+        {
+          "id": "D",
+          "text": "as average traffic noise rose from 42 decibels at Quarry Lane to 72 decibels at Ring Highway, the number of songs per hour stayed between 36 and 41."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Ortiz's hypothesis is that birds raise the lowest pitch of their songs where traffic is loud, and C shows exactly that pattern: the noisier the site, the higher the lowest pitch, climbing from 2.1 kilohertz at the quietest site to 3.3 kilohertz at the loudest. Choice A is incorrect because it describes only traffic noise and says nothing about the birds' songs. Choice B is incorrect because it misreads the table: Harbor Road's lowest pitch (2.9 kilohertz) is higher, not lower, than Mill Park's (2.4 kilohertz). Choice D is incorrect because it describes how often the birds sang, not the pitch of their songs, and the hypothesis is about pitch."
+    },
+    {
+      "id": "RW-0157",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Many dyes made from plants fade when exposed to sunlight. Textile conservator Mirela Popescu suspected that soaking wool in alum, a mineral salt, before dyeing it would help plant-based dyes resist fading. She dyed wool with a yellow plant dye and a red plant dye, soaking some samples in alum first, and placed all the samples under strong light for 300 hours. Popescu concluded that her suspicion was correct, noting that ______",
+      "prompt": "Which choice most effectively uses data from the table to complete the statement?",
+      "assets": [
+        {
+          "id": "RW-0157-T1",
+          "kind": "table",
+          "title": "Color Loss in Dyed Wool Samples",
+          "altText": "Table listing four wool samples with the plant dye used, whether the wool was soaked in alum first, and the percentage of color lost after 300 hours under strong light.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Percentage of Color Lost After 300 Hours Under Strong Light",
+            "headers": [
+              "Sample",
+              "Plant dye",
+              "Soaked in alum first?",
+              "Color lost (%)"
+            ],
+            "rows": [
+              [
+                "1",
+                "Yellow",
+                "No",
+                "46"
+              ],
+              [
+                "2",
+                "Yellow",
+                "Yes",
+                "21"
+              ],
+              [
+                "3",
+                "Red",
+                "No",
+                "38"
+              ],
+              [
+                "4",
+                "Red",
+                "Yes",
+                "17"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "the yellow dye sample that was not soaked in alum lost 46% of its color, more than any of the other three samples."
+        },
+        {
+          "id": "B",
+          "text": "each red dye sample lost less color than the yellow dye sample treated the same way: 38% versus 46% without alum and 17% versus 21% with alum."
+        },
+        {
+          "id": "C",
+          "text": "for each dye, the sample soaked in alum lost less than half as much color as the sample that was not soaked in alum."
+        },
+        {
+          "id": "D",
+          "text": "the red dye sample soaked in alum lost 21% of its color, while the red dye sample that was not soaked lost 38%."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Popescu's suspicion is that alum helps dyes resist fading, so the best support compares soaked and unsoaked samples of the same dye. For the yellow dye, the soaked sample lost 21% of its color versus 46% for the unsoaked one; for the red dye, it lost 17% versus 38%. In both cases that's less than half. Choice A is incorrect because it describes one sample and doesn't compare soaked and unsoaked wool. Choice B is incorrect because it compares the two dyes with each other rather than showing the effect of alum on either dye. Choice D is incorrect because it misreads the table: the red sample soaked in alum lost 17% of its color, not 21%."
+    },
+    {
+      "id": "RW-0158",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Wildfire smoke can drift hundreds of kilometers, dimming the sunlight that reaches farmland far from any fire. Agricultural scientist Ruth Abebe has found that wheat yields in her region drop in summers with heavy smoke. She hypothesizes that smoke lowers yields mainly by blocking the sunlight the plants need for photosynthesis, not through harmful particles that settle on the leaves.",
+      "prompt": "Which finding, if true, would most directly support Abebe's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Wheat grown in clean air under screens that blocked as much sunlight as heavy smoke does produced yields about as low as those of wheat exposed to heavy smoke."
+        },
+        {
+          "id": "B",
+          "text": "Smoke-exposed wheat whose leaves were rinsed clean of particles each day produced much higher yields than smoke-exposed wheat whose leaves were not rinsed."
+        },
+        {
+          "id": "C",
+          "text": "Heavy smoke reached the region's farms more often in summers with little rain than in summers with plenty of rain."
+        },
+        {
+          "id": "D",
+          "text": "Corn fields in the same region also produced lower yields in summers with heavy smoke than in summers without smoke."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Abebe thinks smoke hurts wheat by blocking sunlight, not through particles. In A, the wheat lost sunlight but got no smoke particles, and its yields still fell about as much as those of smoke-exposed wheat, so blocked sunlight alone can explain the drop. Choice B is incorrect because it would weaken the hypothesis: if removing particles greatly raised yields, the particles would be doing much of the harm. Choice C is incorrect because it explains when smoke reaches farms, not how smoke lowers yields. Choice D is incorrect because it shows only that smoke lowers the yields of another crop, without showing whether sunlight or particles are the cause."
+    },
+    {
+      "id": "RW-0159",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Psychologist Amara Nwosu studied whether learning piano improves verbal memory, the ability to remember spoken words. She placed 9-year-olds into three groups for one year: weekly piano lessons, weekly painting lessons or no lessons. She tested each child's verbal memory at the start and end of the year. Nwosu concluded that piano lessons, and not just any weekly lessons, improved verbal memory, noting that ______",
+      "prompt": "Which choice most effectively uses data from the table to complete the statement?",
+      "assets": [
+        {
+          "id": "RW-0159-T1",
+          "kind": "table",
+          "title": "Verbal Memory Scores in Three Groups",
+          "altText": "Table listing three groups of children (piano lessons, painting lessons and no lessons) with the number of children in each group and their average verbal memory scores at the start and end of the year.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Average Verbal Memory Scores at the Start and End of the Year",
+            "headers": [
+              "Group",
+              "Number of children",
+              "Average score at start",
+              "Average score at end"
+            ],
+            "rows": [
+              [
+                "Piano lessons",
+                "40",
+                "52",
+                "63"
+              ],
+              [
+                "Painting lessons",
+                "38",
+                "51",
+                "54"
+              ],
+              [
+                "No lessons",
+                "41",
+                "53",
+                "55"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "the piano group's average score rose by 11 points, while the painting group's and the no-lessons group's average scores rose by only 3 and 2 points, respectively."
+        },
+        {
+          "id": "B",
+          "text": "at the start of the year, the no-lessons group's average score of 53 was higher than the piano group's 52 and the painting group's 51."
+        },
+        {
+          "id": "C",
+          "text": "the painting group's average score rose by 3 points, from 51 to 54, while the no-lessons group's average score rose by only 2 points, from 53 to 55."
+        },
+        {
+          "id": "D",
+          "text": "at the end of the year, the piano group's average score was 11 points higher than the painting group's average score."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. To show that piano lessons, and not just any lessons, helped memory, Nwosu needs the piano group to improve much more than both the painting group and the no-lessons group. A shows that: the piano group gained 11 points (52 to 63), while the painting group gained 3 (51 to 54) and the no-lessons group gained 2 (53 to 55). Choice B is incorrect because scores at the start of the year don't show which group improved. Choice C is incorrect because it compares painting lessons with no lessons and says nothing about piano. Choice D is incorrect because it misreads the table: at the end of the year the piano group's average (63) was 9 points higher than the painting group's (54), not 11."
+    },
+    {
+      "id": "RW-0160",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Each fall, monarch butterflies from eastern North America fly thousands of kilometers south to spend the winter in forests in central Mexico. Along the way, they must find flowers to feed on, which can be scarce in dry years. Biologist Rafael Quintero hypothesizes that monarchs that begin the migration with larger fat reserves are more likely to reach Mexico because they depend less on finding flowers along the route.",
+      "prompt": "Which finding, if true, would most directly weaken Quintero's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Monarchs that began the migration with large fat reserves were found at the overwintering sites in Mexico more often than monarchs that began with small fat reserves."
+        },
+        {
+          "id": "B",
+          "text": "Monarchs flew farther on days with steady tailwinds than on days with little or no wind."
+        },
+        {
+          "id": "C",
+          "text": "Monarchs that began the migration later in the fall tended to have smaller fat reserves than monarchs that began earlier."
+        },
+        {
+          "id": "D",
+          "text": "Monarchs that began the migration with small fat reserves reached Mexico at about the same rate as monarchs that began with large fat reserves."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Quintero predicts that monarchs with more fat at the start are more likely to reach Mexico. If monarchs with small reserves arrived just as often as those with large reserves, fat reserves would not seem to matter, which directly weakens the hypothesis. Choice A is incorrect because it would support the hypothesis, not weaken it. Choice B is incorrect because it is about wind, not fat reserves. Choice C is incorrect because it links starting time with fat reserves but says nothing about which monarchs actually reached Mexico."
+    },
+    {
+      "id": "RW-0161",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Green roofs are covered with soil and plants that soak up rainwater, which would otherwise rush off buildings into storm drains. Engineer Ingrid Haugen built four test roofs that differed in soil depth and plant type and measured how much rain ran off each roof during the same storm. She concluded that the depth of a green roof's soil matters more for reducing runoff than the type of plants grown in it.",
+      "prompt": "Which choice best describes data from the table that support Haugen's conclusion?",
+      "assets": [
+        {
+          "id": "RW-0161-T1",
+          "kind": "table",
+          "title": "Runoff from Four Test Green Roofs",
+          "altText": "Table listing four test roofs with their soil depth in centimeters, the type of plants grown, and the percentage of rain that ran off during one storm.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Percentage of Rain That Ran Off Each Roof During One Storm",
+            "headers": [
+              "Roof",
+              "Soil depth (centimeters)",
+              "Plant type",
+              "Rain that ran off (%)"
+            ],
+            "rows": [
+              [
+                "Roof 1",
+                "5",
+                "Succulents",
+                "62"
+              ],
+              [
+                "Roof 2",
+                "5",
+                "Grasses",
+                "60"
+              ],
+              [
+                "Roof 3",
+                "15",
+                "Succulents",
+                "31"
+              ],
+              [
+                "Roof 4",
+                "15",
+                "Grasses",
+                "29"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Roof 4, which had 15 centimeters of soil and was planted with grasses, had the lowest runoff of the four roofs, at 29%."
+        },
+        {
+          "id": "B",
+          "text": "At both soil depths, the roof planted with grasses had less runoff than the roof planted with succulents: 60% versus 62% at 5 centimeters and 29% versus 31% at 15 centimeters."
+        },
+        {
+          "id": "C",
+          "text": "Deepening the soil from 5 to 15 centimeters cut runoff about in half, while switching plant types at the same soil depth changed runoff by only 2 percentage points."
+        },
+        {
+          "id": "D",
+          "text": "Roof 1 and Roof 3 had the same soil depth but different plant types, yet their runoff differed by 31 percentage points."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Haugen's conclusion compares two factors, so the supporting data must compare them too. Changing the soil depth from 5 to 15 centimeters cut runoff about in half (62% to 31% for succulents, 60% to 29% for grasses), while changing the plants at the same depth changed runoff by only 2 percentage points. Choice A is incorrect because it describes one roof and doesn't show whether soil or plants caused its low runoff. Choice B is incorrect because it shows only that plant type made a small difference, without comparing that difference with the effect of soil depth. Choice D is incorrect because it misreads the table: Roof 1 and Roof 3 had different soil depths (5 and 15 centimeters) and the same plant type, succulents."
+    },
+    {
+      "id": "RW-0162",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Cuttlefish can change the color and pattern of their skin within seconds, which helps them blend into their surroundings. Marine biologist Hana Sato noticed that cuttlefish resting on gravel often show a blotchy pattern, while cuttlefish resting on fine sand usually look smooth. She hypothesizes that cuttlefish choose a skin pattern mainly by judging the size of the objects around them rather than the colors of those objects.",
+      "prompt": "Which finding, if true, would most directly support Sato's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Cuttlefish changed their skin patterns more quickly in brightly lit tanks than in dimly lit tanks."
+        },
+        {
+          "id": "B",
+          "text": "Cuttlefish showed blotchy patterns on backgrounds made of large squares and smooth patterns on backgrounds made of tiny squares, no matter what colors the squares were."
+        },
+        {
+          "id": "C",
+          "text": "Cuttlefish showed different skin patterns on a background of red squares than on a background of blue squares of the same size."
+        },
+        {
+          "id": "D",
+          "text": "Cuttlefish resting on gravel were less likely to be attacked by predators when they showed a blotchy pattern than when they looked smooth."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Sato thinks cuttlefish pick a pattern based on the size of nearby objects, not their color. In B, the pattern changed when the size of the squares changed and stayed the same when only the colors changed, which is exactly what her hypothesis predicts. Choice A is incorrect because it is about how fast cuttlefish change patterns in different light, not about what they use to choose a pattern. Choice C is incorrect because it would weaken the hypothesis: the squares were the same size, so a change in pattern would mean color matters. Choice D is incorrect because it shows that a blotchy pattern helps on gravel but not whether cuttlefish choose it by judging size or color."
+    },
+    {
+      "id": "RW-0163",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Traces of fats from food can soak into the walls of unglazed clay pots and survive for thousands of years, and chemical tests can often tell whether such fats came from milk or from meat. Archaeologist Senait Bekele is studying an ancient farming village where most of the cattle bones come from adult females. Based on this, she hypothesizes that the villagers raised cattle mainly for milk rather than for meat.",
+      "prompt": "Which finding, if true, would most directly support Bekele's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The pots from the village were made from clay that came from a riverbank near the village."
+        },
+        {
+          "id": "B",
+          "text": "Most of the fat residues in the village's pots came from cattle milk rather than from meat."
+        },
+        {
+          "id": "C",
+          "text": "Fat residues in pots from a neighboring village show that its residents cooked mostly meat."
+        },
+        {
+          "id": "D",
+          "text": "Most of the fat residues in the village's pots came from cattle meat, and only a few came from milk."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The passage says chemical tests can tell milk fats from meat fats, and Bekele thinks the villagers kept cattle mainly for milk. Finding that most residues in the village's own pots came from cattle milk directly backs up that idea. Choice A is incorrect because where the clay came from tells us nothing about what the villagers used their cattle for. Choice C is incorrect because it is about a different village, so it can't show how Bekele's villagers used their cattle. Choice D is incorrect because mostly meat residues would weaken the hypothesis, not support it."
+    },
+    {
+      "id": "RW-0164",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "When ocean water stays unusually warm, many corals expel the tiny algae that live in their tissues and supply them with food, leaving the corals pale, or bleached. Marine biologist Leilani Kahale noticed that on the reef she studies, some bleached corals recover while others die. She hypothesizes that bleached corals that can switch to feeding on plankton are more likely to survive until their algae return.",
+      "prompt": "Which finding, if true, would most directly support Kahale's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Bleached corals that caught large amounts of plankton during a heat wave were more likely to be alive a year later than bleached corals that caught little plankton."
+        },
+        {
+          "id": "B",
+          "text": "Corals in shallow water bleached sooner during a heat wave than corals of the same species in deeper water."
+        },
+        {
+          "id": "C",
+          "text": "Bleached corals that caught large amounts of plankton during a heat wave were no more likely to be alive a year later than bleached corals that caught little plankton."
+        },
+        {
+          "id": "D",
+          "text": "Some types of algae that live in coral tissues can tolerate warmer water than other types can."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Kahale thinks that bleached corals that can switch to eating plankton are more likely to survive. A finding that bleached corals catching lots of plankton were more often alive a year later than those catching little plankton directly matches that idea. Choice B is incorrect because it is about when corals bleach, not about which bleached corals survive. Choice C is incorrect because it would weaken the hypothesis: if plankton feeding made no difference to survival, Kahale's explanation would not hold up. Choice D is incorrect because it is about how much heat the algae can stand, not about whether corals survive by feeding on plankton."
+    },
+    {
+      "id": "RW-0165",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Kimchi sours as lactic acid bacteria ferment sugars in the vegetables, gradually lowering the mixture's pH. Salt slows this process by limiting bacterial growth, so producers hoping to sell lower-sodium kimchi worry that it will turn sour too quickly. Food scientist Jang Seo-yeon claims that cutting the salt in kimchi from 3.0 percent to 2.0 percent substantially speeds fermentation regardless of storage temperature. To examine this claim, a research team prepared four batches from the same cabbage and recorded how many days each took to reach a pH of 4.2, the level the team used as its benchmark for well-fermented kimchi.",
+      "prompt": "Which choice best describes data from the table that weaken Jang's claim?",
+      "assets": [
+        {
+          "id": "RW-0165-T1",
+          "kind": "table",
+          "title": "Fermentation Time for Four Batches of Kimchi",
+          "altText": "Table listing four kimchi batches with their salt content, storage temperature, and the number of days each took to reach a pH of 4.2.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Days for Kimchi to Reach pH 4.2, by Salt Content and Storage Temperature",
+            "headers": [
+              "Batch",
+              "Salt content (%)",
+              "Storage temperature (°C)",
+              "Days to reach pH 4.2"
+            ],
+            "rows": [
+              [
+                "1",
+                "2.0",
+                "4",
+                "21"
+              ],
+              [
+                "2",
+                "3.0",
+                "4",
+                "22"
+              ],
+              [
+                "3",
+                "2.0",
+                "20",
+                "3"
+              ],
+              [
+                "4",
+                "3.0",
+                "20",
+                "6"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "At 4°C, the batch with 2.0% salt took 21 days to reach pH 4.2, only one day fewer than the batch with 3.0% salt."
+        },
+        {
+          "id": "B",
+          "text": "At 20°C, the batch with 2.0% salt reached pH 4.2 in 3 days, half the 6 days taken by the batch with 3.0% salt."
+        },
+        {
+          "id": "C",
+          "text": "Both batches stored at 20°C reached pH 4.2 in 6 days or fewer, while both batches stored at 4°C took at least 21 days."
+        },
+        {
+          "id": "D",
+          "text": "At 4°C, the batch with 3.0% salt reached pH 4.2 in 21 days, sooner than the batch with 2.0% salt did."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Jang claims that cutting salt from 3.0% to 2.0% substantially speeds fermentation at any storage temperature. Choice A shows that at 4°C the lower-salt batch took 21 days and the higher-salt batch took 22 days, a difference of just one day, so at that temperature cutting salt made little difference. Choice B is incorrect because a lower-salt batch souring in half the time at 20°C supports Jang's claim rather than weakening it. Choice C is incorrect because it shows only that temperature affects fermentation, which doesn't conflict with Jang's claim that salt also matters at every temperature. Choice D is incorrect because it misreads the table: at 4°C, the 3.0% salt batch took 22 days, longer than the 21 days taken by the 2.0% salt batch."
+    },
+    {
+      "id": "RW-0166",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Seagrass meadows store carbon both in living leaves and roots and in the sediment beneath them, where buried plant material can remain for centuries. Marine ecologist Talia Moana suspected that the amount of carbon a meadow stores depends less on how much seagrass it supports than on how calm its waters are, since gentle currents allow fine particles and plant debris to settle instead of being swept away. After measuring carbon at four meadows, two in sheltered waters and two exposed to strong waves, Moana concluded that her suspicion was supported, noting that ______",
+      "prompt": "Which choice most effectively uses data from the table to complete the statement?",
+      "assets": [
+        {
+          "id": "RW-0166-T1",
+          "kind": "table",
+          "title": "Carbon Stored at Four Seagrass Meadows",
+          "altText": "Table listing four seagrass meadows, whether each is sheltered or exposed to waves, and the carbon stored in living plants and in sediment at each, in metric tons per hectare.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Carbon Stored in Living Plants and in Sediment (Metric Tons per Hectare)",
+            "headers": [
+              "Meadow",
+              "Wave exposure",
+              "Carbon in living plants",
+              "Carbon in sediment"
+            ],
+            "rows": [
+              [
+                "North Cove",
+                "Sheltered",
+                "4.1",
+                "212"
+              ],
+              [
+                "Reed Inlet",
+                "Sheltered",
+                "3.6",
+                "187"
+              ],
+              [
+                "Gull Point",
+                "Exposed",
+                "5.2",
+                "96"
+              ],
+              [
+                "Outer Shoal",
+                "Exposed",
+                "4.8",
+                "81"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "the sheltered meadows stored far more carbon in their sediment than the exposed meadows did, even though the exposed meadows held more carbon in living plants."
+        },
+        {
+          "id": "B",
+          "text": "every meadow stored far more carbon in its sediment than in its living plants: at least 81 metric tons per hectare in sediment but no more than 5.2 in plants."
+        },
+        {
+          "id": "C",
+          "text": "the two exposed meadows, Gull Point and Outer Shoal, held 5.2 and 4.8 metric tons of carbon per hectare in living plants, more than either sheltered meadow."
+        },
+        {
+          "id": "D",
+          "text": "the sheltered meadows held more carbon in living plants than the exposed meadows did, which allowed them to build up more carbon in their sediment."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Moana suspected that calm water matters more for carbon storage than the amount of seagrass a meadow supports. Choice A shows exactly that: the sheltered meadows held more sediment carbon (212 and 187 metric tons per hectare) than the exposed ones (96 and 81), even though the exposed meadows had more carbon in living plants (5.2 and 4.8, compared with 4.1 and 3.6). Choice B is incorrect because it is true of sheltered and exposed meadows alike, so it can't show that calm water makes a difference. Choice C is incorrect because it reports only carbon in living plants and says nothing about how much carbon the meadows stored in their sediment, so it can't show that calm water matters more than the amount of seagrass. Choice D is incorrect because it misreads the table: the sheltered meadows held less carbon in living plants than the exposed meadows did, not more."
+    },
+    {
+      "id": "RW-0167",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Many art museums offer audio guides that provide recorded commentary on selected works. Museum researcher Ingrid Solberg has proposed that such guides redistribute visitors' attention rather than increase it. According to her hypothesis, visitors using a guide linger longer at the works that have commentary but compensate by spending less time at works that lack it, so their total time in a gallery ends up roughly equal to that of visitors without a guide. To evaluate this idea, Solberg tracked visitors' movements through a gallery of twenty paintings, eight of which were covered by the museum's audio guide.",
+      "prompt": "Which finding from Solberg's study, if true, would most directly weaken her hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Visitors using audio guides spent more time at the paintings with commentary than visitors without guides spent at those same paintings."
+        },
+        {
+          "id": "B",
+          "text": "Visitors using audio guides were more likely than visitors without guides to report in a survey that they had enjoyed the gallery."
+        },
+        {
+          "id": "C",
+          "text": "Visitors using audio guides spent more time at the paintings with commentary than visitors without guides did, and about the same amount of time as those visitors at the paintings without commentary."
+        },
+        {
+          "id": "D",
+          "text": "Visitors using audio guides spent less time at the paintings without commentary than visitors without guides did, and the two groups' total time in the gallery was nearly identical."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Solberg's hypothesis says guide users trade time: more at works with commentary, less at works without it, so their total time stays about the same. If guide users spent more time at the commentary works and the same time at the other works, their total time would go up, which contradicts her hypothesis. Choice A is incorrect because guide users lingering longer at works with commentary is part of what Solberg predicts, so it doesn't weaken her hypothesis. Choice B is incorrect because how much visitors enjoyed the gallery says nothing about how they divided their time among the paintings. Choice D is incorrect because less time at works without commentary and nearly identical total time is exactly what Solberg predicts, so it supports her hypothesis rather than weakening it."
+    },
+    {
+      "id": "RW-0168",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "When companies replace private offices with open-plan layouts, they often expect employees to talk with one another more, yet some research has found that face-to-face conversation declines after such moves. Organizational psychologist Kwame Asante attributes this decline to workers' concern about being overheard by nearby colleagues. If his explanation is correct, Asante argues, the decline should be concentrated in conversations about sensitive matters, such as performance problems or disagreements between coworkers, while brief exchanges about routine tasks should be largely unaffected by the change in layout.",
+      "prompt": "Which finding, if true, would most directly weaken Asante's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "After a company moved to an open-plan layout, conversations about disagreements between coworkers fell by about 60 percent, while quick questions about shared projects fell by only about 5 percent."
+        },
+        {
+          "id": "B",
+          "text": "After a company moved to an open-plan layout, employees who found nearby noise highly distracting had about as many face-to-face conversations as employees who found it only mildly distracting."
+        },
+        {
+          "id": "C",
+          "text": "After a company moved to an open-plan layout, quick questions about shared projects fell by about 40 percent, roughly the same drop seen in conversations about job performance and conflicts between coworkers."
+        },
+        {
+          "id": "D",
+          "text": "After a company moved to an open-plan layout, its employees' face-to-face conversations fell by about a third, a larger drop than earlier studies of such moves had reported."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Asante argues that worry about being overheard causes the drop in conversation, so sensitive conversations, such as those about job performance or conflicts between coworkers, should fall much more than brief exchanges about routine tasks. Quick questions about shared projects are routine exchanges, so if they fell by about 40 percent, roughly as much as the sensitive conversations did, the decline would not be concentrated where his explanation predicts, which weakens it. Choice A is incorrect because a large drop in conversations about disagreements with only a small drop in quick questions is the pattern Asante predicts, so it supports his hypothesis rather than weakening it. Choice B is incorrect because Asante's explanation is about worry over being overheard, not noise, so a finding about noise and distraction doesn't test it. Choice D is incorrect because it shows only how large the overall decline was, not whether the decline was concentrated in sensitive conversations or spread across routine ones too."
+    },
+    {
+      "id": "RW-0169",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Birds often fail to recognize clear or reflective glass as a barrier, and collisions with windows kill large numbers of birds each year. Applying markings to glass can help, but building managers often assume that the more of a window the markings cover, the better. Ornithologist Rahul Menon tested that assumption on identical glass panels at a field station, treating each panel with a different pattern of markings and counting bird collisions over one migration season. He concluded that what matters most is how close together the markings are, not how much of the glass they cover.",
+      "prompt": "Which choice best describes data from the table that support Menon's conclusion?",
+      "assets": [
+        {
+          "id": "RW-0169-T1",
+          "kind": "table",
+          "title": "Bird Collisions with Glass Panels Given Different Markings",
+          "altText": "Table listing four window treatments, the spacing between markings in centimeters, the percentage of glass covered by markings, and the number of bird collisions recorded during one migration season.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Bird Collisions Recorded During One Migration Season, by Window Treatment",
+            "headers": [
+              "Window treatment",
+              "Spacing between markings (cm)",
+              "Glass covered by markings (%)",
+              "Collisions recorded"
+            ],
+            "rows": [
+              [
+                "No markings",
+                "none",
+                "0",
+                "52"
+              ],
+              [
+                "Small dots",
+                "5",
+                "2",
+                "11"
+              ],
+              [
+                "Large dots",
+                "15",
+                "8",
+                "39"
+              ],
+              [
+                "Thin vertical lines",
+                "5",
+                "4",
+                "9"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Panels with thin vertical lines, spaced 5 cm apart and covering 4% of the glass, had 9 recorded collisions, fewer than panels with any other treatment."
+        },
+        {
+          "id": "B",
+          "text": "Every type of marking was associated with fewer collisions than the 52 recorded on panels with no markings, ranging from 39 for large dots to 9 for thin vertical lines."
+        },
+        {
+          "id": "C",
+          "text": "Panels with large dots had the largest share of glass covered by markings, 8%, and the fewest recorded collisions of any marked panels."
+        },
+        {
+          "id": "D",
+          "text": "Panels with large dots had four times the glass coverage of panels with small dots but three times the spacing, and they had more than three times as many recorded collisions."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Menon concluded that how close together the markings are matters more than how much glass they cover. Choice D shows that large dots covered four times as much glass as small dots (8% versus 2%) but were spaced three times as far apart (15 cm versus 5 cm), and they were associated with more than three times as many collisions (39 versus 11). Choice A is incorrect because it names the best-performing treatment but doesn't compare the effect of spacing with the effect of coverage. Choice B is incorrect because it shows only that markings in general helped, not which feature of the markings mattered most. Choice C is incorrect because it misreads the table: large dots had the most collisions of any marked panels (39), not the fewest."
+    },
+    {
+      "id": "RW-0170",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Citizen-science astronomy projects often ask volunteers to sort telescope images, for example by labeling each galaxy as spiral or elliptical. Each image is typically shown to several volunteers, and the most common label is kept. Project coordinator Lucia Ferreira examined whether showing each image to more volunteers makes the group's label more reliable. After comparing group labels with those assigned by professional astronomers, she concluded that the answer depends on the image: recruiting additional volunteers per image is worthwhile mainly for faint galaxies, whose features are hard to make out, and adds little for bright ones.",
+      "prompt": "Which choice best describes data from the table that support Ferreira's conclusion?",
+      "assets": [
+        {
+          "id": "RW-0170-T1",
+          "kind": "table",
+          "title": "Agreement Between Volunteer Groups and Professional Astronomers",
+          "altText": "Table listing four group sizes of volunteers per image and the percentage of group labels that agreed with professional astronomers, shown separately for bright and faint galaxies.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Percentage of Galaxy Labels Matching Expert Labels, by Number of Volunteers per Image",
+            "headers": [
+              "Volunteers per image",
+              "Agreement for bright galaxies (%)",
+              "Agreement for faint galaxies (%)"
+            ],
+            "rows": [
+              [
+                "5",
+                "94",
+                "71"
+              ],
+              [
+                "10",
+                "95",
+                "80"
+              ],
+              [
+                "20",
+                "96",
+                "88"
+              ],
+              [
+                "40",
+                "96",
+                "91"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "At every number of volunteers per image, agreement was higher for bright galaxies (94% to 96%) than for faint galaxies (71% to 91%)."
+        },
+        {
+          "id": "B",
+          "text": "When 40 volunteers viewed each image, agreement with professional astronomers reached 96% for bright galaxies and 91% for faint galaxies."
+        },
+        {
+          "id": "C",
+          "text": "Each time the number of volunteers per image doubled, agreement rose by about the same amount for bright galaxies as for faint galaxies."
+        },
+        {
+          "id": "D",
+          "text": "Going from 5 to 40 volunteers per image raised agreement for faint galaxies from 71% to 91% but raised agreement for bright galaxies only from 94% to 96%."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Ferreira concluded that adding volunteers helps mainly with faint galaxies. Choice D shows that going from 5 to 40 volunteers raised agreement for faint galaxies by 20 percentage points (71% to 91%) but raised it for bright galaxies by only 2 points (94% to 96%). Choice A is incorrect because it compares bright and faint galaxies at each group size but doesn't show how adding volunteers changed agreement for either type. Choice B is incorrect because it gives agreement at only one group size, so it can't show how adding volunteers changed agreement for either type of galaxy. Choice C is incorrect because it misreads the table: with each doubling, agreement for faint galaxies rose by 9, 8 and 3 points, while agreement for bright galaxies rose by only 1, 1 and 0 points."
+    },
+    {
+      "id": "RW-0171",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Soils that form from volcanic ash are often highly fertile, and fields lightly dusted by an eruption sometimes yield better harvests in the years that follow. Soil scientist Dewi Santoso hypothesizes that this delayed benefit arises mainly because the ash slowly weathers, releasing nutrients such as potassium and phosphorus, rather than because ash particles improve the soil's ability to hold water. To test her hypothesis, Santoso mixed equal amounts of ash into plots of the same soil. Some plots received ordinary ash; others received ash coated with a thin film that blocks chemical weathering but leaves the particles' size and shape unchanged.",
+      "prompt": "Which finding, if true, would most directly support Santoso's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "After heavy rain, plots with ordinary ash and plots with coated ash held nearly identical amounts of water in their soil."
+        },
+        {
+          "id": "B",
+          "text": "After three growing seasons, crops in plots with ordinary ash yielded substantially more than crops in plots with coated ash, and the ordinary-ash soil contained more potassium and phosphorus."
+        },
+        {
+          "id": "C",
+          "text": "After three growing seasons, crops in plots with coated ash yielded about as much as crops in plots with ordinary ash, even though the ordinary-ash soil contained more potassium and phosphorus."
+        },
+        {
+          "id": "D",
+          "text": "After three growing seasons, crops in both kinds of ash plots yielded more than crops in plots of the same soil that received no ash at all."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Santoso's hypothesis is that ash helps crops mainly by weathering and releasing nutrients, not by helping soil hold water. Coated ash has the same size and shape as ordinary ash but can't weather, so if the ordinary-ash plots both yielded more and contained more potassium and phosphorus, the extra benefit can be traced to weathering, as B states. Choice A is incorrect because it shows only that the two kinds of ash held similar amounts of water; without any yield results, it doesn't show whether weathering helped the crops. Choice C is incorrect because equal yields despite the extra nutrients would suggest that weathering adds little benefit, which weakens Santoso's hypothesis. Choice D is incorrect because it doesn't compare the two kinds of ash, and the fact that coated ash also helped hints that the ash's physical effects matter, which does not support her hypothesis."
+    },
+    {
+      "id": "RW-0172",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Desert locusts usually live as solitary insects that avoid one another, but under some conditions they shift into a gregarious phase in which they seek one another out and can form enormous swarms. Because this shift is often seen as vegetation dries out, one possible explanation is that dry conditions themselves prompt it. Entomologist Karim Haddad offers a different account. He hypothesizes that dryness matters only indirectly: as green vegetation shrinks into a few small patches, the locusts feeding on it are forced into close contact, and it is this crowding, not the lack of moisture, that triggers the change to the gregarious phase.",
+      "prompt": "Which finding, if true, would most directly support Haddad's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In a laboratory study, locusts kept alone in cages with dry food remained solitary, while locusts kept in crowded cages with fresh, moist food became gregarious."
+        },
+        {
+          "id": "B",
+          "text": "Gregarious locusts in a swarm were found to eat more vegetation per day than solitary locusts of the same size."
+        },
+        {
+          "id": "C",
+          "text": "In a laboratory study, locusts kept in crowded cages became gregarious more quickly when given dry food than when given fresh, moist food."
+        },
+        {
+          "id": "D",
+          "text": "Field surveys over several decades found that locust swarms formed more often in dry years than in wet years."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Haddad claims that crowding, not dryness, triggers the switch to the gregarious phase. Choice A separates the two factors: isolated locusts with dry food stayed solitary, while crowded locusts with moist food became gregarious, so crowding caused the change without dry conditions, and dry conditions without crowding did not. Choice B is incorrect because it describes how much gregarious locusts eat, which says nothing about what causes the switch. Choice C is incorrect because it suggests dryness speeds the change even among crowded locusts, pointing toward dryness having a direct effect, which is the opposite of Haddad's view. Choice D is incorrect because swarms forming more often in dry years fits both explanations, so it doesn't show whether crowding or dryness is the real trigger."
+    },
+    {
+      "id": "RW-0173",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Biologist Lindiwe Mokoena set out to test a refined version of a long-standing idea about why zebras are striped. Rather than proposing that stripes stop biting flies from detecting an animal in the first place, Mokoena hypothesized that stripes leave flies' attraction to the animal intact but disrupt the final stage of their approach, making controlled landings difficult. Her team dressed horses in cloth coats of different patterns and recorded both how many horseflies approached each horse, coming within one meter of it, and how many actually landed. Mokoena concluded that the results supported her hypothesis, pointing out that ______",
+      "prompt": "Which choice most effectively uses data from the table to complete the statement?",
+      "assets": [
+        {
+          "id": "RW-0173-T1",
+          "kind": "table",
+          "title": "Horsefly Approaches and Landings on Horses Wearing Patterned Coats",
+          "altText": "Table listing four coat patterns worn by horses, with the average number of horsefly approaches and landings per 30 minutes for each.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Average Horsefly Approaches and Landings per 30 Minutes, by Coat Pattern",
+            "headers": [
+              "Coat pattern",
+              "Approaches per 30 minutes",
+              "Landings per 30 minutes"
+            ],
+            "rows": [
+              [
+                "Plain black",
+                "62",
+                "24"
+              ],
+              [
+                "Plain gray",
+                "57",
+                "21"
+              ],
+              [
+                "Plain white",
+                "55",
+                "19"
+              ],
+              [
+                "Black-and-white striped",
+                "58",
+                "6"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "the horse in the plain black coat drew the most approaches, 62, and also received the most landings, 24, of any horse, including the one in the striped coat."
+        },
+        {
+          "id": "B",
+          "text": "the striped coat received only 6 landings per 30 minutes, while each of the plain coats received between 19 and 24 landings per 30 minutes."
+        },
+        {
+          "id": "C",
+          "text": "the striped coat drew about as many approaches as the plain coats (58, compared with 55 to 62) but received only 6 landings, far fewer than any plain coat."
+        },
+        {
+          "id": "D",
+          "text": "the striped coat drew fewer approaches than any of the plain coats, while the number of landings it received was similar to theirs."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Mokoena's hypothesis has two parts: stripes should not reduce how many flies are drawn to a horse, but they should reduce how many flies manage to land. Choice C shows both parts: the striped coat drew 58 approaches, within the range of the plain coats (55 to 62), yet it received only 6 landings, far fewer than the 19 to 24 landings on the plain coats. Choice A is incorrect because it singles out the plain black coat and says nothing about whether stripes affect landing differently from approaching. Choice B is incorrect because it describes only landings; fewer landings would also fit the older idea that stripes keep flies from finding the animal, so B doesn't show that the flies' attraction was left intact. Choice D is incorrect because it misreads the table: the striped coat drew more approaches (58) than the plain white coat (55), and its 6 landings were far below the plain coats' landings, not similar to them."
+    },
+    {
+      "id": "RW-0174",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "When toddlers hear an unfamiliar word while looking at a familiar object and an unfamiliar one, they usually assume the new word names the unfamiliar object, a tendency known as mutual exclusivity. Some studies have found that bilingual toddlers show this tendency less strongly than monolingual toddlers do, perhaps because they regularly hear two different words for the same thing. Developmental psychologist Nadia Rahimi hypothesizes, however, that what weakens the tendency is not bilingualism as such but how evenly a child's language exposure is divided: the closer a child's exposure comes to an even split between two languages, the weaker the tendency should be.",
+      "prompt": "Which finding, if true, would most directly support Rahimi's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Bilingual toddlers whose exposure was split about evenly between two languages showed the tendency less strongly than monolingual toddlers of the same age did."
+        },
+        {
+          "id": "B",
+          "text": "Among bilingual toddlers, the more time a child spent hearing the less-used of the two languages, the less often the child took a new word to name the unfamiliar object."
+        },
+        {
+          "id": "C",
+          "text": "Bilingual toddlers whose exposure was split about evenly knew fewer words in their stronger language than did bilingual toddlers whose exposure was weighted heavily toward one language."
+        },
+        {
+          "id": "D",
+          "text": "Monolingual toddlers whose parents often called the same object by two different names showed the tendency less strongly than other monolingual toddlers did."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Rahimi argues that how evenly a child's exposure is divided between two languages, not simply being bilingual, is what weakens mutual exclusivity. A child who spends more time hearing the less-used language is closer to an even split, and taking a new word to name the unfamiliar object less often means showing the tendency less strongly. So B shows the tendency weakening as exposure becomes more balanced even though every child compared is bilingual, which is just what her hypothesis predicts. Choice A is incorrect because both the bilingualism explanation and Rahimi's balance explanation predict that evenly balanced bilinguals would show the tendency less strongly than monolinguals, so this comparison can't show that balance is what matters. Choice C is incorrect because it is about how many words toddlers know, not about how strongly they show mutual exclusivity. Choice D is incorrect because it concerns monolingual toddlers hearing two names for the same object in one language, which says nothing about how evenly a child's exposure is divided between two languages."
+    }
+  ]
+}

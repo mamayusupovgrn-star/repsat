@@ -1,0 +1,907 @@
+{
+  "skill": "Rhetorical Synthesis",
+  "section": "rw",
+  "domain": "Expression of Ideas",
+  "questions": [
+    {
+      "id": "RW-0205",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "While researching school vegetable gardens, a student has taken the following notes:\n\n• Quillan Road School and Marsh Hollow School both have vegetable gardens.\n• Quillan Road students grow tomatoes and beans in raised beds.\n• Marsh Hollow students grow lettuce and carrots in a greenhouse.\n• At both schools, the students' vegetables are served in the cafeteria.\n• Quillan Road's garden opened in 2016; Marsh Hollow's opened in 2021.",
+      "prompt": "The student wants to emphasize a similarity between the gardens at the two schools. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "At both Quillan Road and Marsh Hollow, the vegetables that students grow in the school garden are served in the cafeteria."
+        },
+        {
+          "id": "B",
+          "text": "Quillan Road students grow tomatoes and beans in raised beds, while Marsh Hollow students grow lettuce and carrots in a greenhouse."
+        },
+        {
+          "id": "C",
+          "text": "Quillan Road School's garden opened in 2016, five years before Marsh Hollow School's garden opened in 2021."
+        },
+        {
+          "id": "D",
+          "text": "Marsh Hollow students grow lettuce and carrots in a greenhouse, and those vegetables are served in the school cafeteria."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. It names both schools and points out something they share: at each one, the vegetables students grow are served in the cafeteria. Choice B is incorrect because it shows how the two gardens differ in what is grown and where, not how they are alike. Choice C is incorrect because it shows a difference in when the gardens opened, not a similarity. Choice D is incorrect because it describes only Marsh Hollow's garden, so it doesn't compare the two schools."
+    },
+    {
+      "id": "RW-0206",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "While researching tide pools, a student has taken the following notes:\n\n• Tide pools are pools of seawater left behind in rocky hollows when the tide goes out.\n• They are found on rocky coastlines around the world.\n• Sea stars, sea anemones and small crabs often live in tide pools.\n• At low tide, the sun can quickly warm the water in a tide pool.\n• Rain falling into a tide pool can make its water less salty.",
+      "prompt": "The student wants to emphasize that the water in a tide pool can change. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Tide pools form when the tide goes out and leaves pools of seawater behind in the rocky hollows of a coastline."
+        },
+        {
+          "id": "B",
+          "text": "The water in a tide pool can change: at low tide the sun can quickly warm it, and rain can make it less salty."
+        },
+        {
+          "id": "C",
+          "text": "Sea stars, sea anemones and small crabs often live in tide pools, which are found on rocky coastlines around the world."
+        },
+        {
+          "id": "D",
+          "text": "Tide pools are not found on just one shore; they appear on rocky coastlines around the world."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. It states that a tide pool's water can change and gives two examples from the notes: the sun can quickly warm it at low tide, and rain can make it less salty. Choice A is incorrect because it explains how tide pools form, not how their water changes. Choice C is incorrect because it lists animals that live in tide pools and tells where the pools are found without saying anything about changes in the water. Choice D is incorrect because it tells where tide pools are found, not how their water can change."
+    },
+    {
+      "id": "RW-0207",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "While researching how fast glaciers move, a student has taken the following notes:\n\n• Glaciers are huge masses of ice that move slowly downhill.\n• Scientists track glacier speed to see how glaciers are changing.\n• A GPS receiver placed on a glacier records its position as the ice moves.\n• Comparing these positions shows how far the ice moved each day.\n• In 2022, researcher Sigrún Eyvindsdóttir found that part of the Kelsa Glacier moved 1.5 meters a day.",
+      "prompt": "The student wants to explain how a GPS receiver can be used to measure a glacier's speed. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Glaciers are huge masses of ice that move slowly downhill."
+        },
+        {
+          "id": "B",
+          "text": "A GPS receiver on a glacier records its position as the ice moves; comparing those positions shows how far the ice moved each day."
+        },
+        {
+          "id": "C",
+          "text": "In 2022, researcher Sigrún Eyvindsdóttir found that one part of the Kelsa Glacier, a huge mass of ice, moved downhill 1.5 meters a day."
+        },
+        {
+          "id": "D",
+          "text": "Scientists track how fast glaciers move because a glacier's speed can show them how that glacier is changing."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. It walks through the method in the notes: a GPS receiver on the ice records its position as the glacier moves, and comparing those positions shows how far the ice moved each day. Choice A is incorrect because it only says what glaciers are, not how a GPS receiver measures their speed. Choice C is incorrect because it gives one glacier's speed but doesn't explain how that speed was measured. Choice D is incorrect because it explains why scientists track glacier speed, not how a GPS receiver measures it."
+    },
+    {
+      "id": "RW-0208",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "While researching bird-banding projects, a student has taken the following notes:\n\n• In bird banding, a small numbered band is placed on a bird's leg.\n• If the bird is caught again, the number shows where it was first banded.\n• From 2015 to 2020, biologist Ilinca Dragomir banded 1,240 barn swallows at Corvell Marsh.\n• She found that 186 of those swallows came back to the marsh in a later year.",
+      "prompt": "The student wants to present Ilinca Dragomir's study and what she found. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In bird banding, a small numbered band is placed on a bird's leg so that, if the bird is caught again, the number shows where it was first banded."
+        },
+        {
+          "id": "B",
+          "text": "From 2015 to 2020, biologist Ilinca Dragomir placed small numbered bands on the legs of 1,240 barn swallows at Corvell Marsh."
+        },
+        {
+          "id": "C",
+          "text": "From 2015 to 2020, biologist Ilinca Dragomir banded 1,240 barn swallows at Corvell Marsh; 186 of them came back in a later year."
+        },
+        {
+          "id": "D",
+          "text": "If a barn swallow banded at Corvell Marsh is caught again somewhere, the number on its band shows that it was first banded there."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. It describes Dragomir's study, banding 1,240 barn swallows at Corvell Marsh from 2015 to 2020, and also gives what she found: 186 of those swallows came back in a later year. Choice A is incorrect because it explains bird banding in general and doesn't mention Dragomir's study. Choice B is incorrect because it describes the study in detail but leaves out what Dragomir found. Choice D is incorrect because it explains how a band would identify a swallow from the marsh, not what Dragomir's study found."
+    },
+    {
+      "id": "RW-0209",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "While researching lightning detection networks, a student has taken the following notes:\n\n• Lightning strikes give off radio waves.\n• A lightning detection network is a set of widely spaced sensors that pick up these waves.\n• By comparing when the waves reach each sensor, the network finds where a strike happened.\n• Weather forecasters use this information to track where storms are moving.\n• The Ostrel Valley network, built in 2018, has 14 sensors.",
+      "prompt": "The student wants to explain why weather forecasters use lightning detection networks. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Lightning strikes give off radio waves, and a lightning detection network is a set of widely spaced sensors that pick up these waves."
+        },
+        {
+          "id": "B",
+          "text": "By comparing when the radio waves from a strike reach each of its widely spaced sensors, a lightning detection network finds where the strike happened."
+        },
+        {
+          "id": "C",
+          "text": "The Ostrel Valley lightning detection network, built in 2018, has 14 sensors that pick up the radio waves given off by lightning strikes."
+        },
+        {
+          "id": "D",
+          "text": "Weather forecasters use lightning detection networks to track where storms are moving, since the networks show where strikes happen."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. It names weather forecasters and gives their reason from the notes: the networks show where lightning strikes happen, which helps forecasters track where storms are moving. Choice A is incorrect because it explains what lightning gives off and what a detection network is but never mentions forecasters or why they use it. Choice B is incorrect because it explains how a network finds a strike's location, not why forecasters rely on that information. Choice C is incorrect because it gives details about one network's age and size, not the reason forecasters use these networks."
+    },
+    {
+      "id": "RW-0210",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "While researching a quilt maker, a student has taken the following notes:\n\n• Tsehay Bekele is a quilt maker who lives in the town of Larkspur Hollow.\n• She sews all of her quilts by hand.\n• Bekele makes her quilts from old clothing that her neighbors give her.\n• Her quilt Neighbors' Garden contains fabric from 63 different shirts and dresses.\n• It took Bekele 14 months to finish Neighbors' Garden.",
+      "prompt": "The student wants to emphasize how long it took Bekele to make one of her quilts. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Tsehay Bekele, a quilt maker who lives in the town of Larkspur Hollow, sews all of her quilts by hand."
+        },
+        {
+          "id": "B",
+          "text": "Bekele's hand-sewn quilt Neighbors' Garden contains fabric from 63 different shirts and dresses."
+        },
+        {
+          "id": "C",
+          "text": "Bekele makes her hand-sewn quilts from old clothing, such as shirts and dresses, that her neighbors give her."
+        },
+        {
+          "id": "D",
+          "text": "Sewing by hand, Tsehay Bekele spent 14 months finishing her quilt Neighbors' Garden."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. It gives the amount of time from the notes, 14 months, that Bekele spent finishing Neighbors' Garden, which emphasizes how long the quilt took to make. Choice A is incorrect because it tells where Bekele lives and how she sews, not how long a quilt took her. Choice B is incorrect because the number it gives, 63, counts pieces of clothing, not the time spent on the quilt. Choice C is incorrect because it describes where Bekele's materials come from and says nothing about time."
+    },
+    {
+      "id": "RW-0211",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "While researching adobe buildings, a student has taken the following notes:\n\n• Adobe is a building material made from earth, water and straw.\n• The mixture is shaped into bricks that are dried in the sun.\n• Adobe buildings are common in hot, dry places such as the American Southwest.\n• Adobe walls are often very thick.\n• Thick adobe walls absorb the sun's heat slowly, which helps keep rooms cool during the day.",
+      "prompt": "The student wants to explain why adobe buildings can stay cool on hot days. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Because their thick walls absorb the sun's heat slowly, adobe buildings can keep their rooms cool during hot days."
+        },
+        {
+          "id": "B",
+          "text": "Adobe is a building material made from earth, water and straw, and the mixture is shaped into bricks that are dried in the sun."
+        },
+        {
+          "id": "C",
+          "text": "Adobe buildings, made of sun-dried bricks of earth, water and straw, are common in hot, dry places such as the American Southwest."
+        },
+        {
+          "id": "D",
+          "text": "Adobe buildings are made of bricks that have been dried in the sun, and the walls of these buildings are often very thick."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. It gives the reason from the notes: thick adobe walls absorb the sun's heat slowly, which keeps the rooms inside cool during the day. Choice B is incorrect because it explains what adobe is made of and how the bricks are made, not why the buildings stay cool. Choice C is incorrect because it tells what adobe buildings are made of and where they are common, but not why they stay cool in those hot places. Choice D is incorrect because it mentions the thick walls but never says that they absorb heat slowly, so it doesn't explain how those walls keep the rooms cool."
+    },
+    {
+      "id": "RW-0212",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "While researching a jazz pianist and her first album, a student has taken the following notes:\n\n• Folasade Oyelaran is a jazz pianist who grew up in Lagos, Nigeria.\n• She began playing the piano at age six.\n• Her first album, Blue Lanterns, came out in 2021.\n• The album has eight songs.\n• Each song on Blue Lanterns is named after a street in Lagos.",
+      "prompt": "The student wants to introduce Blue Lanterns to an audience unfamiliar with Folasade Oyelaran. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Folasade Oyelaran, a jazz pianist who grew up in Lagos, Nigeria, began playing the piano when she was only six years old."
+        },
+        {
+          "id": "B",
+          "text": "Released in 2021, the album Blue Lanterns has eight songs, each of them named after a street in the city of Lagos, Nigeria."
+        },
+        {
+          "id": "C",
+          "text": "Each of the eight songs on Oyelaran's 2021 album Blue Lanterns is named after a street in Lagos, the city where she grew up."
+        },
+        {
+          "id": "D",
+          "text": "Blue Lanterns is the first album by Folasade Oyelaran, a jazz pianist who grew up in Lagos, Nigeria; it came out in 2021."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. It names the album, says it is the first album by Folasade Oyelaran, and explains who she is, a jazz pianist who grew up in Lagos, Nigeria, before giving the year it came out. That is what an audience that has never heard of her would need. Choice A is incorrect because it introduces Oyelaran herself but never mentions Blue Lanterns. Choice B is incorrect because it gives the album's year and describes its songs but never says who made it. Choice C is incorrect because it uses Oyelaran's last name without explaining that she is a jazz pianist or that Blue Lanterns is her first album, which an unfamiliar audience would not know."
+    },
+    {
+      "id": "RW-0213",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "While researching the abacus, a student has taken the following notes:\n\n• An abacus is a counting tool made of beads that slide along rods set in a frame.\n• The suanpan is a type of abacus from China.\n• Each rod of a suanpan has two beads above a center bar and five beads below it.\n• The soroban is a type of abacus from Japan.\n• Each rod of a modern soroban has one bead above the center bar and four beads below it.",
+      "prompt": "The student wants to emphasize a difference between the suanpan and the soroban. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each rod of a Chinese suanpan has two beads above the center bar, while each rod of a modern Japanese soroban has only one."
+        },
+        {
+          "id": "B",
+          "text": "The suanpan from China and the soroban from Japan are both types of abacus, a counting tool made of beads that slide along rods."
+        },
+        {
+          "id": "C",
+          "text": "The suanpan, a type of abacus from China, has two beads above a center bar and five beads below it on each of its rods."
+        },
+        {
+          "id": "D",
+          "text": "Each rod of a modern soroban, a type of abacus from Japan, has one bead above the center bar and four beads below it."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. It sets the two tools side by side and points out how they differ: a suanpan has two beads above the center bar on each rod, while a modern soroban has only one. Choice B is incorrect because it shows how the suanpan and the soroban are alike, not how they differ. Choice C is incorrect because it describes only the suanpan, so there is nothing to compare it with. Choice D is incorrect because it describes only the soroban and never compares it with the suanpan."
+    },
+    {
+      "id": "RW-0214",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "While researching sea otters and kelp forests, a student has taken the following notes:\n\n• Sea otters live along the coasts of the northern Pacific Ocean.\n• They have very thick fur that keeps them warm in cold water.\n• Sea otters eat sea urchins.\n• Sea urchins feed on kelp, a large seaweed that grows in underwater forests.\n• Where sea otters keep sea urchin numbers low, kelp forests can grow thick and healthy.",
+      "prompt": "The student wants to explain how sea otters help kelp forests. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Sea otters live along the coasts of the northern Pacific Ocean, where their very thick fur keeps them warm in the cold water."
+        },
+        {
+          "id": "B",
+          "text": "Kelp is a large seaweed that grows in underwater forests, where it is eaten by sea urchins."
+        },
+        {
+          "id": "C",
+          "text": "By eating the sea urchins that feed on kelp, sea otters keep urchin numbers low, so kelp forests can grow thick and healthy."
+        },
+        {
+          "id": "D",
+          "text": "Sea otters, which live along the coasts of the northern Pacific Ocean and have very thick fur, eat sea urchins."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. It follows the chain in the notes: sea otters eat the sea urchins that feed on kelp, so where otters keep urchin numbers low, kelp forests can grow thick and healthy. That explains how otters help the forests. Choice A is incorrect because it describes where sea otters live and how their fur keeps them warm, not anything about kelp forests. Choice B is incorrect because it describes kelp and sea urchins but never mentions sea otters, so it can't explain how otters help. Choice D is incorrect because it says sea otters eat sea urchins but never connects this to kelp, so it doesn't explain how the forests benefit."
+    },
+    {
+      "id": "RW-0215",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "While researching sundials, a student has taken the following notes:\n\n• The sundial is one of the oldest known tools for telling time.\n• A sundial has a raised piece called a gnomon and a dial marked with hour lines.\n• As the Sun moves across the sky, the gnomon casts a shadow that moves across the dial.\n• The hour line that the shadow falls on shows the time.\n• Sundials cannot show the time at night or when clouds block the Sun.",
+      "prompt": "The student wants to explain how a sundial shows the time. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Although the sundial is one of the oldest known tools for telling time, it cannot show the time at night or on days when clouds block the Sun."
+        },
+        {
+          "id": "B",
+          "text": "As the Sun moves, the shadow of a sundial's gnomon moves across the dial, and the hour line the shadow falls on shows the time."
+        },
+        {
+          "id": "C",
+          "text": "One of the oldest known tools for telling time, the sundial has a raised piece called a gnomon and a dial that is marked with hour lines."
+        },
+        {
+          "id": "D",
+          "text": "As the Sun moves across the sky, the raised piece of a sundial, called a gnomon, casts a shadow that moves across the sundial's marked dial."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. It walks through the whole process: the Sun moves, the gnomon's shadow moves across the dial, and the hour line under the shadow shows the time. Choice A is incorrect because it tells how old sundials are and when they do not work, not how they show the time. Choice C is incorrect because it names the parts of a sundial but does not explain how those parts show the time. Choice D is incorrect because it describes the moving shadow but stops before explaining how the shadow shows the time, which happens when it falls on an hour line."
+    },
+    {
+      "id": "RW-0216",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "While researching jellyfish blooms, a student has taken the following notes:\n\n• A jellyfish bloom is a sudden increase in the number of jellyfish in an area.\n• A bloom can contain thousands or even millions of jellyfish.\n• Large blooms can clog the pipes that coastal power plants use to draw in seawater for cooling.\n• Scientists think that warming oceans may be making blooms more common in some areas.\n• In July 2022, marine biologist Soraya Benhaddou recorded a bloom of moon jellyfish in Kervalen Bay.",
+      "prompt": "The student wants to explain the term \"jellyfish bloom\" to an audience unfamiliar with it. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In July 2022, marine biologist Soraya Benhaddou recorded a jellyfish bloom made up of moon jellyfish in the waters of Kervalen Bay."
+        },
+        {
+          "id": "B",
+          "text": "Large jellyfish blooms can be a problem for coastal power plants, clogging the pipes that the plants use to draw in seawater for cooling."
+        },
+        {
+          "id": "C",
+          "text": "A jellyfish bloom, which can contain thousands or even millions of jellyfish, is a sudden increase in the number of jellyfish in an area."
+        },
+        {
+          "id": "D",
+          "text": "Scientists think that warming oceans may be making jellyfish blooms, such as the one recorded in Kervalen Bay in July 2022, more common in some areas."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. It tells an unfamiliar reader exactly what a jellyfish bloom is, a sudden increase in the number of jellyfish in an area, and adds how large a bloom can be. Choice A is incorrect because it reports one bloom without ever explaining what a bloom is. Choice B is incorrect because it describes a problem blooms can cause but assumes the reader already knows what a bloom is. Choice D is incorrect because it explains why blooms may be becoming more common, not what the term means."
+    },
+    {
+      "id": "RW-0217",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "While researching early printed newspapers, a student has taken the following notes:\n\n• Printed newspapers began appearing in European cities in the early 1600s.\n• Historian Venla Haapakoski examined 210 surviving newspaper issues printed between 1610 and 1650.\n• Many of the issues she examined were printed in Amsterdam.\n• She counted how many reports in each issue described local events and how many described events in distant cities.\n• She found that only about 1 in 10 reports described local events.",
+      "prompt": "The student wants to present Haapakoski's study and its findings. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Of the reports in 210 surviving newspaper issues printed between 1610 and 1650, many of them in Amsterdam, only about 1 in 10 described local events."
+        },
+        {
+          "id": "B",
+          "text": "Historian Venla Haapakoski examined 210 surviving newspaper issues printed between 1610 and 1650, many of them in the city of Amsterdam."
+        },
+        {
+          "id": "C",
+          "text": "After examining 210 newspaper issues printed between 1610 and 1650, historian Venla Haapakoski found that only about 1 in 10 of their reports described local events."
+        },
+        {
+          "id": "D",
+          "text": "To study early newspapers, historian Venla Haapakoski counted how many reports in each of 210 issues described local events and how many described events in distant cities."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. It presents both parts of the goal: the study (Haapakoski examined 210 issues printed between 1610 and 1650) and its finding (only about 1 in 10 reports described local events). Choice A is incorrect because it gives the finding but never mentions Haapakoski, so it does not present her study. Choice B is incorrect because it describes the issues Haapakoski examined but leaves out what she found. Choice D is incorrect because it explains how Haapakoski did her counting but does not say what the count showed."
+    },
+    {
+      "id": "RW-0218",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "While researching an architect and a library she designed, a student has taken the following notes:\n\n• Rukmini Daswani is an architect known for designing public buildings.\n• Daswani designed the Orchard Bend Library, which opened in the town of Vellacourt in 2019.\n• The library's roof is covered with grass and wildflowers.\n• Its reading room has a curved wall of windows that looks out over a river.\n• The library uses about half as much energy as a typical building of its size.",
+      "prompt": "The student wants to introduce Daswani and the Orchard Bend Library to an audience unfamiliar with both. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Architect Rukmini Daswani designed the Orchard Bend Library, which opened in Vellacourt in 2019 and has a roof covered with grass and wildflowers."
+        },
+        {
+          "id": "B",
+          "text": "Daswani's Orchard Bend Library, which opened in Vellacourt in 2019, has a grass-covered roof and uses about half as much energy as a typical building of its size."
+        },
+        {
+          "id": "C",
+          "text": "Opened in Vellacourt in 2019, the Orchard Bend Library has a roof covered with grass and wildflowers and a reading room that looks out over a river."
+        },
+        {
+          "id": "D",
+          "text": "Rukmini Daswani is an architect known for designing public buildings, one of which uses about half as much energy as a typical building of its size."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. It tells an unfamiliar audience who Daswani is (an architect) and what the Orchard Bend Library is (a library she designed that opened in Vellacourt in 2019), and it adds a detail about the building. Choice B is incorrect because it refers to Daswani by last name only and never says who she is, as if the reader already knew her. Choice C is incorrect because it describes the library but never mentions Daswani. Choice D is incorrect because it introduces Daswani but never names the Orchard Bend Library, so the reader cannot tell which building is meant."
+    },
+    {
+      "id": "RW-0219",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "While researching the restoration of old film reels, a student has taken the following notes:\n\n• Many films from the mid-1900s were printed on a plastic called cellulose acetate.\n• As acetate film ages, it can break down and give off a sharp smell of vinegar.\n• Heat and humidity speed up this breakdown.\n• To slow the breakdown, the Velkomarsk Film Archive keeps its acetate reels in cold, dry vaults.\n• Restorers at the archive scan damaged reels frame by frame to create digital copies.",
+      "prompt": "The student wants to explain why the Velkomarsk Film Archive keeps its acetate reels in cold, dry vaults. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Many films from the mid-1900s were printed on cellulose acetate, a plastic that can break down and give off a sharp smell of vinegar as it ages."
+        },
+        {
+          "id": "B",
+          "text": "Restorers at the Velkomarsk Film Archive scan damaged acetate reels frame by frame to create digital copies of the films printed on them."
+        },
+        {
+          "id": "C",
+          "text": "The Velkomarsk Film Archive keeps its acetate reels in cold, dry vaults because heat and humidity speed up the breakdown of acetate film."
+        },
+        {
+          "id": "D",
+          "text": "The Velkomarsk Film Archive keeps its acetate reels in cold, dry vaults, and its restorers scan damaged reels frame by frame to make digital copies."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. It states where the archive stores its reels and explains the reason: heat and humidity speed up the breakdown of acetate film, so cold, dry vaults slow it down. Choice A is incorrect because it describes acetate film and how it changes with age but never mentions the archive's vaults or what speeds up the breakdown. Choice B is incorrect because it describes how restorers make digital copies, not why the reels are kept cold and dry. Choice D is incorrect because it says that the archive uses cold, dry vaults and adds a detail about restorers, but it does not explain why the vaults are cold and dry."
+    },
+    {
+      "id": "RW-0220",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "While researching axolotls, a student has taken the following notes:\n\n• Axolotls are salamanders native to waterways near Mexico City.\n• When an axolotl loses a leg, a cluster of cells called a blastema forms at the wound.\n• Over a period of weeks, the blastema grows into a complete new leg, including bone and muscle.\n• When a human loses a limb, the wound heals by forming scar tissue.\n• A human cannot regrow a lost limb.",
+      "prompt": "The student wants to emphasize a difference between how axolotls and humans heal after losing a limb. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Axolotls are salamanders native to waterways near Mexico City, whereas humans who lose a limb heal by forming scar tissue at the wound."
+        },
+        {
+          "id": "B",
+          "text": "Both axolotls and humans can lose a limb, and when an axolotl does, a cluster of cells called a blastema forms at the wound and grows into a new leg."
+        },
+        {
+          "id": "C",
+          "text": "When a human loses a limb, the wound heals by forming scar tissue, and no new limb grows in its place."
+        },
+        {
+          "id": "D",
+          "text": "An axolotl that loses a leg can grow a complete new one from a blastema, whereas a human who loses a limb heals with scar tissue and cannot regrow it."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. It describes how both animals heal and uses \"whereas\" to point out the difference: an axolotl grows a new leg from a blastema, while a human forms scar tissue and cannot regrow the limb. Choice A is incorrect because, despite its \"whereas,\" it sets where axolotls live against how humans heal, so it never shows how axolotls heal differently. Choice B is incorrect because it mentions humans but describes only how an axolotl heals, so no difference in healing is shown. Choice C is incorrect because it describes only how humans heal and never mentions axolotls."
+    },
+    {
+      "id": "RW-0221",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "While researching reindeer herding, a student has taken the following notes:\n\n• Reindeer herding is a traditional way of life for many Indigenous peoples of the far north.\n• The Sámi herd reindeer in parts of Norway, Sweden, Finland, and Russia.\n• The Nenets herd reindeer on the tundra of northern Russia.\n• In many herding communities, families move with their herds between summer and winter pastures.\n• In winter, reindeer dig through the snow to feed on lichens.",
+      "prompt": "The student wants to make a generalization about the peoples who herd reindeer. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Among the Sámi, an Indigenous people of the far north, reindeer herding is a traditional way of life in parts of Norway, Sweden, Finland, and Russia."
+        },
+        {
+          "id": "B",
+          "text": "Both the Sámi and the Nenets herd reindeer in Russia, though the Nenets keep their herds on the northern tundra and the Sámi also herd in parts of Norway, Sweden, and Finland."
+        },
+        {
+          "id": "C",
+          "text": "Whether herded by the Sámi in Norway or by the Nenets on the tundra of northern Russia, reindeer dig through the snow in winter to feed on lichens."
+        },
+        {
+          "id": "D",
+          "text": "Many Indigenous peoples of the far north, the Sámi and the Nenets among them, have long followed a traditional way of life built around herding reindeer."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. It makes a broad statement that applies to many herding peoples, not just one: herding reindeer is a traditional way of life for many Indigenous peoples of the far north, with the Sámi and the Nenets named only as examples. Choice A is incorrect because, although it uses the phrase \"traditional way of life,\" it describes only one specific people, the Sámi, instead of making a general statement about herding peoples. Choice B is incorrect because it compares where two specific peoples, the Sámi and the Nenets, herd their reindeer rather than making a statement about herding peoples in general. Choice C is incorrect because it generalizes about the reindeer themselves, not about the peoples who herd them."
+    },
+    {
+      "id": "RW-0222",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "While researching how scientists identify manta rays, a student has taken the following notes:\n\n• Manta rays are large rays that live in warm oceans around the world.\n• Each manta ray has a pattern of dark spots on its underside.\n• No two manta rays have the same spot pattern.\n• A manta's spot pattern stays the same as the animal grows.\n• Marine biologist Wulan Sasmitaningrum has photographed the undersides of more than 400 mantas near the island of Kerapang.",
+      "prompt": "The student wants to explain why spot patterns can be used to identify individual manta rays. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Because no two mantas share a spot pattern and each manta's pattern stays the same as it grows, the spots can be used to tell individual animals apart."
+        },
+        {
+          "id": "B",
+          "text": "Near the island of Kerapang, marine biologist Wulan Sasmitaningrum has photographed the patterns of dark spots on the undersides of more than 400 manta rays."
+        },
+        {
+          "id": "C",
+          "text": "Manta rays, large rays that live in warm oceans around the world, each have a pattern of dark spots on the underside of the body."
+        },
+        {
+          "id": "D",
+          "text": "Each manta ray has a pattern of dark spots on its underside, and a manta's pattern stays the same even as the animal grows larger."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. It gives both reasons the spots work for identification: every manta's pattern is different from every other manta's, and each pattern stays the same as the animal grows. Choice B is incorrect because it describes a biologist's photographs but does not explain why spot patterns can identify individual mantas. Choice C is incorrect because it says that mantas have spots but not that each pattern is unique, which is what makes identification possible. Choice D is incorrect because it gives only half the explanation: a pattern that never changes would not help tell mantas apart unless each pattern were also different from all the others."
+    },
+    {
+      "id": "RW-0223",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "While researching fog-catching nets in dry regions, a student has taken the following notes:\n\n• Fog-catching nets are large mesh nets often set up on hills where fog drifts in from the sea.\n• Water droplets from the fog collect on the mesh and drip into troughs below.\n• Huaraqueta is a hillside village in a dry coastal region where rain is rare.\n• In 2020, the village's only nearby well dried up, so residents built 25 fog-catching nets to supply drinking water.\n• On a typical foggy day, the nets collect about 6,000 liters of water.",
+      "prompt": "The student wants to explain why the residents of Huaraqueta built fog-catching nets. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "On a typical foggy day, the 25 fog-catching nets that Huaraqueta's residents built in 2020 collect about 6,000 liters of water."
+        },
+        {
+          "id": "B",
+          "text": "Fog-catching nets are large mesh nets, often set up on hills where fog drifts in from the sea, on which droplets from the fog collect and drip into troughs below."
+        },
+        {
+          "id": "C",
+          "text": "In 2020, residents of the hillside village of Huaraqueta built 25 fog-catching nets, large mesh nets on which droplets from fog collect and drip into troughs."
+        },
+        {
+          "id": "D",
+          "text": "Residents of Huaraqueta built fog-catching nets in 2020 to supply the village with drinking water after its only nearby well dried up."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. It gives the reason the residents built the nets: their only nearby well dried up, and they needed a new supply of drinking water. Choice A is incorrect because it tells how much water the nets collect, not why the residents built them. Choice B is incorrect because it explains how fog-catching nets work in general and does not mention Huaraqueta at all. Choice C is incorrect because it says when the residents built the nets, how many they built, and how the nets work, but it leaves out why they built them."
+    },
+    {
+      "id": "RW-0224",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "While researching a novelist who writes in two languages, a student has taken the following notes:\n\n• Zhanar Kemelbekova is a novelist who writes in both Kazakh and Russian.\n• Her novel The Salt Orchard (2015) was written in Kazakh and is set in a village of apple growers.\n• Her novel The Winter Ferry (2020) was written in Russian and is set along a northern river.\n• Each of the two novels is narrated by a grandmother recalling her childhood.\n• The Winter Ferry was the first of her books to be translated into English.",
+      "prompt": "The student wants to emphasize a similarity between The Salt Orchard and The Winter Ferry. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Kemelbekova, a novelist who writes in both Kazakh and Russian, wrote The Salt Orchard in Kazakh in 2015 but wrote The Winter Ferry in Russian in 2020."
+        },
+        {
+          "id": "B",
+          "text": "Though Kemelbekova wrote them in different languages, The Salt Orchard and The Winter Ferry are each narrated by a grandmother recalling her childhood."
+        },
+        {
+          "id": "C",
+          "text": "The Salt Orchard is set in a village of apple growers, whereas The Winter Ferry, which Kemelbekova wrote five years later in Russian, is set along a northern river."
+        },
+        {
+          "id": "D",
+          "text": "Published in 2020, five years after The Salt Orchard, The Winter Ferry was the first of Kemelbekova's books to be translated into English."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. It points out something the two novels share: each is narrated by a grandmother recalling her childhood. Choice A is incorrect because it emphasizes a difference between the novels, the languages they were written in, rather than a similarity. Choice C is incorrect because it emphasizes a difference in where the novels are set. Choice D is incorrect because it highlights something true of only The Winter Ferry, its English translation, so it does not show how the two novels are alike."
+    },
+    {
+      "id": "RW-0225",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "While researching sourdough bread, a student has taken the following notes:\n\n• A sourdough starter is a mixture of flour and water that contains wild yeasts and bacteria.\n• The yeasts release carbon dioxide gas, which makes dough rise, while the bacteria produce acids that give the bread its sour taste.\n• Microbiologist Paloma Iturbe collected 120 starters from home bakers in 18 countries.\n• She found that the starters' bacterial makeup varied more with the bakers' feeding habits, such as how often they added fresh flour, than with the country the starters came from.\n• She also found that starters fed daily tended to be dominated by fewer bacterial species than starters fed weekly.",
+      "prompt": "The student wants to describe the size and range of Iturbe's sample and present what she found about the importance of geography. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Among 120 sourdough starters collected from home bakers in 18 countries, microbiologist Paloma Iturbe found that those fed daily tended to be dominated by fewer bacterial species than those fed weekly."
+        },
+        {
+          "id": "B",
+          "text": "Paloma Iturbe collected 120 sourdough starters, mixtures of flour and water in which wild yeasts release gas that makes dough rise and bacteria produce acids that give bread its sour taste, from home bakers in 18 countries."
+        },
+        {
+          "id": "C",
+          "text": "After collecting 120 starters from home bakers in 18 countries, microbiologist Paloma Iturbe found that a starter's bacterial makeup varied more with its baker's feeding habits than with the country it came from."
+        },
+        {
+          "id": "D",
+          "text": "Microbiologist Paloma Iturbe found that the bacterial makeup of sourdough starters, mixtures of flour and water containing wild yeasts and bacteria, varied more with bakers' feeding habits, such as how often they added fresh flour, than with the country the starters came from."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. It describes the size and range of Iturbe's sample, 120 starters from home bakers in 18 countries, and presents what she found about geography: a starter's country of origin mattered less to its bacteria than how its baker fed it. Choice A is incorrect because, although it describes the size and range of the sample, the finding it presents compares daily and weekly feeding and says nothing about geography. Choice B is incorrect because, although it describes the sample, it explains how yeasts and bacteria work in a starter instead of presenting any of Iturbe's findings. Choice D is incorrect because, although it presents Iturbe's finding about geography, it explains what a starter is instead of giving the size and range of her sample."
+    },
+    {
+      "id": "RW-0226",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "While researching street design, a student has taken the following notes:\n\n• Protected bike lanes are separated from car traffic by a physical barrier, such as a curb or a row of posts.\n• Painted bike lanes are marked only by lines on the road.\n• Urban planner Nasrin Gholami counted cyclists on 14 streets in the city of Corvessa before and after new bike lanes were added.\n• On streets that gained protected lanes, daily cyclist counts rose by an average of 48 percent.\n• On streets that gained painted lanes, daily cyclist counts rose by an average of 9 percent.",
+      "prompt": "The student wants to present Gholami's findings to an audience unfamiliar with the two types of bike lanes. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Counting cyclists on 14 Corvessa streets before and after new bike lanes were added, urban planner Nasrin Gholami found that daily counts rose by an average of 48 percent where protected lanes were added but by only 9 percent where painted lanes were added."
+        },
+        {
+          "id": "B",
+          "text": "Protected bike lanes are separated from car traffic by a physical barrier, such as a curb or a row of posts, whereas painted lanes are marked only by lines on the road; Nasrin Gholami counted cyclists on 14 Corvessa streets before and after both kinds were added."
+        },
+        {
+          "id": "C",
+          "text": "Nasrin Gholami found that daily cyclist counts rose by an average of 48 percent on Corvessa streets that gained protected bike lanes, which a physical barrier separates from cars, but by only 9 percent on streets that gained painted lanes, which are just lines on the road."
+        },
+        {
+          "id": "D",
+          "text": "Protected bike lanes are separated from car traffic by a physical barrier such as a curb, whereas painted lanes are only lines on the road, and in Nasrin Gholami's Corvessa study, streets that gained protected lanes saw daily cyclist counts rise by an average of 48 percent."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. It presents both of Gholami's findings, a 48 percent rise in cyclists with protected lanes and a 9 percent rise with painted lanes, and briefly explains what each type of lane is, which an audience unfamiliar with them needs in order to understand the results. Choice A is incorrect because, although it gives both findings, it explains how Gholami conducted her count rather than how protected and painted lanes differ. Choice B is incorrect because, although it explains the two types of lanes and describes Gholami's study, it never presents her findings. Choice D is incorrect because, although it explains both types of lanes, it reports only the result for protected lanes and leaves out the 9 percent rise for painted lanes, so a reader cannot see how the two compared."
+    },
+    {
+      "id": "RW-0227",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "While researching underwater listening, a student has taken the following notes:\n\n• Hydrophones are underwater microphones that can record sound continuously for months at a time.\n• Boat-based whale surveys depend on calm seas and daylight, because observers must spot whales at the surface.\n• Male humpback whales produce long, complex songs made of repeating phrases.\n• Marine biologist Kaimana Fonoti placed hydrophones at six sites off Pellmara Point for one year.\n• The hydrophones recorded humpback songs on 41 days when storms made boat surveys impossible.",
+      "prompt": "The student wants to emphasize an advantage of hydrophones over boat surveys and support it with evidence from Fonoti's study. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Unlike boat surveys, which depend on calm seas and daylight, hydrophones can record sound continuously for months at a time, and those that Kaimana Fonoti placed at six sites off Pellmara Point captured male humpback whales' long, complex songs, which are made of repeating phrases."
+        },
+        {
+          "id": "B",
+          "text": "Unlike boat surveys, which depend on calm seas and daylight, hydrophones keep listening in bad weather: in Kaimana Fonoti's year-long study off Pellmara Point, they recorded humpback songs on 41 days when storms made boat surveys impossible."
+        },
+        {
+          "id": "C",
+          "text": "In Kaimana Fonoti's year-long study at six sites off Pellmara Point, hydrophones recorded humpback songs on 41 days when storms made boat surveys impossible, showing that male humpbacks keep singing their long, complex songs even in stormy weather."
+        },
+        {
+          "id": "D",
+          "text": "Boat-based whale surveys depend on calm seas and daylight because observers must spot whales at the surface, whereas hydrophones are underwater microphones that can record sound continuously for months at a time."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. It emphasizes an advantage of hydrophones, that they keep listening in weather that stops boat surveys, and supports it with evidence from Fonoti's study: humpback songs recorded on 41 stormy days when no boat survey could take place. Choice A is incorrect because, although it states an advantage of hydrophones, the evidence it draws from Fonoti's study concerns what humpback songs are like, which does not show hydrophones succeeding where boat surveys could not. Choice C is incorrect because, although it cites the 41 stormy days from Fonoti's study, it uses them to make a point about humpback behavior rather than to emphasize an advantage of hydrophones over boat surveys. Choice D is incorrect because it contrasts hydrophones with boat surveys but offers no evidence from Fonoti's study."
+    },
+    {
+      "id": "RW-0228",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "While researching termite mounds, a student has taken the following notes:\n\n• Some African termite species build mounds that can rise several meters above the ground.\n• Each mound is filled with a network of narrow tunnels that connect to its porous outer walls.\n• As outside temperatures rise and fall between day and night, air circulates through these tunnels, carrying excess heat and stale air out of the mound.\n• Architect Babajide Olawuyi designed an office building, the Ikeoluwa Tower, with vents and chimneys that imitate a mound's tunnels.\n• The building uses about 35 percent less energy for cooling than similar offices nearby.",
+      "prompt": "The student wants to explain how termite mounds stay cool and identify a way this feature has been applied to human buildings. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Termite mounds are filled with networks of narrow tunnels that connect to porous outer walls, and architect Babajide Olawuyi's Ikeoluwa Tower, whose vents and chimneys imitate those tunnels, uses about 35 percent less energy for cooling than similar offices nearby."
+        },
+        {
+          "id": "B",
+          "text": "Air circulating through a termite mound's narrow tunnels carries excess heat out as temperatures shift between day and night, and architect Babajide Olawuyi's Ikeoluwa Tower uses vents and chimneys that imitate those tunnels."
+        },
+        {
+          "id": "C",
+          "text": "Air circulating through a termite mound's tunnels carries excess heat out as temperatures rise and fall between day and night, and architect Babajide Olawuyi's Ikeoluwa Tower uses about 35 percent less energy for cooling than similar offices nearby."
+        },
+        {
+          "id": "D",
+          "text": "As outside temperatures rise and fall between day and night, air circulates through the network of narrow tunnels inside a termite mound, carrying excess heat and stale air out of mounds that can rise several meters high."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. It explains how termite mounds stay cool (air moving through their tunnels carries heat out as temperatures change between day and night) and identifies a human application: the Ikeoluwa Tower, whose vents and chimneys imitate those tunnels. Choice A is incorrect because, although it describes the mounds' tunnels and a building that imitates them, it never explains how the tunnels keep a mound cool. Choice C is incorrect because, although it explains how mounds stay cool and mentions the Ikeoluwa Tower's energy savings, it never says that the building imitates the mounds, so it does not show the feature being applied to a human building. Choice D is incorrect because it explains the cooling process but does not identify any way it has been applied to human buildings."
+    },
+    {
+      "id": "RW-0229",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "While researching theories of how the Moon formed, a student has taken the following notes:\n\n• The capture theory proposed that the Moon formed elsewhere in the solar system and was later pulled into orbit by Earth's gravity.\n• The giant-impact theory proposes that a Mars-sized body struck the early Earth and that debris from the collision gathered to form the Moon.\n• Rock samples brought back by the Apollo missions are chemically very similar to rocks on Earth.\n• The capture theory has difficulty explaining this similarity, since a body formed elsewhere would likely differ chemically from Earth.\n• The giant-impact theory is now the most widely accepted explanation.",
+      "prompt": "The student wants to explain a weakness of the capture theory and identify the evidence that reveals it. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The capture theory, which holds that the Moon formed elsewhere and was later pulled into orbit by Earth's gravity, struggles to explain why rock samples brought back by the Apollo missions are chemically so similar to rocks on Earth."
+        },
+        {
+          "id": "B",
+          "text": "Apollo rock samples are chemically very similar to rocks on Earth, and the giant-impact theory, which proposes that the Moon formed from the debris of a Mars-sized body's collision with the early Earth, is now more widely accepted than the capture theory."
+        },
+        {
+          "id": "C",
+          "text": "According to the capture theory, the Moon formed elsewhere in the solar system before Earth's gravity pulled it into orbit, which means that a Moon formed in this way would likely differ chemically from Earth."
+        },
+        {
+          "id": "D",
+          "text": "The giant-impact theory, now the most widely accepted explanation, proposes that a Mars-sized body struck the early Earth and that debris from the collision gathered to form the Moon."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. It explains the weakness of the capture theory, its difficulty accounting for a key observation, and identifies the evidence that reveals it: Apollo rock samples that are chemically very similar to Earth's rocks, which is hard to explain if the Moon formed somewhere else. Choice B is incorrect because, although it mentions the Apollo samples and the capture theory, it never connects the two; it notes which theory is more widely accepted instead of explaining why the samples are a problem for the capture theory. Choice C is incorrect because, although it explains what the capture theory implies about the Moon's chemistry, it never identifies the Apollo samples, the evidence that shows this implication to be a weakness. Choice D is incorrect because it describes the giant-impact theory and says nothing about a weakness of the capture theory or the evidence behind it."
+    },
+    {
+      "id": "RW-0230",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "While researching asteroid sample-return missions, a student has taken the following notes:\n\n• Meteorites that reach Earth's surface are heated as they fall through the atmosphere and can be contaminated once they land.\n• Sample-return missions avoid these problems by collecting material directly from an asteroid and bringing it back to Earth in a sealed capsule.\n• Japan's Hayabusa2 spacecraft collected material from the asteroid Ryugu and returned it to Earth in 2020.\n• NASA's OSIRIS-REx spacecraft collected material from the asteroid Bennu and returned it to Earth in 2023.\n• Samples from both asteroids contain carbon-rich compounds.",
+      "prompt": "The student wants to explain the purpose of sample-return missions, using a specific mission as an example. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Sample-return missions collect material directly from an asteroid and bring it back to Earth in a sealed capsule; NASA's OSIRIS-REx, for example, collected material from the asteroid Bennu and returned it to Earth in 2023, and the samples turned out to contain carbon-rich compounds."
+        },
+        {
+          "id": "B",
+          "text": "Sample-return missions collect material directly from an asteroid and bring it to Earth in a sealed capsule, so the material avoids the heating in Earth's atmosphere and the contamination on the ground that can affect meteorites."
+        },
+        {
+          "id": "C",
+          "text": "Japan's Hayabusa2 and NASA's OSIRIS-REx, two sample-return missions, collected material directly from the asteroids Ryugu and Bennu and brought it back to Earth in sealed capsules in 2020 and 2023, respectively."
+        },
+        {
+          "id": "D",
+          "text": "Sample-return missions such as Japan's Hayabusa2, which brought back material from the asteroid Ryugu in 2020, collect material directly from an asteroid and seal it in a capsule so that it is not heated in Earth's atmosphere or contaminated on the ground as meteorites can be."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. It explains the purpose of sample-return missions, obtaining asteroid material that has not been heated in the atmosphere or contaminated on the ground as meteorites can be, and it uses Hayabusa2's 2020 return of material from Ryugu as a specific example. Choice A is incorrect because, although it describes what sample-return missions do and gives OSIRIS-REx as an example, it never says why the missions are carried out; it reports what the Bennu samples contain instead. Choice B is incorrect because it explains the purpose of sample-return missions but never names a specific mission as an example. Choice C is incorrect because, although it names two specific missions and describes how they collected and returned material, it never explains why such missions are needed."
+    },
+    {
+      "id": "RW-0231",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "While researching Andean knotted-cord records, a student has taken the following notes:\n\n• Khipu are arrangements of knotted cords that were used to record information in the Andes, most famously by the Inca Empire.\n• A khipu consists of a main cord from which many thinner pendant cords hang.\n• On many khipu, the type and position of knots on a cord represent numbers in a base-10 system.\n• Officials used khipu to keep records such as census counts and tribute owed to the state.\n• Some scholars think certain khipu also recorded non-numerical information, such as names or stories, but this has not been proven.",
+      "prompt": "The student wants to contrast what is known about how khipu recorded information with what remains uncertain. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "While the type and position of knots on many khipu are known to represent numbers in a base-10 system, whether some khipu also recorded non-numerical information, such as names or stories, remains unproven."
+        },
+        {
+          "id": "B",
+          "text": "Although khipu are known to consist of a main cord with many thinner pendant cords and to have been used most famously by the Inca Empire, it has not been proven that some of them also recorded names or stories."
+        },
+        {
+          "id": "C",
+          "text": "The type and position of knots on many khipu represent numbers in a base-10 system, which officials used to keep records such as census counts and tribute owed to the state."
+        },
+        {
+          "id": "D",
+          "text": "Officials are known to have relied on khipu for records such as census counts and tribute owed to the state, but it has not been proven that some khipu also recorded non-numerical information, such as names or stories."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. It sets what is known about how khipu recorded information, that the type and position of knots on many khipu represent numbers in a base-10 system, against what remains uncertain, whether some khipu also recorded names or stories. Choice B is incorrect because, although it contrasts something known with something unproven, the known facts it gives describe what khipu looked like and who used them, not how they recorded information. Choice C is incorrect because it explains how khipu recorded numbers and what officials used them for but never mentions what remains uncertain. Choice D is incorrect because, although it contrasts something known with something unproven, the known fact it gives is what officials used khipu for, not how the knots recorded information."
+    },
+    {
+      "id": "RW-0232",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "While researching chemical analysis of ancient teeth, a student has taken the following notes:\n\n• Tooth enamel forms during childhood and does not change afterward.\n• As enamel forms, it absorbs the element strontium from local food and water.\n• The chemical signature of strontium varies from place to place, depending on the underlying rock.\n• Comparing the signature in a person's enamel with that of the area where they were buried can show whether they grew up elsewhere.\n• Archaeologist Saoirse Ní Bhraonáin tested teeth from 36 burials at a hilltop cemetery and found that 11 of the individuals had signatures that did not match the local area.",
+      "prompt": "The student wants to present Ní Bhraonáin's finding while explaining why tooth enamel can reveal where a person grew up. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Because tooth enamel absorbs strontium from local food and water as it forms in childhood and never changes afterward, and because strontium's signature varies with the local rock, Saoirse Ní Bhraonáin's finding that 11 of 36 people at a hilltop cemetery had nonlocal signatures suggests they grew up elsewhere."
+        },
+        {
+          "id": "B",
+          "text": "Tooth enamel absorbs strontium from local food and water as it forms in childhood and never changes afterward, and strontium's signature varies with the underlying rock, so Saoirse Ní Bhraonáin was able to compare the enamel of 36 people buried at a hilltop cemetery with the signature of the surrounding area."
+        },
+        {
+          "id": "C",
+          "text": "Saoirse Ní Bhraonáin found that 11 of the 36 people buried at a hilltop cemetery had enamel strontium signatures that did not match the local area, a mismatch she identified by comparing each person's teeth with the signature of the area where they were buried."
+        },
+        {
+          "id": "D",
+          "text": "Because tooth enamel forms during childhood, does not change afterward, and takes in strontium whose signature varies with the local rock, comparing a person's enamel with the area where they were buried can show whether they grew up elsewhere."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. It explains why enamel records where a person grew up: enamel takes in local strontium while it forms in childhood and never changes afterward, and strontium's signature differs from place to place with the local rock. It then presents Ní Bhraonáin's finding that 11 of the 36 people had signatures that did not match the area, which suggests they grew up elsewhere. Choice B is incorrect because, although it explains why enamel reveals where someone grew up and mentions Ní Bhraonáin's study, it describes only what she compared and never presents her finding. Choice C is incorrect because, although it presents Ní Bhraonáin's finding, it explains only how she detected the mismatch, not why enamel reflects where a person grew up: it never says that enamel forms in childhood, never changes, or takes in strontium that varies with the local rock. Choice D is incorrect because it explains how enamel can reveal where someone grew up but leaves out Ní Bhraonáin's finding."
+    },
+    {
+      "id": "RW-0233",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "While researching folk music, a student has taken the following notes:\n\n• Composer Dilnoza Rakhimova grew up in the Fergana Valley in Central Asia.\n• Between 2015 and 2019, she recorded more than 200 folk songs sung by elderly villagers in the region.\n• Her 2021 album, Lanterns on the River, presents 14 of these songs arranged for string quartet and voice.\n• In each arrangement, Rakhimova keeps the song's original melody but surrounds it with new harmonies.\n• The album was recorded in a single day in a converted grain warehouse.",
+      "prompt": "The student wants to introduce Lanterns on the River to an audience unfamiliar with it, emphasizing what Rakhimova preserved and what she changed in the songs. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Lanterns on the River, composer Dilnoza Rakhimova's 2021 album for string quartet and voice, draws its 14 songs from the more than 200 folk songs she recorded from elderly villagers in the Fergana Valley between 2015 and 2019."
+        },
+        {
+          "id": "B",
+          "text": "Lanterns on the River, Dilnoza Rakhimova's 2021 album of 14 folk songs arranged for string quartet and voice, was recorded in a single day in a converted grain warehouse."
+        },
+        {
+          "id": "C",
+          "text": "Dilnoza Rakhimova, who grew up in the Fergana Valley, kept each folk song's original melody on Lanterns on the River but surrounded it with new harmonies for string quartet."
+        },
+        {
+          "id": "D",
+          "text": "Lanterns on the River, composer Dilnoza Rakhimova's 2021 album, presents 14 folk songs she recorded from elderly villagers; in each, she keeps the original melody but surrounds it with new harmonies for string quartet."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. It introduces the album to a new audience, giving its title, year, composer and contents (14 folk songs Rakhimova recorded from elderly villagers), and it emphasizes what she preserved, each song's original melody, and what she changed, surrounding that melody with new harmonies for string quartet. Choice A is incorrect because, although it introduces the album, it emphasizes where the songs came from rather than what Rakhimova kept and changed in them. Choice B is incorrect because, although it introduces the album, it emphasizes when and where the album was recorded rather than what Rakhimova kept and changed in the songs. Choice C is incorrect because, although it names Lanterns on the River and states what Rakhimova kept and changed, it never tells an unfamiliar audience what Lanterns on the River is: a 2021 album of 14 folk songs."
+    },
+    {
+      "id": "RW-0234",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "While researching contemporary sculpture, a student has taken the following notes:\n\n• Sculptor Ilse Vahrenkamp carves her figures from blocks of salvaged basalt, a dense volcanic stone.\n• She leaves chisel marks visible on every surface so that viewers can see how each figure was made.\n• Sculptor Rangi Waretini builds his figures by welding together thin strips of copper.\n• He leaves the welded seams unpolished so that viewers can trace how each figure was assembled.\n• Vahrenkamp's figures are typically life-sized, while Waretini's rarely exceed 30 centimeters in height.",
+      "prompt": "The student wants to emphasize a similarity in how the two sculptors finish their work while acknowledging a difference in their materials. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Although both sculptors leave signs of their working process visible to viewers, Ilse Vahrenkamp carves her figures from blocks of salvaged basalt, a dense volcanic stone, whereas Rangi Waretini welds his together from thin strips of copper."
+        },
+        {
+          "id": "B",
+          "text": "Although Vahrenkamp's figures are typically life-sized while Waretini's rarely exceed 30 centimeters in height, both sculptors leave signs of their working process, chisel marks or unpolished welded seams, visible to viewers."
+        },
+        {
+          "id": "C",
+          "text": "Although Vahrenkamp carves salvaged basalt and Waretini welds strips of copper, both sculptors leave signs of their working process visible to viewers: chisel marks on her figures, unpolished seams on his."
+        },
+        {
+          "id": "D",
+          "text": "Ilse Vahrenkamp carves typically life-sized figures from salvaged basalt, a dense volcanic stone, and leaves chisel marks visible on every surface so that viewers can see how each figure was made."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Its opening clause acknowledges the difference in materials (basalt for Vahrenkamp, copper for Waretini), and its main clause emphasizes what the sculptors share in finishing their work: both leave visible signs of how the figures were made, chisel marks on hers and unpolished seams on his. Choice A is incorrect because it reverses the emphasis: it tucks the shared finishing into its opening clause and uses its main clause to stress the difference in materials. Choice B is incorrect because, although it emphasizes the shared finishing, the difference it acknowledges is in the size of the figures, not in the sculptors' materials. Choice D is incorrect because it describes only Vahrenkamp, so it can show neither a similarity nor a difference between the two sculptors."
+    }
+  ]
+}
