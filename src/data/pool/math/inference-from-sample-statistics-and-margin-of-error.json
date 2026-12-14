@@ -1,0 +1,920 @@
+{
+  "skill": "Inference from sample statistics and margin of error",
+  "section": "math",
+  "domain": "Problem-Solving and Data Analysis",
+  "questions": [
+    {
+      "id": "M-0331",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A ranger timed a random sample of hikers who completed the Ridge Loop, a trail on the park's hiking map. The mean time for all hikers to complete the trail is estimated to be $2.5$ hours, with a margin of error of $0.3$ hour. What is the greatest plausible value, in hours, for this mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2.2$"
+        },
+        {
+          "id": "B",
+          "text": "$2.5$"
+        },
+        {
+          "id": "C",
+          "text": "$2.65$"
+        },
+        {
+          "id": "D",
+          "text": "$2.8$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The plausible values for the mean time go from $2.5 - 0.3 = 2.2$ hours to $2.5 + 0.3 = 2.8$ hours. So the greatest plausible value is $2.8$ hours.\n\nChoice A is incorrect. This is $2.5 - 0.3 = 2.2$, the smallest plausible value, not the greatest.\n\nChoice B is incorrect. This is the estimate from the sample. Because of the margin of error, values up to $0.3$ hour greater than the estimate are also plausible.\n\nChoice C is incorrect. This is $2.5 + 0.15$, which treats $0.3$ as the total width of the range. The margin of error is the distance from the estimate to each end of the range."
+    },
+    {
+      "id": "M-0332",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "A cook made a large batch of soup from a new recipe. She measured the sodium in a random sample of $5$ bowls from the batch: $620$, $580$, $650$, $610$ and $590$ milligrams. Based on this sample, what is the best estimate of the mean amount of sodium, in milligrams, per bowl for the whole batch?",
+      "acceptedAnswers": {
+        "exactRational": "610",
+        "acceptedDecimals": [
+          "610"
+        ],
+        "displayAnswer": "610"
+      },
+      "explanation": "Because the bowls were chosen at random, the sample mean is the best estimate of the mean for the whole batch. The sum of the measurements is $620 + 580 + 650 + 610 + 590 = 3{,}050$ milligrams, so the sample mean is $\\frac{3{,}050}{5} = 610$ milligrams. The best estimate of the mean amount of sodium per bowl for the whole batch is $610$ milligrams."
+    },
+    {
+      "id": "M-0333",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "An apple orchard has $1{,}200$ trees. A worker checked a random sample of $60$ of the trees and found that $9$ of them had a leaf disease. Based on this sample, what is the best estimate of the number of trees in the orchard that have the leaf disease?",
+      "acceptedAnswers": {
+        "exactRational": "180",
+        "acceptedDecimals": [
+          "180"
+        ],
+        "displayAnswer": "180"
+      },
+      "explanation": "In the sample, $\\frac{9}{60} = 0.15$, or $15\\%$, of the trees had the leaf disease. Because the trees were chosen at random, the same proportion is a good estimate for the whole orchard. So the best estimate is $0.15 \\cdot 1{,}200 = 180$ trees."
+    },
+    {
+      "id": "M-0334",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A ferry company chose $200$ passengers at random from all passengers who rode its morning ferries on weekdays in June. Of the passengers surveyed, $72\\%$ said they ride the ferry to get to work. Which of the following is the largest group to which this result can be generalized?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All passengers who rode the company's morning ferries on weekdays in June"
+        },
+        {
+          "id": "B",
+          "text": "All passengers who rode the company's ferries at any time in June"
+        },
+        {
+          "id": "C",
+          "text": "All people who live in the towns the ferry serves"
+        },
+        {
+          "id": "D",
+          "text": "Only the $200$ passengers who were surveyed"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The $200$ passengers were chosen at random from all passengers who rode the company's morning ferries on weekdays in June. A random sample represents the group it was chosen from, so the result can be generalized to that group, but not to people outside it.\n\nChoice B is incorrect. This group includes passengers who rode in the afternoon, in the evening or on weekends. None of them could have been chosen for the sample, and their reasons for riding may be different.\n\nChoice C is incorrect. This group includes people who never ride the ferry, and none of them could have been chosen for the sample.\n\nChoice D is incorrect. Because the passengers were chosen at random, the result can be generalized beyond the $200$ passengers surveyed, to all passengers who rode the morning ferries on weekdays in June."
+    },
+    {
+      "id": "M-0335",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A museum asked a random sample of $400$ of last month's visitors whether it was their first visit, and $38\\%$ said yes. This result has a margin of error of $5\\%$. Which of the following conclusions is best supported by these results?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It is plausible that between $33\\%$ and $43\\%$ of all of last month's visitors were on their first visit."
+        },
+        {
+          "id": "B",
+          "text": "Exactly $38\\%$ of all of last month's visitors were on their first visit."
+        },
+        {
+          "id": "C",
+          "text": "Between $33\\%$ and $43\\%$ of the $400$ visitors in the sample said it was their first visit."
+        },
+        {
+          "id": "D",
+          "text": "It is plausible that between $33\\%$ and $43\\%$ of next year's visitors will be on their first visit."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The sample was chosen at random from last month's visitors, so its result can be used to estimate the percent for all of last month's visitors. With a margin of error of $5\\%$, the plausible values for that percent go from $38\\% - 5\\% = 33\\%$ to $38\\% + 5\\% = 43\\%$.\n\nChoice B is incorrect. The value $38\\%$ is an estimate from a sample, not an exact value for all of last month's visitors. The margin of error shows that the true percent could plausibly be a little higher or lower.\n\nChoice C is incorrect. The percent for the sample is known exactly: $38\\%$ of the $400$ visitors said yes. The margin of error describes the uncertainty about all of last month's visitors, not about the sample.\n\nChoice D is incorrect. The sample came only from last month's visitors, so the results can't be applied to visitors in a different time period, such as next year."
+    },
+    {
+      "id": "M-0336",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The organizers of a school science fair want to estimate the percent of the school's $600$ students who plan to enter the fair next year. Which of the following sampling methods is most likely to give an unbiased estimate?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Surveying $50$ students who entered this year's science fair"
+        },
+        {
+          "id": "B",
+          "text": "Surveying $50$ members of the school's science club"
+        },
+        {
+          "id": "C",
+          "text": "Surveying the first $50$ students who answer a survey posted on the science fair's website"
+        },
+        {
+          "id": "D",
+          "text": "Surveying $50$ students chosen at random from a list of all $600$ students"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Choosing students at random from a list of all $600$ students gives every student the same chance of being picked. A random sample like this is likely to represent the whole school, so it is most likely to give an unbiased estimate.\n\nChoice A is incorrect. Students who entered this year's fair are more likely than other students to plan to enter again, so this sample would likely overestimate the percent for the whole school.\n\nChoice B is incorrect. Members of the science club are likely more interested in science than students in general, so this sample doesn't represent all $600$ students.\n\nChoice C is incorrect. Students who visit the fair's website and choose to answer are likely more interested in the fair than other students. A sample of volunteers like this doesn't represent the whole school."
+    },
+    {
+      "id": "M-0337",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A delivery company measured the fuel efficiency of a random sample of its vans of each of two models, X and Y. The table shows each model's estimated mean fuel efficiency for all of the company's vans of that model, with its margin of error. Which statement is best supported by the data?",
+      "assets": [
+        {
+          "id": "M-0337-T1",
+          "kind": "table",
+          "title": "Estimated Mean Fuel Efficiency by Van Model",
+          "altText": "Model X: estimated mean fuel efficiency 17.8 miles per gallon, margin of error 1.1 miles per gallon; Model Y: estimated mean fuel efficiency 18.6 miles per gallon, margin of error 1.3 miles per gallon.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Fuel efficiency of the company's vans",
+            "headers": [
+              "Van model",
+              "Estimated mean (miles per gallon)",
+              "Margin of error (miles per gallon)"
+            ],
+            "rows": [
+              [
+                "X",
+                "17.8",
+                "1.1"
+              ],
+              [
+                "Y",
+                "18.6",
+                "1.3"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every model Y van gets more miles per gallon than every model X van."
+        },
+        {
+          "id": "B",
+          "text": "The mean fuel efficiency of all the company's model Y vans is exactly $0.8$ mile per gallon greater than that of its model X vans."
+        },
+        {
+          "id": "C",
+          "text": "Because the plausible ranges overlap, the data do not show which model has the greater mean fuel efficiency for all of the company's vans."
+        },
+        {
+          "id": "D",
+          "text": "The mean fuel efficiency of all the company's model Y vans is greater than that of its model X vans."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. For model X, the plausible values for the mean go from $17.8 - 1.1 = 16.7$ to $17.8 + 1.1 = 18.9$ miles per gallon. For model Y, they go from $18.6 - 1.3 = 17.3$ to $18.6 + 1.3 = 19.9$ miles per gallon. These ranges overlap from $17.3$ to $18.9$. For example, model X's true mean could be $18.5$ while model Y's is $17.5$. So the data do not show which model has the greater mean fuel efficiency.\n\nChoice A is incorrect. The estimates are about the mean fuel efficiency of each model, not about individual vans. Even if model Y's mean were greater, some model X vans could still get more miles per gallon than some model Y vans.\n\nChoice B is incorrect. The value $18.6 - 17.8 = 0.8$ is the difference between the two sample estimates. The true means for all the vans aren't known exactly, so the true difference could be different from $0.8$.\n\nChoice D is incorrect. Model Y's estimate is greater, but the plausible ranges overlap, so it is also plausible that model X's true mean is greater. The margins of error must be considered, not just the estimates."
+    },
+    {
+      "id": "M-0338",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A robotics club tested a random sample of $50$ batteries from a large shipment to estimate the mean run time of all batteries in the shipment, with a margin of error of $4$ minutes. If the club used the same method with a random sample of $200$ batteries, which is most likely true about the new margin of error?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It would be $0$ minutes."
+        },
+        {
+          "id": "B",
+          "text": "It would be less than $4$ minutes."
+        },
+        {
+          "id": "C",
+          "text": "It would be $4$ minutes."
+        },
+        {
+          "id": "D",
+          "text": "It would be greater than $4$ minutes."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. A larger random sample gives more information about the shipment, so its mean tends to be closer to the true mean of all the batteries. When the same method is used, increasing the sample size from $50$ to $200$ makes the margin of error smaller, so it would most likely be less than $4$ minutes.\n\nChoice A is incorrect. A margin of error of $0$ would mean the club knew the exact mean of the whole shipment. That would require testing every battery, and $200$ batteries is still only part of a large shipment.\n\nChoice C is incorrect. The margin of error depends on the sample size. A larger sample makes the margin of error smaller, not the same.\n\nChoice D is incorrect. This reverses the relationship. A larger sample makes the margin of error smaller, not greater."
+    },
+    {
+      "id": "M-0339",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A paint company mixed $2{,}000$ cans of a new color. An inspector chose $50$ of the cans at random and found that $3$ of them did not match the official color card. Based on this, what is the best estimate of the number of the $2{,}000$ cans that do not match the color card?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$6$"
+        },
+        {
+          "id": "B",
+          "text": "$40$"
+        },
+        {
+          "id": "C",
+          "text": "$120$"
+        },
+        {
+          "id": "D",
+          "text": "$1{,}880$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. In the random sample, $\\frac{3}{50} = 0.06$, or $6\\%$, of the cans did not match the color card. Applying this proportion to all the cans gives $0.06 \\cdot 2{,}000 = 120$ cans.\n\nChoice A is incorrect. This is the percent of cans in the sample that did not match, $6\\%$, not the estimated number of cans.\n\nChoice B is incorrect. This is $\\frac{2{,}000}{50} = 40$, the number of groups of $50$ cans in the batch. Each group of $50$ is expected to have $3$ cans that don't match, so this value still needs to be multiplied by $3$.\n\nChoice D is incorrect. This is $2{,}000 - 120 = 1{,}880$, the estimated number of cans that do match the color card, not the number that don't."
+    },
+    {
+      "id": "M-0340",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Using a random sample of turbines at a wind farm, an engineer estimated that the mean daily energy output of all the farm's turbines is $21$ megawatt-hours, with a margin of error of $2$ megawatt-hours. Which of the following gives the range of plausible values for this mean, in megawatt-hours?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From $19$ to $21$"
+        },
+        {
+          "id": "B",
+          "text": "From $19$ to $23$"
+        },
+        {
+          "id": "C",
+          "text": "From $20$ to $22$"
+        },
+        {
+          "id": "D",
+          "text": "From $21$ to $23$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. A margin of error tells how far the true mean could plausibly be from the estimate in either direction. So the plausible values go from $21 - 2 = 19$ to $21 + 2 = 23$ megawatt-hours.\n\nChoice A is incorrect. This range only subtracts the margin of error from the estimate. Values above the estimate, up to $21 + 2 = 23$, are also plausible.\n\nChoice C is incorrect. This range treats $2$ as the total width of the range, going only $1$ below and $1$ above the estimate. The margin of error is the distance from the estimate to each end of the range.\n\nChoice D is incorrect. This range only adds the margin of error to the estimate. Values below the estimate, down to $21 - 2 = 19$, are also plausible."
+    },
+    {
+      "id": "M-0341",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A scientist selected $20$ days at random from a $365$-day year. The dot plot shows the number of earthquakes a seismic station recorded on each selected day. Based on the sample mean, what is the best estimate of the total number of earthquakes the station recorded during the $365$ days?",
+      "assets": [
+        {
+          "id": "M-0341-SVG1",
+          "kind": "svg",
+          "title": "Earthquakes Recorded on 20 Sampled Days",
+          "altText": "Dot plot titled Earthquakes Recorded on 20 Sampled Days. Each dot represents one day. The horizontal axis, labeled Number of earthquakes recorded, has tick marks at 0, 1, 2, 3, 4, 5, 6 and 7. The number of dots above each value: 0 has 2 dots, 1 has 3 dots, 2 has 5 dots, 3 has 4 dots, 4 has 2 dots, 5 has 2 dots, 6 has 1 dot and 7 has 1 dot, for 20 dots in all.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 440 240\" width=\"440\" height=\"240\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"440\" height=\"240\" fill=\"#FAFAFA\"/><text x=\"220\" y=\"26\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\">Earthquakes Recorded on 20 Sampled Days</text><text x=\"220\" y=\"46\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#6F747C\" text-anchor=\"middle\" font-style=\"italic\">Each dot represents one day.</text><line x1=\"40\" y1=\"170\" x2=\"412\" y2=\"170\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"65\" y1=\"170\" x2=\"65\" y2=\"176\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"65\" y=\"192\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">0</text><line x1=\"111\" y1=\"170\" x2=\"111\" y2=\"176\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"111\" y=\"192\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">1</text><line x1=\"157\" y1=\"170\" x2=\"157\" y2=\"176\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"157\" y=\"192\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">2</text><line x1=\"203\" y1=\"170\" x2=\"203\" y2=\"176\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"203\" y=\"192\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">3</text><line x1=\"249\" y1=\"170\" x2=\"249\" y2=\"176\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"249\" y=\"192\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">4</text><line x1=\"295\" y1=\"170\" x2=\"295\" y2=\"176\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"295\" y=\"192\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">5</text><line x1=\"341\" y1=\"170\" x2=\"341\" y2=\"176\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"341\" y=\"192\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">6</text><line x1=\"387\" y1=\"170\" x2=\"387\" y2=\"176\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"387\" y=\"192\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">7</text><circle cx=\"65\" cy=\"159\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"65\" cy=\"142\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"111\" cy=\"159\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"111\" cy=\"142\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"111\" cy=\"125\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"157\" cy=\"159\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"157\" cy=\"142\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"157\" cy=\"125\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"157\" cy=\"108\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"157\" cy=\"91\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"203\" cy=\"159\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"203\" cy=\"142\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"203\" cy=\"125\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"203\" cy=\"108\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"249\" cy=\"159\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"249\" cy=\"142\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"295\" cy=\"159\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"295\" cy=\"142\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"341\" cy=\"159\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"387\" cy=\"159\" r=\"7\" fill=\"#324DC7\"/><text x=\"220\" y=\"226\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">Number of earthquakes recorded</text></svg>"
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "1022",
+        "acceptedDecimals": [
+          "1022"
+        ],
+        "displayAnswer": "1022"
+      },
+      "explanation": "The dot plot shows $2$ days with $0$ earthquakes, $3$ days with $1$, $5$ days with $2$, $4$ days with $3$, $2$ days with $4$, $2$ days with $5$, $1$ day with $6$ and $1$ day with $7$. The total for the $20$ sampled days is $0(2) + 1(3) + 2(5) + 3(4) + 4(2) + 5(2) + 6(1) + 7(1) = 56$ earthquakes, so the sample mean is $\\frac{56}{20} = 2.8$ earthquakes per day. Because the days were selected at random, $2.8$ earthquakes per day is a reasonable estimate of the mean for all $365$ days. The best estimate of the total is $2.8(365) = 1{,}022$ earthquakes."
+    },
+    {
+      "id": "M-0342",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Researchers selected a random sample of $50$ riders from each of two age groups in a cycling race and recorded each sampled rider's average speed. The table shows the sample mean speed and the margin of error for each group. Which statement is best supported by these data?",
+      "assets": [
+        {
+          "id": "M-0342-T1",
+          "kind": "table",
+          "title": "Sample Mean Speeds by Age Group",
+          "altText": "Table with 2 rows. Riders aged 20 to 39: sample size 50, sample mean speed 32.4 kilometers per hour, margin of error 1.1 kilometers per hour. Riders aged 40 to 59: sample size 50, sample mean speed 31.6 kilometers per hour, margin of error 0.9 kilometers per hour.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Average speeds of randomly sampled riders",
+            "headers": [
+              "Age group",
+              "Riders sampled",
+              "Sample mean speed (km/h)",
+              "Margin of error (km/h)"
+            ],
+            "rows": [
+              [
+                "20 to 39",
+                "50",
+                "32.4",
+                "1.1"
+              ],
+              [
+                "40 to 59",
+                "50",
+                "31.6",
+                "0.9"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "The mean speed of all riders aged $20$ to $39$ in the race is greater than the mean speed of all riders aged $40$ to $59$."
+        },
+        {
+          "id": "B",
+          "text": "It is plausible that all riders aged $20$ to $39$ and all riders aged $40$ to $59$ in the race had the same mean speed."
+        },
+        {
+          "id": "C",
+          "text": "The mean speed of all riders aged $20$ to $39$ in the race is exactly $0.8$ kilometers per hour greater than that of all riders aged $40$ to $59$."
+        },
+        {
+          "id": "D",
+          "text": "Every sampled rider aged $20$ to $39$ was faster than every sampled rider aged $40$ to $59$."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. For riders aged $20$ to $39$, the plausible values for the mean speed go from $32.4 - 1.1 = 31.3$ to $32.4 + 1.1 = 33.5$ kilometers per hour. For riders aged $40$ to $59$, they go from $31.6 - 0.9 = 30.7$ to $31.6 + 0.9 = 32.5$ kilometers per hour. These ranges overlap from $31.3$ to $32.5$, so a value such as $32$ kilometers per hour is plausible for both groups. It is plausible that the two groups had the same mean speed.\n\nChoice A is incorrect. This compares only the sample means and ignores the margins of error. Because the ranges of plausible values overlap, the data don't show which group's mean speed is greater.\n\nChoice C is incorrect. The difference $32.4 - 31.6 = 0.8$ is the difference between the sample means. The difference between the means of all riders in the two groups could be greater or less than $0.8$, or even $0$.\n\nChoice D is incorrect. Means describe each group as a whole, not individual riders. Some sampled riders aged $40$ to $59$ could have been faster than some sampled riders aged $20$ to $39$."
+    },
+    {
+      "id": "M-0343",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A meteorologist recorded the high temperature on $40$ days selected at random from last summer. Based on this sample, the plausible values for the mean daily high temperature for all days last summer are from $27.4$ to $30.2$ degrees Celsius. What is the margin of error, in degrees Celsius?",
+      "acceptedAnswers": {
+        "exactRational": "7/5",
+        "acceptedDecimals": [
+          "1.4"
+        ],
+        "displayAnswer": "7/5 (or 1.4)"
+      },
+      "explanation": "The range of plausible values is centered on the sample mean, which is the midpoint of the range: $\\frac{27.4 + 30.2}{2} = 28.8$ degrees Celsius. The margin of error is the distance from the sample mean to either end of the range: $30.2 - 28.8 = 1.4$. This is the same as half the width of the range, $\\frac{30.2 - 27.4}{2} = 1.4$. The margin of error is $1.4$ degrees Celsius."
+    },
+    {
+      "id": "M-0344",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A video streaming service has $80{,}000$ subscribers. In a random sample of $400$ of them, $35\\%$ said they watch mostly on a television, with a margin of error of $5$ percentage points. Which is the range of plausible values for the number of all $80{,}000$ subscribers who watch mostly on a television?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$120$ to $160$"
+        },
+        {
+          "id": "B",
+          "text": "$24{,}000$ to $32{,}000$"
+        },
+        {
+          "id": "C",
+          "text": "$26{,}600$ to $29{,}400$"
+        },
+        {
+          "id": "D",
+          "text": "$28{,}000$ to $32{,}000$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The plausible values for the percent of all subscribers who watch mostly on a television go from $35\\% - 5\\% = 30\\%$ to $35\\% + 5\\% = 40\\%$. Applying these percents to all $80{,}000$ subscribers gives $0.30(80{,}000) = 24{,}000$ and $0.40(80{,}000) = 32{,}000$. So the plausible values are from $24{,}000$ to $32{,}000$ subscribers.\n\nChoice A is incorrect. This applies the range from $30\\%$ to $40\\%$ to the $400$ subscribers in the sample instead of to all $80{,}000$ subscribers.\n\nChoice C is incorrect. This treats the margin of error as $5\\%$ of the estimate $0.35(80{,}000) = 28{,}000$, which is $1{,}400$. The margin of error is $5$ percentage points, so it is added to and subtracted from $35\\%$ before the percents are applied to $80{,}000$.\n\nChoice D is incorrect. This uses only the values from $35\\%$ up to $35\\% + 5\\% = 40\\%$. The margin of error also gives plausible values below the estimate, down to $30\\%$."
+    },
+    {
+      "id": "M-0345",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A climatologist wants to estimate the mean monthly rainfall in a city over the past $480$ months. She chose $60$ of these months at random and found a mean of $8.4$ centimeters, with a margin of error of $0.6$ centimeter. A colleague used only the most recent $60$ months and found a mean of $7.5$ centimeters. Which interval best gives the plausible values, in centimeters, for the mean monthly rainfall over all $480$ months?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From $6.9$ to $8.1$"
+        },
+        {
+          "id": "B",
+          "text": "From $7.35$ to $8.55$"
+        },
+        {
+          "id": "C",
+          "text": "From $7.8$ to $9.0$"
+        },
+        {
+          "id": "D",
+          "text": "From $8.1$ to $8.7$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Only the climatologist's sample was chosen at random from all $480$ months, so only her results can be used to estimate the mean for all $480$ months. The colleague's sample covers only the most recent $60$ months. If rainfall was different in earlier years, that sample won't represent all $480$ months. Using the random sample, the plausible values for the mean go from $8.4 - 0.6 = 7.8$ to $8.4 + 0.6 = 9.0$ centimeters.\n\nChoice A is incorrect. This is $7.5 - 0.6 = 6.9$ to $7.5 + 0.6 = 8.1$, which uses the colleague's mean. The most recent $60$ months weren't chosen at random from all $480$ months, so that sample can't be used to estimate the mean for all $480$ months.\n\nChoice B is incorrect. This averages the two sample means, $\\frac{8.4 + 7.5}{2} = 7.95$, and then adds and subtracts $0.6$. Mixing in the colleague's sample, which doesn't represent all $480$ months, gives a misleading estimate.\n\nChoice D is incorrect. This treats $0.6$ as the whole width of the interval and uses $8.4 - 0.3 = 8.1$ to $8.4 + 0.3 = 8.7$. The margin of error is added to and subtracted from the sample mean, so the interval is $2 \\cdot 0.6 = 1.2$ centimeters wide."
+    },
+    {
+      "id": "M-0346",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A hydrologist measured the flow rate of a river at one gauging station on $50$ days selected at random from all the days in 2025. The mean flow rate for the sample was $42$ cubic meters per second. The result can most appropriately be generalized to which of the following?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "All days in 2025 at that gauging station"
+        },
+        {
+          "id": "B",
+          "text": "All days in 2025 at every gauging station on rivers in the region"
+        },
+        {
+          "id": "C",
+          "text": "All days in every year at that gauging station"
+        },
+        {
+          "id": "D",
+          "text": "Only the $50$ days on which the flow rate was measured"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The $50$ days were selected at random from all the days in 2025, and every measurement was taken at the same gauging station. So the population that was sampled is all days in 2025 at that station, and the sample mean can be generalized to that population.\n\nChoice B is incorrect. Only one gauging station on one river was measured. Flow rates at other stations and on other rivers were never sampled, so the result can't be generalized to them.\n\nChoice C is incorrect. Only days in 2025 could be selected. Flow rates in other years, which may have been wetter or drier, were never sampled.\n\nChoice D is incorrect. Because the $50$ days were selected at random from all the days in 2025, the result can be generalized beyond the days that were measured, to all days in 2025 at that station."
+    },
+    {
+      "id": "M-0347",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A reviewer tested $60$ randomly selected phones of one model and found a mean battery life of $14.2$ hours, with a margin of error of $0.5$ hours. A second reviewer will test $240$ randomly selected phones of the same model. Which is most likely true about the second reviewer's results?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The margin of error will be less than $0.5$ hours."
+        },
+        {
+          "id": "B",
+          "text": "The margin of error will be equal to $0.5$ hours."
+        },
+        {
+          "id": "C",
+          "text": "The margin of error will be greater than $0.5$ hours."
+        },
+        {
+          "id": "D",
+          "text": "The sample mean will be exactly $14.2$ hours."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Both reviewers select phones at random from the same population, but the second sample has $240$ phones, which is $4$ times as many as $60$. A larger random sample gives a sample mean that tends to be closer to the population mean, so its margin of error is most likely smaller than $0.5$ hours.\n\nChoice B is incorrect. The margin of error depends on the sample size, not only on the phone model being tested. Changing the sample size from $60$ to $240$ most likely changes the margin of error.\n\nChoice C is incorrect. This has the relationship backward. A larger sample gives more information about the population, so the margin of error most likely decreases, not increases.\n\nChoice D is incorrect. Different random samples usually have different sample means, even when they come from the same population. There is no reason to expect the second sample mean to be exactly $14.2$ hours."
+    },
+    {
+      "id": "M-0348",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A fish hatchery is raising $24{,}000$ trout. A biologist selects $150$ of the trout at random and finds that $18$ of them are longer than $12$ centimeters. Based on this sample, what is the best estimate of the number of trout at the hatchery that are no longer than $12$ centimeters?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$132$"
+        },
+        {
+          "id": "B",
+          "text": "$2{,}880$"
+        },
+        {
+          "id": "C",
+          "text": "$21{,}120$"
+        },
+        {
+          "id": "D",
+          "text": "$23{,}982$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. In the sample, $18$ of the $150$ trout are longer than $12$ centimeters, so $150 - 18 = 132$ trout are no longer than $12$ centimeters. That is $\\frac{132}{150} = 0.88$, or $88\\%$, of the sample. Because the sample was selected at random, about $88\\%$ of all the trout at the hatchery are expected to be no longer than $12$ centimeters. The best estimate is $0.88(24{,}000) = 21{,}120$ trout.\n\nChoice A is incorrect. This is the number of trout in the sample that are no longer than $12$ centimeters, not an estimate for all $24{,}000$ trout at the hatchery.\n\nChoice B is incorrect. This is $\\frac{18}{150}(24{,}000)$, the estimated number of trout that are longer than $12$ centimeters, not no longer than $12$ centimeters.\n\nChoice D is incorrect. This is $24{,}000 - 18$, which subtracts only the $18$ longer trout found in the sample. The sample proportion has to be applied to all $24{,}000$ trout instead."
+    },
+    {
+      "id": "M-0349",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Organizers of a city marathon selected $100$ of the $8{,}000$ registered runners at random and asked each one how many weeks they had trained for the race. The sample mean was $18$ weeks, with a margin of error of $1.2$ weeks. Which conclusion is best supported by these results?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every registered runner trained for between $16.8$ and $19.2$ weeks."
+        },
+        {
+          "id": "B",
+          "text": "The mean training time for all $8{,}000$ registered runners is exactly $18$ weeks."
+        },
+        {
+          "id": "C",
+          "text": "It is plausible that the mean training time for all marathon runners in the country is between $16.8$ and $19.2$ weeks."
+        },
+        {
+          "id": "D",
+          "text": "It is plausible that the mean training time for all $8{,}000$ registered runners is between $16.8$ and $19.2$ weeks."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The plausible values for the mean of the population go from $18 - 1.2 = 16.8$ weeks to $18 + 1.2 = 19.2$ weeks. The runners were selected at random from the $8{,}000$ registered runners, so the conclusion applies to the mean training time of those $8{,}000$ runners.\n\nChoice A is incorrect. The margin of error describes the plausible values of the mean training time, not the training time of each runner. Individual runners could have trained for many more or many fewer weeks.\n\nChoice B is incorrect. The sample mean of $18$ weeks is only an estimate. The mean for all $8{,}000$ registered runners could be any value from $16.8$ to $19.2$ weeks.\n\nChoice C is incorrect. The sample was selected only from the runners registered for this marathon, so the results can't be generalized to all marathon runners in the country."
+    },
+    {
+      "id": "M-0350",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A glacier was divided into $500$ sections of equal area. In a random sample of $30$ of the sections, the mean decrease in ice thickness over one year was $2.6$ meters, with a margin of error of $0.4$ meters. Which conclusion is best supported by these results?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The decrease in ice thickness was greater than $2$ meters in every one of the $500$ sections."
+        },
+        {
+          "id": "B",
+          "text": "The mean decrease in ice thickness for all $500$ sections is likely between $2.6$ and $3.0$ meters."
+        },
+        {
+          "id": "C",
+          "text": "The mean decrease in ice thickness for all glaciers in the region is likely greater than $2$ meters."
+        },
+        {
+          "id": "D",
+          "text": "The mean decrease in ice thickness for all $500$ sections is likely greater than $2$ meters."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The plausible values for the mean decrease in ice thickness for all $500$ sections go from $2.6 - 0.4 = 2.2$ meters to $2.6 + 0.4 = 3.0$ meters. Every value in this range is greater than $2$ meters, so the mean decrease for all $500$ sections is likely greater than $2$ meters.\n\nChoice A is incorrect. The margin of error describes the mean decrease, not the decrease in each section. Some sections could have lost less than $2$ meters of ice even though the mean is likely greater than $2$ meters.\n\nChoice B is incorrect. This adds the margin of error to the sample mean but doesn't subtract it. The plausible values also include values below the sample mean, down to $2.2$ meters.\n\nChoice C is incorrect. The sections were selected only from this glacier, so the results can't be generalized to all glaciers in the region."
+    },
+    {
+      "id": "M-0351",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The dot plot shows the number of paint tubes bought last month by each of $20$ customers selected at random from an art supply store's $1{,}200$ customers last month. Based on the sample, what is the best estimate of the total number of paint tubes the $1{,}200$ customers bought last month?",
+      "assets": [
+        {
+          "id": "M-0351-SVG1",
+          "kind": "svg",
+          "title": "Paint Tubes Bought by 20 Customers",
+          "altText": "Dot plot of the number of paint tubes bought last month by each of 20 customers. The horizontal axis is labeled Number of paint tubes bought and runs from 0 to 5 in steps of 1. Each dot represents one customer. 0 tubes: 4 dots. 1 tube: 4 dots. 2 tubes: 5 dots. 3 tubes: 3 dots. 4 tubes: 2 dots. 5 tubes: 2 dots.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 420 230\" width=\"420\" height=\"230\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"420\" height=\"230\" fill=\"#FAFAFA\"/><text x=\"210\" y=\"36\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" font-style=\"italic\" fill=\"#6F747C\">Each dot represents one customer.</text><line x1=\"30\" y1=\"170\" x2=\"390\" y2=\"170\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"60\" y1=\"170\" x2=\"60\" y2=\"176\" stroke=\"#1B2264\" stroke-width=\"2\"/><text x=\"60\" y=\"192\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\">0</text><line x1=\"120\" y1=\"170\" x2=\"120\" y2=\"176\" stroke=\"#1B2264\" stroke-width=\"2\"/><text x=\"120\" y=\"192\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\">1</text><line x1=\"180\" y1=\"170\" x2=\"180\" y2=\"176\" stroke=\"#1B2264\" stroke-width=\"2\"/><text x=\"180\" y=\"192\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\">2</text><line x1=\"240\" y1=\"170\" x2=\"240\" y2=\"176\" stroke=\"#1B2264\" stroke-width=\"2\"/><text x=\"240\" y=\"192\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\">3</text><line x1=\"300\" y1=\"170\" x2=\"300\" y2=\"176\" stroke=\"#1B2264\" stroke-width=\"2\"/><text x=\"300\" y=\"192\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\">4</text><line x1=\"360\" y1=\"170\" x2=\"360\" y2=\"176\" stroke=\"#1B2264\" stroke-width=\"2\"/><text x=\"360\" y=\"192\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\">5</text><text x=\"210\" y=\"220\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\">Number of paint tubes bought</text><circle cx=\"60\" cy=\"158\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"60\" cy=\"144\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"60\" cy=\"130\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"60\" cy=\"116\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"120\" cy=\"158\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"120\" cy=\"144\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"120\" cy=\"130\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"120\" cy=\"116\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"180\" cy=\"158\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"180\" cy=\"144\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"180\" cy=\"130\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"180\" cy=\"116\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"180\" cy=\"102\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"240\" cy=\"158\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"240\" cy=\"144\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"240\" cy=\"130\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"300\" cy=\"158\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"300\" cy=\"144\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"360\" cy=\"158\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"360\" cy=\"144\" r=\"6\" fill=\"#324DC7\"/></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$960$"
+        },
+        {
+          "id": "B",
+          "text": "$2{,}400$"
+        },
+        {
+          "id": "C",
+          "text": "$2{,}460$"
+        },
+        {
+          "id": "D",
+          "text": "$3{,}075$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. From the dot plot, $4$ customers bought $0$ tubes, $4$ bought $1$, $5$ bought $2$, $3$ bought $3$, $2$ bought $4$, and $2$ bought $5$. Together they bought $4(0) + 4(1) + 5(2) + 3(3) + 2(4) + 2(5) = 41$ tubes, so the sample mean is $\\frac{41}{20} = 2.05$ tubes per customer. Because the sample was selected at random, $2.05$ is the best estimate of the mean for all $1{,}200$ customers, and the best estimate of the total is $2.05(1{,}200) = 2{,}460$ tubes.\n\nChoice A is incorrect. This is $\\frac{16}{20}(1{,}200)$, an estimate of the number of customers who bought at least one tube, not the number of tubes they bought.\n\nChoice B is incorrect. This uses $2$, the median (and the most common value) of the sample, in place of the mean, $2.05$.\n\nChoice D is incorrect. This leaves out the $4$ customers who bought $0$ tubes when finding the mean, using $\\frac{41}{16}$, and then applies that mean to all $1{,}200$ customers. Customers who bought no tubes are part of the population too, so they belong in the mean."
+    },
+    {
+      "id": "M-0352",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In a random sample of $160$ of a school's students, $120$ plan to vote in the student council election, and $45$ of those $120$ plan to vote for Rivera. Based on the sample, an estimated $405$ students at the school plan to vote for Rivera. How many students attend the school?",
+      "acceptedAnswers": {
+        "exactRational": "1440",
+        "acceptedDecimals": [
+          "1440"
+        ],
+        "displayAnswer": "1440"
+      },
+      "explanation": "The estimate of $405$ is a number of students out of the whole school, so it comes from the proportion of the whole sample who plan to vote for Rivera. That proportion is $\\frac{45}{160} = \\frac{9}{32}$, out of all $160$ students in the sample, not just the $120$ who plan to vote. If the school has $N$ students, then $\\frac{9}{32}N = 405$, so $N = 405 \\cdot \\frac{32}{9} = 45 \\cdot 32 = 1{,}440$. The school has $1{,}440$ students."
+    },
+    {
+      "id": "M-0353",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A garden center randomly assigned $150$ tomato seedlings to three fertilizers, $50$ per fertilizer. The table shows each fertilizer's sample mean height after six weeks and the margin of error for estimating the mean height of all such seedlings given that fertilizer. Which conclusion is supported by the data?",
+      "assets": [
+        {
+          "id": "M-0353-T1",
+          "kind": "table",
+          "title": "Seedling Heights by Fertilizer",
+          "altText": "Fertilizer P: sample mean height 30.5 centimeters, margin of error 2.0 centimeters. Fertilizer Q: sample mean height 34.0 centimeters, margin of error 1.2 centimeters. Fertilizer R: sample mean height 32.0 centimeters, margin of error 2.5 centimeters.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Tomato seedling heights after six weeks",
+            "headers": [
+              "Fertilizer",
+              "Sample mean height (cm)",
+              "Margin of error (cm)"
+            ],
+            "rows": [
+              [
+                "P",
+                "30.5",
+                "2.0"
+              ],
+              [
+                "Q",
+                "34.0",
+                "1.2"
+              ],
+              [
+                "R",
+                "32.0",
+                "2.5"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "The mean height with fertilizer Q is greater than the mean height with fertilizer P."
+        },
+        {
+          "id": "B",
+          "text": "The mean height with fertilizer Q is greater than the mean height with fertilizer R."
+        },
+        {
+          "id": "C",
+          "text": "The mean height with fertilizer R is greater than the mean height with fertilizer P."
+        },
+        {
+          "id": "D",
+          "text": "It is plausible that the mean heights with all three fertilizers are equal."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Each mean height plausibly lies within the margin of error of its sample mean. For fertilizer P, the plausible values run from $30.5 - 2.0 = 28.5$ to $30.5 + 2.0 = 32.5$ centimeters. For fertilizer Q, they run from $34.0 - 1.2 = 32.8$ to $34.0 + 1.2 = 35.2$ centimeters. For fertilizer R, they run from $32.0 - 2.5 = 29.5$ to $32.0 + 2.5 = 34.5$ centimeters. Because $32.8 > 32.5$, every plausible value for fertilizer Q is greater than every plausible value for fertilizer P. So the data support the conclusion that the mean height with fertilizer Q is greater than with fertilizer P.\n\nChoice B is incorrect. The ranges for Q ($32.8$ to $35.2$) and R ($29.5$ to $34.5$) overlap, so a mean of $33$ centimeters, for example, is plausible for both. This choice compares the difference in sample means, $34.0 - 32.0 = 2.0$, with Q's margin of error of $1.2$ only and ignores R's margin of error of $2.5$.\n\nChoice C is incorrect. This compares only the sample means, $32.0 > 30.5$. The ranges for R ($29.5$ to $34.5$) and P ($28.5$ to $32.5$) overlap, so the data don't show which of these mean heights is greater.\n\nChoice D is incorrect. The range for R overlaps the ranges for both P and Q, but the ranges for P and Q don't overlap each other. A common mean height would have to be at most $32.5$ to be plausible for P and at least $32.8$ to be plausible for Q, which is impossible."
+    },
+    {
+      "id": "M-0354",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The margin of error of an estimate from a random sample is approximately inversely proportional to the square root of the sample size. A random sample of size $n$ gives an estimate with a margin of error of $m$. Based on this relationship, what size of random sample from the same population would give an estimate of the same quantity with a margin of error of $\\frac{2}{3}m$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{4}{9}n$"
+        },
+        {
+          "id": "B",
+          "text": "$\\sqrt{\\frac{3}{2}}\\,n$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{3}{2}n$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{9}{4}n$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Because the margin of error is inversely proportional to the square root of the sample size, $m = \\frac{k}{\\sqrt{n}}$ for some constant $k$. If $s$ is the new sample size, then $\\frac{2}{3}m = \\frac{k}{\\sqrt{s}}$. Dividing this equation by $m = \\frac{k}{\\sqrt{n}}$ gives $\\frac{2}{3} = \\frac{\\sqrt{n}}{\\sqrt{s}}$, so $\\sqrt{s} = \\frac{3}{2}\\sqrt{n}$. Squaring both sides gives $s = \\frac{9}{4}n$. A smaller margin of error needs a larger sample, and because of the square root, the sample size has to grow by the square of $\\frac{3}{2}$.\n\nChoice A is incorrect. This squares $\\frac{2}{3}$ instead of its reciprocal, which makes the sample smaller. A smaller sample gives a larger margin of error, not a smaller one.\n\nChoice B is incorrect. This takes the square root of $\\frac{3}{2}$ instead of squaring it. The margin of error depends on the square root of the sample size, so to undo the square root, the ratio $\\frac{3}{2}$ has to be squared.\n\nChoice C is incorrect. This treats the margin of error as inversely proportional to the sample size itself rather than to its square root."
+    },
+    {
+      "id": "M-0355",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A cafeteria manager surveyed a random sample of $200$ of a school's $1{,}500$ students. Based on the sample percent who prefer a new vegetarian lunch and its margin of error, between $345$ and $465$ of the school's students plausibly prefer it. How many students in the sample prefer the new lunch?",
+      "acceptedAnswers": {
+        "exactRational": "54",
+        "acceptedDecimals": [
+          "54"
+        ],
+        "displayAnswer": "54"
+      },
+      "explanation": "The range of plausible values is centered at the estimate, so the estimate for the school is $\\frac{345 + 465}{2} = 405$ students. This estimate is the sample percent applied to all $1{,}500$ students, so the sample percent is $\\frac{405}{1{,}500} = 0.27$, or $27\\%$. (The margin of error is $\\frac{465 - 405}{1{,}500} = 0.04$, or $4$ percentage points.) In the sample of $200$ students, $0.27(200) = 54$ students prefer the new vegetarian lunch."
+    },
+    {
+      "id": "M-0356",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A woodworking shop has $300$ oak and $200$ maple cutting boards in stock. Random samples of $24$ oak boards and $6$ maple boards had mean masses of $1.9$ kilograms and $1.4$ kilograms, respectively. Based on these samples, what is the best estimate of the mean mass, in kilograms, of all $500$ boards?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$1.6$"
+        },
+        {
+          "id": "B",
+          "text": "$1.65$"
+        },
+        {
+          "id": "C",
+          "text": "$1.7$"
+        },
+        {
+          "id": "D",
+          "text": "$1.8$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Each sample mean estimates the mean mass of its kind of board: $1.9$ kilograms for the $300$ oak boards and $1.4$ kilograms for the $200$ maple boards. So the estimated total mass is $300(1.9) = 570$ kilograms for the oak boards and $200(1.4) = 280$ kilograms for the maple boards. The estimated mean mass of all $500$ boards is $\\frac{570 + 280}{500} = \\frac{850}{500} = 1.7$ kilograms.\n\nChoice A is incorrect. This swaps the counts, using $200$ for the oak boards and $300$ for the maple boards: $\\frac{200(1.9) + 300(1.4)}{500} = 1.6$.\n\nChoice B is incorrect. This is the average of the two sample means, $\\frac{1.9 + 1.4}{2} = 1.65$. It ignores that the shop has more oak boards than maple boards.\n\nChoice D is incorrect. This combines the two samples, $\\frac{24(1.9) + 6(1.4)}{30} = 1.8$, which weights each kind of board by its sample size. Oak boards make up $80\\%$ of the combined sample but only $60\\%$ of the boards in stock, so this overstates the mean."
+    },
+    {
+      "id": "M-0357",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In a reaction-time experiment, $80$ adults selected at random from a city had a mean reaction time of $252$ milliseconds. Using a margin of error of $m$ milliseconds, researchers concluded that a mean of $245$ milliseconds for all the city's adults is plausible, but a mean of $262$ milliseconds is not. Which of the following could be $m$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$5$"
+        },
+        {
+          "id": "B",
+          "text": "$8$"
+        },
+        {
+          "id": "C",
+          "text": "$12$"
+        },
+        {
+          "id": "D",
+          "text": "$16$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The plausible values for the mean reaction time of all adults in the city run from $252 - m$ to $252 + m$ milliseconds. For $245$ to be plausible, the range has to reach down to $245$, so $252 - m \\le 245$, which means $m \\ge 7$. For $262$ not to be plausible, the range has to stop below $262$, so $252 + m < 262$, which means $m < 10$. Of the choices, only $8$ is at least $7$ and less than $10$. With $m = 8$, the plausible values run from $244$ to $260$, which includes $245$ but not $262$.\n\nChoice A is incorrect. With $m = 5$, the plausible values run from $247$ to $257$. This range leaves out $262$, but it also leaves out $245$. This value comes from checking only the condition about $262$.\n\nChoice C is incorrect. With $m = 12$, the plausible values run from $240$ to $264$. This range includes $245$, but it also includes $262$. This value comes from checking only the condition about $245$.\n\nChoice D is incorrect. This treats $m$ as the width of the whole range, as if the plausible values ran from $252 - \\frac{m}{2}$ to $252 + \\frac{m}{2}$. The margin of error is the distance from the estimate to each end of the range, so $m = 16$ gives plausible values from $236$ to $268$, which includes $262$."
+    },
+    {
+      "id": "M-0358",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A community theater surveyed $120$ people selected at random from its mailing list of past ticket buyers, and $84$ said they would attend a summer musical. From this, the director estimated that $6{,}300$ of the town's $9{,}000$ adults would attend. Which statement about this estimate is most accurate?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The estimate is reasonable, because the people surveyed were selected at random."
+        },
+        {
+          "id": "B",
+          "text": "The estimate is likely too low, because people on the mailing list are more likely than other adults in the town to attend."
+        },
+        {
+          "id": "C",
+          "text": "The estimate would be reasonable if the director had surveyed $1{,}200$ people selected at random from the mailing list instead of $120$."
+        },
+        {
+          "id": "D",
+          "text": "The estimate is likely too high, because people on the mailing list are more likely than other adults in the town to attend."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. A sample supports an estimate about a population only if the sample was selected at random from that population. The estimate is about the town's $9{,}000$ adults, but the sample was selected only from the theater's mailing list of past ticket buyers. People who have bought tickets before are more likely than other adults in the town to attend a show, so the percent who would attend is likely higher in the sample, $\\frac{84}{120} = 70\\%$, than among all the town's adults. Applying $70\\%$ to all $9{,}000$ adults is therefore likely to give an estimate that is too high.\n\nChoice A is incorrect. The people were selected at random, but only from the mailing list. A random sample represents only the group it was drawn from, and the people on the mailing list don't represent all adults in the town.\n\nChoice B is incorrect. This gets the direction of the bias backward. Because people on the mailing list are more likely to attend, a sample drawn from them overstates attendance, so the estimate is likely too high, not too low.\n\nChoice C is incorrect. A larger sample from the same mailing list would make the estimate more precise for people on the mailing list, but it would still leave out adults who aren't on the list. A larger sample doesn't fix a sample that was drawn from the wrong group."
+    },
+    {
+      "id": "M-0359",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "Of a district's $1{,}500$ ninth graders, $400$ signed up for math tutoring. The district randomly selected $80$ of the $400$ and randomly assigned half to in-person tutoring and half to online tutoring. The in-person group's mean score gain was significantly greater than the online group's. Which conclusion is most appropriate?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "For ninth graders in the district who signed up for tutoring, in-person tutoring is likely to cause greater score gains than online tutoring."
+        },
+        {
+          "id": "B",
+          "text": "For all ninth graders in the district, in-person tutoring is likely to cause greater score gains than online tutoring."
+        },
+        {
+          "id": "C",
+          "text": "In-person tutoring is likely to cause greater score gains than online tutoring, but only for the $80$ students in the study."
+        },
+        {
+          "id": "D",
+          "text": "No conclusion about cause can be drawn, because the $80$ students weren't selected at random from all of the district's ninth graders."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Two features of the study matter. First, the $80$ students were randomly assigned to the two kinds of tutoring, so a significant difference in mean gains can be attributed to the kind of tutoring, and a cause-and-effect conclusion is appropriate. Second, the $80$ students were selected at random from the $400$ students who signed up, so the results can be generalized to those $400$ students but not beyond them. So the conclusion applies to ninth graders in the district who signed up for tutoring.\n\nChoice B is incorrect. The sample was drawn only from the $400$ students who signed up, not from all $1{,}500$ ninth graders. Students who chose to sign up might respond to tutoring differently from students who didn't, so the results can't be generalized to all ninth graders in the district.\n\nChoice C is incorrect. This is too narrow. Because the $80$ students were selected at random from the $400$ who signed up, the results can be generalized to all $400$, not just to the $80$ in the study.\n\nChoice D is incorrect. This confuses random selection with random assignment. Random assignment to the two kinds of tutoring is what allows a conclusion about cause; random selection only determines which population the conclusion applies to."
+    },
+    {
+      "id": "M-0360",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In a sleep study, $60$ of $250$ adults selected at random from a town's $5{,}000$ adults sleep less than $6$ hours a night. The estimated percent of the town's adults who do so has a margin of error of $4$ percentage points. What is the range of plausible values for the number of such adults in the town?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$50$ to $70$"
+        },
+        {
+          "id": "B",
+          "text": "$1{,}000$ to $1{,}400$"
+        },
+        {
+          "id": "C",
+          "text": "$1{,}152$ to $1{,}248$"
+        },
+        {
+          "id": "D",
+          "text": "$1{,}196$ to $1{,}204$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The sample percent is $\\frac{60}{250} = 0.24$, or $24\\%$. With a margin of error of $4$ percentage points, the plausible values for the percent of the town's adults who sleep less than $6$ hours a night run from $24\\% - 4\\% = 20\\%$ to $24\\% + 4\\% = 28\\%$. Applying these percents to the town's $5{,}000$ adults gives $0.20(5{,}000) = 1{,}000$ and $0.28(5{,}000) = 1{,}400$. So the plausible values for the number of these adults run from $1{,}000$ to $1{,}400$.\n\nChoice A is incorrect. This applies the percents from $20\\%$ to $28\\%$ to the $250$ adults in the sample instead of to the town's $5{,}000$ adults. The number in the sample isn't uncertain: it is exactly $60$.\n\nChoice C is incorrect. This takes $4\\%$ of the estimate $0.24(5{,}000) = 1{,}200$, which is $48$, and adds and subtracts it. A margin of error of $4$ percentage points is $4\\%$ of the whole town, or $0.04(5{,}000) = 200$ adults.\n\nChoice D is incorrect. This adds $4$ to and subtracts $4$ from the estimate of $1{,}200$, treating the margin of error as a number of adults instead of a number of percentage points."
+    }
+  ]
+}

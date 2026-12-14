@@ -1,0 +1,917 @@
+{
+  "skill": "Right triangles and trigonometry",
+  "section": "math",
+  "domain": "Geometry and Trigonometry",
+  "questions": [
+    {
+      "id": "M-0451",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "In the equation $\\sin(x^\\circ) = \\cos(32^\\circ)$, $x$ is a number between $0$ and $90$. What is the value of $x$?",
+      "acceptedAnswers": {
+        "exactRational": "58",
+        "acceptedDecimals": [
+          "58"
+        ],
+        "displayAnswer": "58"
+      },
+      "explanation": "For an acute angle, the sine of the angle equals the cosine of its complement: $\\sin(x^\\circ) = \\cos((90 - x)^\\circ)$. Since $\\sin(x^\\circ) = \\cos(32^\\circ)$, the angles $x^\\circ$ and $32^\\circ$ are complementary, so $x + 32 = 90$ and $x = 58$. You can picture this in a right triangle whose acute angles measure $58^\\circ$ and $32^\\circ$: the leg opposite the $58^\\circ$ angle is the leg adjacent to the $32^\\circ$ angle, so $\\sin(58^\\circ) = \\cos(32^\\circ)$."
+    },
+    {
+      "id": "M-0452",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A right triangle has a hypotenuse of length $13$ and a leg of length $5$. What is the length of the other leg?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$12$"
+        },
+        {
+          "id": "B",
+          "text": "$\\sqrt{194}$"
+        },
+        {
+          "id": "C",
+          "text": "$18$"
+        },
+        {
+          "id": "D",
+          "text": "$144$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. By the Pythagorean theorem, the squares of the two legs add up to the square of the hypotenuse. If the other leg has length $b$, then $5^2 + b^2 = 13^2$, so $25 + b^2 = 169$. Subtracting $25$ from both sides gives $b^2 = 144$, so $b = 12$.\n\nChoice B is incorrect. This is $\\sqrt{5^2 + 13^2}$, which treats $13$ as a leg instead of the hypotenuse. The hypotenuse is the longest side, so the missing leg has to be shorter than $13$.\n\nChoice C is incorrect. This is $5 + 13$, the sum of the two given lengths. The Pythagorean theorem works with the squares of the side lengths, not the lengths themselves.\n\nChoice D is incorrect. This is $b^2$, the square of the missing leg. The last step, taking the square root, was skipped."
+    },
+    {
+      "id": "M-0453",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In the figure, triangle $ABC$ is similar to triangle $DEF$, with vertices $A$, $B$ and $C$ corresponding to vertices $D$, $E$ and $F$, respectively. What is the value of $\\sin D$?",
+      "assets": [
+        {
+          "id": "M-0453-SVG1",
+          "kind": "svg",
+          "title": "Similar right triangles ABC and DEF",
+          "altText": "Two right triangles side by side. Triangle ABC, on the left, has its right angle at vertex C, in the lower left. Side CA is horizontal, from C right to A, and is labeled 8. Side CB is vertical, from C up to B, and is labeled 6. The hypotenuse AB is labeled 10. Triangle DEF, on the right, is a smaller copy with the same shape and orientation: its right angle is at vertex F, side FD is horizontal, from F right to D, and side FE is vertical, from F up to E. Triangle DEF has no length labels.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 400 210\" width=\"400\" height=\"210\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"400\" height=\"210\" fill=\"#FAFAFA\"/><polygon points=\"194,172 50,64 50,172\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"355.6,172 262,101.8 262,172\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polyline points=\"62,172 62,160 50,160\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><polyline points=\"274,172 274,160 262,160\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"209\" y=\"177.6\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\" dominant-baseline=\"middle\">A</text><text x=\"41.1\" y=\"50.7\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\" dominant-baseline=\"middle\">B</text><text x=\"37.2\" y=\"181.6\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\" dominant-baseline=\"middle\">C</text><text x=\"370.6\" y=\"177.6\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\" dominant-baseline=\"middle\">D</text><text x=\"253.1\" y=\"88.5\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\" dominant-baseline=\"middle\">E</text><text x=\"249.2\" y=\"181.6\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\" dominant-baseline=\"middle\">F</text><text x=\"122\" y=\"188\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#202124\" text-anchor=\"middle\" dominant-baseline=\"middle\">8</text><text x=\"34\" y=\"118\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#202124\" text-anchor=\"middle\" dominant-baseline=\"middle\">6</text><text x=\"131.6\" y=\"105.2\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#202124\" text-anchor=\"middle\" dominant-baseline=\"middle\">10</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{3}{5}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{3}{4}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{4}{5}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{4}{3}$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Corresponding angles of similar triangles have equal measures, so angle $D$ has the same measure as angle $A$, and $\\sin D = \\sin A$. In right triangle $ABC$, the side opposite angle $A$ is $BC = 6$ and the hypotenuse is $AB = 10$, so $\\sin A = \\frac{6}{10} = \\frac{3}{5}$. Therefore, $\\sin D = \\frac{3}{5}$. You don't need the side lengths of triangle $DEF$: they are all scaled by the same factor, so their ratios match the ratios in triangle $ABC$.\n\nChoice B is incorrect. This is $\\frac{BC}{AC} = \\frac{6}{8}$, the opposite leg over the adjacent leg, which is $\\tan D$.\n\nChoice C is incorrect. This is $\\frac{AC}{AB} = \\frac{8}{10}$, the adjacent leg over the hypotenuse, which is $\\cos D$.\n\nChoice D is incorrect. This is $\\frac{AC}{BC} = \\frac{8}{6}$, the adjacent leg over the opposite leg, which is $\\tan E$, not $\\sin D$."
+    },
+    {
+      "id": "M-0454",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Each leg of an isosceles right triangle has length $8$. What is the length of the hypotenuse of the triangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$4\\sqrt{2}$"
+        },
+        {
+          "id": "B",
+          "text": "$8\\sqrt{2}$"
+        },
+        {
+          "id": "C",
+          "text": "$8\\sqrt{3}$"
+        },
+        {
+          "id": "D",
+          "text": "$16$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. An isosceles right triangle is a $45^\\circ$-$45^\\circ$-$90^\\circ$ triangle, and its hypotenuse is $\\sqrt{2}$ times the length of a leg. So the hypotenuse is $8\\sqrt{2}$. You can check this with the Pythagorean theorem: $8^2 + 8^2 = 128$, and $\\sqrt{128} = \\sqrt{64 \\cdot 2} = 8\\sqrt{2}$.\n\nChoice A is incorrect. This is $\\frac{8}{\\sqrt{2}}$, which divides the leg by $\\sqrt{2}$ instead of multiplying. That would be the length of each leg if the hypotenuse were $8$.\n\nChoice C is incorrect. This uses the $\\sqrt{3}$ factor from a $30^\\circ$-$60^\\circ$-$90^\\circ$ triangle instead of the $\\sqrt{2}$ factor from a $45^\\circ$-$45^\\circ$-$90^\\circ$ triangle.\n\nChoice D is incorrect. This doubles the leg. In a $30^\\circ$-$60^\\circ$-$90^\\circ$ triangle the hypotenuse is twice the shortest side, but that rule doesn't apply to an isosceles right triangle."
+    },
+    {
+      "id": "M-0455",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In the figure, $PQ = PR = 17$, $QR = 16$, and segment $PS$ is perpendicular to side $QR$. What is the length of $PS$?",
+      "assets": [
+        {
+          "id": "M-0455-SVG1",
+          "kind": "svg",
+          "title": "Isosceles triangle PQR with altitude PS",
+          "altText": "Isosceles triangle PQR with vertex P at the top and base QR horizontal along the bottom, Q on the left and R on the right. Sides PQ and PR are each labeled 17. The base QR is labeled 16 by a dimension line beneath it. A dashed segment goes straight down from P to point S on QR, with a right-angle mark at S. Segment PS has no length label.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 440 320\" width=\"440\" height=\"320\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"440\" height=\"320\" fill=\"#FAFAFA\"/><polygon points=\"220,70 124,250 316,250\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"220\" y1=\"70\" x2=\"220\" y2=\"250\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-dasharray=\"6 4\"/><polyline points=\"232,250 232,238 220,238\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"220\" y=\"54\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\" dominant-baseline=\"middle\">P</text><text x=\"110\" y=\"256\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\" dominant-baseline=\"middle\">Q</text><text x=\"330\" y=\"256\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\" dominant-baseline=\"middle\">R</text><text x=\"220\" y=\"266\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\" dominant-baseline=\"middle\">S</text><text x=\"157.9\" y=\"152.5\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#202124\" text-anchor=\"middle\" dominant-baseline=\"middle\">17</text><text x=\"282.1\" y=\"152.5\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#202124\" text-anchor=\"middle\" dominant-baseline=\"middle\">17</text><line x1=\"124\" y1=\"292\" x2=\"204\" y2=\"292\" stroke=\"#1B2264\" stroke-width=\"1\"/><line x1=\"236\" y1=\"292\" x2=\"316\" y2=\"292\" stroke=\"#1B2264\" stroke-width=\"1\"/><line x1=\"124\" y1=\"285\" x2=\"124\" y2=\"299\" stroke=\"#1B2264\" stroke-width=\"1\"/><line x1=\"316\" y1=\"285\" x2=\"316\" y2=\"299\" stroke=\"#1B2264\" stroke-width=\"1\"/><text x=\"220\" y=\"292\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#202124\" text-anchor=\"middle\" dominant-baseline=\"middle\">16</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\sqrt{33}$"
+        },
+        {
+          "id": "B",
+          "text": "$9$"
+        },
+        {
+          "id": "C",
+          "text": "$15$"
+        },
+        {
+          "id": "D",
+          "text": "$\\sqrt{353}$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Triangle $PQR$ is isosceles with $PQ = PR$, so the segment from $P$ perpendicular to the base $\\overline{QR}$ cuts the base into two equal parts. That means $S$ is the midpoint of $\\overline{QR}$, and $QS = \\frac{16}{2} = 8$. Triangle $PSQ$ is a right triangle with hypotenuse $PQ = 17$ and leg $QS = 8$. By the Pythagorean theorem, $PS^2 + 8^2 = 17^2$, so $PS^2 = 289 - 64 = 225$ and $PS = 15$.\n\nChoice A is incorrect. This is $\\sqrt{17^2 - 16^2}$, which uses the whole base, $16$, as a leg instead of half of it.\n\nChoice B is incorrect. This is $17 - 8$, which subtracts the side lengths instead of their squares.\n\nChoice D is incorrect. This is $\\sqrt{17^2 + 8^2}$, which adds the squares as if $\\overline{PQ}$ were a leg instead of the hypotenuse."
+    },
+    {
+      "id": "M-0456",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "A city map is placed on a coordinate grid where each unit represents $1$ kilometer. One bike-share station is at $(-1, 2)$, and another is at $(2, 6)$. What is the straight-line distance, in kilometers, between the two stations?",
+      "acceptedAnswers": {
+        "exactRational": "5",
+        "acceptedDecimals": [
+          "5"
+        ],
+        "displayAnswer": "5"
+      },
+      "explanation": "The horizontal distance between the stations is $2 - (-1) = 3$ kilometers, and the vertical distance is $6 - 2 = 4$ kilometers. These are the legs of a right triangle whose hypotenuse is the straight segment joining the two stations. By the Pythagorean theorem, the distance is $\\sqrt{3^2 + 4^2} = \\sqrt{9 + 16} = \\sqrt{25} = 5$ kilometers."
+    },
+    {
+      "id": "M-0457",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In right triangle $ABC$ shown, angle $C$ is a right angle. What is the value of $\\tan A$?",
+      "assets": [
+        {
+          "id": "M-0457-SVG1",
+          "kind": "svg",
+          "title": "Right triangle ABC",
+          "altText": "Right triangle ABC with the right angle at vertex C, in the lower left. Side AC is vertical, from C up to A, and is labeled 8. Side CB is horizontal, from C right to B, and is labeled 15. The hypotenuse AB is labeled 17.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 360 230\" width=\"360\" height=\"230\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"360\" height=\"230\" fill=\"#FAFAFA\"/><polygon points=\"60,56 300,184 60,184\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polyline points=\"60,172 72,172 72,184\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"49.1\" y=\"44.3\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\" dominant-baseline=\"middle\">A</text><text x=\"315.5\" y=\"188.1\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\" dominant-baseline=\"middle\">B</text><text x=\"45.9\" y=\"191.5\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\" dominant-baseline=\"middle\">C</text><text x=\"44\" y=\"120\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#202124\" text-anchor=\"middle\" dominant-baseline=\"middle\">8</text><text x=\"180\" y=\"200\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#202124\" text-anchor=\"middle\" dominant-baseline=\"middle\">15</text><text x=\"187.5\" y=\"105.9\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#202124\" text-anchor=\"middle\" dominant-baseline=\"middle\">17</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{8}{17}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{8}{15}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{15}{17}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{15}{8}$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. In a right triangle, the tangent of an acute angle is the length of the leg opposite the angle divided by the length of the leg adjacent to the angle. The leg opposite angle $A$ is $BC = 15$, and the leg adjacent to angle $A$ is $AC = 8$. So $\\tan A = \\frac{15}{8}$.\n\nChoice A is incorrect. This is $\\frac{AC}{AB}$, the adjacent leg over the hypotenuse, which is $\\cos A$.\n\nChoice B is incorrect. This is $\\frac{AC}{BC}$, the adjacent leg over the opposite leg. That flips the tangent ratio and gives $\\tan B$ instead of $\\tan A$.\n\nChoice C is incorrect. This is $\\frac{BC}{AB}$, the opposite leg over the hypotenuse, which is $\\sin A$."
+    },
+    {
+      "id": "M-0458",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "In the figure, triangle $JKL$ has a right angle at $K$, the measure of angle $J$ is $60^\\circ$, and $JL = 18$. What is the length of side $JK$?",
+      "assets": [
+        {
+          "id": "M-0458-SVG1",
+          "kind": "svg",
+          "title": "Right triangle JKL",
+          "altText": "Right triangle JKL. The right angle is at vertex K, with side JK vertical on the left and side KL horizontal along the bottom. The angle at vertex J, at the top, is marked 60 degrees. The hypotenuse JL is labeled 18. Sides JK and KL have no length labels.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 380 240\" width=\"380\" height=\"240\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"380\" height=\"240\" fill=\"#FAFAFA\"/><polygon points=\"60,56 60,200 309.4,200\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polyline points=\"60,188 72,188 72,200\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><path d=\"M 60 84 A 28 28 0 0 0 84.2 70\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"83\" y=\"95.8\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#202124\" text-anchor=\"middle\" dominant-baseline=\"middle\">60°</text><text x=\"49.5\" y=\"43.9\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\" dominant-baseline=\"middle\">J</text><text x=\"46.1\" y=\"208\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\" dominant-baseline=\"middle\">K</text><text x=\"324.8\" y=\"204.4\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\" dominant-baseline=\"middle\">L</text><text x=\"192.7\" y=\"114.1\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#202124\" text-anchor=\"middle\" dominant-baseline=\"middle\">18</text></svg>"
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "9",
+        "acceptedDecimals": [
+          "9"
+        ],
+        "displayAnswer": "9"
+      },
+      "explanation": "The angles of a triangle add up to $180^\\circ$, so angle $L$ measures $180^\\circ - 90^\\circ - 60^\\circ = 30^\\circ$. That makes triangle $JKL$ a $30^\\circ$-$60^\\circ$-$90^\\circ$ triangle. In this kind of triangle, the side opposite the $30^\\circ$ angle is half as long as the hypotenuse. The hypotenuse is $JL = 18$, the side opposite the right angle, and side $JK$ is opposite the $30^\\circ$ angle at $L$. So $JK = \\frac{18}{2} = 9$."
+    },
+    {
+      "id": "M-0459",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "To reach a high window at a public library, a worker leans a straight ladder against a vertical wall. The top of the ladder touches the wall $24$ feet above the level ground, and the bottom of the ladder is $7$ feet from the base of the wall. What is the length of the ladder, in feet?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\sqrt{31}$"
+        },
+        {
+          "id": "B",
+          "text": "$17$"
+        },
+        {
+          "id": "C",
+          "text": "$\\sqrt{527}$"
+        },
+        {
+          "id": "D",
+          "text": "$25$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The wall, the ground and the ladder form a right triangle, with the right angle where the wall meets the level ground. The legs are $24$ feet and $7$ feet long, and the ladder is the hypotenuse. By the Pythagorean theorem, the length $L$ of the ladder satisfies $L^2 = 24^2 + 7^2 = 576 + 49 = 625$, so $L = 25$ feet.\n\nChoice A is incorrect. This is $\\sqrt{24 + 7}$, which adds the lengths without squaring them first.\n\nChoice B is incorrect. This is $24 - 7$, the difference of the two given lengths.\n\nChoice C is incorrect. This is $\\sqrt{24^2 - 7^2}$, which subtracts the squares instead of adding them, as if the ladder were a leg instead of the hypotenuse."
+    },
+    {
+      "id": "M-0460",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In right triangle $ABC$, angle $C$ is a right angle, $AB = 20$, and $\\cos A = \\frac{4}{5}$. What is the length of side $AC$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$4$"
+        },
+        {
+          "id": "B",
+          "text": "$12$"
+        },
+        {
+          "id": "C",
+          "text": "$16$"
+        },
+        {
+          "id": "D",
+          "text": "$25$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. In a right triangle, the cosine of an acute angle is the length of the adjacent leg divided by the length of the hypotenuse. Angle $C$ is the right angle, so the hypotenuse is $AB = 20$, and the leg adjacent to angle $A$ is $AC$. So $\\frac{AC}{20} = \\frac{4}{5}$. Multiplying both sides by $20$ gives $AC = \\frac{4}{5} \\cdot 20 = 16$.\n\nChoice A is incorrect. This uses the numerator of $\\frac{4}{5}$ as the side length. The ratio $\\frac{4}{5}$ compares $AC$ with $AB$, and $AB$ is $20$, not $5$, so $AC$ isn't $4$.\n\nChoice B is incorrect. This is the length of $BC$. It comes from mixing up the two legs: treating $BC$ as the leg adjacent to angle $A$ gives $BC = 16$, and then $AC = \\sqrt{20^2 - 16^2} = 12$.\n\nChoice D is incorrect. This comes from setting up the ratio upside down, $\\frac{20}{AC} = \\frac{4}{5}$, which divides $20$ by $\\frac{4}{5}$ instead of multiplying. A leg can't be longer than the hypotenuse."
+    },
+    {
+      "id": "M-0461",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In right triangle $JKL$, the measure of angle $K$ is $90^\\circ$ and the measure of angle $J$ is $30^\\circ$. If $JK = 12$, what is the length of $\\overline{JL}$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$4\\sqrt{3}$"
+        },
+        {
+          "id": "B",
+          "text": "$8\\sqrt{3}$"
+        },
+        {
+          "id": "C",
+          "text": "$12\\sqrt{3}$"
+        },
+        {
+          "id": "D",
+          "text": "$24$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Angle $L$ measures $180^\\circ - 90^\\circ - 30^\\circ = 60^\\circ$, so triangle $JKL$ is a $30^\\circ$-$60^\\circ$-$90^\\circ$ triangle. Its side lengths are in the ratio $1 : \\sqrt{3} : 2$, where the shorter leg is opposite the $30^\\circ$ angle, the longer leg is opposite the $60^\\circ$ angle, and the hypotenuse is opposite the right angle. Side $\\overline{JK}$ is opposite angle $L$, the $60^\\circ$ angle, so $JK = 12$ is the longer leg. The shorter leg is $KL = \\frac{12}{\\sqrt{3}} = 4\\sqrt{3}$. The hypotenuse $\\overline{JL}$ is twice the shorter leg, so $JL = 2(4\\sqrt{3}) = 8\\sqrt{3}$.\n\nChoice A is incorrect. This is $KL$, the shorter leg, not the hypotenuse.\n\nChoice C is incorrect. This results from multiplying $JK$ by $\\sqrt{3}$, which would give the longer leg if $\\overline{JK}$ were the shorter leg. But $\\overline{JK}$ is already the longer leg, and $\\overline{JL}$ is the hypotenuse.\n\nChoice D is incorrect. This results from treating $JK = 12$ as the shorter leg and doubling it. But $\\overline{JK}$ is opposite the $60^\\circ$ angle, so it is the longer leg."
+    },
+    {
+      "id": "M-0462",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "If $\\sin((2x + 15)^\\circ) = \\cos((3x - 5)^\\circ)$, where $2x + 15$ and $3x - 5$ are both between $0$ and $90$, what is the value of $x$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$14$"
+        },
+        {
+          "id": "B",
+          "text": "$16$"
+        },
+        {
+          "id": "C",
+          "text": "$20$"
+        },
+        {
+          "id": "D",
+          "text": "$34$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. For any acute angle, $\\sin a^\\circ = \\cos(90 - a)^\\circ$: the sine of an angle equals the cosine of its complement. So when both angles are acute, $\\sin a^\\circ = \\cos b^\\circ$ means $a + b = 90$. Here, $(2x + 15) + (3x - 5) = 90$, so $5x + 10 = 90$, $5x = 80$ and $x = 16$. Check: the angles are $2(16) + 15 = 47^\\circ$ and $3(16) - 5 = 43^\\circ$, and $47 + 43 = 90$.\n\nChoice A is incorrect. This results from writing the complement of $(3x - 5)^\\circ$ as $90 - 3x - 5$ instead of $90 - (3x - 5) = 95 - 3x$. Then $2x + 15 = 85 - 3x$ gives $x = 14$.\n\nChoice C is incorrect. This results from setting the two angle measures equal, $2x + 15 = 3x - 5$. Then both angles would be $55^\\circ$, and $\\sin 55^\\circ$ does not equal $\\cos 55^\\circ$.\n\nChoice D is incorrect. This results from setting the sum of the angle measures equal to $180$ instead of $90$."
+    },
+    {
+      "id": "M-0463",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "In the $xy$-plane, the distance between the points $(-2, k)$ and $(6, 1)$ is $10$. If $k > 1$, what is the value of $k$?",
+      "acceptedAnswers": {
+        "exactRational": "7",
+        "acceptedDecimals": [
+          "7"
+        ],
+        "displayAnswer": "7"
+      },
+      "explanation": "The horizontal and vertical distances between the two points are the legs of a right triangle, and the distance between the points is its hypotenuse. The horizontal distance is $6 - (-2) = 8$, and the vertical distance is the difference of $k$ and $1$. By the Pythagorean theorem, $8^2 + (k - 1)^2 = 10^2$, so $(k - 1)^2 = 100 - 64 = 36$. Then $k - 1 = 6$ or $k - 1 = -6$, which gives $k = 7$ or $k = -5$. Since $k > 1$, the value of $k$ is $7$."
+    },
+    {
+      "id": "M-0464",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In the figure, point $D$ lies on $\\overline{BC}$, and $\\overline{AD}$ is perpendicular to $\\overline{BC}$. If $AB = 13$, $AC = 15$, and $AD = 12$, what is the length of $\\overline{BC}$?",
+      "assets": [
+        {
+          "id": "M-0464-SVG1",
+          "kind": "svg",
+          "title": "Triangle ABC with altitude AD",
+          "altText": "Triangle ABC with base BC along the bottom. Point D lies on BC between B and C, closer to B. Segment AD is drawn straight up from D to vertex A and is marked perpendicular to BC with a right-angle mark at D. Side AB is labeled 13, side AC is labeled 15, and segment AD is labeled 12. The lengths BD, DC and BC are not labeled.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 400 310\" width=\"400\" height=\"310\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"400\" height=\"310\" fill=\"#FAFAFA\"/><polygon points=\"160,30 60,270 340,270\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"160\" y1=\"30\" x2=\"160\" y2=\"270\" stroke=\"#1B2264\" stroke-width=\"2\"/><polyline points=\"172,270 172,258 160,258\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"160\" y=\"19\" font-family=\"Roboto, sans-serif\" font-size=\"15\" font-style=\"italic\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"46.5\" y=\"283.5\" font-family=\"Roboto, sans-serif\" font-size=\"15\" font-style=\"italic\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"354.2\" y=\"282.4\" font-family=\"Roboto, sans-serif\" font-size=\"15\" font-style=\"italic\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"160\" y=\"292\" font-family=\"Roboto, sans-serif\" font-size=\"15\" font-style=\"italic\" fill=\"#1B2264\" text-anchor=\"middle\">D</text><text x=\"95.2\" y=\"148.8\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#202124\" text-anchor=\"middle\">13</text><text x=\"262.8\" y=\"145.4\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#202124\" text-anchor=\"middle\">15</text><text x=\"152\" y=\"155\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#202124\" text-anchor=\"end\">12</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$4$"
+        },
+        {
+          "id": "B",
+          "text": "$5$"
+        },
+        {
+          "id": "C",
+          "text": "$9$"
+        },
+        {
+          "id": "D",
+          "text": "$14$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Segment $\\overline{AD}$ splits triangle $ABC$ into two right triangles, $ABD$ and $ACD$, each with its right angle at $D$. In triangle $ABD$, the Pythagorean theorem gives $BD^2 + 12^2 = 13^2$, so $BD^2 = 169 - 144 = 25$ and $BD = 5$. In triangle $ACD$, $DC^2 + 12^2 = 15^2$, so $DC^2 = 225 - 144 = 81$ and $DC = 9$. Since $D$ lies on $\\overline{BC}$, $BC = BD + DC = 5 + 9 = 14$.\n\nChoice A is incorrect. This results from subtracting side lengths instead of their squares: $13 - 12 = 1$ and $15 - 12 = 3$, and $1 + 3 = 4$.\n\nChoice B is incorrect. This is $BD$, only the part of $\\overline{BC}$ that belongs to triangle $ABD$.\n\nChoice C is incorrect. This is $DC$, only the part of $\\overline{BC}$ that belongs to triangle $ACD$."
+    },
+    {
+      "id": "M-0465",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "At an independent bookstore, a ladder that is $6.5$ feet long leans against a vertical bookshelf on a level floor. The top of the ladder touches the bookshelf $6$ feet above the floor. What is the cosine of the angle the ladder makes with the floor?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{5}{13}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{5}{12}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{12}{13}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{12}{5}$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The ladder, the bookshelf and the floor form a right triangle with the right angle where the bookshelf meets the floor. The ladder is the hypotenuse, $6.5$ feet, and the height on the bookshelf, $6$ feet, is one leg. The other leg is the distance along the floor from the bookshelf to the bottom of the ladder: $\\sqrt{6.5^2 - 6^2} = \\sqrt{42.25 - 36} = \\sqrt{6.25} = 2.5$ feet. For the angle the ladder makes with the floor, the adjacent side is this $2.5$-foot leg, so the cosine of the angle is $\\frac{2.5}{6.5} = \\frac{5}{13}$.\n\nChoice B is incorrect. This is $\\frac{2.5}{6}$, the tangent of the angle the ladder makes with the bookshelf, not the cosine of the angle it makes with the floor.\n\nChoice C is incorrect. This is $\\frac{6}{6.5}$, the sine of the angle with the floor. It uses the opposite side instead of the adjacent side.\n\nChoice D is incorrect. This is $\\frac{6}{2.5}$, the tangent of the angle with the floor: opposite side over adjacent side, not adjacent side over hypotenuse."
+    },
+    {
+      "id": "M-0466",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In the figure, points $D$ and $E$ lie on $\\overline{AC}$ and $\\overline{AB}$, respectively, $\\overline{DE}$ is parallel to $\\overline{BC}$, and angle $C$ is a right angle. If $AD = 8$, $DE = 6$, and $AB = 25$, what is the length of $\\overline{BC}$?",
+      "assets": [
+        {
+          "id": "M-0466-SVG1",
+          "kind": "svg",
+          "title": "Right triangle ABC with segment DE parallel to BC",
+          "altText": "Right triangle ABC with the right angle at C, marked with a right-angle mark. C is at the lower left, A is at the lower right, and B is directly above C. Point D lies on side AC and point E lies on side AB. Segment DE is vertical, parallel to BC, with a right-angle mark at D. Segment AD is labeled 8 and segment DE is labeled 6. No other lengths are labeled.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 400 290\" width=\"400\" height=\"290\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"400\" height=\"290\" fill=\"#FAFAFA\"/><polygon points=\"340,250 60,40 60,250\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"228\" y1=\"250\" x2=\"228\" y2=\"166\" stroke=\"#1B2264\" stroke-width=\"2\"/><polyline points=\"72,250 72,238 60,238\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><polyline points=\"238,250 238,240 228,240\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"355\" y=\"260.6\" font-family=\"Roboto, sans-serif\" font-size=\"15\" font-style=\"italic\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"51.1\" y=\"31.7\" font-family=\"Roboto, sans-serif\" font-size=\"15\" font-style=\"italic\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"47.2\" y=\"264.6\" font-family=\"Roboto, sans-serif\" font-size=\"15\" font-style=\"italic\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"228\" y=\"272\" font-family=\"Roboto, sans-serif\" font-size=\"15\" font-style=\"italic\" fill=\"#1B2264\" text-anchor=\"middle\">D</text><text x=\"232\" y=\"156\" font-family=\"Roboto, sans-serif\" font-size=\"15\" font-style=\"italic\" fill=\"#1B2264\" text-anchor=\"start\">E</text><text x=\"284\" y=\"272\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#202124\" text-anchor=\"middle\">8</text><text x=\"221\" y=\"213\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#202124\" text-anchor=\"end\">6</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$15$"
+        },
+        {
+          "id": "B",
+          "text": "$18.75$"
+        },
+        {
+          "id": "C",
+          "text": "$20$"
+        },
+        {
+          "id": "D",
+          "text": "$21$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Because $\\overline{DE}$ is parallel to $\\overline{BC}$ and $\\overline{BC}$ is perpendicular to $\\overline{AC}$, $\\overline{DE}$ is also perpendicular to $\\overline{AC}$. So triangle $ADE$ is a right triangle with its right angle at $D$, and its hypotenuse is $AE = \\sqrt{8^2 + 6^2} = \\sqrt{100} = 10$. That gives $\\sin A = \\frac{DE}{AE} = \\frac{6}{10} = \\frac{3}{5}$. Triangles $ADE$ and $ACB$ share angle $A$ and both have a right angle, so they are similar, and $\\sin A$ has the same value in both. In triangle $ACB$, $\\sin A = \\frac{BC}{AB}$, so $\\frac{BC}{25} = \\frac{3}{5}$ and $BC = 15$.\n\nChoice B is incorrect. This results from using $\\frac{DE}{AD} = \\frac{6}{8}$, which is $\\tan A$, as if it were $\\frac{BC}{AB}$: $25 \\cdot \\frac{6}{8} = 18.75$. The ratio $\\frac{BC}{AB}$ is opposite over hypotenuse, which is $\\sin A$.\n\nChoice C is incorrect. This is $AC = 25 \\cdot \\frac{8}{10}$, the side adjacent to angle $A$, found by using $\\cos A$ instead of $\\sin A$.\n\nChoice D is incorrect. This results from assuming each side grows by the same amount: $AB$ is $25 - 10 = 15$ more than $AE$, so $15$ is added to $DE = 6$ to get $21$. Similar triangles grow by the same factor, not by the same amount."
+    },
+    {
+      "id": "M-0467",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In the figure, $AB = AC = 17$ and $BC = 16$. What is the area of triangle $ABC$?",
+      "assets": [
+        {
+          "id": "M-0467-SVG1",
+          "kind": "svg",
+          "title": "Isosceles triangle ABC",
+          "altText": "Triangle ABC with base BC along the bottom and vertex A above the middle of BC. Side AB is labeled 17, side AC is labeled 17, and base BC is labeled 16. No altitude is drawn.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 400 290\" width=\"400\" height=\"290\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"400\" height=\"290\" fill=\"#FAFAFA\"/><polygon points=\"200,40 88,250 312,250\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"200\" y=\"29\" font-family=\"Roboto, sans-serif\" font-size=\"15\" font-style=\"italic\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"74.4\" y=\"263.5\" font-family=\"Roboto, sans-serif\" font-size=\"15\" font-style=\"italic\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"325.6\" y=\"263.5\" font-family=\"Roboto, sans-serif\" font-size=\"15\" font-style=\"italic\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"129.9\" y=\"142.5\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#202124\" text-anchor=\"middle\">17</text><text x=\"270.1\" y=\"142.5\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#202124\" text-anchor=\"middle\">17</text><text x=\"200\" y=\"273\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#202124\" text-anchor=\"middle\">16</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$60$"
+        },
+        {
+          "id": "B",
+          "text": "$72$"
+        },
+        {
+          "id": "C",
+          "text": "$120$"
+        },
+        {
+          "id": "D",
+          "text": "$240$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Because $AB = AC$, the altitude from $A$ to $\\overline{BC}$ meets $\\overline{BC}$ at its midpoint. Call that point $M$. The altitude splits triangle $ABC$ into two congruent right triangles. In right triangle $ABM$, $BM = \\frac{16}{2} = 8$ and the hypotenuse is $AB = 17$, so the altitude is $AM = \\sqrt{17^2 - 8^2} = \\sqrt{289 - 64} = \\sqrt{225} = 15$. The area of triangle $ABC$ is $\\frac{1}{2} \\cdot 16 \\cdot 15 = 120$.\n\nChoice A is incorrect. This is $\\frac{1}{2} \\cdot 8 \\cdot 15$, the area of only one of the two right triangles formed by the altitude.\n\nChoice B is incorrect. This results from subtracting side lengths instead of their squares to get a height of $17 - 8 = 9$, and then $\\frac{1}{2} \\cdot 16 \\cdot 9 = 72$.\n\nChoice D is incorrect. This is $16 \\cdot 15$, the base times the height without the factor of $\\frac{1}{2}$."
+    },
+    {
+      "id": "M-0468",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In the figure, triangle $PQR$ has a right angle at $Q$, and $PR = 39$. If $\\tan P = \\frac{5}{12}$, what is the length of $\\overline{PQ}$?",
+      "assets": [
+        {
+          "id": "M-0468-SVG1",
+          "kind": "svg",
+          "title": "Right triangle PQR",
+          "altText": "Right triangle PQR. Vertex Q is at the lower left, with a right-angle mark. Vertex P is at the lower right, and leg QP runs along the bottom. Vertex R is directly above Q, and leg QR is vertical. The hypotenuse PR is labeled 39. No other lengths are labeled.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 400 220\" width=\"400\" height=\"220\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"400\" height=\"220\" fill=\"#FAFAFA\"/><polygon points=\"344,175 56,175 56,55\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polyline points=\"68,175 68,163 56,163\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"359.7\" y=\"183.3\" font-family=\"Roboto, sans-serif\" font-size=\"15\" font-style=\"italic\" fill=\"#1B2264\" text-anchor=\"middle\">P</text><text x=\"41.2\" y=\"186.2\" font-family=\"Roboto, sans-serif\" font-size=\"15\" font-style=\"italic\" fill=\"#1B2264\" text-anchor=\"middle\">Q</text><text x=\"43.7\" y=\"49.8\" font-family=\"Roboto, sans-serif\" font-size=\"15\" font-style=\"italic\" fill=\"#1B2264\" text-anchor=\"middle\">R</text><text x=\"206.2\" y=\"105.2\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#202124\" text-anchor=\"middle\">39</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$12$"
+        },
+        {
+          "id": "B",
+          "text": "$15$"
+        },
+        {
+          "id": "C",
+          "text": "$36$"
+        },
+        {
+          "id": "D",
+          "text": "$93.6$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. In right triangle $PQR$, $\\tan P = \\frac{QR}{PQ}$: the side opposite angle $P$ divided by the side adjacent to angle $P$. Since $\\tan P = \\frac{5}{12}$, you can write $QR = 5k$ and $PQ = 12k$ for some positive number $k$. By the Pythagorean theorem, the hypotenuse is $\\sqrt{(5k)^2 + (12k)^2} = \\sqrt{169k^2} = 13k$. Since $PR = 39$, $13k = 39$ and $k = 3$. So $PQ = 12(3) = 36$.\n\nChoice A is incorrect. This is the $12$ from the ratio $\\frac{5}{12}$. A trigonometric ratio gives only the relative sizes of the sides, not their actual lengths.\n\nChoice B is incorrect. This is $QR = 5(3) = 15$, the side opposite angle $P$, not the side adjacent to it.\n\nChoice D is incorrect. This results from treating $39$ as the side opposite angle $P$ and solving $\\frac{39}{PQ} = \\frac{5}{12}$. But $39$ is the hypotenuse, and a leg can't be longer than the hypotenuse."
+    },
+    {
+      "id": "M-0469",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A community garden is a rectangle $48$ feet long and $20$ feet wide. A straight path runs from one corner of the garden to the opposite corner. How many feet shorter is the path than a walk along two adjacent sides of the garden between the same two corners?",
+      "acceptedAnswers": {
+        "exactRational": "16",
+        "acceptedDecimals": [
+          "16"
+        ],
+        "displayAnswer": "16"
+      },
+      "explanation": "The path is a diagonal of the rectangle, so it is the hypotenuse of a right triangle whose legs are two adjacent sides of the garden, $48$ feet and $20$ feet. By the Pythagorean theorem, the path is $\\sqrt{48^2 + 20^2} = \\sqrt{2304 + 400} = \\sqrt{2704} = 52$ feet long. A walk along two adjacent sides is $48 + 20 = 68$ feet. So the path is $68 - 52 = 16$ feet shorter."
+    },
+    {
+      "id": "M-0470",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "In right triangle $ABC$, angle $C$ is the right angle, $AB = 25$, and $BC = 7$. What is the value of $\\tan A$?",
+      "acceptedAnswers": {
+        "exactRational": "7/24",
+        "acceptedDecimals": [
+          ".2916",
+          ".2917",
+          "0.291",
+          "0.292"
+        ],
+        "displayAnswer": "7/24 (or .2916, .2917, 0.291, 0.292)"
+      },
+      "explanation": "Because angle $C$ is the right angle, $\\overline{AB}$ is the hypotenuse. By the Pythagorean theorem, $AC^2 + BC^2 = AB^2$, so $AC^2 = 25^2 - 7^2 = 625 - 49 = 576$ and $AC = 24$. The tangent of angle $A$ is the length of the side opposite angle $A$ divided by the length of the side adjacent to angle $A$: $\\tan A = \\frac{BC}{AC} = \\frac{7}{24}$. Its decimal form is $0.2916...$, so $.2916$, $.2917$, $0.291$ and $0.292$ are also accepted."
+    },
+    {
+      "id": "M-0471",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the figure, angle $ACB$ is a right angle, $\\overline{CD}$ is perpendicular to $\\overline{AB}$, $AD = 9$, and $DB = 16$. What is the value of $\\cos A$?",
+      "assets": [
+        {
+          "id": "M-0471-SVG1",
+          "kind": "svg",
+          "title": "Right triangle ABC with altitude CD",
+          "altText": "Triangle ABC with hypotenuse AB along the bottom, A at the left end and B at the right end, and the right angle at vertex C above AB. Segment CD goes straight down from C to point D on AB and is marked perpendicular to AB. Segment AD is labeled 9 and segment DB is labeled 16. Angle ACB is marked as a right angle.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 420 240\" width=\"420\" height=\"240\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"420\" height=\"240\" fill=\"#FAFAFA\"/><polygon points=\"35,200 385,200 161,32\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"161\" y1=\"32\" x2=\"161\" y2=\"200\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><polyline points=\"151,200 151,190 161,190\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.2\"/><polyline points=\"155,40 163,46 169,38\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.2\"/><text x=\"98\" y=\"220\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">9</text><text x=\"273\" y=\"220\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">16</text><text x=\"23\" y=\"205\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"397\" y=\"205\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"161\" y=\"22\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"161\" y=\"220\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">D</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{3}{5}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{3}{4}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{4}{5}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{4}{3}$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Right triangles $ADC$ and $ACB$ share angle $A$, so they are similar, and $\\cos A$ is the same in both:\n\n$\\cos A = \\frac{AD}{AC} = \\frac{AC}{AB}$\n\nHere $AB = 9 + 16 = 25$, so $\\frac{9}{AC} = \\frac{AC}{25}$, which gives $AC^2 = 225$ and $AC = 15$. Then $\\cos A = \\frac{AD}{AC} = \\frac{9}{15} = \\frac{3}{5}$.\n\n(Another way: triangles $ADC$ and $CDB$ are also similar, so $\\frac{AD}{CD} = \\frac{CD}{DB}$, which gives $CD^2 = 9 \\cdot 16 = 144$ and $CD = 12$. By the Pythagorean theorem, $AC = \\sqrt{9^2 + 12^2} = 15$.)\n\nChoice B is incorrect. This is $\\frac{AD}{CD} = \\frac{9}{12}$, the adjacent leg divided by the opposite leg. That ratio is the reciprocal of $\\tan A$, not $\\cos A$.\n\nChoice C is incorrect. This is $\\sin A = \\frac{CD}{AC} = \\frac{12}{15}$, which uses the side opposite angle $A$ instead of the side adjacent to it.\n\nChoice D is incorrect. This is $\\tan A = \\frac{CD}{AD} = \\frac{12}{9}$, the opposite leg divided by the adjacent leg."
+    },
+    {
+      "id": "M-0472",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In right triangle $PQR$, angle $Q$ is a right angle, and $\\sin P = k$, where $0 < k < 1$. Which expression is equal to $\\tan R$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{\\sqrt{1 - k^2}}{k}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{k}{\\sqrt{1 - k^2}}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\sqrt{1 - k^2}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{1 - k^2}{k}$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Because only ratios matter, let the hypotenuse be $PR = 1$. Then $\\sin P = \\frac{QR}{PR} = k$ gives $QR = k$. By the Pythagorean theorem, $PQ^2 + k^2 = 1^2$, so $PQ = \\sqrt{1 - k^2}$.\n\nFor angle $R$, the opposite leg is $PQ$ and the adjacent leg is $QR$. So $\\tan R = \\frac{PQ}{QR} = \\frac{\\sqrt{1 - k^2}}{k}$.\n\nChoice B is incorrect. This is $\\frac{QR}{PQ}$, which is $\\tan P$. It uses the legs as seen from angle $P$ instead of angle $R$.\n\nChoice C is incorrect. This is $\\frac{PQ}{PR}$, which is $\\sin R$ (and also $\\cos P$), not $\\tan R$. Tangent divides by the adjacent leg, not the hypotenuse.\n\nChoice D is incorrect. This uses $1 - k^2$ as the length of $PQ$, leaving out the square root in the Pythagorean theorem."
+    },
+    {
+      "id": "M-0473",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In right triangle $ABC$, angle $B$ is a right angle, $\\tan A = \\frac{5}{12}$, and $AC - AB = 4$. What is the length of $\\overline{AC}$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$6.5$"
+        },
+        {
+          "id": "B",
+          "text": "$20$"
+        },
+        {
+          "id": "C",
+          "text": "$48$"
+        },
+        {
+          "id": "D",
+          "text": "$52$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Since $\\tan A = \\frac{BC}{AB} = \\frac{5}{12}$, the legs are $BC = 5t$ and $AB = 12t$ for some positive number $t$. By the Pythagorean theorem, $AC = \\sqrt{(5t)^2 + (12t)^2} = \\sqrt{169t^2} = 13t$.\n\nThen $AC - AB = 13t - 12t = t$, so $t = 4$. The length of $\\overline{AC}$ is $13(4) = 52$.\n\nChoice A is incorrect. This comes from switching the legs, taking $AB = 5t$ and $BC = 12t$. Then $13t - 5t = 8t = 4$ gives $t = \\frac{1}{2}$ and $AC = 6.5$. The leg next to angle $A$ is $AB$, so $AB$ goes in the denominator of $\\tan A$.\n\nChoice B is incorrect. This is the length of $\\overline{BC}$, $5(4)$, not $\\overline{AC}$.\n\nChoice C is incorrect. This is the length of $\\overline{AB}$, $12(4)$, not $\\overline{AC}$."
+    },
+    {
+      "id": "M-0474",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "On a hiking map's coordinate grid, each unit is $1$ kilometer, and a river runs along the $x$-axis. Campsites are at $(0, 6)$ and $(14, 8)$. A shelter will be built on the riverbank at the point on the $x$-axis equally far from both campsites. How far, in kilometers, will the shelter be from each campsite?",
+      "acceptedAnswers": {
+        "exactRational": "10",
+        "acceptedDecimals": [
+          "10"
+        ],
+        "displayAnswer": "10"
+      },
+      "explanation": "The shelter is on the $x$-axis, so call it $(x, 0)$. Each straight-line distance is the hypotenuse of a right triangle whose legs are the horizontal and vertical differences in the coordinates. Setting the squared distances equal:\n\n$(x - 0)^2 + (0 - 6)^2 = (x - 14)^2 + (0 - 8)^2$\n\n$x^2 + 36 = x^2 - 28x + 196 + 64$\n\n$28x = 224$, so $x = 8$.\n\nThe shelter is at $(8, 0)$. Its distance from $(0, 6)$ is $\\sqrt{8^2 + 6^2} = \\sqrt{100} = 10$, and its distance from $(14, 8)$ is $\\sqrt{6^2 + 8^2} = 10$ as well. The shelter will be $10$ kilometers from each campsite. (The value $8$ is the shelter's $x$-coordinate, not the distance.)"
+    },
+    {
+      "id": "M-0475",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "From point $P$ on level ground, the angle of elevation to the hub of a wind turbine is $30^\\circ$. A technician walks $100$ meters from $P$ straight toward the turbine's base to point $Q$, where the angle of elevation to the hub is $60^\\circ$. How high above the ground, in meters, is the hub?",
+      "assets": [
+        {
+          "id": "M-0475-SVG1",
+          "kind": "svg",
+          "title": "Angles of elevation to a wind turbine hub",
+          "altText": "A wind turbine stands on level ground at the right, with its hub at the top of the tower and a right angle marked where the tower meets the ground. Points P and Q are on the ground to the left of the turbine, with Q between P and the turbine. The distance from P to Q is labeled 100 m. Dashed lines of sight go from P and from Q up to the hub. The angle between the ground and the line of sight at P is marked 30 degrees, and the angle between the ground and the line of sight at Q is marked 60 degrees.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 420 260\" width=\"420\" height=\"260\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"420\" height=\"260\" fill=\"#FAFAFA\"/><line x1=\"20\" y1=\"220\" x2=\"400\" y2=\"220\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"350\" y1=\"220\" x2=\"350\" y2=\"46.8\" stroke=\"#1B2264\" stroke-width=\"4\"/><line x1=\"350\" y1=\"46.8\" x2=\"350\" y2=\"12.8\" stroke=\"#1B2264\" stroke-width=\"3\"/><line x1=\"350\" y1=\"46.8\" x2=\"320.6\" y2=\"63.8\" stroke=\"#1B2264\" stroke-width=\"3\"/><line x1=\"350\" y1=\"46.8\" x2=\"379.4\" y2=\"63.8\" stroke=\"#1B2264\" stroke-width=\"3\"/><circle cx=\"350\" cy=\"46.8\" r=\"5\" fill=\"#324DC7\" stroke=\"#1B2264\" stroke-width=\"1\"/><line x1=\"50\" y1=\"220\" x2=\"350\" y2=\"46.8\" stroke=\"#324DC7\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\"/><line x1=\"250\" y1=\"220\" x2=\"350\" y2=\"46.8\" stroke=\"#324DC7\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\"/><polyline points=\"340,220 340,210 350,210\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.2\"/><path d=\"M 90 220 A 40 40 0 0 0 84.6 200\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.2\"/><path d=\"M 278 220 A 28 28 0 0 0 264 195.8\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.2\"/><text x=\"110.4\" y=\"211.1\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">30°</text><text x=\"290.6\" y=\"203.4\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">60°</text><circle cx=\"50\" cy=\"220\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"250\" cy=\"220\" r=\"3\" fill=\"#1B2264\"/><text x=\"50\" y=\"240\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">P</text><text x=\"250\" y=\"240\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">Q</text><line x1=\"50\" y1=\"250\" x2=\"250\" y2=\"250\" stroke=\"#6F747C\" stroke-width=\"1\"/><text x=\"150\" y=\"246\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">100 m</text><text x=\"340\" y=\"38.8\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#1B2264\" text-anchor=\"end\">hub</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$50$"
+        },
+        {
+          "id": "B",
+          "text": "$50\\sqrt{3}$"
+        },
+        {
+          "id": "C",
+          "text": "$100$"
+        },
+        {
+          "id": "D",
+          "text": "$100\\sqrt{3}$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Call the hub $H$ and the base of the turbine $T$. The $60^\\circ$ angle at $Q$ is an exterior angle of triangle $PQH$, so it equals the sum of the two remote interior angles: $30^\\circ + \\angle PHQ = 60^\\circ$, which gives $\\angle PHQ = 30^\\circ$. Triangle $PQH$ has two $30^\\circ$ angles, so it is isosceles and $QH = PQ = 100$ meters.\n\nTriangle $QTH$ is a $30^\\circ$-$60^\\circ$-$90^\\circ$ triangle with hypotenuse $QH = 100$. The height $TH$ is opposite the $60^\\circ$ angle, so $TH = \\frac{\\sqrt{3}}{2}(100) = 50\\sqrt{3}$, or about $86.6$ meters.\n\n(Another way: let $d$ be the distance from $Q$ to the base and $h$ the height. Then $\\tan 60^\\circ = \\frac{h}{d}$ and $\\tan 30^\\circ = \\frac{h}{d + 100}$, so $h = \\sqrt{3}d$ and $h = \\frac{d + 100}{\\sqrt{3}}$. Setting these equal gives $3d = d + 100$, so $d = 50$ and $h = 50\\sqrt{3}$.)\n\nChoice A is incorrect. This is the distance from $Q$ to the base of the turbine, not the height of the hub.\n\nChoice C is incorrect. This is the distance from $Q$ to the hub along the line of sight, $QH$, which is the hypotenuse of triangle $QTH$, not its vertical leg.\n\nChoice D is incorrect. This is $100\\tan 60^\\circ$, which treats the $100$ meters as the distance from $Q$ to the base of the turbine. The $100$ meters is the distance from $P$ to $Q$."
+    },
+    {
+      "id": "M-0476",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The legs of a right triangle have lengths $x$ and $x + 7$, and the hypotenuse has length $x + 8$. What is the perimeter of the triangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$6$"
+        },
+        {
+          "id": "B",
+          "text": "$13$"
+        },
+        {
+          "id": "C",
+          "text": "$15 + 3\\sqrt{15}$"
+        },
+        {
+          "id": "D",
+          "text": "$30$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. By the Pythagorean theorem,\n\n$x^2 + (x + 7)^2 = (x + 8)^2$\n\n$x^2 + x^2 + 14x + 49 = x^2 + 16x + 64$\n\n$x^2 - 2x - 15 = 0$\n\n$(x - 5)(x + 3) = 0$\n\nA length can't be negative, so $x = 5$. The sides are $5$, $12$ and $13$, and the perimeter is $5 + 12 + 13 = 30$.\n\nChoice A is incorrect. This uses the solution $x = -3$, which gives a perimeter of $3(-3) + 15 = 6$. With $x = -3$, one side would have length $-3$, which is impossible.\n\nChoice B is incorrect. This is the length of the hypotenuse only, not the sum of all three sides.\n\nChoice C is incorrect. This comes from squaring $x + 7$ and $x + 8$ as $x^2 + 49$ and $x^2 + 64$, leaving out the middle terms $14x$ and $16x$. That leads to $x^2 = 15$ and a perimeter of $3\\sqrt{15} + 15$."
+    },
+    {
+      "id": "M-0477",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In right triangle $ABC$, angle $C$ is a right angle. The measure of angle $A$ is $(4k + 6)^\\circ$, and $\\sin A = \\cos\\,(7k - 15)^\\circ$, where $0 < 7k - 15 < 90$. What is the measure, in degrees, of angle $B$?",
+      "acceptedAnswers": {
+        "exactRational": "48",
+        "acceptedDecimals": [
+          "48"
+        ],
+        "displayAnswer": "48"
+      },
+      "explanation": "For two acute angles, the sine of one equals the cosine of the other exactly when the two angles add up to $90^\\circ$, because $\\sin x^\\circ = \\cos(90 - x)^\\circ$. Angle $A$ is an acute angle of a right triangle, and $7k - 15$ is between $0$ and $90$, so $\\sin A = \\cos\\,(7k - 15)^\\circ$ means\n\n$(4k + 6) + (7k - 15) = 90$\n\n$11k - 9 = 90$, so $11k = 99$ and $k = 9$.\n\nThen the measure of angle $A$ is $4(9) + 6 = 42^\\circ$. The angles of a triangle add up to $180^\\circ$ and angle $C$ is $90^\\circ$, so the measure of angle $B$ is $180 - 90 - 42 = 48^\\circ$. This matches $7k - 15 = 63 - 15 = 48$, as it should: in a right triangle, $\\sin A = \\cos B$."
+    },
+    {
+      "id": "M-0478",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In triangle $ABC$ shown, the measure of angle $A$ is $30^\\circ$, the measure of angle $B$ is $45^\\circ$, and $AC = 12$. What is the area of triangle $ABC$?",
+      "assets": [
+        {
+          "id": "M-0478-SVG1",
+          "kind": "svg",
+          "title": "Triangle ABC",
+          "altText": "Triangle ABC with side AB along the bottom, A at the left end and B at the right end, and vertex C above AB, closer to B than to A. The angle at A is marked 30 degrees, the angle at B is marked 45 degrees, and side AC is labeled 12. No other lengths are given.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 420 230\" width=\"420\" height=\"230\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"420\" height=\"230\" fill=\"#FAFAFA\"/><polygon points=\"30,190 390.6,190 258.6,58\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><path d=\"M 64 190 A 34 34 0 0 0 59.4 173\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.2\"/><path d=\"M 360.6 190 A 30 30 0 0 1 369.4 168.8\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.2\"/><text x=\"80.7\" y=\"183.3\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">30°</text><text x=\"345.5\" y=\"178.6\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">45°</text><text x=\"136.3\" y=\"114.1\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">12</text><text x=\"20\" y=\"208\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"400.6\" y=\"208\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"258.6\" y=\"48\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$18 + 6\\sqrt{3}$"
+        },
+        {
+          "id": "B",
+          "text": "$18\\sqrt{3}$"
+        },
+        {
+          "id": "C",
+          "text": "$18 + 18\\sqrt{3}$"
+        },
+        {
+          "id": "D",
+          "text": "$36 + 36\\sqrt{3}$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Draw the altitude from $C$ to side $\\overline{AB}$ and call its foot $D$. This splits triangle $ABC$ into two right triangles.\n\nTriangle $ADC$ has angles $30^\\circ$, $60^\\circ$ and $90^\\circ$, with hypotenuse $AC = 12$. The leg opposite the $30^\\circ$ angle is half the hypotenuse, so $CD = 6$. The leg opposite the $60^\\circ$ angle is $\\sqrt{3}$ times the short leg, so $AD = 6\\sqrt{3}$.\n\nTriangle $CDB$ has angles $45^\\circ$, $45^\\circ$ and $90^\\circ$, so its legs are equal: $DB = CD = 6$.\n\nSo the base is $AB = AD + DB = 6\\sqrt{3} + 6$ and the height is $CD = 6$. The area is $\\frac{1}{2}(6 + 6\\sqrt{3})(6) = 18 + 18\\sqrt{3}$.\n\nChoice A is incorrect. This comes from dividing by $\\sqrt{3}$ instead of multiplying, which gives $AD = \\frac{6}{\\sqrt{3}} = 2\\sqrt{3}$ and a base of $6 + 2\\sqrt{3}$. The leg next to the $30^\\circ$ angle is the longer leg, $6\\sqrt{3}$.\n\nChoice B is incorrect. This is the area of triangle $ADC$ only, $\\frac{1}{2}(6\\sqrt{3})(6)$. It leaves out the area of triangle $CDB$.\n\nChoice D is incorrect. This is base times height, $(6 + 6\\sqrt{3})(6)$, without multiplying by $\\frac{1}{2}$."
+    },
+    {
+      "id": "M-0479",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "An isosceles triangle has two sides of length $k$, and the angle between these two sides measures $120^\\circ$. Which expression represents the area of the triangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{\\sqrt{3}}{8}k^2$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{\\sqrt{3}}{4}k^2$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{1}{2}k^2$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{\\sqrt{3}}{2}k^2$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The two base angles are equal, so each measures $\\frac{180 - 120}{2} = 30^\\circ$. Draw the altitude from the $120^\\circ$ vertex to the third side. It splits the triangle into two $30^\\circ$-$60^\\circ$-$90^\\circ$ triangles, each with hypotenuse $k$.\n\nIn each small triangle, the altitude is opposite a $30^\\circ$ angle, so it is half the hypotenuse: $\\frac{k}{2}$. The other leg is opposite the $60^\\circ$ angle, so it is $\\frac{\\sqrt{3}}{2}k$. The third side of the original triangle is made of two of these legs, so its length is $\\sqrt{3}k$.\n\nThe area is $\\frac{1}{2}(\\sqrt{3}k)\\left(\\frac{k}{2}\\right) = \\frac{\\sqrt{3}}{4}k^2$.\n\nChoice A is incorrect. This uses only half of the base, $\\frac{\\sqrt{3}}{2}k$, which gives the area of one of the two small right triangles.\n\nChoice C is incorrect. This is $\\frac{1}{2}(k)(k)$, which treats the two sides of length $k$ as a base and a height. That only works when the angle between them is $90^\\circ$.\n\nChoice D is incorrect. This is the base times the height, $(\\sqrt{3}k)\\left(\\frac{k}{2}\\right)$, without multiplying by $\\frac{1}{2}$."
+    },
+    {
+      "id": "M-0480",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The table gives the coordinates of the vertices of triangle $ABC$ in the $xy$-plane. What is the value of $\\tan A$?",
+      "assets": [
+        {
+          "id": "M-0480-T1",
+          "kind": "table",
+          "title": "Vertices of Triangle ABC",
+          "altText": "Vertex A has x-coordinate negative 3 and y-coordinate 2. Vertex B has x-coordinate 2 and y-coordinate 12. Vertex C has x-coordinate 5 and y-coordinate 8.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Coordinates of the vertices of triangle ABC",
+            "headers": [
+              "Vertex",
+              "x-coordinate",
+              "y-coordinate"
+            ],
+            "rows": [
+              [
+                "A",
+                "-3",
+                "2"
+              ],
+              [
+                "B",
+                "2",
+                "12"
+              ],
+              [
+                "C",
+                "5",
+                "8"
+              ]
+            ]
+          }
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "1/2",
+        "acceptedDecimals": [
+          ".5",
+          "0.5"
+        ],
+        "displayAnswer": "1/2 (or .5, 0.5)"
+      },
+      "explanation": "First find the squared length of each side with the Pythagorean theorem (the distance formula):\n\n$AB^2 = (2 - (-3))^2 + (12 - 2)^2 = 25 + 100 = 125$\n\n$AC^2 = (5 - (-3))^2 + (8 - 2)^2 = 64 + 36 = 100$\n\n$BC^2 = (5 - 2)^2 + (8 - 12)^2 = 9 + 16 = 25$\n\nSince $AC^2 + BC^2 = 100 + 25 = 125 = AB^2$, the converse of the Pythagorean theorem tells us that angle $C$ is a right angle and $\\overline{AB}$ is the hypotenuse.\n\nSo $AC = 10$ and $BC = 5$. For angle $A$, the opposite leg is $\\overline{BC}$ and the adjacent leg is $\\overline{AC}$, so $\\tan A = \\frac{BC}{AC} = \\frac{5}{10} = \\frac{1}{2}$."
+    }
+  ]
+}

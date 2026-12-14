@@ -1,0 +1,1148 @@
+{
+  "skill": "One-variable data: distributions and measures of center and spread",
+  "section": "math",
+  "domain": "Problem-Solving and Data Analysis",
+  "questions": [
+    {
+      "id": "M-0241",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The mean of a list of $6$ numbers is $10$. The number $17$ is added to the list. What is the mean of the $7$ numbers in the new list?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{27}{7}$"
+        },
+        {
+          "id": "B",
+          "text": "$11$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{77}{6}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{27}{2}$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Since the mean of the $6$ numbers is $10$, their sum is $6 \\cdot 10 = 60$. After $17$ is added, the sum is $60 + 17 = 77$ and there are $7$ numbers, so the new mean is $\\frac{77}{7} = 11$.\n\nChoice A is incorrect. This is $\\frac{10 + 17}{7}$, which adds $17$ to the old mean instead of to the old sum.\n\nChoice C is incorrect. This is $\\frac{77}{6}$, which divides the new sum by the old number of values, $6$, instead of $7$.\n\nChoice D is incorrect. This is $\\frac{10 + 17}{2}$, the average of the old mean and the new number. It treats the $6$ old numbers as if they were a single number."
+    },
+    {
+      "id": "M-0242",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "Last week, the $20$ cars rented from a car rental company's airport location were driven a mean of $300$ miles each, and the $30$ cars rented from its downtown location were driven a mean of $200$ miles each. What was the mean distance, in miles, driven by all $50$ cars?",
+      "acceptedAnswers": {
+        "exactRational": "240",
+        "acceptedDecimals": [
+          "240"
+        ],
+        "displayAnswer": "240"
+      },
+      "explanation": "The $20$ airport cars were driven a total of $20 \\cdot 300 = 6000$ miles, and the $30$ downtown cars were driven a total of $30 \\cdot 200 = 6000$ miles. All $50$ cars were driven $6000 + 6000 = 12000$ miles, so the mean distance is $\\frac{12000}{50} = 240$ miles. This isn't $250$, the average of $300$ and $200$, because the two locations rented different numbers of cars."
+    },
+    {
+      "id": "M-0243",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A lab technician counted the bacteria colonies on each of $7$ plates. The counts were $42$, $45$, $47$, $48$, $50$, $53$, and $170$. Which of the following gives the mean and the median of the counts?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Mean: $48$; median: $48$"
+        },
+        {
+          "id": "B",
+          "text": "Mean: $48$; median: $65$"
+        },
+        {
+          "id": "C",
+          "text": "Mean: $65$; median: $48$"
+        },
+        {
+          "id": "D",
+          "text": "Mean: $65$; median: $65$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The mean is the sum of the counts divided by the number of plates: $\\frac{42 + 45 + 47 + 48 + 50 + 53 + 170}{7} = \\frac{455}{7} = 65$. The median is the middle value of the $7$ counts in order, the $4$th value, $48$. The one very large count, $170$, pulls the mean well above the median, which is typical of data skewed to the right.\n\nChoice A is incorrect. The median is $48$, but the mean isn't. The large count, $170$, raises the sum, so the mean is greater than the median.\n\nChoice B is incorrect. This switches the mean and the median.\n\nChoice D is incorrect. The mean is $65$, but the median is still the middle value, $48$. One very large value doesn't change which count is in the middle."
+    },
+    {
+      "id": "M-0244",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In a plant growth experiment, a student measured the heights, in centimeters, of $5$ plants in each of two groups after $3$ weeks. The table shows the results. Which statement about the standard deviations of the heights in the two groups is true?",
+      "assets": [
+        {
+          "id": "M-0244-T1",
+          "kind": "table",
+          "title": "Plant Heights After 3 Weeks",
+          "altText": "Plant heights in centimeters. Plant 1: group 1, 10; group 2, 13. Plant 2: group 1, 12; group 2, 13. Plant 3: group 1, 14; group 2, 14. Plant 4: group 1, 16; group 2, 15. Plant 5: group 1, 18; group 2, 15.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Plant heights after 3 weeks (centimeters)",
+            "headers": [
+              "Plant",
+              "Group 1",
+              "Group 2"
+            ],
+            "rows": [
+              [
+                "1",
+                "10",
+                "13"
+              ],
+              [
+                "2",
+                "12",
+                "13"
+              ],
+              [
+                "3",
+                "14",
+                "14"
+              ],
+              [
+                "4",
+                "16",
+                "15"
+              ],
+              [
+                "5",
+                "18",
+                "15"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "The standard deviation of the group 1 heights is greater."
+        },
+        {
+          "id": "B",
+          "text": "The standard deviation of the group 2 heights is greater."
+        },
+        {
+          "id": "C",
+          "text": "The two standard deviations are equal."
+        },
+        {
+          "id": "D",
+          "text": "There is not enough information to compare the standard deviations."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Standard deviation measures how spread out the values are from the mean. Both groups have a mean height of $14$ centimeters. The group 1 heights, from $10$ to $18$ centimeters, are as far as $4$ centimeters from the mean, while the group 2 heights, from $13$ to $15$ centimeters, are all within $1$ centimeter of the mean. Since the group 1 heights are more spread out, their standard deviation is greater.\n\nChoice B is incorrect. The group 2 heights are clustered closer together, which gives a smaller standard deviation, not a greater one.\n\nChoice C is incorrect. The two groups have the same mean, but having the same mean doesn't mean having the same spread.\n\nChoice D is incorrect. The table gives every height, and the standard deviations can be compared just by seeing which group is more spread out, without calculating them."
+    },
+    {
+      "id": "M-0245",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The dot plot shows the times, in minutes, that $13$ hikers took to reach a waterfall on a hiking trail. What is the median time, in minutes?",
+      "assets": [
+        {
+          "id": "M-0245-SVG1",
+          "kind": "svg",
+          "title": "Times to Reach the Waterfall",
+          "altText": "Dot plot titled Times to Reach the Waterfall. The horizontal axis is labeled Time (minutes) and has tick marks at 40, 41, 42, 43, 44, 45, and 46. Each dot is one hiker. Number of dots: 40 minutes, 2; 41 minutes, 4; 42 minutes, 1; 43 minutes, 2; 44 minutes, 3; 45 minutes, 0; 46 minutes, 1. The 13 times are 40, 40, 41, 41, 41, 41, 42, 43, 43, 44, 44, 44, 46.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 420 210\" width=\"420\" height=\"210\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"420\" height=\"210\" fill=\"#FAFAFA\"/><text x=\"210\" y=\"30\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\">Times to Reach the Waterfall</text><line x1=\"40\" y1=\"160\" x2=\"380\" y2=\"160\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"60\" y1=\"160\" x2=\"60\" y2=\"166\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"60\" y=\"182\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">40</text><line x1=\"110\" y1=\"160\" x2=\"110\" y2=\"166\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"110\" y=\"182\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">41</text><line x1=\"160\" y1=\"160\" x2=\"160\" y2=\"166\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"160\" y=\"182\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">42</text><line x1=\"210\" y1=\"160\" x2=\"210\" y2=\"166\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"210\" y=\"182\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">43</text><line x1=\"260\" y1=\"160\" x2=\"260\" y2=\"166\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"260\" y=\"182\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">44</text><line x1=\"310\" y1=\"160\" x2=\"310\" y2=\"166\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"310\" y=\"182\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">45</text><line x1=\"360\" y1=\"160\" x2=\"360\" y2=\"166\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"360\" y=\"182\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">46</text><circle cx=\"60\" cy=\"148\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"60\" cy=\"130\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"110\" cy=\"148\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"110\" cy=\"130\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"110\" cy=\"112\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"110\" cy=\"94\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"160\" cy=\"148\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"210\" cy=\"148\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"210\" cy=\"130\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"260\" cy=\"148\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"260\" cy=\"130\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"260\" cy=\"112\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"360\" cy=\"148\" r=\"7\" fill=\"#324DC7\"/><text x=\"210\" y=\"202\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">Time (minutes)</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$6$"
+        },
+        {
+          "id": "B",
+          "text": "$41$"
+        },
+        {
+          "id": "C",
+          "text": "$42$"
+        },
+        {
+          "id": "D",
+          "text": "$43$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Each dot represents one hiker. Listed from least to greatest, the $13$ times are $40, 40, 41, 41, 41, 41, 42, 43, 43, 44, 44, 44, 46$. With $13$ values, the median is the $7$th value, which is $42$ minutes.\n\nChoice A is incorrect. This is the range, $46 - 40 = 6$ minutes, not the median.\n\nChoice B is incorrect. This is the mode, the time with the most dots, not the median.\n\nChoice D is incorrect. This is the value halfway between the least time, $40$, and the greatest time, $46$. The median is the middle of the $13$ data values, not the middle of the axis."
+    },
+    {
+      "id": "M-0246",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "A coffee roaster roasted $5$ batches of beans. The first $4$ batches weighed $12$, $15$, $14$, and $13$ pounds. The mean weight of all $5$ batches was $14$ pounds. What was the weight, in pounds, of the fifth batch?",
+      "acceptedAnswers": {
+        "exactRational": "16",
+        "acceptedDecimals": [
+          "16"
+        ],
+        "displayAnswer": "16"
+      },
+      "explanation": "The mean weight of the $5$ batches is $14$ pounds, so their total weight is $5 \\cdot 14 = 70$ pounds. The first $4$ batches weigh $12 + 15 + 14 + 13 = 54$ pounds in all. So the fifth batch weighs $70 - 54 = 16$ pounds."
+    },
+    {
+      "id": "M-0247",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The histogram shows the number of pages in each of the $25$ print jobs a print shop completed on Monday. Which interval contains the median number of pages?",
+      "assets": [
+        {
+          "id": "M-0247-SVG1",
+          "kind": "svg",
+          "title": "Pages in Monday's Print Jobs",
+          "altText": "Histogram titled Pages in Monday's Print Jobs. The horizontal axis is labeled Number of pages and has tick marks at 10, 20, 30, 40, 50, and 60. The vertical axis is labeled Number of print jobs and runs from 0 to 9 with grid lines every 1. Bar heights: 10 to 20 pages, 8 jobs; 20 to 30 pages, 6 jobs; 30 to 40 pages, 2 jobs; 40 to 50 pages, 5 jobs; 50 to 60 pages, 4 jobs. Note: Each interval includes its left endpoint but not its right.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 440 330\" width=\"440\" height=\"330\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"440\" height=\"330\" fill=\"#FAFAFA\"/><text x=\"220\" y=\"28\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\">Pages in Monday's Print Jobs</text><line x1=\"70\" y1=\"228\" x2=\"400\" y2=\"228\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"70\" y1=\"206\" x2=\"400\" y2=\"206\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"70\" y1=\"184\" x2=\"400\" y2=\"184\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"70\" y1=\"162\" x2=\"400\" y2=\"162\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"70\" y1=\"140\" x2=\"400\" y2=\"140\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"70\" y1=\"118\" x2=\"400\" y2=\"118\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"70\" y1=\"96\" x2=\"400\" y2=\"96\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"70\" y1=\"74\" x2=\"400\" y2=\"74\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"70\" y1=\"52\" x2=\"400\" y2=\"52\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><rect x=\"70\" y=\"74\" width=\"66\" height=\"176\" fill=\"#E6EDF8\" stroke=\"#324DC7\" stroke-width=\"2\"/><rect x=\"136\" y=\"118\" width=\"66\" height=\"132\" fill=\"#E6EDF8\" stroke=\"#324DC7\" stroke-width=\"2\"/><rect x=\"202\" y=\"206\" width=\"66\" height=\"44\" fill=\"#E6EDF8\" stroke=\"#324DC7\" stroke-width=\"2\"/><rect x=\"268\" y=\"140\" width=\"66\" height=\"110\" fill=\"#E6EDF8\" stroke=\"#324DC7\" stroke-width=\"2\"/><rect x=\"334\" y=\"162\" width=\"66\" height=\"88\" fill=\"#E6EDF8\" stroke=\"#324DC7\" stroke-width=\"2\"/><line x1=\"70\" y1=\"250\" x2=\"400\" y2=\"250\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"70\" y1=\"250\" x2=\"70\" y2=\"52\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"65\" y1=\"250\" x2=\"70\" y2=\"250\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"61\" y=\"254\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">0</text><line x1=\"65\" y1=\"228\" x2=\"70\" y2=\"228\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"61\" y=\"232\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">1</text><line x1=\"65\" y1=\"206\" x2=\"70\" y2=\"206\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"61\" y=\"210\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">2</text><line x1=\"65\" y1=\"184\" x2=\"70\" y2=\"184\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"61\" y=\"188\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">3</text><line x1=\"65\" y1=\"162\" x2=\"70\" y2=\"162\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"61\" y=\"166\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">4</text><line x1=\"65\" y1=\"140\" x2=\"70\" y2=\"140\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"61\" y=\"144\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">5</text><line x1=\"65\" y1=\"118\" x2=\"70\" y2=\"118\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"61\" y=\"122\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">6</text><line x1=\"65\" y1=\"96\" x2=\"70\" y2=\"96\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"61\" y=\"100\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">7</text><line x1=\"65\" y1=\"74\" x2=\"70\" y2=\"74\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"61\" y=\"78\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">8</text><line x1=\"65\" y1=\"52\" x2=\"70\" y2=\"52\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"61\" y=\"56\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">9</text><line x1=\"70\" y1=\"250\" x2=\"70\" y2=\"256\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"70\" y=\"271\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">10</text><line x1=\"136\" y1=\"250\" x2=\"136\" y2=\"256\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"136\" y=\"271\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">20</text><line x1=\"202\" y1=\"250\" x2=\"202\" y2=\"256\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"202\" y=\"271\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">30</text><line x1=\"268\" y1=\"250\" x2=\"268\" y2=\"256\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"268\" y=\"271\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">40</text><line x1=\"334\" y1=\"250\" x2=\"334\" y2=\"256\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"334\" y=\"271\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">50</text><line x1=\"400\" y1=\"250\" x2=\"400\" y2=\"256\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"400\" y=\"271\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">60</text><text x=\"235\" y=\"290\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">Number of pages</text><text x=\"22\" y=\"151\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\" transform=\"rotate(-90 22 151)\">Number of print jobs</text><text x=\"220\" y=\"318\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#6F747C\" text-anchor=\"middle\" font-style=\"italic\">Each interval includes its left endpoint but not its right.</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$10$ to $20$ pages"
+        },
+        {
+          "id": "B",
+          "text": "$20$ to $30$ pages"
+        },
+        {
+          "id": "C",
+          "text": "$30$ to $40$ pages"
+        },
+        {
+          "id": "D",
+          "text": "$40$ to $50$ pages"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The median of $25$ values is the $13$th value when the values are listed in order. The first bar shows $8$ jobs with $10$ to $20$ pages, so these are the $1$st through $8$th values. The second bar shows $6$ jobs with $20$ to $30$ pages, so these are the $9$th through $14$th values. The $13$th value is in this group, so the median is in the interval from $20$ to $30$ pages.\n\nChoice A is incorrect. This interval has the tallest bar, so it has the most jobs, but it holds only the first $8$ of the $25$ values in order.\n\nChoice C is incorrect. This is the middle interval on the horizontal axis. The median depends on how many jobs are in each interval, not on where the interval sits on the axis.\n\nChoice D is incorrect. The height of this bar, $5$, is the median of the five bar heights. The median of the data comes from counting jobs in order, not from finding the median of the bar heights."
+    },
+    {
+      "id": "M-0248",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "The box plot summarizes the amount of data used last month by each of $40$ customers on a phone data plan. What is the interquartile range of the amounts, in gigabytes?",
+      "assets": [
+        {
+          "id": "M-0248-SVG1",
+          "kind": "svg",
+          "title": "Data Used Last Month",
+          "altText": "Box plot titled Data Used Last Month. The horizontal axis is labeled Data used (gigabytes) and runs from 0 to 24 with tick marks every 2. The left whisker starts at the minimum, 2. The box starts at the first quartile, 6. The line inside the box is at the median, 9. The box ends at the third quartile, 14. The right whisker ends at the maximum, 22.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 440 210\" width=\"440\" height=\"210\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"440\" height=\"210\" fill=\"#FAFAFA\"/><text x=\"220\" y=\"30\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\">Data Used Last Month</text><line x1=\"40\" y1=\"50\" x2=\"40\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"70\" y1=\"50\" x2=\"70\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"100\" y1=\"50\" x2=\"100\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"130\" y1=\"50\" x2=\"130\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"160\" y1=\"50\" x2=\"160\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"190\" y1=\"50\" x2=\"190\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"220\" y1=\"50\" x2=\"220\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"250\" y1=\"50\" x2=\"250\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"280\" y1=\"50\" x2=\"280\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"310\" y1=\"50\" x2=\"310\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"340\" y1=\"50\" x2=\"340\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"370\" y1=\"50\" x2=\"370\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"400\" y1=\"50\" x2=\"400\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"40\" y1=\"150\" x2=\"400\" y2=\"150\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"150\" x2=\"40\" y2=\"156\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"40\" y=\"172\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">0</text><line x1=\"70\" y1=\"150\" x2=\"70\" y2=\"156\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"70\" y=\"172\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">2</text><line x1=\"100\" y1=\"150\" x2=\"100\" y2=\"156\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"100\" y=\"172\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">4</text><line x1=\"130\" y1=\"150\" x2=\"130\" y2=\"156\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"130\" y=\"172\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">6</text><line x1=\"160\" y1=\"150\" x2=\"160\" y2=\"156\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"160\" y=\"172\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">8</text><line x1=\"190\" y1=\"150\" x2=\"190\" y2=\"156\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"190\" y=\"172\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">10</text><line x1=\"220\" y1=\"150\" x2=\"220\" y2=\"156\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"220\" y=\"172\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">12</text><line x1=\"250\" y1=\"150\" x2=\"250\" y2=\"156\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"250\" y=\"172\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">14</text><line x1=\"280\" y1=\"150\" x2=\"280\" y2=\"156\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"280\" y=\"172\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">16</text><line x1=\"310\" y1=\"150\" x2=\"310\" y2=\"156\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"310\" y=\"172\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">18</text><line x1=\"340\" y1=\"150\" x2=\"340\" y2=\"156\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"340\" y=\"172\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">20</text><line x1=\"370\" y1=\"150\" x2=\"370\" y2=\"156\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"370\" y=\"172\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">22</text><line x1=\"400\" y1=\"150\" x2=\"400\" y2=\"156\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"400\" y=\"172\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">24</text><line x1=\"70\" y1=\"95\" x2=\"130\" y2=\"95\" stroke=\"#324DC7\" stroke-width=\"2\"/><line x1=\"250\" y1=\"95\" x2=\"370\" y2=\"95\" stroke=\"#324DC7\" stroke-width=\"2\"/><line x1=\"70\" y1=\"80\" x2=\"70\" y2=\"110\" stroke=\"#324DC7\" stroke-width=\"2\"/><line x1=\"370\" y1=\"80\" x2=\"370\" y2=\"110\" stroke=\"#324DC7\" stroke-width=\"2\"/><rect x=\"130\" y=\"70\" width=\"120\" height=\"50\" fill=\"#E6EDF8\" stroke=\"#324DC7\" stroke-width=\"2\"/><line x1=\"175\" y1=\"70\" x2=\"175\" y2=\"120\" stroke=\"#324DC7\" stroke-width=\"3\"/><text x=\"220\" y=\"198\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">Data used (gigabytes)</text></svg>"
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "8",
+        "acceptedDecimals": [
+          "8"
+        ],
+        "displayAnswer": "8"
+      },
+      "explanation": "The interquartile range is the third quartile minus the first quartile. In the box plot, the box runs from the first quartile, $6$ gigabytes, to the third quartile, $14$ gigabytes. So the interquartile range is $14 - 6 = 8$ gigabytes."
+    },
+    {
+      "id": "M-0249",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A vendor at a farmers market recorded the number of jars of honey sold each day for $10$ days. The table shows the results. What is the mean number of jars of honey sold per day?",
+      "assets": [
+        {
+          "id": "M-0249-T1",
+          "kind": "table",
+          "title": "Jars of Honey Sold per Day",
+          "altText": "4 jars sold: 2 days. 5 jars sold: 3 days. 6 jars sold: 4 days. 8 jars sold: 1 day.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Jars of honey sold per day",
+            "headers": [
+              "Jars sold",
+              "Number of days"
+            ],
+            "rows": [
+              [
+                "4",
+                "2"
+              ],
+              [
+                "5",
+                "3"
+              ],
+              [
+                "6",
+                "4"
+              ],
+              [
+                "8",
+                "1"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$5.5$"
+        },
+        {
+          "id": "B",
+          "text": "$5.75$"
+        },
+        {
+          "id": "C",
+          "text": "$6$"
+        },
+        {
+          "id": "D",
+          "text": "$13.75$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The mean is the total number of jars sold divided by the number of days. The total is $4(2) + 5(3) + 6(4) + 8(1) = 8 + 15 + 24 + 8 = 55$ jars, and the number of days is $2 + 3 + 4 + 1 = 10$. So the mean is $\\frac{55}{10} = 5.5$ jars per day.\n\nChoice B is incorrect. This is $\\frac{4 + 5 + 6 + 8}{4} = 5.75$, the mean of the four values in the first column. It ignores how many days each number of jars was sold.\n\nChoice C is incorrect. This is the mode, the number of jars sold on the most days, not the mean.\n\nChoice D is incorrect. This is the total, $55$ jars, divided by the $4$ rows of the table instead of by the $10$ days."
+    },
+    {
+      "id": "M-0250",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A commuter train line recorded how many minutes late its morning train arrived on each of $8$ weekdays: $2$, $3$, $3$, $4$, $4$, $5$, $6$, and $26$. If the value $26$ is removed from the data, how do the mean and the median change?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The mean and the median both decrease."
+        },
+        {
+          "id": "B",
+          "text": "The mean stays the same, and the median decreases."
+        },
+        {
+          "id": "C",
+          "text": "The mean increases, and the median stays the same."
+        },
+        {
+          "id": "D",
+          "text": "The mean decreases, and the median stays the same."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The original $8$ values have a sum of $53$, so the original mean is $\\frac{53}{8} = 6.625$ minutes. Without $26$, the sum is $27$ and there are $7$ values, so the new mean is $\\frac{27}{7} \\approx 3.86$ minutes. The mean decreases. The original median is the mean of the $4$th and $5$th values, $\\frac{4 + 4}{2} = 4$. The new list, $2, 3, 3, 4, 4, 5, 6$, has $7$ values, so its median is the $4$th value, $4$. The median stays the same.\n\nChoice A is incorrect. Removing a value doesn't always change the median. Here the middle of the data is still $4$ after $26$ is removed.\n\nChoice B is incorrect. This switches the two measures. The mean is the measure that is pulled strongly by a very large value like $26$.\n\nChoice C is incorrect. Removing a value that is much greater than the others makes the mean smaller, not larger."
+    },
+    {
+      "id": "M-0251",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The dot plots show the depth of water, in feet, in a town's two water storage tanks, Tank A and Tank B, measured at noon on each of $11$ days. Which of the following correctly compares the medians and the standard deviations of the two data sets?",
+      "assets": [
+        {
+          "id": "M-0251-SVG1",
+          "kind": "svg",
+          "title": "Water Depth in Two Storage Tanks",
+          "altText": "Two dot plots, one above the other, on the same horizontal axis, labeled Depth of water (feet), which runs from 7 to 19 in steps of 1. Each dot represents one day, and each plot has 11 dots. Every value not listed has no dots. Tank A: 10 feet, 1 dot; 11 feet, 2 dots; 12 feet, 3 dots; 13 feet, 4 dots; 14 feet, 1 dot. Tank B: 8 feet, 1 dot; 10 feet, 1 dot; 12 feet, 3 dots; 13 feet, 1 dot; 14 feet, 1 dot; 15 feet, 1 dot; 16 feet, 1 dot; 17 feet, 1 dot; 18 feet, 1 dot.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 460 330\" width=\"460\" height=\"330\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"460\" height=\"330\" fill=\"#FAFAFA\"/><text x=\"410\" y=\"28\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#6F747C\" text-anchor=\"end\" font-style=\"italic\">Each dot represents one day.</text><text x=\"30\" y=\"52\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"start\" font-weight=\"bold\">Tank A</text><line x1=\"35\" y1=\"132\" x2=\"425\" y2=\"132\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"50\" y1=\"132\" x2=\"50\" y2=\"138\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"50\" y=\"152\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">7</text><line x1=\"80\" y1=\"132\" x2=\"80\" y2=\"138\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"80\" y=\"152\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">8</text><line x1=\"110\" y1=\"132\" x2=\"110\" y2=\"138\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"110\" y=\"152\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">9</text><line x1=\"140\" y1=\"132\" x2=\"140\" y2=\"138\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"140\" y=\"152\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">10</text><line x1=\"170\" y1=\"132\" x2=\"170\" y2=\"138\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"170\" y=\"152\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">11</text><line x1=\"200\" y1=\"132\" x2=\"200\" y2=\"138\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"200\" y=\"152\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">12</text><line x1=\"230\" y1=\"132\" x2=\"230\" y2=\"138\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"230\" y=\"152\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">13</text><line x1=\"260\" y1=\"132\" x2=\"260\" y2=\"138\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"260\" y=\"152\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">14</text><line x1=\"290\" y1=\"132\" x2=\"290\" y2=\"138\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"290\" y=\"152\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">15</text><line x1=\"320\" y1=\"132\" x2=\"320\" y2=\"138\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"320\" y=\"152\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">16</text><line x1=\"350\" y1=\"132\" x2=\"350\" y2=\"138\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"350\" y=\"152\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">17</text><line x1=\"380\" y1=\"132\" x2=\"380\" y2=\"138\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"380\" y=\"152\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">18</text><line x1=\"410\" y1=\"132\" x2=\"410\" y2=\"138\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"410\" y=\"152\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">19</text><circle cx=\"140\" cy=\"120\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"170\" cy=\"120\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"170\" cy=\"106\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"200\" cy=\"120\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"200\" cy=\"106\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"200\" cy=\"92\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"230\" cy=\"120\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"230\" cy=\"106\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"230\" cy=\"92\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"230\" cy=\"78\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"260\" cy=\"120\" r=\"6\" fill=\"#324DC7\"/><text x=\"30\" y=\"182\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"start\" font-weight=\"bold\">Tank B</text><line x1=\"35\" y1=\"262\" x2=\"425\" y2=\"262\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"50\" y1=\"262\" x2=\"50\" y2=\"268\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"50\" y=\"282\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">7</text><line x1=\"80\" y1=\"262\" x2=\"80\" y2=\"268\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"80\" y=\"282\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">8</text><line x1=\"110\" y1=\"262\" x2=\"110\" y2=\"268\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"110\" y=\"282\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">9</text><line x1=\"140\" y1=\"262\" x2=\"140\" y2=\"268\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"140\" y=\"282\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">10</text><line x1=\"170\" y1=\"262\" x2=\"170\" y2=\"268\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"170\" y=\"282\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">11</text><line x1=\"200\" y1=\"262\" x2=\"200\" y2=\"268\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"200\" y=\"282\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">12</text><line x1=\"230\" y1=\"262\" x2=\"230\" y2=\"268\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"230\" y=\"282\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">13</text><line x1=\"260\" y1=\"262\" x2=\"260\" y2=\"268\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"260\" y=\"282\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">14</text><line x1=\"290\" y1=\"262\" x2=\"290\" y2=\"268\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"290\" y=\"282\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">15</text><line x1=\"320\" y1=\"262\" x2=\"320\" y2=\"268\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"320\" y=\"282\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">16</text><line x1=\"350\" y1=\"262\" x2=\"350\" y2=\"268\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"350\" y=\"282\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">17</text><line x1=\"380\" y1=\"262\" x2=\"380\" y2=\"268\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"380\" y=\"282\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">18</text><line x1=\"410\" y1=\"262\" x2=\"410\" y2=\"268\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"410\" y=\"282\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">19</text><circle cx=\"80\" cy=\"250\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"140\" cy=\"250\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"200\" cy=\"250\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"200\" cy=\"236\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"200\" cy=\"222\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"230\" cy=\"250\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"260\" cy=\"250\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"290\" cy=\"250\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"320\" cy=\"250\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"350\" cy=\"250\" r=\"6\" fill=\"#324DC7\"/><circle cx=\"380\" cy=\"250\" r=\"6\" fill=\"#324DC7\"/><text x=\"230\" y=\"318\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#1B2264\" text-anchor=\"middle\">Depth of water (feet)</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Tank A has the greater median and the greater standard deviation."
+        },
+        {
+          "id": "B",
+          "text": "Tank A has the greater median, and Tank B has the greater standard deviation."
+        },
+        {
+          "id": "C",
+          "text": "Tank B has the greater median, and Tank A has the greater standard deviation."
+        },
+        {
+          "id": "D",
+          "text": "Tank B has the greater median and the greater standard deviation."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Each data set has $11$ values, so each median is the $6$th value in order. For Tank A, there are $1 + 2 + 3 = 6$ dots at $10$, $11$ and $12$ feet, so the $6$th value and the median is $12$ feet. For Tank B, the values in order are $8$, $10$, $12$, $12$, $12$, $13$, and so on, so the $6$th value and the median is $13$ feet. Tank B has the greater median. The depths for Tank A are bunched between $10$ and $14$ feet, while the depths for Tank B are spread from $8$ to $18$ feet, so Tank B's values are typically farther from their mean. Tank B has the greater standard deviation.\n\nChoice A is incorrect. This compares the values with the tallest stacks of dots (the modes, $13$ feet for Tank A and $12$ feet for Tank B) instead of the medians, and it treats the plot with the taller stack of dots as the more spread out one.\n\nChoice B is incorrect. This compares the modes, $13$ feet for Tank A and $12$ feet for Tank B, instead of the medians.\n\nChoice C is incorrect. This treats the plot with the taller stack of dots, Tank A, as the more spread out one. Standard deviation depends on how far the values are from the mean, not on how high the stacks are."
+    },
+    {
+      "id": "M-0252",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The table shows how many books each of the $40$ customers at an independent bookstore bought on Saturday. What is the mean number of books bought per customer?",
+      "assets": [
+        {
+          "id": "M-0252-T1",
+          "kind": "table",
+          "title": "Books Bought per Customer",
+          "altText": "Table with two columns. 1 book bought: 12 customers. 2 books: 15 customers. 3 books: 8 customers. 4 books: 3 customers. 5 books: 2 customers.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Books bought by customers on Saturday",
+            "headers": [
+              "Number of books bought",
+              "Number of customers"
+            ],
+            "rows": [
+              [
+                "1",
+                "12"
+              ],
+              [
+                "2",
+                "15"
+              ],
+              [
+                "3",
+                "8"
+              ],
+              [
+                "4",
+                "3"
+              ],
+              [
+                "5",
+                "2"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2$"
+        },
+        {
+          "id": "B",
+          "text": "$2.2$"
+        },
+        {
+          "id": "C",
+          "text": "$3$"
+        },
+        {
+          "id": "D",
+          "text": "$17.6$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Multiply each number of books by the number of customers who bought that many, then add: $1(12) + 2(15) + 3(8) + 4(3) + 5(2) = 12 + 30 + 24 + 12 + 10 = 88$ books. These $88$ books were bought by $40$ customers, so the mean is $\\frac{88}{40} = 2.2$ books per customer.\n\nChoice A is incorrect. This is the median number of books bought (it's also the most common number), not the mean.\n\nChoice C is incorrect. This is the mean of the five values $1$, $2$, $3$, $4$ and $5$ in the first column, which ignores how many customers bought each number of books.\n\nChoice D is incorrect. This is $\\frac{88}{5}$, the total number of books divided by the number of rows in the table instead of by the number of customers."
+    },
+    {
+      "id": "M-0253",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A concert hall sold $412$, $389$, $450$, $398$ and $426$ tickets for its first $5$ shows. After its sixth show, the mean number of tickets sold per show for all $6$ shows was $5$ greater than the mean for the first $5$ shows. How many tickets were sold for the sixth show?",
+      "acceptedAnswers": {
+        "exactRational": "445",
+        "acceptedDecimals": [
+          "445"
+        ],
+        "displayAnswer": "445"
+      },
+      "explanation": "The first $5$ shows sold $412 + 389 + 450 + 398 + 426 = 2{,}075$ tickets, so their mean is $\\frac{2{,}075}{5} = 415$ tickets. The mean for all $6$ shows is $415 + 5 = 420$ tickets, so the $6$ shows sold a total of $6(420) = 2{,}520$ tickets. The sixth show sold $2{,}520 - 2{,}075 = 445$ tickets."
+    },
+    {
+      "id": "M-0254",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In a bird migration study, researchers recorded how many days each of $19$ tagged sandpipers stayed at a stopover site. The dot plot shows the results. What is the median number of days?",
+      "assets": [
+        {
+          "id": "M-0254-SVG1",
+          "kind": "svg",
+          "title": "Days Spent at a Stopover Site",
+          "altText": "Dot plot. The horizontal axis is labeled Number of days at stopover site and runs from 1 to 10 in steps of 1. Each dot represents one sandpiper. Number of dots above each value: 1 day, 0 dots; 2 days, 1 dot; 3 days, 2 dots; 4 days, 5 dots; 5 days, 2 dots; 6 days, 3 dots; 7 days, 3 dots; 8 days, 2 dots; 9 days, 1 dot; 10 days, 0 dots. There are 19 dots in all.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 460 230\" width=\"460\" height=\"230\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"460\" height=\"230\" fill=\"#FAFAFA\"/><text x=\"230\" y=\"30\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#6F747C\" text-anchor=\"middle\" font-style=\"italic\">Each dot represents one sandpiper.</text><line x1=\"30\" y1=\"168\" x2=\"430\" y2=\"168\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"50\" y1=\"168\" x2=\"50\" y2=\"174\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"50\" y=\"188\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">1</text><line x1=\"90\" y1=\"168\" x2=\"90\" y2=\"174\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"90\" y=\"188\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">2</text><line x1=\"130\" y1=\"168\" x2=\"130\" y2=\"174\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"130\" y=\"188\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">3</text><line x1=\"170\" y1=\"168\" x2=\"170\" y2=\"174\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"170\" y=\"188\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">4</text><line x1=\"210\" y1=\"168\" x2=\"210\" y2=\"174\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"210\" y=\"188\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">5</text><line x1=\"250\" y1=\"168\" x2=\"250\" y2=\"174\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"250\" y=\"188\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">6</text><line x1=\"290\" y1=\"168\" x2=\"290\" y2=\"174\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"290\" y=\"188\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">7</text><line x1=\"330\" y1=\"168\" x2=\"330\" y2=\"174\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"330\" y=\"188\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">8</text><line x1=\"370\" y1=\"168\" x2=\"370\" y2=\"174\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"370\" y=\"188\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">9</text><line x1=\"410\" y1=\"168\" x2=\"410\" y2=\"174\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"410\" y=\"188\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">10</text><circle cx=\"90\" cy=\"155\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"130\" cy=\"155\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"130\" cy=\"139\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"170\" cy=\"155\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"170\" cy=\"139\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"170\" cy=\"123\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"170\" cy=\"107\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"170\" cy=\"91\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"210\" cy=\"155\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"210\" cy=\"139\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"250\" cy=\"155\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"250\" cy=\"139\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"250\" cy=\"123\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"290\" cy=\"155\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"290\" cy=\"139\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"290\" cy=\"123\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"330\" cy=\"155\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"330\" cy=\"139\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"370\" cy=\"155\" r=\"7\" fill=\"#324DC7\"/><text x=\"230\" y=\"216\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#1B2264\" text-anchor=\"middle\">Number of days at stopover site</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2$"
+        },
+        {
+          "id": "B",
+          "text": "$4$"
+        },
+        {
+          "id": "C",
+          "text": "$5$"
+        },
+        {
+          "id": "D",
+          "text": "$5.5$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Each dot represents one sandpiper, so there are $19$ values. The median is the middle value, which is the $10$th value when the values are listed in order. Counting dots from the left: $1$ dot at $2$ days, $2$ dots at $3$ days (total $3$), $5$ dots at $4$ days (total $8$) and $2$ dots at $5$ days (total $10$). The $10$th value is $5$, so the median is $5$ days.\n\nChoice A is incorrect. This is the median of the numbers of dots in the columns ($1$, $2$, $5$, $2$, $3$, $3$, $2$, $1$), not the median of the numbers of days.\n\nChoice B is incorrect. This is the value with the tallest column of dots. That's the mode, the most common value, not the median.\n\nChoice D is incorrect. This is the number halfway between the least value, $2$, and the greatest value, $9$. It ignores how the values are spread out between them."
+    },
+    {
+      "id": "M-0255",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The numbers of hours that $9$ members of a gym spent working out in March were $5$, $7$, $8$, $9$, $11$, $12$, $13$, $15$ and $46$. If the value $46$ is removed from this list, how do the mean and the median of the list change?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The mean decreases by $4$, and the median decreases by $1$."
+        },
+        {
+          "id": "B",
+          "text": "The mean decreases by $4$, and the median decreases by $2$."
+        },
+        {
+          "id": "C",
+          "text": "The mean decreases by $4$, and the median doesn't change."
+        },
+        {
+          "id": "D",
+          "text": "The mean decreases by about $5.1$, and the median decreases by $1$."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The $9$ values add up to $126$, so the original mean is $\\frac{126}{9} = 14$ hours. With $9$ values in order, the median is the $5$th value, $11$ hours. After $46$ is removed, the $8$ remaining values add up to $126 - 46 = 80$, so the new mean is $\\frac{80}{8} = 10$ hours. With $8$ values, the median is the mean of the $4$th and $5$th values, $\\frac{9 + 11}{2} = 10$ hours. So the mean decreases by $14 - 10 = 4$, and the median decreases by $11 - 10 = 1$.\n\nChoice B is incorrect. This uses the $4$th value, $9$, as the new median instead of the mean of the $4$th and $5$th values.\n\nChoice C is incorrect. This keeps the $5$th value, $11$, as the median. Removing an extreme value changes the median much less than the mean, but with $8$ values the middle moves to between the $4$th and $5$th values.\n\nChoice D is incorrect. This divides the new sum, $80$, by $9$ instead of by $8$, giving a new mean of about $8.9$ hours."
+    },
+    {
+      "id": "M-0256",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The histogram summarizes the lengths, in miles, of the $45$ trails shown on a hiking map. Each interval includes its left endpoint but not its right endpoint. Which interval contains the median trail length?",
+      "assets": [
+        {
+          "id": "M-0256-SVG1",
+          "kind": "svg",
+          "title": "Lengths of Trails on a Hiking Map",
+          "altText": "Histogram. The horizontal axis is labeled Trail length (miles) and runs from 0 to 10, with tick marks every 2 miles. The vertical axis is labeled Number of trails and runs from 0 to 15 in steps of 1, with a grid line at each step. Bar heights: 0 to 2 miles, 11 trails; 2 to 4 miles, 13 trails; 4 to 6 miles, 5 trails; 6 to 8 miles, 14 trails; 8 to 10 miles, 2 trails.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 460 340\" width=\"460\" height=\"340\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"460\" height=\"340\" fill=\"#FAFAFA\"/><line x1=\"80\" y1=\"260\" x2=\"410\" y2=\"260\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"80\" y1=\"245\" x2=\"410\" y2=\"245\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"80\" y1=\"230\" x2=\"410\" y2=\"230\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"80\" y1=\"215\" x2=\"410\" y2=\"215\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"80\" y1=\"200\" x2=\"410\" y2=\"200\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"80\" y1=\"185\" x2=\"410\" y2=\"185\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"80\" y1=\"170\" x2=\"410\" y2=\"170\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"80\" y1=\"155\" x2=\"410\" y2=\"155\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"80\" y1=\"140\" x2=\"410\" y2=\"140\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"80\" y1=\"125\" x2=\"410\" y2=\"125\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"80\" y1=\"110\" x2=\"410\" y2=\"110\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"80\" y1=\"95\" x2=\"410\" y2=\"95\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"80\" y1=\"80\" x2=\"410\" y2=\"80\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"80\" y1=\"65\" x2=\"410\" y2=\"65\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"80\" y1=\"50\" x2=\"410\" y2=\"50\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><rect x=\"80\" y=\"110\" width=\"66\" height=\"165\" fill=\"#E6EDF8\" stroke=\"#324DC7\" stroke-width=\"2\"/><rect x=\"146\" y=\"80\" width=\"66\" height=\"195\" fill=\"#E6EDF8\" stroke=\"#324DC7\" stroke-width=\"2\"/><rect x=\"212\" y=\"200\" width=\"66\" height=\"75\" fill=\"#E6EDF8\" stroke=\"#324DC7\" stroke-width=\"2\"/><rect x=\"278\" y=\"65\" width=\"66\" height=\"210\" fill=\"#E6EDF8\" stroke=\"#324DC7\" stroke-width=\"2\"/><rect x=\"344\" y=\"245\" width=\"66\" height=\"30\" fill=\"#E6EDF8\" stroke=\"#324DC7\" stroke-width=\"2\"/><line x1=\"80\" y1=\"275\" x2=\"420\" y2=\"275\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"80\" y1=\"275\" x2=\"80\" y2=\"42\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"74\" y1=\"275\" x2=\"80\" y2=\"275\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"70\" y=\"279\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"end\">0</text><line x1=\"74\" y1=\"260\" x2=\"80\" y2=\"260\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"70\" y=\"264\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"end\">1</text><line x1=\"74\" y1=\"245\" x2=\"80\" y2=\"245\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"70\" y=\"249\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"end\">2</text><line x1=\"74\" y1=\"230\" x2=\"80\" y2=\"230\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"70\" y=\"234\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"end\">3</text><line x1=\"74\" y1=\"215\" x2=\"80\" y2=\"215\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"70\" y=\"219\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"end\">4</text><line x1=\"74\" y1=\"200\" x2=\"80\" y2=\"200\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"70\" y=\"204\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"end\">5</text><line x1=\"74\" y1=\"185\" x2=\"80\" y2=\"185\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"70\" y=\"189\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"end\">6</text><line x1=\"74\" y1=\"170\" x2=\"80\" y2=\"170\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"70\" y=\"174\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"end\">7</text><line x1=\"74\" y1=\"155\" x2=\"80\" y2=\"155\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"70\" y=\"159\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"end\">8</text><line x1=\"74\" y1=\"140\" x2=\"80\" y2=\"140\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"70\" y=\"144\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"end\">9</text><line x1=\"74\" y1=\"125\" x2=\"80\" y2=\"125\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"70\" y=\"129\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"end\">10</text><line x1=\"74\" y1=\"110\" x2=\"80\" y2=\"110\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"70\" y=\"114\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"end\">11</text><line x1=\"74\" y1=\"95\" x2=\"80\" y2=\"95\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"70\" y=\"99\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"end\">12</text><line x1=\"74\" y1=\"80\" x2=\"80\" y2=\"80\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"70\" y=\"84\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"end\">13</text><line x1=\"74\" y1=\"65\" x2=\"80\" y2=\"65\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"70\" y=\"69\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"end\">14</text><line x1=\"74\" y1=\"50\" x2=\"80\" y2=\"50\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"70\" y=\"54\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"end\">15</text><line x1=\"80\" y1=\"275\" x2=\"80\" y2=\"281\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"80\" y=\"296\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"middle\">0</text><line x1=\"146\" y1=\"275\" x2=\"146\" y2=\"281\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"146\" y=\"296\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"middle\">2</text><line x1=\"212\" y1=\"275\" x2=\"212\" y2=\"281\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"212\" y=\"296\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"middle\">4</text><line x1=\"278\" y1=\"275\" x2=\"278\" y2=\"281\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"278\" y=\"296\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"middle\">6</text><line x1=\"344\" y1=\"275\" x2=\"344\" y2=\"281\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"344\" y=\"296\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"middle\">8</text><line x1=\"410\" y1=\"275\" x2=\"410\" y2=\"281\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"410\" y=\"296\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"middle\">10</text><text x=\"245\" y=\"322\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#1B2264\" text-anchor=\"middle\">Trail length (miles)</text><text x=\"28\" y=\"158\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#1B2264\" text-anchor=\"middle\" transform=\"rotate(-90 28 158)\">Number of trails</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "From $0$ to $2$ miles"
+        },
+        {
+          "id": "B",
+          "text": "From $2$ to $4$ miles"
+        },
+        {
+          "id": "C",
+          "text": "From $4$ to $6$ miles"
+        },
+        {
+          "id": "D",
+          "text": "From $6$ to $8$ miles"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. With $45$ trails, the median is the $23$rd length when the lengths are listed in order. The first interval has $11$ trails, and the first two intervals together have $11 + 13 = 24$ trails. Since $23$ is greater than $11$ but not greater than $24$, the $23$rd length is in the interval from $2$ to $4$ miles.\n\nChoice A is incorrect. This is the interval whose bar height, $11$, is the median of the five bar heights ($2$, $5$, $11$, $13$, $14$). The median trail length depends on counting trails, not on the middle bar height.\n\nChoice C is incorrect. This is the middle interval on the horizontal axis, which ignores how many trails are in each interval.\n\nChoice D is incorrect. This is the interval with the tallest bar. It contains the most trails, but it doesn't contain the $23$rd length."
+    },
+    {
+      "id": "M-0257",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The table shows the number of people living in each of $50$ households surveyed in a town. How much greater is the mean number of people per household than the median number of people per household?",
+      "assets": [
+        {
+          "id": "M-0257-T1",
+          "kind": "table",
+          "title": "People per Household",
+          "altText": "Table with two columns. 1 person: 9 households. 2 people: 17 households. 3 people: 11 households. 4 people: 8 households. 5 people: 5 households.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Household survey results",
+            "headers": [
+              "Number of people in household",
+              "Number of households"
+            ],
+            "rows": [
+              [
+                "1",
+                "9"
+              ],
+              [
+                "2",
+                "17"
+              ],
+              [
+                "3",
+                "11"
+              ],
+              [
+                "4",
+                "8"
+              ],
+              [
+                "5",
+                "5"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$0$"
+        },
+        {
+          "id": "B",
+          "text": "$0.34$"
+        },
+        {
+          "id": "C",
+          "text": "$0.66$"
+        },
+        {
+          "id": "D",
+          "text": "$1$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The total number of people is $1(9) + 2(17) + 3(11) + 4(8) + 5(5) = 9 + 34 + 33 + 32 + 25 = 133$, so the mean is $\\frac{133}{50} = 2.66$ people per household. With $50$ households, the median is the mean of the $25$th and $26$th values in order. The first $9$ households have $1$ person and the next $17$ have $2$ people, so the $10$th through $26$th values are all $2$. The median is $2$, so the mean is $2.66 - 2 = 0.66$ greater. This makes sense: the data are skewed to the right, and the smaller number of larger households pulls the mean above the median.\n\nChoice A is incorrect. This ignores the number of households in the second column. The mean and the median of just the five values $1$, $2$, $3$, $4$ and $5$ are both $3$.\n\nChoice B is incorrect. This is $3 - 2.66$. It uses $3$, the middle value in the first column, as the median instead of finding the median of all $50$ values.\n\nChoice D is incorrect. This is $3 - 2$. It uses $3$, the mean of the five values in the first column, as the mean instead of weighting each value by its number of households."
+    },
+    {
+      "id": "M-0258",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The table shows the frequency of each value in data set X and in data set Y. Each data set contains $20$ values. Which of the following is true about the standard deviations of the two data sets?",
+      "assets": [
+        {
+          "id": "M-0258-T1",
+          "kind": "table",
+          "title": "Frequencies in Data Sets X and Y",
+          "altText": "Table with three columns. Value 1: frequency 6 in data set X, 1 in data set Y. Value 2: 2 in X, 4 in Y. Value 3: 4 in X, 10 in Y. Value 4: 2 in X, 4 in Y. Value 5: 6 in X, 1 in Y.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Frequency of each value",
+            "headers": [
+              "Value",
+              "Frequency in data set X",
+              "Frequency in data set Y"
+            ],
+            "rows": [
+              [
+                "1",
+                "6",
+                "1"
+              ],
+              [
+                "2",
+                "2",
+                "4"
+              ],
+              [
+                "3",
+                "4",
+                "10"
+              ],
+              [
+                "4",
+                "2",
+                "4"
+              ],
+              [
+                "5",
+                "6",
+                "1"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "The standard deviation of data set X is greater than the standard deviation of data set Y."
+        },
+        {
+          "id": "B",
+          "text": "The standard deviation of data set X is less than the standard deviation of data set Y."
+        },
+        {
+          "id": "C",
+          "text": "The standard deviations of data set X and data set Y are equal."
+        },
+        {
+          "id": "D",
+          "text": "There is not enough information to compare the standard deviations."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Standard deviation measures how far the values typically are from the mean. Both frequency patterns are symmetric about the value $3$, so both data sets have a mean of $3$. In data set X, $12$ of the $20$ values are $1$ or $5$, which are $2$ units from the mean, and only $4$ values equal the mean. In data set Y, $10$ of the $20$ values equal the mean, and only $2$ values are $2$ units away from it. The values in data set X are spread farther from the mean, so data set X has the greater standard deviation.\n\nChoice B is incorrect. This compares how spread out the frequencies are ($6$, $2$, $4$, $2$, $6$ for X and $1$, $4$, $10$, $4$, $1$ for Y) instead of how spread out the values themselves are.\n\nChoice C is incorrect. The two data sets have the same possible values, the same mean and the same range, but standard deviation also depends on how many values lie far from the mean.\n\nChoice D is incorrect. The table tells you every value in both data sets, which is enough to compare their spread without calculating the standard deviations."
+    },
+    {
+      "id": "M-0259",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "At a community garden, the $12$ volunteers in the morning group harvested a mean of $8.5$ pounds of tomatoes each, and the $18$ volunteers in the afternoon group harvested a mean of $6$ pounds each. What is the mean number of pounds of tomatoes harvested per volunteer for all $30$ volunteers?",
+      "acceptedAnswers": {
+        "exactRational": "7",
+        "acceptedDecimals": [
+          "7"
+        ],
+        "displayAnswer": "7"
+      },
+      "explanation": "The morning group harvested a total of $12(8.5) = 102$ pounds, and the afternoon group harvested a total of $18(6) = 108$ pounds. Together the $30$ volunteers harvested $102 + 108 = 210$ pounds, so the mean is $\\frac{210}{30} = 7$ pounds per volunteer. This isn't the mean of $8.5$ and $6$, which is $7.25$, because the afternoon group has more volunteers and so counts for more."
+    },
+    {
+      "id": "M-0260",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "The box plot summarizes the lengths, in meters, of the $40$ steel beams delivered for a bridge construction project. How many meters greater is the range of the lengths than the interquartile range of the lengths?",
+      "assets": [
+        {
+          "id": "M-0260-SVG1",
+          "kind": "svg",
+          "title": "Lengths of Steel Beams",
+          "altText": "Box plot. The horizontal axis is labeled Length (meters) and runs from 4 to 22 in steps of 1, with a vertical grid line at each meter. The left whisker starts at the minimum, 6 meters. The box runs from the first quartile, 9 meters, to the third quartile, 14 meters, with the median line at 11 meters. The right whisker ends at the maximum, 20 meters.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 460 210\" width=\"460\" height=\"210\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"460\" height=\"210\" fill=\"#FAFAFA\"/><line x1=\"50\" y1=\"40\" x2=\"50\" y2=\"140\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"70\" y1=\"40\" x2=\"70\" y2=\"140\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"90\" y1=\"40\" x2=\"90\" y2=\"140\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"110\" y1=\"40\" x2=\"110\" y2=\"140\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"130\" y1=\"40\" x2=\"130\" y2=\"140\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"150\" y1=\"40\" x2=\"150\" y2=\"140\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"170\" y1=\"40\" x2=\"170\" y2=\"140\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"190\" y1=\"40\" x2=\"190\" y2=\"140\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"210\" y1=\"40\" x2=\"210\" y2=\"140\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"230\" y1=\"40\" x2=\"230\" y2=\"140\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"250\" y1=\"40\" x2=\"250\" y2=\"140\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"270\" y1=\"40\" x2=\"270\" y2=\"140\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"290\" y1=\"40\" x2=\"290\" y2=\"140\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"310\" y1=\"40\" x2=\"310\" y2=\"140\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"330\" y1=\"40\" x2=\"330\" y2=\"140\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"350\" y1=\"40\" x2=\"350\" y2=\"140\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"370\" y1=\"40\" x2=\"370\" y2=\"140\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"390\" y1=\"40\" x2=\"390\" y2=\"140\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"410\" y1=\"40\" x2=\"410\" y2=\"140\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"40\" y1=\"140\" x2=\"420\" y2=\"140\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"50\" y1=\"140\" x2=\"50\" y2=\"146\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"50\" y=\"162\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"middle\">4</text><line x1=\"70\" y1=\"140\" x2=\"70\" y2=\"146\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"70\" y=\"162\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"middle\">5</text><line x1=\"90\" y1=\"140\" x2=\"90\" y2=\"146\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"90\" y=\"162\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"middle\">6</text><line x1=\"110\" y1=\"140\" x2=\"110\" y2=\"146\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"110\" y=\"162\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"middle\">7</text><line x1=\"130\" y1=\"140\" x2=\"130\" y2=\"146\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"130\" y=\"162\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"middle\">8</text><line x1=\"150\" y1=\"140\" x2=\"150\" y2=\"146\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"150\" y=\"162\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"middle\">9</text><line x1=\"170\" y1=\"140\" x2=\"170\" y2=\"146\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"170\" y=\"162\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"middle\">10</text><line x1=\"190\" y1=\"140\" x2=\"190\" y2=\"146\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"190\" y=\"162\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"middle\">11</text><line x1=\"210\" y1=\"140\" x2=\"210\" y2=\"146\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"210\" y=\"162\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"middle\">12</text><line x1=\"230\" y1=\"140\" x2=\"230\" y2=\"146\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"230\" y=\"162\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"middle\">13</text><line x1=\"250\" y1=\"140\" x2=\"250\" y2=\"146\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"250\" y=\"162\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"middle\">14</text><line x1=\"270\" y1=\"140\" x2=\"270\" y2=\"146\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"270\" y=\"162\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"middle\">15</text><line x1=\"290\" y1=\"140\" x2=\"290\" y2=\"146\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"290\" y=\"162\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"middle\">16</text><line x1=\"310\" y1=\"140\" x2=\"310\" y2=\"146\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"310\" y=\"162\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"middle\">17</text><line x1=\"330\" y1=\"140\" x2=\"330\" y2=\"146\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"330\" y=\"162\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"middle\">18</text><line x1=\"350\" y1=\"140\" x2=\"350\" y2=\"146\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"350\" y=\"162\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"middle\">19</text><line x1=\"370\" y1=\"140\" x2=\"370\" y2=\"146\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"370\" y=\"162\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"middle\">20</text><line x1=\"390\" y1=\"140\" x2=\"390\" y2=\"146\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"390\" y=\"162\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"middle\">21</text><line x1=\"410\" y1=\"140\" x2=\"410\" y2=\"146\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"410\" y=\"162\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"middle\">22</text><line x1=\"90\" y1=\"90\" x2=\"150\" y2=\"90\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"250\" y1=\"90\" x2=\"370\" y2=\"90\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"90\" y1=\"78\" x2=\"90\" y2=\"102\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"370\" y1=\"78\" x2=\"370\" y2=\"102\" stroke=\"#1B2264\" stroke-width=\"2\"/><rect x=\"150\" y=\"65\" width=\"100\" height=\"50\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"190\" y1=\"65\" x2=\"190\" y2=\"115\" stroke=\"#1B2264\" stroke-width=\"3\"/><text x=\"230\" y=\"196\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#1B2264\" text-anchor=\"middle\">Length (meters)</text></svg>"
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "9",
+        "acceptedDecimals": [
+          "9"
+        ],
+        "displayAnswer": "9"
+      },
+      "explanation": "The box plot shows a minimum length of $6$ meters, a first quartile of $9$ meters, a median of $11$ meters, a third quartile of $14$ meters and a maximum length of $20$ meters. The range is the maximum minus the minimum: $20 - 6 = 14$ meters. The interquartile range is the third quartile minus the first quartile: $14 - 9 = 5$ meters. So the range is $14 - 5 = 9$ meters greater than the interquartile range."
+    },
+    {
+      "id": "M-0261",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A museum recorded its attendance on each of $8$ days. The mean daily attendance was $420$ visitors, and the median was $366$ visitors. When the $8$ values are listed from least to greatest, the fourth value is $360$. The greatest value, $840$ visitors, occurred on a holiday. If the holiday is removed from the data, what are the mean and the median of the remaining $7$ values?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The mean is $315$ visitors, and the median is $360$ visitors."
+        },
+        {
+          "id": "B",
+          "text": "The mean is $360$ visitors, and the median is $360$ visitors."
+        },
+        {
+          "id": "C",
+          "text": "The mean is $315$ visitors, and the median is $366$ visitors."
+        },
+        {
+          "id": "D",
+          "text": "The mean is $360$ visitors, and the median is $366$ visitors."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The total attendance for the $8$ days is $8(420) = 3{,}360$ visitors. Removing the holiday leaves $3{,}360 - 840 = 2{,}520$ visitors over $7$ days, so the new mean is $\\frac{2{,}520}{7} = 360$ visitors. For the median: with $8$ values, the median of $366$ is the mean of the $4$th and $5$th values. Because the holiday had the greatest attendance, removing it leaves the other $7$ values in the same order. The median of $7$ values is the $4$th value, which is $360$. So the mean is $360$ visitors, and the median is $360$ visitors.\n\nChoice A is incorrect. This uses the correct median but divides the remaining total, $2{,}520$, by $8$ instead of by the $7$ days that remain.\n\nChoice C is incorrect. This divides the remaining total by $8$ instead of $7$, and it also assumes the median stays $366$. Removing a value changes which values are in the middle.\n\nChoice D is incorrect. This finds the mean correctly but assumes that removing the greatest value can't change the median. With $7$ values left, the median is the $4$th value, $360$, not the mean of the $4$th and $5$th values."
+    },
+    {
+      "id": "M-0262",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A wind farm recorded its total energy output, in megawatt-hours (MWh), on each of $30$ days. The median daily output was $150$ MWh, and the mean daily output was $190$ MWh. Which of the following must be true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Exactly $15$ of the days had an output less than $150$ MWh."
+        },
+        {
+          "id": "B",
+          "text": "On at least one of the days, the output was exactly $150$ MWh."
+        },
+        {
+          "id": "C",
+          "text": "More than $15$ of the days had an output less than $190$ MWh."
+        },
+        {
+          "id": "D",
+          "text": "At least one of the days had an output greater than $190$ MWh."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Suppose no day had an output greater than $190$ MWh. Then every day's output would be at most $190$ MWh, and the only way for the mean to be $190$ MWh would be for every day's output to be exactly $190$ MWh. But then the median would also be $190$ MWh, not $150$ MWh. So at least one day must have had an output greater than $190$ MWh. In general, unless all the values in a data set are equal, some values are above the mean.\n\nChoice A is incorrect. The median of $30$ values is the mean of the $15$th and $16$th values in order, but some values can equal the median. For example, if the $15$th and $16$th values were both exactly $150$ MWh, at most $14$ days would have had an output less than $150$ MWh.\n\nChoice B is incorrect. The median of $30$ values is the mean of the $15$th and $16$th values, which doesn't have to be one of the values. For example, the $15$th and $16$th values could be $140$ MWh and $160$ MWh, with no day at exactly $150$ MWh.\n\nChoice C is incorrect. Because the mean is greater than the median, the data are probably skewed to the right, and often more than half of the values are below the mean. But this doesn't have to happen. For example, the $15$th value could be $100$ MWh and the $16$th value $200$ MWh. Then only $15$ days had an output less than $190$ MWh, and a few very large values could still make the mean $190$ MWh."
+    },
+    {
+      "id": "M-0263",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The dot plots show the lengths, to the nearest centimeter, of $12$ young trout from each of two tanks at a fish hatchery. Which statement correctly compares the ranges and the standard deviations of the lengths in the two tanks?",
+      "assets": [
+        {
+          "id": "M-0263-SVG1",
+          "kind": "svg",
+          "title": "Trout Lengths in Two Tanks",
+          "altText": "Two dot plots, each above a horizontal axis labeled Length (centimeters) with tick marks at every whole number from 1 to 11. Tank A: 6 dots at 4 and 6 dots at 8, for 12 dots in all. Tank B: 1 dot at 2, 10 dots at 6, and 1 dot at 10, for 12 dots in all.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 440 340\" width=\"440\" height=\"340\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"440\" height=\"340\" fill=\"#FAFAFA\"/><text x=\"20\" y=\"24\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"start\" font-weight=\"bold\">Tank A</text><line x1=\"30\" y1=\"115\" x2=\"430\" y2=\"115\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"115\" x2=\"40\" y2=\"121\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"40\" y=\"135\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">1</text><line x1=\"78\" y1=\"115\" x2=\"78\" y2=\"121\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"78\" y=\"135\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">2</text><line x1=\"116\" y1=\"115\" x2=\"116\" y2=\"121\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"116\" y=\"135\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">3</text><line x1=\"154\" y1=\"115\" x2=\"154\" y2=\"121\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"154\" y=\"135\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">4</text><line x1=\"192\" y1=\"115\" x2=\"192\" y2=\"121\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"192\" y=\"135\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">5</text><line x1=\"230\" y1=\"115\" x2=\"230\" y2=\"121\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"230\" y=\"135\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">6</text><line x1=\"268\" y1=\"115\" x2=\"268\" y2=\"121\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"268\" y=\"135\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">7</text><line x1=\"306\" y1=\"115\" x2=\"306\" y2=\"121\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"306\" y=\"135\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">8</text><line x1=\"344\" y1=\"115\" x2=\"344\" y2=\"121\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"344\" y=\"135\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">9</text><line x1=\"382\" y1=\"115\" x2=\"382\" y2=\"121\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"382\" y=\"135\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">10</text><line x1=\"420\" y1=\"115\" x2=\"420\" y2=\"121\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"420\" y=\"135\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">11</text><text x=\"230\" y=\"152\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#1B2264\" text-anchor=\"middle\">Length (centimeters)</text><circle cx=\"154\" cy=\"106\" r=\"5\" fill=\"#324DC7\"/><circle cx=\"154\" cy=\"94\" r=\"5\" fill=\"#324DC7\"/><circle cx=\"154\" cy=\"82\" r=\"5\" fill=\"#324DC7\"/><circle cx=\"154\" cy=\"70\" r=\"5\" fill=\"#324DC7\"/><circle cx=\"154\" cy=\"58\" r=\"5\" fill=\"#324DC7\"/><circle cx=\"154\" cy=\"46\" r=\"5\" fill=\"#324DC7\"/><circle cx=\"306\" cy=\"106\" r=\"5\" fill=\"#324DC7\"/><circle cx=\"306\" cy=\"94\" r=\"5\" fill=\"#324DC7\"/><circle cx=\"306\" cy=\"82\" r=\"5\" fill=\"#324DC7\"/><circle cx=\"306\" cy=\"70\" r=\"5\" fill=\"#324DC7\"/><circle cx=\"306\" cy=\"58\" r=\"5\" fill=\"#324DC7\"/><circle cx=\"306\" cy=\"46\" r=\"5\" fill=\"#324DC7\"/><text x=\"20\" y=\"175\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"start\" font-weight=\"bold\">Tank B</text><line x1=\"30\" y1=\"300\" x2=\"430\" y2=\"300\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"300\" x2=\"40\" y2=\"306\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"40\" y=\"320\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">1</text><line x1=\"78\" y1=\"300\" x2=\"78\" y2=\"306\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"78\" y=\"320\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">2</text><line x1=\"116\" y1=\"300\" x2=\"116\" y2=\"306\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"116\" y=\"320\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">3</text><line x1=\"154\" y1=\"300\" x2=\"154\" y2=\"306\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"154\" y=\"320\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">4</text><line x1=\"192\" y1=\"300\" x2=\"192\" y2=\"306\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"192\" y=\"320\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">5</text><line x1=\"230\" y1=\"300\" x2=\"230\" y2=\"306\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"230\" y=\"320\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">6</text><line x1=\"268\" y1=\"300\" x2=\"268\" y2=\"306\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"268\" y=\"320\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">7</text><line x1=\"306\" y1=\"300\" x2=\"306\" y2=\"306\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"306\" y=\"320\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">8</text><line x1=\"344\" y1=\"300\" x2=\"344\" y2=\"306\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"344\" y=\"320\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">9</text><line x1=\"382\" y1=\"300\" x2=\"382\" y2=\"306\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"382\" y=\"320\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">10</text><line x1=\"420\" y1=\"300\" x2=\"420\" y2=\"306\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"420\" y=\"320\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">11</text><text x=\"230\" y=\"337\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#1B2264\" text-anchor=\"middle\">Length (centimeters)</text><circle cx=\"78\" cy=\"291\" r=\"5\" fill=\"#324DC7\"/><circle cx=\"230\" cy=\"291\" r=\"5\" fill=\"#324DC7\"/><circle cx=\"230\" cy=\"279\" r=\"5\" fill=\"#324DC7\"/><circle cx=\"230\" cy=\"267\" r=\"5\" fill=\"#324DC7\"/><circle cx=\"230\" cy=\"255\" r=\"5\" fill=\"#324DC7\"/><circle cx=\"230\" cy=\"243\" r=\"5\" fill=\"#324DC7\"/><circle cx=\"230\" cy=\"231\" r=\"5\" fill=\"#324DC7\"/><circle cx=\"230\" cy=\"219\" r=\"5\" fill=\"#324DC7\"/><circle cx=\"230\" cy=\"207\" r=\"5\" fill=\"#324DC7\"/><circle cx=\"230\" cy=\"195\" r=\"5\" fill=\"#324DC7\"/><circle cx=\"230\" cy=\"183\" r=\"5\" fill=\"#324DC7\"/><circle cx=\"382\" cy=\"291\" r=\"5\" fill=\"#324DC7\"/></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Tank A has the greater range and the greater standard deviation."
+        },
+        {
+          "id": "B",
+          "text": "Tank B has the greater range and the greater standard deviation."
+        },
+        {
+          "id": "C",
+          "text": "Tank B has the greater range, and the two standard deviations are equal."
+        },
+        {
+          "id": "D",
+          "text": "Tank B has the greater range, but Tank A has the greater standard deviation."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The range is the greatest value minus the least value. For Tank A, the range is $8 - 4 = 4$ centimeters, and for Tank B, it is $10 - 2 = 8$ centimeters, so Tank B has the greater range. Standard deviation measures how far the values typically are from the mean. Both dot plots are symmetric about $6$, so both means are $6$ centimeters. In Tank A, every one of the $12$ lengths is $2$ centimeters from the mean. In Tank B, $10$ of the $12$ lengths are exactly at the mean, and only $2$ lengths are away from it. The lengths in Tank B are typically much closer to the mean, so Tank A has the greater standard deviation, even though Tank B has the greater range.\n\nChoice A is incorrect. Tank A does have the greater standard deviation, but its range, $4$ centimeters, is less than Tank B's range, $8$ centimeters. This assumes the data set with the greater standard deviation must also have the greater range.\n\nChoice B is incorrect. This assumes the data set with the greater range must have the greater standard deviation. The range depends only on the two most extreme values, but the standard deviation depends on all the values, and most of Tank B's lengths are exactly at the mean.\n\nChoice C is incorrect. Having the same mean, or being symmetric about the same value, doesn't make two standard deviations equal. The lengths in Tank A are spread farther from the mean than most of the lengths in Tank B."
+    },
+    {
+      "id": "M-0264",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The frequency table shows the number of cars a ferry carried on each of its trips last month, where $k$ is a positive integer. The median number of cars per trip is $14$. What is the greatest possible value of $k$?",
+      "assets": [
+        {
+          "id": "M-0264-T1",
+          "kind": "table",
+          "title": "Cars per Ferry Trip",
+          "altText": "A frequency table with columns Number of cars and Number of trips. 10 cars: 3 trips. 12 cars: k trips. 14 cars: 7 trips. 16 cars: 6 trips. 18 cars: 4 trips.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Cars carried per ferry trip last month",
+            "headers": [
+              "Number of cars",
+              "Number of trips"
+            ],
+            "rows": [
+              [
+                "10",
+                "3"
+              ],
+              [
+                "12",
+                "k"
+              ],
+              [
+                "14",
+                "7"
+              ],
+              [
+                "16",
+                "6"
+              ],
+              [
+                "18",
+                "4"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$6$"
+        },
+        {
+          "id": "B",
+          "text": "$7$"
+        },
+        {
+          "id": "C",
+          "text": "$13$"
+        },
+        {
+          "id": "D",
+          "text": "$14$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The ferry made $3 + k + 7 + 6 + 4 = 20 + k$ trips. The median is $14$ exactly when fewer than half of the trips carried fewer than $14$ cars and fewer than half carried more than $14$ cars, because then the middle value (or both middle values) must be $14$. There are $3 + k$ trips with fewer than $14$ cars, so $3 + k < \\frac{20 + k}{2}$. Multiplying both sides by $2$ gives $6 + 2k < 20 + k$, so $k < 14$. There are $10$ trips with more than $14$ cars, and $10 < \\frac{20 + k}{2}$ for every positive $k$. So the greatest possible value is $k = 13$. Check: with $k = 13$, there are $33$ trips, and the median is the $17$th value. The $1$st through $3$rd values are $10$, the $4$th through $16$th are $12$, and the $17$th through $23$rd are $14$, so the median is $14$.\n\nChoice A is incorrect. This assumes that $12$ cars can't be more common than $14$ cars, so $k$ must be less than $7$. That is a condition on the mode, not the median.\n\nChoice B is incorrect. This is the greatest $k$ for which the number of trips with fewer than $14$ cars, $3 + k$, is no more than the number of trips with more than $14$ cars, $10$. That isn't required, because the $7$ trips with exactly $14$ cars sit in the middle and can absorb the difference. For example, $k = 13$ also gives a median of $14$.\n\nChoice D is incorrect. With $k = 14$, there are $34$ trips, and the median is the mean of the $17$th and $18$th values. The $17$th value is $12$ and the $18$th value is $14$, so the median is $13$, not $14$."
+    },
+    {
+      "id": "M-0265",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The table shows the fuel efficiency, in miles per gallon, of a delivery van on each of $20$ trips. What is the mean fuel efficiency, in miles per gallon, of the trips with a fuel efficiency greater than the median fuel efficiency of all $20$ trips?",
+      "assets": [
+        {
+          "id": "M-0265-T1",
+          "kind": "table",
+          "title": "Fuel Efficiency of a Delivery Van",
+          "altText": "A frequency table with columns Fuel efficiency (miles per gallon) and Number of trips. 17: 2 trips. 18: 4 trips. 19: 4 trips. 20: 5 trips. 21: 2 trips. 22: 3 trips.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Fuel efficiency on 20 trips",
+            "headers": [
+              "Fuel efficiency (miles per gallon)",
+              "Number of trips"
+            ],
+            "rows": [
+              [
+                "17",
+                "2"
+              ],
+              [
+                "18",
+                "4"
+              ],
+              [
+                "19",
+                "4"
+              ],
+              [
+                "20",
+                "5"
+              ],
+              [
+                "21",
+                "2"
+              ],
+              [
+                "22",
+                "3"
+              ]
+            ]
+          }
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "104/5",
+        "acceptedDecimals": [
+          "20.8"
+        ],
+        "displayAnswer": "104/5 (or 20.8)"
+      },
+      "explanation": "With $20$ trips, the median is the mean of the $10$th and $11$th values in order. From the table, the $1$st and $2$nd values are $17$, the $3$rd through $6$th are $18$, the $7$th through $10$th are $19$, and the $11$th through $15$th are $20$. So the median is $\\frac{19 + 20}{2} = 19.5$ miles per gallon.\n\nThe trips with a fuel efficiency greater than $19.5$ miles per gallon are the $5$ trips at $20$, the $2$ trips at $21$, and the $3$ trips at $22$, which is $10$ trips in all. Their mean is $\\frac{5(20) + 2(21) + 3(22)}{10} = \\frac{100 + 42 + 66}{10} = \\frac{208}{10} = 20.8$ miles per gallon. Each fuel efficiency has to be weighted by its number of trips; the plain average of $20$, $21$, and $22$, which is $21$, ignores those counts."
+    },
+    {
+      "id": "M-0266",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The histogram summarizes the masses of $50$ apples picked from an orchard. Later, $14$ more apples were picked, each with a mass between $120$ and $140$ grams. Which interval contains the median mass of all $64$ apples?",
+      "assets": [
+        {
+          "id": "M-0266-SVG1",
+          "kind": "svg",
+          "title": "Masses of 50 Apples",
+          "altText": "A histogram with a horizontal axis labeled Mass (grams) from 120 to 240 in intervals of 20 grams and a vertical axis labeled Number of apples from 0 to 14 in steps of 2. Bar heights: 120 to 140 grams, 3; 140 to 160 grams, 7; 160 to 180 grams, 12; 180 to 200 grams, 9; 200 to 220 grams, 11; 220 to 240 grams, 8. A note says each interval includes its left endpoint but not its right endpoint.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 460 325\" width=\"460\" height=\"325\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"460\" height=\"325\" fill=\"#FAFAFA\"/><text x=\"62\" y=\"269\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">0</text><line x1=\"70\" y1=\"232.86\" x2=\"440\" y2=\"232.86\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"62\" y=\"236.86\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">2</text><line x1=\"70\" y1=\"200.71\" x2=\"440\" y2=\"200.71\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"62\" y=\"204.71\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">4</text><line x1=\"70\" y1=\"168.57\" x2=\"440\" y2=\"168.57\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"62\" y=\"172.57\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">6</text><line x1=\"70\" y1=\"136.43\" x2=\"440\" y2=\"136.43\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"62\" y=\"140.43\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">8</text><line x1=\"70\" y1=\"104.29\" x2=\"440\" y2=\"104.29\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"62\" y=\"108.29\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">10</text><line x1=\"70\" y1=\"72.14\" x2=\"440\" y2=\"72.14\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"62\" y=\"76.14\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">12</text><line x1=\"70\" y1=\"40\" x2=\"440\" y2=\"40\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"62\" y=\"44\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">14</text><rect x=\"70\" y=\"216.79\" width=\"61.67\" height=\"48.21\" fill=\"#E6EDF8\" stroke=\"#324DC7\" stroke-width=\"1.5\"/><rect x=\"131.67\" y=\"152.5\" width=\"61.67\" height=\"112.5\" fill=\"#E6EDF8\" stroke=\"#324DC7\" stroke-width=\"1.5\"/><rect x=\"193.33\" y=\"72.14\" width=\"61.67\" height=\"192.86\" fill=\"#E6EDF8\" stroke=\"#324DC7\" stroke-width=\"1.5\"/><rect x=\"255\" y=\"120.36\" width=\"61.67\" height=\"144.64\" fill=\"#E6EDF8\" stroke=\"#324DC7\" stroke-width=\"1.5\"/><rect x=\"316.67\" y=\"88.21\" width=\"61.67\" height=\"176.79\" fill=\"#E6EDF8\" stroke=\"#324DC7\" stroke-width=\"1.5\"/><rect x=\"378.33\" y=\"136.43\" width=\"61.67\" height=\"128.57\" fill=\"#E6EDF8\" stroke=\"#324DC7\" stroke-width=\"1.5\"/><line x1=\"70\" y1=\"265\" x2=\"440\" y2=\"265\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"70\" y1=\"265\" x2=\"70\" y2=\"35\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"70\" y1=\"265\" x2=\"70\" y2=\"271\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"70\" y=\"285\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">120</text><line x1=\"131.67\" y1=\"265\" x2=\"131.67\" y2=\"271\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"131.67\" y=\"285\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">140</text><line x1=\"193.33\" y1=\"265\" x2=\"193.33\" y2=\"271\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"193.33\" y=\"285\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">160</text><line x1=\"255\" y1=\"265\" x2=\"255\" y2=\"271\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"255\" y=\"285\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">180</text><line x1=\"316.67\" y1=\"265\" x2=\"316.67\" y2=\"271\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"316.67\" y=\"285\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">200</text><line x1=\"378.33\" y1=\"265\" x2=\"378.33\" y2=\"271\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"378.33\" y=\"285\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">220</text><line x1=\"440\" y1=\"265\" x2=\"440\" y2=\"271\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"440\" y=\"285\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">240</text><text x=\"255\" y=\"303\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#1B2264\" text-anchor=\"middle\">Mass (grams)</text><text x=\"20\" y=\"152.5\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#1B2264\" text-anchor=\"middle\" transform=\"rotate(-90 20 152.5)\">Number of apples</text><text x=\"255\" y=\"321\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#6F747C\" text-anchor=\"middle\" font-style=\"italic\">Each interval includes its left endpoint but not its right endpoint.</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$120$ to $140$ grams"
+        },
+        {
+          "id": "B",
+          "text": "$160$ to $180$ grams"
+        },
+        {
+          "id": "C",
+          "text": "$180$ to $200$ grams"
+        },
+        {
+          "id": "D",
+          "text": "$200$ to $220$ grams"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The $14$ new apples all belong in the lowest interval, so the numbers of apples in the intervals, from lightest to heaviest, become $3 + 14 = 17$, $7$, $12$, $9$, $11$, and $8$. With $64$ values, the median is the mean of the $32$nd and $33$rd values in order. Counting up from the lightest apples, the $120$ to $140$ interval holds the $1$st through $17$th values, the $140$ to $160$ interval holds the $18$th through $24$th values, and the $160$ to $180$ interval holds the $25$th through $36$th values. Both the $32$nd and $33$rd values are in the $160$ to $180$ interval, so the median is in that interval.\n\nChoice A is incorrect. After the $14$ apples are added, this interval has the tallest bar, so it contains the mode, not the median.\n\nChoice C is incorrect. This interval contains the median of the original $50$ apples (the $25$th and $26$th values). Adding $14$ apples that are among the lightest shifts the median down.\n\nChoice D is incorrect. This is where the $32$nd and $33$rd values fall if the $14$ new apples are left out of the counts. The new apples are among the lightest, so they must be counted first."
+    },
+    {
+      "id": "M-0267",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A paint store mixed $6$ batches of a custom color. The amounts of blue tint, in milliliters, used in the batches were $20$, $26$, $26$, $30$, $34$, and $x$. The mean of the $6$ amounts is $2$ milliliters greater than the median of the $6$ amounts. What is the value of $x$?",
+      "acceptedAnswers": {
+        "exactRational": "44",
+        "acceptedDecimals": [
+          "44"
+        ],
+        "displayAnswer": "44"
+      },
+      "explanation": "The median depends on where $x$ falls when the $6$ amounts are listed in order, so consider each possibility. The sum of the $5$ known amounts is $20 + 26 + 26 + 30 + 34 = 136$, so the mean of all $6$ amounts is $\\frac{136 + x}{6}$. The median of $6$ values is the mean of the $3$rd and $4$th values in order.\n\nIf $x \\le 26$, the $3$rd and $4$th values are $26$ and $26$, so the median is $26$ and the mean must be $28$. Then $136 + x = 168$, so $x = 32$. That contradicts $x \\le 26$.\n\nIf $26 \\le x \\le 30$, the $3$rd and $4$th values are $26$ and $x$, so the median is $\\frac{26 + x}{2}$. Then $\\frac{136 + x}{6} = \\frac{26 + x}{2} + 2$. Multiplying both sides by $6$ gives $136 + x = 90 + 3x$, so $x = 23$. That contradicts $26 \\le x \\le 30$.\n\nIf $x \\ge 30$, the $3$rd and $4$th values are $26$ and $30$, so the median is $28$ and the mean must be $30$. Then $136 + x = 180$, so $x = 44$, which does satisfy $x \\ge 30$.\n\nCheck: the amounts $20$, $26$, $26$, $30$, $34$, and $44$ have a mean of $\\frac{180}{6} = 30$ and a median of $\\frac{26 + 30}{2} = 28$, and $30$ is $2$ greater than $28$. So $x = 44$."
+    },
+    {
+      "id": "M-0268",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A data set consists of $9$ numbers. The mean of the data set is $m$, and the median is $M$, where $m > M$. The numbers $m$ and $M$ are added to the data set, forming a new data set of $11$ numbers. Which of the following must be true about the new data set?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its mean is less than $m$, and its median is $M$."
+        },
+        {
+          "id": "B",
+          "text": "Its mean is $m$, and its median is $M$."
+        },
+        {
+          "id": "C",
+          "text": "Its mean is less than $m$, and its median is greater than $M$."
+        },
+        {
+          "id": "D",
+          "text": "Its mean is $m$, and its median is greater than $M$."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The sum of the original $9$ numbers is $9m$, so the sum of the $11$ numbers is $9m + m + M = 10m + M$, and the new mean is $\\frac{10m + M}{11}$. Because $M < m$, $10m + M < 11m$, so the new mean is less than $m$. For the median: $M$ is the $5$th of the original $9$ numbers in order, so $5$ of the original numbers are less than or equal to $M$ and $5$ are greater than or equal to $M$. In the new data set, at least $6$ numbers are less than or equal to $M$ (those $5$ and the added $M$), so the $6$th number in order is at most $M$. Also, at least $7$ numbers are greater than or equal to $M$ (those $5$, the added $M$, and $m$), so at most $4$ numbers are less than $M$, and the $6$th number is at least $M$. The median of $11$ numbers is the $6$th number, so the new median is exactly $M$.\n\nChoice B is incorrect. Adding a value equal to the mean, $m$, by itself would keep the mean at $m$. But $M$ is also added, and because $M$ is less than $m$, it pulls the mean below $m$.\n\nChoice C is incorrect. The mean is less than $m$, but the median isn't greater than $M$. One added value, $M$, is at the middle and the other, $m$, is above it, so the middle value stays $M$.\n\nChoice D is incorrect. This assumes that adding $m$ leaves the mean unchanged and that adding a value greater than $M$ pushes the median up. But the added $M$ lowers the mean, and the median stays $M$."
+    },
+    {
+      "id": "M-0269",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The box plot summarizes the battery life, in hours, of $30$ phones of the same model. After a software update, the battery life of each of the phones increased by $20\\%$. What is the interquartile range, in hours, of the battery lives after the update?",
+      "assets": [
+        {
+          "id": "M-0269-SVG1",
+          "kind": "svg",
+          "title": "Battery Life of 30 Phones",
+          "altText": "A box plot titled Battery Life of 30 Phones above a horizontal axis labeled Battery life (hours), with tick marks every 3 hours from 6 to 27. The left whisker starts at 9, the box runs from 12 to 18 with a vertical line for the median at 15, and the right whisker ends at 24.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 440 210\" width=\"440\" height=\"210\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"440\" height=\"210\" fill=\"#FAFAFA\"/><text x=\"220\" y=\"28\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">Battery Life of 30 Phones</text><line x1=\"40\" y1=\"45\" x2=\"40\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"91.43\" y1=\"45\" x2=\"91.43\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"142.86\" y1=\"45\" x2=\"142.86\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"194.29\" y1=\"45\" x2=\"194.29\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"245.71\" y1=\"45\" x2=\"245.71\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"297.14\" y1=\"45\" x2=\"297.14\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"348.57\" y1=\"45\" x2=\"348.57\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"400\" y1=\"45\" x2=\"400\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"30\" y1=\"150\" x2=\"410\" y2=\"150\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"150\" x2=\"40\" y2=\"156\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"40\" y=\"171\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">6</text><line x1=\"91.43\" y1=\"150\" x2=\"91.43\" y2=\"156\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"91.43\" y=\"171\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">9</text><line x1=\"142.86\" y1=\"150\" x2=\"142.86\" y2=\"156\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"142.86\" y=\"171\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">12</text><line x1=\"194.29\" y1=\"150\" x2=\"194.29\" y2=\"156\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"194.29\" y=\"171\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">15</text><line x1=\"245.71\" y1=\"150\" x2=\"245.71\" y2=\"156\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"245.71\" y=\"171\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">18</text><line x1=\"297.14\" y1=\"150\" x2=\"297.14\" y2=\"156\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"297.14\" y=\"171\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">21</text><line x1=\"348.57\" y1=\"150\" x2=\"348.57\" y2=\"156\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"348.57\" y=\"171\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">24</text><line x1=\"400\" y1=\"150\" x2=\"400\" y2=\"156\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"400\" y=\"171\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">27</text><text x=\"220\" y=\"195\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#1B2264\" text-anchor=\"middle\">Battery life (hours)</text><line x1=\"91.43\" y1=\"95\" x2=\"142.86\" y2=\"95\" stroke=\"#324DC7\" stroke-width=\"2\"/><line x1=\"245.71\" y1=\"95\" x2=\"348.57\" y2=\"95\" stroke=\"#324DC7\" stroke-width=\"2\"/><line x1=\"91.43\" y1=\"83\" x2=\"91.43\" y2=\"107\" stroke=\"#324DC7\" stroke-width=\"2\"/><line x1=\"348.57\" y1=\"83\" x2=\"348.57\" y2=\"107\" stroke=\"#324DC7\" stroke-width=\"2\"/><rect x=\"142.86\" y=\"70\" width=\"102.86\" height=\"50\" fill=\"#E6EDF8\" stroke=\"#324DC7\" stroke-width=\"2\"/><line x1=\"194.29\" y1=\"70\" x2=\"194.29\" y2=\"120\" stroke=\"#324DC7\" stroke-width=\"2.5\"/></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$1.2$"
+        },
+        {
+          "id": "B",
+          "text": "$6$"
+        },
+        {
+          "id": "C",
+          "text": "$7.2$"
+        },
+        {
+          "id": "D",
+          "text": "$18$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. From the box plot, the first quartile is $12$ hours and the third quartile is $18$ hours, so the interquartile range (IQR) before the update is $18 - 12 = 6$ hours. Increasing every battery life by $20\\%$ multiplies every value by $1.2$. Multiplying every value by the same positive number keeps the values in the same order, so the new quartiles are $1.2(12) = 14.4$ hours and $1.2(18) = 21.6$ hours. The new IQR is $21.6 - 14.4 = 7.2$ hours, which is $1.2$ times the original IQR.\n\nChoice A is incorrect. This is the amount by which the IQR increases, $0.2(6) = 1.2$ hours, not the IQR after the update.\n\nChoice B is incorrect. This is the IQR before the update. The IQR would stay the same if the same number of hours were added to every battery life, but a $20\\%$ increase adds more hours to longer battery lives, which stretches the data.\n\nChoice D is incorrect. This is the range after the update, $1.2(24 - 9) = 18$ hours, not the interquartile range."
+    },
+    {
+      "id": "M-0270",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "Every member of a robotics club is in either 10th grade or 11th grade. On a timed building challenge, the mean completion time was $72$ minutes for the 10th graders, $84$ minutes for the 11th graders, and $79$ minutes for all the members. What fraction of the club's members are 11th graders?",
+      "acceptedAnswers": {
+        "exactRational": "7/12",
+        "acceptedDecimals": [
+          ".5833",
+          "0.583"
+        ],
+        "displayAnswer": "7/12 (or .5833, 0.583)"
+      },
+      "explanation": "Let $p$ be the fraction of the members who are 11th graders, so $1 - p$ is the fraction who are 10th graders. The mean for all members is the average of the two group means, weighted by these fractions: $72(1 - p) + 84p = 79$. This simplifies to $72 + 12p = 79$, so $12p = 7$ and $p = \\frac{7}{12}$.\n\nCheck: a club with $5$ tenth graders and $7$ eleventh graders has a mean time of $\\frac{5(72) + 7(84)}{12} = \\frac{948}{12} = 79$ minutes. So $\\frac{7}{12}$ of the members, or about $0.583$, are 11th graders."
+    }
+  ]
+}

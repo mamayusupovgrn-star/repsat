@@ -1,0 +1,794 @@
+{
+  "skill": "Equivalent expressions",
+  "section": "math",
+  "domain": "Advanced Math",
+  "questions": [
+    {
+      "id": "M-0091",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A vendor at a farmers market sells $x$ jars of honey in a day. The vendor's revenue, in dollars, is $-x^2 + 24x$, and the vendor's cost, in dollars, is $4x + 18$. Profit is revenue minus cost. Which expression represents the vendor's profit, in dollars, for the day?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-x^2 + 20x + 18$"
+        },
+        {
+          "id": "B",
+          "text": "$-x^2 + 20x - 18$"
+        },
+        {
+          "id": "C",
+          "text": "$-x^2 + 28x - 18$"
+        },
+        {
+          "id": "D",
+          "text": "$-x^2 + 28x + 18$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Profit is revenue minus cost: $(-x^2 + 24x) - (4x + 18)$. Distributing the negative sign to both terms of the cost gives $-x^2 + 24x - 4x - 18$, and combining like terms gives $-x^2 + 20x - 18$.\n\nChoice A is incorrect. This subtracts $4x$ but not $18$. The negative sign must be distributed to both terms of the cost.\n\nChoice C is incorrect. This adds $4x$ instead of subtracting it, which is a sign error.\n\nChoice D is incorrect. This is revenue plus cost, $(-x^2 + 24x) + (4x + 18)$, not revenue minus cost."
+    },
+    {
+      "id": "M-0092",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Which expression is equivalent to $\\sqrt[3]{x^5}$, where $x > 0$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$x^{\\frac{3}{5}}$"
+        },
+        {
+          "id": "B",
+          "text": "$x^{\\frac{5}{3}}$"
+        },
+        {
+          "id": "C",
+          "text": "$x^2$"
+        },
+        {
+          "id": "D",
+          "text": "$x^{15}$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. For $x > 0$, a root of a power can be written with a rational exponent: $\\sqrt[n]{x^m} = x^{\\frac{m}{n}}$. The exponent under the root, $5$, becomes the numerator, and the index of the root, $3$, becomes the denominator. So $\\sqrt[3]{x^5} = x^{\\frac{5}{3}}$.\n\nChoice A is incorrect. This flips the fraction. The index of the root, $3$, belongs in the denominator, not the numerator.\n\nChoice C is incorrect. This subtracts the index from the exponent, $5 - 3 = 2$, instead of dividing.\n\nChoice D is incorrect. This multiplies the exponent by the index, $5 \\cdot 3 = 15$, instead of dividing."
+    },
+    {
+      "id": "M-0093",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "If $(3x - k)^2 = 9x^2 - 30x + 25$ for all values of $x$, where $k$ is a constant, what is the value of $k$?",
+      "acceptedAnswers": {
+        "exactRational": "5",
+        "acceptedDecimals": [
+          "5"
+        ],
+        "displayAnswer": "5"
+      },
+      "explanation": "Expanding the left side gives $(3x - k)^2 = (3x)^2 - 2(3x)(k) + k^2 = 9x^2 - 6kx + k^2$. For the equation to be true for all values of $x$, the coefficients of the $x$-terms must be equal: $-6k = -30$, so $k = 5$. This also matches the constant terms, since $k^2 = 5^2 = 25$.\n\nThe value $k = -5$ also gives $k^2 = 25$, but it would make the $x$-term $+30x$, so it does not work. The value of $k$ is $5$."
+    },
+    {
+      "id": "M-0094",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Which expression is equivalent to $\\frac{2}{x} + \\frac{5}{x + 1}$, where $x > 0$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{7}{2x + 1}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{7}{x(x + 1)}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{7x + 5}{x(x + 1)}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{7x + 2}{x(x + 1)}$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The common denominator is $x(x + 1)$. Rewrite each fraction with this denominator: $\\frac{2}{x} = \\frac{2(x + 1)}{x(x + 1)}$ and $\\frac{5}{x + 1} = \\frac{5x}{x(x + 1)}$. Adding the numerators gives $2(x + 1) + 5x = 2x + 2 + 5x = 7x + 2$, so the sum is $\\frac{7x + 2}{x(x + 1)}$.\n\nChoice A is incorrect. This adds the numerators, $2 + 5 = 7$, and adds the denominators, $x + (x + 1) = 2x + 1$. Fractions can't be added this way.\n\nChoice B is incorrect. This uses the common denominator but adds the original numerators, $2 + 5 = 7$, without first multiplying each numerator by the factor its denominator was missing.\n\nChoice C is incorrect. This multiplies each numerator by its own denominator instead of by the other fraction's denominator: $2x + 5(x + 1) = 7x + 5$."
+    },
+    {
+      "id": "M-0095",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Which expression is equivalent to $\\frac{(x^3)^4}{x^2}$, where $x \\neq 0$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$x^5$"
+        },
+        {
+          "id": "B",
+          "text": "$x^6$"
+        },
+        {
+          "id": "C",
+          "text": "$x^{10}$"
+        },
+        {
+          "id": "D",
+          "text": "$x^{14}$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. To raise a power to a power, multiply the exponents: $(x^3)^4 = x^{3 \\cdot 4} = x^{12}$. To divide powers with the same base, subtract the exponents: $\\frac{x^{12}}{x^2} = x^{12 - 2} = x^{10}$.\n\nChoice A is incorrect. This adds the exponents $3$ and $4$ to get $x^7$ instead of multiplying them, and then subtracts $2$.\n\nChoice B is incorrect. This divides the exponents, $12 \\div 2 = 6$, instead of subtracting them.\n\nChoice D is incorrect. This adds the exponents, $12 + 2 = 14$, instead of subtracting them."
+    },
+    {
+      "id": "M-0096",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A phone plan charges a monthly fee of $20$ dollars plus $8$ dollars for each gigabyte of data used over the plan's limit. The monthly cost $C$, in dollars, is $C = 20 + 8g$, where $g$ is the number of gigabytes used over the limit. Which equation gives $g$ in terms of $C$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$g = \\frac{C - 20}{8}$"
+        },
+        {
+          "id": "B",
+          "text": "$g = \\frac{C + 20}{8}$"
+        },
+        {
+          "id": "C",
+          "text": "$g = \\frac{C}{8} - 20$"
+        },
+        {
+          "id": "D",
+          "text": "$g = \\frac{C - 8}{20}$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. To solve $C = 20 + 8g$ for $g$, first subtract $20$ from both sides: $C - 20 = 8g$. Then divide both sides by $8$: $g = \\frac{C - 20}{8}$.\n\nChoice B is incorrect. This adds $20$ to $C$ instead of subtracting it. To undo adding $20$, subtract $20$ from both sides.\n\nChoice C is incorrect. This divides $C$ by $8$ but leaves the $20$ undivided. Dividing both sides by $8$ divides every term, which would give $\\frac{C}{8} - \\frac{20}{8}$.\n\nChoice D is incorrect. This switches the roles of $20$ and $8$: it subtracts the cost per gigabyte and divides by the monthly fee."
+    },
+    {
+      "id": "M-0097",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Which expression is equivalent to $3x^2 + 10x - 8$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$(3x - 2)(x + 4)$"
+        },
+        {
+          "id": "B",
+          "text": "$(3x + 2)(x - 4)$"
+        },
+        {
+          "id": "C",
+          "text": "$(3x - 4)(x + 2)$"
+        },
+        {
+          "id": "D",
+          "text": "$(3x + 4)(x - 2)$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Look for two numbers whose product is $3 \\cdot (-8) = -24$ and whose sum is $10$. These are $12$ and $-2$, so $3x^2 + 10x - 8 = 3x^2 + 12x - 2x - 8 = 3x(x + 4) - 2(x + 4) = (3x - 2)(x + 4)$. As a check, expanding $(3x - 2)(x + 4)$ gives $3x^2 + 12x - 2x - 8 = 3x^2 + 10x - 8$.\n\nChoice B is incorrect. This switches the signs of the constants. Expanding it gives $3x^2 - 12x + 2x - 8 = 3x^2 - 10x - 8$, so the middle term has the wrong sign.\n\nChoice C is incorrect. This uses the factor pair $-4$ and $2$ of $-8$ instead of $-2$ and $4$. Expanding it gives $3x^2 + 6x - 4x - 8 = 3x^2 + 2x - 8$. The first and last terms match, but the middle term does not.\n\nChoice D is incorrect. This pairs $4$ and $-2$ with the wrong $x$-terms. Expanding it gives $3x^2 - 6x + 4x - 8 = 3x^2 - 2x - 8$, so the middle term is wrong."
+    },
+    {
+      "id": "M-0098",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The power output of a rooftop solar panel, in watts, $t$ hours after 6:00 a.m. on a sunny day is modeled by $P(t) = -10t^2 + 120t$, where $0 \\le t \\le 12$. Which equivalent form of the function shows the panel's maximum power output as a constant or coefficient?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$P(t) = 120t - 10t^2$"
+        },
+        {
+          "id": "B",
+          "text": "$P(t) = -10t(t - 12)$"
+        },
+        {
+          "id": "C",
+          "text": "$P(t) = -10\\left[(t - 6)^2 - 36\\right]$"
+        },
+        {
+          "id": "D",
+          "text": "$P(t) = -10(t - 6)^2 + 360$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. A quadratic function in vertex form, $P(t) = a(t - h)^2 + k$, has its vertex at $(h, k)$. Because $a = -10$ is negative, the parabola opens downward, so $k$ is the maximum value. Expanding shows this form is equivalent to the original: $-10(t - 6)^2 + 360 = -10(t^2 - 12t + 36) + 360 = -10t^2 + 120t$. So this form shows the maximum power output, $360$ watts, as the constant $360$. The maximum occurs when $t = 6$, at noon.\n\nChoice A is incorrect. This is the original expression with its terms reordered. The coefficient $120$ is not the maximum output; for example, $P(6) = 360$, which is greater than $120$.\n\nChoice B is incorrect. This factored form shows $t = 0$ and $t = 12$, the times when the power output is $0$, not the maximum output.\n\nChoice C is incorrect. This form shows $6$, the number of hours after 6:00 a.m. when the maximum occurs, but not the maximum output itself."
+    },
+    {
+      "id": "M-0099",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Which expression is equivalent to $(2x + 3)(x - 4)$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2x^2 - 12$"
+        },
+        {
+          "id": "B",
+          "text": "$2x^2 - 11x - 12$"
+        },
+        {
+          "id": "C",
+          "text": "$2x^2 - 5x - 12$"
+        },
+        {
+          "id": "D",
+          "text": "$2x^2 + 5x - 12$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Multiply each term of the first binomial by each term of the second: $2x \\cdot x = 2x^2$, $2x \\cdot (-4) = -8x$, $3 \\cdot x = 3x$, and $3 \\cdot (-4) = -12$. Combining the like terms $-8x$ and $3x$ gives $-5x$, so the product is $2x^2 - 5x - 12$.\n\nChoice A is incorrect. This multiplies only the first terms and the last terms and leaves out the middle terms, $-8x$ and $3x$.\n\nChoice B is incorrect. This treats $3 \\cdot x$ as $-3x$, so the middle terms become $-8x - 3x = -11x$.\n\nChoice D is incorrect. This is the product $(2x - 3)(x + 4)$: the signs of the two constant terms were switched."
+    },
+    {
+      "id": "M-0100",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "If $3(x^2 + 2x - 1) - (x^2 - 4x) = ax^2 + bx + c$ for all values of $x$, where $a$, $b$, and $c$ are constants, what is the value of $a + b + c$?",
+      "acceptedAnswers": {
+        "exactRational": "9",
+        "acceptedDecimals": [
+          "9"
+        ],
+        "displayAnswer": "9"
+      },
+      "explanation": "Distribute the $3$ and the negative sign: $3(x^2 + 2x - 1) = 3x^2 + 6x - 3$ and $-(x^2 - 4x) = -x^2 + 4x$. Combining like terms gives $3x^2 - x^2 + 6x + 4x - 3 = 2x^2 + 10x - 3$. Matching coefficients, $a = 2$, $b = 10$, and $c = -3$, so $a + b + c = 2 + 10 + (-3) = 9$.\n\nAs a check, substituting $x = 1$ makes the right side equal to $a + b + c$, and the left side is $3(1 + 2 - 1) - (1 - 4) = 6 + 3 = 9$."
+    },
+    {
+      "id": "M-0101",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "The expression $\\frac{6x^2 + 5x - 1}{2x + 3}$ can be rewritten as $ax + b + \\frac{k}{2x + 3}$, where $a$, $b$, and $k$ are constants and $x \\neq -\\frac{3}{2}$. What is the value of $k$?",
+      "acceptedAnswers": {
+        "exactRational": "5",
+        "acceptedDecimals": [
+          "5"
+        ],
+        "displayAnswer": "5"
+      },
+      "explanation": "Divide $6x^2 + 5x - 1$ by $2x + 3$. Since $6x^2 \\div 2x = 3x$, the first term of the quotient is $3x$, and $3x(2x + 3) = 6x^2 + 9x$. Subtracting leaves $(6x^2 + 5x - 1) - (6x^2 + 9x) = -4x - 1$. Since $-4x \\div 2x = -2$, the next term of the quotient is $-2$, and $-2(2x + 3) = -4x - 6$. Subtracting leaves $(-4x - 1) - (-4x - 6) = 5$. So $\\frac{6x^2 + 5x - 1}{2x + 3} = 3x - 2 + \\frac{5}{2x + 3}$, which means $a = 3$, $b = -2$, and $k = 5$."
+    },
+    {
+      "id": "M-0102",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "If $x > 0$ and $y > 0$, which of the following is equivalent to $\\frac{(2x^3y^{-2})^3}{4x^5y^{-4}}$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{x^4}{2y^2}$"
+        },
+        {
+          "id": "B",
+          "text": "$2xy^5$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{2x^4}{y^{10}}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{2x^4}{y^2}$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Raising a product to a power raises each factor to that power, and a power of a power multiplies the exponents: $(2x^3y^{-2})^3 = 2^3x^{9}y^{-6} = 8x^9y^{-6}$. Dividing powers with the same base subtracts the exponents: $\\frac{8x^9y^{-6}}{4x^5y^{-4}} = 2x^{9 - 5}y^{-6 - (-4)} = 2x^4y^{-2}$. Since $y^{-2} = \\frac{1}{y^2}$, this is $\\frac{2x^4}{y^2}$.\n\nChoice A is incorrect. This results from not cubing the coefficient $2$, which gives $\\frac{2x^9y^{-6}}{4x^5y^{-4}} = \\frac{x^4}{2y^2}$.\n\nChoice B is incorrect. This results from adding $3$ to each exponent instead of multiplying each exponent by $3$. That makes the numerator $8x^6y$, and dividing by $4x^5y^{-4}$ gives $2xy^5$.\n\nChoice C is incorrect. This results from adding the exponents of $y$ instead of subtracting them when dividing: $-6 + (-4) = -10$ instead of $-6 - (-4) = -2$."
+    },
+    {
+      "id": "M-0103",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Which of the following is equivalent to $12x^2 + 14x - 40$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$(3x - 4)(2x + 5)$"
+        },
+        {
+          "id": "B",
+          "text": "$2(3x + 4)(2x - 5)$"
+        },
+        {
+          "id": "C",
+          "text": "$2(3x - 4)(2x + 5)$"
+        },
+        {
+          "id": "D",
+          "text": "$2(6x - 5)(x + 4)$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Each term has a common factor of $2$, so $12x^2 + 14x - 40 = 2(6x^2 + 7x - 20)$. To factor $6x^2 + 7x - 20$, look for two numbers whose product is $6 \\cdot (-20) = -120$ and whose sum is $7$. These are $15$ and $-8$. Split the middle term and group: $6x^2 + 15x - 8x - 20 = 3x(2x + 5) - 4(2x + 5) = (3x - 4)(2x + 5)$. So the expression is equivalent to $2(3x - 4)(2x + 5)$.\n\nChoice A is incorrect. This is the factored form of $6x^2 + 7x - 20$. It leaves out the common factor of $2$ that was pulled out first, so it equals only half of the given expression.\n\nChoice B is incorrect. The signs in the binomials are switched: $2(3x + 4)(2x - 5) = 2(6x^2 - 7x - 20) = 12x^2 - 14x - 40$, which has the wrong sign on the $x$-term.\n\nChoice D is incorrect. This form gives the correct first and last terms, but its middle term is wrong: $2(6x - 5)(x + 4) = 2(6x^2 + 19x - 20) = 12x^2 + 38x - 40$."
+    },
+    {
+      "id": "M-0104",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Which of the following is equivalent to $\\frac{3}{x - 2} - \\frac{x + 4}{x^2 - 4}$ for $x > 2$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{2x - 2}{x^2 - 4}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{2x + 2}{x^2 - 4}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{2x + 10}{x^2 - 4}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{-x - 1}{x^2 - 4}$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The denominator $x^2 - 4$ is a difference of squares, $(x - 2)(x + 2)$, so it works as a common denominator for both fractions. Multiply the first fraction by $\\frac{x + 2}{x + 2}$: $\\frac{3(x + 2)}{x^2 - 4} - \\frac{x + 4}{x^2 - 4} = \\frac{3x + 6 - (x + 4)}{x^2 - 4}$. Distributing the subtraction gives $3x + 6 - x - 4 = 2x + 2$, so the expression is equivalent to $\\frac{2x + 2}{x^2 - 4}$.\n\nChoice A is incorrect. This results from multiplying only the $x$ in $x + 2$ by $3$, writing $3(x + 2)$ as $3x + 2$ instead of $3x + 6$.\n\nChoice C is incorrect. This results from subtracting only the $x$ in $x + 4$, which gives $3x + 6 - x + 4 = 2x + 10$. The subtraction applies to the whole numerator, so the $4$ must be subtracted too.\n\nChoice D is incorrect. This results from subtracting the numerators without first rewriting $\\frac{3}{x - 2}$ over the common denominator, which gives $3 - (x + 4) = -x - 1$."
+    },
+    {
+      "id": "M-0105",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "In the equation $(2x + a)(bx - 3) = 10x^2 + cx - 12$, $a$, $b$, and $c$ are constants. If the equation is true for all values of $x$, what is the value of $c$?",
+      "acceptedAnswers": {
+        "exactRational": "14",
+        "acceptedDecimals": [
+          "14"
+        ],
+        "displayAnswer": "14"
+      },
+      "explanation": "Expand the left side: $(2x + a)(bx - 3) = 2bx^2 - 6x + abx - 3a = 2bx^2 + (ab - 6)x - 3a$. Because the equation is true for all values of $x$, the coefficients of matching terms on the two sides must be equal. The $x^2$-terms give $2b = 10$, so $b = 5$. The constant terms give $-3a = -12$, so $a = 4$. The $x$-terms give $c = ab - 6 = (4)(5) - 6 = 14$."
+    },
+    {
+      "id": "M-0106",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "For $x > 0$, which of the following is equivalent to $\\frac{\\sqrt[3]{x^2} \\cdot x^{\\frac{3}{2}}}{\\sqrt{x}}$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\sqrt{x}$"
+        },
+        {
+          "id": "B",
+          "text": "$x\\sqrt[3]{x^2}$"
+        },
+        {
+          "id": "C",
+          "text": "$x^2\\sqrt[6]{x}$"
+        },
+        {
+          "id": "D",
+          "text": "$x^2\\sqrt{x}$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Write each radical as a power with a rational exponent: $\\sqrt[3]{x^2} = x^{\\frac{2}{3}}$ and $\\sqrt{x} = x^{\\frac{1}{2}}$. When you multiply powers of $x$ you add the exponents, and when you divide you subtract them: $\\frac{2}{3} + \\frac{3}{2} - \\frac{1}{2} = \\frac{2}{3} + 1 = \\frac{5}{3}$. So the expression equals $x^{\\frac{5}{3}} = x^1 \\cdot x^{\\frac{2}{3}} = x\\sqrt[3]{x^2}$.\n\nChoice A is incorrect. This results from multiplying the exponents $\\frac{2}{3}$ and $\\frac{3}{2}$ instead of adding them, which gives $x^1$, and then dividing by $x^{\\frac{1}{2}}$ to get $x^{\\frac{1}{2}} = \\sqrt{x}$.\n\nChoice C is incorrect. This is $x^{\\frac{13}{6}}$, the product of the two factors in the numerator, $x^{\\frac{2}{3} + \\frac{3}{2}}$. It leaves out the division by $\\sqrt{x}$.\n\nChoice D is incorrect. This results from rewriting $\\sqrt[3]{x^2}$ as $x^{\\frac{3}{2}}$ instead of $x^{\\frac{2}{3}}$, which gives $x^{\\frac{3}{2} + \\frac{3}{2} - \\frac{1}{2}} = x^{\\frac{5}{2}} = x^2\\sqrt{x}$."
+    },
+    {
+      "id": "M-0107",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Which of the following is equivalent to $(3x - 4)^2 - (x^2 - 5x)$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$8x^2 - 19x + 16$"
+        },
+        {
+          "id": "B",
+          "text": "$8x^2 - 19x - 16$"
+        },
+        {
+          "id": "C",
+          "text": "$8x^2 - 29x + 16$"
+        },
+        {
+          "id": "D",
+          "text": "$8x^2 + 5x + 16$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. First expand the square: $(3x - 4)^2 = (3x - 4)(3x - 4) = 9x^2 - 12x - 12x + 16 = 9x^2 - 24x + 16$. Then subtract the second expression by changing the sign of each of its terms: $9x^2 - 24x + 16 - x^2 + 5x$. Combining like terms gives $8x^2 - 19x + 16$.\n\nChoice B is incorrect. This results from taking the last term of $(3x - 4)^2$ as $-16$. The product $(-4)(-4)$ is positive $16$.\n\nChoice C is incorrect. This results from not distributing the subtraction to the $-5x$ term: subtracting $-5x$ means adding $5x$, but this choice subtracts $5x$ instead.\n\nChoice D is incorrect. This results from writing $(3x - 4)^2$ as $9x^2 + 16$, which leaves out the middle term $-24x$."
+    },
+    {
+      "id": "M-0108",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A coffee roaster models its weekly profit, in dollars, from a specialty blend as $P(x) = -2x^2 + 120x - 1{,}000$, where $x$ is the price of the blend, in dollars per pound. Which of the following is an equivalent form of $P(x)$ that displays the maximum weekly profit as a constant or coefficient?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$P(x) = -2(x - 10)(x - 50)$"
+        },
+        {
+          "id": "B",
+          "text": "$P(x) = -2(x - 30)^2 - 100$"
+        },
+        {
+          "id": "C",
+          "text": "$P(x) = -2(x - 30)^2 + 800$"
+        },
+        {
+          "id": "D",
+          "text": "$P(x) = -2(x + 30)^2 + 800$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. To write $P(x)$ in vertex form, factor $-2$ out of the first two terms: $P(x) = -2(x^2 - 60x) - 1{,}000$. Half of $-60$ is $-30$, and $(-30)^2 = 900$, so add and subtract $900$ inside the parentheses: $P(x) = -2(x^2 - 60x + 900 - 900) - 1{,}000 = -2(x - 30)^2 + 1{,}800 - 1{,}000 = -2(x - 30)^2 + 800$. Because the coefficient $-2$ is negative, the graph of $P$ opens downward, so the greatest value of $P(x)$ is $800$, reached when $x = 30$. This form shows the maximum weekly profit, $800$ dollars, as a constant.\n\nChoice A is incorrect. This form is equivalent to $P(x)$, but it shows the prices, $10$ and $50$ dollars per pound, at which the profit is $0$. It doesn't show the maximum profit.\n\nChoice B is incorrect. This results from adding $900$ outside the parentheses to balance the $900$ added inside, forgetting that the $900$ inside is multiplied by $-2$. The correct adjustment is to add $1{,}800$. Expanding $-2(x - 30)^2 - 100$ gives $-2x^2 + 120x - 1{,}900$, which is not equivalent to $P(x)$.\n\nChoice D is incorrect. The sign inside the parentheses is wrong. Expanding $-2(x + 30)^2 + 800$ gives $-2x^2 - 120x - 1{,}000$, which is not equivalent to $P(x)$."
+    },
+    {
+      "id": "M-0109",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A concert venue usually sells $400$ tickets at $60$ dollars each. For each $2$-dollar decrease in the ticket price, the venue expects to sell $25$ more tickets. Which expression represents the expected ticket revenue, in dollars, after $x$ such price decreases?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-50x^2 + 700x + 24{,}000$"
+        },
+        {
+          "id": "B",
+          "text": "$-50x^2 - 700x + 24{,}000$"
+        },
+        {
+          "id": "C",
+          "text": "$-50x^2 + 1{,}500x + 24{,}000$"
+        },
+        {
+          "id": "D",
+          "text": "$-50x^2 + 24{,}000$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. After $x$ decreases of $2$ dollars each, the ticket price is $60 - 2x$ dollars and the number of tickets sold is $400 + 25x$. Revenue is the price times the number of tickets: $(60 - 2x)(400 + 25x)$. Multiplying each term of the first binomial by each term of the second gives $24{,}000 + 1{,}500x - 800x - 50x^2$. Combining the $x$-terms gives $-50x^2 + 700x + 24{,}000$.\n\nChoice B is incorrect. This results from combining the $x$-terms with the signs reversed, as $800x - 1{,}500x = -700x$. The products are $60 \\cdot 25x = 1{,}500x$ and $(-2x)(400) = -800x$, which combine to $700x$.\n\nChoice C is incorrect. This results from leaving out the product $(-2x)(400) = -800x$ and keeping only one of the two middle products.\n\nChoice D is incorrect. This results from multiplying only the first terms, $60 \\cdot 400$, and the last terms, $(-2x)(25x)$, and leaving out both middle products."
+    },
+    {
+      "id": "M-0110",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A car rental company charges a one-time fee of $20$ dollars, plus $35$ dollars per day, plus $0.25$ dollar per mile driven. The total charge is $C$ dollars for renting a car for $d$ days and driving it $m$ miles. Which equation correctly expresses $m$ in terms of $C$ and $d$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$m = \\frac{C - 35d - 20}{4}$"
+        },
+        {
+          "id": "B",
+          "text": "$m = 4C - 35d - 20$"
+        },
+        {
+          "id": "C",
+          "text": "$m = 4C - 140d - 20$"
+        },
+        {
+          "id": "D",
+          "text": "$m = 4C - 140d - 80$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The total charge is the $20$-dollar fee plus $35$ dollars for each of the $d$ days plus $0.25$ dollar for each of the $m$ miles, so $C = 20 + 35d + 0.25m$. Subtract $20$ and $35d$ from both sides to get $C - 35d - 20 = 0.25m$. Dividing both sides by $0.25$ is the same as multiplying them by $4$, so $m = 4(C - 35d - 20)$. Distributing the $4$ to every term gives $m = 4C - 140d - 80$.\n\nChoice A is incorrect. This results from dividing $C - 35d - 20$ by $4$ instead of by $0.25$. Dividing by $4$ is the same as multiplying by $0.25$, so it doesn't undo the multiplication by $0.25$.\n\nChoice B is incorrect. This results from multiplying only $C$ by $4$ and not distributing the $4$ to the $35d$ and $20$ terms.\n\nChoice C is incorrect. This results from distributing the $4$ to the $35d$ term but not to the $20$-dollar fee, which should become $80$."
+    },
+    {
+      "id": "M-0111",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "For all positive values of $x$ and $y$, $\\frac{(x^a y^3)^2}{x^3 y^b} = \\frac{x^5}{y^4}$, where $a$ and $b$ are constants. What is the value of $a + b$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$6$"
+        },
+        {
+          "id": "B",
+          "text": "$14$"
+        },
+        {
+          "id": "C",
+          "text": "$15$"
+        },
+        {
+          "id": "D",
+          "text": "$18$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Raising a power to a power multiplies the exponents, so $(x^a y^3)^2 = x^{2a} y^6$. Dividing powers with the same base subtracts the exponents, so $\\frac{x^{2a} y^6}{x^3 y^b} = x^{2a - 3} y^{6 - b}$. The right side is $\\frac{x^5}{y^4} = x^5 y^{-4}$. Matching the exponents of $x$ gives $2a - 3 = 5$, so $a = 4$. Matching the exponents of $y$ gives $6 - b = -4$, so $b = 10$. Therefore, $a + b = 4 + 10 = 14$.\n\nChoice A is incorrect. This treats $\\frac{x^5}{y^4}$ as $x^5 y^4$ and solves $6 - b = 4$ to get $b = 2$. Because $y^4$ is in the denominator, the exponent of $y$ is $-4$.\n\nChoice C is incorrect. This adds the exponents when raising a power to a power, writing $(x^a)^2$ as $x^{a + 2}$ and $(y^3)^2$ as $y^5$. That gives $a = 6$ and $b = 9$.\n\nChoice D is incorrect. This applies the exponent $2$ to $y^3$ but not to $x^a$, so it solves $a - 3 = 5$ and gets $a = 8$."
+    },
+    {
+      "id": "M-0112",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A painter mixes $a$ gallons of paint that is $p\\%$ pigment with $b$ gallons of paint that is $q\\%$ pigment. The mixture is $c\\%$ pigment, where $c = \\frac{ap + bq}{a + b}$. Which equation correctly gives $b$ in terms of $a$, $c$, $p$, and $q$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$b = \\frac{a(p - c)}{c - q}$"
+        },
+        {
+          "id": "B",
+          "text": "$b = \\frac{a(c - p)}{c - q}$"
+        },
+        {
+          "id": "C",
+          "text": "$b = \\frac{a(p - c)}{c + q}$"
+        },
+        {
+          "id": "D",
+          "text": "$b = \\frac{a(p - c)}{1 - q}$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Multiplying both sides of $c = \\frac{ap + bq}{a + b}$ by $a + b$ gives $c(a + b) = ap + bq$, or $ca + cb = ap + bq$. Move the terms with $b$ to one side and the other terms to the other side: $cb - bq = ap - ca$. Factoring $b$ out of the left side and $a$ out of the right side gives $b(c - q) = a(p - c)$. Dividing both sides by $c - q$ gives $b = \\frac{a(p - c)}{c - q}$.\n\nChoice B is incorrect. This comes from a sign error when moving $ca$ to the other side, which puts $a(c - p)$ in the numerator instead of $a(p - c)$.\n\nChoice C is incorrect. This comes from a sign error when factoring $b$ out of $cb - bq$. The result is $b(c - q)$, not $b(c + q)$.\n\nChoice D is incorrect. This multiplies only $a$ by $c$, writing $c(a + b)$ as $ca + b$ instead of $ca + cb$."
+    },
+    {
+      "id": "M-0113",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "For all $x \\neq -4$, $\\frac{2x^2 + 5x + c}{x + 4} = 2x + m + \\frac{7}{x + 4}$, where $c$ and $m$ are constants. What is the value of $c$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-19$"
+        },
+        {
+          "id": "B",
+          "text": "$-12$"
+        },
+        {
+          "id": "C",
+          "text": "$-5$"
+        },
+        {
+          "id": "D",
+          "text": "$19$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Multiplying both sides by $x + 4$ gives $2x^2 + 5x + c = (x + 4)(2x + m) + 7$. Expanding the right side gives $2x^2 + mx + 8x + 4m + 7$, or $2x^2 + (m + 8)x + (4m + 7)$. Matching the $x$ terms gives $m + 8 = 5$, so $m = -3$. Matching the constant terms gives $c = 4m + 7 = 4(-3) + 7 = -5$.\n\nChoice A is incorrect. This subtracts the remainder instead of adding it, using $c = 4m - 7 = -12 - 7 = -19$.\n\nChoice B is incorrect. This leaves out the remainder and uses $c = 4m = -12$. After both sides are multiplied by $x + 4$, the remainder $7$ is still part of the right side.\n\nChoice D is incorrect. This comes from a sign error when solving $m + 8 = 5$, which gives $m = 3$ instead of $m = -3$, and then $c = 4(3) + 7 = 19$."
+    },
+    {
+      "id": "M-0114",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The product $(x^2 - 3x + 2)(2x^2 + kx - 1)$, where $k$ is a constant, is written as a polynomial in standard form. The coefficient of $x^2$ in this polynomial is $-9$. What is the coefficient of $x^3$?",
+      "acceptedAnswers": {
+        "exactRational": "-2",
+        "acceptedDecimals": [
+          "-2"
+        ],
+        "displayAnswer": "-2"
+      },
+      "explanation": "There's no need to expand the whole product. Only the terms that produce $x^2$ and $x^3$ matter. The $x^2$ terms are $x^2 \\cdot (-1) = -x^2$, $(-3x)(kx) = -3kx^2$, and $2 \\cdot 2x^2 = 4x^2$, so the coefficient of $x^2$ is $-1 - 3k + 4 = 3 - 3k$. Setting $3 - 3k = -9$ gives $-3k = -12$, so $k = 4$. The $x^3$ terms are $x^2 \\cdot kx = kx^3$ and $(-3x)(2x^2) = -6x^3$, so the coefficient of $x^3$ is $k - 6 = 4 - 6 = -2$."
+    },
+    {
+      "id": "M-0115",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "Engineers on a bridge construction project model the height, in meters, of an arch above the water as $h(x) = -0.02x^2 + 1.6x + 4$, where $x$ is the horizontal distance, in meters, from one end of the arch. Which of the following is equivalent to $h(x)$ and displays the arch's maximum height as a constant or coefficient?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$h(x) = -0.02x(x - 80) + 4$"
+        },
+        {
+          "id": "B",
+          "text": "$h(x) = -0.02(x - 40)^2 + 36$"
+        },
+        {
+          "id": "C",
+          "text": "$h(x) = -0.02(x - 40)^2 + 4$"
+        },
+        {
+          "id": "D",
+          "text": "$h(x) = -0.02(x - 40)^2 - 28$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Write $h(x)$ in vertex form by completing the square. Factor $-0.02$ out of the first two terms: $h(x) = -0.02(x^2 - 80x) + 4$. Half of $-80$ is $-40$, and $(-40)^2 = 1{,}600$. Adding $1{,}600$ inside the parentheses changes the value of $h(x)$ by $-0.02(1{,}600) = -32$, so $32$ must also be added outside: $h(x) = -0.02(x^2 - 80x + 1{,}600) + 32 + 4 = -0.02(x - 40)^2 + 36$. Since $-0.02(x - 40)^2$ is never positive, the greatest value of $h(x)$ is $36$, reached when $x = 40$. This form displays the maximum height, $36$ meters, as its constant term.\n\nChoice A is incorrect. This form is equivalent to $h(x)$, because $-0.02x(x - 80) + 4 = -0.02x^2 + 1.6x + 4$. However, its constants show only that the arch is $4$ meters above the water when $x = 0$ and when $x = 80$. The maximum height, $36$ meters, doesn't appear in it.\n\nChoice C is incorrect. This completes the square inside the parentheses but doesn't make up for adding $1{,}600$ there, so $32$ is never added to the constant $4$. This form isn't equivalent to $h(x)$.\n\nChoice D is incorrect. This makes up for adding $1{,}600$ inside the parentheses with the wrong sign, subtracting $32$ from $4$ instead of adding it. This form isn't equivalent to $h(x)$."
+    },
+    {
+      "id": "M-0116",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "For all $x > 3$, $\\frac{k}{x - 3} + \\frac{2}{x + 3} = \\frac{5x - 9}{2x^2 - 18}$, where $k$ is a constant. What is the value of $k$?",
+      "acceptedAnswers": {
+        "exactRational": "1/2",
+        "acceptedDecimals": [
+          ".5",
+          "0.5"
+        ],
+        "displayAnswer": "1/2 (or .5, 0.5)"
+      },
+      "explanation": "Write the left side over the common denominator $(x - 3)(x + 3) = x^2 - 9$: $\\frac{k}{x - 3} + \\frac{2}{x + 3} = \\frac{k(x + 3) + 2(x - 3)}{x^2 - 9} = \\frac{(k + 2)x + (3k - 6)}{x^2 - 9}$. The denominator on the right side is $2x^2 - 18 = 2(x^2 - 9)$, so multiply the numerator and denominator of the left side by $2$: $\\frac{(2k + 4)x + (6k - 12)}{2x^2 - 18}$. For this to equal $\\frac{5x - 9}{2x^2 - 18}$ for all $x > 3$, the numerators must be equal. Matching the $x$ terms gives $2k + 4 = 5$, so $k = \\frac{1}{2}$. Matching the constant terms gives $6k - 12 = -9$, which also gives $k = \\frac{1}{2}$. So the value of $k$ is $\\frac{1}{2}$, or $0.5$."
+    },
+    {
+      "id": "M-0117",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the equation $(ax - 2)^2 - (x + 5)^2 = (kx + 3)(4x - 7)$, $a$ and $k$ are positive constants. If the equation is true for all values of $x$, what is the value of $k$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{12}{7}$"
+        },
+        {
+          "id": "B",
+          "text": "$2$"
+        },
+        {
+          "id": "C",
+          "text": "$5$"
+        },
+        {
+          "id": "D",
+          "text": "$6$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The left side is a difference of two squares, $A^2 - B^2$, with $A = ax - 2$ and $B = x + 5$, so it factors as $(A - B)(A + B)$. Here $A - B = (ax - 2) - (x + 5) = (a - 1)x - 7$ and $A + B = (ax - 2) + (x + 5) = (a + 1)x + 3$. So the equation says $((a - 1)x - 7)((a + 1)x + 3) = (kx + 3)(4x - 7)$ for all $x$. Match the factors by their constant terms. The factor ending in $-7$ must be $4x - 7$, so $a - 1 = 4$ and $a = 5$. The factor ending in $+3$ must be $kx + 3$, so $k = a + 1 = 6$. As a check, $(5x - 2)^2 - (x + 5)^2 = (25x^2 - 20x + 4) - (x^2 + 10x + 25) = 24x^2 - 30x - 21$, and $(6x + 3)(4x - 7) = 24x^2 - 42x + 12x - 21 = 24x^2 - 30x - 21$. (Expanding both sides and comparing coefficients gives $a^2 - 1 = 4k$ and $4a + 10 = 7k - 12$, which lead to the same answer. The condition that $a$ is positive rules out the other solution, $a = -\\frac{19}{7}$.)\n\nChoice A is incorrect. This comes from squaring each binomial term by term, as if $(ax - 2)^2 = a^2x^2 + 4$ and $(x + 5)^2 = x^2 + 25$. Dropping the middle terms leaves no $x$-term on the left, so setting the $x$-coefficient on the right, $12 - 7k$, equal to $0$ gives $k = \\frac{12}{7}$.\n\nChoice B is incorrect. This comes from a sign slip when expanding $-(x + 5)^2$ as $-x^2 + 10x - 25$ instead of $-x^2 - 10x - 25$. Comparing coefficients then gives $a = 3$ and $k = 2$. The same value comes from pairing the factors in the order they are written, $(a - 1)x - 7$ with $kx + 3$, without checking that the constant terms agree, which gives $a + 1 = 4$ and $k = a - 1 = 2$.\n\nChoice C is incorrect. This is the value of $a$, not $k$. Matching $(a - 1)x - 7$ with $4x - 7$ gives $a = 5$, but $k$ is the coefficient of $x$ in the other factor, $a + 1 = 6$."
+    },
+    {
+      "id": "M-0118",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A delivery van drove $60$ miles on a highway at $x$ miles per gallon of fuel and then $30$ miles in a city at $x - 8$ miles per gallon. The van's fuel efficiency for the whole trip is the total distance divided by the total fuel used. Which expression gives this fuel efficiency, in miles per gallon?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{3x(x - 8)}{3x - 16}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{x(x - 8)}{x - 4}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{3x - 16}{3x(x - 8)}$"
+        },
+        {
+          "id": "D",
+          "text": "$x - 4$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The van used $\\frac{60}{x}$ gallons on the highway and $\\frac{30}{x - 8}$ gallons in the city. Over the common denominator $x(x - 8)$, the total fuel used is $\\frac{60}{x} + \\frac{30}{x - 8} = \\frac{60(x - 8) + 30x}{x(x - 8)} = \\frac{90x - 480}{x(x - 8)}$ gallons. The fuel efficiency for the whole $90$-mile trip is $90 \\div \\frac{90x - 480}{x(x - 8)} = \\frac{90x(x - 8)}{90x - 480}$. Since $90 = 30 \\cdot 3$ and $90x - 480 = 30(3x - 16)$, dividing the numerator and denominator by $30$ gives $\\frac{3x(x - 8)}{3x - 16}$.\n\nChoice B is incorrect. This equals $\\frac{2}{\\frac{1}{x} + \\frac{1}{x - 8}}$, which would be the fuel efficiency if the van had driven the same distance at each rate. The van drove twice as far on the highway as in the city.\n\nChoice C is incorrect. This is the total fuel used divided by the total distance, which gives gallons per mile. It is the reciprocal of the fuel efficiency.\n\nChoice D is incorrect. This is the average of $x$ and $x - 8$. Averaging the two rates ignores that the van drove different distances, and used different amounts of fuel, at each rate."
+    },
+    {
+      "id": "M-0119",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "For all values of $x$, $(2x - 3)(ax^2 + bx + c) = 6x^3 - 7x^2 - 7x + 6$, where $a$, $b$, and $c$ are constants. What is the value of $a + b + c$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-\\frac{5}{2}$"
+        },
+        {
+          "id": "B",
+          "text": "$-2$"
+        },
+        {
+          "id": "C",
+          "text": "$2$"
+        },
+        {
+          "id": "D",
+          "text": "$6$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Because the equation is true for all values of $x$, it is true when $x = 1$. When $x = 1$, the quadratic factor becomes $a + b + c$, so $(2 - 3)(a + b + c) = 6 - 7 - 7 + 6$. This gives $-(a + b + c) = -2$, so $a + b + c = 2$. You can confirm this by matching coefficients. Expanding the left side gives $2ax^3 + (2b - 3a)x^2 + (2c - 3b)x - 3c$. From the $x^3$ terms, $2a = 6$, so $a = 3$. From the $x^2$ terms, $2b - 9 = -7$, so $b = 1$. From the constant terms, $-3c = 6$, so $c = -2$. The $x$ terms check: $2(-2) - 3(1) = -7$. So $a + b + c = 3 + 1 - 2 = 2$.\n\nChoice A is incorrect. This comes from matching the $x^2$ terms as $2b = -7$, which leaves out the $-3ax^2$ term that comes from multiplying $-3$ by $ax^2$. That gives $b = -\\frac{7}{2}$ and a sum of $3 - \\frac{7}{2} - 2 = -\\frac{5}{2}$.\n\nChoice B is incorrect. This is the value of the right side when $x = 1$. That value equals $(2 - 3)(a + b + c)$, or $-(a + b + c)$, so it still has to be divided by $-1$.\n\nChoice D is incorrect. This comes from a sign error when matching the constant terms. The equation $-3c = 6$ gives $c = -2$, not $c = 2$, and using $c = 2$ gives $3 + 1 + 2 = 6$."
+    },
+    {
+      "id": "M-0120",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "For all $x > 0$, $\\frac{\\sqrt[3]{x^k}}{x\\sqrt{x}} = \\sqrt[6]{x}$, where $k$ is a constant. What is the value of $k$?",
+      "acceptedAnswers": {
+        "exactRational": "5",
+        "acceptedDecimals": [
+          "5"
+        ],
+        "displayAnswer": "5"
+      },
+      "explanation": "Rewrite each part with rational exponents. Since $\\sqrt[3]{x^k} = x^{\\frac{k}{3}}$ and $x\\sqrt{x} = x^1 \\cdot x^{\\frac{1}{2}} = x^{\\frac{3}{2}}$, the left side is $\\frac{x^{\\frac{k}{3}}}{x^{\\frac{3}{2}}} = x^{\\frac{k}{3} - \\frac{3}{2}}$. The right side is $\\sqrt[6]{x} = x^{\\frac{1}{6}}$. For the two sides to be equal for all $x > 0$, the exponents must be equal: $\\frac{k}{3} - \\frac{3}{2} = \\frac{1}{6}$. Adding $\\frac{3}{2}$, or $\\frac{9}{6}$, to both sides gives $\\frac{k}{3} = \\frac{10}{6} = \\frac{5}{3}$, so $k = 5$."
+    }
+  ]
+}

@@ -1,0 +1,887 @@
+{
+  "skill": "Ratios, rates, proportional relationships, and units",
+  "section": "math",
+  "domain": "Problem-Solving and Data Analysis",
+  "questions": [
+    {
+      "id": "M-0181",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "A delivery van travels $20$ miles for each gallon of fuel it uses, and fuel costs $4$ dollars per gallon. What is the fuel cost, in dollars, for the van to travel $350$ miles?",
+      "acceptedAnswers": {
+        "exactRational": "70",
+        "acceptedDecimals": [
+          "70"
+        ],
+        "displayAnswer": "70"
+      },
+      "explanation": "The van uses $1$ gallon of fuel for every $20$ miles, so traveling $350$ miles uses $\\frac{350}{20} = 17.5$ gallons. Each gallon costs $4$ dollars, so the fuel costs $17.5 \\cdot 4 = 70$ dollars. In one step, $350 \\text{ miles} \\cdot \\frac{1 \\text{ gallon}}{20 \\text{ miles}} \\cdot \\frac{4 \\text{ dollars}}{1 \\text{ gallon}} = 70$ dollars."
+    },
+    {
+      "id": "M-0182",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A painter makes a light blue paint by mixing $2$ parts blue paint with $5$ parts white paint. How many liters of white paint should be mixed with $6$ liters of blue paint to make this color?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2.4$"
+        },
+        {
+          "id": "B",
+          "text": "$9$"
+        },
+        {
+          "id": "C",
+          "text": "$15$"
+        },
+        {
+          "id": "D",
+          "text": "$21$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The ratio of blue paint to white paint is $2 : 5$. The $6$ liters of blue paint is $\\frac{6}{2} = 3$ times the $2$ parts, so the white paint must also be $3$ times its $5$ parts: $3 \\cdot 5 = 15$ liters.\n\nChoice A is incorrect. This is $6 \\cdot \\frac{2}{5}$, which uses the ratio upside down.\n\nChoice B is incorrect. This adds the difference between the parts, $5 - 2 = 3$, to $6$. Equivalent ratios come from multiplying, not adding.\n\nChoice D is incorrect. This is $3 \\cdot 7$, which uses the total number of parts, $2 + 5 = 7$. That gives the total amount of paint, not the amount of white paint."
+    },
+    {
+      "id": "M-0183",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The table shows the number of cups of broth, $y$, used to make $x$ servings of a soup. The relationship between $x$ and $y$ can be written as $y = kx$, where $k$ is a constant. What is the value of $k$?",
+      "assets": [
+        {
+          "id": "M-0183-T1",
+          "kind": "table",
+          "title": "Broth Used for Soup Servings",
+          "altText": "A table with two columns. 4 servings use 3 cups of broth. 6 servings use 4.5 cups of broth. 10 servings use 7.5 cups of broth.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Cups of broth used for different numbers of servings",
+            "headers": [
+              "Number of servings, x",
+              "Cups of broth, y"
+            ],
+            "rows": [
+              [
+                "4",
+                "3"
+              ],
+              [
+                "6",
+                "4.5"
+              ],
+              [
+                "10",
+                "7.5"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{3}{4}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{4}{3}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{3}{2}$"
+        },
+        {
+          "id": "D",
+          "text": "$3$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. In a proportional relationship $y = kx$, the constant is $k = \\frac{y}{x}$ for every row of the table. The first row gives $k = \\frac{3}{4}$, and the other rows agree: $\\frac{4.5}{6} = 0.75$ and $\\frac{7.5}{10} = 0.75$.\n\nChoice B is incorrect. This is $\\frac{x}{y} = \\frac{4}{3}$, the number of servings per cup of broth, not the number of cups of broth per serving.\n\nChoice C is incorrect. This is the increase in $y$ from the first row to the second, $4.5 - 3 = 1.5$, without dividing by the increase in $x$, which is $6 - 4 = 2$.\n\nChoice D is incorrect. This is the value of $y$ when $x = 4$, not the ratio of $y$ to $x$."
+    },
+    {
+      "id": "M-0184",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "A community garden uses $3$ bags of compost for every $40$ square feet of planting beds. At this rate, how many bags of compost are needed for $280$ square feet of planting beds?",
+      "acceptedAnswers": {
+        "exactRational": "21",
+        "acceptedDecimals": [
+          "21"
+        ],
+        "displayAnswer": "21"
+      },
+      "explanation": "The garden uses $3$ bags for every $40$ square feet. Since $\\frac{280}{40} = 7$, an area of $280$ square feet is $7$ times as large as $40$ square feet, so it needs $7 \\cdot 3 = 21$ bags of compost. You can also solve the proportion $\\frac{3}{40} = \\frac{b}{280}$, which gives $b = \\frac{3 \\cdot 280}{40} = 21$."
+    },
+    {
+      "id": "M-0185",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "During a bridge construction project, a crew measures a section of the bridge deck and finds that its area is $90$ square yards. Given that $1$ yard is equal to $3$ feet, what is the area of this section, in square feet?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$10$"
+        },
+        {
+          "id": "B",
+          "text": "$30$"
+        },
+        {
+          "id": "C",
+          "text": "$270$"
+        },
+        {
+          "id": "D",
+          "text": "$810$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Since $1$ yard is $3$ feet, $1$ square yard is a square that measures $3$ feet by $3$ feet, which is $3 \\cdot 3 = 9$ square feet. So $90$ square yards is $90 \\cdot 9 = 810$ square feet.\n\nChoice A is incorrect. This is $\\frac{90}{9}$, which divides instead of multiplying and so converts in the wrong direction.\n\nChoice B is incorrect. This is $\\frac{90}{3}$, which converts in the wrong direction and also uses the factor for length instead of the factor for area.\n\nChoice C is incorrect. This is $90 \\cdot 3$, which uses $3$, the factor for converting length, instead of $9$, the factor for converting area."
+    },
+    {
+      "id": "M-0186",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In a town, the ratio of residents under age $18$ to residents age $18$ or older is $2 : 5$. There are $4{,}000$ residents under age $18$. What is the total population of the town?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2{,}000$"
+        },
+        {
+          "id": "B",
+          "text": "$5{,}600$"
+        },
+        {
+          "id": "C",
+          "text": "$10{,}000$"
+        },
+        {
+          "id": "D",
+          "text": "$14{,}000$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The ratio $2 : 5$ splits the population into $2 + 5 = 7$ equal parts, and the $4{,}000$ residents under $18$ make up $2$ of them. So one part is $\\frac{4{,}000}{2} = 2{,}000$ residents, and the total population is $7 \\cdot 2{,}000 = 14{,}000$.\n\nChoice A is incorrect. This is the number of residents in one part of the ratio, not the whole population.\n\nChoice B is incorrect. This uses the ratio upside down, finding $4{,}000 \\cdot \\frac{2}{5} = 1{,}600$ residents age $18$ or older, and then adds the $4{,}000$ residents under $18$.\n\nChoice C is incorrect. This is $5 \\cdot 2{,}000$, the number of residents age $18$ or older. It leaves out the $4{,}000$ residents under $18$."
+    },
+    {
+      "id": "M-0187",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "On a hiking map, $3$ centimeters represent $2$ kilometers. A trail is $12$ centimeters long on the map. What is the actual length of the trail, in kilometers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$4$"
+        },
+        {
+          "id": "B",
+          "text": "$8$"
+        },
+        {
+          "id": "C",
+          "text": "$18$"
+        },
+        {
+          "id": "D",
+          "text": "$24$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Every $3$ centimeters on the map represent $2$ kilometers. The trail is $\\frac{12}{3} = 4$ groups of $3$ centimeters, so its actual length is $4 \\cdot 2 = 8$ kilometers.\n\nChoice A is incorrect. This is the number of $3$-centimeter groups in $12$ centimeters. Each group still has to be multiplied by $2$ kilometers.\n\nChoice C is incorrect. This is $12 \\cdot \\frac{3}{2}$, which sets up the scale upside down, as if every $2$ centimeters represent $3$ kilometers.\n\nChoice D is incorrect. This is $12 \\cdot 2$, which treats every $1$ centimeter as $2$ kilometers instead of every $3$ centimeters."
+    },
+    {
+      "id": "M-0188",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A gym offers two membership plans. Plan P costs $180$ dollars for $4$ months, and Plan Q costs $287$ dollars for $7$ months. The cost per month of Plan Q is how many dollars less than the cost per month of Plan P?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$4$"
+        },
+        {
+          "id": "B",
+          "text": "$41$"
+        },
+        {
+          "id": "C",
+          "text": "$45$"
+        },
+        {
+          "id": "D",
+          "text": "$107$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The cost per month of Plan P is $\\frac{180}{4} = 45$ dollars, and the cost per month of Plan Q is $\\frac{287}{7} = 41$ dollars. So Plan Q costs $45 - 41 = 4$ dollars less per month than Plan P.\n\nChoice B is incorrect. This is the cost per month of Plan Q, not how much less it costs per month than Plan P.\n\nChoice C is incorrect. This is the cost per month of Plan P, not the difference between the two monthly costs.\n\nChoice D is incorrect. This is $287 - 180$, the difference between the total costs. The plans cover different numbers of months, so their total costs can't be compared directly."
+    },
+    {
+      "id": "M-0189",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In a bird migration study, a tagged songbird flew at an average speed of $40$ kilometers per hour. At this speed, how many minutes would it take the songbird to fly $30$ kilometers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$0.75$"
+        },
+        {
+          "id": "B",
+          "text": "$45$"
+        },
+        {
+          "id": "C",
+          "text": "$75$"
+        },
+        {
+          "id": "D",
+          "text": "$80$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Time equals distance divided by speed, so the flight takes $\\frac{30}{40} = 0.75$ hour. Since $1$ hour is $60$ minutes, this is $0.75 \\cdot 60 = 45$ minutes.\n\nChoice A is incorrect. This is the time in hours. The question asks for minutes.\n\nChoice C is incorrect. This treats $0.75$ hour as $75$ minutes, but an hour has $60$ minutes, not $100$.\n\nChoice D is incorrect. This divides the speed by the distance, $\\frac{40}{30}$, instead of dividing the distance by the speed, and then multiplies by $60$."
+    },
+    {
+      "id": "M-0190",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A water storage tank holds $2{,}400$ liters of water when full. Starting with a full tank, water drains out at a constant rate of $40$ liters per minute. How many liters of water are in the tank after $25$ minutes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$60$"
+        },
+        {
+          "id": "B",
+          "text": "$1{,}000$"
+        },
+        {
+          "id": "C",
+          "text": "$1{,}400$"
+        },
+        {
+          "id": "D",
+          "text": "$3{,}400$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. In $25$ minutes, $40 \\cdot 25 = 1{,}000$ liters of water drain out. The tank started with $2{,}400$ liters, so $2{,}400 - 1{,}000 = 1{,}400$ liters are left.\n\nChoice A is incorrect. This is $\\frac{2{,}400}{40}$, the number of minutes it takes the full tank to drain completely, not the amount of water left after $25$ minutes.\n\nChoice B is incorrect. This is the amount of water that drains out in $25$ minutes, not the amount left in the tank.\n\nChoice D is incorrect. This adds the $1{,}000$ liters to the starting amount instead of subtracting them."
+    },
+    {
+      "id": "M-0191",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "During a cycling race, a rider traveled $1{,}320$ feet in $40$ seconds at a constant speed. Given that $1$ mile is $5{,}280$ feet, what was the rider's speed, in miles per hour?",
+      "acceptedAnswers": {
+        "exactRational": "45/2",
+        "acceptedDecimals": [
+          "22.5"
+        ],
+        "displayAnswer": "45/2 (or 22.5)"
+      },
+      "explanation": "The rider's speed is $\\frac{1{,}320}{40} = 33$ feet per second. An hour has $60 \\cdot 60 = 3{,}600$ seconds, so the rider travels $33 \\cdot 3{,}600 = 118{,}800$ feet per hour. Dividing by $5{,}280$ feet per mile gives $\\frac{118{,}800}{5{,}280} = 22.5$ miles per hour. In one line: $\\frac{33 \\text{ ft}}{1 \\text{ s}} \\cdot \\frac{3{,}600 \\text{ s}}{1 \\text{ h}} \\cdot \\frac{1 \\text{ mi}}{5{,}280 \\text{ ft}} = 22.5$ miles per hour. Either $45/2$ or $22.5$ is correct."
+    },
+    {
+      "id": "M-0192",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "At a wind farm, the energy a turbine produces in steady wind is proportional to the time it runs. The table shows the energy one turbine produced during three periods of steady wind. What is the value of $t$?",
+      "assets": [
+        {
+          "id": "M-0192-T1",
+          "kind": "table",
+          "title": "Turbine Energy Output",
+          "altText": "A table with two columns, Time in hours and Energy in megawatt-hours. Row 1: 6 hours, 8.4 megawatt-hours. Row 2: 14 hours, 19.6 megawatt-hours. Row 3: t hours, 30.8 megawatt-hours.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Energy produced by one turbine in steady wind",
+            "headers": [
+              "Time (hours)",
+              "Energy (megawatt-hours)"
+            ],
+            "rows": [
+              [
+                "6",
+                "8.4"
+              ],
+              [
+                "14",
+                "19.6"
+              ],
+              [
+                "t",
+                "30.8"
+              ]
+            ]
+          }
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "22",
+        "acceptedDecimals": [
+          "22"
+        ],
+        "displayAnswer": "22"
+      },
+      "explanation": "Because energy is proportional to time, $E = kT$ for some constant $k$, where $E$ is the energy in megawatt-hours and $T$ is the time in hours. From the first row, $k = \\frac{8.4}{6} = 1.4$ megawatt-hours per hour, and the second row agrees: $\\frac{19.6}{14} = 1.4$. For the third row, $30.8 = 1.4t$, so $t = \\frac{30.8}{1.4} = 22$ hours."
+    },
+    {
+      "id": "M-0193",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A video streaming service is converting a batch of videos to a new format. Working alone at a constant rate, Server P would convert the whole batch in $10$ hours and Server Q would convert it in $15$ hours. Server P works alone for $4$ hours, and then Server Q joins it. How many more hours will the two servers need to finish the batch?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$3.6$"
+        },
+        {
+          "id": "B",
+          "text": "$6$"
+        },
+        {
+          "id": "C",
+          "text": "$7.6$"
+        },
+        {
+          "id": "D",
+          "text": "$9$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Server P converts $\\frac{1}{10}$ of the batch per hour, so in $4$ hours it converts $\\frac{4}{10} = \\frac{2}{5}$ of the batch, leaving $\\frac{3}{5}$. Together the servers convert $\\frac{1}{10} + \\frac{1}{15} = \\frac{3}{30} + \\frac{2}{30} = \\frac{1}{6}$ of the batch per hour. So the rest takes $\\frac{3}{5} \\div \\frac{1}{6} = \\frac{18}{5} = 3.6$ hours.\n\nChoice B is incorrect. This is the time the two servers would need to convert the whole batch together. It ignores the $\\frac{2}{5}$ of the batch that Server P already converted.\n\nChoice C is incorrect. This is $4 + 3.6 = 7.6$, the total time since Server P started, not the number of additional hours after Server Q joins.\n\nChoice D is incorrect. This is $\\frac{3}{5} \\cdot 15 = 9$, the time Server Q would need to finish the remaining work alone. It leaves out the work Server P keeps doing."
+    },
+    {
+      "id": "M-0194",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "At a museum, $18$ out of every $25$ visitors buy their tickets online, and the rest buy their tickets at the door. On a day when $1{,}350$ visitors bought tickets online, how many visitors bought tickets at the door?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$378$"
+        },
+        {
+          "id": "B",
+          "text": "$525$"
+        },
+        {
+          "id": "C",
+          "text": "$825$"
+        },
+        {
+          "id": "D",
+          "text": "$1{,}875$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Out of every $25$ visitors, $18$ buy online and $25 - 18 = 7$ buy at the door. So the ratio of door buyers to online buyers is $7$ to $18$. If $d$ visitors bought at the door, then $\\frac{d}{1{,}350} = \\frac{7}{18}$, so $d = 1{,}350 \\cdot \\frac{7}{18} = 75 \\cdot 7 = 525$.\n\nChoice A is incorrect. This is $\\frac{7}{25} \\cdot 1{,}350 = 378$. It treats $1{,}350$ as the total number of visitors instead of the number who bought online.\n\nChoice C is incorrect. This is $1{,}350 - 525 = 825$, how many more visitors bought online than at the door.\n\nChoice D is incorrect. This is $1{,}350 \\cdot \\frac{25}{18} = 1{,}875$, the total number of visitors that day. The $1{,}350$ online buyers still need to be subtracted."
+    },
+    {
+      "id": "M-0195",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Phones P and Q each start at $90\\%$ charge and play video until the charge reaches $0\\%$. Each charge drops at a constant rate: $15$ percentage points per hour for Phone P and $18$ percentage points every $1.5$ hours for Phone Q. How many more hours of video does Phone Q play than Phone P?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$1$"
+        },
+        {
+          "id": "B",
+          "text": "$1.5$"
+        },
+        {
+          "id": "C",
+          "text": "$3$"
+        },
+        {
+          "id": "D",
+          "text": "$7.5$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Phone Q's charge drops $\\frac{18}{1.5} = 12$ percentage points per hour. Starting from $90\\%$, Phone P plays for $\\frac{90}{15} = 6$ hours and Phone Q plays for $\\frac{90}{12} = 7.5$ hours. So Phone Q plays $7.5 - 6 = 1.5$ more hours of video than Phone P.\n\nChoice A is incorrect. This treats Phone Q's drop of $18$ percentage points as an hourly rate. That gives Phone Q only $\\frac{90}{18} = 5$ hours, and $6 - 5 = 1$. But Phone Q's $18$-point drop takes $1.5$ hours, so its hourly rate is $12$ percentage points.\n\nChoice C is incorrect. This is $15 - 12 = 3$, the difference between the two hourly rates in percentage points per hour, not the difference in playing time.\n\nChoice D is incorrect. This is the total time Phone Q plays, $7.5$ hours. You still need to subtract Phone P's $6$ hours to find how many more hours Phone Q plays."
+    },
+    {
+      "id": "M-0196",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "On a map of an apple orchard, $1.5$ centimeters represents $40$ meters. A rectangular block of apple trees appears on the map as a rectangle $6$ centimeters long and $4.5$ centimeters wide. What is the actual area of the block, in square meters?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$560$"
+        },
+        {
+          "id": "B",
+          "text": "$720$"
+        },
+        {
+          "id": "C",
+          "text": "$19{,}200$"
+        },
+        {
+          "id": "D",
+          "text": "$43{,}200$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Each centimeter on the map represents $\\frac{40}{1.5} = \\frac{80}{3}$ meters. The actual length of the block is $6 \\cdot \\frac{80}{3} = 160$ meters, and the actual width is $4.5 \\cdot \\frac{80}{3} = 120$ meters. So the actual area is $160 \\cdot 120 = 19{,}200$ square meters.\n\nChoice A is incorrect. This is $2(160 + 120) = 560$, the actual perimeter of the block in meters, not its area.\n\nChoice B is incorrect. This multiplies the map area, $6 \\cdot 4.5 = 27$ square centimeters, by the scale factor $\\frac{80}{3}$ only once. Because area uses two dimensions, the map area must be multiplied by $\\left(\\frac{80}{3}\\right)^2$.\n\nChoice D is incorrect. This uses $1$ centimeter for $40$ meters instead of $1.5$ centimeters for $40$ meters, giving $240 \\cdot 180 = 43{,}200$."
+    },
+    {
+      "id": "M-0197",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A ferry travels $15$ miles from a mainland dock to an island at an average speed of $30$ miles per hour. It returns along the same route at an average speed of $20$ miles per hour. What is the ferry's average speed for the round trip, in miles per hour?",
+      "acceptedAnswers": {
+        "exactRational": "24",
+        "acceptedDecimals": [
+          "24"
+        ],
+        "displayAnswer": "24"
+      },
+      "explanation": "Average speed is total distance divided by total time. The trip to the island takes $\\frac{15}{30} = 0.5$ hour, and the return trip takes $\\frac{15}{20} = 0.75$ hour. The ferry travels $15 + 15 = 30$ miles in $0.5 + 0.75 = 1.25$ hours, so its average speed is $\\frac{30}{1.25} = 24$ miles per hour. This is less than $25$, the average of the two speeds, because the ferry spends more time traveling at the slower speed."
+    },
+    {
+      "id": "M-0198",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "For a science fair, a student found the density of a $108$-gram rock. When the rock was fully submerged in a graduated cylinder of water, the water level rose from $20$ milliliters to $60$ milliliters. Given that $1$ milliliter is $1$ cubic centimeter, what is the rock's density, in grams per cubic centimeter?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$1.35$"
+        },
+        {
+          "id": "B",
+          "text": "$1.8$"
+        },
+        {
+          "id": "C",
+          "text": "$2.7$"
+        },
+        {
+          "id": "D",
+          "text": "$5.4$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The rock pushed the water level up by $60 - 20 = 40$ milliliters, so the rock's volume is $40$ milliliters, or $40$ cubic centimeters. Density is mass divided by volume, so the rock's density is $\\frac{108}{40} = 2.7$ grams per cubic centimeter.\n\nChoice A is incorrect. This divides the mass by $20 + 60 = 80$, the sum of the two water levels, instead of by their difference.\n\nChoice B is incorrect. This divides the mass by $60$, the final water level. That reading includes the $20$ milliliters of water that were already in the cylinder.\n\nChoice D is incorrect. This divides the mass by $20$, the starting water level, which is the volume of the water, not the rock."
+    },
+    {
+      "id": "M-0199",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A rectangular tank at a fish hatchery has inside dimensions of $250$ centimeters by $120$ centimeters by $80$ centimeters. What is the volume of the tank, in cubic meters?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2.4$"
+        },
+        {
+          "id": "B",
+          "text": "$240$"
+        },
+        {
+          "id": "C",
+          "text": "$24{,}000$"
+        },
+        {
+          "id": "D",
+          "text": "$2{,}400{,}000$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Since $1$ meter is $100$ centimeters, the tank is $2.5$ meters by $1.2$ meters by $0.8$ meters, so its volume is $2.5 \\cdot 1.2 \\cdot 0.8 = 2.4$ cubic meters. You can also find the volume in cubic centimeters first: $250 \\cdot 120 \\cdot 80 = 2{,}400{,}000$. One cubic meter is $100^3 = 1{,}000{,}000$ cubic centimeters, so the volume is $\\frac{2{,}400{,}000}{1{,}000{,}000} = 2.4$ cubic meters.\n\nChoice B is incorrect. This divides $2{,}400{,}000$ cubic centimeters by $100^2 = 10{,}000$, the conversion factor for square units, instead of by $100^3$ for cubic units.\n\nChoice C is incorrect. This divides $2{,}400{,}000$ cubic centimeters by $100$, the conversion factor for length, instead of by $100^3$ for volume.\n\nChoice D is incorrect. This is the volume in cubic centimeters. It still has to be converted to cubic meters."
+    },
+    {
+      "id": "M-0200",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Each member of a robotics club is on either the programming team or the build team, but not both. The ratio of programming team members to build team members is $4$ to $7$. The build team has $9$ more members than the programming team. How many members are in the club?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$11$"
+        },
+        {
+          "id": "B",
+          "text": "$12$"
+        },
+        {
+          "id": "C",
+          "text": "$21$"
+        },
+        {
+          "id": "D",
+          "text": "$33$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. In the ratio $4$ to $7$, the build team has $7 - 4 = 3$ more parts than the programming team. These $3$ parts equal $9$ members, so each part is $\\frac{9}{3} = 3$ members. The programming team has $4 \\cdot 3 = 12$ members and the build team has $7 \\cdot 3 = 21$ members, so the club has $12 + 21 = 33$ members.\n\nChoice A is incorrect. This is $4 + 7 = 11$, the total number of parts in the ratio, not the number of members.\n\nChoice B is incorrect. This is the number of members on the programming team only.\n\nChoice C is incorrect. This is the number of members on the build team only."
+    },
+    {
+      "id": "M-0201",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "Seismic P-waves and S-waves left the source of an earthquake at the same time and traveled the same distance to a recording station. The P-waves traveled at $6$ kilometers per second, and the S-waves traveled at $3.5$ kilometers per second. The S-waves arrived $30$ seconds after the P-waves. How far, in kilometers, did the waves travel?",
+      "acceptedAnswers": {
+        "exactRational": "252",
+        "acceptedDecimals": [
+          "252"
+        ],
+        "displayAnswer": "252"
+      },
+      "explanation": "Let $d$ be the distance, in kilometers. Time equals distance divided by speed, so the P-waves took $\\frac{d}{6}$ seconds and the S-waves took $\\frac{d}{3.5} = \\frac{2d}{7}$ seconds. The S-waves took $30$ seconds longer, so $\\frac{2d}{7} - \\frac{d}{6} = 30$. Using the common denominator $42$ gives $\\frac{12d}{42} - \\frac{7d}{42} = 30$, or $\\frac{5d}{42} = 30$. Multiplying both sides by $\\frac{42}{5}$ gives $d = 252$. Check: the P-waves took $\\frac{252}{6} = 42$ seconds and the S-waves took $\\frac{252}{3.5} = 72$ seconds, which is $30$ seconds longer. The waves traveled $252$ kilometers."
+    },
+    {
+      "id": "M-0202",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "While training for a marathon, Runner A ran at an average pace of $p$ minutes per mile. Runner B's average speed was $20\\%$ greater than Runner A's average speed. Which expression represents Runner B's average pace, in minutes per mile?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{4p}{5}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{5p}{6}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{6p}{5}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{72}{p}$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Pace (minutes per mile) and speed (miles per minute) are reciprocals. Runner A's pace is $p$ minutes per mile, so Runner A's speed is $\\frac{1}{p}$ mile per minute. Runner B's speed is $20\\%$ greater, or $1.2 \\cdot \\frac{1}{p} = \\frac{6}{5p}$ mile per minute. Runner B's pace is the reciprocal of this speed: $\\frac{5p}{6}$ minutes per mile. For example, if $p = 9$, Runner B runs $\\frac{6}{45}$ mile each minute, which is $7.5$ minutes per mile, and $\\frac{5(9)}{6} = 7.5$.\n\nChoice A is incorrect. This decreases the pace by $20\\%$. Because pace is the reciprocal of speed, a $20\\%$ increase in speed does not cause a $20\\%$ decrease in pace.\n\nChoice C is incorrect. This increases the pace by $20\\%$. A greater pace means more minutes per mile, so Runner B would be slower, not faster.\n\nChoice D is incorrect. This is Runner B's average speed in miles per hour, $1.2 \\cdot \\frac{60}{p} = \\frac{72}{p}$, not Runner B's pace in minutes per mile."
+    },
+    {
+      "id": "M-0203",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In a student council election poll, each student polled supported either Ana or Ben, and the ratio of Ana's supporters to Ben's supporters was $3$ to $5$. Then $16$ more students, all supporting Ana, were polled, and the ratio became $7$ to $9$. How many students were in the original poll?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$18$"
+        },
+        {
+          "id": "B",
+          "text": "$54$"
+        },
+        {
+          "id": "C",
+          "text": "$90$"
+        },
+        {
+          "id": "D",
+          "text": "$144$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Because the original ratio was $3$ to $5$, the original poll had $3k$ supporters of Ana and $5k$ supporters of Ben for some positive number $k$. After the new students were added, Ana had $3k + 16$ supporters and Ben still had $5k$. So $\\frac{3k + 16}{5k} = \\frac{7}{9}$. Cross multiplying gives $9(3k + 16) = 7(5k)$, or $27k + 144 = 35k$, so $8k = 144$ and $k = 18$. The original poll had $3k + 5k = 8k = 8(18) = 144$ students. Check: $54$ students supported Ana and $90$ supported Ben, and $\\frac{54 + 16}{90} = \\frac{70}{90} = \\frac{7}{9}$.\n\nChoice A is incorrect. This is the value of $k$, the multiplier for the ratio, not the number of students polled.\n\nChoice B is incorrect. This is the number of students in the original poll who supported Ana, not the total.\n\nChoice C is incorrect. This is the number of students in the original poll who supported Ben, not the total."
+    },
+    {
+      "id": "M-0204",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "During one month, $r$ millimeters of rain fell on a flat roof with an area of $A$ square meters, and all of this rain was collected in a tank. If $1$ liter is equal to $1{,}000$ cubic centimeters, which expression gives the volume of rain collected, in liters?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{Ar}{100}$"
+        },
+        {
+          "id": "B",
+          "text": "$Ar$"
+        },
+        {
+          "id": "C",
+          "text": "$10Ar$"
+        },
+        {
+          "id": "D",
+          "text": "$1{,}000Ar$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Work in centimeters. Since $1$ meter $= 100$ centimeters, $1$ square meter $= 100 \\cdot 100 = 10{,}000$ square centimeters, so the roof's area is $10{,}000A$ square centimeters. Since $10$ millimeters $= 1$ centimeter, the depth of the rain is $\\frac{r}{10}$ centimeter. The volume of rain is the area times the depth: $10{,}000A \\cdot \\frac{r}{10} = 1{,}000Ar$ cubic centimeters. Dividing by $1{,}000$ cubic centimeters per liter gives $Ar$ liters. In other words, each millimeter of rain on each square meter of roof is exactly $1$ liter.\n\nChoice A is incorrect. This results from converting the area as if $1$ square meter were $100$ square centimeters. The factor of $100$ must be used twice for square units, once for each dimension.\n\nChoice C is incorrect. This results from treating $r$ millimeters as $r$ centimeters, skipping the conversion of the rain's depth.\n\nChoice D is incorrect. This is the volume in cubic centimeters. It still needs to be divided by $1{,}000$ to give liters."
+    },
+    {
+      "id": "M-0205",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "For a reaction-time experiment, a researcher mixes $a$ milliliters of a drink with $0.2$ milligram of caffeine per milliliter and $b$ milliliters of a drink with $0.5$ milligram of caffeine per milliliter. The mixture has $0.3$ milligram of caffeine per milliliter. What is the value of $\\frac{a}{b}$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{2}{5}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{1}{2}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{2}{3}$"
+        },
+        {
+          "id": "D",
+          "text": "$2$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The first drink contributes $0.2a$ milligrams of caffeine and the second contributes $0.5b$ milligrams. The mixture has a volume of $a + b$ milliliters with $0.3$ milligram per milliliter, so it contains $0.3(a + b)$ milligrams. Setting the amounts of caffeine equal gives $0.2a + 0.5b = 0.3a + 0.3b$. Subtracting $0.2a$ and $0.3b$ from both sides gives $0.2b = 0.1a$, so $a = 2b$ and $\\frac{a}{b} = 2$. This makes sense: $0.3$ is closer to $0.2$ than to $0.5$, so the mixture needs more of the weaker drink.\n\nChoice A is incorrect. This is the ratio of the two concentrations, $\\frac{0.2}{0.5}$, not the ratio of the two volumes.\n\nChoice B is incorrect. This is $\\frac{b}{a}$, the ratio in the reverse order.\n\nChoice C is incorrect. This is $\\frac{a}{a + b}$, the fraction of the mixture that comes from the first drink, not the ratio of $a$ to $b$."
+    },
+    {
+      "id": "M-0206",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In a cafeteria menu survey, each student chose exactly one of three lunch options. Of the students surveyed, $\\frac{1}{3}$ chose tacos, $\\frac{1}{4}$ of the remaining students chose pasta, and the other $90$ students chose salad. How many students were surveyed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$120$"
+        },
+        {
+          "id": "B",
+          "text": "$135$"
+        },
+        {
+          "id": "C",
+          "text": "$180$"
+        },
+        {
+          "id": "D",
+          "text": "$216$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Let $n$ be the number of students surveyed. Since $\\frac{1}{3}$ chose tacos, the remaining $\\frac{2}{3}n$ students chose pasta or salad. Of these, $\\frac{1}{4}$ chose pasta, so the other $\\frac{3}{4}$ chose salad: $\\frac{3}{4} \\cdot \\frac{2}{3}n = \\frac{1}{2}n$. So $\\frac{1}{2}n = 90$, and $n = 180$. Check: $60$ students chose tacos, which leaves $120$; then $30$ chose pasta and $90$ chose salad.\n\nChoice A is incorrect. This is the number of students who didn't choose tacos, $90 \\div \\frac{3}{4} = 120$, not the total number surveyed.\n\nChoice B is incorrect. This results from treating the $90$ salad students as all of the students who didn't choose tacos: $90 \\div \\frac{2}{3} = 135$. Some of those students chose pasta.\n\nChoice D is incorrect. This results from taking $\\frac{1}{4}$ of all the students, instead of $\\frac{1}{4}$ of the remaining students, as the pasta group. That makes salad $1 - \\frac{1}{3} - \\frac{1}{4} = \\frac{5}{12}$ of the students, and $90 \\div \\frac{5}{12} = 216$."
+    },
+    {
+      "id": "M-0207",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The table shows the air temperature at a weather station at four times on one day. From 7:00 a.m. to 1:00 p.m., the temperature increased at a constant rate. If $C = \\frac{5}{9}(F - 32)$ converts $F$ degrees Fahrenheit to $C$ degrees Celsius, what was this rate, in degrees Celsius per hour?",
+      "assets": [
+        {
+          "id": "M-0207-T1",
+          "kind": "table",
+          "title": "Air Temperature at a Weather Station",
+          "altText": "A table with two columns, time and temperature in degrees Fahrenheit. At 7:00 a.m. the temperature was 41 degrees Fahrenheit, at 9:00 a.m. it was 50, at 11:00 a.m. it was 59, and at 1:00 p.m. it was 68.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Air temperature on one day",
+            "headers": [
+              "Time",
+              "Temperature (degrees Fahrenheit)"
+            ],
+            "rows": [
+              [
+                "7:00 a.m.",
+                "41"
+              ],
+              [
+                "9:00 a.m.",
+                "50"
+              ],
+              [
+                "11:00 a.m.",
+                "59"
+              ],
+              [
+                "1:00 p.m.",
+                "68"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2.5$"
+        },
+        {
+          "id": "B",
+          "text": "$4.5$"
+        },
+        {
+          "id": "C",
+          "text": "$5$"
+        },
+        {
+          "id": "D",
+          "text": "$8.1$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. In the table, the temperature rises $9$ degrees Fahrenheit every $2$ hours, so the rate is $\\frac{9}{2} = 4.5$ degrees Fahrenheit per hour. For any two temperatures, the change in degrees Celsius is $\\frac{5}{9}(F_2 - 32) - \\frac{5}{9}(F_1 - 32) = \\frac{5}{9}(F_2 - F_1)$, so the $32$ cancels and a change of $1$ degree Fahrenheit is a change of $\\frac{5}{9}$ degree Celsius. The rate is $\\frac{5}{9}(4.5) = 2.5$ degrees Celsius per hour. Check by converting the endpoints: $41$ degrees Fahrenheit is $\\frac{5}{9}(9) = 5$ degrees Celsius and $68$ degrees Fahrenheit is $\\frac{5}{9}(36) = 20$ degrees Celsius, an increase of $15$ degrees Celsius in $6$ hours, or $2.5$ degrees Celsius per hour.\n\nChoice B is incorrect. This is the rate in degrees Fahrenheit per hour. It hasn't been converted to degrees Celsius.\n\nChoice C is incorrect. This is the increase in degrees Celsius from one row of the table to the next, but consecutive rows are $2$ hours apart, not $1$ hour.\n\nChoice D is incorrect. This results from multiplying $4.5$ by $\\frac{9}{5}$ instead of by $\\frac{5}{9}$."
+    },
+    {
+      "id": "M-0208",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, the graph of a proportional relationship between $x$ and $y$ passes through the points $(a, b)$ and $(a + 3, b + 5)$, where $a$ and $b$ are constants. If $a + b = 40$, what is the value of $a$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$15$"
+        },
+        {
+          "id": "B",
+          "text": "$18$"
+        },
+        {
+          "id": "C",
+          "text": "$24$"
+        },
+        {
+          "id": "D",
+          "text": "$25$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. A proportional relationship has the form $y = kx$ for some constant $k$. The first point gives $b = ka$. The second point gives $b + 5 = k(a + 3) = ka + 3k$. Because $ka = b$, this becomes $b + 5 = b + 3k$, so $5 = 3k$ and $k = \\frac{5}{3}$. In other words, on a line through the origin, moving $3$ units right always means moving $5$ units up, so $b = \\frac{5}{3}a$. Substituting into $a + b = 40$ gives $a + \\frac{5}{3}a = 40$, or $\\frac{8}{3}a = 40$, so $a = 15$. Check: $b = 25$, and the points $(15, 25)$ and $(18, 30)$ both satisfy $y = \\frac{5}{3}x$.\n\nChoice B is incorrect. This is $a + 3$, the $x$-coordinate of the second point, not the value of $a$.\n\nChoice C is incorrect. The ratio $a : b$ is $3 : 5$, so $a$ is $3$ parts out of $3 + 5 = 8$ parts of the total, or $\\frac{3}{8}$ of $40$. This choice treats $a$ as $\\frac{3}{5}$ of the total: $\\frac{3}{5}(40) = 24$.\n\nChoice D is incorrect. This is the value of $b$. It is also what you get by using the constant upside down, $k = \\frac{3}{5}$ (change in $x$ over change in $y$), which gives $a + \\frac{3}{5}a = 40$ and $a = 25$."
+    },
+    {
+      "id": "M-0209",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "Water enters a reservoir only from a river and leaves only through an outlet in its dam, each at a constant rate. With the outlet closed, the reservoir gains $V$ cubic meters of water in $40$ days. With the outlet open, water leaves at $20\\%$ of the river's inflow rate. How many days does a gain of $V$ cubic meters take with the outlet open?",
+      "acceptedAnswers": {
+        "exactRational": "50",
+        "acceptedDecimals": [
+          "50"
+        ],
+        "displayAnswer": "50"
+      },
+      "explanation": "With the outlet closed, the reservoir gains $V$ cubic meters in $40$ days, all from the river, so the river's inflow rate is $\\frac{V}{40}$ cubic meters per day. The outlet removes water at $20\\%$ of this rate, so the net rate with the outlet open is $80\\%$ of the inflow rate: $0.8 \\cdot \\frac{V}{40} = \\frac{V}{50}$ cubic meters per day. At this rate, a gain of $V$ cubic meters takes $V \\div \\frac{V}{50} = 50$ days. Notice that the time is not $20\\%$ longer than $40$ days (which would be $48$ days); the rate drops to $0.8$ of its value, so the time is multiplied by $\\frac{1}{0.8} = 1.25$."
+    },
+    {
+      "id": "M-0210",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A melting glacier covers $27$ square centimeters on a 1985 map where $1$ centimeter represents $2$ kilometers, and $8$ square centimeters on a 2020 map where $1$ centimeter represents $3$ kilometers. By how many square kilometers did the glacier's area decrease from 1985 to 2020?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$19$"
+        },
+        {
+          "id": "B",
+          "text": "$30$"
+        },
+        {
+          "id": "C",
+          "text": "$36$"
+        },
+        {
+          "id": "D",
+          "text": "$76$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. On the 1985 map, a square $1$ centimeter on each side represents a square $2$ kilometers on each side, so $1$ square centimeter represents $2 \\cdot 2 = 4$ square kilometers. The glacier's area in 1985 was $27 \\cdot 4 = 108$ square kilometers. On the 2020 map, $1$ square centimeter represents $3 \\cdot 3 = 9$ square kilometers, so the area in 2020 was $8 \\cdot 9 = 72$ square kilometers. The area decreased by $108 - 72 = 36$ square kilometers.\n\nChoice A is incorrect. This is $27 - 8$, the difference between the two map areas. The maps use different scales, and map areas must be converted to square kilometers before they can be compared.\n\nChoice B is incorrect. This results from multiplying each map area by the length scale instead of the area scale: $27 \\cdot 2 - 8 \\cdot 3 = 54 - 24 = 30$. For areas, each scale factor must be squared.\n\nChoice D is incorrect. This results from subtracting the map areas first and then converting with the 1985 scale only: $(27 - 8) \\cdot 4 = 76$. The 2020 map uses a different scale."
+    }
+  ]
+}

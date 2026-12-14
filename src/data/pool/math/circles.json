@@ -1,0 +1,923 @@
+{
+  "skill": "Circles",
+  "section": "math",
+  "domain": "Geometry and Trigonometry",
+  "questions": [
+    {
+      "id": "M-0481",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "In the figure, points $A$, $B$ and $C$ lie on the circle with center $O$, and the measure of angle $AOB$ is $110^\\circ$. What is the measure, in degrees, of angle $ACB$?",
+      "assets": [
+        {
+          "id": "M-0481-SVG1",
+          "kind": "svg",
+          "title": "Central angle and inscribed angle",
+          "altText": "A circle with center O. Points A and B are on the lower part of the circle, and point C is at the top of the circle, on the major arc AB. Radii OA and OB are drawn, and angle AOB is labeled 110 degrees. Chords CA and CB are drawn, forming angle ACB, which is marked with an arc but has no label.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 400 290\" width=\"400\" height=\"290\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"400\" height=\"290\" fill=\"#FAFAFA\"/><circle cx=\"200\" cy=\"148\" r=\"110\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"200\" y1=\"148\" x2=\"109.89\" y2=\"211.09\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"200\" y1=\"148\" x2=\"290.11\" y2=\"211.09\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"200\" y1=\"38\" x2=\"109.89\" y2=\"211.09\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"200\" y1=\"38\" x2=\"290.11\" y2=\"211.09\" stroke=\"#1B2264\" stroke-width=\"2\"/><path d=\"M 181.98 160.62 A 22 22 0 0 0 218.02 160.62\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><path d=\"M 187.99 61.06 A 26 26 0 0 0 212.01 61.06\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"200\" y=\"190\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">110°</text><circle cx=\"200\" cy=\"148\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"109.89\" cy=\"211.09\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"290.11\" cy=\"211.09\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"200\" cy=\"38\" r=\"3\" fill=\"#1B2264\"/><text x=\"200\" y=\"138\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">O</text><text x=\"96.79\" y=\"228.27\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"303.21\" y=\"228.27\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"200\" y=\"28\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text></svg>"
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "55",
+        "acceptedDecimals": [
+          "55"
+        ],
+        "displayAnswer": "55"
+      },
+      "explanation": "Angle $AOB$ is a central angle and angle $ACB$ is an inscribed angle, and both intercept the same arc, minor arc $AB$. The measure of an inscribed angle is half the measure of the central angle that intercepts the same arc. So the measure of angle $ACB$ is $\\frac{110^\\circ}{2} = 55^\\circ$."
+    },
+    {
+      "id": "M-0482",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "What is the measure, in radians, of an angle that measures $135^\\circ$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{3}{4}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{3\\pi}{8}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{3\\pi}{4}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{4\\pi}{3}$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Since $180^\\circ$ is equal to $\\pi$ radians, multiply the degree measure by $\\frac{\\pi}{180}$: $135 \\cdot \\frac{\\pi}{180} = \\frac{135\\pi}{180} = \\frac{3\\pi}{4}$ radians.\n\nChoice A is incorrect. This is $\\frac{135}{180}$ without the factor of $\\pi$.\n\nChoice B is incorrect. This is $\\frac{135\\pi}{360}$, which treats $360^\\circ$ as $\\pi$ radians. A full circle, $360^\\circ$, is $2\\pi$ radians.\n\nChoice D is incorrect. This is $\\frac{180\\pi}{135}$, which turns the fraction $\\frac{135}{180}$ upside down."
+    },
+    {
+      "id": "M-0483",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, the graph of $(x + 4)^2 + (y - 1)^2 = 36$ is a circle. What are the center and the radius of the circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Center $(-4, 1)$, radius $6$"
+        },
+        {
+          "id": "B",
+          "text": "Center $(-4, 1)$, radius $36$"
+        },
+        {
+          "id": "C",
+          "text": "Center $(4, -1)$, radius $6$"
+        },
+        {
+          "id": "D",
+          "text": "Center $(4, -1)$, radius $36$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. A circle with center $(h, k)$ and radius $r$ has the equation $(x - h)^2 + (y - k)^2 = r^2$. Writing $x + 4$ as $x - (-4)$ shows that $h = -4$, and $y - 1$ shows that $k = 1$. Also $r^2 = 36$, so $r = 6$. The center is $(-4, 1)$ and the radius is $6$.\n\nChoice B is incorrect. This has the correct center but uses $36$, which is $r^2$, as the radius instead of taking its square root.\n\nChoice C is incorrect. This has the correct radius but uses the signs shown in the equation for the center. The standard form subtracts $h$ and $k$, so the center's coordinates have the opposite signs.\n\nChoice D is incorrect. This uses the signs shown in the equation for the center and also uses $36$, which is $r^2$, as the radius."
+    },
+    {
+      "id": "M-0484",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A sprinkler in an apple orchard sprays water up to $12$ meters away and turns back and forth through an angle of $\\frac{\\pi}{3}$ radians, watering a region shaped like a sector of a circle. What is the area, in square meters, of this region?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$4\\pi$"
+        },
+        {
+          "id": "B",
+          "text": "$24\\pi$"
+        },
+        {
+          "id": "C",
+          "text": "$48\\pi$"
+        },
+        {
+          "id": "D",
+          "text": "$144\\pi$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The region is a sector with radius $12$ meters and central angle $\\frac{\\pi}{3}$ radians. A full circle is $2\\pi$ radians, so the sector is $\\frac{\\pi/3}{2\\pi} = \\frac{1}{6}$ of the circle. The area of the whole circle is $\\pi(12)^2 = 144\\pi$ square meters, so the area of the sector is $\\frac{1}{6}(144\\pi) = 24\\pi$ square meters, or about $75$ square meters. The formula $A = \\frac{1}{2}r^2\\theta$ gives the same result: $\\frac{1}{2}(144)\\left(\\frac{\\pi}{3}\\right) = 24\\pi$.\n\nChoice A is incorrect. This is $12 \\cdot \\frac{\\pi}{3}$, the length of the sector's arc in meters, not the area of the sector.\n\nChoice C is incorrect. This is $12^2 \\cdot \\frac{\\pi}{3}$, which leaves out the factor of $\\frac{1}{2}$ in the formula $A = \\frac{1}{2}r^2\\theta$.\n\nChoice D is incorrect. This is the area of the whole circle with radius $12$ meters, not the area of the sector."
+    },
+    {
+      "id": "M-0485",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "In the $xy$-plane, a circle has its center at $(4, -2)$. The point $(4, 7)$ lies on the circle. What is the radius of the circle?",
+      "acceptedAnswers": {
+        "exactRational": "9",
+        "acceptedDecimals": [
+          "9"
+        ],
+        "displayAnswer": "9"
+      },
+      "explanation": "The radius is the distance from the center to any point on the circle. The center $(4, -2)$ and the point $(4, 7)$ have the same $x$-coordinate, so they lie on the same vertical line, and the distance between them is the difference of their $y$-coordinates: $7 - (-2) = 7 + 2 = 9$. So the radius of the circle is $9$. (Be careful with the negative sign: $7 - 2 = 5$ is not the distance.)"
+    },
+    {
+      "id": "M-0486",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "In the figure, $O$ is the center of the circle, $\\overline{OM}$ is perpendicular to chord $\\overline{AB}$ at point $M$, $OA = 10$ and $OM = 6$. What is the length of chord $\\overline{AB}$?",
+      "assets": [
+        {
+          "id": "M-0486-SVG1",
+          "kind": "svg",
+          "title": "Chord and perpendicular segment from the center",
+          "altText": "A circle with center O. Chord AB is drawn below the center. Segment OM goes from O to point M on chord AB and is marked perpendicular to AB with a right angle symbol. Segment OA is labeled 10, and segment OM is labeled 6.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 400 260\" width=\"400\" height=\"260\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"400\" height=\"260\" fill=\"#FAFAFA\"/><circle cx=\"200\" cy=\"128\" r=\"110\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"200\" y1=\"128\" x2=\"112\" y2=\"194\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"200\" y1=\"128\" x2=\"200\" y2=\"194\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"112\" y1=\"194\" x2=\"288\" y2=\"194\" stroke=\"#1B2264\" stroke-width=\"2\"/><polyline points=\"200,184 210,184 210,194\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><circle cx=\"200\" cy=\"128\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"112\" cy=\"194\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"288\" cy=\"194\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"200\" cy=\"194\" r=\"3\" fill=\"#1B2264\"/><text x=\"200\" y=\"118\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">O</text><text x=\"104\" y=\"199\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"end\">A</text><text x=\"296\" y=\"199\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"start\">B</text><text x=\"200\" y=\"214\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">M</text><text x=\"148\" y=\"155\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"end\">10</text><text x=\"192\" y=\"166\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"end\">6</text></svg>"
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "16",
+        "acceptedDecimals": [
+          "16"
+        ],
+        "displayAnswer": "16"
+      },
+      "explanation": "Triangle $OMA$ is a right triangle with hypotenuse $OA = 10$ and leg $OM = 6$. By the Pythagorean theorem, $AM^2 + 6^2 = 10^2$, so $AM^2 = 100 - 36 = 64$ and $AM = 8$. A segment from the center of a circle that is perpendicular to a chord bisects the chord, so $M$ is the midpoint of $\\overline{AB}$. Therefore $AB = 2(8) = 16$."
+    },
+    {
+      "id": "M-0487",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "During a cycling race, each wheel of a rider's bicycle has a diameter of $70$ centimeters. How many centimeters does the bicycle move forward when a wheel makes one full rotation without slipping?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$70\\pi$"
+        },
+        {
+          "id": "B",
+          "text": "$140\\pi$"
+        },
+        {
+          "id": "C",
+          "text": "$1{,}225\\pi$"
+        },
+        {
+          "id": "D",
+          "text": "$4{,}900\\pi$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. In one full rotation without slipping, the bicycle moves forward a distance equal to the circumference of the wheel. The circumference of a circle with diameter $d$ is $\\pi d$, so the bicycle moves $\\pi(70) = 70\\pi$ centimeters, or about $220$ centimeters.\n\nChoice B is incorrect. This is $2\\pi(70)$, which uses the formula $2\\pi r$ with the diameter in place of the radius.\n\nChoice C is incorrect. This is $\\pi(35)^2$, the area of the wheel in square centimeters, not the distance around it.\n\nChoice D is incorrect. This is $\\pi(70)^2$, which squares the diameter as if finding an area instead of finding the circumference."
+    },
+    {
+      "id": "M-0488",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, a circle has the equation $(x - 2)^2 + (y + 1)^2 = 25$. Which of the following points lies inside the circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$(-4, 3)$"
+        },
+        {
+          "id": "B",
+          "text": "$(-1, 3)$"
+        },
+        {
+          "id": "C",
+          "text": "$(4, 2)$"
+        },
+        {
+          "id": "D",
+          "text": "$(6, 3)$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The circle has center $(2, -1)$ and radius $5$. A point $(x, y)$ is inside the circle when its distance from the center is less than $5$, which means $(x - 2)^2 + (y + 1)^2 < 25$. For $(4, 2)$: $(4 - 2)^2 + (2 + 1)^2 = 4 + 9 = 13$. Since $13 < 25$, the point $(4, 2)$ is inside the circle.\n\nChoice A is incorrect. For $(-4, 3)$: $(-4 - 2)^2 + (3 + 1)^2 = 36 + 16 = 52$, which is greater than $25$, so this point is outside the circle. It would be inside a circle centered at $(-2, 1)$, the center you get by reading the signs in the equation as the coordinates.\n\nChoice B is incorrect. For $(-1, 3)$: $(-1 - 2)^2 + (3 + 1)^2 = 9 + 16 = 25$, so this point is on the circle, not inside it.\n\nChoice D is incorrect. For $(6, 3)$: $(6 - 2)^2 + (3 + 1)^2 = 16 + 16 = 32$, which is greater than $25$, so this point is outside the circle. Each coordinate is within $5$ of the center's coordinate, but the distance from the center is $\\sqrt{32}$, which is more than $5$."
+    },
+    {
+      "id": "M-0489",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In the figure, $O$ is the center of the circle, $OA = 9$ and the measure of angle $AOB$ is $40^\\circ$. What is the length of minor arc $AB$?",
+      "assets": [
+        {
+          "id": "M-0489-SVG1",
+          "kind": "svg",
+          "title": "Circle with central angle AOB",
+          "altText": "A circle with center O. Radii OA and OB are drawn. Radius OA is labeled 9, and angle AOB is labeled 40 degrees. The minor arc AB, the shorter arc between points A and B, is highlighted.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 400 280\" width=\"400\" height=\"280\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"400\" height=\"280\" fill=\"#FAFAFA\"/><circle cx=\"185\" cy=\"140\" r=\"108\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"185\" y1=\"140\" x2=\"286.49\" y2=\"176.94\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"185\" y1=\"140\" x2=\"286.49\" y2=\"103.06\" stroke=\"#1B2264\" stroke-width=\"2\"/><path d=\"M 286.49 176.94 A 108 108 0 0 0 286.49 103.06\" fill=\"none\" stroke=\"#324DC7\" stroke-width=\"4\"/><path d=\"M 209.43 148.89 A 26 26 0 0 0 209.43 131.11\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"231\" y=\"145\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">40°</text><circle cx=\"185\" cy=\"140\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"286.49\" cy=\"176.94\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"286.49\" cy=\"103.06\" r=\"3\" fill=\"#1B2264\"/><text x=\"175\" y=\"145\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"end\">O</text><text x=\"301.52\" y=\"190.41\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"301.52\" y=\"99.59\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"229.74\" y=\"178.47\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">9</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\pi$"
+        },
+        {
+          "id": "B",
+          "text": "$2\\pi$"
+        },
+        {
+          "id": "C",
+          "text": "$4\\pi$"
+        },
+        {
+          "id": "D",
+          "text": "$9\\pi$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The central angle of the arc is $40^\\circ$, and $\\frac{40}{360} = \\frac{1}{9}$, so the arc is $\\frac{1}{9}$ of the whole circle. The radius is $9$, so the circumference is $2\\pi(9) = 18\\pi$. The length of minor arc $AB$ is $\\frac{1}{9}(18\\pi) = 2\\pi$.\n\nChoice A is incorrect. This is $\\frac{1}{9}$ of $\\pi(9) = 9\\pi$, which uses $\\pi r$ instead of $2\\pi r$ for the circumference.\n\nChoice C is incorrect. This is $\\frac{40}{180}(18\\pi)$, which divides by $180$ instead of $360$ when finding the fraction of the circle.\n\nChoice D is incorrect. This is $\\frac{1}{9}$ of $\\pi(9)^2 = 81\\pi$, which is the area of sector $AOB$, not the length of the arc."
+    },
+    {
+      "id": "M-0490",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In the figure, line $PT$ is tangent to the circle with center $O$ at point $T$. If $OT = 8$ and $PT = 15$, what is $OP$?",
+      "assets": [
+        {
+          "id": "M-0490-SVG1",
+          "kind": "svg",
+          "title": "Tangent segment and radius",
+          "altText": "A circle with center O. Point T is on the circle, and a line tangent to the circle at T passes through point P outside the circle. Segment OT is labeled 8, segment PT is labeled 15, and segment OP is drawn with no label.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 420 280\" width=\"420\" height=\"280\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"420\" height=\"280\" fill=\"#FAFAFA\"/><circle cx=\"130\" cy=\"175\" r=\"80\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"130\" y1=\"175\" x2=\"130\" y2=\"95\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"60\" y1=\"95\" x2=\"340\" y2=\"95\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"130\" y1=\"175\" x2=\"280\" y2=\"95\" stroke=\"#1B2264\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"175\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"130\" cy=\"95\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"280\" cy=\"95\" r=\"3\" fill=\"#1B2264\"/><text x=\"120\" y=\"191\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"end\">O</text><text x=\"122\" y=\"85\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">T</text><text x=\"284\" y=\"85\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">P</text><text x=\"120\" y=\"140\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"end\">8</text><text x=\"205\" y=\"85\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">15</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\sqrt{23}$"
+        },
+        {
+          "id": "B",
+          "text": "$7$"
+        },
+        {
+          "id": "C",
+          "text": "$\\sqrt{161}$"
+        },
+        {
+          "id": "D",
+          "text": "$17$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. A line tangent to a circle is perpendicular to the radius drawn to the point of tangency, so angle $OTP$ is a right angle. That makes triangle $OTP$ a right triangle with hypotenuse $\\overline{OP}$. By the Pythagorean theorem, $OP^2 = OT^2 + PT^2 = 8^2 + 15^2 = 64 + 225 = 289$, so $OP = \\sqrt{289} = 17$.\n\nChoice A is incorrect. This is $\\sqrt{8 + 15}$, which adds the side lengths without squaring them first.\n\nChoice B is incorrect. This is $15 - 8$, the difference of the two given lengths. The sides of a right triangle are related by the Pythagorean theorem, not by subtraction.\n\nChoice C is incorrect. This is $\\sqrt{15^2 - 8^2}$, which treats $\\overline{OP}$ as a leg of the right triangle instead of the hypotenuse."
+    },
+    {
+      "id": "M-0491",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In the figure, points $A$, $B$, and $C$ lie on the circle with center $O$. The measure of angle $ACB$ is $40^\\circ$. What is the measure of angle $OAB$?",
+      "assets": [
+        {
+          "id": "M-0491-SVG1",
+          "kind": "svg",
+          "title": "Inscribed and central angles",
+          "altText": "A circle with center O. Points A, B, and C lie on the circle. A and B are on the lower part of the circle, and C is near the top, on the arc opposite chord AB. Segments CA and CB form angle ACB, which is marked 40 degrees. Radii OA and OB and chord AB form triangle OAB.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 360 300\" width=\"360\" height=\"300\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"360\" height=\"300\" fill=\"#FAFAFA\"/><circle cx=\"180\" cy=\"150\" r=\"115\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"150.2\" y1=\"38.9\" x2=\"106.1\" y2=\"238.1\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"150.2\" y1=\"38.9\" x2=\"253.9\" y2=\"238.1\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"180\" y1=\"150\" x2=\"106.1\" y2=\"238.1\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"180\" y1=\"150\" x2=\"253.9\" y2=\"238.1\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"106.1\" y1=\"238.1\" x2=\"253.9\" y2=\"238.1\" stroke=\"#1B2264\" stroke-width=\"2\"/><path d=\"M 145 62.3 A 24 24 0 0 0 161.3 60.2\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"157\" y=\"95.4\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">40°</text><circle cx=\"180\" cy=\"150\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"106.1\" cy=\"238.1\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"253.9\" cy=\"238.1\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"150.2\" cy=\"38.9\" r=\"3\" fill=\"#1B2264\"/><text x=\"95.8\" y=\"255.6\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"264.2\" y=\"255.6\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"146.1\" y=\"28.7\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"174\" y=\"145.2\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"end\">O</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$50^\\circ$"
+        },
+        {
+          "id": "B",
+          "text": "$70^\\circ$"
+        },
+        {
+          "id": "C",
+          "text": "$80^\\circ$"
+        },
+        {
+          "id": "D",
+          "text": "$100^\\circ$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Inscribed angle $ACB$ and central angle $AOB$ intercept the same arc, $AB$, so the central angle is twice the inscribed angle: angle $AOB$ measures $2 \\cdot 40^\\circ = 80^\\circ$. Segments $OA$ and $OB$ are both radii, so they are equal in length. That makes triangle $OAB$ isosceles, and its base angles $OAB$ and $OBA$ are equal. The angles of a triangle add to $180^\\circ$, so each base angle measures $\\frac{180^\\circ - 80^\\circ}{2} = 50^\\circ$.\n\nChoice B is incorrect. This uses $40^\\circ$ as the measure of angle $AOB$ instead of doubling the inscribed angle, giving $\\frac{180^\\circ - 40^\\circ}{2} = 70^\\circ$.\n\nChoice C is incorrect. This is the measure of central angle $AOB$, not angle $OAB$.\n\nChoice D is incorrect. This is $180^\\circ - 80^\\circ$, the sum of angles $OAB$ and $OBA$. That sum still needs to be split equally between the two angles."
+    },
+    {
+      "id": "M-0492",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Circle $A$ in the $xy$-plane has equation $(x - 1)^2 + (y + 6)^2 = 16$. Circle $B$ has the same center as circle $A$, and the area of circle $B$ is $9$ times the area of circle $A$. Which equation represents circle $B$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$(x - 1)^2 + (y + 6)^2 = 12$"
+        },
+        {
+          "id": "B",
+          "text": "$(x - 1)^2 + (y + 6)^2 = 48$"
+        },
+        {
+          "id": "C",
+          "text": "$(x - 1)^2 + (y + 6)^2 = 144$"
+        },
+        {
+          "id": "D",
+          "text": "$(x - 1)^2 + (y + 6)^2 = 1{,}296$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The equation of circle $A$ has the form $(x - h)^2 + (y - k)^2 = r^2$, so circle $A$ has center $(1, -6)$ and $r^2 = 16$, which means its radius is $4$. The area of a circle is $\\pi r^2$, so for circle $B$ to have $9$ times the area, its value of $r^2$ must be $9 \\cdot 16 = 144$. (Its radius is $12$, which is $3$ times the radius of circle $A$.) Circle $B$ has the same center, so its equation is $(x - 1)^2 + (y + 6)^2 = 144$.\n\nChoice A is incorrect. This puts the radius of circle $B$, $12$, on the right side of the equation instead of the square of the radius.\n\nChoice B is incorrect. This multiplies $16$ by $3$, the scale factor for the radius, instead of by $9$, the scale factor for the area.\n\nChoice D is incorrect. This multiplies the radius by $9$ to get $36$ and then squares it. Multiplying the radius by $9$ multiplies the area by $81$, not by $9$."
+    },
+    {
+      "id": "M-0493",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In a fertilizer trial, a circular test plot has a circumference of $20\\pi$ meters. Fertilizer is spread evenly over the entire plot at a rate of $0.02$ kilogram per square meter. How many kilograms of fertilizer are needed for the plot?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$0.4\\pi$"
+        },
+        {
+          "id": "B",
+          "text": "$2\\pi$"
+        },
+        {
+          "id": "C",
+          "text": "$8\\pi$"
+        },
+        {
+          "id": "D",
+          "text": "$100\\pi$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The circumference of a circle is $2\\pi r$. Since $2\\pi r = 20\\pi$, the radius of the plot is $r = 10$ meters. The area of the plot is $\\pi r^2 = \\pi(10)^2 = 100\\pi$ square meters. At $0.02$ kilogram per square meter, the fertilizer needed is $100\\pi \\cdot 0.02 = 2\\pi$ kilograms, or about $6.3$ kilograms.\n\nChoice A is incorrect. This is $20\\pi \\cdot 0.02$, which multiplies the rate by the circumference instead of by the area.\n\nChoice C is incorrect. This uses $20$, the diameter, as the radius. That gives an area of $\\pi(20)^2 = 400\\pi$ square meters and $400\\pi \\cdot 0.02 = 8\\pi$ kilograms.\n\nChoice D is incorrect. This is the area of the plot in square meters. It still needs to be multiplied by the rate of $0.02$ kilogram per square meter."
+    },
+    {
+      "id": "M-0494",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A garden bed is shaped like a sector of a circle with a central angle of $1.2$ radians and an area of $60$ square meters. Edging will be placed along the entire boundary of the bed. What is the total length, in meters, of the edging?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$12$"
+        },
+        {
+          "id": "B",
+          "text": "$22$"
+        },
+        {
+          "id": "C",
+          "text": "$16\\sqrt{2}$"
+        },
+        {
+          "id": "D",
+          "text": "$32$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The area of a sector with radius $r$ and a central angle of $\\theta$ radians is $\\frac{1}{2}r^2\\theta$. So $\\frac{1}{2}r^2(1.2) = 60$, which simplifies to $0.6r^2 = 60$, so $r^2 = 100$. Since a radius is positive, $r = 10$ meters. The curved side of the bed is an arc with length $r\\theta = 10(1.2) = 12$ meters. The boundary of a sector is made of two radii and the arc, so the total length of the edging is $10 + 10 + 12 = 32$ meters.\n\nChoice A is incorrect. This is only the length of the curved side. The boundary also includes the two straight sides, and each one is a radius of $10$ meters.\n\nChoice B is incorrect. This adds the arc length and only one radius: $12 + 10 = 22$. A sector has two straight sides, so both radii must be included.\n\nChoice C is incorrect. This leaves out the $\\frac{1}{2}$ in the sector area formula. That gives $1.2r^2 = 60$, so $r^2 = 50$ and $r = 5\\sqrt{2}$, and the boundary would then be $2(5\\sqrt{2}) + 1.2(5\\sqrt{2}) = 16\\sqrt{2}$."
+    },
+    {
+      "id": "M-0495",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Points $A$, $B$, and $C$ lie on a circle with center $O$. Inscribed angle $ABC$ measures $36^\\circ$. What is the measure, in radians, of central angle $AOC$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{\\pi}{10}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{\\pi}{5}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{2\\pi}{5}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{8\\pi}{5}$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. An inscribed angle is half the central angle that intercepts the same arc, so central angle $AOC$ measures $2 \\cdot 36^\\circ = 72^\\circ$. To convert degrees to radians, multiply by $\\frac{\\pi}{180^\\circ}$: $72 \\cdot \\frac{\\pi}{180} = \\frac{72\\pi}{180} = \\frac{2\\pi}{5}$ radians.\n\nChoice A is incorrect. This halves the inscribed angle instead of doubling it: $18^\\circ$ is $\\frac{\\pi}{10}$ radians.\n\nChoice B is incorrect. This converts the inscribed angle, $36^\\circ$, to $\\frac{\\pi}{5}$ radians without doubling it to get the central angle.\n\nChoice D is incorrect. This is $360^\\circ - 72^\\circ = 288^\\circ$, or $\\frac{8\\pi}{5}$ radians, the measure of major arc $AC$ rather than central angle $AOC$."
+    },
+    {
+      "id": "M-0496",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The equation $x^2 + y^2 - 10x + 6y = 2$ represents a circle in the $xy$-plane. What is the radius of the circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$6$"
+        },
+        {
+          "id": "B",
+          "text": "$\\sqrt{138}$"
+        },
+        {
+          "id": "C",
+          "text": "$12$"
+        },
+        {
+          "id": "D",
+          "text": "$36$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Group the $x$ terms and the $y$ terms, then complete the square for each group. Half of $-10$ is $-5$, and $(-5)^2 = 25$. Half of $6$ is $3$, and $3^2 = 9$. Adding $25$ and $9$ to both sides gives $(x^2 - 10x + 25) + (y^2 + 6y + 9) = 2 + 25 + 9$, which is $(x - 5)^2 + (y + 3)^2 = 36$. This is a circle with center $(5, -3)$ and $r^2 = 36$, so the radius is $\\sqrt{36} = 6$.\n\nChoice B is incorrect. This adds $10^2$ and $6^2$ to the right side instead of the squares of half of each coefficient, giving $r^2 = 2 + 100 + 36 = 138$.\n\nChoice C is incorrect. This is the diameter of the circle, not the radius.\n\nChoice D is incorrect. This is $r^2$, the square of the radius, not the radius itself."
+    },
+    {
+      "id": "M-0497",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In a cafeteria menu survey, each student chose one favorite dish. The table shows the results, which will be displayed in a circle graph with a radius of $6$ centimeters. What is the area, in square centimeters, of the sector that represents pasta?",
+      "assets": [
+        {
+          "id": "M-0497-T1",
+          "kind": "table",
+          "title": "Cafeteria Menu Survey",
+          "altText": "Favorite dish and number of students: Pizza, 86. Pasta, 40. Tacos, 70. Salad, 44. No total is given.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Favorite dish",
+            "headers": [
+              "Dish",
+              "Number of students"
+            ],
+            "rows": [
+              [
+                "Pizza",
+                "86"
+              ],
+              [
+                "Pasta",
+                "40"
+              ],
+              [
+                "Tacos",
+                "70"
+              ],
+              [
+                "Salad",
+                "44"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\pi$"
+        },
+        {
+          "id": "B",
+          "text": "$2\\pi$"
+        },
+        {
+          "id": "C",
+          "text": "$4\\pi$"
+        },
+        {
+          "id": "D",
+          "text": "$6\\pi$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The total number of students surveyed is $86 + 40 + 70 + 44 = 240$. Pasta was chosen by $40$ of them, which is $\\frac{40}{240} = \\frac{1}{6}$ of the responses. So the pasta sector has a central angle of $\\frac{1}{6} \\cdot 360^\\circ = 60^\\circ$ and takes up $\\frac{1}{6}$ of the circle's area. The whole circle has area $\\pi(6)^2 = 36\\pi$ square centimeters, so the pasta sector has area $\\frac{1}{6} \\cdot 36\\pi = 6\\pi$ square centimeters.\n\nChoice A is incorrect. This is $\\frac{1}{6} \\cdot \\pi \\cdot 6$, which uses the radius instead of the square of the radius in the area formula.\n\nChoice B is incorrect. This is $\\frac{1}{6}$ of the circumference, $12\\pi$, which is the length of the pasta sector's arc, not its area.\n\nChoice C is incorrect. This treats the $40$ students as a central angle of $40^\\circ$, giving $\\frac{40}{360} \\cdot 36\\pi = 4\\pi$. The central angle comes from the fraction of all students who chose pasta."
+    },
+    {
+      "id": "M-0498",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "In the figure, line $PT$ is tangent to the circle with center $O$ at point $T$. Point $Q$ lies on the circle and on segment $OP$. If $PT = 12$ and $PQ = 8$, what is the radius of the circle?",
+      "assets": [
+        {
+          "id": "M-0498-SVG1",
+          "kind": "svg",
+          "title": "Tangent line and radius",
+          "altText": "A circle with center O. Point P is outside the circle to the right. Segment PT touches the circle at point T, and a right angle mark at T shows that radius OT is perpendicular to PT. Segment OP passes through point Q on the circle, with Q between O and P. Segment PT is labeled 12 and segment PQ is labeled 8.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 440 260\" width=\"440\" height=\"260\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"440\" height=\"260\" fill=\"#FAFAFA\"/><circle cx=\"110\" cy=\"160\" r=\"70\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"90.8\" y1=\"76.2\" x2=\"292\" y2=\"160\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"110\" y1=\"160\" x2=\"136.9\" y2=\"95.4\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"110\" y1=\"160\" x2=\"292\" y2=\"160\" stroke=\"#1B2264\" stroke-width=\"2\"/><polyline points=\"133.1,104.6 142.3,108.5 146.2,99.2\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"219.8\" y=\"119.7\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">12</text><text x=\"236\" y=\"180.9\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">8</text><circle cx=\"110\" cy=\"160\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"136.9\" cy=\"95.4\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"180\" cy=\"160\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"292\" cy=\"160\" r=\"3\" fill=\"#1B2264\"/><text x=\"106\" y=\"181.2\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"end\">O</text><text x=\"143.1\" y=\"85.9\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\">T</text><text x=\"186\" y=\"181.2\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"start\">Q</text><text x=\"302\" y=\"165.2\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"start\">P</text></svg>"
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "5",
+        "acceptedDecimals": [
+          "5"
+        ],
+        "displayAnswer": "5"
+      },
+      "explanation": "A tangent line is perpendicular to the radius drawn to the point of tangency, so angle $OTP$ is a right angle and triangle $OTP$ is a right triangle with hypotenuse $OP$. Let $r$ be the radius. Then $OT = r$, and since $OQ$ is also a radius, $OP = OQ + QP = r + 8$.\n\nBy the Pythagorean theorem, $r^2 + 12^2 = (r + 8)^2$. Expanding the right side gives $r^2 + 144 = r^2 + 16r + 64$. Subtracting $r^2$ and $64$ from both sides gives $80 = 16r$, so $r = 5$.\n\nCheck: $OP = 5 + 8 = 13$, and $5^2 + 12^2 = 25 + 144 = 169 = 13^2$."
+    },
+    {
+      "id": "M-0499",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "In the figure, $O$ is the center of the circle, and the radius of the circle is $17$. Chord $AB$ has length $30$, and segment $OM$ is perpendicular to $AB$ at point $M$. What is the length of $OM$?",
+      "assets": [
+        {
+          "id": "M-0499-SVG1",
+          "kind": "svg",
+          "title": "Chord and perpendicular from the center",
+          "altText": "A circle with center O. Horizontal chord AB lies below the center. Segment OM goes straight down from O to point M on chord AB, with a right angle mark at M. Radius OA is drawn from O to endpoint A and is labeled 17.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 360 280\" width=\"360\" height=\"280\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"360\" height=\"280\" fill=\"#FAFAFA\"/><circle cx=\"180\" cy=\"130\" r=\"119\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"75\" y1=\"186\" x2=\"285\" y2=\"186\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"180\" y1=\"130\" x2=\"180\" y2=\"186\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"180\" y1=\"130\" x2=\"75\" y2=\"186\" stroke=\"#1B2264\" stroke-width=\"2\"/><polyline points=\"180,177 189,177 189,186\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"121.9\" y=\"152.3\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">17</text><circle cx=\"180\" cy=\"130\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"75\" cy=\"186\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"285\" cy=\"186\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"180\" cy=\"186\" r=\"3\" fill=\"#1B2264\"/><text x=\"180\" y=\"122.2\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\">O</text><text x=\"62.6\" y=\"197.8\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"297.4\" y=\"197.8\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"180\" y=\"208.2\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\">M</text></svg>"
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "8",
+        "acceptedDecimals": [
+          "8"
+        ],
+        "displayAnswer": "8"
+      },
+      "explanation": "A segment from the center of a circle that is perpendicular to a chord bisects the chord, so $AM = \\frac{30}{2} = 15$. Triangle $OMA$ is a right triangle with a right angle at $M$, and its hypotenuse $OA$ is a radius, so $OA = 17$. By the Pythagorean theorem, $OM^2 + 15^2 = 17^2$, so $OM^2 = 289 - 225 = 64$ and $OM = 8$."
+    },
+    {
+      "id": "M-0500",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "Points $A$ and $B$ lie on a circle with center $O$ and radius $12$. The length of minor arc $AB$ is $10\\pi$. What is the measure, in degrees, of angle $AOB$?",
+      "acceptedAnswers": {
+        "exactRational": "150",
+        "acceptedDecimals": [
+          "150"
+        ],
+        "displayAnswer": "150"
+      },
+      "explanation": "An arc is the same fraction of the circumference as its central angle is of $360^\\circ$. The circumference of the circle is $2\\pi(12) = 24\\pi$, so minor arc $AB$ is $\\frac{10\\pi}{24\\pi} = \\frac{5}{12}$ of the circle. Therefore angle $AOB$ measures $\\frac{5}{12} \\cdot 360^\\circ = 150^\\circ$.\n\nYou can also work in radians: the central angle is $\\frac{\\text{arc length}}{\\text{radius}} = \\frac{10\\pi}{12} = \\frac{5\\pi}{6}$ radians, and $\\frac{5\\pi}{6} \\cdot \\frac{180^\\circ}{\\pi} = 150^\\circ$."
+    },
+    {
+      "id": "M-0501",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the figure, points $A$, $B$, and $C$ lie on the circle with center $O$. The measure of angle $ACB$ is $30^\\circ$, and the length of minor arc $AB$ is $4\\pi$. What is the radius of the circle?",
+      "assets": [
+        {
+          "id": "M-0501-SVG1",
+          "kind": "svg",
+          "title": "Circle with inscribed angle ACB",
+          "altText": "A circle with center O. Points A, B, and C lie on the circle. A and B are on the lower part of the circle, with A on the left and B on the right, and C is at the top of the circle. Segments CA and CB are drawn, and angle ACB is labeled 30 degrees. Minor arc AB, the short arc along the bottom of the circle between A and B, is highlighted. Point C is not on minor arc AB.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 360 300\" width=\"360\" height=\"300\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"360\" height=\"300\" fill=\"#FAFAFA\"/><circle cx=\"180\" cy=\"150\" r=\"115\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><path d=\"M 122.5 249.59 A 115 115 0 0 0 237.5 249.59\" fill=\"none\" stroke=\"#324DC7\" stroke-width=\"4\"/><line x1=\"180\" y1=\"35\" x2=\"122.5\" y2=\"249.59\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"180\" y1=\"35\" x2=\"237.5\" y2=\"249.59\" stroke=\"#1B2264\" stroke-width=\"2\"/><circle cx=\"180\" cy=\"150\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"122.5\" cy=\"249.59\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"237.5\" cy=\"249.59\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"180\" cy=\"35\" r=\"3\" fill=\"#1B2264\"/><text x=\"180\" y=\"171.25\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\">O</text><text x=\"114.5\" y=\"268.7\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"245.5\" y=\"268.7\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"180\" y=\"24.25\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"180\" y=\"109.55\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">30°</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2\\sqrt{6}$"
+        },
+        {
+          "id": "B",
+          "text": "$12$"
+        },
+        {
+          "id": "C",
+          "text": "$24$"
+        },
+        {
+          "id": "D",
+          "text": "$48$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Angle $ACB$ is an inscribed angle that intercepts minor arc $AB$, so the central angle $AOB$, which intercepts the same arc, is twice as large: $2(30^\\circ) = 60^\\circ$. An arc with a $60^\\circ$ central angle is $\\frac{60}{360} = \\frac{1}{6}$ of the whole circle, so its length is $\\frac{1}{6}(2\\pi r) = \\frac{\\pi r}{3}$. Setting $\\frac{\\pi r}{3} = 4\\pi$ gives $r = 12$.\n\nChoice A is incorrect. This uses the formula for the area of a sector, $\\frac{1}{6}\\pi r^2 = 4\\pi$, instead of the formula for the length of an arc.\n\nChoice C is incorrect. This uses $30^\\circ$ as the central angle, $\\frac{30}{360}(2\\pi r) = 4\\pi$. The central angle is twice the inscribed angle, not equal to it.\n\nChoice D is incorrect. This halves the inscribed angle to get a $15^\\circ$ central angle. The central angle is twice the inscribed angle, not half of it."
+    },
+    {
+      "id": "M-0502",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, line $\\ell$ is tangent to the circle $(x - 1)^2 + (y + 1)^2 = 25$ at the point $(4, 3)$. Line $\\ell$ crosses the $x$-axis at the point $(k, 0)$. What is the value of $k$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$0$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{7}{4}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{25}{4}$"
+        },
+        {
+          "id": "D",
+          "text": "$8$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The circle has center $(1, -1)$. The radius to the point of tangency, $(4, 3)$, has slope $\\frac{3 - (-1)}{4 - 1} = \\frac{4}{3}$. A tangent line is perpendicular to the radius at the point of tangency, so the slope of line $\\ell$ is the negative reciprocal of $\\frac{4}{3}$, which is $-\\frac{3}{4}$. An equation of line $\\ell$ is $y - 3 = -\\frac{3}{4}(x - 4)$. Substituting $y = 0$ gives $-3 = -\\frac{3}{4}(x - 4)$, so $x - 4 = 4$ and $x = 8$. Therefore, $k = 8$.\n\nChoice A is incorrect. This uses a slope of $\\frac{3}{4}$, the reciprocal of the radius's slope without the change of sign.\n\nChoice B is incorrect. This uses the slope of the radius, $\\frac{4}{3}$, as the slope of the tangent line. The tangent line is perpendicular to the radius, not parallel to it.\n\nChoice C is incorrect. This uses a slope of $-\\frac{4}{3}$, the opposite of the radius's slope, instead of its negative reciprocal."
+    },
+    {
+      "id": "M-0503",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A square is inscribed in a circle. The area of the region that is inside the circle but outside the square is $18\\pi - 36$ square units. What is the side length, in units, of the square?",
+      "acceptedAnswers": {
+        "exactRational": "6",
+        "acceptedDecimals": [
+          "6"
+        ],
+        "displayAnswer": "6"
+      },
+      "explanation": "Because the square is inscribed in the circle, all four of its vertices lie on the circle, so each diagonal of the square is a diameter. Let $r$ be the radius of the circle. The diagonal of the square is $2r$, and a square's diagonal is $\\sqrt{2}$ times its side, so the side is $\\frac{2r}{\\sqrt{2}} = r\\sqrt{2}$ and the area of the square is $(r\\sqrt{2})^2 = 2r^2$. The region inside the circle but outside the square has area $\\pi r^2 - 2r^2 = r^2(\\pi - 2)$.\n\nNow look at the given area: $18\\pi - 36 = 18(\\pi - 2)$. Setting $r^2(\\pi - 2) = 18(\\pi - 2)$ gives $r^2 = 18$. The side length of the square is $r\\sqrt{2}$, so its square is $2r^2 = 36$, and the side length is $\\sqrt{36} = 6$.\n\nWatch out for stopping too early: $r^2 = 18$ gives the radius, $\\sqrt{18} = 3\\sqrt{2}$, not the side of the square. As a check, a square with side $6$ has area $36$ and a diagonal of $6\\sqrt{2}$, so the circle's radius is $3\\sqrt{2}$ and its area is $18\\pi$. The region outside the square has area $18\\pi - 36$, as given."
+    },
+    {
+      "id": "M-0504",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A circle in the $xy$-plane has its center on the line $y = 2x$ and passes through the points $(0, 0)$ and $(8, 0)$. Which of the following is an equation of the circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$(x - 4)^2 + (y - 8)^2 = 80$"
+        },
+        {
+          "id": "B",
+          "text": "$(x - 4)^2 + (y - 8)^2 = 64$"
+        },
+        {
+          "id": "C",
+          "text": "$(x - 4)^2 + (y - 8)^2 = 16$"
+        },
+        {
+          "id": "D",
+          "text": "$(x + 4)^2 + (y + 8)^2 = 80$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The center of a circle is the same distance from every point on the circle, so the center is equally far from $(0, 0)$ and $(8, 0)$. The points that are equally far from these two points form the vertical line $x = 4$, halfway between them. The center is also on the line $y = 2x$, so its $y$-coordinate is $2(4) = 8$, and the center is $(4, 8)$. The square of the radius is the squared distance from $(4, 8)$ to $(0, 0)$: $r^2 = 4^2 + 8^2 = 80$. So an equation of the circle is $(x - 4)^2 + (y - 8)^2 = 80$. As a check, $(8 - 4)^2 + (0 - 8)^2 = 16 + 64 = 80$, so the circle also passes through $(8, 0)$.\n\nChoice B is incorrect. This uses a radius of $8$, the distance from the center to the $x$-axis. A circle with that radius would touch the $x$-axis at only one point, $(4, 0)$, but this circle passes through two points on the $x$-axis.\n\nChoice C is incorrect. This uses a radius of $4$, half the distance from $(0, 0)$ to $(8, 0)$, as if the segment joining them were a diameter. The center $(4, 8)$ is not on that segment, so the segment is a chord, not a diameter.\n\nChoice D is incorrect. This reverses the signs inside the parentheses, so it describes a circle with center $(-4, -8)$. That circle passes through $(0, 0)$, but not through $(8, 0)$."
+    },
+    {
+      "id": "M-0505",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "On a curved section of a parking garage ramp, the inner and outer edges are arcs with the same center and the same central angle. The outer edge's radius is $4$ meters greater than the inner edge's radius, and the outer edge is $6$ meters longer than the inner edge. What is the central angle, in radians?",
+      "acceptedAnswers": {
+        "exactRational": "3/2",
+        "acceptedDecimals": [
+          "1.5"
+        ],
+        "displayAnswer": "3/2 (or 1.5)"
+      },
+      "explanation": "Let $\\theta$ be the central angle, in radians, and let $r$ be the radius of the inner edge, in meters. Then the radius of the outer edge is $r + 4$. The length of an arc is its radius times its central angle in radians, so the inner edge has length $r\\theta$ and the outer edge has length $(r + 4)\\theta = r\\theta + 4\\theta$. The outer edge is longer by $4\\theta$ meters, so $4\\theta = 6$ and $\\theta = \\frac{6}{4} = \\frac{3}{2}$. The value of $r$ isn't needed, because the difference in length depends only on the difference in radius. The central angle is $\\frac{3}{2}$, or $1.5$, radians."
+    },
+    {
+      "id": "M-0506",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the figure, chords $AB$ and $CD$ of the circle with center $O$ are parallel, and $O$ lies between them. If $AB = 16$, $CD = 12$, and the distance between the two chords is $14$, what is the radius of the circle?",
+      "assets": [
+        {
+          "id": "M-0506-SVG1",
+          "kind": "svg",
+          "title": "Two parallel chords in a circle",
+          "altText": "A circle with center O. Chord AB lies above O and chord CD lies below O. Both chords are horizontal, so they are parallel. A is the left endpoint of AB and B is the right endpoint; C is the left endpoint of CD and D is the right endpoint. Chord AB is longer than chord CD.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 360 310\" width=\"360\" height=\"310\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"360\" height=\"310\" fill=\"#FAFAFA\"/><circle cx=\"180\" cy=\"155\" r=\"130\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"76\" y1=\"77\" x2=\"284\" y2=\"77\" stroke=\"#324DC7\" stroke-width=\"2.5\"/><line x1=\"102\" y1=\"259\" x2=\"258\" y2=\"259\" stroke=\"#324DC7\" stroke-width=\"2.5\"/><circle cx=\"180\" cy=\"155\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"76\" cy=\"77\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"284\" cy=\"77\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"102\" cy=\"259\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"258\" cy=\"259\" r=\"3\" fill=\"#1B2264\"/><text x=\"192\" y=\"162.25\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\">O</text><text x=\"63.2\" y=\"72.65\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"296.8\" y=\"72.65\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"92.4\" y=\"277.05\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"267.6\" y=\"277.05\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\">D</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$7$"
+        },
+        {
+          "id": "B",
+          "text": "$8$"
+        },
+        {
+          "id": "C",
+          "text": "$10$"
+        },
+        {
+          "id": "D",
+          "text": "$\\sqrt{113}$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The perpendicular segment from the center of a circle to a chord bisects the chord. Let $a$ be the distance from $O$ to $AB$ and $b$ be the distance from $O$ to $CD$. Since $O$ lies between the chords, $a + b = 14$. A radius drawn to an endpoint of a chord is the hypotenuse of a right triangle whose legs are half the chord and the distance from $O$ to the chord. So $r^2 = 8^2 + a^2$ (using half of $AB$) and $r^2 = 6^2 + b^2$ (using half of $CD$). Setting these equal gives $b^2 - a^2 = 64 - 36 = 28$. Factoring, $(b - a)(b + a) = 28$, and since $b + a = 14$, $b - a = 2$. Adding the equations $b + a = 14$ and $b - a = 2$ gives $b = 8$, so $a = 6$. Then $r^2 = 8^2 + 6^2 = 100$, and $r = 10$.\n\nChoice A is incorrect. This is half of $14$, as if the distance between the chords were a diameter of the circle. The chords are inside the circle, so the distance between them is less than a diameter.\n\nChoice B is incorrect. This is the distance from $O$ to chord $CD$, not the radius of the circle.\n\nChoice D is incorrect. This assumes $O$ is halfway between the chords, $7$ units from each, and then uses chord $AB$: $\\sqrt{8^2 + 7^2} = \\sqrt{113}$. Using chord $CD$ with the same assumption gives a different radius, $\\sqrt{6^2 + 7^2} = \\sqrt{85}$, so $O$ can't be halfway between the chords."
+    },
+    {
+      "id": "M-0507",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A circle with radius $6$ is divided into four sectors, $P$, $Q$, $R$, and $S$, that do not overlap. The table shows the central angles of sectors $P$, $Q$, and $R$. What is the area of sector $S$?",
+      "assets": [
+        {
+          "id": "M-0507-T1",
+          "kind": "table",
+          "title": "Central Angles of Three Sectors",
+          "altText": "A table of central angles. Sector P: 100 degrees. Sector Q: 2 pi over 3 radians. Sector R: 50 degrees. Sector S is not listed.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Central angles of sectors P, Q, and R",
+            "headers": [
+              "Sector",
+              "Central angle"
+            ],
+            "rows": [
+              [
+                "P",
+                "100 degrees"
+              ],
+              [
+                "Q",
+                "2π/3 radians"
+              ],
+              [
+                "R",
+                "50 degrees"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$3\\pi$"
+        },
+        {
+          "id": "B",
+          "text": "$9\\pi$"
+        },
+        {
+          "id": "C",
+          "text": "$18\\pi$"
+        },
+        {
+          "id": "D",
+          "text": "$27\\pi$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. First write all the angles in the same unit. In radians, $100^\\circ = 100 \\cdot \\frac{\\pi}{180} = \\frac{5\\pi}{9}$ and $50^\\circ = 50 \\cdot \\frac{\\pi}{180} = \\frac{5\\pi}{18}$. The four central angles make up the whole circle, $2\\pi$ radians, so the central angle of sector $S$ is $2\\pi - \\frac{5\\pi}{9} - \\frac{2\\pi}{3} - \\frac{5\\pi}{18} = \\frac{36\\pi - 10\\pi - 12\\pi - 5\\pi}{18} = \\frac{9\\pi}{18} = \\frac{\\pi}{2}$. (In degrees, $\\frac{2\\pi}{3}$ radians is $120^\\circ$, and $360 - 100 - 120 - 50 = 90$.) A central angle of $\\frac{\\pi}{2}$ is $\\frac{1}{4}$ of the full $2\\pi$, so the area of sector $S$ is $\\frac{1}{4}$ of the circle's area: $\\frac{1}{4}\\pi(6)^2 = 9\\pi$.\n\nChoice A is incorrect. This is the length of the arc of sector $S$, $6 \\cdot \\frac{\\pi}{2} = 3\\pi$, not the area of the sector.\n\nChoice C is incorrect. This is $r^2\\theta = 36 \\cdot \\frac{\\pi}{2}$. The area of a sector with a central angle of $\\theta$ radians is $\\frac{1}{2}r^2\\theta$, so this leaves out the factor of $\\frac{1}{2}$.\n\nChoice D is incorrect. This is the combined area of sectors $P$, $Q$, and $R$, whose central angles add up to $\\frac{3\\pi}{2}$, not the area of sector $S$."
+    },
+    {
+      "id": "M-0508",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In the $xy$-plane, for how many integer values of $k$ does the point $(k, 2k)$ lie inside the circle with equation $(x - 2)^2 + (y + 1)^2 = 50$ and not on the circle?",
+      "acceptedAnswers": {
+        "exactRational": "5",
+        "acceptedDecimals": [
+          "5"
+        ],
+        "displayAnswer": "5"
+      },
+      "explanation": "The circle has center $(2, -1)$ and $r^2 = 50$. A point lies inside the circle when the square of its distance from the center is less than $r^2$. For the point $(k, 2k)$, the squared distance from the center is $(k - 2)^2 + (2k + 1)^2 = k^2 - 4k + 4 + 4k^2 + 4k + 1 = 5k^2 + 5$. So the point is inside the circle when $5k^2 + 5 < 50$, which gives $5k^2 < 45$, or $k^2 < 9$. That means $-3 < k < 3$. The integers in this interval are $-2$, $-1$, $0$, $1$, and $2$, so there are $5$ such values of $k$. The values $k = -3$ and $k = 3$ don't count: they make the squared distance exactly $50$, which puts the point on the circle, not inside it."
+    },
+    {
+      "id": "M-0509",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, the graph of $x^2 + y^2 + 10x - 4y + c = 0$, where $c$ is a constant, is a circle that is tangent to the $y$-axis. What is the value of $c$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-25$"
+        },
+        {
+          "id": "B",
+          "text": "$-4$"
+        },
+        {
+          "id": "C",
+          "text": "$4$"
+        },
+        {
+          "id": "D",
+          "text": "$25$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Complete the square for the $x$-terms and the $y$-terms. Since $x^2 + 10x = (x + 5)^2 - 25$ and $y^2 - 4y = (y - 2)^2 - 4$, the equation becomes $(x + 5)^2 - 25 + (y - 2)^2 - 4 + c = 0$, or $(x + 5)^2 + (y - 2)^2 = 29 - c$. So the circle has center $(-5, 2)$, and the square of its radius is $29 - c$. A circle is tangent to the $y$-axis when its radius equals the distance from its center to the $y$-axis. The center $(-5, 2)$ is $5$ units from the $y$-axis, so the radius is $5$ and $29 - c = 5^2 = 25$. Therefore, $c = 4$.\n\nChoice A is incorrect. This comes from completing the square without adding $25$ and $4$ to the other side of the equation, which gives $(x + 5)^2 + (y - 2)^2 = -c$ and then $-c = 25$.\n\nChoice B is incorrect. This comes from moving $c$ to the right side without changing its sign, which gives $(x + 5)^2 + (y - 2)^2 = 29 + c$ and then $29 + c = 25$.\n\nChoice D is incorrect. This makes the circle tangent to the $x$-axis instead. The center is $2$ units from the $x$-axis, and $29 - c = 2^2$ gives $c = 25$."
+    },
+    {
+      "id": "M-0510",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A community theater enlarged its circular stage, which had a radius of $r$ feet, by adding a ring of uniform width around the outside edge. The area of the ring is $\\frac{5}{4}$ times the area of the original stage. Which expression gives the width of the ring, in feet?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{r}{2}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{5r}{8}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{5r}{4}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{3r}{2}$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Let $w$ be the width of the ring, in feet. The enlarged stage is a circle with radius $r + w$, and its area is the original area plus the area of the ring: $\\pi r^2 + \\frac{5}{4}\\pi r^2 = \\frac{9}{4}\\pi r^2$. So $\\pi(r + w)^2 = \\frac{9}{4}\\pi r^2$, which gives $(r + w)^2 = \\frac{9}{4}r^2$. Both $r$ and $r + w$ are positive, so taking square roots gives $r + w = \\frac{3}{2}r$. Subtracting $r$ from both sides gives $w = \\frac{r}{2}$. As a check, if $r = 4$, the new radius is $6$, and the ring's area is $36\\pi - 16\\pi = 20\\pi$, which is $\\frac{5}{4}$ times $16\\pi$.\n\nChoice B is incorrect. This treats the ring as a strip whose length is the original circumference, so $2\\pi r \\cdot w = \\frac{5}{4}\\pi r^2$. The ring's outer edge is longer than its inner edge, so the ring has more area than that strip, and the real width is smaller.\n\nChoice C is incorrect. This assumes the radius grows by the same factor as the area, $\\frac{9}{4}$, so $r + w = \\frac{9}{4}r$. Area grows with the square of the radius, so the radius grows by only $\\frac{3}{2}$.\n\nChoice D is incorrect. This is the radius of the enlarged stage, $r + w$, not the width of the ring."
+    }
+  ]
+}

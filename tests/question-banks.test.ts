@@ -157,14 +157,14 @@ describe("Question Banks & Schema Validator", () => {
     expect(hasDualRoot).toBe(true);
   });
 
-  it("loads the 144-question topic pool with valid, unique, findable questions", () => {
+  it("loads the topic pool with valid, unique, findable questions", () => {
     const moduleIds = new Set(
       [miniRunBank, ...RW_BANKS.map(([, b]) => b), ...MATH_BANKS.map(([, b]) => b)].flatMap((b) =>
         b.questions.map((q) => q.id),
       ),
     );
     const seen = new Set<string>();
-    expect(POOL_TOPICS).toHaveLength(8);
+    expect(POOL_TOPICS).toHaveLength(29);
     for (const topic of POOL_TOPICS) {
       const { issues } = validateQuestionBank({
         bankId: topic.section,
@@ -182,7 +182,7 @@ describe("Question Banks & Schema Validator", () => {
         expect(findQuestion(q.id)).toBe(q);
       }
     }
-    expect(seen.size).toBe(144);
+    expect(seen.size).toBe(774);
   });
 
   it("accepts the full-width SAT decimal for a repeating negative grid-in answer", () => {

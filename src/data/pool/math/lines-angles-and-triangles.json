@@ -1,0 +1,1033 @@
+{
+  "skill": "Lines, angles, and triangles",
+  "section": "math",
+  "domain": "Geometry and Trigonometry",
+  "questions": [
+    {
+      "id": "M-0421",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In the figure, side $\\overline{BC}$ of triangle $ABC$ is extended to point $D$. What is the value of $x$?",
+      "assets": [
+        {
+          "id": "M-0421-SVG1",
+          "kind": "svg",
+          "title": "Triangle with an exterior angle",
+          "altText": "Triangle ABC with vertex A at the top, B at the bottom left and C at the bottom right. Side BC is extended to the right past C to point D. The angle at A is labeled 52 degrees, the angle at B is labeled 71 degrees, and angle ACD, outside the triangle between segment CD and side CA, is labeled x degrees.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 380 270\" width=\"380\" height=\"270\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"380\" height=\"270\" fill=\"#FAFAFA\"/><polygon points=\"112.4,48.9 50.0,230.0 230.0,230.0\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"230.0\" y1=\"230.0\" x2=\"350.0\" y2=\"230.0\" stroke=\"#1B2264\" stroke-width=\"2\"/><path d=\"M 104.6 71.6 A 24 24 0 0 0 125.4 69.0\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><path d=\"M 74.0 230.0 A 24 24 0 0 0 57.8 207.3\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><path d=\"M 250.0 230.0 A 20 20 0 0 0 219.1 213.2\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"117.7\" y=\"97.4\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">52°</text><text x=\"85.8\" y=\"209.3\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">71°</text><text x=\"248.1\" y=\"201.5\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\" font-style=\"italic\">x°</text><text x=\"110.3\" y=\"39.9\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"38.8\" y=\"243.3\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"230.0\" y=\"250.9\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"350.0\" y=\"250.9\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">D</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$19$"
+        },
+        {
+          "id": "B",
+          "text": "$57$"
+        },
+        {
+          "id": "C",
+          "text": "$109$"
+        },
+        {
+          "id": "D",
+          "text": "$123$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Angle $ACD$, marked $x^\\circ$, is an exterior angle of triangle $ABC$. An exterior angle of a triangle equals the sum of the two interior angles that are not next to it, which here are the $52^\\circ$ angle and the $71^\\circ$ angle. So $x = 52 + 71 = 123$. You can check this another way: angle $ACB$ is $180 - 52 - 71 = 57$ degrees, and $57 + 123 = 180$ along line $BD$.\n\nChoice A is incorrect. This is $71 - 52$. The exterior angle is the sum of the two far interior angles, not their difference.\n\nChoice B is incorrect. This is the measure of angle $ACB$, the interior angle at $C$. Angle $x^\\circ$ is the exterior angle next to it, which is the supplement of $57^\\circ$.\n\nChoice C is incorrect. This is $180 - 71$, which treats angle $x^\\circ$ as supplementary to angle $B$. Angle $x^\\circ$ is supplementary to angle $ACB$, the interior angle at $C$, not to angle $B$."
+    },
+    {
+      "id": "M-0422",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "A pottery studio makes flat ceramic tiles, each shaped like a regular hexagon. What is the measure, in degrees, of one interior angle of a tile?",
+      "acceptedAnswers": {
+        "exactRational": "120",
+        "acceptedDecimals": [
+          "120"
+        ],
+        "displayAnswer": "120"
+      },
+      "explanation": "The interior angles of a polygon with $n$ sides add up to $(n - 2) \\cdot 180^\\circ$. A hexagon has $6$ sides, so its interior angles add up to $(6 - 2) \\cdot 180 = 720$ degrees. In a regular hexagon all $6$ interior angles are equal, so each one measures $\\frac{720}{6} = 120$ degrees."
+    },
+    {
+      "id": "M-0423",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "In the figure, point $D$ lies on $\\overline{AB}$, point $E$ lies on $\\overline{AC}$, and $\\overline{DE}$ is parallel to $\\overline{BC}$. If $AD = 3$, $DB = 6$, and $DE = 4$, what is the length of $\\overline{BC}$?",
+      "assets": [
+        {
+          "id": "M-0423-SVG1",
+          "kind": "svg",
+          "title": "Triangle ABC with segment DE parallel to BC",
+          "altText": "Triangle ABC with A at the top, B at the bottom left and C at the bottom right. Point D is on side AB and point E is on side AC, and segment DE is drawn parallel to side BC. Segment AD is labeled 3, segment DB is labeled 6, and segment DE is labeled 4. Side BC is not labeled.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 360 290\" width=\"360\" height=\"290\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"360\" height=\"290\" fill=\"#FAFAFA\"/><polygon points=\"143.0,80.2 50.0,255.0 314.0,255.0\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"112.0\" y1=\"138.5\" x2=\"200.0\" y2=\"138.5\" stroke=\"#1B2264\" stroke-width=\"2\"/><text x=\"121.5\" y=\"101.6\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">3</text><text x=\"67.0\" y=\"201.6\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">6</text><text x=\"156.0\" y=\"132.4\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">4</text><text x=\"139.9\" y=\"71.4\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"37.4\" y=\"266.1\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"327.0\" y=\"265.1\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"98.0\" y=\"143.4\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">D</text><text x=\"214.0\" y=\"143.4\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">E</text></svg>"
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "12",
+        "acceptedDecimals": [
+          "12"
+        ],
+        "displayAnswer": "12"
+      },
+      "explanation": "Because $\\overline{DE}$ is parallel to $\\overline{BC}$, angle $ADE$ and angle $ABC$ are corresponding angles, so they are equal. The two triangles also share angle $A$, so triangle $ADE$ is similar to triangle $ABC$, and their corresponding sides are proportional. Side $\\overline{AB}$ is the whole side: $AB = AD + DB = 3 + 6 = 9$. Then $\\frac{BC}{DE} = \\frac{AB}{AD}$, so $\\frac{BC}{4} = \\frac{9}{3} = 3$, and $BC = 4 \\cdot 3 = 12$."
+    },
+    {
+      "id": "M-0424",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In the figure, line $j$ is parallel to line $k$, and both lines are crossed by line $t$. What is the value of $x$?",
+      "assets": [
+        {
+          "id": "M-0424-SVG1",
+          "kind": "svg",
+          "title": "Parallel lines crossed by a transversal",
+          "altText": "Two horizontal parallel lines, j on top and k below, are crossed by line t, which slants up to the right. At line j, the angle above line j and to the left of line t is labeled 112 degrees. At line k, the angle above line k and to the right of line t is labeled x degrees.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 380 270\" width=\"380\" height=\"270\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"380\" height=\"270\" fill=\"#FAFAFA\"/><line x1=\"30.0\" y1=\"90.0\" x2=\"350.0\" y2=\"90.0\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"30.0\" y1=\"190.0\" x2=\"350.0\" y2=\"190.0\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"147.1\" y1=\"245.6\" x2=\"232.5\" y2=\"34.4\" stroke=\"#1B2264\" stroke-width=\"2\"/><path d=\"M 217.5 71.5 A 20 20 0 0 0 190.0 90.0\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><path d=\"M 191.6 190.0 A 22 22 0 0 0 177.8 169.6\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"186.5\" y=\"60.1\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">112°</text><text x=\"204.4\" y=\"171.4\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\" font-style=\"italic\">x°</text><text x=\"362.0\" y=\"95.2\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\" font-style=\"italic\">j</text><text x=\"362.0\" y=\"195.2\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\" font-style=\"italic\">k</text><text x=\"238.5\" y=\"24.8\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\" font-style=\"italic\">t</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$22$"
+        },
+        {
+          "id": "B",
+          "text": "$68$"
+        },
+        {
+          "id": "C",
+          "text": "$112$"
+        },
+        {
+          "id": "D",
+          "text": "$248$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. When parallel lines are crossed by a transversal, the angles at one crossing match the angles in the same positions at the other crossing. The $112^\\circ$ angle is above line $j$ and to the left of line $t$, so the angle above line $k$ and to the left of line $t$ is also $112^\\circ$. The angle marked $x^\\circ$ is next to that angle along line $k$, so the two angles add up to $180^\\circ$: $x + 112 = 180$, so $x = 68$.\n\nChoice A is incorrect. This is $112 - 90$, which treats the angles as if they made a right angle instead of a straight angle.\n\nChoice C is incorrect. This assumes the angle marked $x^\\circ$ is equal to the $112^\\circ$ angle. The angle equal to $112^\\circ$ at line $k$ is on the other side of line $t$; the angle marked $x^\\circ$ is its supplement.\n\nChoice D is incorrect. This is $360 - 112$. Angles that form a straight angle add up to $180^\\circ$, not $360^\\circ$."
+    },
+    {
+      "id": "M-0425",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In triangle $ABC$, the measures of angles $A$, $B$, and $C$ are $x^\\circ$, $(2x)^\\circ$, and $(3x)^\\circ$, respectively. What is the measure of angle $C$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$30^\\circ$"
+        },
+        {
+          "id": "B",
+          "text": "$60^\\circ$"
+        },
+        {
+          "id": "C",
+          "text": "$90^\\circ$"
+        },
+        {
+          "id": "D",
+          "text": "$180^\\circ$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The angles of a triangle add up to $180^\\circ$, so $x + 2x + 3x = 180$. That gives $6x = 180$, so $x = 30$. Angle $C$ measures $3x = 3(30) = 90$ degrees.\n\nChoice A is incorrect. This is the value of $x$, which is the measure of angle $A$, not angle $C$.\n\nChoice B is incorrect. This is $2x$, the measure of angle $B$, not angle $C$.\n\nChoice D is incorrect. This comes from setting the sum of the angles equal to $360^\\circ$, which gives $x = 60$ and $3x = 180$. The angles of a triangle add up to $180^\\circ$, not $360^\\circ$."
+    },
+    {
+      "id": "M-0426",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In the figure, triangle $ABC$ is congruent to triangle $DEF$, with vertices $A$, $B$, and $C$ corresponding to vertices $D$, $E$, and $F$, respectively. What is the measure of angle $E$?",
+      "assets": [
+        {
+          "id": "M-0426-SVG1",
+          "kind": "svg",
+          "title": "Two congruent triangles",
+          "altText": "Two triangles. Triangle ABC has vertex B at the top, A at the bottom left and C at the bottom right; the angle at A is labeled 35 degrees and the angle at C is labeled 50 degrees. Triangle DEF is the same size and shape but turned upside down, with E at the bottom, F at the top left and D at the top right. No angles are labeled in triangle DEF.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 470 210\" width=\"470\" height=\"210\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"470\" height=\"210\" fill=\"#FAFAFA\"/><polygon points=\"30.0,160.0 149.7,76.2 220.0,160.0\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><polygon points=\"445.0,76.2 325.3,160.0 255.0,76.2\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><path d=\"M 60.0 160.0 A 30 30 0 0 0 54.6 142.8\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><path d=\"M 203.3 140.1 A 26 26 0 0 0 194.0 160.0\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"85.3\" y=\"147.5\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">35°</text><text x=\"176.5\" y=\"144.6\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">50°</text><text x=\"16.5\" y=\"168.6\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"153.6\" y=\"67.7\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"233.3\" y=\"169.2\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"458.5\" y=\"77.4\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">D</text><text x=\"321.4\" y=\"178.3\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">E</text><text x=\"241.7\" y=\"76.8\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">F</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$35^\\circ$"
+        },
+        {
+          "id": "B",
+          "text": "$50^\\circ$"
+        },
+        {
+          "id": "C",
+          "text": "$85^\\circ$"
+        },
+        {
+          "id": "D",
+          "text": "$95^\\circ$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The angles of triangle $ABC$ add up to $180^\\circ$, so angle $B$ measures $180 - 35 - 50 = 95$ degrees. Corresponding parts of congruent triangles are equal, and vertex $B$ corresponds to vertex $E$, so angle $E$ also measures $95^\\circ$.\n\nChoice A is incorrect. This is the measure of angle $A$, which corresponds to angle $D$, not angle $E$.\n\nChoice B is incorrect. This is the measure of angle $C$, which corresponds to angle $F$, not angle $E$.\n\nChoice C is incorrect. This is $35 + 50$, the sum of the two given angles. The third angle is what is left after subtracting both from $180^\\circ$."
+    },
+    {
+      "id": "M-0427",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In triangle $PQR$, $PQ = PR$ and the measure of angle $Q$ is $70^\\circ$. What is the measure of angle $P$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$40^\\circ$"
+        },
+        {
+          "id": "B",
+          "text": "$55^\\circ$"
+        },
+        {
+          "id": "C",
+          "text": "$70^\\circ$"
+        },
+        {
+          "id": "D",
+          "text": "$110^\\circ$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Because $PQ = PR$, the triangle is isosceles, and the angles across from the equal sides are equal. Angle $R$ is across from side $PQ$ and angle $Q$ is across from side $PR$, so angle $R$ also measures $70^\\circ$. The three angles add up to $180^\\circ$, so angle $P$ measures $180 - 70 - 70 = 40$ degrees.\n\nChoice B is incorrect. This is $\\frac{180 - 70}{2}$, which treats the $70^\\circ$ angle as the angle between the two equal sides. Angle $P$ is the angle between the equal sides, and angle $Q$ is one of the two equal base angles.\n\nChoice C is incorrect. This is the measure of angle $Q$ (and angle $R$). Angle $P$ is the third angle, which is not one of the equal angles.\n\nChoice D is incorrect. This is $180 - 70$, which subtracts only one $70^\\circ$ angle. Both angle $Q$ and angle $R$ measure $70^\\circ$, so both must be subtracted from $180^\\circ$."
+    },
+    {
+      "id": "M-0428",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In a woodworking shop, a student is making a triangular frame from three boards, one board for each side. Two of the boards are $4$ feet and $7$ feet long. Which of the following could be the length, in feet, of the third board?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$3$"
+        },
+        {
+          "id": "B",
+          "text": "$9$"
+        },
+        {
+          "id": "C",
+          "text": "$11$"
+        },
+        {
+          "id": "D",
+          "text": "$12$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. In any triangle, each side must be shorter than the sum of the other two sides. So the third board must be shorter than $4 + 7 = 11$ feet and longer than $7 - 4 = 3$ feet. Of the choices, only $9$ is between $3$ and $11$.\n\nChoice A is incorrect. A $3$-foot board is exactly $7 - 4$ feet. The $4$-foot and $3$-foot boards together would only reach $7$ feet, so the three boards would lie flat in a line instead of forming a triangle.\n\nChoice C is incorrect. An $11$-foot board is exactly $4 + 7$ feet. The other two boards would reach just from one end to the other, lying flat along it, so they would not form a triangle.\n\nChoice D is incorrect. A $12$-foot board is longer than $4 + 7 = 11$ feet, so the other two boards are too short to reach both of its ends. This choice reverses the rule: the third side must be less than the sum of the other two, not greater."
+    },
+    {
+      "id": "M-0429",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In the figure, lines $\\ell$ and $m$ intersect. What is the value of $x$?",
+      "assets": [
+        {
+          "id": "M-0429-SVG1",
+          "kind": "svg",
+          "title": "Two intersecting lines",
+          "altText": "Two lines, labeled l and m, intersect at a point. Line l is horizontal and line m slants up to the right. Above line l, line m splits the space into two angles: the angle on the right, between line l and line m, is labeled 58 degrees, and the angle on the left, between line m and line l, is labeled x degrees.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 360 250\" width=\"360\" height=\"250\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"360\" height=\"250\" fill=\"#FAFAFA\"/><line x1=\"30.0\" y1=\"125.0\" x2=\"330.0\" y2=\"125.0\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"119.1\" y1=\"222.5\" x2=\"240.9\" y2=\"27.5\" stroke=\"#1B2264\" stroke-width=\"2\"/><path d=\"M 206.0 125.0 A 26 26 0 0 0 193.8 103.0\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><path d=\"M 190.6 108.0 A 20 20 0 0 0 160.0 125.0\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"225.5\" y=\"104.7\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">58°</text><text x=\"159.6\" y=\"93.2\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\" font-style=\"italic\">x°</text><text x=\"342.0\" y=\"130.2\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\" font-style=\"italic\">ℓ</text><text x=\"248.9\" y=\"20.0\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\" font-style=\"italic\">m</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$32$"
+        },
+        {
+          "id": "B",
+          "text": "$58$"
+        },
+        {
+          "id": "C",
+          "text": "$122$"
+        },
+        {
+          "id": "D",
+          "text": "$302$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The angle marked $x^\\circ$ and the $58^\\circ$ angle sit side by side along line $\\ell$, so together they make a straight angle. Angles that form a straight angle add up to $180^\\circ$: $x + 58 = 180$, so $x = 122$.\n\nChoice A is incorrect. This is $90 - 58$. The two angles add up to $180^\\circ$, a straight angle, not $90^\\circ$.\n\nChoice B is incorrect. This assumes the two angles are equal. Vertical angles, which sit across from each other, are equal, but these two angles are next to each other, so they add up to $180^\\circ$.\n\nChoice D is incorrect. This is $360 - 58$. All four angles around the intersection add up to $360^\\circ$, but these two angles alone add up to $180^\\circ$."
+    },
+    {
+      "id": "M-0430",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "In right triangle $RST$, angle $S$ is a right angle and the measure of angle $R$ is $38^\\circ$. What is the measure, in degrees, of angle $T$?",
+      "acceptedAnswers": {
+        "exactRational": "52",
+        "acceptedDecimals": [
+          "52"
+        ],
+        "displayAnswer": "52"
+      },
+      "explanation": "The three angles of a triangle add up to $180^\\circ$, and angle $S$ is a right angle, so it measures $90^\\circ$. That leaves $180 - 90 - 38 = 52$, so angle $T$ measures $52^\\circ$."
+    },
+    {
+      "id": "M-0431",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In triangle $ABC$, $AB = BC$. The measure of angle $A$ is $(3x - 6)^\\circ$, and the measure of angle $B$ is $(2x + 24)^\\circ$. What is the measure, in degrees, of angle $C$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$12$"
+        },
+        {
+          "id": "B",
+          "text": "$21$"
+        },
+        {
+          "id": "C",
+          "text": "$57$"
+        },
+        {
+          "id": "D",
+          "text": "$66$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. In a triangle, the angles opposite equal sides are equal. Side $\\overline{AB}$ is opposite angle $C$, and side $\\overline{BC}$ is opposite angle $A$, so angle $C$ has the same measure as angle $A$, $(3x - 6)^\\circ$. The three angle measures add to $180^\\circ$: $(3x - 6) + (2x + 24) + (3x - 6) = 180$. This simplifies to $8x + 12 = 180$, so $8x = 168$ and $x = 21$. Angle $C$ measures $3(21) - 6 = 57$ degrees. As a check, $57 + 66 + 57 = 180$.\n\nChoice A is incorrect. This results from assuming angles $A$ and $B$ are equal. Solving $3x - 6 = 2x + 24$ gives $x = 30$, so both angles would be $84^\\circ$ and angle $C$ would be $180 - 168 = 12$ degrees. The equal angles are the ones opposite the equal sides, which are angles $A$ and $C$.\n\nChoice B is incorrect. This is the value of $x$, not the measure of angle $C$.\n\nChoice D is incorrect. This is the measure of angle $B$, $2(21) + 24 = 66$ degrees, not angle $C$."
+    },
+    {
+      "id": "M-0432",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A community theater builds two triangular scenery panels, P and Q, that are similar. The table shows some of their side lengths. What is the perimeter, in feet, of panel Q?",
+      "assets": [
+        {
+          "id": "M-0432-T1",
+          "kind": "table",
+          "title": "Side Lengths of Two Similar Scenery Panels",
+          "altText": "A table with three columns: Side, Panel P in feet, and Panel Q in feet. Shortest side: panel P 4, panel Q unknown. Middle side: panel P 6, panel Q 9. Longest side: panel P 7, panel Q unknown.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Side lengths of two similar scenery panels",
+            "headers": [
+              "Side",
+              "Panel P (feet)",
+              "Panel Q (feet)"
+            ],
+            "rows": [
+              [
+                "Shortest side",
+                "4",
+                "?"
+              ],
+              [
+                "Middle side",
+                "6",
+                "9"
+              ],
+              [
+                "Longest side",
+                "7",
+                "?"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$10.5$"
+        },
+        {
+          "id": "B",
+          "text": "$17$"
+        },
+        {
+          "id": "C",
+          "text": "$25.5$"
+        },
+        {
+          "id": "D",
+          "text": "$26$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Because the panels are similar, each side of panel Q is the same multiple of the matching side of panel P. The middle sides give the scale factor: $\\frac{9}{6} = 1.5$. The perimeter of panel P is $4 + 6 + 7 = 17$ feet, so the perimeter of panel Q is $1.5 \\cdot 17 = 25.5$ feet. As a check, the sides of panel Q are $6$, $9$ and $10.5$ feet, and $6 + 9 + 10.5 = 25.5$.\n\nChoice A is incorrect. This is the length of the longest side of panel Q, $1.5 \\cdot 7 = 10.5$ feet, not the perimeter.\n\nChoice B is incorrect. This is the perimeter of panel P, $4 + 6 + 7 = 17$ feet. The perimeter of panel Q is $1.5$ times as long, because every side of panel Q is $1.5$ times the matching side of panel P.\n\nChoice D is incorrect. This adds $3$ feet to each side of panel P, giving $7 + 9 + 10 = 26$. Similar figures are related by multiplying by a scale factor, not by adding the same length to each side."
+    },
+    {
+      "id": "M-0433",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In the figure, line $p$ is parallel to line $q$, and line $t$ intersects both lines. What is the measure, in degrees, of the angle labeled $(4x + 8)^\\circ$?",
+      "assets": [
+        {
+          "id": "M-0433-SVG1",
+          "kind": "svg",
+          "title": "Parallel lines p and q cut by line t",
+          "altText": "Two horizontal parallel lines, p on top and q below, are crossed by a slanted line t. At the point where t meets line p, the angle below line p and to the right of line t is labeled (4x + 8) degrees. At the point where t meets line q, the angle above line q and to the right of line t is labeled (2x + 22) degrees. Both labeled angles lie between the parallel lines on the same side of line t.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 420 260\" width=\"420\" height=\"260\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"420\" height=\"260\" fill=\"#FAFAFA\"/><line x1=\"30\" y1=\"85\" x2=\"390\" y2=\"85\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"30\" y1=\"195\" x2=\"390\" y2=\"195\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"252\" y1=\"32.7\" x2=\"182.3\" y2=\"247.3\" stroke=\"#1B2264\" stroke-width=\"2\"/><polyline points=\"253,85 252.9,87.1 252.5,89.2 251.9,91.2 251,93.2 250,95 248.7,96.7 247.2,98.2 245.6,99.6 243.8,100.7 241.9,101.6 239.9,102.3 237.8,102.8 235.7,103 233.6,102.9 231.5,102.7 229.4,102.1\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><polyline points=\"217.3,195 217.2,193.6 217,192.2 216.8,190.8 216.4,189.4 215.9,188.1 215.3,186.8 214.6,185.6 213.8,184.4 212.9,183.3 212,182.3 210.9,181.3 209.8,180.4 208.7,179.7 207.4,179 206.1,178.4 204.8,177.9\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"267\" y=\"123\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"start\">(4x + 8)°</text><text x=\"223.3\" y=\"181\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"start\">(2x + 22)°</text><text x=\"402\" y=\"90\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\" font-style=\"italic\">p</text><text x=\"402\" y=\"200\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\" font-style=\"italic\">q</text><text x=\"264\" y=\"36.7\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\" font-style=\"italic\">t</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$25$"
+        },
+        {
+          "id": "B",
+          "text": "$36$"
+        },
+        {
+          "id": "C",
+          "text": "$72$"
+        },
+        {
+          "id": "D",
+          "text": "$108$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The two labeled angles are on the same side of line $t$ and between the parallel lines $p$ and $q$. Same-side interior angles formed by parallel lines and a transversal are supplementary, so $(4x + 8) + (2x + 22) = 180$. Combining like terms gives $6x + 30 = 180$, so $6x = 150$ and $x = 25$. The angle labeled $(4x + 8)^\\circ$ measures $4(25) + 8 = 108$ degrees.\n\nChoice A is incorrect. This is the value of $x$, not the measure of the angle.\n\nChoice B is incorrect. This results from setting the two angle measures equal, $4x + 8 = 2x + 22$, which gives $x = 7$ and $4(7) + 8 = 36$. Same-side interior angles add to $180^\\circ$; they are not equal.\n\nChoice C is incorrect. This is the measure of the other labeled angle, $2(25) + 22 = 72$ degrees."
+    },
+    {
+      "id": "M-0434",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In the figure, triangle $ABC$ is equilateral, point $D$ lies on $\\overline{BC}$ extended beyond $C$, and $CD = CA$. What is the measure, in degrees, of angle $ADB$?",
+      "assets": [
+        {
+          "id": "M-0434-SVG1",
+          "kind": "svg",
+          "title": "Equilateral triangle ABC with point D",
+          "altText": "Triangle ABC has vertex A at the top, B at the lower left and C at the lower right. Side BC is extended to the right past C to point D, so B, C and D lie on a line, and segment AD is drawn. No lengths or angle measures are labeled.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 380 260\" width=\"380\" height=\"260\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"380\" height=\"260\" fill=\"#FAFAFA\"/><polygon points=\"110,106.8 40,228 180,228\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"180\" y1=\"228\" x2=\"320\" y2=\"228\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"110\" y1=\"106.8\" x2=\"320\" y2=\"228\" stroke=\"#1B2264\" stroke-width=\"2\"/><text x=\"110\" y=\"96.8\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"34\" y=\"248\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"180\" y=\"248\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"326\" y=\"248\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">D</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$30$"
+        },
+        {
+          "id": "B",
+          "text": "$60$"
+        },
+        {
+          "id": "C",
+          "text": "$90$"
+        },
+        {
+          "id": "D",
+          "text": "$120$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Each angle of an equilateral triangle measures $60^\\circ$, so angle $ACB$ measures $60^\\circ$. Points $B$, $C$ and $D$ lie on a line, so angles $ACB$ and $ACD$ are supplementary, and angle $ACD$ measures $180 - 60 = 120$ degrees. In triangle $ACD$, $CD = CA$, so the angles opposite those sides, angles $CAD$ and $CDA$, are equal. Together they measure $180 - 120 = 60$ degrees, so each measures $30$ degrees. Angle $ADB$ is the same angle as angle $CDA$, so it measures $30$ degrees.\n\nChoice B is incorrect. This treats triangle $ACD$ as equilateral, with every angle $60^\\circ$. Angle $ACD$ measures $120^\\circ$, so triangle $ACD$ is isosceles but not equilateral.\n\nChoice C is incorrect. This is the measure of angle $BAD$, which is $60 + 30 = 90$ degrees, not angle $ADB$.\n\nChoice D is incorrect. This is the measure of angle $ACD$, $180 - 60 = 120$ degrees, which is only a step toward finding angle $ADB$."
+    },
+    {
+      "id": "M-0435",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In the figure, side $\\overline{QR}$ of triangle $PQR$ is extended to point $S$. What is the measure, in degrees, of angle $QPR$?",
+      "assets": [
+        {
+          "id": "M-0435-SVG1",
+          "kind": "svg",
+          "title": "Triangle PQR with side QR extended to S",
+          "altText": "Triangle PQR has vertex P at the top, Q at the lower left and R at the lower right. Side QR is extended to the right past R to point S, so Q, R and S lie on a line. The angle at Q, angle PQR, is labeled 48 degrees. The angle at P, angle QPR, is labeled (2x + 10) degrees. The exterior angle at R between segment RP and segment RS, angle PRS, is labeled (5x − 2) degrees.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 440 290\" width=\"440\" height=\"290\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"440\" height=\"290\" fill=\"#FAFAFA\"/><polygon points=\"248.9,41 50,262 280,262\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"280\" y1=\"262\" x2=\"395\" y2=\"262\" stroke=\"#1B2264\" stroke-width=\"2\"/><polyline points=\"76,262 76,260.6 75.9,259.3 75.7,257.9 75.4,256.6 75.1,255.3 74.7,254 74.3,252.7 73.8,251.4 73.2,250.2 72.5,249 71.8,247.8 71,246.7 70.2,245.6 69.3,244.6 68.4,243.6 67.4,242.7\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><polyline points=\"232.9,58.9 233.9,59.7 234.9,60.5 236,61.3 237.1,61.9 238.3,62.5 239.5,63.1 240.7,63.6 241.9,64 243.2,64.3 244.5,64.6 245.8,64.8 247.1,65 248.4,65 249.7,65 251,65 252.3,64.8\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><polyline points=\"298,262 297.9,260.1 297.6,258.2 297.1,256.3 296.4,254.5 295.5,252.8 294.4,251.2 293.2,249.8 291.8,248.4 290.3,247.2 288.7,246.2 286.9,245.4 285.1,244.7 283.2,244.3 281.3,244 279.4,244 277.5,244.2\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"92\" y=\"243.3\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">48°</text><text x=\"225\" y=\"119.5\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">(2x + 10)°</text><text x=\"300\" y=\"240\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"start\">(5x − 2)°</text><text x=\"248.9\" y=\"31\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">P</text><text x=\"44\" y=\"282\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">Q</text><text x=\"280\" y=\"282\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">R</text><text x=\"395\" y=\"282\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">S</text><circle cx=\"395\" cy=\"262\" r=\"3\" fill=\"#1B2264\"/></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$20$"
+        },
+        {
+          "id": "B",
+          "text": "$50$"
+        },
+        {
+          "id": "C",
+          "text": "$82$"
+        },
+        {
+          "id": "D",
+          "text": "$98$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Angle $PRS$ is an exterior angle of triangle $PQR$, so its measure equals the sum of the measures of the two interior angles that are not next to it, angles $QPR$ and $PQR$. So $5x - 2 = (2x + 10) + 48$, or $5x - 2 = 2x + 58$. Subtracting $2x$ from both sides and adding $2$ to both sides gives $3x = 60$, so $x = 20$. Angle $QPR$ measures $2(20) + 10 = 50$ degrees.\n\nChoice A is incorrect. This is the value of $x$, not the measure of angle $QPR$.\n\nChoice C is incorrect. This is the measure of angle $PRQ$, which is $180 - 98 = 82$ degrees, not angle $QPR$.\n\nChoice D is incorrect. This is the measure of the exterior angle $PRS$, $5(20) - 2 = 98$ degrees, not angle $QPR$."
+    },
+    {
+      "id": "M-0436",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In the figure, $AB = AD$ and $BC = DC$. What is the measure, in degrees, of angle $ACD$?",
+      "assets": [
+        {
+          "id": "M-0436-SVG1",
+          "kind": "svg",
+          "title": "Quadrilateral ABCD with diagonal AC",
+          "altText": "Quadrilateral ABCD has A at the left, B at the top, C at the right and D at the bottom, with diagonal AC drawn horizontally from A to C. Sides AB and AD each have one tick mark, showing they are equal. Sides BC and DC each have two tick marks, showing they are equal. Angle BAC, between side AB and diagonal AC, is labeled 28 degrees. Angle ABC, at vertex B, is labeled 107 degrees.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 420 300\" width=\"420\" height=\"300\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"420\" height=\"300\" fill=\"#FAFAFA\"/><polygon points=\"50,165 258.9,53.9 370,165 258.9,276.1\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"50\" y1=\"165\" x2=\"370\" y2=\"165\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"157.7\" y1=\"115.6\" x2=\"151.2\" y2=\"103.3\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"151.2\" y1=\"226.7\" x2=\"157.7\" y2=\"214.4\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"307.4\" y1=\"112.3\" x2=\"317.3\" y2=\"102.4\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"311.6\" y1=\"116.5\" x2=\"321.5\" y2=\"106.6\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"317.3\" y1=\"227.6\" x2=\"307.4\" y2=\"217.7\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"321.5\" y1=\"223.4\" x2=\"311.6\" y2=\"213.5\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><polyline points=\"80,149 80.5,150 80.9,150.9 81.4,151.9 81.7,152.8 82.1,153.8 82.4,154.8 82.7,155.8 83,156.8 83.2,157.8 83.4,158.8 83.6,159.8 83.7,160.9 83.9,161.9 83.9,162.9 84,164 84,165\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><polyline points=\"243,62.4 244.1,64.2 245.4,65.8 246.9,67.3 248.5,68.6 250.3,69.7 252.2,70.6 254.2,71.3 256.3,71.7 258.3,71.9 260.4,71.9 262.5,71.6 264.6,71 266.5,70.2 268.4,69.2 270.1,68 271.6,66.6\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"102\" y=\"158\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"start\">28°</text><text x=\"253.3\" y=\"91.5\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">107°</text><text x=\"36\" y=\"170\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"258.9\" y=\"43.9\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"384\" y=\"170\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"258.9\" y=\"298.1\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">D</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$45$"
+        },
+        {
+          "id": "B",
+          "text": "$73$"
+        },
+        {
+          "id": "C",
+          "text": "$90$"
+        },
+        {
+          "id": "D",
+          "text": "$107$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Triangles $ABC$ and $ADC$ have $AB = AD$, $BC = DC$ and the shared side $\\overline{AC}$, so they are congruent by side-side-side, with $A$ matching $A$, $B$ matching $D$, and $C$ matching $C$. Corresponding angles of congruent triangles are equal, so angle $ACD$ has the same measure as angle $ACB$. In triangle $ABC$, angle $ACB$ measures $180 - 28 - 107 = 45$ degrees, so angle $ACD$ also measures $45$ degrees.\n\nChoice B is incorrect. This is $180 - 107 = 73$, which leaves out the $28^\\circ$ angle at $A$ when using the triangle angle sum.\n\nChoice C is incorrect. This is the measure of the whole angle $BCD$, $45 + 45 = 90$ degrees, not angle $ACD$.\n\nChoice D is incorrect. This matches angle $ACD$ with angle $ABC$. In the congruent triangles, angle $ABC$ corresponds to angle $ADC$, not angle $ACD$."
+    },
+    {
+      "id": "M-0437",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In the figure, $\\overline{PS}$ and $\\overline{QT}$ intersect at point $R$. What is the measure, in degrees, of angle $RST$?",
+      "assets": [
+        {
+          "id": "M-0437-SVG1",
+          "kind": "svg",
+          "title": "Segments PS and QT crossing at R",
+          "altText": "Segments PS and QT cross at point R, forming two triangles that meet at R. Triangle PQR is on the left, with P at the upper left and Q at the lower left. Triangle RST is on the right, with T at the upper right and S at the lower right. Angle QPR, at vertex P, is labeled 35 degrees. Angle PQR, at vertex Q, is labeled 47 degrees. Angle RTS, at vertex T, is labeled 40 degrees. No other angles or lengths are labeled.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 360 320\" width=\"360\" height=\"320\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"360\" height=\"320\" fill=\"#FAFAFA\"/><polygon points=\"70.2,34.5 97.2,290.5 195,178\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><polygon points=\"195,178 285.7,282.3 289.4,69.4\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><polyline points=\"73,60.3 74,60.2 74.9,60.1 75.9,59.9 76.9,59.6 77.8,59.4 78.8,59.1 79.7,58.7 80.6,58.3 81.5,57.9 82.4,57.5 83.3,57 84.1,56.5 85,55.9 85.8,55.4 86.5,54.7 87.3,54.1\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"88.6\" y=\"81.7\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">35°</text><polyline points=\"94.9,268.7 96,268.6 97.1,268.5 98.2,268.6 99.4,268.7 100.5,268.8 101.6,269 102.7,269.3 103.8,269.6 104.8,269.9 105.9,270.4 106.9,270.8 107.9,271.4 108.9,271.9 109.8,272.6 110.7,273.2 111.6,273.9\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"109.2\" y=\"257.4\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">47°</text><polyline points=\"289,93.4 287.9,93.4 286.9,93.3 285.8,93.2 284.8,93 283.8,92.8 282.8,92.5 281.8,92.2 280.8,91.8 279.8,91.4 278.9,91 277.9,90.5 277,90 276.1,89.4 275.3,88.8 274.4,88.2 273.6,87.5\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"273.6\" y=\"115.5\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">40°</text><text x=\"59.8\" y=\"22.4\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">P</text><text x=\"86.7\" y=\"302.6\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">Q</text><text x=\"296.2\" y=\"294.4\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">S</text><text x=\"299.9\" y=\"57.3\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">T</text><text x=\"195\" y=\"164\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">R</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$35$"
+        },
+        {
+          "id": "B",
+          "text": "$42$"
+        },
+        {
+          "id": "C",
+          "text": "$58$"
+        },
+        {
+          "id": "D",
+          "text": "$98$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The angles of triangle $PQR$ add up to $180^\\circ$, so angle $PRQ$ measures $180 - 35 - 47 = 98$ degrees. Angles $PRQ$ and $SRT$ are vertical angles, so angle $SRT$ also measures $98$ degrees. The angles of triangle $RST$ also add up to $180^\\circ$, so angle $RST$ measures $180 - 98 - 40 = 42$ degrees.\n\nChoice A is incorrect. This assumes angle $RST$ equals angle $RPQ$, as if they were alternate interior angles formed by parallel segments $\\overline{PQ}$ and $\\overline{TS}$. Nothing says these segments are parallel, and they can't be: angles $PQR$ and $RTS$, which would then also be equal, measure $47^\\circ$ and $40^\\circ$.\n\nChoice C is incorrect. This treats angles $PRQ$ and $SRT$ as supplementary, using $180 - 98 = 82$ degrees for angle $SRT$ and getting $180 - 82 - 40 = 58$. Angles $PRQ$ and $SRT$ are vertical angles, so they are equal, not supplementary.\n\nChoice D is incorrect. This is the measure of angle $PRQ$, and of angle $SRT$, which is only a step toward finding angle $RST$."
+    },
+    {
+      "id": "M-0438",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In the figure, three lines intersect at point $O$. What is the measure, in degrees, of the angle labeled $(2x - 5)^\\circ$?",
+      "assets": [
+        {
+          "id": "M-0438-SVG1",
+          "kind": "svg",
+          "title": "Three lines intersecting at point O",
+          "altText": "Three lines pass through point O, forming six angles around it. One line is horizontal. Going counterclockwise from the right half of the horizontal line, the first angle, above the horizontal line on the right, is labeled (2x − 5) degrees. The second angle, at the top, is unlabeled. The third angle, above the horizontal line on the left, is labeled (x + 13) degrees. Below the horizontal line, the angle directly opposite the unlabeled top angle is labeled 64 degrees. The other two angles below the horizontal line are unlabeled.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 420 300\" width=\"420\" height=\"300\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"420\" height=\"300\" fill=\"#FAFAFA\"/><line x1=\"345\" y1=\"150\" x2=\"75\" y2=\"150\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"262.7\" y1=\"25.7\" x2=\"157.3\" y2=\"274.3\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"121.4\" y1=\"48.1\" x2=\"298.6\" y2=\"251.9\" stroke=\"#1B2264\" stroke-width=\"2\"/><polyline points=\"234,150 233.9,148.2 233.7,146.5 233.4,144.8 233,143.1 232.4,141.4 231.7,139.8 230.9,138.3 230,136.8 229,135.3 227.9,134 226.7,132.7 225.3,131.5 224,130.5 222.5,129.5 221,128.7 219.4,127.9\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><polyline points=\"194.3,131.9 193.3,132.8 192.4,133.7 191.6,134.6 190.8,135.6 190,136.7 189.3,137.8 188.7,138.9 188.2,140 187.7,141.2 187.2,142.4 186.9,143.7 186.5,144.9 186.3,146.2 186.1,147.4 186,148.7 186,150\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><polyline points=\"200.6,172.1 202.2,172.7 203.8,173.2 205.4,173.6 207.1,173.8 208.7,174 210.4,174 212.1,173.9 213.8,173.7 215.4,173.4 217,173 218.6,172.4 220.1,171.8 221.6,171 223.1,170.1 224.4,169.2 225.7,168.1\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"273.4\" y=\"108.1\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">(2x − 5)°</text><text x=\"142.7\" y=\"119.3\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">(x + 13)°</text><text x=\"219.1\" y=\"212.3\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">64°</text><circle cx=\"210\" cy=\"150\" r=\"3\" fill=\"#1B2264\"/><text x=\"193.3\" y=\"161\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">O</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$31$"
+        },
+        {
+          "id": "B",
+          "text": "$36$"
+        },
+        {
+          "id": "C",
+          "text": "$49$"
+        },
+        {
+          "id": "D",
+          "text": "$67$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The angle labeled $64^\\circ$ and the unlabeled angle between the angles labeled $(2x - 5)^\\circ$ and $(x + 13)^\\circ$ are vertical angles, so that unlabeled angle also measures $64^\\circ$. That angle and the two labeled angles next to it together form a straight angle, so $(2x - 5) + 64 + (x + 13) = 180$. This simplifies to $3x + 72 = 180$, so $3x = 108$ and $x = 36$. The angle labeled $(2x - 5)^\\circ$ measures $2(36) - 5 = 67$ degrees.\n\nChoice A is incorrect. This results from setting $2x - 5$ equal to $x + 13$, which gives $x = 18$ and $2(18) - 5 = 31$. Those two angles are not vertical angles, so they don't have to be equal.\n\nChoice B is incorrect. This is the value of $x$, not the measure of the angle.\n\nChoice C is incorrect. This is the measure of the angle labeled $(x + 13)^\\circ$, which is $36 + 13 = 49$ degrees."
+    },
+    {
+      "id": "M-0439",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "The table shows the measures, in degrees, of the five interior angles of pentagon $ABCDE$. What is the measure, in degrees, of the largest interior angle of the pentagon?",
+      "assets": [
+        {
+          "id": "M-0439-T1",
+          "kind": "table",
+          "title": "Interior Angles of Pentagon ABCDE",
+          "altText": "A table with two columns, Angle and Measure in degrees. Angle A: 2x. Angle B: 2x. Angle C: 3x − 10. Angle D: 3x − 10. Angle E: 4x.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Interior angles of pentagon ABCDE",
+            "headers": [
+              "Angle",
+              "Measure (degrees)"
+            ],
+            "rows": [
+              [
+                "A",
+                "2x"
+              ],
+              [
+                "B",
+                "2x"
+              ],
+              [
+                "C",
+                "3x − 10"
+              ],
+              [
+                "D",
+                "3x − 10"
+              ],
+              [
+                "E",
+                "4x"
+              ]
+            ]
+          }
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "160",
+        "acceptedDecimals": [
+          "160"
+        ],
+        "displayAnswer": "160"
+      },
+      "explanation": "The sum of the interior angle measures of a polygon with $n$ sides is $(n - 2) \\cdot 180^\\circ$. A pentagon has $5$ sides, so its interior angles add to $(5 - 2) \\cdot 180 = 540$ degrees. Adding the expressions in the table gives $2x + 2x + (3x - 10) + (3x - 10) + 4x = 14x - 20$. So $14x - 20 = 540$, which gives $14x = 560$ and $x = 40$. The angles measure $80^\\circ$, $80^\\circ$, $110^\\circ$, $110^\\circ$ and $160^\\circ$, so the largest interior angle, angle $E$, measures $4(40) = 160$ degrees."
+    },
+    {
+      "id": "M-0440",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A delivery drone flies a triangular route in straight lines: $3$ kilometers from its base to stop A, $5$ kilometers from stop A to stop B, and then from stop B back to its base. The return leg is a whole number of kilometers. What is the greatest possible total length of the route, in kilometers?",
+      "acceptedAnswers": {
+        "exactRational": "15",
+        "acceptedDecimals": [
+          "15"
+        ],
+        "displayAnswer": "15"
+      },
+      "explanation": "The base, stop A and stop B are the vertices of a triangle. By the triangle inequality, each side of a triangle is shorter than the sum of the other two sides and longer than their difference. So the return leg, $d$ kilometers, satisfies $5 - 3 < d < 5 + 3$, or $2 < d < 8$. The greatest whole number less than $8$ is $7$, so the longest possible return leg is $7$ kilometers. The greatest possible total length of the route is $3 + 5 + 7 = 15$ kilometers."
+    },
+    {
+      "id": "M-0441",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the figure, $\\overline{AD}$ and $\\overline{BE}$ intersect at point $C$, and $\\triangle ABC \\cong \\triangle EDC$. If $AC = 2x + 1$, $CE = 4x - 7$, and $CD = x + 8$, what is the length of $\\overline{BE}$?",
+      "assets": [
+        {
+          "id": "M-0441-SVG1",
+          "kind": "svg",
+          "title": "Congruent triangles ABC and EDC",
+          "altText": "Two triangles that meet at a shared vertex C, forming a bowtie shape. Segment AD passes through C, with A at the upper left and D at the lower right. Segment BE passes through C, with B at the lower left and E at the upper right. Triangle ABC is on the left, with side AB drawn, and triangle EDC is on the right, with side ED drawn. Segment AC is shorter than segment CD, and segment CE is shorter than segment BC.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 420 280\" width=\"420\" height=\"280\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"420\" height=\"280\" fill=\"#FAFAFA\"/><polygon points=\"69.4,46.7 34,244.8 205.1,125\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"333.4,35.2 386,229.5 205.1,125\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"69.4\" cy=\"46.7\" r=\"3.5\" fill=\"#1B2264\"/><text x=\"61.4\" y=\"37.6\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><circle cx=\"34\" cy=\"244.8\" r=\"3.5\" fill=\"#1B2264\"/><text x=\"26\" y=\"263.7\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><circle cx=\"205.1\" cy=\"125\" r=\"3.5\" fill=\"#1B2264\"/><text x=\"205.1\" y=\"147.9\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><circle cx=\"386\" cy=\"229.5\" r=\"3.5\" fill=\"#1B2264\"/><text x=\"396\" y=\"248.4\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">D</text><circle cx=\"333.4\" cy=\"35.2\" r=\"3.5\" fill=\"#1B2264\"/><text x=\"343.4\" y=\"26.1\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">E</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$12$"
+        },
+        {
+          "id": "B",
+          "text": "$18$"
+        },
+        {
+          "id": "C",
+          "text": "$21$"
+        },
+        {
+          "id": "D",
+          "text": "$42$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. A congruence statement lists corresponding vertices in the same order, so in $\\triangle ABC \\cong \\triangle EDC$, $A$ corresponds to $E$, $B$ corresponds to $D$, and $C$ corresponds to $C$. So $\\overline{AC}$ corresponds to $\\overline{EC}$, and $\\overline{BC}$ corresponds to $\\overline{DC}$. Corresponding parts of congruent triangles are congruent, so $2x + 1 = 4x - 7$, which gives $x = 4$. Then $CE = 4(4) - 7 = 9$ and $BC = CD = 4 + 8 = 12$. Since $C$ lies on $\\overline{BE}$, $BE = BC + CE = 12 + 9 = 21$.\n\nChoice A is incorrect. This is the length of $\\overline{BC}$, which is only part of $\\overline{BE}$.\n\nChoice B is incorrect. This assumes $C$ is the midpoint of $\\overline{BE}$, so $BE = 2(CE) = 2(9)$. But $\\overline{BC}$ corresponds to $\\overline{DC}$, not to $\\overline{CE}$, and $BC = 12$.\n\nChoice D is incorrect. This pairs $A$ with $D$ and $B$ with $E$, as if the statement were $\\triangle ABC \\cong \\triangle DEC$. Then $2x + 1 = x + 8$ gives $x = 7$ and $CE = 21$, and taking $BC = CE$ gives $BE = 42$. The order of the letters in the given statement shows that $A$ corresponds to $E$."
+    },
+    {
+      "id": "M-0442",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A convex polygon has one interior angle that measures $108^\\circ$, and each of its other interior angles measures $156^\\circ$. How many sides does the polygon have?",
+      "acceptedAnswers": {
+        "exactRational": "13",
+        "acceptedDecimals": [
+          "13"
+        ],
+        "displayAnswer": "13"
+      },
+      "explanation": "At each vertex of a convex polygon, the interior angle and the exterior angle add up to $180^\\circ$, and the exterior angles, one at each vertex, add up to $360^\\circ$. The vertex with the $108^\\circ$ interior angle has an exterior angle of $180 - 108 = 72$ degrees, and each other vertex has an exterior angle of $180 - 156 = 24$ degrees. If the polygon has $n$ sides, it has $n - 1$ vertices with $24^\\circ$ exterior angles, so $72 + 24(n - 1) = 360$. Then $24(n - 1) = 288$, so $n - 1 = 12$ and $n = 13$. Check: the interior angles of a $13$-sided polygon add up to $(13 - 2)(180) = 1{,}980$ degrees, and $108 + 12(156) = 1{,}980$."
+    },
+    {
+      "id": "M-0443",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the figure, point $D$ lies inside triangle $ABC$. Which of the following must be true?",
+      "assets": [
+        {
+          "id": "M-0443-SVG1",
+          "kind": "svg",
+          "title": "Point D inside triangle ABC",
+          "altText": "Triangle ABC with A at the top, B at the bottom left and C at the bottom right. Point D is inside the triangle, and segments BD and DC are drawn. Angle BAC, at the top vertex, is labeled a degrees. Angle ABD, between side BA and segment BD, is labeled b degrees. Angle ACD, between side CA and segment CD, is labeled c degrees. Angle BDC, at D between segments DB and DC and opening down toward side BC, is labeled d degrees.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 400 290\" width=\"400\" height=\"290\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"400\" height=\"290\" fill=\"#FAFAFA\"/><polygon points=\"183.9,38 66.2,252 333.8,252\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"66.2\" y1=\"252\" x2=\"205.3\" y2=\"182.4\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"205.3\" y1=\"182.4\" x2=\"333.8\" y2=\"252\" stroke=\"#1B2264\" stroke-width=\"2\"/><path d=\"M 169.5 64.3 A 30 30 0 0 0 201.2 62.6\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"186.4\" y=\"88.8\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\" font-style=\"italic\">a°</text><path d=\"M 102 234.1 A 40 40 0 0 0 85.5 217\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"106.6\" y=\"218.1\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\" font-style=\"italic\">b°</text><path d=\"M 307.4 214.3 A 46 46 0 0 0 293.3 230.1\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"286\" y=\"214.3\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\" font-style=\"italic\">c°</text><path d=\"M 187.5 191.4 A 20 20 0 0 0 222.9 192\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"204.8\" y=\"223.3\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\" font-style=\"italic\">d°</text><circle cx=\"183.9\" cy=\"38\" r=\"3.5\" fill=\"#1B2264\"/><text x=\"183.9\" y=\"26.9\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><circle cx=\"66.2\" cy=\"252\" r=\"3.5\" fill=\"#1B2264\"/><text x=\"52.2\" y=\"262.9\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><circle cx=\"333.8\" cy=\"252\" r=\"3.5\" fill=\"#1B2264\"/><text x=\"347.8\" y=\"262.9\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><circle cx=\"205.3\" cy=\"182.4\" r=\"3.5\" fill=\"#1B2264\"/><text x=\"205.3\" y=\"171.3\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">D</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$d = a + b + c$"
+        },
+        {
+          "id": "B",
+          "text": "$d = b + c$"
+        },
+        {
+          "id": "C",
+          "text": "$d = 180 - b - c$"
+        },
+        {
+          "id": "D",
+          "text": "$a + b + c + d = 360$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Extend segment $\\overline{BD}$ past $D$ until it meets side $\\overline{AC}$ at a point $E$. In triangle $ABE$, angle $BEC$ is an exterior angle at $E$, so its measure equals the sum of the two remote interior angles: $a + b$. Now look at triangle $DEC$. Angle $BDC$ is an exterior angle of this triangle at $D$, so its measure equals the sum of the remote interior angles at $E$ and $C$, which measure $(a + b)^\\circ$ and $c^\\circ$. Therefore $d = a + b + c$, wherever $D$ is placed inside the triangle.\n\nChoice B is incorrect. This leaves out the angle at $A$. If $D$ is moved close to $A$, then $b$ and $c$ get close to $0$ while $d$ gets close to $a$, so $d$ can't equal $b + c$.\n\nChoice C is incorrect. This treats $b$ and $c$ as two angles of triangle $DBC$. But $b$ and $c$ are the measures of angles $ABD$ and $ACD$, not angles $DBC$ and $DCB$, so the triangle angle sum doesn't give this equation.\n\nChoice D is incorrect. This applies the $360^\\circ$ angle sum of a quadrilateral to $ABDC$ using $d$ as the angle at $D$. Because $ABDC$ is not convex, its interior angle at $D$ is the reflex angle, which measures $(360 - d)^\\circ$. Using that angle gives $a + b + c + (360 - d) = 360$, which leads back to $d = a + b + c$."
+    },
+    {
+      "id": "M-0444",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the figure, line $AB$ and line $CD$ intersect at point $O$, and ray $OE$ bisects angle $BOD$. The measure of angle $AOE$ is $k$ times the measure of angle $BOE$, where $k > 1$. Which of the following gives the measure, in degrees, of angle $AOC$ in terms of $k$?",
+      "assets": [
+        {
+          "id": "M-0444-SVG1",
+          "kind": "svg",
+          "title": "Intersecting lines with a bisected angle",
+          "altText": "Line AB is horizontal, with A on the left and B on the right. Line CD crosses it at point O, with C up and to the left of O and D down and to the right of O, so angle AOC is an acute angle above line AB on the left and angle BOD is the acute angle below line AB on the right. Ray OE lies inside angle BOD, and the two parts of angle BOD, angle BOE and angle EOD, are each marked with an arc crossed by one tick mark, showing that ray OE bisects angle BOD.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 400 280\" width=\"400\" height=\"280\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"400\" height=\"280\" fill=\"#FAFAFA\"/><line x1=\"71.5\" y1=\"140\" x2=\"328.5\" y2=\"140\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"142.2\" y1=\"39.9\" x2=\"257.8\" y2=\"240.1\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"200\" y1=\"140\" x2=\"300.1\" y2=\"197.8\" stroke=\"#1B2264\" stroke-width=\"2\"/><path d=\"M 229.4 157 A 34 34 0 0 0 234 140\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"228\" y1=\"147.5\" x2=\"237.7\" y2=\"150.1\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><path d=\"M 217 169.4 A 34 34 0 0 0 229.4 157\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"220.5\" y1=\"160.5\" x2=\"227.6\" y2=\"167.6\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><circle cx=\"71.5\" cy=\"140\" r=\"3.5\" fill=\"#1B2264\"/><text x=\"71.5\" y=\"130.9\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><circle cx=\"328.5\" cy=\"140\" r=\"3.5\" fill=\"#1B2264\"/><text x=\"328.5\" y=\"130.9\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><circle cx=\"142.2\" cy=\"39.9\" r=\"3.5\" fill=\"#1B2264\"/><text x=\"130.2\" y=\"40.8\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><circle cx=\"257.8\" cy=\"240.1\" r=\"3.5\" fill=\"#1B2264\"/><text x=\"269.8\" y=\"249\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">D</text><circle cx=\"300.1\" cy=\"197.8\" r=\"3.5\" fill=\"#1B2264\"/><text x=\"314.1\" y=\"202.7\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">E</text><circle cx=\"200\" cy=\"140\" r=\"3.5\" fill=\"#1B2264\"/><text x=\"186\" y=\"135.9\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">O</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{180}{k + 1}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{180k}{k + 1}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{360}{k + 1}$"
+        },
+        {
+          "id": "D",
+          "text": "$180 - \\frac{360}{k + 1}$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Let angle $BOE$ measure $t^\\circ$, so angle $AOE$ measures $kt^\\circ$. Because $A$, $O$, and $B$ lie on a line, angles $AOE$ and $BOE$ form a linear pair, so $kt + t = 180$ and $t = \\frac{180}{k + 1}$. Ray $OE$ bisects angle $BOD$, so angle $BOD$ measures $2t = \\frac{360}{k + 1}$ degrees. Angles $AOC$ and $BOD$ are vertical angles, so angle $AOC$ also measures $\\frac{360}{k + 1}$ degrees.\n\nChoice A is incorrect. This is the measure of angle $BOE$, which is only half of angle $BOD$.\n\nChoice B is incorrect. This is the measure of angle $AOE$, not angle $AOC$.\n\nChoice D is incorrect. This treats angle $AOC$ as supplementary to angle $BOD$. Angle $AOC$ is vertical to angle $BOD$, so the two angles are equal; the angle supplementary to angle $BOD$ is angle $AOD$ (or angle $BOC$)."
+    },
+    {
+      "id": "M-0445",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "At a wildlife reserve, two vertical posts stand $8$ meters apart on level ground, as shown. The posts are $3$ meters and $6$ meters tall, and a straight cable runs from the top of each post to the base of the other. At what height $h$, in meters, do the cables cross?",
+      "assets": [
+        {
+          "id": "M-0445-SVG1",
+          "kind": "svg",
+          "title": "Two posts with crossing cables",
+          "altText": "Side view of level ground with two vertical posts 8 meters apart. The post on the left is 3 meters tall and the post on the right is 6 meters tall. One straight cable runs from the top of the 3-meter post down to the base of the 6-meter post, and another runs from the top of the 6-meter post down to the base of the 3-meter post. The cables cross at a point between the posts, closer to the shorter post. A dashed vertical segment from the crossing point down to the ground is labeled h.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 420 300\" width=\"420\" height=\"300\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"420\" height=\"300\" fill=\"#FAFAFA\"/><line x1=\"30\" y1=\"238.3\" x2=\"390\" y2=\"238.3\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"71.5\" y1=\"134.4\" x2=\"348.5\" y2=\"238.3\" stroke=\"#324DC7\" stroke-width=\"2\"/><line x1=\"348.5\" y1=\"30.6\" x2=\"71.5\" y2=\"238.3\" stroke=\"#324DC7\" stroke-width=\"2\"/><line x1=\"71.5\" y1=\"238.3\" x2=\"71.5\" y2=\"134.4\" stroke=\"#1B2264\" stroke-width=\"5\"/><line x1=\"348.5\" y1=\"238.3\" x2=\"348.5\" y2=\"30.6\" stroke=\"#1B2264\" stroke-width=\"5\"/><circle cx=\"163.8\" cy=\"169\" r=\"3.5\" fill=\"#324DC7\"/><line x1=\"163.8\" y1=\"169\" x2=\"163.8\" y2=\"238.3\" stroke=\"#1B2264\" stroke-width=\"1.5\" stroke-dasharray=\"5 4\"/><text x=\"173.8\" y=\"208.9\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"start\" font-style=\"italic\">h</text><text x=\"61.5\" y=\"191.2\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"end\">3 m</text><text x=\"358.5\" y=\"139.3\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"start\">6 m</text><line x1=\"71.5\" y1=\"257.3\" x2=\"348.5\" y2=\"257.3\" stroke=\"#1B2264\" stroke-width=\"1\"/><line x1=\"71.5\" y1=\"250.4\" x2=\"71.5\" y2=\"264.2\" stroke=\"#1B2264\" stroke-width=\"1\"/><line x1=\"348.5\" y1=\"250.4\" x2=\"348.5\" y2=\"264.2\" stroke=\"#1B2264\" stroke-width=\"1\"/><text x=\"210\" y=\"274.2\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">8 m</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$1.5$"
+        },
+        {
+          "id": "B",
+          "text": "$2$"
+        },
+        {
+          "id": "C",
+          "text": "$3$"
+        },
+        {
+          "id": "D",
+          "text": "$4.5$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Let the cables cross $h$ meters above the ground and $d$ meters (measured along the ground) from the $3$-meter post, and draw the vertical segment of length $h$ from the crossing point to the ground. The cable from the top of the $6$-meter post to the base of the $3$-meter post forms a small right triangle with legs $d$ and $h$ inside a large right triangle with legs $8$ and $6$. The two triangles share the angle at the base of the $3$-meter post, so they are similar and $\\frac{h}{d} = \\frac{6}{8}$, which gives $d = \\frac{4h}{3}$. In the same way, the cable from the top of the $3$-meter post to the base of the $6$-meter post gives $\\frac{h}{8 - d} = \\frac{3}{8}$, so $8 - d = \\frac{8h}{3}$. Adding the two equations gives $8 = \\frac{4h}{3} + \\frac{8h}{3} = 4h$, so $h = 2$. (The distance between the posts doesn't change the answer: for posts of heights $a$ and $b$, the cables always cross at height $\\frac{ab}{a + b}$, and $\\frac{3 \\cdot 6}{3 + 6} = 2$.)\n\nChoice A is incorrect. This assumes the cables cross halfway between the posts, $4$ meters from each, and finds the height of the cable from the top of the $3$-meter post there: $\\frac{3}{2}$. At the halfway point the two cables are at different heights, so they don't cross there; they actually cross closer to the shorter post.\n\nChoice C is incorrect. This also assumes the cables cross halfway between the posts, but finds the height of the cable from the top of the $6$-meter post there: $\\frac{6}{2} = 3$.\n\nChoice D is incorrect. This is the average of the two post heights, $\\frac{3 + 6}{2}$. Both cables end at ground level, and the cable from the shorter post is never higher than $3$ meters, so the crossing height must be less than $3$ meters."
+    },
+    {
+      "id": "M-0446",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the figure, point $D$ lies on $\\overline{AB}$, point $E$ lies on $\\overline{AC}$, and angle $ADE$ has the same measure as angle $ACB$. If $AB = 20$, $AC = 15$, and $AD = 6$, what is the length of $\\overline{EC}$?",
+      "assets": [
+        {
+          "id": "M-0446-SVG1",
+          "kind": "svg",
+          "title": "Triangle ADE inside triangle ABC",
+          "altText": "Triangle ABC with vertex A at the top, B at the lower left and C at the lower right; side AB is longer than side AC. Point D is on side AB, about one third of the way from A to B, and point E is on side AC, a little more than halfway from A to C. Segment DE is drawn and is not parallel to side BC. Angle ADE, at D between DA and DE, and angle ACB, at C between CA and CB, are each marked with one arc, showing they have the same measure.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 360 320\" width=\"360\" height=\"320\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"360\" height=\"320\" fill=\"#FAFAFA\"/><polygon points=\"194.7,34 77.2,286 282.8,223\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"159.4\" y1=\"109.6\" x2=\"241.7\" y2=\"134.8\" stroke=\"#1B2264\" stroke-width=\"2\"/><path d=\"M 174.7 114.3 A 16 16 0 0 0 166.2 95.1\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><path d=\"M 276.1 208.5 A 16 16 0 0 0 267.5 227.7\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><circle cx=\"194.7\" cy=\"34\" r=\"3.5\" fill=\"#1B2264\"/><text x=\"194.7\" y=\"22.9\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><circle cx=\"77.2\" cy=\"286\" r=\"3.5\" fill=\"#1B2264\"/><text x=\"65.2\" y=\"300.9\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><circle cx=\"282.8\" cy=\"223\" r=\"3.5\" fill=\"#1B2264\"/><text x=\"296.8\" y=\"235.9\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><circle cx=\"159.4\" cy=\"109.6\" r=\"3.5\" fill=\"#1B2264\"/><text x=\"145.4\" y=\"112.5\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">D</text><circle cx=\"241.7\" cy=\"134.8\" r=\"3.5\" fill=\"#1B2264\"/><text x=\"255.7\" y=\"137.7\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">E</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$7$"
+        },
+        {
+          "id": "B",
+          "text": "$8$"
+        },
+        {
+          "id": "C",
+          "text": "$10.5$"
+        },
+        {
+          "id": "D",
+          "text": "$14$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Triangles $ADE$ and $ACB$ share angle $A$, and angle $ADE$ has the same measure as angle $ACB$. So the triangles are similar by angle-angle similarity, with $A$ corresponding to $A$, $D$ to $C$, and $E$ to $B$. Corresponding sides are proportional, so $\\frac{AD}{AC} = \\frac{AE}{AB}$. Substituting gives $\\frac{6}{15} = \\frac{AE}{20}$, so $AE = \\frac{6 \\cdot 20}{15} = 8$. Since $E$ lies on $\\overline{AC}$, $EC = AC - AE = 15 - 8 = 7$.\n\nChoice B is incorrect. This is the length of $\\overline{AE}$, not $\\overline{EC}$.\n\nChoice C is incorrect. This comes from treating $\\overline{DE}$ as parallel to $\\overline{BC}$, which pairs $D$ with $B$ and $E$ with $C$: $\\frac{6}{20} = \\frac{AE}{15}$ gives $AE = 4.5$ and $EC = 10.5$. The equal angles are at $D$ and $C$, so $D$ corresponds to $C$, not to $B$.\n\nChoice D is incorrect. This is $AB - AD = 20 - 6$, the length of $\\overline{DB}$, not $\\overline{EC}$."
+    },
+    {
+      "id": "M-0447",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A sailing club marks a triangular race course with three buoys. One leg of the course is $7$ kilometers long, and another leg is twice as long as the third leg. If each leg is a whole number of kilometers long, how many different values are possible for the total length of the course?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$1$"
+        },
+        {
+          "id": "B",
+          "text": "$4$"
+        },
+        {
+          "id": "C",
+          "text": "$5$"
+        },
+        {
+          "id": "D",
+          "text": "$6$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Let the third leg be $x$ kilometers long, so the other unknown leg is $2x$ kilometers long, where $x$ is a whole number. By the triangle inequality, each leg must be shorter than the sum of the other two. The longer unknown leg gives $2x < x + 7$, so $x < 7$. The $7$-kilometer leg gives $7 < x + 2x$, so $x > \\frac{7}{3}$. (The shortest leg, $x < 2x + 7$, is true for every positive $x$.) The whole numbers with $\\frac{7}{3} < x < 7$ are $3$, $4$, $5$, and $6$. The total length is $7 + x + 2x = 7 + 3x$, which is different for each value of $x$: $16$, $19$, $22$, and $25$ kilometers. So $4$ different values are possible.\n\nChoice A is incorrect. This comes from assuming the $7$-kilometer leg must be the longest leg, so $2x < 7$ and only $x = 3$ works. Nothing in the situation requires the $7$-kilometer leg to be the longest.\n\nChoice C is incorrect. This also counts $x = 7$, which gives legs of $7$, $7$, and $14$ kilometers. Because $7 + 7 = 14$, the three buoys would lie on one straight line, so the course would not be a triangle. The triangle inequality is strict.\n\nChoice D is incorrect. This counts $x = 1, 2, \\ldots, 6$ and ignores the condition from the $7$-kilometer leg. For $x = 2$, for example, the legs would be $2$, $4$, and $7$ kilometers, and $2 + 4 < 7$, so they can't form a triangle."
+    },
+    {
+      "id": "M-0448",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the figure, line $\\ell$ is parallel to line $m$. Point $A$ lies on line $\\ell$, point $B$ lies on line $m$, and point $P$ lies between the two lines. Which of the following expresses $z$ in terms of $x$ and $y$?",
+      "assets": [
+        {
+          "id": "M-0448-SVG1",
+          "kind": "svg",
+          "title": "Parallel lines with a bent transversal",
+          "altText": "Two horizontal parallel lines: line ℓ on top and line m below. Point A is on line ℓ, point B is on line m, and point P is between the lines, to the right of both A and B. Segments AP and PB are drawn, forming a bend that points to the right. At A, the angle between line ℓ (on the side toward P, to the right of A) and segment AP is labeled x degrees. At P, angle APB, which opens to the left, is labeled y degrees. At B, the angle between segment BP and line m on the left side of B (the side away from P) is labeled z degrees.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 440 260\" width=\"440\" height=\"260\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"440\" height=\"260\" fill=\"#FAFAFA\"/><line x1=\"36\" y1=\"38\" x2=\"404\" y2=\"38\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"36\" y1=\"222\" x2=\"404\" y2=\"222\" stroke=\"#1B2264\" stroke-width=\"2\"/><text x=\"398\" y=\"29.2\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\" font-style=\"italic\">ℓ</text><text x=\"398\" y=\"213.2\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\" font-style=\"italic\">m</text><line x1=\"121.9\" y1=\"38\" x2=\"244.5\" y2=\"123.9\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"244.5\" y1=\"123.9\" x2=\"198.7\" y2=\"222\" stroke=\"#1B2264\" stroke-width=\"2\"/><path d=\"M 149.7 57.5 A 34 34 0 0 0 155.9 38\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"171.5\" y=\"58.5\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\" font-style=\"italic\">x°</text><path d=\"M 224.8 110.1 A 24 24 0 0 0 234.4 145.6\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"205.9\" y=\"139.1\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\" font-style=\"italic\">y°</text><path d=\"M 209.7 198.4 A 26 26 0 0 0 172.7 222\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"176.2\" y=\"191.5\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\" font-style=\"italic\">z°</text><circle cx=\"121.9\" cy=\"38\" r=\"3.5\" fill=\"#1B2264\"/><text x=\"117.9\" y=\"26.9\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><circle cx=\"244.5\" cy=\"123.9\" r=\"3.5\" fill=\"#1B2264\"/><text x=\"258.5\" y=\"128.8\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">P</text><circle cx=\"198.7\" cy=\"222\" r=\"3.5\" fill=\"#1B2264\"/><text x=\"200.7\" y=\"242.9\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$y - x$"
+        },
+        {
+          "id": "B",
+          "text": "$180 - x - y$"
+        },
+        {
+          "id": "C",
+          "text": "$360 - x - y$"
+        },
+        {
+          "id": "D",
+          "text": "$180 + x - y$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Draw a line through $P$ parallel to line $\\ell$; it is also parallel to line $m$. This line splits angle $APB$, which measures $y^\\circ$, into two parts. The upper part and the angle marked $x^\\circ$ are alternate interior angles for the parallel lines through $A$ and $P$, so the upper part measures $x^\\circ$. That leaves $(y - x)^\\circ$ for the lower part. The lower part and the angle that segment $BP$ makes with line $m$ on the right side of $B$ (the side toward $P$) are also alternate interior angles, so that angle measures $(y - x)^\\circ$ too. The angle marked $z^\\circ$ and this angle together form a straight angle along line $m$, so $z + (y - x) = 180$. Solving for $z$ gives $z = 180 + x - y$.\n\nChoice A is incorrect. This is the measure of the angle between segment $BP$ and line $m$ on the side of $B$ toward $P$. The angle marked $z^\\circ$ is on the other side of $B$, so it is the supplement of this angle, not equal to it.\n\nChoice B is incorrect. This comes from assuming $x + y + z = 180$, as if the three marked angles were the angles of triangle $APB$. The angles marked $x^\\circ$ and $z^\\circ$ are formed with the parallel lines, not with side $\\overline{AB}$, so they are not angles of that triangle.\n\nChoice C is incorrect. This comes from assuming $x + y + z = 360$. That relationship would hold only if the angle at $A$ were also measured on the side of $A$ away from $P$; here only the angle at $B$ is."
+    },
+    {
+      "id": "M-0449",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In triangle $ABC$, the bisectors of angle $B$ and angle $C$ meet at point $P$, as shown. The measure of angle $BPC$ is $3$ times the measure of angle $BAC$. What is the measure, in degrees, of angle $BAC$?",
+      "assets": [
+        {
+          "id": "M-0449-SVG1",
+          "kind": "svg",
+          "title": "Angle bisectors meeting inside triangle ABC",
+          "altText": "Triangle ABC with vertex A at the far left and side BC vertical on the right, with C at the top right and B at the bottom right. Segments BP and CP are drawn from B and C to point P inside the triangle. At B, angle ABP and angle PBC are each marked with an arc crossed by one tick mark, showing that BP bisects angle B. At C, angle ACP and angle PCB are each marked with an arc crossed by two tick marks, showing that CP bisects angle C.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 440 280\" width=\"440\" height=\"280\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"440\" height=\"280\" fill=\"#FAFAFA\"/><polygon points=\"57.1,127.4 382.9,246 382.9,34\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"382.9\" y1=\"246\" x2=\"306\" y2=\"136.1\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"382.9\" y1=\"34\" x2=\"306\" y2=\"136.1\" stroke=\"#1B2264\" stroke-width=\"2\"/><path d=\"M 382.9 216 A 30 30 0 0 0 365.7 221.4\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"375.4\" y1=\"222.2\" x2=\"372.4\" y2=\"212.6\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><path d=\"M 365.7 221.4 A 30 30 0 0 0 354.7 235.7\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"363.1\" y1=\"230.8\" x2=\"355.1\" y2=\"224.7\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><path d=\"M 364.8 58 A 30 30 0 0 0 382.9 64\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"373.5\" y1=\"57.2\" x2=\"369.8\" y2=\"66.5\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"376.4\" y1=\"58.1\" x2=\"373.8\" y2=\"67.8\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><path d=\"M 354.1 42.3 A 30 30 0 0 0 364.8 58\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"361.5\" y1=\"46.9\" x2=\"352.9\" y2=\"52\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"363.2\" y1=\"49.4\" x2=\"355.3\" y2=\"55.5\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><circle cx=\"57.1\" cy=\"127.4\" r=\"3.5\" fill=\"#1B2264\"/><text x=\"43.1\" y=\"132.3\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><circle cx=\"382.9\" cy=\"246\" r=\"3.5\" fill=\"#1B2264\"/><text x=\"394.9\" y=\"260.9\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><circle cx=\"382.9\" cy=\"34\" r=\"3.5\" fill=\"#1B2264\"/><text x=\"394.9\" y=\"28.9\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><circle cx=\"306\" cy=\"136.1\" r=\"3.5\" fill=\"#1B2264\"/><text x=\"308\" y=\"125\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">P</text></svg>"
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "36",
+        "acceptedDecimals": [
+          "36"
+        ],
+        "displayAnswer": "36"
+      },
+      "explanation": "Let angle $BAC$ measure $a^\\circ$, angle $ABC$ measure $(2b)^\\circ$, and angle $ACB$ measure $(2c)^\\circ$. Because $\\overline{BP}$ and $\\overline{CP}$ are angle bisectors, angle $PBC$ measures $b^\\circ$ and angle $PCB$ measures $c^\\circ$. The angle sum of triangle $ABC$ gives $a + 2b + 2c = 180$, so $b + c = \\frac{180 - a}{2} = 90 - \\frac{a}{2}$. The angle sum of triangle $BPC$ then gives angle $BPC = 180 - (b + c) = 180 - \\left(90 - \\frac{a}{2}\\right) = 90 + \\frac{a}{2}$ degrees. Since angle $BPC$ is $3$ times angle $BAC$, $90 + \\frac{a}{2} = 3a$. Multiplying both sides by $2$ gives $180 + a = 6a$, so $5a = 180$ and $a = 36$."
+    },
+    {
+      "id": "M-0450",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In triangle $ABC$, $AB = AC$. Point $D$ lies on side $\\overline{AB}$ so that $CD = CB$. If the measure of angle $ACD$ is $21^\\circ$, what is the measure, in degrees, of angle $BAC$?",
+      "acceptedAnswers": {
+        "exactRational": "46",
+        "acceptedDecimals": [
+          "46"
+        ],
+        "displayAnswer": "46"
+      },
+      "explanation": "Let the measure of angle $ABC$ be $\\beta$ degrees. Because $AB = AC$, the angles opposite those sides are equal, so angle $ACB$ also measures $\\beta^\\circ$. Because $CD = CB$, triangle $CBD$ is isosceles, so angle $CDB$ equals angle $CBD$, which is the same angle as $ABC$; both measure $\\beta^\\circ$. The angle sum of triangle $CBD$ then gives angle $BCD = 180 - 2\\beta$ degrees. Segment $\\overline{CD}$ splits angle $ACB$ into angles $ACD$ and $BCD$, so $21 + (180 - 2\\beta) = \\beta$. This gives $201 = 3\\beta$, or $\\beta = 67$. Finally, the angle sum of triangle $ABC$ gives angle $BAC = 180 - 2(67) = 46$ degrees."
+    }
+  ]
+}

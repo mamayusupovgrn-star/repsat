@@ -1,0 +1,977 @@
+{
+  "skill": "Evaluating statistical claims: observational studies and experiments",
+  "section": "math",
+  "domain": "Problem-Solving and Data Analysis",
+  "questions": [
+    {
+      "id": "M-0361",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A vineyard owner's records show that her vines watered by drip irrigation produced more grapes per vine, on average, than her vines watered by sprinklers. All the drip-irrigated vines grow on a sunny hillside, and all the others grow in a shaded valley. Which is a possible confounding variable?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The type of irrigation used"
+        },
+        {
+          "id": "B",
+          "text": "The amount of sunlight the vines receive"
+        },
+        {
+          "id": "C",
+          "text": "The number of grapes the vines produce"
+        },
+        {
+          "id": "D",
+          "text": "The number of vines in each group"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. A confounding variable is a variable other than the one being studied that is related to both the explanatory variable and the response variable. Here, the drip-irrigated vines also get more sunlight, and sunlight affects how many grapes a vine produces. So the extra grapes could be caused by the sunlight, the irrigation or both, and this observational study can't separate the two.\n\nChoice A is incorrect. The type of irrigation is the explanatory variable, the one whose possible effect is being studied. It isn't a confounding variable.\n\nChoice C is incorrect. The number of grapes is the response variable, the outcome being measured. It isn't a confounding variable.\n\nChoice D is incorrect. The number of vines in each group is about the size of the study. Because grapes were compared per vine, it doesn't explain why the vines in one group produced more grapes than the vines in the other."
+    },
+    {
+      "id": "M-0362",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A parking garage posted a sign inviting drivers to take an online survey about its new pay-by-phone system. Of the $210$ drivers who responded, $70\\%$ said they disliked the system. Which is the best reason this result may not represent all drivers who use the garage?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only $210$ drivers responded, which is too few to draw any conclusion."
+        },
+        {
+          "id": "B",
+          "text": "The drivers were not randomly assigned to use the pay-by-phone system."
+        },
+        {
+          "id": "C",
+          "text": "The survey should have included drivers who never use the garage."
+        },
+        {
+          "id": "D",
+          "text": "The drivers chose whether to respond, so drivers with strong opinions may have been more likely to respond."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The sample was made up of volunteers: each driver decided whether to take the survey. Drivers who feel strongly about the system, especially those who dislike it, may be more likely to respond than other drivers. A self-selected sample like this may not represent all drivers who use the garage, so $70\\%$ may not be a good estimate for that population.\n\nChoice A is incorrect. A sample of $210$ drivers can be large enough to give a useful estimate. The problem is how the drivers were chosen, not how many there were.\n\nChoice B is incorrect. Random assignment matters when a study tries to show cause and effect. This survey only estimates the percent of drivers who dislike the system, so random selection, not random assignment, is what matters.\n\nChoice C is incorrect. The population of interest is drivers who use the garage. Drivers who never use the garage aren't part of that population, so including them would make the results less useful, not more."
+    },
+    {
+      "id": "M-0363",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A dairy farm has $120$ cows. The farmer randomly assigned $60$ of the cows to eat a new feed and the other $60$ to eat the usual feed. After $8$ weeks, the cows eating the new feed produced significantly more milk, on average. Which conclusion is best supported by this study?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The new feed causes an increase in milk production for the cows on this farm."
+        },
+        {
+          "id": "B",
+          "text": "The new feed causes an increase in milk production for all dairy cows."
+        },
+        {
+          "id": "C",
+          "text": "The new feed is associated with more milk production, but it cannot be concluded that the feed causes the increase."
+        },
+        {
+          "id": "D",
+          "text": "Cows that produce more milk are more likely to be given the new feed."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The farmer used random assignment to decide which cows ate the new feed. Random assignment makes the two groups alike, on average, in every other way, such as age and health. So the significant difference in milk production can be attributed to the feed, and a cause-and-effect conclusion is supported. The study used the farm's own $120$ cows, not a random sample of cows from other farms, so the conclusion applies to the cows on this farm.\n\nChoice B is incorrect. The cows were not randomly selected from all dairy cows, so the result can't be generalized beyond the cows on this farm.\n\nChoice C is incorrect. This would be the right conclusion for an observational study. Because the cows were randomly assigned to the two feeds, a cause-and-effect conclusion is supported.\n\nChoice D is incorrect. This reverses cause and effect. The cows didn't get the new feed because of how much milk they produced; which feed each cow got was decided at random."
+    },
+    {
+      "id": "M-0364",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A textile mill selected $100$ spools of cotton yarn at random from its stock of cotton yarn. It randomly assigned $50$ spools to be treated with a new coating and left the other $50$ untreated. The coated yarn broke significantly less often, on average. Which is the most appropriate conclusion?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The coating causes the mill's cotton yarn to break less often, on average."
+        },
+        {
+          "id": "B",
+          "text": "The coating is associated with less breakage of the mill's cotton yarn, but it cannot be concluded that the coating is the cause."
+        },
+        {
+          "id": "C",
+          "text": "The coating causes all types of yarn to break less often, on average."
+        },
+        {
+          "id": "D",
+          "text": "The coating prevents the mill's cotton yarn from ever breaking."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The spools were randomly assigned to be coated or not, so this is an experiment, and the significant difference in breakage can be attributed to the coating. The spools were also selected at random from the mill's stock of cotton yarn, so the conclusion can be generalized to the mill's cotton yarn. The words \"on average\" match what the study measured.\n\nChoice B is incorrect. This would be the right conclusion for an observational study. Because the spools were randomly assigned to the two groups, a cause-and-effect conclusion is supported.\n\nChoice C is incorrect. Only cotton yarn from this mill was tested, so the conclusion can't be generalized to other types of yarn, such as wool or nylon.\n\nChoice D is incorrect. The study found that the coated yarn broke less often on average, not that it never broke. This conclusion overstates the result."
+    },
+    {
+      "id": "M-0365",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A beekeeping cooperative manages $2{,}400$ hives in one county. An inspector randomly selected $150$ of the cooperative's hives and found mites in $12\\%$ of them. What is the largest group to which this result can be appropriately generalized?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only the $150$ hives that were inspected"
+        },
+        {
+          "id": "B",
+          "text": "All $2{,}400$ hives managed by the cooperative"
+        },
+        {
+          "id": "C",
+          "text": "All hives in the county, including hives kept by other beekeepers"
+        },
+        {
+          "id": "D",
+          "text": "All hives in the country"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The inspector selected the $150$ hives at random from the cooperative's hives. A random sample can be generalized to the population it was drawn from, so the result applies to all $2{,}400$ hives the cooperative manages: about $12\\%$ of them are likely to have mites.\n\nChoice A is incorrect. Because the hives were selected at random, the result can be generalized beyond the hives that were inspected, to the whole population they were drawn from. So the $150$ inspected hives are not the largest group.\n\nChoice C is incorrect. Hives kept by other beekeepers in the county had no chance of being selected, so the result can't be generalized to them.\n\nChoice D is incorrect. Hives outside the cooperative had no chance of being selected, so the result can't be generalized to all hives in the country."
+    },
+    {
+      "id": "M-0366",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A warehouse holds $6{,}000$ boxes of light bulbs. To estimate the percent of boxes with a broken bulb, a manager checked the $50$ boxes closest to the loading dock and found a broken bulb in $4$ of them. Which is the best reason this estimate may not be accurate for all $6{,}000$ boxes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only $4$ of the boxes checked had a broken bulb, which is too few to use."
+        },
+        {
+          "id": "B",
+          "text": "The manager should also have checked boxes in other warehouses."
+        },
+        {
+          "id": "C",
+          "text": "The boxes were not randomly assigned to two different treatments."
+        },
+        {
+          "id": "D",
+          "text": "The boxes checked were not selected at random, so they may not represent all the boxes in the warehouse."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The manager checked the boxes that were easiest to reach, which is a convenience sample. Boxes near the loading dock may be moved more often than other boxes, so they may be more likely to contain a broken bulb. Because the sample wasn't selected at random, the estimate of $\\frac{4}{50} = 8\\%$ may not represent all $6{,}000$ boxes.\n\nChoice A is incorrect. Finding a broken bulb in only $4$ boxes is part of the result, not a flaw. A small count can still give a useful estimate if the sample is chosen well.\n\nChoice B is incorrect. The population of interest is the boxes in this warehouse, so boxes in other warehouses aren't needed.\n\nChoice C is incorrect. Random assignment to treatments is needed to show cause and effect. This study only estimates a percent, so what matters is random selection of the boxes, not random assignment."
+    },
+    {
+      "id": "M-0367",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A toll road company selected $500$ drivers at random from all drivers who used its electronic toll lanes in May. Of these drivers, $85\\%$ said they were satisfied with the lanes. Which conclusion is best supported by this survey?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "About $85\\%$ of all drivers in the state are satisfied with the company's electronic toll lanes."
+        },
+        {
+          "id": "B",
+          "text": "Exactly $85\\%$ of the drivers who used the electronic toll lanes in May were satisfied with the lanes."
+        },
+        {
+          "id": "C",
+          "text": "About $85\\%$ of the drivers who used the electronic toll lanes in May were satisfied with the lanes."
+        },
+        {
+          "id": "D",
+          "text": "No conclusion can be made about any drivers other than the $500$ drivers surveyed."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The $500$ drivers were selected at random from all drivers who used the company's electronic toll lanes in May. A random sample tends to represent the population it was drawn from, so the result can be generalized to that population: about $85\\%$ of the drivers who used the lanes in May were satisfied. The word \"about\" is needed because a sample percent is an estimate.\n\nChoice A is incorrect. Many drivers in the state didn't use the lanes in May, and they had no chance of being selected. The result can be generalized only to the population the sample was drawn from.\n\nChoice B is incorrect. A sample percent is an estimate of the population percent, not an exact value. A different random sample of $500$ drivers would likely give a slightly different percent.\n\nChoice D is incorrect. Because the drivers were selected at random, the result can be generalized to all drivers who used the lanes in May, not only the $500$ drivers surveyed."
+    },
+    {
+      "id": "M-0368",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A delivery company wants to know whether a new propeller design causes its delivery drones to use less battery power. The company has $80$ drones. Which study design is most appropriate for answering this question?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Put the new propellers on all $80$ drones, and compare their battery use this month with their battery use last month."
+        },
+        {
+          "id": "B",
+          "text": "Let the operator of each drone choose whether to install the new propellers, and compare the battery use of the two groups."
+        },
+        {
+          "id": "C",
+          "text": "Randomly assign $40$ drones to get the new propellers and $40$ to keep the old propellers, and compare the battery use of the two groups."
+        },
+        {
+          "id": "D",
+          "text": "Ask the drone operators which propellers they think use less battery power."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. To show cause and effect, the study must be an experiment with random assignment to treatments. Randomly assigning half of the drones to each type of propeller makes the two groups alike, on average, in every other way, such as age, battery condition and delivery routes. If the drones with the new propellers use less battery power, the difference can be attributed to the propellers.\n\nChoice A is incorrect. With no comparison group this month, any change could be caused by something else that changed between the two months, such as the weather or the number of deliveries.\n\nChoice B is incorrect. When operators choose, the two groups may differ in other ways. For example, operators who fly shorter routes might be more likely to try the new propellers. Without random assignment, a cause-and-effect conclusion isn't supported.\n\nChoice D is incorrect. Operators' opinions don't measure battery use, so this method can't show whether the new propellers actually reduce it."
+    },
+    {
+      "id": "M-0369",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A researcher surveyed $300$ adults selected at random from a town with heavy winter snowfall. The adults who shoveled snow by hand reported significantly more back pain, on average, than the adults who did not. Which conclusion is best supported by this study?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Shoveling snow by hand causes more back pain for adults in the town."
+        },
+        {
+          "id": "B",
+          "text": "Among adults in the town, shoveling snow by hand is associated with more back pain."
+        },
+        {
+          "id": "C",
+          "text": "Among all adults in the country, shoveling snow by hand is associated with more back pain."
+        },
+        {
+          "id": "D",
+          "text": "Shoveling snow by hand causes more back pain for all adults in the country."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The adults were selected at random from the town, so the results can be generalized to all adults in the town. However, the researcher didn't assign anyone to shovel or not shovel; the adults made that choice themselves. This makes the study observational, so it shows an association between shoveling snow by hand and back pain, but not that shoveling causes the pain. For example, adults who shovel by hand may also do other heavy physical work.\n\nChoice A is incorrect. A cause-and-effect conclusion requires random assignment to groups. The adults chose for themselves whether to shovel by hand, so the study shows only an association.\n\nChoice C is incorrect. The sample was drawn only from adults in one town, so the results can't be generalized to all adults in the country.\n\nChoice D is incorrect. This conclusion makes two errors: it claims cause and effect without random assignment, and it generalizes to all adults in the country even though the sample came from one town."
+    },
+    {
+      "id": "M-0370",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A shipping company wants to estimate the percent of all its customers who would pay extra for recyclable shipping boxes. Which survey method is most appropriate?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Survey $100$ customers selected at random from a list of all the company's customers."
+        },
+        {
+          "id": "B",
+          "text": "Survey the first $100$ customers who visit the company's website on a Monday."
+        },
+        {
+          "id": "C",
+          "text": "Email all customers, and survey the first $100$ customers who choose to reply."
+        },
+        {
+          "id": "D",
+          "text": "Survey $100$ people selected at random from all residents of the city where the company is based."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. To estimate a percent for all of the company's customers, the sample should be selected at random from that population. Choosing $100$ customers at random from a list of all customers gives every customer the same chance of being selected, so the sample is likely to represent all the customers.\n\nChoice B is incorrect. This is a convenience sample. Customers who visit the website on a Monday may differ from other customers, so they may not represent all the customers.\n\nChoice C is incorrect. Customers who choose to reply are volunteers, and they may care more about recyclable boxes than other customers do. A self-selected sample may not represent all the customers.\n\nChoice D is incorrect. This sample is random, but it's drawn from the wrong population. Many city residents aren't customers, and many customers may live in other places."
+    },
+    {
+      "id": "M-0371",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "An engineer wants to know whether printing at a slower speed causes 3D-printed brackets to be stronger. She has $60$ print jobs for brackets of the same design and material, all to be printed on one printer. Which study design would best answer her question?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Print all $60$ brackets at the slower speed and measure the strength of each bracket."
+        },
+        {
+          "id": "B",
+          "text": "Compare the strengths of brackets printed at the slower speed last year with those of brackets printed at normal speed last year."
+        },
+        {
+          "id": "C",
+          "text": "Randomly assign $30$ of the print jobs to the slower speed and the other $30$ to normal speed, and compare the mean strengths."
+        },
+        {
+          "id": "D",
+          "text": "Let each of $6$ technicians choose a speed for $10$ of the print jobs, and compare the mean strengths for the two speeds."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. To show that printing speed causes a difference in strength, the engineer needs an experiment that compares two groups that differ only in speed. Randomly assigning $30$ of the $60$ print jobs to each speed tends to balance out other differences between the groups, such as the order in which the brackets are printed, so a significant difference in mean strength can be attributed to the speed.\n\nChoice A is incorrect. If every bracket is printed at the slower speed, there is no normal-speed group to compare with, so there's no way to tell whether the slower speed made a difference.\n\nChoice B is incorrect. This is an observational study. Brackets printed slowly last year might differ from the others in other ways, such as their design or material, so the comparison can't show cause and effect.\n\nChoice D is incorrect. Letting technicians choose the speed is not random assignment. A technician who chooses the slower speed might also handle the printing differently, so a difference in strength can't be attributed to speed alone."
+    },
+    {
+      "id": "M-0372",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A hot-air balloon company wanted to estimate the percent of adults in its town who would like to take a balloon ride. At a balloon festival, an employee surveyed $150$ adults who stopped by the company's booth, and $62\\%$ said yes. Which change would most likely give a better estimate?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Survey $300$ adults who stop by the booth instead of $150$."
+        },
+        {
+          "id": "B",
+          "text": "Survey adults who stop by the booth on every day of the festival."
+        },
+        {
+          "id": "C",
+          "text": "Survey $150$ adults selected at random from a list of all adults who live in the town."
+        },
+        {
+          "id": "D",
+          "text": "Survey $150$ adults who have taken a balloon ride with the company before."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The original survey used a convenience sample. Adults who stop by a balloon company's booth at a balloon festival are likely more interested in balloon rides than adults in the town in general, so the $62\\%$ probably overestimates the true percent. Selecting $150$ adults at random from a list of all adults who live in the town gives every adult in the town a chance to be chosen, so the sample is likely to represent the town.\n\nChoice A is incorrect. Surveying more adults at the booth makes the sample larger, but it is still made up of people who are especially interested in balloons, so the estimate would still be too high.\n\nChoice B is incorrect. Surveying on more days adds more people from the same kind of group, festival visitors at the booth, so the bias remains.\n\nChoice D is incorrect. People who have already taken a ride with the company are even more likely to want a balloon ride than adults in general, so this sample would not represent the town."
+    },
+    {
+      "id": "M-0373",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "For $90$ days, scientists at a volcano monitoring station recorded the number of small earthquakes and the amount of sulfur dioxide gas released each day. On days with more earthquakes, more gas tended to be released. Which statement about this study is best supported?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "During the $90$ days, earthquake counts and gas release were associated, but the study does not show that the earthquakes caused the gas release."
+        },
+        {
+          "id": "B",
+          "text": "During the $90$ days, the earthquakes caused more gas to be released, because data were collected on many different days."
+        },
+        {
+          "id": "C",
+          "text": "Earthquakes cause more gas to be released at all volcanoes, not only at the one that was studied."
+        },
+        {
+          "id": "D",
+          "text": "No association between earthquakes and gas release can be described, because the $90$ days were not selected at random."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The scientists only observed and recorded what happened; they did not randomly assign numbers of earthquakes to days. So this is an observational study, and it can show only that the two variables were associated during the $90$ days. Another variable, such as magma rising beneath the volcano, could lead to both more earthquakes and more gas release, so the study does not show that the earthquakes caused the gas release.\n\nChoice B is incorrect. Collecting data on many days does not turn an observational study into an experiment. Without random assignment, a cause-and-effect conclusion is not supported, no matter how many days are recorded.\n\nChoice C is incorrect. This claims cause and effect, which the study can't support, and it also generalizes from one volcano to all volcanoes.\n\nChoice D is incorrect. The association was observed in the data from the $90$ days, so it can be described for those days. Random selection affects whether results can be generalized to a larger population, not whether an association can be seen in the data that were collected."
+    },
+    {
+      "id": "M-0374",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A bike-share program selected $300$ of its $12{,}000$ annual members at random. Half of them were randomly assigned to get weekly text reminders to ride, and the other half got none. After $8$ weeks, the reminder group had taken significantly more rides on average. Which conclusion is best supported?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Weekly text reminders likely cause members to take more rides, but this applies only to the $300$ members in the study."
+        },
+        {
+          "id": "B",
+          "text": "Members who get weekly text reminders take more rides, but the study does not show that the reminders cause the increase."
+        },
+        {
+          "id": "C",
+          "text": "Weekly text reminders likely cause the program's annual members to take more rides."
+        },
+        {
+          "id": "D",
+          "text": "Weekly text reminders likely cause riders of any bike-share program to take more rides."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Two features of the study matter. First, the $300$ members were selected at random from all $12{,}000$ annual members, so the results can be generalized to the program's annual members. Second, the reminders were randomly assigned, so the two groups should be alike in every way except the reminders. That means the difference in rides can be attributed to the reminders, which supports a cause-and-effect conclusion. Putting these together, weekly text reminders likely cause the program's annual members to take more rides.\n\nChoice A is incorrect. The members in the study were selected at random from all annual members, so the conclusion is not limited to the $300$ members in the study.\n\nChoice B is incorrect. This would be the right conclusion for an observational study. Here the reminders were randomly assigned, so the study is an experiment and a cause-and-effect conclusion is supported.\n\nChoice D is incorrect. The members were selected only from this program's annual members, so the results can't be generalized to riders of other bike-share programs."
+    },
+    {
+      "id": "M-0375",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A sailing club with $800$ members wanted to estimate the percent of members who support building a new dock. The club posted a poll on its website, and $140$ members chose to respond. Of those, $85\\%$ supported the dock. Which is the best reason the $85\\%$ may not be a good estimate?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Members who chose to respond may have different opinions about the dock than members who did not respond."
+        },
+        {
+          "id": "B",
+          "text": "A sample of $140$ members is too small to estimate a percent for a club of $800$ members."
+        },
+        {
+          "id": "C",
+          "text": "The poll did not include people who are not members of the club."
+        },
+        {
+          "id": "D",
+          "text": "The poll was not an experiment, so its results cannot be used to estimate a percent."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The club did not choose the members in the poll; the members chose themselves by deciding to respond. Members who care a lot about the dock are more likely to take the time to respond, so the $140$ respondents may not represent all $800$ members. This flaw is called self-selection (or voluntary response), and it can make the $85\\%$ quite different from the true percent for all members.\n\nChoice B is incorrect. A sample of $140$ members chosen at random would give a reasonable estimate for $800$ members. The problem is how the respondents were selected, not how many there were.\n\nChoice C is incorrect. The club wants to know what its own members think, so people who are not members are not part of the population of interest.\n\nChoice D is incorrect. An experiment is needed to show cause and effect. Estimating a percent of a population only requires a sample that represents the population, such as a random sample."
+    },
+    {
+      "id": "M-0376",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A bakery owner randomly selected $400$ of the bakery's orders from last year and compared pastry spending for orders with and without coffee. The table shows the results; the difference in means is statistically significant. Which conclusion is best supported?",
+      "assets": [
+        {
+          "id": "M-0376-T1",
+          "kind": "table",
+          "title": "Pastry Spending by Order Type",
+          "altText": "Orders with coffee: 160 orders, mean pastry spending 6.80 dollars. Orders without coffee: 240 orders, mean pastry spending 4.90 dollars.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "400 randomly selected orders from last year",
+            "headers": [
+              "Order type",
+              "Number of orders",
+              "Mean pastry spending (dollars)"
+            ],
+            "rows": [
+              [
+                "With coffee",
+                "160",
+                "6.80"
+              ],
+              [
+                "Without coffee",
+                "240",
+                "4.90"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Ordering coffee caused higher pastry spending, and this applies to all of the bakery's orders last year."
+        },
+        {
+          "id": "B",
+          "text": "Ordering coffee was associated with higher pastry spending, but this applies only to the $400$ orders in the sample."
+        },
+        {
+          "id": "C",
+          "text": "Ordering coffee was associated with higher pastry spending, and this applies to orders at all bakeries."
+        },
+        {
+          "id": "D",
+          "text": "Ordering coffee was associated with higher pastry spending for all of the bakery's orders last year, but it did not necessarily cause the higher spending."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The table shows that orders with coffee had a higher mean pastry spending, $6.80$ dollars, than orders without coffee, $4.90$ dollars. Because the $400$ orders were selected at random from all of last year's orders, this result can be generalized to all of the bakery's orders last year. However, the owner only observed which orders included coffee; customers were not randomly assigned to order coffee or not. Customers who order coffee may differ in other ways, for example by staying to eat breakfast, so the study shows an association, not cause and effect.\n\nChoice A is incorrect. A cause-and-effect conclusion requires random assignment. No customer was assigned to order coffee, so this is an observational study.\n\nChoice B is incorrect. The orders were selected at random from all of last year's orders, so the association can be generalized beyond the $400$ orders in the sample.\n\nChoice C is incorrect. The orders came only from this bakery, so the results can't be generalized to orders at all bakeries."
+    },
+    {
+      "id": "M-0377",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A research team divided the northern section of a coral reef into $600$ plots of equal area and selected $45$ of the plots at random. In $16$ of the selected plots, more than half of the coral was bleached. What is the largest population to which these results can be generalized?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only the $45$ plots that were surveyed"
+        },
+        {
+          "id": "B",
+          "text": "All $600$ plots in the reef's northern section"
+        },
+        {
+          "id": "C",
+          "text": "All plots in the entire reef"
+        },
+        {
+          "id": "D",
+          "text": "All coral reefs in the same ocean"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The team selected its $45$ plots at random from the $600$ plots in the northern section of the reef. A random sample represents the population it was drawn from, so the results (about $\\frac{16}{45} \\approx 36\\%$ of plots with more than half of their coral bleached) can be generalized to all $600$ plots in the northern section, but no further.\n\nChoice A is incorrect. Because the plots were chosen at random, the results are not limited to the $45$ plots surveyed. They can be generalized to the population the sample was drawn from.\n\nChoice C is incorrect. Plots outside the northern section had no chance of being selected, so the results can't be generalized to the entire reef. Other sections may have different conditions, such as water depth.\n\nChoice D is incorrect. The sample came from one section of one reef, so the results can't be generalized to other reefs."
+    },
+    {
+      "id": "M-0378",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A regional airline wants to know what percent of all its passengers would use a new mobile check-in feature. It selected $400$ passengers at random from those on its busiest route, and $68\\%$ of them said they would use it. Can the airline conclude that about $68\\%$ of all its passengers would use the feature?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yes, because the passengers were selected at random."
+        },
+        {
+          "id": "B",
+          "text": "Yes, because a sample of $400$ passengers is large."
+        },
+        {
+          "id": "C",
+          "text": "No, because the airline did not randomly assign passengers to use the feature."
+        },
+        {
+          "id": "D",
+          "text": "No, because the passengers were selected only from those on the busiest route."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. A random sample supports generalizing only to the population it was drawn from. The $400$ passengers were selected at random from passengers on the busiest route only, so the $68\\%$ can be generalized to passengers on that route but not to all of the airline's passengers. Passengers on other routes may differ, for example in how often they fly, so they may be more or less likely to use the feature.\n\nChoice A is incorrect. The selection was random, but only from passengers on one route. Passengers on other routes had no chance of being selected, so the result can't be generalized to them.\n\nChoice B is incorrect. A larger sample gives a more precise estimate for the population that was sampled, but it doesn't fix the problem that passengers on other routes could not be selected.\n\nChoice C is incorrect. Random assignment is needed to show cause and effect. The airline only wants to estimate a percent, which requires random selection from the right population, not random assignment."
+    },
+    {
+      "id": "M-0379",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Staff at a wildlife reserve reviewed records of $500$ visits. Visitors who hired a guide saw an average of $14$ bird species, and visitors who did not hire a guide saw an average of $9$ bird species. Which of the following is most likely a confounding variable in this comparison?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Whether the visitor hired a guide"
+        },
+        {
+          "id": "B",
+          "text": "The number of hours the visitor spent in the reserve"
+        },
+        {
+          "id": "C",
+          "text": "The number of bird species the visitor saw"
+        },
+        {
+          "id": "D",
+          "text": "The total number of bird species that live in the reserve"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. A confounding variable is related to both the explanatory variable (whether a guide was hired) and the response variable (the number of bird species seen). Visitors who hire a guide might also spend more hours in the reserve, and more hours give a visitor more chances to see different species. So the difference of $14 - 9 = 5$ species might be explained, at least partly, by time spent rather than by the guide. Because the staff only observed the visits, this possibility can't be ruled out.\n\nChoice A is incorrect. Whether the visitor hired a guide is the explanatory variable being compared, not a confounding variable.\n\nChoice C is incorrect. The number of bird species seen is the response variable being measured, not a confounding variable.\n\nChoice D is incorrect. The total number of species living in the reserve is the same for every visitor, so it can't explain a difference between the two groups."
+    },
+    {
+      "id": "M-0380",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "At a public observatory, $120$ first-time visitors volunteered for a study. Each was randomly assigned to use a printed star chart or a phone app to find a certain star cluster. The table shows the results; the difference in success rates is statistically significant. Which conclusion is best supported?",
+      "assets": [
+        {
+          "id": "M-0380-T1",
+          "kind": "table",
+          "title": "Star Cluster Search Results",
+          "altText": "Star chart: 44 visitors found the cluster, 36 did not, 80 total. Phone app: 34 visitors found the cluster, 6 did not, 40 total.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Results by tool used",
+            "headers": [
+              "Tool",
+              "Found the cluster",
+              "Did not find the cluster",
+              "Total"
+            ],
+            "rows": [
+              [
+                "Star chart",
+                "44",
+                "36",
+                "80"
+              ],
+              [
+                "Phone app",
+                "34",
+                "6",
+                "40"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "For visitors like those in the study, using the app instead of the chart likely increases the chance of finding the cluster."
+        },
+        {
+          "id": "B",
+          "text": "For visitors like those in the study, using the chart instead of the app likely increases the chance of finding the cluster."
+        },
+        {
+          "id": "C",
+          "text": "Using the app is associated with finding the cluster, but the study does not show that the app increases the chance of finding it."
+        },
+        {
+          "id": "D",
+          "text": "For all stargazers, using the app instead of the chart likely increases the chance of finding the cluster."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Because the groups are different sizes, compare success rates, not counts. With the star chart, $\\frac{44}{80} = 55\\%$ of visitors found the cluster. With the phone app, $\\frac{34}{40} = 85\\%$ found it. So the app group had the higher success rate. The visitors were randomly assigned to a tool and the difference is statistically significant, so the difference can be attributed to the tool. However, the visitors were volunteers, not a random sample, so the conclusion applies only to visitors like those in the study.\n\nChoice B is incorrect. This comes from comparing the counts $44$ and $34$ instead of the rates. The star chart group was twice as large, so it had more successes even though its success rate was lower.\n\nChoice C is incorrect. The visitors were randomly assigned to the tools, so the study is an experiment, and a cause-and-effect conclusion is supported.\n\nChoice D is incorrect. The visitors were volunteers at one observatory, not a random sample of all stargazers, so the result can't be generalized to all stargazers."
+    },
+    {
+      "id": "M-0381",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A study of $500$ homes in one city found that, on average, homes with rooftop solar panels used less total electricity per month (from the panels and the power grid combined) than homes without panels. Which of the following could be a confounding variable that helps explain this association?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Whether the household had already made energy-saving upgrades, such as better insulation, before the study"
+        },
+        {
+          "id": "B",
+          "text": "The number of hours of sunlight the city received during the study"
+        },
+        {
+          "id": "C",
+          "text": "The average monthly electricity use of all $500$ homes in the study"
+        },
+        {
+          "id": "D",
+          "text": "The number of solar panels on each home that has panels"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. A confounding variable is related to both variables in the association, so it offers another explanation for the pattern. Households that care about saving energy are more likely to install solar panels, and their earlier upgrades, such as better insulation, also lower their electricity use. So the panel homes might use less electricity because of those upgrades, not because of the panels.\n\nChoice B is incorrect. Every home in the study is in the same city, so the city's hours of sunlight are the same for homes with panels and homes without them. A variable that is the same for both groups can't explain a difference between them.\n\nChoice C is incorrect. This is a single summary of the outcome being measured, electricity use, not a separate variable. It describes all $500$ homes together, so it can't explain why one group used less than the other.\n\nChoice D is incorrect. This variable exists only for homes that have panels; homes without panels have no value for it. It describes the panels themselves, so it can't be an outside variable that explains the difference between homes with and without panels."
+    },
+    {
+      "id": "M-0382",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "Park staff randomly selected $400$ of the people who bought a Ridge Trail day pass last summer and emailed each of them a survey about a new parking fee. Only $160$ of them responded, and $120$ of those $160$ opposed the fee. Which statement must be true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "About $75\\%$ of all of last summer's day-pass buyers oppose the fee, because the $400$ people were selected at random."
+        },
+        {
+          "id": "B",
+          "text": "About $30\\%$ of all of last summer's day-pass buyers oppose the fee, because $120$ of the $400$ people selected opposed it."
+        },
+        {
+          "id": "C",
+          "text": "At least $30\\%$ and at most $75\\%$ of the $400$ people selected oppose the fee."
+        },
+        {
+          "id": "D",
+          "text": "At least $30\\%$ and at most $90\\%$ of the $400$ people selected oppose the fee."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The $400$ people were chosen at random, but only the $160$ who chose to respond gave an answer. People who respond can differ from people who don't (for example, people with strong feelings about the fee may be more likely to reply), so the $75\\%$ among the responders may not hold for the whole group. What the data do pin down is a range. Of the $400$ people, $120$ are known to oppose the fee, $160 - 120 = 40$ are known not to, and $400 - 160 = 240$ gave no answer. If none of the $240$ oppose the fee, $120$ of the $400$ do, which is $\\frac{120}{400} = 30\\%$. If all $240$ oppose it, $120 + 240 = 360$ of the $400$ do, which is $\\frac{360}{400} = 90\\%$. So no matter what the nonresponders think, at least $30\\%$ and at most $90\\%$ of the $400$ people oppose the fee.\n\nChoice A is incorrect. Random selection makes the $400$ people a fair sample, but the $75\\%$ comes only from the $160$ who chose to respond. With $240$ of the $400$ not answering, the responders may differ from the rest, so the percent among the $400$ could be anywhere from $30\\%$ to $90\\%$, not necessarily about $75\\%$.\n\nChoice B is incorrect. This treats every person who didn't respond as not opposing the fee. The $240$ nonresponders might oppose it, so $30\\%$ is only the smallest possible percent among the $400$, not an estimate.\n\nChoice C is incorrect. This assumes the nonresponders oppose the fee no more often than the responders did. Nothing in the data says that. If all $240$ nonresponders oppose the fee, the percent among the $400$ is $90\\%$, which is greater than $75\\%$."
+    },
+    {
+      "id": "M-0383",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A phone company has $90{,}000$ customers, $30{,}000$ of whom are on its Basic plan. In a random sample of $600$ Basic plan customers, $70\\%$ said they often run out of data before the end of the month. Which conclusion is best supported by the survey?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "About $70\\%$ of the company's $90{,}000$ customers often run out of data before the end of the month."
+        },
+        {
+          "id": "B",
+          "text": "The result applies only to the $600$ customers surveyed, because they make up just $2\\%$ of the Basic plan customers."
+        },
+        {
+          "id": "C",
+          "text": "Being on the Basic plan causes customers to run out of data more often than customers on the company's other plans."
+        },
+        {
+          "id": "D",
+          "text": "About $70\\%$ of the company's Basic plan customers often run out of data before the end of the month."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The $600$ customers were chosen at random from the company's Basic plan customers, so the sample result can be generalized to all Basic plan customers. That is, about $70\\%$ of the $30{,}000$ Basic plan customers often run out of data before the end of the month.\n\nChoice A is incorrect. Only Basic plan customers could be chosen for the sample. The other $60{,}000$ customers are on other plans and may use data very differently, so the result can't be generalized to all $90{,}000$ customers.\n\nChoice B is incorrect. A sample doesn't need to include a large share of the population. What matters is that it was chosen at random, and a random sample of $600$ is enough to estimate a percent for all Basic plan customers.\n\nChoice C is incorrect. The survey included no customers on other plans, so it can't compare plans at all. Also, customers chose their own plans rather than being randomly assigned, so a cause-and-effect conclusion isn't supported."
+    },
+    {
+      "id": "M-0384",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A school of $1{,}200$ students wants to know whether a text reminder causes students to bring more recyclables to its recycling drive. The table describes four proposed studies. Which study would support a cause-and-effect conclusion that applies to all $1{,}200$ students?",
+      "assets": [
+        {
+          "id": "M-0384-T1",
+          "kind": "table",
+          "title": "Four Proposed Studies",
+          "altText": "Study 1: students in the study are 100 students who volunteer; students who get the reminder are 50 of the 100, chosen at random. Study 2: students in the study are 100 students chosen at random from all 1,200; students who get the reminder are 50 of the 100, chosen at random. Study 3: students in the study are 100 students chosen at random from all 1,200; students who get the reminder are the students among the 100 who sign up for it. Study 4: students in the study are all 300 students in grade 9; students who get the reminder are 150 of the 300, chosen at random.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Proposed studies of a text reminder",
+            "headers": [
+              "Study",
+              "Students in the study",
+              "Students who get the reminder"
+            ],
+            "rows": [
+              [
+                "1",
+                "100 students who volunteer",
+                "50 of the 100, chosen at random"
+              ],
+              [
+                "2",
+                "100 students chosen at random from all 1,200",
+                "50 of the 100, chosen at random"
+              ],
+              [
+                "3",
+                "100 students chosen at random from all 1,200",
+                "The students among the 100 who sign up for it"
+              ],
+              [
+                "4",
+                "All 300 students in grade 9",
+                "150 of the 300, chosen at random"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Study 1"
+        },
+        {
+          "id": "B",
+          "text": "Study 2"
+        },
+        {
+          "id": "C",
+          "text": "Study 3"
+        },
+        {
+          "id": "D",
+          "text": "Study 4"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Two things are needed. To conclude that the reminder causes a change, chance must decide who gets the reminder (random assignment). To apply that conclusion to all $1{,}200$ students, the students in the study must be chosen at random from all $1{,}200$ (random selection). Study 2 is the only study that does both: its $100$ students are a random sample of the whole school, and $50$ of them are randomly assigned to get the reminder.\n\nChoice A is incorrect. Study 1 uses random assignment, so it could show cause and effect, but only for students who volunteer. Volunteers may care more about recycling than other students, so the conclusion can't be extended to the whole school.\n\nChoice C is incorrect. Study 3 uses a random sample, but students choose whether to get the reminder. Students who sign up may already be more eager to recycle, so this study can show only an association, not cause and effect.\n\nChoice D is incorrect. Study 4 uses random assignment, but only grade 9 students take part. The cause-and-effect conclusion applies to grade 9 students, not to all $1{,}200$ students at the school."
+    },
+    {
+      "id": "M-0385",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A botanist ran two studies, each with $80$ basil seedlings. In Study 1, a gardener chose which $40$ seedlings would grow under a new lamp; the other $40$ grew under a standard lamp. In Study 2, a computer randomly chose the $40$ seedlings for the new lamp. In both studies, the seedlings under the new lamp grew taller on average. Which conclusion is supported?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Only Study 2 supports the conclusion that the new lamp caused greater growth, and that conclusion applies only to the seedlings in Study 2."
+        },
+        {
+          "id": "B",
+          "text": "Both studies support the conclusion that the new lamp causes greater growth, because the two studies found the same result."
+        },
+        {
+          "id": "C",
+          "text": "Neither study supports a cause-and-effect conclusion, because neither study used a random sample of all basil seedlings."
+        },
+        {
+          "id": "D",
+          "text": "Only Study 2 supports the conclusion that the new lamp causes greater growth, and that conclusion applies to all basil seedlings."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. A cause-and-effect conclusion needs random assignment: chance, not a person, decides which subjects get the treatment. Then the two groups are alike, on average, in every way except the treatment. In Study 2, a computer randomly chose which seedlings got the new lamp, so differences such as size or health were spread about evenly between the groups, and the extra growth can be credited to the lamp. In Study 1, the gardener chose the seedlings and may have (even without meaning to) given the new lamp to seedlings that were already healthier, so Study 1 shows only an association. To extend a result beyond the subjects in a study, the subjects must be randomly selected from a larger population. The seedlings in Study 2 weren't randomly selected from any larger group, so the conclusion applies only to those seedlings.\n\nChoice B is incorrect. Getting the same result twice doesn't fix the problem in Study 1. Because the gardener chose which seedlings got the new lamp, Study 1 can show only an association, no matter what Study 2 found.\n\nChoice C is incorrect. This mixes up random selection with random assignment. Random selection is what lets you generalize to a larger population, but random assignment is what supports a cause-and-effect conclusion, and Study 2 used random assignment.\n\nChoice D is incorrect. Study 2 does support a cause-and-effect conclusion, but its seedlings weren't a random sample of all basil seedlings, so the conclusion can't be extended to all basil seedlings."
+    },
+    {
+      "id": "M-0386",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A library has $12{,}000$ cardholders, and $3{,}000$ of them visited its east branch last month. A random sample of $150$ of those $3{,}000$ cardholders was surveyed, and $48$ said they would attend evening workshops. Which statement is best supported by the survey?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "About $3{,}840$ of the library's $12{,}000$ cardholders would attend evening workshops."
+        },
+        {
+          "id": "B",
+          "text": "About $960$ of the $3{,}000$ cardholders who visited the east branch last month would attend evening workshops."
+        },
+        {
+          "id": "C",
+          "text": "About $960$ of the library's $12{,}000$ cardholders would attend evening workshops."
+        },
+        {
+          "id": "D",
+          "text": "About $32\\%$ of the adults who live in the library's town would attend evening workshops."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The sample was chosen at random from the $3{,}000$ cardholders who visited the east branch last month, so the results can be generalized to that group, and only that group. In the sample, $\\frac{48}{150} = 0.32$, or $32\\%$, said they would attend. Applying this to the whole group gives $0.32 \\cdot 3{,}000 = 960$ cardholders.\n\nChoice A is incorrect. This is $0.32 \\cdot 12{,}000 = 3{,}840$, which applies the sample's rate to all cardholders. The $9{,}000$ cardholders who didn't visit the east branch had no chance of being surveyed, and their interest could be quite different.\n\nChoice C is incorrect. The estimate of $960$ is for the east branch visitors only. Calling it the total for all $12{,}000$ cardholders assumes none of the other $9{,}000$ cardholders would attend, but the survey tells us nothing about them.\n\nChoice D is incorrect. Only east branch visitors were sampled. Many adults in the town aren't cardholders or didn't visit the east branch last month, so the result can't be generalized to all adults in the town."
+    },
+    {
+      "id": "M-0387",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A town's farmers market is open on Saturdays. To estimate the percent of the town's adults who would shop at a new Wednesday market, the manager surveyed the first $200$ adult shoppers at one Saturday market, and $62\\%$ said they would. Which statement about this estimate is most likely true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It probably overestimates the percent for all of the town's adults, because people already shopping at the market are likely more interested in a farmers market than other adults are."
+        },
+        {
+          "id": "B",
+          "text": "It is probably accurate, because $200$ adults is a large enough sample to represent the town's adults."
+        },
+        {
+          "id": "C",
+          "text": "It is probably accurate, because the shoppers were picked in the order they arrived rather than by the manager, so the sample is random."
+        },
+        {
+          "id": "D",
+          "text": "It can't be used to estimate anything, because the shoppers weren't randomly assigned to a Wednesday market or a Saturday market."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The manager surveyed a convenience sample: only adults who were already shopping at the farmers market could be chosen. These adults have shown they like farmers markets, so they are more likely than a typical adult in the town to say they would shop at a new one. Adults who never come to the market had no chance of being surveyed. So $62\\%$ is probably higher than the true percent for all of the town's adults.\n\nChoice B is incorrect. A larger sample doesn't fix a sample that was chosen in a biased way. Surveying more market shoppers would still leave out the adults who don't shop at the market.\n\nChoice C is incorrect. Taking the first $200$ shoppers to arrive isn't a random sample of the town's adults. Only people at the market that morning could be chosen, and everyone else in the town had no chance.\n\nChoice D is incorrect. Random assignment is needed to show cause and effect in an experiment. Estimating a percent calls for a random sample, not random assignment, so the problem with this survey is how the shoppers were selected."
+    },
+    {
+      "id": "M-0388",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A transit agency surveyed a random sample of $400$ riders of its Blue Line. On average, riders who used the agency's trip-planning app reported waiting less time on platforms than riders who did not use the app. Which conclusion is best supported by the survey?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Using the app causes Blue Line riders to wait less time on platforms."
+        },
+        {
+          "id": "B",
+          "text": "Using the app is associated with waiting less time on platforms, but only among the $400$ riders surveyed."
+        },
+        {
+          "id": "C",
+          "text": "Among all Blue Line riders, using the app is associated with waiting less time on platforms."
+        },
+        {
+          "id": "D",
+          "text": "Using the app causes the $400$ riders surveyed to wait less time on platforms, but the result doesn't apply to other Blue Line riders."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The agency didn't assign anyone to use the app; riders decided for themselves. That makes this an observational study, so it can show an association between using the app and waiting less, but not that the app causes the shorter waits. For example, riders who use the app might also plan their trips more carefully in other ways. Because the $400$ riders were a random sample of Blue Line riders, the association seen in the sample can be generalized to all Blue Line riders.\n\nChoice A is incorrect. A cause-and-effect conclusion needs random assignment to use or not use the app. Here riders chose for themselves, so the survey shows only an association.\n\nChoice B is incorrect. The riders were a random sample of Blue Line riders, so the association can be generalized to all Blue Line riders, not just the $400$ who were surveyed.\n\nChoice D is incorrect. This reverses what each design feature allows. Being randomly sampled lets the result be generalized to all Blue Line riders, and without random assignment, no cause-and-effect conclusion is supported, even for the riders who were surveyed."
+    },
+    {
+      "id": "M-0389",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "An aquarium raises $120$ young clownfish in separate tanks: $60$ in Room 1 and $60$ in Room 2. Room 1 is kept slightly warmer, which may affect growth. Staff want to know whether a new food causes faster growth than the current food. Which plan is most appropriate?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In each room, staff choose $30$ fish to get the new food, and the other $30$ get the current food. Compare mean growth of the two food groups."
+        },
+        {
+          "id": "B",
+          "text": "Flip a coin to decide which room gets the new food. All $60$ fish in that room get the new food, and all $60$ in the other room get the current food. Compare mean growth."
+        },
+        {
+          "id": "C",
+          "text": "In each room, randomly assign $30$ fish to the new food and $30$ to the current food, with all other care the same. Compare mean growth of the two food groups."
+        },
+        {
+          "id": "D",
+          "text": "Randomly select $30$ fish from each room and switch them to the new food for a month. Compare their growth that month with their own growth the month before."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. A cause-and-effect conclusion needs two things: the food must be the only planned difference between the groups, and chance, not people, must decide which fish get which food. In this plan, each room puts $30$ fish in each food group, so the warmer room adds the same number of fish to both groups and room temperature can't create a difference between them. Within each room, random assignment makes the two groups alike, on average, in size, health and everything else. So if the new-food group grows faster, the difference can be credited to the food.\n\nChoice A is incorrect. Splitting each room evenly handles the temperature, but the staff choose the fish. Even without meaning to, they might pick fish that are healthier or more active, which could grow faster on any food. Random assignment is needed to rule that out.\n\nChoice B is incorrect. The coin flip is random, but it makes only one choice: which room. However the coin lands, every new-food fish is in one room and every current-food fish is in the other, so food and room temperature are completely tied together. A difference in growth could come from the temperature instead of the food. Random assignment balances the groups only when chance decides for many separate fish.\n\nChoice D is incorrect. Using each fish as its own comparison seems to remove differences between fish, but young fish grow at different rates as they age, and other things can change from one month to the next. With no group on the current food during the same month, a difference could come from the timing instead of the food."
+    },
+    {
+      "id": "M-0390",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A lab has $600$ dishes of one strain of bacteria. A technician randomly selected $80$ of the dishes and randomly assigned $40$ of them to be kept at $37^\\circ\\text{C}$ and the other $40$ at $30^\\circ\\text{C}$. After $18$ hours, the $37^\\circ\\text{C}$ dishes had more colonies, on average. Which conclusion is most appropriate?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Keeping dishes at $37^\\circ\\text{C}$ rather than $30^\\circ\\text{C}$ causes more colony growth for all strains of bacteria."
+        },
+        {
+          "id": "B",
+          "text": "Keeping dishes at $37^\\circ\\text{C}$ rather than $30^\\circ\\text{C}$ causes more colony growth, on average, for the lab's $600$ dishes of this strain."
+        },
+        {
+          "id": "C",
+          "text": "Keeping dishes at $37^\\circ\\text{C}$ is associated with more colony growth for the lab's $600$ dishes of this strain, but it can't be concluded that the temperature causes the growth."
+        },
+        {
+          "id": "D",
+          "text": "Keeping dishes at $37^\\circ\\text{C}$ rather than $30^\\circ\\text{C}$ causes more colony growth, but only for the $80$ dishes in the study."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The study used chance twice. First, the $80$ dishes were randomly selected from the lab's $600$ dishes, so the results can be generalized to all $600$ dishes. Second, the dishes were randomly assigned to the two temperatures, so the extra colony growth can be credited to the temperature. Together, these support the conclusion that keeping dishes at $37^\\circ\\text{C}$ rather than $30^\\circ\\text{C}$ causes more growth, on average, for the lab's $600$ dishes of this strain.\n\nChoice A is incorrect. Only one strain was studied, and only the lab's dishes of that strain could be selected. The result can't be extended to all strains of bacteria, which may respond to temperature differently.\n\nChoice C is incorrect. This ignores the random assignment. Because chance decided which dishes were kept at each temperature, a cause-and-effect conclusion is supported.\n\nChoice D is incorrect. This ignores the random selection. Because the $80$ dishes were a random sample of the $600$, the conclusion applies to all $600$ dishes, not just the $80$ in the study."
+    }
+  ]
+}
