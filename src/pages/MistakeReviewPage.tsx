@@ -6,6 +6,7 @@ import type { Question } from "../data/schemas/question-schema";
 import { recordActivity } from "../progress/activity";
 import { toIsoDay } from "../progress/dates";
 import { answerMistake, dueMistakeIds, loadMistakes } from "../progress/mistakes";
+import { usePageMeta } from "../components/app/usePageMeta";
 
 /**
  * /mistakes/review            everything due (moves steps)
@@ -14,6 +15,7 @@ import { answerMistake, dueMistakeIds, loadMistakes } from "../progress/mistakes
  *   ?id=<question id>         one queued question, practice only
  */
 export function MistakeReviewPage() {
+  usePageMeta("Review mistakes");
   const navigate = useNavigate();
   const [params] = useSearchParams();
   // A snapshot: questions answered during the review must not drop out of the list mid-session

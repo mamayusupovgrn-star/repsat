@@ -100,6 +100,7 @@ function isValidActiveRun(raw: unknown): raw is ActiveRunState {
   ) {
     return false;
   }
+  if (raw.build !== undefined && typeof raw.build !== "string") return false;
   if (raw.timingMode !== "timed" && raw.timingMode !== "untimed") return false;
   if (
     typeof raw.startedAtEpochMs !== "number" ||
@@ -168,6 +169,7 @@ function isValidCompletedRunRecord(raw: unknown): raw is CompletedRunRecord {
   ) {
     return false;
   }
+  if (raw.build !== undefined && typeof raw.build !== "string") return false;
   if (typeof raw.moduleTitle !== "string" || raw.moduleTitle.length === 0) {
     return false;
   }

@@ -26,7 +26,7 @@ function renderRun(initialEntry: string) {
           path="/run/math"
           element={<ExamRunPage runType="math" />}
         />
-        <Route path="/" element={<div>Home Page</div>} />
+        <Route path="/app" element={<div>Home Page</div>} />
       </Routes>
     </MemoryRouter>,
   );
@@ -244,7 +244,7 @@ describe("Stage 8 Completion, Summary & QuestionReviewModal", () => {
     ).toHaveAttribute("href", "/run/math?mode=timed");
     expect(screen.getByRole("link", { name: "Back to Home" })).toHaveAttribute(
       "href",
-      "/",
+      "/app",
     );
   });
 

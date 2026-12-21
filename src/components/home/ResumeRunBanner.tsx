@@ -12,11 +12,8 @@ export interface ResumeRunBannerProps {
   onRequestDiscard: () => void;
 }
 
-function getModuleDisplayTitle(
-  runType: ActiveRunState["runType"],
-  moduleNumber?: ActiveRunState["moduleNumber"],
-): string {
-  return getQuestionBank(runType, moduleNumber).title;
+function getModuleDisplayTitle(run: ActiveRunState): string {
+  return getQuestionBank(run.runType, run.moduleNumber, run.build).title;
 }
 
 export function ResumeRunBanner({
@@ -60,7 +57,7 @@ export function ResumeRunBanner({
     };
   }, [activeRun.timingMode, activeRun.deadlineEpochMs]);
 
-  const moduleTitle = getModuleDisplayTitle(activeRun.runType, activeRun.moduleNumber);
+  const moduleTitle = getModuleDisplayTitle(activeRun);
   const isExpiredTimed =
     activeRun.timingMode === "timed" &&
     remainingSeconds !== null &&

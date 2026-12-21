@@ -38,7 +38,7 @@ describe("Today helpers", () => {
 
 describe("Today page", () => {
   it("greets the student and links the daily question", () => {
-    renderAt("/");
+    renderAt("/app");
     expect(screen.getByRole("heading", { level: 1, name: /Good (morning|afternoon|evening)/ })).toBeInTheDocument();
     expect(screen.getByRole("link", { name: /Daily question/ })).toHaveAttribute("href", "/daily");
     expect(screen.getByText("No mistakes due")).toBeInTheDocument();
@@ -46,7 +46,7 @@ describe("Today page", () => {
   });
 
   it("shows the weak-topic empty state with no history", () => {
-    renderAt("/");
+    renderAt("/app");
     expect(screen.getByText("Finish a module to see your weak spots")).toBeInTheDocument();
   });
 });
@@ -54,13 +54,13 @@ describe("Today page", () => {
 describe("Today page edge cases", () => {
   it("still shows the reset notice when the saved history was corrupted", () => {
     localStorage.setItem(RUN_HISTORY_STORAGE_KEY, "{broken");
-    renderAt("/");
+    renderAt("/app");
     expect(screen.getByText(/We reset a corrupted browser save/)).toBeInTheDocument();
   });
 
   it("does not count queued mistakes whose question left the bank", () => {
     addMistakes(["NOT-IN-BANK"], toIsoDay(new Date()));
-    renderAt("/");
+    renderAt("/app");
     expect(screen.queryByText(/Review 1 mistake/)).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Mistakes" })).toBeInTheDocument();
   });

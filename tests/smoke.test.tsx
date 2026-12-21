@@ -1,6 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/react";
-import { BrowserRouter } from "react-router";
+import { MemoryRouter } from "react-router";
 import App from "../src/App";
 import { COMPLEMENT_STATEMENT, TRADEMARK_DISCLAIMER } from "../src/config/site";
 
@@ -10,18 +10,42 @@ describe("Stage 2 Smoke Test", () => {
     vi.restoreAllMocks();
   });
 
-  it("mounts / with zero console errors and renders core branding and disclaimer", () => {
+  it("slides one nav pill behind the links instead of drawing one inside each link", () => {
+    render(
+      <MemoryRouter initialEntries={["/progress"]}>
+        <App />
+      </MemoryRouter>,
+    );
+    const nav = screen.getByRole("navigation", { name: "Primary" });
+    const pills = nav.querySelectorAll(".a-nav-pill");
+    expect(pills).toHaveLength(1);
+    expect(pills[0].closest("a")).toBeNull();
+    expect(nav.style.getPropertyValue("--i")).toBe("3");
+  });
+
+  it("shows the Repset mark and name in the sidebar", () => {
+    render(
+      <MemoryRouter initialEntries={["/app"]}>
+        <App />
+      </MemoryRouter>,
+    );
+    const home = screen.getByRole("link", { name: "Repset home" });
+    expect(home.querySelector("svg.a-mark")).not.toBeNull();
+    expect(home).toHaveTextContent("Repset");
+  });
+
+  it("mounts /app with zero console errors and renders core branding and disclaimer", () => {
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
 
     render(
-      <BrowserRouter>
+      <MemoryRouter initialEntries={["/app"]}>
         <App />
-      </BrowserRouter>,
+      </MemoryRouter>,
     );
 
     const nav = screen.getByRole("navigation", { name: "Primary" });
     for (const [name, href] of [
-      ["Today", "/"],
+      ["Today", "/app"],
       ["Practice", "/practice"],
       ["Mistakes", "/mistakes"],
       ["Progress", "/progress"],

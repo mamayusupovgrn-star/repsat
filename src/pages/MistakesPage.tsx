@@ -6,6 +6,7 @@ import type { Question } from "../data/schemas/question-schema";
 import { toIsoDay } from "../progress/dates";
 import { loadMistakes, removeMistake, restoreMistake, type MistakeEntry } from "../progress/mistakes";
 import { DIFFICULTY, snippet } from "../components/practice/PracticePlayer";
+import { usePageMeta } from "../components/app/usePageMeta";
 
 function dueLabel(dueOn: string, today: string): string {
   if (dueOn <= today) return "Due today";
@@ -25,6 +26,7 @@ interface Row {
 }
 
 export function MistakesPage() {
+  usePageMeta("Mistakes");
   const [view] = useState(() => {
     const today = toIsoDay(new Date());
     const rows: Row[] = Object.entries(loadMistakes())

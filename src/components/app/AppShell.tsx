@@ -1,7 +1,7 @@
-import { ViewTransition } from "react";
+import { ViewTransition, type CSSProperties } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { ArrowUpRight, BookOpen, CalendarCheck, ChartColumn, Info, RotateCcw } from "lucide-react";
-import repsatMark from "../../assets/repsat-mark.svg";
+import { BrandMark } from "./BrandMark";
 import { FEEDBACK_FORM_URL, SITE_NAME } from "../../config/site";
 import { PublicFooter } from "../layout/PublicFooter";
 import { ThemeSwitch } from "../layout/ThemeSwitch";
@@ -10,7 +10,7 @@ import { dueMistakeIds, loadMistakes } from "../../progress/mistakes";
 import { toIsoDay } from "../../progress/dates";
 
 const NAV_ITEMS = [
-  { to: "/", label: "Today", Icon: CalendarCheck },
+  { to: "/app", label: "Today", Icon: CalendarCheck },
   { to: "/practice", label: "Practice", Icon: BookOpen },
   { to: "/mistakes", label: "Mistakes", Icon: RotateCcw },
   { to: "/progress", label: "Progress", Icon: ChartColumn },
@@ -19,6 +19,7 @@ const NAV_ITEMS = [
 /** Sidebar on desktop; on phones the same nav becomes a bottom tab bar */
 export function AppShell() {
   const { pathname } = useLocation();
+  const activeIndex = NAV_ITEMS.findIndex(({ to }) => (to === "/app" ? pathname === to : pathname.startsWith(to)));
   // Ids that left the bank can never be reviewed, so they never count (same as the Mistakes page)
   const dueCount = dueMistakeIds(loadMistakes(), toIsoDay(new Date())).filter((id) => findQuestion(id)).length;
 
@@ -29,30 +30,22 @@ export function AppShell() {
       </a>
 
       <aside className="a-side">
-        <Link to="/" className="a-wordmark" aria-label={`${SITE_NAME} home`}>
-          <img src={repsatMark} alt="" width={28} height={28} />
+        <Link to="/app" className="a-wordmark" aria-label={`${SITE_NAME} home`}>
+          <BrandMark size={28} />
           <span>{SITE_NAME}</span>
         </Link>
 
-        <nav aria-label="Primary" className="a-nav">
+        {/* One pill that slides with a CSS transform: a named view transition would paint it over the labels */}
+        <nav aria-label="Primary" className="a-nav" style={{ "--i": activeIndex } as CSSProperties}>
+          {activeIndex >= 0 && <span className="a-nav-pill" aria-hidden="true" />}
           {NAV_ITEMS.map(({ to, label, Icon }) => (
-            <NavLink key={to} to={to} end={to === "/"} className="a-nav-link">
-              {({ isActive }) => (
-                <>
-                  {isActive && (
-                    // Same name on every item, so the pill slides to the new one on navigation
-                    <ViewTransition name="nav-pill">
-                      <span className="a-nav-pill" aria-hidden="true" />
-                    </ViewTransition>
-                  )}
-                  <Icon size={20} strokeWidth={1.9} aria-hidden="true" />
-                  <span className="a-nav-label">{label}</span>
-                  {to === "/mistakes" && dueCount > 0 && (
-                    <span className="a-badge" aria-label={`${dueCount} due`}>
-                      {dueCount}
-                    </span>
-                  )}
-                </>
+            <NavLink key={to} to={to} end={to === "/app"} className="a-nav-link">
+              <Icon size={20} strokeWidth={1.9} aria-hidden="true" />
+              <span className="a-nav-label">{label}</span>
+              {to === "/mistakes" && dueCount > 0 && (
+                <span className="a-badge" aria-label={`${dueCount} due`}>
+                  {dueCount}
+                </span>
               )}
             </NavLink>
           ))}

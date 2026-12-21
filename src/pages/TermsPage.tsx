@@ -1,6 +1,8 @@
 import { DocLayout, DocSection } from "../components/layout/DocLayout";
+import { usePageMeta } from "../components/app/usePageMeta";
 
 export function TermsPage() {
+  usePageMeta("Terms");
   return (
     <DocLayout
       title="Terms of Use"
@@ -8,8 +10,8 @@ export function TermsPage() {
     >
       <DocSection id="independent-tool-heading" heading="Independent Practice Tool">
         <p>
-          RepSAT is an independent, free educational web application built to
-          help students rehearse digital test mechanics. RepSAT is not
+          Repset is an independent, free educational web application built to
+          help students rehearse digital test mechanics. Repset is not
           affiliated with, endorsed by, or sponsored by the College Board, and
           it is designed to complement official Bluebook™ practice rather than
           replace it.
@@ -21,7 +23,7 @@ export function TermsPage() {
           V1 practice modules are standalone, module-length practice runs, not
           full-length or adaptive Digital SAT exams. End-of-run summaries
           report raw practice accuracy (correct count and percentage) only.
-          RepSAT does not calculate official 400–1600 scaled SAT scores and
+          Repset does not calculate official 400–1600 scaled SAT scores and
           makes no score predictions or guarantees.
         </p>
       </DocSection>
@@ -29,7 +31,7 @@ export function TermsPage() {
       <DocSection id="original-content-heading" heading="Original Content">
         <p>
           All passages, questions, explanations, SVG diagrams, reference
-          graphics and user interface code in RepSAT are original works created
+          graphics and user interface code in Repset are original works created
           for this application. Official College Board test questions and
           Bluebook™ screenshots are not included or reproduced.
         </p>
@@ -40,7 +42,7 @@ export function TermsPage() {
         heading={<>Appropriate Use &amp; Limitations</>}
       >
         <p>
-          RepSAT is provided free of charge for personal, non-commercial study
+          Repset is provided free of charge for personal, non-commercial study
           on an &ldquo;as-is&rdquo; basis, without warranties of uninterrupted
           availability or error-free operation. Because run data lives in your
           browser storage, clearing browser data or switching devices may erase

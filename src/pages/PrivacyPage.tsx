@@ -1,6 +1,8 @@
 import { DocLayout, DocSection } from "../components/layout/DocLayout";
+import { usePageMeta } from "../components/app/usePageMeta";
 
 export function PrivacyPage() {
+  usePageMeta("Privacy", "Repset keeps your practice in your own browser. No account, no ads, no tracking of your answers.");
   return (
     <DocLayout
       title="Privacy Note"
@@ -8,7 +10,7 @@ export function PrivacyPage() {
     >
       <DocSection id="no-account-heading" heading="No Account Required">
         <p>
-          RepSAT does not require registration or sign-in. You are never asked
+          Repset does not require registration or sign-in. You are never asked
           for your name, email address, phone number or password to practice.
         </p>
       </DocSection>
@@ -18,7 +20,7 @@ export function PrivacyPage() {
           Your in-progress practice run (answers, flags, cross-outs, highlights,
           notes and timer deadline) and up to your 10 most recent completed
           runs are stored in your browser&apos;s <code>localStorage</code> on
-          this device only. RepSAT has no user database and does not sync
+          this device only. Repset has no user database and does not sync
           practice data across devices. Clearing your browser site data, or
           using the in-app Clear History action, deletes saved runs from your
           device.
@@ -27,7 +29,7 @@ export function PrivacyPage() {
 
       <DocSection id="analytics-heading" heading="Analytics">
         <p>
-          RepSAT does not run undisclosed analytics scripts, behavioral
+          Repset does not run undisclosed analytics scripts, behavioral
           profiling or third-party advertising trackers inside the application.
           All fonts and math-rendering assets are bundled with the application
           rather than fetched from external font or script CDNs.
@@ -37,7 +39,7 @@ export function PrivacyPage() {
       <DocSection id="external-services-heading" heading="External Services">
         <ul>
           <li>
-            <strong>Netlify Hosting:</strong> RepSAT is hosted on Netlify. When
+            <strong>Netlify Hosting:</strong> Repset is hosted on Netlify. When
             your browser loads pages or static assets, Netlify processes
             standard HTTP web requests (such as IP address and request
             metadata) as part of delivering the site.

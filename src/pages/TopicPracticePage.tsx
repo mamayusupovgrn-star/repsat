@@ -4,11 +4,13 @@ import { findPoolTopic } from "../data/pool";
 import { recordActivity } from "../progress/activity";
 import { toIsoDay } from "../progress/dates";
 import { addMistakes } from "../progress/mistakes";
+import { usePageMeta } from "../components/app/usePageMeta";
 
 export function TopicPracticePage() {
   const { slug = "" } = useParams();
   const navigate = useNavigate();
   const topic = findPoolTopic(slug);
+  usePageMeta(topic ? `${topic.skill} practice` : null, `${topic ? topic.skill : "Topic"} practice for the digital SAT: ${topic?.questions.length ?? 30} original questions, easy to hard, with an explanation for every answer.`);
   if (!topic) return <Navigate to="/practice" replace />;
 
   return (

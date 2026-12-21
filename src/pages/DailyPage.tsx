@@ -6,15 +6,17 @@ import { recordActivity } from "../progress/activity";
 import { loadDailyAttempts, pickDailyQuestion, saveDailyAttempt } from "../progress/daily";
 import { toIsoDay } from "../progress/dates";
 import { addMistakes } from "../progress/mistakes";
+import { usePageMeta } from "../components/app/usePageMeta";
 
 export function DailyPage() {
+  usePageMeta("Daily question", "One original digital SAT question a day, about two minutes, with the explanation right after you answer.");
   const navigate = useNavigate();
   // Read once: answering today's question must not swap the screen mid-flow
   const [day] = useState(() => {
     const today = toIsoDay(new Date());
     return { today, question: pickDailyQuestion(today), attempt: loadDailyAttempts()[today] };
   });
-  const exit = () => navigate("/");
+  const exit = () => navigate("/app");
 
   if (day.attempt) {
     const answered = findQuestion(day.attempt.questionId) ?? day.question;
@@ -26,7 +28,7 @@ export function DailyPage() {
           </h1>
           <p className="a-lede">Come back tomorrow for a new question</p>
           <Feedback question={answered} answer={day.attempt.answer} correct={day.attempt.correct} />
-          <Link to="/" className="a-btn a-btn-primary">
+          <Link to="/app" className="a-btn a-btn-primary">
             Back to Today
           </Link>
         </section>

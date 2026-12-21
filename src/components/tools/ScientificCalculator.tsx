@@ -3,31 +3,12 @@ import { Delete, RotateCcw } from "lucide-react";
 import {
   evaluateCalculatorExpression,
   type AngleMode,
-  type CalcResult,
 } from "../../engine/calculator-engine";
 import { FloatingPanel } from "./FloatingPanel";
 
-export interface CalculatorHistoryEntry {
-  expression: string;
-  decimalText: string;
-  fractionText: string | null;
-}
+import type { CalculatorHistoryEntry, CalculatorState } from "./calculator-state";
 
-export interface CalculatorState {
-  expression: string;
-  angleMode: AngleMode;
-  displayFormat: "DEC" | "FRAC";
-  lastResult: CalcResult | null;
-  history: CalculatorHistoryEntry[];
-}
-
-export const INITIAL_CALCULATOR_STATE: CalculatorState = {
-  expression: "",
-  angleMode: "DEG",
-  displayFormat: "DEC",
-  lastResult: null,
-  history: [],
-};
+export { INITIAL_CALCULATOR_STATE, type CalculatorHistoryEntry, type CalculatorState } from "./calculator-state";
 
 export interface ScientificCalculatorProps {
   isOpen: boolean;

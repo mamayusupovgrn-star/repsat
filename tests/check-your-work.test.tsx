@@ -18,7 +18,7 @@ function renderRun(initialEntry: string, runType: "intro" | "rw" | "math") {
           path={`/run/${runType}`}
           element={<ExamRunPage runType={runType} />}
         />
-        <Route path="/" element={<div>Home Screen</div>} />
+        <Route path="/app" element={<div>Home Screen</div>} />
       </Routes>
     </MemoryRouter>,
   );
@@ -135,7 +135,7 @@ describe("Stage 7 Check Your Work & Submission Flow", () => {
     expect(screen.queryByRole("button", { name: "Back" })).toBeNull();
     expect(screen.getByRole("link", { name: "Back to Home" })).toHaveAttribute(
       "href",
-      "/",
+      "/app",
     );
   });
 

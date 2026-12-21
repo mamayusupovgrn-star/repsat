@@ -1,77 +1,42 @@
-import { Link } from "react-router";
-import { ArrowRight } from "lucide-react";
 import { useRunStarter } from "../components/app/useRunStarter";
 import { ModulePicker } from "../components/home/ModulePicker";
+import { TestBuilder } from "../components/home/TestBuilder";
+import { TopicList } from "../components/home/TopicList";
+import { MODULE_NUMBERS } from "../data/questions";
 import { POOL_TOPICS } from "../data/pool";
+import { usePageMeta } from "../components/app/usePageMeta";
 
-const SECTIONS = [
-  {
-    section: "rw",
-    title: "Reading & Writing",
-    domains: ["Craft and Structure", "Information and Ideas", "Standard English Conventions", "Expression of Ideas"],
-  },
-  {
-    section: "math",
-    title: "Math",
-    domains: ["Algebra", "Advanced Math", "Problem-Solving and Data Analysis", "Geometry and Trigonometry"],
-  },
-] as const;
-
-function TopicList() {
-  return (
-    <section aria-labelledby="topics-heading" className="rs-topics">
-      <div className="rs-section-head">
-        <h2 id="topics-heading" className="rs-h2">Practice by Topic</h2>
-        <p className="rs-section-note">No timer. Check each answer as you go.</p>
-      </div>
-      {SECTIONS.map(({ section, title, domains }) => (
-        <div key={section} className="rs-topic-group">
-          <h3 className="a-h2 a-with-dot">
-            <span className="a-dot" data-subject={section} />
-            {title}
-          </h3>
-          {domains.map((domain) => {
-            const topics = POOL_TOPICS.filter((topic) => topic.domain === domain);
-            if (topics.length === 0) return null;
-            return (
-              <div key={domain}>
-                <h4 className="rs-topic-domain">{domain}</h4>
-                <div className="rs-topic-rows">
-                  {topics.map((topic) => (
-                    <div key={topic.slug} className="rs-intro">
-                      <div>
-                        <h5 className="rs-intro-title">{topic.skill}</h5>
-                        <p className="rs-intro-meta">{topic.questions.length} questions · easy to hard</p>
-                      </div>
-                      <Link
-                        to={`/practice/topic/${topic.slug}`}
-                        className="rs-btn rs-btn-ghost"
-                        aria-label={`Practice ${topic.skill}`}
-                      >
-                        <span>Practice</span>
-                        <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />
-                      </Link>
-                    </div>
-                  ))}
-                </div>
-              </div>
-            );
-          })}
-        </div>
-      ))}
-    </section>
-  );
-}
+const JUMPS = [
+  { href: "#build", label: "Build a test", count: null },
+  { href: "#modules", label: "Full modules", count: MODULE_NUMBERS.length * 2 },
+  { href: "#topics", label: "By topic", count: POOL_TOPICS.length },
+];
 
 export function PracticePage() {
+  usePageMeta("Practice", "Build a digital SAT practice test at one difficulty, take a full timed Reading and Writing or Math module, or drill one of 29 skills with original questions.");
   const { runs, start, resumeBanner, dialogs } = useRunStarter();
 
   return (
     <>
       {resumeBanner}
-      <div className="a-page">
+      <div className="a-page pr">
+        <header className="pr-head">
+          <h1 className="a-h1">Pick your next run</h1>
+          <p className="a-lede">Build a test at one difficulty, run a full module, or drill a single topic.</p>
+        </header>
+
+        <nav aria-label="Practice sections" className="pr-jump">
+          {JUMPS.map(({ href, label, count }) => (
+            <a key={href} href={href} className="pr-jump-link">
+              {label}
+              {count !== null && <span className="pr-jump-count">{count}</span>}
+            </a>
+          ))}
+        </nav>
+
+        <TestBuilder runs={runs} onStart={start} />
         <ModulePicker onStartModule={start} runs={runs} />
-        <TopicList />
+        <TopicList runs={runs} />
       </div>
       {dialogs}
     </>

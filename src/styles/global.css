@@ -4,6 +4,7 @@
 @import "./system.css";
 @import "./home.css";
 @import "./app.css";
+@import "./landing.css";
 
 /* Expose tokens to Tailwind utilities: bg-ink, text-ink-soft, font-display … */
 @theme inline {

@@ -7,11 +7,8 @@ import { getQuestionBank, moduleRunUrl } from "../../data/questions";
 import type { ActiveRunState, CompletedRunRecord } from "../../storage/storage-schema";
 import { clearActiveRun, loadActiveRun, loadRunHistory, historyWasReset, acknowledgeHistoryReset } from "../../storage/storage-service";
 
-function getActiveModuleName(
-  runType: ActiveRunState["runType"],
-  moduleNumber?: ActiveRunState["moduleNumber"],
-): string {
-  return getQuestionBank(runType, moduleNumber).title;
+function getActiveModuleName(run: ActiveRunState): string {
+  return getQuestionBank(run.runType, run.moduleNumber, run.build).title;
 }
 
 export interface RunStarter {
@@ -37,7 +34,7 @@ export function useRunStarter(): RunStarter {
   const [pendingTargetUrl, setPendingTargetUrl] = useState<string | null>(null);
 
   const resumeUrl = (run: ActiveRunState) =>
-    moduleRunUrl(run.runType, run.timingMode, run.moduleNumber);
+    moduleRunUrl(run.runType, run.timingMode, run.moduleNumber, run.build);
 
   const start = (targetUrl: string) => {
     if (activeRun) {
@@ -71,7 +68,7 @@ export function useRunStarter(): RunStarter {
       {recoveryVisible && (
         <div role="status" aria-live="polite" className="a-notice">
           <AlertTriangle size={18} strokeWidth={2} aria-hidden="true" className="shrink-0" />
-          <span>We reset a corrupted browser save so RepSAT can continue normally.</span>
+          <span>We reset a corrupted browser save so Repset can continue normally.</span>
           <button
             type="button"
             aria-label="Dismiss recovery notice"
@@ -112,7 +109,7 @@ export function useRunStarter(): RunStarter {
         title="Replace unfinished run?"
         body={
           activeRun
-            ? `Starting a new run will discard your unfinished ${getActiveModuleName(activeRun.runType, activeRun.moduleNumber)} progress.`
+            ? `Starting a new run will discard your unfinished ${getActiveModuleName(activeRun)} progress.`
             : ""
         }
         cancelLabel="Resume existing run"

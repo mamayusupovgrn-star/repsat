@@ -13,11 +13,13 @@ import { findQuestion, MODULE_NUMBERS, moduleRunUrl, type ModuleNumber } from ".
 import { dueMistakeIds, loadMistakes } from "../progress/mistakes";
 import { buildDomainStats } from "../progress/stats";
 import { greetingFor, suggestSection } from "../progress/today";
+import { usePageMeta } from "../components/app/usePageMeta";
 
 const SECTION_NAMES = { rw: "Reading & Writing", math: "Math" } as const;
 const SECTION_SIZES = { rw: 27, math: 22 } as const;
 
 export function TodayPage() {
+  usePageMeta("Today");
   const { runs, start, resumeBanner, dialogs } = useRunStarter();
   const [view] = useState(() => {
     const now = new Date();
@@ -76,7 +78,7 @@ export function TodayPage() {
       : (() => {
           const completedSets = new Set(
             runs
-              .filter((r) => r.runType === view.section && r.correctCount !== null)
+              .filter((r) => r.runType === view.section && !r.build && r.correctCount !== null)
               .map((r) => r.moduleNumber ?? 1),
           );
           const nextSet: ModuleNumber =

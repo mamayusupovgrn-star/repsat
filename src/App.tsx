@@ -14,6 +14,7 @@ import { TermsPage } from "./pages/TermsPage";
 import { ExamRunPage } from "./pages/ExamRunPage";
 import { SavedRunReviewPage } from "./pages/SavedRunReviewPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
+import { HomePage } from "./pages/HomePage";
 import { loadRunHistory } from "./storage/storage-service";
 import { backfillActivity } from "./progress/activity";
 import { backfillMistakes } from "./progress/mistakes";
@@ -43,8 +44,9 @@ export default function App() {
 
   return (
     <Routes>
+      <Route path="/" element={<HomePage />} />
       <Route element={<AppShell />}>
-        <Route path="/" element={<TodayPage />} />
+        <Route path="/app" element={<TodayPage />} />
         <Route path="/practice" element={<PracticePage />} />
         <Route path="/mistakes" element={<MistakesPage />} />
         <Route path="/progress" element={<ProgressPage />} />

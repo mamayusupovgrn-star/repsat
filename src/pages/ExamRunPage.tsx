@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 import { AlertTriangle, X } from "lucide-react";
 import type { QuestionAsset, RunType } from "../data/schemas/question-schema";
@@ -44,16 +44,18 @@ import { SplitPane } from "../components/exam/SplitPane";
 import { PassagePane } from "../components/exam/PassagePane";
 import { QuestionPane } from "../components/exam/QuestionPane";
 import { DiagramZoomModal } from "../components/exam/DiagramZoomModal";
-import {
-  INITIAL_CALCULATOR_STATE,
-  ScientificCalculator,
-  type CalculatorState,
-} from "../components/tools/ScientificCalculator";
+import { INITIAL_CALCULATOR_STATE, type CalculatorState } from "../components/tools/calculator-state";
 import { ReferenceSheetModal } from "../components/tools/ReferenceSheetModal";
 import { CheckYourWorkScreen } from "../components/summary/CheckYourWorkScreen";
 import { ModuleSummaryScreen } from "../components/summary/ModuleSummaryScreen";
 import { MiniRunCompleteScreen } from "../components/summary/MiniRunCompleteScreen";
 import { recordRunPractice } from "../progress/record";
+import { usePageMeta } from "../components/app/usePageMeta";
+
+// The calculator brings the math library with it, so it loads only in runs that have math tools
+const ScientificCalculator = lazy(() =>
+  import("../components/tools/ScientificCalculator").then((m) => ({ default: m.ScientificCalculator })),
+);
 
 export interface ExamRunPageProps {
   runType: RunType;
@@ -110,6 +112,7 @@ interface HydratedBootSnapshot {
 function computeBootSnapshot(
   runType: RunType,
   moduleNumber: ModuleNumber,
+  build: string | undefined,
   modeParam: string | null,
   totalQuestions: number,
   defaultDurationSeconds: number | null,
@@ -120,7 +123,8 @@ function computeBootSnapshot(
   if (
     savedRun !== null &&
     savedRun.runType === runType &&
-    resolveModuleNumber(savedRun.moduleNumber) === moduleNumber
+    resolveModuleNumber(savedRun.moduleNumber) === moduleNumber &&
+    savedRun.build === build
   ) {
     const remaining =
       savedRun.timingMode === "timed" && savedRun.deadlineEpochMs !== null
@@ -187,7 +191,10 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
   const [searchParams] = useSearchParams();
   const moduleNumber: ModuleNumber =
     runType === "intro" ? 1 : resolveModuleNumber(searchParams.get("module"));
-  const bank = getQuestionBank(runType, moduleNumber);
+  const bank = getQuestionBank(runType, moduleNumber, searchParams.get("build"));
+  usePageMeta(bank.title);
+  // Only a build id that names a real test is kept, so a bad link runs (and saves) the plain set
+  const build = bank.version === "built-1" ? (searchParams.get("build") ?? undefined) : undefined;
   const totalQuestions = bank.questions.length;
 
   const bootRef = useRef<HydratedBootSnapshot | null>(null);
@@ -195,6 +202,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
     bootRef.current = computeBootSnapshot(
       runType,
       moduleNumber,
+      build,
       searchParams.get("mode"),
       totalQuestions,
       bank.defaultDurationSeconds,
@@ -283,7 +291,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
     triggerEl: HTMLElement | null;
   } | null>(null);
 
-  const prevRunKeyRef = useRef<string>(`${runType}:${moduleNumber}`);
+  const prevRunKeyRef = useRef<string>(`${runType}:${moduleNumber}:${build}`);
 
   const resetRunState = useCallback(
     (nextMode: "timed" | "untimed", durationSeconds: number | null) => {
@@ -332,13 +340,12 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
 
   // When switching between /run/intro, /run/rw, /run/math, or module sets while mounted, reset cleanly
   useEffect(() => {
-    const nextKey = `${runType}:${moduleNumber}`;
+    const nextKey = `${runType}:${moduleNumber}:${build}`;
     if (prevRunKeyRef.current === nextKey) return;
     prevRunKeyRef.current = nextKey;
-    const nextBank = getQuestionBank(runType, moduleNumber);
     const nextMode = resolveInitialTimingMode(runType, searchParams.get("mode"));
-    resetRunState(nextMode, nextBank.defaultDurationSeconds);
-  }, [runType, moduleNumber, searchParams, resetRunState]);
+    resetRunState(nextMode, bank.defaultDurationSeconds);
+  }, [runType, moduleNumber, build, bank, searchParams, resetRunState]);
 
   const handleOneMoreRun = useCallback(() => {
     resetRunState(timingMode, bank.defaultDurationSeconds);
@@ -377,6 +384,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
           runId: runIdRef.current,
           runType: bank.bankId,
           moduleNumber,
+          ...(build ? { build } : {}),
           moduleTitle: bank.title,
           timingMode,
           completedAtEpochMs: submittedAtEpochMs,
@@ -408,7 +416,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
       setReferenceSheetOpen(false);
       setZoomedAssetState(null);
     },
-    [bank, moduleNumber, timingMode, startedAtEpochMs],
+    [bank, moduleNumber, build, timingMode, startedAtEpochMs],
   );
 
   const finalizeRunRef = useRef(finalizeRun);
@@ -431,6 +439,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
       runId,
       runType,
       ...(runType !== "intro" ? { moduleNumber } : {}),
+      ...(build ? { build } : {}),
       timingMode,
       startedAtEpochMs,
       deadlineEpochMs,
@@ -451,6 +460,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
     runId,
     runType,
     moduleNumber,
+    build,
     timingMode,
     startedAtEpochMs,
     deadlineEpochMs,
@@ -551,7 +561,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
 
   const handleRequestExit = useCallback(() => {
     if (view === "submitted") {
-      navigate("/");
+      navigate("/app");
       return;
     }
     setNavigatorOpen(false);
@@ -564,7 +574,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
 
   const handleConfirmExit = useCallback(() => {
     setExitDialogOpen(false);
-    navigate("/");
+    navigate("/app");
   }, [navigate]);
 
   const handleBack = useCallback(() => {
@@ -944,6 +954,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
         timingMode={timingMode}
         currentQuestionNumber={currentQuestionNumber}
         totalQuestions={totalQuestions}
+        durationSeconds={bank.defaultDurationSeconds}
         remainingSeconds={remainingSeconds}
         timerHidden={timerHidden}
         onToggleTimerHidden={handleToggleTimerHidden}
@@ -977,7 +988,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
                 className="shrink-0"
               />
               <span>
-                We reset a corrupted browser save so RepSAT can continue
+                We reset a corrupted browser save so Repset can continue
                 normally.
               </span>
             </div>
@@ -1076,14 +1087,19 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
         />
       )}
 
-      <ScientificCalculator
-        isOpen={calculatorOpen && showMathTools && !isLocked}
-        state={calculatorState}
-        onStateChange={setCalculatorState}
-        onClose={handleCloseCalculator}
-        zIndex={topPanel === "calculator" ? 41 : 40}
-        onBringToFront={() => setTopPanel("calculator")}
-      />
+      {/* Mounted for the whole run, so the panel keeps its place when an intro run moves between sections */}
+      {runType !== "rw" && (
+        <Suspense fallback={null}>
+          <ScientificCalculator
+            isOpen={calculatorOpen && showMathTools && !isLocked}
+            state={calculatorState}
+            onStateChange={setCalculatorState}
+            onClose={handleCloseCalculator}
+            zIndex={topPanel === "calculator" ? 41 : 40}
+            onBringToFront={() => setTopPanel("calculator")}
+          />
+        </Suspense>
+      )}
 
       <ReferenceSheetModal
         isOpen={referenceSheetOpen && showMathTools && !isLocked}

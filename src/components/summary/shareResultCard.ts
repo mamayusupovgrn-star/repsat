@@ -10,10 +10,11 @@ export interface ResultCardData {
   isNewBest: boolean;
 }
 
-const INK = "#0b1033";
-const SIGNAL = "#fedb00";
-const DISPLAY = '"Big Shoulders Variable", "Arial Narrow", sans-serif';
-const UI = '"Public Sans Variable", system-ui, sans-serif';
+const INK = "#0E1B2C";
+const SIGNAL = "#B8F23A";
+const PALE = "#E3E9DA";
+const DISPLAY = '"Archivo Variable", "Arial Narrow", sans-serif';
+const UI = '"Archivo Variable", system-ui, sans-serif';
 
 /** Draws a 1080×1350 (4:5, story- and feed-friendly) result card and returns it as a PNG. */
 export async function createResultCardBlob(data: ResultCardData): Promise<Blob | null> {
@@ -36,25 +37,34 @@ export async function createResultCardBlob(data: ResultCardData): Promise<Blob |
   const glow = (x: number, y: number, r: number, colour: string) => {
     const g = ctx.createRadialGradient(x, y, 0, x, y, r);
     g.addColorStop(0, colour);
-    g.addColorStop(1, "rgba(11, 16, 51, 0)");
+    g.addColorStop(1, "rgba(14, 27, 44, 0)");
     ctx.fillStyle = g;
     ctx.fillRect(0, 0, 1080, 1350);
   };
-  glow(120, 160, 620, "rgba(254, 219, 0, 0.30)");
-  glow(1000, 620, 560, "rgba(143, 179, 255, 0.30)");
-  glow(380, 1250, 520, "rgba(255, 156, 198, 0.24)");
+  glow(120, 160, 620, "rgba(184, 242, 58, 0.22)");
+  glow(1000, 620, 560, "rgba(14, 138, 124, 0.30)");
+  glow(380, 1250, 520, "rgba(91, 79, 214, 0.24)");
 
   ctx.textBaseline = "alphabetic";
+  // The mark: three rising bars, the last one lime
+  for (const [x, y, h, colour] of [
+    [80, 112, 22, PALE],
+    [101, 97, 37, PALE],
+    [122, 78, 56, SIGNAL],
+  ] as const) {
+    ctx.fillStyle = colour;
+    ctx.fillRect(x, y, 16, h);
+  }
   ctx.fillStyle = "#ffffff";
-  ctx.font = `700 44px ${UI}`;
-  ctx.fillText("RepSAT", 80, 130);
+  ctx.font = `800 44px ${UI}`;
+  ctx.fillText("Repset", 158, 130);
 
   ctx.font = `600 34px ${UI}`;
   ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
   const mode = data.timingMode === "timed" ? "Timed" : "Untimed";
   ctx.fillText(`${data.moduleTitle} · ${mode}`, 80, 330);
 
-  // The score, with its yellow highlighter stroke underneath
+  // The score, with its lime highlighter stroke underneath
   const score = `${data.correctCount} / ${data.totalQuestions}`;
   ctx.font = `800 300px ${DISPLAY}`;
   const scoreWidth = Math.min(ctx.measureText(score).width, 920);
@@ -97,10 +107,10 @@ export async function shareResultCard(data: ResultCardData): Promise<boolean> {
   const blob = await createResultCardBlob(data);
   if (!blob) return false;
 
-  const file = new File([blob], "repsat-result.png", { type: "image/png" });
+  const file = new File([blob], "repset-result.png", { type: "image/png" });
   if (navigator.canShare?.({ files: [file] })) {
     try {
-      await navigator.share({ files: [file], title: "My RepSAT practice run" });
+      await navigator.share({ files: [file], title: "My Repset practice run" });
     } catch {
       // Closing the share sheet rejects with AbortError: nothing to do.
     }

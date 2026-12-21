@@ -6,12 +6,18 @@ export interface DirectionsPanelProps {
   isOpen: boolean;
   onClose: () => void;
   panelId: string;
+  totalQuestions: number;
+  durationSeconds: number | null;
 }
 
-const DIRECTIONS_COPY: Record<
-  "intro" | "rw" | "math",
-  { heading: string; paragraphs: string[] }
-> = {
+/** mm:ss for the module's time limit */
+const clock = (seconds: number | null) => `${Math.floor((seconds ?? 0) / 60)}:${String((seconds ?? 0) % 60).padStart(2, "0")}`;
+
+// The counts follow the test being taken, so a short or built test reads right too
+const directionsCopy = (
+  questions: number,
+  seconds: number | null,
+): Record<"intro" | "rw" | "math", { heading: string; paragraphs: string[] }> => ({
   intro: {
     heading: "Intro Mini-Run Directions",
     paragraphs: [
@@ -22,24 +28,26 @@ const DIRECTIONS_COPY: Record<
   rw: {
     heading: "Reading & Writing Module Directions",
     paragraphs: [
-      "This module contains 27 original Reading & Writing questions. Each question presents a short passage (or passage pair) paired with one question and four answer choices (A–D).",
-      "Read each passage carefully and choose the single best answer. In Timed Mode, you have 32:00 for the module; you may hide the timer until 05:00 remains, when it reappears automatically. Use Check Your Work before submitting.",
+      `This module contains ${questions} original Reading & Writing questions. Each question presents a short passage (or passage pair) paired with one question and four answer choices (A–D).`,
+      `Read each passage carefully and choose the single best answer. In Timed Mode, you have ${clock(seconds)} for the module; you may hide the timer until 05:00 remains, when it reappears automatically. Use Check Your Work before submitting.`,
     ],
   },
   math: {
     heading: "Math Module Directions",
     paragraphs: [
-      "This module contains 22 original Math questions, including multiple-choice items (A–D) and student-produced response (grid-in) questions. You may use the built-in Scientific Calculator and Reference Sheet from the top toolbar throughout the module.",
-      "Unless stated otherwise, all variables represent real numbers, figures are drawn to scale unless noted, and lines shown as straight are straight. In Timed Mode, you have 35:00 for the module; use Check Your Work before final submission.",
+      `This module contains ${questions} original Math questions, including multiple-choice items (A–D) and student-produced response (grid-in) questions. You may use the built-in Scientific Calculator and Reference Sheet from the top toolbar throughout the module.`,
+      `Unless stated otherwise, all variables represent real numbers, figures are drawn to scale unless noted, and lines shown as straight are straight. In Timed Mode, you have ${clock(seconds)} for the module; use Check Your Work before final submission.`,
     ],
   },
-};
+});
 
 export function DirectionsPanel({
   runType,
   isOpen,
   onClose,
   panelId,
+  totalQuestions,
+  durationSeconds,
 }: DirectionsPanelProps) {
   const onCloseRef = useRef(onClose);
   onCloseRef.current = onClose;
@@ -62,7 +70,7 @@ export function DirectionsPanel({
     return null;
   }
 
-  const content = DIRECTIONS_COPY[runType];
+  const content = directionsCopy(totalQuestions, durationSeconds)[runType];
 
   return (
     <section

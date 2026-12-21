@@ -7,11 +7,13 @@ import { FaqSection } from "../components/home/FaqSection";
 import { RehearseStrip } from "../components/home/RehearseStrip";
 import { TimingShowcase } from "../components/home/TimingShowcase";
 import { FEEDBACK_FORM_URL, SECONDARY_PHRASE } from "../config/site";
+import { usePageMeta } from "../components/app/usePageMeta";
 
 export function AboutPage() {
+  usePageMeta("How it works", "How Repset works: original digital SAT questions, the test-day tools, and a mistakes list that brings every miss back until you get it right.");
   return (
     <DocLayout
-      title="About RepSAT & How It Works"
+      title="About Repset & How It Works"
       lead="A free rehearsal room for the digital SAT: the timer, the split screen and the tools, so none of them is new on test day."
       closing={
         <>
@@ -21,7 +23,7 @@ export function AboutPage() {
           <div className="h-wrap d-body">
             <DocSection id="open-source-notices-heading" heading="Open-Source Notices">
               <p>
-                RepSAT runs entirely in your browser, using open-source libraries and
+                Repset runs entirely in your browser, using open-source libraries and
                 self-hosted fonts:
               </p>
               <ul>
@@ -44,7 +46,7 @@ export function AboutPage() {
                 </li>
                 <li>
                   <strong>
-                    Fontsource Geist, Big Shoulders, Public Sans, Noto Serif and
+                    Fontsource Archivo, Big Shoulders, Public Sans, Noto Serif and
                     STIX Two Text
                   </strong>{" "}
                   (5.3.x, SIL Open Font License 1.1) for offline typography.
@@ -102,18 +104,18 @@ export function AboutPage() {
         </figcaption>
       </figure>
 
-      <DocSection id="why-repsat-heading" heading="Why RepSAT Exists">
+      <DocSection id="why-repsat-heading" heading="Why Repset Exists">
         <p>
-          In RepSAT, <strong>&ldquo;Rep&rdquo;</strong> stands for{" "}
-          <em>repetition</em>: getting your reps in through repeated practice
-          until the digital testing environment feels natural. Most SAT
-          preparation focuses on content knowledge and question volume. RepSAT
+          Repset means <strong>a set of reps</strong>: practice the
+          test&rsquo;s mechanics in short, repeatable sets until the digital
+          testing environment feels natural. Most SAT
+          preparation focuses on content knowledge and question volume. Repset
           focuses on the mechanics of taking a digital exam (timing,
           split-screen reading, navigation and the built-in tools) so interface
           friction disappears on test day.
         </p>
         <p>
-          RepSAT is an independent, free practice tool designed to complement
+          Repset is an independent, free practice tool designed to complement
           official Bluebook™ practice, not replace it.
         </p>
       </DocSection>

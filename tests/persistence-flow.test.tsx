@@ -150,8 +150,8 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
     expect(screen.getByRole("button", { name: "Resume" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Discard" })).toBeInTheDocument();
 
-    // Clicking Start Math Module while unfinished run exists triggers conflict dialog
-    fireEvent.click(screen.getByRole("link", { name: "Start Math Module" }));
+    // Starting a Math set while unfinished run exists triggers conflict dialog
+    fireEvent.click(screen.getByRole("link", { name: "Start Math Set 1" }));
 
     const dialog = screen.getByRole("dialog", {
       name: "Replace unfinished run?",

@@ -1,5 +1,5 @@
-/* Geist — the homepage interface (self-hosted, variable) */
-@import "@fontsource-variable/geist/wght.css";
+/* Archivo — the Repset app interface, wordmark and headings (self-hosted, variable weight and width) */
+@import "@fontsource-variable/archivo/wdth.css";
 
 /* Big Shoulders — display headlines, timer specimens (self-hosted, variable) */
 @import "@fontsource-variable/big-shoulders/wght.css";
@@ -19,3 +19,4 @@
 
 /* KaTeX — bundled locally (zero CDN) */
 @import "katex/dist/katex.min.css";
+@import "@fontsource/caveat/700.css";

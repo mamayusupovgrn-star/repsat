@@ -17,6 +17,8 @@ export interface ExamHeaderProps {
   timingMode: "timed" | "untimed";
   currentQuestionNumber: number;
   totalQuestions: number;
+  /** The module's time limit, for the directions */
+  durationSeconds?: number | null;
   remainingSeconds: number | null;
   timerHidden: boolean;
   onToggleTimerHidden: () => void;
@@ -41,6 +43,7 @@ export function ExamHeader({
   timingMode,
   currentQuestionNumber,
   totalQuestions,
+  durationSeconds = null,
   remainingSeconds,
   timerHidden,
   onToggleTimerHidden,
@@ -154,6 +157,8 @@ export function ExamHeader({
         isOpen={directionsOpen}
         onClose={onCloseDirections}
         panelId={directionsPanelId}
+        totalQuestions={totalQuestions}
+        durationSeconds={durationSeconds}
       />
 
       {fiveMinAlertVisible && !isExpired && (

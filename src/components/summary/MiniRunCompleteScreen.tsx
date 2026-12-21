@@ -197,7 +197,7 @@ export function MiniRunCompleteScreen({
         </Link>
 
         <Link
-          to="/"
+          to="/app"
           className="inline-flex min-h-[44px] items-center gap-2 rounded-none ui-btn-secondary px-[18px] py-2.5 text-[15px] font-medium no-underline"
         >
           <Home size={16} strokeWidth={2} aria-hidden="true" />

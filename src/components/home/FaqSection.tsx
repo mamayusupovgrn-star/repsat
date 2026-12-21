@@ -4,7 +4,7 @@
 const FAQ_ITEMS: Array<{ q: string; a: string }> = [
   {
     q: "Is this the official SAT?",
-    a: "No. RepSAT is an independent practice tool and isn't affiliated with the College Board. Use it alongside Bluebook, which has the official practice tests.",
+    a: "No. Repset is an independent practice tool and isn't affiliated with the College Board. Use it alongside Bluebook, which has the official practice tests.",
   },
   {
     q: "Do I need an account?",
@@ -12,7 +12,7 @@ const FAQ_ITEMS: Array<{ q: string; a: string }> = [
   },
   {
     q: "Are these real SAT questions?",
-    a: "No. All 49 questions are original, written for RepSAT to follow the published mix of topics and difficulty.",
+    a: "No. All 49 questions are original, written for Repset to follow the published mix of topics and difficulty.",
   },
   {
     q: "Is it adaptive like the real test?",

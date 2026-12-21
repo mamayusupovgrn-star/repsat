@@ -102,7 +102,7 @@ describe("Test-day countdown and since-last-run", () => {
   it("lets a student set their SAT date and shows the countdown", () => {
     vi.spyOn(console, "error").mockImplementation(() => {});
     render(
-      <MemoryRouter initialEntries={["/"]}>
+      <MemoryRouter initialEntries={["/app"]}>
         <App />
       </MemoryRouter>,
     );
@@ -145,7 +145,7 @@ describe("Test-day countdown and since-last-run", () => {
 
   it("remembers the theme chosen in the header switch", () => {
     render(
-      <MemoryRouter initialEntries={["/"]}>
+      <MemoryRouter initialEntries={["/app"]}>
         <App />
       </MemoryRouter>,
     );

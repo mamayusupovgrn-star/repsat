@@ -8,6 +8,7 @@ import {
   loadRunHistory,
 } from "../storage/storage-service";
 import { ModuleSummaryScreen } from "../components/summary/ModuleSummaryScreen";
+import { usePageMeta } from "../components/app/usePageMeta";
 
 function formatCompletionDateTime(epochMs: number): string {
   return new Intl.DateTimeFormat("en-US", {
@@ -20,6 +21,7 @@ function formatCompletionDateTime(epochMs: number): string {
 }
 
 export function SavedRunReviewPage() {
+  usePageMeta("Run review");
   const { runId } = useParams();
   const navigate = useNavigate();
   const record = runId ? getCompletedRunById(runId) : null;
@@ -46,7 +48,7 @@ export function SavedRunReviewPage() {
 
             <div className="mt-6">
               <Link
-                to="/"
+                to="/app"
                 className="inline-flex min-h-[44px] items-center justify-center rounded-none ui-btn-primary px-5 py-2.5 text-[15px] font-medium no-underline"
               >
                 Back to Home
@@ -57,7 +59,7 @@ export function SavedRunReviewPage() {
     );
   }
 
-  const bank = getQuestionBank(record.runType, record.moduleNumber);
+  const bank = getQuestionBank(record.runType, record.moduleNumber, record.build);
   const flaggedSet = new Set(record.flaggedQuestionIds ?? []);
   const reconstructedAttempts: Record<
     string,
@@ -120,6 +122,7 @@ export function SavedRunReviewPage() {
                 record.runType,
                 record.timingMode,
                 record.moduleNumber,
+                record.build,
               ),
             )
           }

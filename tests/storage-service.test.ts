@@ -1,4 +1,5 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { ACTIVE_RUN_STORAGE_KEY as ACTIVE_KEY, MISTAKES_STORAGE_KEY, RUN_HISTORY_STORAGE_KEY as HISTORY_KEY } from "../src/storage/storage-schema";
 import {
   ACTIVE_RUN_STORAGE_KEY,
   MAX_SAVED_RUNS,
@@ -165,5 +166,11 @@ describe("storage-service", () => {
 
     expect(saveActiveRun(makeActiveRun())).toBe(false);
     expect(() => saveCompletedRun(makeCompletedRun(1))).not.toThrow();
+  });
+});
+
+describe("brand rename", () => {
+  it("keeps the v1 storage keys so saves survive the rename", () => {
+    for (const key of [MISTAKES_STORAGE_KEY, HISTORY_KEY, ACTIVE_KEY]) expect(key.startsWith("repsat:v1:")).toBe(true);
   });
 });

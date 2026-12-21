@@ -11,7 +11,7 @@ function renderRun(initialEntry: string, runType: "intro" | "rw" | "math") {
           path={`/run/${runType}`}
           element={<ExamRunPage runType={runType} />}
         />
-        <Route path="/" element={<div>Home</div>} />
+        <Route path="/app" element={<div>Home</div>} />
       </Routes>
     </MemoryRouter>,
   );
@@ -57,14 +57,15 @@ describe("Stage 6 Math Testing Suite Integration", () => {
     expect(errorSpy).not.toHaveBeenCalled();
   });
 
-  it("preserves ScientificCalculator state across question navigation, close, and reopen", () => {
+  it("preserves ScientificCalculator state across question navigation, close, and reopen", async () => {
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     renderRun("/run/math?mode=untimed", "math");
 
     const calcButton = screen.getByRole("button", { name: "Calculator" });
     fireEvent.click(calcButton);
 
-    const exprInput = screen.getByLabelText("Calculator expression");
+    // The calculator loads on demand, so its panel appears a moment after the run opens
+    const exprInput = await screen.findByLabelText("Calculator expression", {}, { timeout: 10000 });
     fireEvent.change(exprInput, { target: { value: "2+3" } });
     fireEvent.click(screen.getByRole("button", { name: "Equals" }));
 

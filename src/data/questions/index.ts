@@ -1,4 +1,5 @@
 import type {
+  DifficultyLevel,
   Question,
   QuestionBank,
   RunType,
@@ -39,11 +40,70 @@ export function resolveModuleNumber(
   return 1;
 }
 
+export type TestLength = "short" | "module";
+
+export const DIFFICULTY_LEVELS: readonly DifficultyLevel[] = ["easy", "medium", "hard"];
+
+/** Questions and seconds per test; a short test keeps a module's pace per question */
+export const TEST_SIZES: Record<SectionType, Record<TestLength, { questions: number; seconds: number }>> = {
+  rw: { short: { questions: 10, seconds: 720 }, module: { questions: 27, seconds: 1920 } },
+  math: { short: { questions: 10, seconds: 960 }, module: { questions: 22, seconds: 2100 } },
+};
+
+const SECTION_NAMES: Record<SectionType, string> = { rw: "Reading & Writing", math: "Math" };
+
+/** One difficulty's pool questions, taken round-robin across topics so every test spreads across skills */
+function levelQuestions(section: SectionType, level: DifficultyLevel): Question[] {
+  const perTopic = POOL_TOPICS.filter((t) => t.section === section).map((t) =>
+    t.questions.filter((q) => q.difficulty === level),
+  );
+  const longest = Math.max(0, ...perTopic.map((qs) => qs.length));
+  return Array.from({ length: longest }, (_, i) => perTopic.flatMap((qs) => qs[i] ?? [])).flat();
+}
+
+/** How many tests of this length one difficulty can fill (the levels are the same size) */
+export function buildTestCount(section: SectionType, length: TestLength, level: DifficultyLevel = "easy"): number {
+  return Math.floor(levelQuestions(section, level).length / TEST_SIZES[section][length].questions);
+}
+
+/** A build id is <level>-<length>-<n>, e.g. hard-short-3; null when it names no test */
+export function parseBuildId(section: SectionType, build: string | null | undefined) {
+  const match = /^(easy|medium|hard)-(short|module)-(\d+)$/.exec(build ?? "");
+  if (!match) return null;
+  const [, level, length, n] = match as unknown as [string, DifficultyLevel, TestLength, string];
+  const number = Number(n);
+  return number >= 1 && number <= buildTestCount(section, length, level) ? { level, length, number } : null;
+}
+
+const builtBanks = new Map<string, QuestionBank>();
+
+function builtBank(section: SectionType, build: string): QuestionBank | null {
+  const key = `${section}:${build}`;
+  const cached = builtBanks.get(key);
+  if (cached) return cached;
+  const spec = parseBuildId(section, build);
+  if (!spec) return null;
+  const { questions, seconds } = TEST_SIZES[section][spec.length];
+  const level = spec.level[0].toUpperCase() + spec.level.slice(1);
+  const bank: QuestionBank = {
+    bankId: section,
+    version: "built-1",
+    title: `${SECTION_NAMES[section]} · ${level} · ${spec.length === "short" ? "Short" : "Module"} ${spec.number}`,
+    defaultDurationSeconds: seconds,
+    questions: levelQuestions(section, spec.level).slice((spec.number - 1) * questions, spec.number * questions),
+  };
+  builtBanks.set(key, bank);
+  return bank;
+}
+
 export function getQuestionBank(
   runType: RunType,
   moduleNumber: number = 1,
+  build?: string | null,
 ): QuestionBank {
   if (runType === "intro") return INTRO_BANK;
+  const built = build ? builtBank(runType, build) : null;
+  if (built) return built;
   const resolved = resolveModuleNumber(moduleNumber);
   return runType === "rw" ? RW_MODULES[resolved] : MATH_MODULES[resolved];
 }
@@ -52,10 +112,12 @@ export function moduleRunUrl(
   runType: RunType,
   timingMode: "timed" | "untimed",
   moduleNumber: number = 1,
+  build?: string | null,
 ): string {
   if (runType === "intro") return "/run/intro";
   const resolved = resolveModuleNumber(moduleNumber);
   const base = `/run/${runType}?mode=${timingMode}`;
+  if (build) return `${base}&build=${build}`;
   return resolved === 1 ? base : `${base}&module=${resolved}`;
 }
 

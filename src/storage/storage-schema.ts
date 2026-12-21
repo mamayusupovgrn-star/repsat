@@ -36,6 +36,8 @@ export interface ActiveRunState {
   runType: RunType;
   /** Practice set number (1–3) for R&W and Math; defaults to 1 when omitted */
   moduleNumber?: ModuleNumber;
+  /** A test built from the topic pool, e.g. "hard-short-3"; omitted for the fixed sets */
+  build?: string;
   timingMode: TimingMode;
   startedAtEpochMs: number;
   /** Absolute epoch ms deadline in timed mode; null in untimed mode */
@@ -58,6 +60,8 @@ export interface CompletedRunRecord {
   runType: "intro" | "rw" | "math";
   /** Practice set number (1–3); omitted on older saves (treated as Set 1) */
   moduleNumber?: ModuleNumber;
+  /** A test built from the topic pool, e.g. "hard-short-3"; omitted for the fixed sets */
+  build?: string;
   moduleTitle: string;
   timingMode: TimingMode;
   completedAtEpochMs: number;

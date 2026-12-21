@@ -10,8 +10,10 @@ import { toIsoDay } from "../progress/dates";
 import { buildDifficultyStats, buildDomainStats, buildPracticeStats } from "../progress/stats";
 import type { CompletedRunRecord } from "../storage/storage-schema";
 import { clearRunHistory, loadRunHistory } from "../storage/storage-service";
+import { usePageMeta } from "../components/app/usePageMeta";
 
 export function ProgressPage() {
+  usePageMeta("Progress");
   const [runs, setRuns] = useState<CompletedRunRecord[]>(() => loadRunHistory().runs);
   const [clearDialogOpen, setClearDialogOpen] = useState(false);
   const [today] = useState(() => toIsoDay(new Date()));

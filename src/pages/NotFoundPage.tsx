@@ -1,7 +1,9 @@
 import { Link } from "react-router";
 import { ArrowRight } from "lucide-react";
+import { usePageMeta } from "../components/app/usePageMeta";
 
 export function NotFoundPage() {
+  usePageMeta("Page not found");
   return (
     <div className="a-doc">
       <div>
