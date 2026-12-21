@@ -298,7 +298,7 @@
         },
         {
           "id": "C",
-          "text": "$\\frac{13}{2}$"
+          "text": "$8$"
         },
         {
           "id": "D",
@@ -306,7 +306,7 @@
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Choice B is correct. Adding the equations eliminates $y$: $8x = 24$, so $x = 3$. Substituting into the first equation gives $9 + 4y = 23$, so $4y = 14$ and $y = \\frac{14}{4} = \\frac{7}{2}$. Choice A is incorrect; this is the value of $x$. Choice C is incorrect and may result from adding $9$ instead of subtracting it ($4y = 26$). Choice D is incorrect; this is the value of $4y$, not $y$."
+      "explanation": "Choice B is correct. Adding the equations eliminates $y$: $8x = 24$, so $x = 3$. Substituting into the first equation gives $9 + 4y = 23$, so $4y = 14$ and $y = \\frac{14}{4} = \\frac{7}{2}$. Choice A is incorrect; this is the value of $x$. Choice C is incorrect and may result from adding $9$ instead of subtracting it ($4y = 32$). Choice D is incorrect; this is the value of $4y$, not $y$."
     },
     {
       "id": "M-0080",
@@ -592,7 +592,7 @@
         }
       ],
       "correctAnswer": "D",
-      "explanation": "Choice D is correct. A system of two linear equations has no solution when the $x$- and $y$-coefficients are proportional but the constants are not. Multiplying the first equation by $12$ gives $8x - 3y = 60$. Its $y$-coefficient now matches the second equation's, so the $x$-coefficients must also match: $k = 8$. Because $60 \\neq 7$, the lines are parallel and distinct, so the system has no solution. Choice A is incorrect and may result from a sign error. Choice B is incorrect and may result from scaling by $\\frac{3}{4}$ instead of $12$. Choice C is incorrect and may result from using the ratio of the constants, $\\frac{7}{5}$, which would make the equations equivalent rather than parallel."
+      "explanation": "Choice D is correct. A system of two linear equations has no solution when the $x$- and $y$-coefficients are proportional but the constants are not. Multiplying the first equation by $12$ gives $8x - 3y = 60$. Its $y$-coefficient now matches the second equation's, so the $x$-coefficients must also match: $k = 8$. Because $60 \\neq 7$, the lines are parallel and distinct, so the system has no solution. Choice A is incorrect and may result from a sign error. Choice B is incorrect and may result from scaling by $\\frac{3}{4}$ instead of $12$. Choice C is incorrect and may result from multiplying $\\frac{2}{3}$ by $\\frac{7}{5}$, the ratio of the constants; with $k = \\frac{14}{15}$ the lines have different slopes, so the system has exactly one solution."
     },
     {
       "id": "M-0086",
