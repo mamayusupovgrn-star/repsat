@@ -11,6 +11,7 @@ import { TopicPracticePage } from "./pages/TopicPracticePage";
 import { AboutPage } from "./pages/AboutPage";
 import { PrivacyPage } from "./pages/PrivacyPage";
 import { TermsPage } from "./pages/TermsPage";
+import { PracticeTestPage } from "./pages/PracticeTestPage";
 import { ExamRunPage } from "./pages/ExamRunPage";
 import { SavedRunReviewPage } from "./pages/SavedRunReviewPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
@@ -77,6 +78,14 @@ export default function App() {
         element={
           <RouteReveal>
             <MistakeReviewPage />
+          </RouteReveal>
+        }
+      />
+      <Route
+        path="/test"
+        element={
+          <RouteReveal>
+            <PracticeTestPage />
           </RouteReveal>
         }
       />

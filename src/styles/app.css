@@ -1509,6 +1509,178 @@ a.a-mistake-text:hover {
   display: none;
 }
 
+.pr-last {
+  margin: 0 0 14px;
+  color: var(--rs-ink-soft);
+  font-size: 15px;
+}
+
+.pr-last a {
+  color: var(--rs-ink);
+}
+
+.pr-test-ticket {
+  max-width: 520px;
+}
+
+button.pr-start {
+  border: 0;
+  font: inherit;
+  cursor: pointer;
+}
+
+/* Practice test: the step strip, the next-module card, the break and the results */
+.pt-page {
+  display: grid;
+  gap: 20px;
+  width: min(760px, 100%);
+  margin-inline: auto;
+}
+
+.pt-steps {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px 18px;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  color: var(--rs-ink-soft);
+  font-size: 14px;
+}
+
+.pt-steps li {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.pt-steps li[data-state="now"] {
+  color: var(--rs-ink);
+  font-weight: 650;
+}
+
+.pt-step-dot {
+  display: grid;
+  place-items: center;
+  width: 18px;
+  height: 18px;
+  border-radius: 50%;
+  box-shadow: inset 0 0 0 1.5px var(--rs-line-strong); /* taste-skill-ignore: step marker */
+}
+
+.pt-steps li[data-state="done"] .pt-step-dot {
+  background-color: var(--rs-ink-soft);
+  color: var(--rs-card);
+  box-shadow: none;
+}
+
+.pt-steps li[data-state="now"] .pt-step-dot {
+  box-shadow: inset 0 0 0 5px var(--rs-btn); /* taste-skill-ignore: step marker */
+}
+
+.pt-card {
+  display: grid;
+  gap: 12px;
+  padding: clamp(22px, 4vw, 40px);
+  border-radius: var(--rs-radius);
+  background-color: var(--rs-card);
+  box-shadow: inset 0 0 0 1px var(--rs-line), var(--rs-shadow); /* taste-skill-ignore: card edge */
+}
+
+.pt-card .a-h1 {
+  margin: 0;
+}
+
+.pt-kicker {
+  margin: 0;
+  color: var(--rs-ink-soft);
+  font-size: 14px;
+  font-weight: 650;
+  letter-spacing: 0.02em;
+}
+
+.pt-note {
+  margin: 0;
+  color: var(--rs-ink-soft);
+  font-size: 16px;
+}
+
+.pt-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+  margin-top: 8px;
+}
+
+.pt-clock {
+  margin: 4px 0;
+  font-size: clamp(56px, 12vw, 96px);
+  font-weight: 700;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+}
+
+.pt-score {
+  margin: 0;
+  font-size: clamp(52px, 11vw, 88px);
+  font-weight: 750;
+  font-variant-numeric: tabular-nums;
+  line-height: 1;
+  letter-spacing: -0.02em;
+}
+
+.pt-label {
+  justify-self: start;
+  margin: 0;
+  padding: 4px 10px;
+  border-radius: 999px;
+  background-color: var(--rs-sunken);
+  font-size: 14px;
+  font-weight: 650;
+}
+
+.pt-sections {
+  display: grid;
+  gap: 10px;
+  margin: 12px 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.pt-sections li {
+  display: grid;
+  grid-template-columns: 1fr auto;
+  align-items: center;
+  gap: 10px 16px;
+  padding: 16px;
+  border-radius: 14px;
+  background-color: var(--rs-sunken);
+}
+
+.pt-section-name {
+  margin: 0;
+  font-size: 18px;
+}
+
+.pt-section-score {
+  font-size: 26px;
+  font-variant-numeric: tabular-nums;
+}
+
+.pt-reviews {
+  display: flex;
+  flex-wrap: wrap;
+  grid-column: 1 / -1;
+  gap: 8px;
+}
+
+.pt-fine {
+  margin: 4px 0 0;
+  color: var(--rs-ink-soft);
+  font-size: 14px;
+  line-height: 1.5;
+}
+
 .a-player-bar {
   position: fixed;
   right: 0;

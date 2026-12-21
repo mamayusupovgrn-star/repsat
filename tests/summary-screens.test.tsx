@@ -73,7 +73,7 @@ describe("Stage 8 Completion, Summary & QuestionReviewModal", () => {
 
     // 1. Score Hero, Pacing, Disclaimer, LegalDisclaimer
     expect(
-      screen.getByRole("heading", { level: 2, name: "PRACTICE RUN COMPLETE" }),
+      screen.getByRole("heading", { level: 2, name: "PRACTICE TEST COMPLETE" }),
     ).toBeInTheDocument();
     expect(screen.getByText(/1\s*\/\s*27/)).toBeInTheDocument();
     expect(screen.getByText("3.7%")).toBeInTheDocument();
@@ -269,7 +269,7 @@ describe("Stage 8 Completion, Summary & QuestionReviewModal", () => {
       "Time expired — your module was submitted automatically.",
     );
     expect(
-      screen.getByRole("heading", { level: 2, name: "PRACTICE RUN COMPLETE" }),
+      screen.getByRole("heading", { level: 2, name: "PRACTICE TEST COMPLETE" }),
     ).toBeInTheDocument();
     expect(screen.getByText(/1\s*\/\s*22/)).toBeInTheDocument();
     expect(screen.getByText("4.5%")).toBeInTheDocument();

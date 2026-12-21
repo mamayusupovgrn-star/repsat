@@ -50,6 +50,7 @@ import { CheckYourWorkScreen } from "../components/summary/CheckYourWorkScreen";
 import { ModuleSummaryScreen } from "../components/summary/ModuleSummaryScreen";
 import { MiniRunCompleteScreen } from "../components/summary/MiniRunCompleteScreen";
 import { recordRunPractice } from "../progress/record";
+import { recordPracticeModule } from "../practice-test/store";
 import { usePageMeta } from "../components/app/usePageMeta";
 
 // The calculator brings the math library with it, so it loads only in runs that have math tools
@@ -194,7 +195,10 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
   const bank = getQuestionBank(runType, moduleNumber, searchParams.get("build"));
   usePageMeta(bank.title);
   // Only a build id that names a real test is kept, so a bad link runs (and saves) the plain set
-  const build = bank.version === "built-1" ? (searchParams.get("build") ?? undefined) : undefined;
+  const build =
+    bank.version === "built-1" || bank.version === "practice-test-1" ? (searchParams.get("build") ?? undefined) : undefined;
+  // A practice test module hands over to the test's own page when it ends or is left
+  const practiceStage = bank.version === "practice-test-1" ? (build === "pt-2" ? 2 : 1) : null;
   const totalQuestions = bank.questions.length;
 
   const bootRef = useRef<HydratedBootSnapshot | null>(null);
@@ -398,6 +402,11 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
           flaggedQuestionIds,
         });
         recordRunPractice(result, new Date(submittedAtEpochMs));
+        if (practiceStage !== null) {
+          recordPracticeModule(bank.bankId, practiceStage, submittedAnswers, submittedAtEpochMs, runIdRef.current);
+          navigate("/test", { replace: true });
+          return;
+        }
         setEarlierRuns(findEarlierRuns(savedRuns, runIdRef.current, bank.bankId));
       }
 
@@ -416,7 +425,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
       setReferenceSheetOpen(false);
       setZoomedAssetState(null);
     },
-    [bank, moduleNumber, build, timingMode, startedAtEpochMs],
+    [bank, moduleNumber, build, practiceStage, navigate, timingMode, startedAtEpochMs],
   );
 
   const finalizeRunRef = useRef(finalizeRun);
@@ -574,8 +583,8 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
 
   const handleConfirmExit = useCallback(() => {
     setExitDialogOpen(false);
-    navigate("/app");
-  }, [navigate]);
+    navigate(practiceStage !== null ? "/test" : "/app");
+  }, [navigate, practiceStage]);
 
   const handleBack = useCallback(() => {
     if (isLocked) return;
@@ -902,21 +911,27 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
     (currentQuestion.section === "math" && hasAssets);
 
   const exitDialogBody =
-    timingMode === "timed"
+    practiceStage !== null
+      ? timingMode === "timed"
+        ? "The module's timer keeps running while you're away. You can come back to it from your practice test."
+        : "You can come back to this module from your practice test."
+      : timingMode === "timed"
       ? "Timed tests cannot be paused. Exiting now will mark this test as incomplete and return you to the homepage."
       : "Leaving now will return you to the homepage.";
 
   const submitDialogTitle =
     runType === "intro" ? "Finish the intro tour?" : "Submit this module?";
 
+  const afterSubmit =
+    practiceStage !== null
+      ? "Once you submit, your answers are locked and the test moves on."
+      : "Once you submit, your answers are locked and you will see your practice summary.";
   const submitDialogBody =
     runType === "intro"
       ? "The intro tour is unscored. You can still review the 4 answers on the next screen."
       : unansweredCount === 0
-        ? "Once you submit, your answers are locked and you will see your practice summary."
-        : `You have ${unansweredCount} unanswered ${
-            unansweredCount === 1 ? "question" : "questions"
-          }. Once you submit, your answers are locked and you will see your practice summary.`;
+        ? afterSubmit
+        : `You have ${unansweredCount} unanswered ${unansweredCount === 1 ? "question" : "questions"}. ${afterSubmit}`;
 
   const submitDialogCancelLabel =
     runType === "intro" ? "Keep Exploring" : "Keep Reviewing";
@@ -1130,7 +1145,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
         title="Exit this practice test?"
         body={exitDialogBody}
         cancelLabel="Stay in Test"
-        confirmLabel="Exit to Home"
+        confirmLabel={practiceStage !== null ? "Exit to Practice Test" : "Exit to Home"}
         confirmVariant="destructive"
         onCancel={handleCancelExit}
         onConfirm={handleConfirmExit}

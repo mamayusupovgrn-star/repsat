@@ -1,0 +1,217 @@
+import type { QuestionBank, SectionType } from "../data/schemas/question-schema";
+import { MISTAKES_STORAGE_KEY, PRACTICE_TESTS_STORAGE_KEY, type TimingMode } from "../storage/storage-schema";
+import { loadRunHistory } from "../storage/storage-service";
+import {
+  MODULE_SPEC,
+  type ModuleStage,
+  type Route,
+  type SectionEstimate,
+  estimateSection,
+  pickModule,
+  poolQuestion,
+  routeFor,
+} from "./assemble";
+
+export type ModuleKey = `${SectionType}-${ModuleStage}`;
+
+export interface PracticeTestModule {
+  questionIds: string[];
+  /** Set on Module 2: which version Module 1 earned */
+  route?: Route;
+  /** Set once the module is submitted */
+  answers?: Record<string, string | null>;
+  /** The saved run, for its answer review */
+  runId?: string;
+}
+
+export interface PracticeTest {
+  id: string;
+  sections: SectionType[];
+  timingMode: TimingMode;
+  startedAtEpochMs: number;
+  modules: Partial<Record<ModuleKey, PracticeTestModule>>;
+  /** When the break between sections began; the break screen counts down from here */
+  breakStartedAtEpochMs?: number;
+  completedAtEpochMs?: number;
+}
+
+const MAX_SAVED_TESTS = 20;
+
+export const SECTION_NAMES: Record<SectionType, string> = { rw: "Reading and Writing", math: "Math" };
+
+/** Run ids for the two modules: /run/<section>?build=pt-1 */
+export const moduleBuild = (stage: ModuleStage) => `pt-${stage}`;
+
+export function loadPracticeTests(): PracticeTest[] {
+  try {
+    const raw: unknown = JSON.parse(localStorage.getItem(PRACTICE_TESTS_STORAGE_KEY) ?? "[]");
+    return Array.isArray(raw)
+      ? raw.filter(
+          (t): t is PracticeTest =>
+            typeof t === "object" && t !== null && typeof t.id === "string" && Array.isArray(t.sections) && typeof t.modules === "object",
+        )
+      : [];
+  } catch {
+    return [];
+  }
+}
+
+function saveTests(tests: PracticeTest[]): void {
+  try {
+    localStorage.setItem(PRACTICE_TESTS_STORAGE_KEY, JSON.stringify(tests.slice(0, MAX_SAVED_TESTS)));
+  } catch {
+    // Storage full or blocked: the test still runs, it just won't survive a reload
+  }
+}
+
+/** The unfinished test, if any; only one runs at a time */
+export function currentPracticeTest(): PracticeTest | null {
+  return loadPracticeTests().find((t) => t.completedAtEpochMs === undefined) ?? null;
+}
+
+function saveCurrent(test: PracticeTest): void {
+  saveTests([test, ...loadPracticeTests().filter((t) => t.id !== test.id)]);
+}
+
+/** Every question this student has met in a test, a practice test, or their mistakes list */
+function seenQuestionIds(): Set<string> {
+  // Read directly: importing the mistakes module would loop back to the question index through its stats
+  const seen = new Set<string>();
+  try {
+    const mistakes: unknown = JSON.parse(localStorage.getItem(MISTAKES_STORAGE_KEY) ?? "{}");
+    if (mistakes && typeof mistakes === "object") Object.keys(mistakes).forEach((id) => seen.add(id));
+  } catch {
+    // A broken mistakes list just means nothing is skipped for it
+  }
+  for (const run of loadRunHistory().runs) Object.keys(run.submittedAnswers).forEach((id) => seen.add(id));
+  for (const test of loadPracticeTests()) {
+    Object.values(test.modules).forEach((m) => m?.questionIds.forEach((id) => seen.add(id)));
+  }
+  return seen;
+}
+
+/** The modules in the order they're taken */
+export function moduleOrder(test: Pick<PracticeTest, "sections">): ModuleKey[] {
+  return test.sections.flatMap((s) => [`${s}-1`, `${s}-2`] as ModuleKey[]);
+}
+
+export type NextStep =
+  | { kind: "module"; section: SectionType; stage: ModuleStage }
+  | { kind: "break"; endsAtEpochMs: number; section: SectionType }
+  | { kind: "done" };
+
+export function nextStep(test: PracticeTest, now: number): NextStep {
+  const key = moduleOrder(test).find((k) => !test.modules[k]?.answers);
+  if (!key) return { kind: "done" };
+  const [section, stageText] = key.split("-") as [SectionType, string];
+  const stage = Number(stageText) as ModuleStage;
+  const breakEnds = (test.breakStartedAtEpochMs ?? 0) + 10 * 60_000;
+  if (stage === 1 && test.breakStartedAtEpochMs !== undefined && section !== test.sections[0] && now < breakEnds) {
+    return { kind: "break", endsAtEpochMs: breakEnds, section };
+  }
+  return { kind: "module", section, stage };
+}
+
+/** Starts a new test, replacing any unfinished one */
+export function startPracticeTest(sections: SectionType[], timingMode: TimingMode, now = Date.now()): PracticeTest {
+  const seen = seenQuestionIds();
+  const test: PracticeTest = {
+    id: `pt-${now}-${Math.random().toString(36).slice(2, 8)}`,
+    sections,
+    timingMode,
+    startedAtEpochMs: now,
+    modules: { [`${sections[0]}-1`]: { questionIds: pickModule(sections[0], "first", seen) } },
+  };
+  saveTests([test, ...loadPracticeTests().filter((t) => t.completedAtEpochMs !== undefined)]);
+  return test;
+}
+
+/** Saves a submitted module and prepares what comes next: Module 2 by route, the next section, or the end */
+export function recordPracticeModule(
+  section: SectionType,
+  stage: ModuleStage,
+  answers: Record<string, string | null>,
+  now = Date.now(),
+  runId?: string,
+): PracticeTest | null {
+  const test = currentPracticeTest();
+  const module = test?.modules[`${section}-${stage}`];
+  if (!test || !module || module.answers) return test;
+  module.answers = answers;
+  if (runId) module.runId = runId;
+
+  const seen = seenQuestionIds();
+  if (stage === 1) {
+    const route = routeFor(module.questionIds, answers);
+    test.modules[`${section}-2`] = {
+      route,
+      questionIds: pickModule(section, route, seen, new Set(module.questionIds)),
+    };
+  } else {
+    const next = test.sections[test.sections.indexOf(section) + 1];
+    if (next) {
+      test.modules[`${next}-1`] = { questionIds: pickModule(next, "first", seen) };
+      test.breakStartedAtEpochMs = now;
+    } else {
+      test.completedAtEpochMs = now;
+    }
+  }
+  saveCurrent(test);
+  return test;
+}
+
+/** Ends the break early */
+export function skipPracticeBreak(now = Date.now()): void {
+  const test = currentPracticeTest();
+  if (!test) return;
+  test.breakStartedAtEpochMs = now - 10 * 60_000;
+  saveCurrent(test);
+}
+
+export function discardPracticeTest(): void {
+  saveTests(loadPracticeTests().filter((t) => t.completedAtEpochMs !== undefined));
+}
+
+const bankCache = new Map<string, QuestionBank>();
+
+/** The current test's module as a question bank for the run page, or null if the test has no such module */
+export function practiceTestBank(section: SectionType, build: string): QuestionBank | null {
+  const stage = build === "pt-1" ? 1 : build === "pt-2" ? 2 : null;
+  const test = currentPracticeTest();
+  const module = stage && test?.modules[`${section}-${stage}`];
+  if (!stage || !test || !module) return null;
+  const key = `${test.id}:${section}-${stage}`;
+  const cached = bankCache.get(key);
+  if (cached) return cached;
+  const bank: QuestionBank = {
+    bankId: section,
+    version: "practice-test-1",
+    title: `Practice test · ${SECTION_NAMES[section]} · Module ${stage}`,
+    defaultDurationSeconds: MODULE_SPEC[section].seconds,
+    questions: module.questionIds.map((id) => poolQuestion(id)).filter((q) => q !== undefined),
+  };
+  bankCache.set(key, bank);
+  return bank;
+}
+
+export interface PracticeTestResult {
+  sections: Array<SectionEstimate & { section: SectionType }>;
+  /** Only when both sections were taken */
+  total: { low: number; high: number } | null;
+}
+
+/** Score ranges for a finished test; both modules of a section count together */
+export function practiceTestResult(test: PracticeTest): PracticeTestResult {
+  const sections = test.sections.map((section) => {
+    const first = test.modules[`${section}-1`];
+    const second = test.modules[`${section}-2`];
+    const ids = [...(first?.questionIds ?? []), ...(second?.questionIds ?? [])];
+    return { section, ...estimateSection(ids, { ...first?.answers, ...second?.answers }, second?.route ?? "easier") };
+  });
+  // The section ranges added up, so the total always matches what's shown beside it
+  const total =
+    sections.length === 2
+      ? { low: sections[0].low + sections[1].low, high: sections[0].high + sections[1].high }
+      : null;
+  return { sections, total };
+}

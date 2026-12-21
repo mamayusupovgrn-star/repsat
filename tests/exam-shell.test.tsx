@@ -106,7 +106,7 @@ describe("Stage 3 Exam Shell", () => {
       "Time expired — your module was submitted automatically.",
     );
     expect(
-      screen.getByRole("heading", { level: 2, name: "PRACTICE RUN COMPLETE" }),
+      screen.getByRole("heading", { level: 2, name: "PRACTICE TEST COMPLETE" }),
     ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Directions" })).toBeDisabled();
     expect(screen.queryByRole("button", { name: "Back" })).toBeNull();

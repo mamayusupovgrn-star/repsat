@@ -6,6 +6,7 @@ import type {
   SectionType,
 } from "../schemas/question-schema";
 import { POOL_TOPICS } from "../pool";
+import { practiceTestBank } from "../../practice-test/store";
 import miniRunRaw from "./mini-run.json";
 import rwModule1Raw from "./rw-module-1.json";
 import rwModule2Raw from "./rw-module-2.json";
@@ -102,6 +103,8 @@ export function getQuestionBank(
   build?: string | null,
 ): QuestionBank {
   if (runType === "intro") return INTRO_BANK;
+  const practice = build?.startsWith("pt-") ? practiceTestBank(runType, build) : null;
+  if (practice) return practice;
   const built = build ? builtBank(runType, build) : null;
   if (built) return built;
   const resolved = resolveModuleNumber(moduleNumber);

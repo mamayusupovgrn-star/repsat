@@ -10,6 +10,7 @@ export const THEME_STORAGE_KEY = "repsat:v1:theme";
 export const ACTIVITY_STORAGE_KEY = "repsat:v1:activity";
 export const MISTAKES_STORAGE_KEY = "repsat:v1:mistakes";
 export const DAILY_STORAGE_KEY = "repsat:v1:daily";
+export const PRACTICE_TESTS_STORAGE_KEY = "repsat:v1:practice-tests";
 
 export type TimingMode = "timed" | "untimed";
 
@@ -36,7 +37,7 @@ export interface ActiveRunState {
   runType: RunType;
   /** Practice set number (1–3) for R&W and Math; defaults to 1 when omitted */
   moduleNumber?: ModuleNumber;
-  /** A test built from the topic pool, e.g. "hard-short-3"; omitted for the fixed sets */
+  /** A test built from the topic pool, e.g. "hard-short-3", or a practice test module, "pt-1" / "pt-2"; omitted for the fixed sets */
   build?: string;
   timingMode: TimingMode;
   startedAtEpochMs: number;

@@ -238,7 +238,7 @@ export function ModuleSummaryScreen({
             id="summary-eyebrow-heading"
             className="text-[14px] font-bold text-[var(--signal)]"
           >
-            PRACTICE RUN COMPLETE
+            PRACTICE TEST COMPLETE
           </h2>
 
           <span className="inline-flex items-center rounded-[10px] x-label px-3 py-1 text-[13px] font-medium">
