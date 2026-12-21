@@ -52,7 +52,7 @@ export function WorkspaceFragment() {
           <span className="h-frame-tool h-frame-hide-sm">Hide</span>
           <span className="h-frame-tool">
             <X size={14} strokeWidth={2.5} />
-            Exit Run
+            Exit Test
           </span>
         </div>
       </div>

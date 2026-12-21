@@ -122,7 +122,7 @@ describe("Test-day countdown and since-last-run", () => {
     });
 
     expect(screen.getByText(/day to go/)).toBeInTheDocument();
-    expect(screen.getByText(/0 of 3 runs/)).toBeInTheDocument();
+    expect(screen.getByText(/0 of 3 tests/)).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /1 day to your SAT/ })).toHaveAttribute("aria-expanded", "true");
     expect(window.localStorage.getItem(TEST_DATE_STORAGE_KEY)).toBe(iso);
 

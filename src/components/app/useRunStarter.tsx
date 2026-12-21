@@ -96,23 +96,23 @@ export function useRunStarter(): RunStarter {
     <>
       <ConfirmDialog
         isOpen={discardDialogOpen}
-        title="Discard unfinished run?"
-        body="This will permanently erase your saved progress for this run."
-        cancelLabel="Keep Run"
-        confirmLabel="Discard Run"
+        title="Discard unfinished test?"
+        body="This will permanently erase your saved progress for this test."
+        cancelLabel="Keep Test"
+        confirmLabel="Discard Test"
         confirmVariant="destructive"
         onCancel={() => setDiscardDialogOpen(false)}
         onConfirm={handleConfirmDiscard}
       />
       <ConfirmDialog
         isOpen={pendingTargetUrl !== null && activeRun !== null}
-        title="Replace unfinished run?"
+        title="Replace unfinished test?"
         body={
           activeRun
-            ? `Starting a new run will discard your unfinished ${getActiveModuleName(activeRun)} progress.`
+            ? `Starting a new test will discard your unfinished ${getActiveModuleName(activeRun)} progress.`
             : ""
         }
-        cancelLabel="Resume existing run"
+        cancelLabel="Resume existing test"
         confirmLabel="Discard and start new"
         confirmVariant="destructive"
         onCancel={handleConflictKeepExisting}

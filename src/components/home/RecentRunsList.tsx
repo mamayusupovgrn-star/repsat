@@ -67,7 +67,7 @@ function TrendCard({ trend, lostMost }: { trend: ModuleTrend; lostMost?: string 
         className="rs-trend-line"
         viewBox={`0 0 ${width} ${height}`}
         role="img"
-        aria-label={`Correct answers in your last ${values.length} ${trend.label} runs: ${values.join(", ")} out of ${totalQuestions}`}
+        aria-label={`Correct answers in your last ${values.length} ${trend.label} tests: ${values.join(", ")} out of ${totalQuestions}`}
       >
         <polygon points={`${pad},${height} ${line} ${width - pad},${height}`} />
         <polyline points={line} />
@@ -92,7 +92,7 @@ export function RecentRunsList({ runs, onRequestClear }: RecentRunsListProps) {
     return (
       <section aria-labelledby="recent-runs-heading" className="rs-recent">
         <div className="rs-section-head" data-reveal>
-          <h2 id="recent-runs-heading" className="rs-h2">Recent Runs</h2>
+          <h2 id="recent-runs-heading" className="rs-h2">Recent Tests</h2>
         </div>
         <div className="rs-empty" data-reveal>
           <svg className="rs-empty-line" viewBox="0 0 220 64" aria-hidden="true">
@@ -112,7 +112,7 @@ export function RecentRunsList({ runs, onRequestClear }: RecentRunsListProps) {
   return (
     <section aria-labelledby="recent-runs-heading" className="rs-recent">
       <div className="rs-section-head" data-reveal>
-        <h2 id="recent-runs-heading" className="rs-h2">Recent Runs</h2>
+        <h2 id="recent-runs-heading" className="rs-h2">Recent Tests</h2>
         <div className="rs-section-tools">
           <p className="rs-section-note">Saved only in this browser on this device.</p>
           <button type="button" onClick={onRequestClear} className="rs-link rs-link-danger">

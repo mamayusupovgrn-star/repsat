@@ -20,7 +20,7 @@ export function StatsRow({ stats }: { stats: PracticeStats }) {
   if (stats.runs === 0) {
     return (
       <section className="a-card a-rise" aria-label="Practice totals">
-        <p className="a-empty">No runs yet. Finish a Reading &amp; Writing or Math module to fill these in.</p>
+        <p className="a-empty">No tests yet. Finish a Reading &amp; Writing or Math module to fill these in.</p>
       </section>
     );
   }
@@ -28,7 +28,7 @@ export function StatsRow({ stats }: { stats: PracticeStats }) {
   return (
     <section className="a-stats" aria-label="Practice totals">
       <div className="a-card a-stat a-rise" style={{ "--i": 0 } as React.CSSProperties}>
-        <p className="a-stat-label">Runs completed</p>
+        <p className="a-stat-label">Tests finished</p>
         <p className="a-big a-num">{stats.runs}</p>
       </div>
       <div className="a-card a-stat a-rise" style={{ "--i": 1 } as React.CSSProperties}>

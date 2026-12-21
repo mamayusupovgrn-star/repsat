@@ -106,7 +106,7 @@ export function ExamHeader({
             />
           </div>
 
-          {/* Right: Math Tools + Exit Run */}
+          {/* Right: Math Tools + Exit Test */}
           <div className="flex flex-wrap items-center justify-end gap-2 md:justify-self-end">
             {showMathTools && (
               <>
@@ -146,7 +146,7 @@ export function ExamHeader({
               className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-none x-chip px-3.5 py-2 text-[14px] font-medium md:min-h-[40px]"
             >
               <LogOut size={18} strokeWidth={2} aria-hidden="true" />
-              <span className="max-md:sr-only">Exit Run</span>
+              <span className="max-md:sr-only">Exit Test</span>
             </button>
           </div>
         </div>

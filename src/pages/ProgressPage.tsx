@@ -24,7 +24,7 @@ export function ProgressPage() {
       <div className="a-page-head">
         <div>
           <h1 className="a-h1">Progress</h1>
-          <p className="a-lede">Built from the runs saved in this browser.</p>
+          <p className="a-lede">Built from the tests saved in this browser.</p>
         </div>
       </div>
 
@@ -38,7 +38,7 @@ export function ProgressPage() {
 
       <ConfirmDialog
         isOpen={clearDialogOpen}
-        title="Clear all recent runs?"
+        title="Clear all recent tests?"
         body="This will permanently remove your saved practice history from this browser."
         cancelLabel="Cancel"
         confirmLabel="Clear History"

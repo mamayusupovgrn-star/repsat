@@ -110,7 +110,7 @@ export async function shareResultCard(data: ResultCardData): Promise<boolean> {
   const file = new File([blob], "repset-result.png", { type: "image/png" });
   if (navigator.canShare?.({ files: [file] })) {
     try {
-      await navigator.share({ files: [file], title: "My Repset practice run" });
+      await navigator.share({ files: [file], title: "My Repset practice test" });
     } catch {
       // Closing the share sheet rejects with AbortError: nothing to do.
     }

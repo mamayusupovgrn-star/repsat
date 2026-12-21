@@ -125,11 +125,11 @@ export function ModulePicker({ onStartModule, runs = [] }: ModulePickerProps = {
 
       <div className="pr-intro">
         <div>
-          <h3 className="pr-intro-title">Intro Mini-Run</h3>
+          <h3 className="pr-intro-title">Intro Tour</h3>
           <p className="pr-intro-meta">New to the format? 4 questions · always untimed · about 3–5 min</p>
         </div>
         <Link to={introHref} onClick={(e) => handleLinkClick(e, introHref)} className="pr-ghost">
-          <span>Start Intro Run</span>
+          <span>Start the intro tour</span>
           <ArrowRight size={16} strokeWidth={2.25} aria-hidden="true" />
         </Link>
       </div>

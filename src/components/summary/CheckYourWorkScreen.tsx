@@ -58,7 +58,7 @@ export function CheckYourWorkScreen({
     };
   });
 
-  const submitLabel = runType === "intro" ? "Finish Intro Run" : "Submit Module";
+  const submitLabel = runType === "intro" ? "Finish Intro Tour" : "Submit Module";
 
   return (
     <section

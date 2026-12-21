@@ -158,8 +158,8 @@ describe("Stage 8 Completion, Summary & QuestionReviewModal", () => {
     ).toBeNull();
     expect(document.activeElement).toBe(reviewQ2Btn);
 
-    // 5. Clicking "One More Run →" resets cleanly to Question 1 with cleared answers
-    fireEvent.click(screen.getByRole("button", { name: /One More Run/i }));
+    // 5. Clicking "Go again →" resets cleanly to Question 1 with cleared answers
+    fireEvent.click(screen.getByRole("button", { name: /Go again/i }));
     expect(
       screen.getByRole("button", { name: "Question 1 of 27" }),
     ).toBeInTheDocument();
@@ -186,17 +186,17 @@ describe("Stage 8 Completion, Summary & QuestionReviewModal", () => {
     });
 
     fireEvent.click(screen.getByRole("button", { name: "Check Your Work" }));
-    fireEvent.click(screen.getByRole("button", { name: "Finish Intro Run" }));
+    fireEvent.click(screen.getByRole("button", { name: "Finish Intro Tour" }));
     fireEvent.click(
       within(
-        screen.getByRole("dialog", { name: "Finish the Intro Mini-Run?" }),
-      ).getByRole("button", { name: "Finish Intro Run" }),
+        screen.getByRole("dialog", { name: "Finish the intro tour?" }),
+      ).getByRole("button", { name: "Finish Intro Tour" }),
     );
 
     expect(
       screen.getByRole("heading", {
         level: 2,
-        name: "You're ready for your next run.",
+        name: "You're ready for a full module.",
       }),
     ).toBeInTheDocument();
     expect(screen.queryByText(/%/)).toBeNull();

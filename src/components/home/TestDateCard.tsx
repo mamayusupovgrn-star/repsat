@@ -139,11 +139,11 @@ export function TestDateCard({ runs }: TestDateCardProps) {
                     <p className="rs-label">This week</p>
                     <p className="rs-stat">
                       <WeekDots done={plan.runsThisWeek} />
-                      {Math.min(plan.runsThisWeek, WEEKLY_RUN_GOAL)} of {WEEKLY_RUN_GOAL} runs
+                      {Math.min(plan.runsThisWeek, WEEKLY_RUN_GOAL)} of {WEEKLY_RUN_GOAL} tests
                     </p>
                     <p className="rs-panel-note">
                       At {WEEKLY_RUN_GOAL} full modules a week, about {plan.runsAhead} more{" "}
-                      {plan.runsAhead === 1 ? "run fits" : "runs fit"} before test day.
+                      {plan.runsAhead === 1 ? "test fits" : "tests fit"} before test day.
                     </p>
                   </div>
 

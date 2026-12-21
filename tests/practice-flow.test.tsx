@@ -94,7 +94,7 @@ describe("Practice by topic", () => {
 
   it("sends an unknown topic back to Practice", () => {
     renderAt("/practice/topic/not-a-topic");
-    expect(screen.getByRole("heading", { level: 1, name: "Pick your next run" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Pick what to practise" })).toBeInTheDocument();
   });
 });
 

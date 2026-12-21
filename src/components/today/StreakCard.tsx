@@ -43,7 +43,7 @@ export function StreakCard({ log, today, current, longest }: { log: ActivityLog;
       <p className="a-sub">
         {current > 0 && !week.find((cell) => cell.isToday)?.active
           ? "Answer one question today to keep it going."
-          : "Any practice counts: a run, a review or the daily question."}
+          : "Any practice counts: a set, a test, a review or the daily question."}
       </p>
     </section>
   );

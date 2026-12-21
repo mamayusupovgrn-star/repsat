@@ -903,15 +903,15 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
 
   const exitDialogBody =
     timingMode === "timed"
-      ? "Timed runs cannot be paused. Exiting now will mark this run as incomplete and return you to the homepage."
+      ? "Timed tests cannot be paused. Exiting now will mark this test as incomplete and return you to the homepage."
       : "Leaving now will return you to the homepage.";
 
   const submitDialogTitle =
-    runType === "intro" ? "Finish the Intro Mini-Run?" : "Submit this module?";
+    runType === "intro" ? "Finish the intro tour?" : "Submit this module?";
 
   const submitDialogBody =
     runType === "intro"
-      ? "This introductory run is unscored. You can still review the 4 answers on the next screen."
+      ? "The intro tour is unscored. You can still review the 4 answers on the next screen."
       : unansweredCount === 0
         ? "Once you submit, your answers are locked and you will see your practice summary."
         : `You have ${unansweredCount} unanswered ${
@@ -921,7 +921,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
   const submitDialogCancelLabel =
     runType === "intro" ? "Keep Exploring" : "Keep Reviewing";
   const submitDialogConfirmLabel =
-    runType === "intro" ? "Finish Intro Run" : "Submit Module";
+    runType === "intro" ? "Finish Intro Tour" : "Submit Module";
 
   const questionPaneElement = (
     <QuestionPane
@@ -1127,9 +1127,9 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
 
       <ConfirmDialog
         isOpen={exitDialogOpen}
-        title="Exit this practice run?"
+        title="Exit this practice test?"
         body={exitDialogBody}
-        cancelLabel="Stay in Run"
+        cancelLabel="Stay in Test"
         confirmLabel="Exit to Home"
         confirmVariant="destructive"
         onCancel={handleCancelExit}

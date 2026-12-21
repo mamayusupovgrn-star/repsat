@@ -22,13 +22,13 @@ describe("Public Pages & Routing", () => {
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     renderRoute("/practice");
 
-    expect(screen.getByRole("heading", { level: 1, name: "Pick your next run" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Pick what to practise" })).toBeInTheDocument();
     for (const name of ["Build a test", "Full modules", "By topic"]) {
       expect(screen.getByRole("heading", { level: 2, name })).toBeInTheDocument();
     }
     const jump = screen.getByRole("navigation", { name: "Practice sections" });
     expect(within(jump).getByRole("link", { name: /^Full modules/ })).toHaveAttribute("href", "#modules");
-    expect(screen.getByRole("heading", { level: 3, name: "Intro Mini-Run" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 3, name: "Intro Tour" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 3, name: "Reading & Writing Set 1" })).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 3, name: "Math Set 3" })).toBeInTheDocument();
 
@@ -54,7 +54,7 @@ describe("Public Pages & Routing", () => {
     const modules = screen.getByRole("region", { name: "Full modules" });
     expect(within(modules).getAllByText("27 questions · 32 min")).toHaveLength(3);
     expect(within(modules).getAllByText("22 questions · 35 min")).toHaveLength(3);
-    expect(screen.getByRole("link", { name: "Start Intro Run" })).toHaveAttribute("href", "/run/intro");
+    expect(screen.getByRole("link", { name: "Start the intro tour" })).toHaveAttribute("href", "/run/intro");
     expect(screen.getByRole("link", { name: "Start R&W Set 1" })).toHaveAttribute("href", "/run/rw?mode=timed");
     expect(screen.getByRole("link", { name: "Start Math Set 1" })).toHaveAttribute("href", "/run/math?mode=timed");
 
@@ -63,7 +63,7 @@ describe("Public Pages & Routing", () => {
     expect(timedRadio).toHaveAttribute("aria-checked", "false");
     expect(untimedRadio).toHaveAttribute("aria-checked", "true");
     expect(within(modules).getAllByText("27 questions · untimed")).toHaveLength(3);
-    expect(screen.getByRole("link", { name: "Start Intro Run" })).toHaveAttribute("href", "/run/intro");
+    expect(screen.getByRole("link", { name: "Start the intro tour" })).toHaveAttribute("href", "/run/intro");
     expect(screen.getByRole("link", { name: "Start R&W Set 1" })).toHaveAttribute("href", "/run/rw?mode=untimed");
     expect(screen.getByRole("link", { name: "Start Math Set 1" })).toHaveAttribute("href", "/run/math?mode=untimed");
   });
@@ -166,11 +166,11 @@ describe("Public Pages & Routing", () => {
     renderRoute("/review/sample-run-1");
 
     expect(
-      screen.getByRole("heading", { level: 1, name: "Saved run not found" }),
+      screen.getByRole("heading", { level: 1, name: "Saved test not found" }),
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        "This practice run is no longer stored in this browser. Practice history is saved locally on this device only.",
+        "This practice test is no longer stored in this browser. Practice history is saved locally on this device only.",
       ),
     ).toBeInTheDocument();
     expect(

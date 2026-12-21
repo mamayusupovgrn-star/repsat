@@ -121,7 +121,7 @@ export function TodayPage() {
           <section className="a-card a-rise" aria-labelledby="last-run" style={{ "--i": 4 } as React.CSSProperties}>
             <div className="a-card-head">
               <h2 id="last-run" className="a-h2">
-                Last run
+                Last test
               </h2>
               {lastRun && (
                 <span className="a-sub">
@@ -144,7 +144,7 @@ export function TodayPage() {
               </>
             ) : (
               <>
-                <p className="a-empty">No runs yet. A full module takes about 35 minutes.</p>
+                <p className="a-empty">No tests yet. A full module takes about 35 minutes.</p>
                 <Link to="/practice" className="a-link">
                   Choose a module <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
                 </Link>

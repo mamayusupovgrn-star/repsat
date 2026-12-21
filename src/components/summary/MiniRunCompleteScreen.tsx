@@ -75,11 +75,11 @@ export function MiniRunCompleteScreen({
           id="mini-run-complete-heading"
           className="x-title"
         >
-          You&apos;re ready for your next run.
+          You&apos;re ready for a full module.
         </h2>
 
         <p className="mt-2 text-[15px] font-normal leading-[1.6] text-[var(--ink-soft)]">
-          This introductory run is unscored. Here are the testing tools you
+          The intro tour is unscored. Here are the testing tools you
           tried during your walkthrough:
         </p>
 

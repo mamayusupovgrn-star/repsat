@@ -149,23 +149,23 @@ describe("Stage 7 Check Your Work & Submission Flow", () => {
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
     fireEvent.click(screen.getByRole("button", { name: "Check Your Work" }));
 
-    fireEvent.click(screen.getByRole("button", { name: "Finish Intro Run" }));
+    fireEvent.click(screen.getByRole("button", { name: "Finish Intro Tour" }));
 
     const dialog = screen.getByRole("dialog", {
-      name: "Finish the Intro Mini-Run?",
+      name: "Finish the intro tour?",
     });
     expect(dialog).toHaveTextContent(
-      "This introductory run is unscored. You can still review the 4 answers on the next screen.",
+      "The intro tour is unscored. You can still review the 4 answers on the next screen.",
     );
 
     fireEvent.click(
-      within(dialog).getByRole("button", { name: "Finish Intro Run" }),
+      within(dialog).getByRole("button", { name: "Finish Intro Tour" }),
     );
 
     expect(
       screen.getByRole("heading", {
         level: 2,
-        name: "You're ready for your next run.",
+        name: "You're ready for a full module.",
       }),
     ).toBeInTheDocument();
     expect(screen.queryByText(/%/)).toBeNull();

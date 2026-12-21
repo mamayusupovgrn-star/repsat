@@ -19,10 +19,10 @@ const directionsCopy = (
   seconds: number | null,
 ): Record<"intro" | "rw" | "math", { heading: string; paragraphs: string[] }> => ({
   intro: {
-    heading: "Intro Mini-Run Directions",
+    heading: "Intro Tour Directions",
     paragraphs: [
       "This 4-question untimed orientation lets you practice the digital testing interface at your own pace. It includes 2 Reading & Writing multiple-choice items, 1 Math multiple-choice item, and 1 Math student-produced response (grid-in) item.",
-      "Explore the navigation bar, directions toggle, passage highlighting, Cross-Out Mode, and Math toolbar as you go. Your responses in the Intro Mini-Run are unscored.",
+      "Explore the navigation bar, directions toggle, passage highlighting, Cross-Out Mode, and Math toolbar as you go. Your responses in the intro tour are unscored.",
     ],
   },
   rw: {

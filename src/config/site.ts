@@ -1,8 +1,8 @@
 export const SITE_NAME = "Repset" as const;
 
-export const PRIMARY_SLOGAN = "One More Run." as const;
+export const PRIMARY_SLOGAN = "One more rep." as const;
 
-export const SECONDARY_PHRASE = "Run It Back." as const;
+export const SECONDARY_PHRASE = "Do it again." as const;
 
 export const FEEDBACK_FORM_URL =
   "https://docs.google.com/forms/d/e/1FAIpQLScXKEEJ2dpgXgK80TO40_UqXYEN6jlVDAQGhaDqu6DvUiMkmw/viewform" as const;

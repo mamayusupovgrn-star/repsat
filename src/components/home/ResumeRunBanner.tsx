@@ -71,7 +71,7 @@ export function ResumeRunBanner({
             id="resume-run-heading"
             className="h-resume-title"
           >
-            You have an unfinished practice run.
+            You have an unfinished practice test.
           </h2>
 
           <p className="h-resume-meta">

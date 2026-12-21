@@ -21,8 +21,8 @@ export function PracticePage() {
       {resumeBanner}
       <div className="a-page pr">
         <header className="pr-head">
-          <h1 className="a-h1">Pick your next run</h1>
-          <p className="a-lede">Build a test at one difficulty, run a full module, or drill a single topic.</p>
+          <h1 className="a-h1">Pick what to practise</h1>
+          <p className="a-lede">Build a test at one difficulty, take a full module, or drill a single topic.</p>
         </header>
 
         <nav aria-label="Practice sections" className="pr-jump">

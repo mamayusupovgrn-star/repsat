@@ -78,7 +78,7 @@ export function AboutPage() {
                 style={{ "--i": 1 } as React.CSSProperties}
               >
                 <Link to="/run/intro" className="h-btn ui-btn-primary">
-                  <span>Start Intro Run — 4 Questions</span>
+                  <span>Start the Intro Tour — 4 Questions</span>
                   <ArrowRight size={20} strokeWidth={2} aria-hidden="true" />
                 </Link>
                 <a
@@ -123,16 +123,16 @@ export function AboutPage() {
       <DocSection id="how-to-start-heading" heading="How to Start">
         <ol>
           <li>
-            Take the 4-question untimed Intro Mini-Run to get used to
+            Take the 4-question untimed intro tour to get used to
             split-screen passages, highlighting, Cross-Out Mode, the scientific
             calculator and Grid-In entry.
           </li>
           <li>
-            Run a timed or untimed module-length practice session: Reading
+            Take a timed or untimed module-length practice session: Reading
             &amp; Writing (27 questions, 32:00) or Math (22 questions, 35:00).
           </li>
           <li>
-            Review your answers and short explanations on the end-of-run
+            Review your answers and short explanations on the end-of-test
             summary, then &ldquo;{SECONDARY_PHRASE}&rdquo; until every tool
             feels automatic.
           </li>
@@ -146,7 +146,7 @@ export function AboutPage() {
             subscriptions.
           </li>
           <li>
-            Module-length practice runs: a 4-question untimed Intro Mini-Run,
+            Module-length practice tests: a 4-question untimed intro tour,
             one original 27-question Reading &amp; Writing module, and one
             original 22-question Math module (Timed or Untimed).
           </li>

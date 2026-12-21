@@ -29,7 +29,7 @@ describe("Stage 3 Exam Shell", () => {
     renderRoute("/run/intro?mode=timed");
 
     expect(
-      screen.getByRole("heading", { level: 1, name: "Intro Mini-Run" }),
+      screen.getByRole("heading", { level: 1, name: "Intro Tour" }),
     ).toBeInTheDocument();
     expect(screen.getByText("Question 1 of 4 · Untimed")).toBeInTheDocument();
     expect(screen.getByText("Information and Ideas")).toBeInTheDocument();
@@ -188,23 +188,23 @@ describe("Stage 3 Exam Shell", () => {
   it("handles Exit Run ConfirmDialog with Stay in Run, Escape focus restoration, and Exit to Home", () => {
     renderRoute("/run/rw?mode=timed");
 
-    const exitBtn = screen.getByRole("button", { name: "Exit Run" });
+    const exitBtn = screen.getByRole("button", { name: "Exit Test" });
     exitBtn.focus();
     fireEvent.click(exitBtn);
 
     const dialog = screen.getByRole("dialog");
     expect(dialog).toHaveAttribute("aria-modal", "true");
     expect(
-      screen.getByRole("heading", { level: 2, name: "Exit this practice run?" }),
+      screen.getByRole("heading", { level: 2, name: "Exit this practice test?" }),
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        "Timed runs cannot be paused. Exiting now will mark this run as incomplete and return you to the homepage.",
+        "Timed tests cannot be paused. Exiting now will mark this test as incomplete and return you to the homepage.",
       ),
     ).toBeInTheDocument();
 
     // Initial focus moves to Cancel button ("Stay in Run")
-    const stayBtn = screen.getByRole("button", { name: "Stay in Run" });
+    const stayBtn = screen.getByRole("button", { name: "Stay in Test" });
     expect(document.activeElement).toBe(stayBtn);
 
     // Stay in Run closes dialog, keeps run active, and restores focus to trigger

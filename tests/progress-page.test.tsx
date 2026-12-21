@@ -20,7 +20,7 @@ describe("Progress page", () => {
   it("shows empty states and no NaN with no history", () => {
     const { container } = renderProgress();
     expect(screen.getByRole("heading", { level: 1, name: "Progress" })).toBeInTheDocument();
-    expect(screen.getByText(/No runs yet/)).toBeInTheDocument();
+    expect(screen.getByText(/No tests yet/)).toBeInTheDocument();
     expect(screen.getByText("Finish a module to see your accuracy by topic")).toBeInTheDocument();
     expect(container.textContent).not.toMatch(/NaN/);
   });

@@ -21,7 +21,7 @@ function formatCompletionDateTime(epochMs: number): string {
 }
 
 export function SavedRunReviewPage() {
-  usePageMeta("Run review");
+  usePageMeta("Test review");
   const { runId } = useParams();
   const navigate = useNavigate();
   const record = runId ? getCompletedRunById(runId) : null;
@@ -38,11 +38,11 @@ export function SavedRunReviewPage() {
             />
 
             <h1 className="x-title mt-3">
-              Saved run not found
+              Saved test not found
             </h1>
 
             <p className="mt-2.5 text-[15px] font-normal leading-[1.6] text-[var(--ink-soft)]">
-              This practice run is no longer stored in this browser. Practice
+              This practice test is no longer stored in this browser. Practice
               history is saved locally on this device only.
             </p>
 
@@ -97,7 +97,7 @@ export function SavedRunReviewPage() {
             </Link>
 
             <h1 className="x-title">
-              Saved Run Review
+              Saved Test Review
             </h1>
           </div>
 

@@ -144,7 +144,7 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
     expect(
       screen.getByRole("heading", {
         level: 2,
-        name: "You have an unfinished practice run.",
+        name: "You have an unfinished practice test.",
       }),
     ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Resume" })).toBeInTheDocument();
@@ -154,10 +154,10 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
     fireEvent.click(screen.getByRole("link", { name: "Start Math Set 1" }));
 
     const dialog = screen.getByRole("dialog", {
-      name: "Replace unfinished run?",
+      name: "Replace unfinished test?",
     });
     expect(dialog).toHaveTextContent(
-      "Starting a new run will discard your unfinished Reading & Writing Module progress.",
+      "Starting a new test will discard your unfinished Reading & Writing Module progress.",
     );
 
     fireEvent.click(
@@ -194,14 +194,14 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
     // Navigate to /progress -> Recent Runs shows saved Math module
     renderApp("/progress");
     expect(
-      screen.getByRole("heading", { level: 2, name: "Recent Runs" }),
+      screen.getByRole("heading", { level: 2, name: "Recent Tests" }),
     ).toBeInTheDocument();
     expect(
       screen.getByText("Saved only in this browser on this device."),
     ).toBeInTheDocument();
     // Score sits in its own element (it morphs into the review page score)
     // The Math card also shows "Last 1/22", so look inside Recent Runs
-    const recent = screen.getByRole("heading", { level: 2, name: "Recent Runs" }).closest("section")!;
+    const recent = screen.getByRole("heading", { level: 2, name: "Recent Tests" }).closest("section")!;
     expect(within(recent).getByText(/1\s*\/\s*22/).parentElement).toHaveTextContent(
       /1\s*\/\s*22\s*·\s*4\.5%/,
     );
@@ -209,7 +209,7 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
     // Click Review -> opens /review/:runId with full ModuleSummaryScreen + QuestionReviewModal
     fireEvent.click(screen.getByRole("link", { name: "Review" }));
     expect(
-      screen.getByRole("heading", { level: 1, name: "Saved Run Review" }),
+      screen.getByRole("heading", { level: 1, name: "Saved Test Review" }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("heading", { level: 2, name: "PRACTICE RUN COMPLETE" }),
@@ -229,7 +229,7 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
     fireEvent.click(screen.getAllByRole("link", { name: /Back to Progress/i })[0]);
     fireEvent.click(screen.getByRole("button", { name: "Clear History" }));
     const clearDialog = screen.getByRole("dialog", {
-      name: "Clear all recent runs?",
+      name: "Clear all recent tests?",
     });
     fireEvent.click(
       within(clearDialog).getByRole("button", { name: "Clear History" }),
@@ -245,11 +245,11 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
     fireEvent.click(
       screen.getByRole("button", { name: "Go to Check Your Work" }),
     );
-    fireEvent.click(screen.getByRole("button", { name: "Finish Intro Run" }));
+    fireEvent.click(screen.getByRole("button", { name: "Finish Intro Tour" }));
     fireEvent.click(
       within(
-        screen.getByRole("dialog", { name: "Finish the Intro Mini-Run?" }),
-      ).getByRole("button", { name: "Finish Intro Run" }),
+        screen.getByRole("dialog", { name: "Finish the intro tour?" }),
+      ).getByRole("button", { name: "Finish Intro Tour" }),
     );
 
     expect(window.localStorage.getItem(ACTIVE_RUN_STORAGE_KEY)).toBeNull();
@@ -304,7 +304,7 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
     expect(screen.getByText(/Math Module 3/)).toBeInTheDocument();
     fireEvent.click(screen.getAllByRole("link", { name: "Review" })[0]);
     expect(
-      screen.getByRole("heading", { level: 1, name: "Saved Run Review" }),
+      screen.getByRole("heading", { level: 1, name: "Saved Test Review" }),
     ).toBeInTheDocument();
   });
 });

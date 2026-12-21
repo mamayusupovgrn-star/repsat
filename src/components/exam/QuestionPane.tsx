@@ -112,7 +112,7 @@ export function QuestionPane({
         </div>
       </div>
 
-      {/* Intro Mini-Run Contextual Hint */}
+      {/* Intro tour contextual hint */}
       <MiniRunHint
         runType={runType}
         questionId={question.id}

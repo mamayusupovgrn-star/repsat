@@ -8,7 +8,7 @@ const FAQ_ITEMS: Array<{ q: string; a: string }> = [
   },
   {
     q: "Do I need an account?",
-    a: "No. Open the page and start a run. There's nothing to download and nothing to pay.",
+    a: "No. Open the page and start a set. There's nothing to download and nothing to pay.",
   },
   {
     q: "Are these real SAT questions?",
@@ -16,7 +16,7 @@ const FAQ_ITEMS: Array<{ q: string; a: string }> = [
   },
   {
     q: "Is it adaptive like the real test?",
-    a: "No. Each module is a fixed set of questions: a module-length practice run, not a full adaptive section.",
+    a: "No. Each module is a fixed set of questions: a module-length practice test, not a full adaptive section.",
   },
   {
     q: "What does the score mean?",

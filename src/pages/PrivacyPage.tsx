@@ -1,5 +1,6 @@
 import { DocLayout, DocSection } from "../components/layout/DocLayout";
 import { usePageMeta } from "../components/app/usePageMeta";
+import { MAX_SAVED_RUNS } from "../storage/storage-schema";
 
 export function PrivacyPage() {
   usePageMeta("Privacy", "Repset keeps your practice in your own browser. No account, no ads, no tracking of your answers.");
@@ -17,12 +18,12 @@ export function PrivacyPage() {
 
       <DocSection id="local-storage-heading" heading="Browser-Local Storage">
         <p>
-          Your in-progress practice run (answers, flags, cross-outs, highlights,
-          notes and timer deadline) and up to your 10 most recent completed
-          runs are stored in your browser&apos;s <code>localStorage</code> on
+          Your in-progress practice test (answers, flags, cross-outs, highlights,
+          notes and timer deadline) and up to your {MAX_SAVED_RUNS} most recent completed
+          tests are stored in your browser&apos;s <code>localStorage</code> on
           this device only. Repset has no user database and does not sync
           practice data across devices. Clearing your browser site data, or
-          using the in-app Clear History action, deletes saved runs from your
+          using the in-app Clear History action, deletes saved tests from your
           device.
         </p>
       </DocSection>

@@ -35,7 +35,7 @@ export interface ModuleSummaryScreenProps {
   onSwitchModule?: () => void;
   /** Earlier saved runs of the same module, newest first: for "since your last run" and "new best". */
   earlierRuns?: Array<Pick<CompletedRunRecord, "correctCount" | "elapsedSeconds">>;
-  /** Shared with the Recent Runs row, so its score morphs into this one on navigation */
+  /** Shared with the Recent Tests row, so its score morphs into this one on navigation */
   scoreTransitionName?: string;
 }
 
@@ -293,7 +293,7 @@ export function ModuleSummaryScreen({
           {previousRun && (
             <div className="rounded-[14px] bg-white/10 px-4 py-3.5">
               <p className="text-[13px] font-medium text-white/75">
-                Since your last run
+                Since your last test
               </p>
               <p className="mt-1 text-[18px] font-bold text-[var(--signal)] [font-variant-numeric:tabular-nums]">
                 {describeChangeSinceLastRun(result, previousRun)}
@@ -466,7 +466,7 @@ export function ModuleSummaryScreen({
           className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[14px] ui-btn-primary px-5 py-2.5 text-[15px] font-medium"
         >
           <RotateCcw size={16} strokeWidth={2} aria-hidden="true" />
-          <span>One More Run →</span>
+          <span>Go again →</span>
         </button>
 
         {result.correctCount !== null && (
