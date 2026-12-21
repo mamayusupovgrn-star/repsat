@@ -1,9 +1,9 @@
 import { StrictMode } from "react";
-import { createRoot } from "react-dom/client";
-import { Outlet, ScrollRestoration, createBrowserRouter } from "react-router";
+import { createRoot, hydrateRoot } from "react-dom/client";
+import { createBrowserRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import "./styles/global.css";
-import { HomePage } from "./pages/HomePage";
+import { routes } from "./routes";
 import { startTheme } from "./theme";
 import { startInstallListener } from "./install";
 
@@ -16,23 +16,7 @@ if (import.meta.env.PROD && "serviceWorker" in navigator) {
 }
 
 // Data router: it runs navigations inside startTransition, which is what <ViewTransition> animates
-const router = createBrowserRouter([
-  {
-    // New pages open at the top; Back returns to where you were
-    element: (
-      <>
-        <ScrollRestoration />
-        <Outlet />
-      </>
-    ),
-    HydrateFallback: () => null,
-    children: [
-      // The homepage ships on its own; the app, with every question, loads only once someone opens it
-      { path: "/", element: <HomePage /> },
-      { path: "*", lazy: async () => ({ Component: (await import("./App")).default }) },
-    ],
-  },
-]);
+const router = createBrowserRouter(routes);
 
 // Fetch the app in the background once the homepage is up, so "Open the app" doesn't wait on the download
 if (location.pathname === "/") {
@@ -41,8 +25,12 @@ if (location.pathname === "/") {
   else setTimeout(prefetch, 2000);
 }
 
-createRoot(document.getElementById("root")!).render(
+const container = document.getElementById("root")!;
+const app = (
   <StrictMode>
     <RouterProvider router={router} />
-  </StrictMode>,
+  </StrictMode>
 );
+// The built homepage arrives already drawn (prerender.tsx): take it over instead of drawing it again
+if (container.hasChildNodes()) hydrateRoot(container, app);
+else createRoot(container).render(app);

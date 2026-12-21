@@ -1,4 +1,4 @@
-import { useEffect, useState, type ReactNode } from "react";
+import { useEffect, useState, useSyncExternalStore, type ReactNode } from "react";
 import { Link } from "react-router";
 import { Calculator, Check, Clock, Highlighter, RotateCcw, Strikethrough, Table, Timer } from "lucide-react";
 import { BrandMark } from "../components/app/BrandMark";
@@ -36,13 +36,21 @@ const START = (
   </Link>
 );
 
+const subscribeNever = () => () => {};
+
+/** False while the browser takes over the homepage the build drew (on the build's day), true after */
+function useHydrated() {
+  return useSyncExternalStore(subscribeNever, () => true, () => false);
+}
+
 function RepPlanner() {
+  const hydrated = useHydrated();
   const now = useNow(30_000);
   const upcoming = upcomingTestDates(now);
   const [picked, setPicked] = useState(upcoming[0]?.date ?? "");
   const [perDay, setPerDay] = useState(15);
   const test = upcoming.find((d) => d.date === picked) ?? upcoming[0];
-  if (!test) return null;
+  if (!test || !hydrated) return null;
   const plan = planReps(test.date, perDay, now, POOL_SIZE);
   const weeks = Math.max(1, Math.min(26, Math.ceil(plan.days / 7)));
 

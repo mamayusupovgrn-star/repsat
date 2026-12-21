@@ -1,5 +1,6 @@
-import { ViewTransition, type CSSProperties } from "react";
+import { type CSSProperties } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
+import { PageTransition } from "./PageTransition";
 import { ArrowUpRight, BookOpen, CalendarCheck, ChartColumn, Download, Info, RotateCcw } from "lucide-react";
 import { BrandMark } from "./BrandMark";
 import { FEEDBACK_FORM_URL, SITE_NAME } from "../../config/site";
@@ -73,12 +74,9 @@ export function AppShell() {
       </aside>
 
       <main id="main" className="a-main" tabIndex={-1}>
-        {/* Keyed by path, so a navigation exits one page and enters the next */}
-        <ViewTransition key={pathname} enter="page-in" exit="page-out" default="none">
-          <div className="ui-route-enter">
-            <Outlet />
-          </div>
-        </ViewTransition>
+        <PageTransition>
+          <Outlet />
+        </PageTransition>
       </main>
 
       <PublicFooter />

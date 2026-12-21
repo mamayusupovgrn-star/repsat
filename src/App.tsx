@@ -1,5 +1,6 @@
-import { useState, ViewTransition, type ReactNode } from "react";
-import { Route, Routes, useLocation } from "react-router";
+import { useState } from "react";
+import { Route, Routes } from "react-router";
+import { PageTransition } from "./components/app/PageTransition";
 import { AppShell } from "./components/app/AppShell";
 import { TodayPage } from "./pages/TodayPage";
 import { PracticePage } from "./pages/PracticePage";
@@ -20,16 +21,6 @@ import { loadRunHistory } from "./storage/storage-service";
 import { backfillActivity } from "./progress/activity";
 import { backfillMistakes } from "./progress/mistakes";
 import { toIsoDay } from "./progress/dates";
-
-/** Full-screen pages outside the shell get the same page transition */
-function RouteReveal({ children }: { children: ReactNode }) {
-  const { pathname } = useLocation();
-  return (
-    <ViewTransition key={pathname} enter="page-in" exit="page-out" default="none">
-      <div className="ui-route-enter">{children}</div>
-    </ViewTransition>
-  );
-}
 
 /** Seeds the activity log and mistakes queue from older saved runs; a no-op once they exist */
 function backfillFromHistory() {
@@ -60,57 +51,57 @@ export default function App() {
       <Route
         path="/daily"
         element={
-          <RouteReveal>
+          <PageTransition>
             <DailyPage />
-          </RouteReveal>
+          </PageTransition>
         }
       />
       <Route
         path="/practice/topic/:slug"
         element={
-          <RouteReveal>
+          <PageTransition>
             <TopicPracticePage />
-          </RouteReveal>
+          </PageTransition>
         }
       />
       <Route
         path="/mistakes/review"
         element={
-          <RouteReveal>
+          <PageTransition>
             <MistakeReviewPage />
-          </RouteReveal>
+          </PageTransition>
         }
       />
       <Route
         path="/test"
         element={
-          <RouteReveal>
+          <PageTransition>
             <PracticeTestPage />
-          </RouteReveal>
+          </PageTransition>
         }
       />
       <Route
         path="/run/intro"
         element={
-          <RouteReveal>
+          <PageTransition>
             <ExamRunPage key="intro" runType="intro" />
-          </RouteReveal>
+          </PageTransition>
         }
       />
       <Route
         path="/run/rw"
         element={
-          <RouteReveal>
+          <PageTransition>
             <ExamRunPage key="rw" runType="rw" />
-          </RouteReveal>
+          </PageTransition>
         }
       />
       <Route
         path="/run/math"
         element={
-          <RouteReveal>
+          <PageTransition>
             <ExamRunPage key="math" runType="math" />
-          </RouteReveal>
+          </PageTransition>
         }
       />
     </Routes>

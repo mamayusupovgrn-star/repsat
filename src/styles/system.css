@@ -359,12 +359,10 @@
     animation: uiQuestionEnter 220ms var(--ease-out) both;
   }
 
-  /* Fallback only: where view transitions exist they animate the page, and a CSS animation here
-     would replay once the transition ends (it is restarted when a rule turns it back on) */
-  @supports not (view-transition-name: none) {
-    .ui-route-enter {
-      animation: uiRouteEnter 260ms var(--ease-out) both;
-    }
+  /* A new page fades in live (PageTransition). Backwards fill only: a fill that outlasts the
+     animation would keep a stacking context on every page, under its dialogs */
+  .ui-route-enter {
+    animation: uiRouteEnter 260ms var(--ease-out) 90ms backwards;
   }
 }
 
@@ -415,26 +413,25 @@
   }
 }
 
-/* Page changes (App.tsx RouteReveal): the old page lifts away, the new one rises in.
-   The header has its own name, so it stays put; a run's score morphs between list and review. */
+/* Page changes (PageTransition): the browser pictures the screen, and that picture lifts away
+   while the new page fades in under it. The app's bars have their own names so they stay put;
+   a run's score morphs between list and review. */
+.ui-page-mark {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 1px;
+  height: 1px;
+  pointer-events: none;
+}
+
+::view-transition-group(.page-mark) {
+  display: none;
+}
+
 @media (prefers-reduced-motion: no-preference) {
-  /* Old page leaves before the new one arrives, so the two never show on top of each other */
-  ::view-transition-old(.page-out) {
-    animation: uiVtOut 120ms ease-in both;
-  }
-
-  ::view-transition-new(.page-in) {
-    animation: uiVtIn 300ms var(--ease-out) 90ms both;
-  }
-
-  /* Everything outside the page (sidebar, nav pill, footer) switches at once; the pill slides on its own */
   ::view-transition-old(root) {
-    animation: none;
-    opacity: 0;
-  }
-
-  ::view-transition-new(root) {
-    animation: none;
+    animation: uiVtOut 120ms ease-in both;
   }
 
   ::view-transition-group(*) {
@@ -465,10 +462,6 @@
 
 @keyframes uiVtOut {
   to { opacity: 0; transform: translateY(-8px); }
-}
-
-@keyframes uiVtIn {
-  from { opacity: 0; transform: translateY(16px); }
 }
 
 @media (prefers-reduced-motion: reduce) {

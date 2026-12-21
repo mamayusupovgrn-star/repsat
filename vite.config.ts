@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
-import { defineConfig, type Plugin } from "vite";
+import { resolve } from "node:path";
+import { defineConfig, runnerImport, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { SITE_URL } from "./src/config/site";
@@ -119,8 +120,23 @@ self.addEventListener("fetch", (event) => {
   };
 }
 
+/** Draws the homepage into the built index.html (src/prerender.tsx), so it shows before the app's code loads */
+function prerenderHome(): Plugin {
+  return {
+    name: "repset-prerender-home",
+    apply: "build",
+    transformIndexHtml: {
+      order: "post",
+      async handler(html) {
+        const { module } = await runnerImport<{ prerenderIndexHtml(html: string): string }>(resolve("src/prerender.tsx"));
+        return module.prerenderIndexHtml(html);
+      },
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), searchFiles(SITE_URL), serviceWorker()],
+  plugins: [react(), tailwindcss(), searchFiles(SITE_URL), serviceWorker(), prerenderHome()],
   test: {
     environment: "jsdom",
     globals: true,
