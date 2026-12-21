@@ -12,6 +12,7 @@ import type { Question } from "../../data/schemas/question-schema";
 import type { GradedQuestionResult } from "../../engine/scoring-engine";
 import { MathText } from "../exam/MathText";
 import { PassagePane } from "../exam/PassagePane";
+import { ReportQuestion } from "../practice/ReportQuestion";
 
 export interface QuestionReviewModalProps {
   isOpen: boolean;
@@ -332,6 +333,7 @@ export function QuestionReviewModal({
               <MathText text={question.explanation} />
             </p>
           </div>
+          <ReportQuestion questionId={question.id} />
         </div>
 
         {/* Sticky Footer */}

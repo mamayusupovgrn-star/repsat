@@ -4,7 +4,7 @@ import { Calculator, Check, Clock, Highlighter, RotateCcw, Strikethrough, Table,
 import { BrandMark } from "../components/app/BrandMark";
 import { planReps } from "../components/landing/planReps";
 import { COMPLEMENT_STATEMENT, SITE_NAME, TRADEMARK_DISCLAIMER } from "../config/site";
-import { SAT_TEST_DATES } from "../config/sat-dates";
+import { upcomingTestDates } from "../config/sat-dates";
 import { CATALOG_TOPICS, POOL_QUESTION_COUNT, TOTAL_QUESTION_COUNT } from "../data/catalog";
 import { usePageMeta } from "../components/app/usePageMeta";
 
@@ -38,7 +38,7 @@ const START = (
 
 function RepPlanner() {
   const now = useNow(30_000);
-  const upcoming = SAT_TEST_DATES.filter((d) => new Date(`${d.date}T08:00`) > now);
+  const upcoming = upcomingTestDates(now);
   const [picked, setPicked] = useState(upcoming[0]?.date ?? "");
   const [perDay, setPerDay] = useState(15);
   const test = upcoming.find((d) => d.date === picked) ?? upcoming[0];
@@ -128,6 +128,8 @@ const FREE = [
 
 export function HomePage() {
   usePageMeta(null);
+  // Once the listed dates have all passed, the planner and its menu link step aside instead of showing nothing
+  const [hasTestDates] = useState(() => upcomingTestDates(new Date()).length > 0);
   return (
     <div className="landing">
       <nav className="l-nav" aria-label="Homepage">
@@ -138,7 +140,7 @@ export function HomePage() {
           </Link>
           <div className="l-links">
             <a href="#how">How it works</a>
-            <a href="#plan">Plan</a>
+            {hasTestDates && <a href="#plan">Plan</a>}
             <a href="#tools">Test-day tools</a>
             <a href="#free">Free</a>
             <a href="#faq">FAQ</a>
@@ -227,6 +229,7 @@ export function HomePage() {
                 <p>Review each one the same day, then 3 and 7 days later, until you get it right three times.</p>
               </div>
             </div>
+            <p className="l-example">Example screens. Your lists start empty.</p>
           </div>
         </section>
 
@@ -237,16 +240,18 @@ export function HomePage() {
           </div>
         </div>
 
-        <section className="l-band l-tight" id="plan">
-          <div className="l-wrap">
-            <div className="l-center">
-              <span className="l-kick l-hand">try it</span>
-              <h2>Plan your <Mark>reps</Mark></h2>
-              <p className="l-intro">Pick your test date and how many questions a day you can do. See how far you'll get before test day.</p>
+        {hasTestDates && (
+          <section className="l-band l-tight" id="plan">
+            <div className="l-wrap">
+              <div className="l-center">
+                <span className="l-kick l-hand">try it</span>
+                <h2>Plan your <Mark>reps</Mark></h2>
+                <p className="l-intro">Pick your test date and how many questions a day you can do. See how far you'll get before test day.</p>
+              </div>
+              <RepPlanner />
             </div>
-            <RepPlanner />
-          </div>
-        </section>
+          </section>
+        )}
 
         <section className="l-feat" id="mistakes">
           <div className="l-wrap">
@@ -274,6 +279,7 @@ export function HomePage() {
                 <div className="l-row"><span>Percentages</span><span className="l-pill">Due tomorrow</span></div>
               </div>
             </div>
+            <p className="l-example">Example list. Yours fills up as you practise.</p>
           </div>
         </section>
 
@@ -325,6 +331,7 @@ export function HomePage() {
                 <div className="l-tally">{Array.from({ length: 8 }, (_, i) => <i key={i} className={i === 7 ? "l" : undefined} />)}</div>
               </div>
             </div>
+            <p className="l-example">Example week. Your streak starts at day one.</p>
           </div>
         </section>
 
@@ -333,7 +340,7 @@ export function HomePage() {
             <div className="l-center">
               <span className="l-kick l-hand">no catch</span>
               <h2>Everything's <Mark>free</Mark></h2>
-              <p className="l-intro">Most SAT apps charge by the week. {SITE_NAME} doesn't charge at all.</p>
+              <p className="l-intro">No trial, no premium tier, no card. Every feature below is free.</p>
             </div>
             <ul className="l-free">
               {FREE.map((f) => <li key={f}>{f}<span className="l-badge">FREE</span></li>)}

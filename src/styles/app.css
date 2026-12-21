@@ -1442,6 +1442,36 @@ a.a-mistake-text:hover {
   line-height: 1.65;
 }
 
+/* Report link under an explanation; also used in the post-run review, outside the app shell */
+.a-report {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 4px 12px;
+  margin: 12px 0 0;
+  font-size: 14px;
+}
+
+.a-report a {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 32px;
+  color: var(--rs-ink-soft, var(--ink-soft));
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.a-report a:hover {
+  color: var(--rs-ink, var(--ink));
+}
+
+.a-report-id {
+  color: var(--rs-ink-faint, var(--ink-soft));
+  font-size: 13px;
+  font-variant-numeric: tabular-nums;
+}
+
 .a-player-bar {
   position: fixed;
   right: 0;

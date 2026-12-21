@@ -6,6 +6,7 @@ import { GridInInput } from "../exam/GridInInput";
 import { MathText } from "../exam/MathText";
 import { McqOptions } from "../exam/McqOptions";
 import { PassagePane } from "../exam/PassagePane";
+import { ReportQuestion } from "./ReportQuestion";
 
 type Choice = "A" | "B" | "C" | "D";
 
@@ -85,6 +86,7 @@ export function Feedback({
           <MathText text={question.explanation} />
         </div>
       </section>
+      <ReportQuestion questionId={question.id} />
     </div>
   );
 }
