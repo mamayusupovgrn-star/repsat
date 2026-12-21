@@ -504,6 +504,456 @@
       "explanation": "Choice A is the best answer. Ho concluded that the tree grew more when it rained more, and A shows that the two wettest years (71 and 80 centimeters of rain) produced wider rings (2.6 and 2.9 millimeters) than the two driest years (38 and 45 centimeters, with rings of 1.1 and 1.4 millimeters). Choice B is incorrect because it compares only how much rain fell in the wet and dry years and says nothing about ring width, so it doesn't show how much the tree grew. Choice C is incorrect because it misreads the table: the 1964 ring was 1.4 millimeters wide, which is narrower than the 2.9-millimeter ring from 1965. Choice D is incorrect because it gives the width of just one ring without comparing wet and dry years."
     },
     {
+      "id": "RW-0355",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Mulch is a layer of material, such as wood chips or straw, spread over the surface of soil. Soil scientist Tomás Herrera claims that mulch helps garden soil hold on to water. He prepared four garden beds with the same kind of soil, covered two of them with wood-chip mulch, and measured the moisture in each bed's soil after a week without rain.",
+      "prompt": "Which choice best describes data from the table that support Herrera's claim?",
+      "assets": [
+        {
+          "id": "RW-0355-T1",
+          "kind": "table",
+          "title": "Mulch and Soil Moisture in Four Garden Beds",
+          "altText": "Table listing four garden beds, whether each bed was covered with mulch, and the percentage of moisture in each bed's soil after one week without rain.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Soil Moisture After One Week Without Rain",
+            "headers": [
+              "Garden bed",
+              "Mulch",
+              "Soil moisture (%)"
+            ],
+            "rows": [
+              [
+                "Bed 1",
+                "None",
+                "12"
+              ],
+              [
+                "Bed 2",
+                "None",
+                "14"
+              ],
+              [
+                "Bed 3",
+                "Wood chips",
+                "27"
+              ],
+              [
+                "Bed 4",
+                "Wood chips",
+                "30"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Beds 1 and 2, which had no mulch, had soil moisture of 12% and 14%, respectively."
+        },
+        {
+          "id": "B",
+          "text": "Both beds covered with mulch had soil moisture of at least 27%, while both beds without mulch had soil moisture of 14% or less."
+        },
+        {
+          "id": "C",
+          "text": "Bed 3, which was covered with mulch, had lower soil moisture than Bed 2, which had no mulch."
+        },
+        {
+          "id": "D",
+          "text": "Two of the four garden beds were covered with wood-chip mulch, and the other two were left bare."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Herrera claims that mulch helps soil hold on to water, and B shows that both mulched beds (27% and 30%) had much moister soil than both beds without mulch (12% and 14%). Choice A is incorrect because it gives moisture only for the beds without mulch and doesn't compare them with the mulched beds. Choice C is incorrect because it misreads the table: Bed 3 had 27% soil moisture, which is higher than Bed 2's 14%. Choice D is incorrect because it only describes how the beds were set up and says nothing about how much moisture their soil held."
+    },
+    {
+      "id": "RW-0356",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Animal shelters post online listings to help dogs find new homes. Shelter volunteer Marcus Bell wanted to know whether the photos in a listing make a difference. He compared how long dogs at his shelter waited to be adopted, depending on how many photos their listings included. Bell concluded that listings with more photos help dogs get adopted sooner, noting that ______",
+      "prompt": "Which choice most effectively uses data from the table to complete the statement?",
+      "assets": [
+        {
+          "id": "RW-0356-T1",
+          "kind": "table",
+          "title": "Photos in Online Listings and Time Until Adoption",
+          "altText": "Table listing three groups of shelter dogs by the number of photos in their online listings, with the number of dogs in each group and the average number of days until they were adopted.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Average Wait for Adoption, by Number of Photos in a Dog's Listing",
+            "headers": [
+              "Photos in listing",
+              "Number of dogs",
+              "Average days until adoption"
+            ],
+            "rows": [
+              [
+                "None",
+                "38",
+                "41"
+              ],
+              [
+                "One",
+                "52",
+                "24"
+              ],
+              [
+                "Three or more",
+                "45",
+                "15"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "52 dogs had listings with one photo, more than the number of dogs in either of the other groups."
+        },
+        {
+          "id": "B",
+          "text": "dogs whose listings had no photos waited an average of 41 days to be adopted."
+        },
+        {
+          "id": "C",
+          "text": "dogs whose listings had one photo waited longer, on average, to be adopted than dogs whose listings had no photos did."
+        },
+        {
+          "id": "D",
+          "text": "dogs whose listings had three or more photos were adopted in an average of 15 days, compared with 24 days for dogs with one photo and 41 days for dogs with no photos."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Bell concluded that more photos help dogs get adopted sooner, and D shows that the average wait got shorter as the number of photos went up: 41 days with no photos, 24 days with one photo, and 15 days with three or more. Choice A is incorrect because the number of dogs in each group says nothing about how long those dogs waited to be adopted. Choice B is incorrect because it gives the wait for only one group and doesn't compare it with the groups whose listings had photos. Choice C is incorrect because it misreads the table: dogs with one photo waited 24 days on average, which is shorter than the 41 days for dogs with no photos."
+    },
+    {
+      "id": "RW-0357",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "African elephants communicate using rumbles, calls so deep that people can barely hear them. Elephants live in family groups, and members of a family often spread out over long distances while feeding. Wildlife biologist Nomvula Dube hypothesizes that elephants can tell the rumbles of their own family members apart from the rumbles of elephants they don't know.",
+      "prompt": "Which finding, if true, would most directly support Dube's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When researchers played recorded rumbles through a hidden speaker, elephants called back and walked toward the speaker far more often for rumbles of their family members than for rumbles of unfamiliar elephants."
+        },
+        {
+          "id": "B",
+          "text": "Elephant rumbles can travel several kilometers, much farther than most other animal calls."
+        },
+        {
+          "id": "C",
+          "text": "When researchers played recorded rumbles through a hidden speaker, elephants reacted in the same way to rumbles of their family members as to rumbles of unfamiliar elephants."
+        },
+        {
+          "id": "D",
+          "text": "Adult female elephants produce rumbles more often than young elephants do."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Dube hypothesizes that elephants can tell family members' rumbles apart from strangers' rumbles, and A shows elephants responding much more strongly to family members' rumbles, which means they must be telling the two kinds apart. Choice B is incorrect because how far rumbles travel says nothing about whether elephants can recognize who made them. Choice C is incorrect because reacting the same way to both kinds of rumbles would suggest elephants can't tell them apart, which weakens the hypothesis. Choice D is incorrect because which elephants rumble most often doesn't show whether elephants recognize family members' rumbles."
+    },
+    {
+      "id": "RW-0358",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Middle school teacher Rosa Delgado hypothesizes that students remember new vocabulary words better when they draw a picture showing each word's meaning than when they copy each word's definition. To test this idea, she had one group of students draw pictures for a list of 20 new words and another group copy the definitions of the same words. A week later, she tested both groups on the words.",
+      "prompt": "Which finding from Delgado's test, if true, would most directly weaken her hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Students who drew pictures remembered more of the words a week later than students who copied definitions did."
+        },
+        {
+          "id": "B",
+          "text": "Most students said that drawing pictures was more fun than copying definitions."
+        },
+        {
+          "id": "C",
+          "text": "A week later, students who copied definitions remembered about as many of the words as students who drew pictures did."
+        },
+        {
+          "id": "D",
+          "text": "Students took longer to draw pictures for the words than to copy their definitions."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Delgado hypothesizes that drawing helps students remember words better than copying definitions does. If both groups remembered about the same number of words, drawing gave no advantage, which weakens her hypothesis. Choice A is incorrect because the drawing group remembering more words is what Delgado predicts, so it supports her hypothesis. Choice B is incorrect because how much students enjoyed each task says nothing about how many words they remembered. Choice D is incorrect because how long each task took doesn't show which group remembered more words."
+    },
+    {
+      "id": "RW-0359",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "A kiosk in a city park sells frozen fruit bars. Kiosk manager Dmitri Volkov claims that the warmer the day is, the more fruit bars the kiosk sells. To check this claim, he recorded the high temperature and the number of fruit bars sold on four days in one week.",
+      "prompt": "Which choice best describes data from the table that weaken Volkov's claim?",
+      "assets": [
+        {
+          "id": "RW-0359-T1",
+          "kind": "table",
+          "title": "Daily High Temperature and Fruit Bar Sales at a Park Kiosk",
+          "altText": "Table listing four days of one week, the high temperature in degrees Celsius on each day, and the number of frozen fruit bars the kiosk sold that day.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Fruit Bars Sold on Four Days",
+            "headers": [
+              "Day",
+              "High temperature (°C)",
+              "Fruit bars sold"
+            ],
+            "rows": [
+              [
+                "Monday",
+                "18",
+                "140"
+              ],
+              [
+                "Tuesday",
+                "24",
+                "210"
+              ],
+              [
+                "Wednesday",
+                "31",
+                "165"
+              ],
+              [
+                "Thursday",
+                "27",
+                "230"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Wednesday was the warmest of the four days, at 31°C, but the kiosk sold 165 fruit bars that day, fewer than on Tuesday or Thursday."
+        },
+        {
+          "id": "B",
+          "text": "Tuesday was warmer than Monday, and the kiosk sold more fruit bars on Tuesday (210) than on Monday (140)."
+        },
+        {
+          "id": "C",
+          "text": "Monday was the coolest of the four days, and the kiosk sold the fewest fruit bars that day."
+        },
+        {
+          "id": "D",
+          "text": "Over the four days, the kiosk sold more than 700 fruit bars in all."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Volkov claims that warmer days bring more sales, so the warmest day should have the most sales. Instead, A shows that on Wednesday, the warmest day (31°C), the kiosk sold only 165 fruit bars, fewer than on the cooler Tuesday (210) and Thursday (230). Choice B is incorrect because a warmer day with more sales fits Volkov's claim, so it supports the claim rather than weakening it. Choice C is incorrect because the coolest day having the fewest sales also fits the claim. Choice D is incorrect because the total number sold over the four days says nothing about how sales changed with temperature."
+    },
+    {
+      "id": "RW-0360",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "In the 1880s, a railroad line reached the small town of Millbrook for the first time. Before then, goods arrived in the town only by wagon over rough roads. Historian Leila Farouk argues that the railroad greatly increased the variety of goods that Millbrook's stores offered to shoppers.",
+      "prompt": "Which finding, if true, would most directly support Farouk's argument?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "About 2,000 people lived in Millbrook at the time the railroad arrived."
+        },
+        {
+          "id": "B",
+          "text": "Many of the workers who built the railroad line complained about their long hours."
+        },
+        {
+          "id": "C",
+          "text": "Lists of goods kept by Millbrook's stores after the railroad arrived include many products, such as canned fish and factory-made shoes, that don't appear on the stores' earlier lists."
+        },
+        {
+          "id": "D",
+          "text": "Millbrook's stores sold the same kinds of goods after the railroad arrived as they had sold before."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Farouk argues that the railroad increased the variety of goods in Millbrook's stores, and C shows that after the railroad arrived, the stores began selling many products they hadn't sold before. Choice A is incorrect because the town's population says nothing about what the stores sold. Choice B is incorrect because the railroad workers' complaints don't show anything about the goods in Millbrook's stores. Choice D is incorrect because if the stores sold the same kinds of goods before and after, the railroad didn't increase their variety, which weakens the argument."
+    },
+    {
+      "id": "RW-0361",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Wildlife biologist Erik Lund placed 40 wooden nest boxes on trees in a forest, with 10 boxes facing each of the four compass directions. Over one nesting season, he recorded which boxes were used by screech owls. Lund concluded that the owls preferred boxes facing east, pointing out that ______",
+      "prompt": "Which choice most effectively uses data from the table to complete the statement?",
+      "assets": [
+        {
+          "id": "RW-0361-T1",
+          "kind": "table",
+          "title": "Screech Owl Use of Nest Boxes, by Direction",
+          "altText": "Table listing the four compass directions that nest boxes faced, the number of boxes placed facing each direction, and the number of those boxes used by screech owls in one season.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Nest Boxes Used by Screech Owls in One Season",
+            "headers": [
+              "Direction box faced",
+              "Boxes placed",
+              "Boxes used by owls"
+            ],
+            "rows": [
+              [
+                "North",
+                "10",
+                "2"
+              ],
+              [
+                "East",
+                "10",
+                "8"
+              ],
+              [
+                "South",
+                "10",
+                "4"
+              ],
+              [
+                "West",
+                "10",
+                "3"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "the forest had 10 nest boxes facing each of the four directions."
+        },
+        {
+          "id": "B",
+          "text": "4 of the 10 south-facing boxes were used by owls, more than the number of north-facing boxes that were used."
+        },
+        {
+          "id": "C",
+          "text": "8 of the 10 east-facing boxes were used by owls, while no more than 4 of the boxes facing any other direction were used."
+        },
+        {
+          "id": "D",
+          "text": "more of the west-facing boxes were used by owls than the east-facing boxes."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Lund concluded that the owls preferred east-facing boxes, and C shows that owls used 8 of the 10 east-facing boxes, far more than the 2, 4, and 3 boxes they used facing north, south, and west. Choice A is incorrect because it only describes how the boxes were placed and says nothing about which ones the owls used. Choice B is incorrect because it compares south-facing and north-facing boxes and doesn't mention the east-facing boxes at all. Choice D is incorrect because it misreads the table: owls used only 3 west-facing boxes but 8 east-facing boxes."
+    },
+    {
+      "id": "RW-0362",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Many cacti grow in deserts, where the sun beats down for hours each day. Most cacti are covered in spines, which are thin, stiff, and pointed. Botanist Yusuf Karimi hypothesizes that, in addition to any other purpose they serve, a cactus's spines help keep the plant cool by shading its surface from the sun.",
+      "prompt": "Which finding, if true, would most directly support Karimi's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Spines make it harder for animals to bite into cacti and eat them."
+        },
+        {
+          "id": "B",
+          "text": "Some species of cacti have many more spines than other species do."
+        },
+        {
+          "id": "C",
+          "text": "On sunny afternoons, the surface of cacti with their spines in place was the same temperature as the surface of cacti of the same species whose spines had been trimmed off."
+        },
+        {
+          "id": "D",
+          "text": "On sunny afternoons, the surface of cacti with their spines in place stayed several degrees cooler than the surface of cacti of the same species whose spines had been trimmed off."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Karimi hypothesizes that spines keep cacti cool by shading them, and D shows that cacti with spines stayed cooler in the sun than the same kind of cacti without spines. Choice A is incorrect because protecting cacti from animals is a different purpose and says nothing about whether spines keep the plant cool. Choice B is incorrect because how many spines different species have doesn't show whether spines lower a cactus's temperature. Choice C is incorrect because if cacti with and without spines were the same temperature, the spines wouldn't be keeping the plant cool, which weakens the hypothesis."
+    },
+    {
+      "id": "RW-0363",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "In July 2024, two branches of a city library began offering a summer reading challenge, in which children earn small prizes for each book they finish. Librarian Sun-hee Park claims that the challenge increased the number of children's books checked out. She compared checkouts at the two branches in July 2023, before the challenge existed, with checkouts in July 2024.",
+      "prompt": "Which choice best describes data from the table that support Park's claim?",
+      "assets": [
+        {
+          "id": "RW-0363-T1",
+          "kind": "table",
+          "title": "Children's Book Checkouts Before and During a Summer Reading Challenge",
+          "altText": "Table listing two library branches and the number of children's books each branch checked out in July 2023, when there was no reading challenge, and in July 2024, when the challenge was offered.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Children's Books Checked Out in July",
+            "headers": [
+              "Branch",
+              "July 2023 (no challenge)",
+              "July 2024 (challenge offered)"
+            ],
+            "rows": [
+              [
+                "North Branch",
+                "1,850",
+                "3,120"
+              ],
+              [
+                "River Branch",
+                "1,420",
+                "2,610"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "North Branch checked out more children's books than River Branch did in both July 2023 and July 2024."
+        },
+        {
+          "id": "B",
+          "text": "At both branches, more children's books were checked out in July 2024, when the challenge was offered, than in July 2023, when it wasn't."
+        },
+        {
+          "id": "C",
+          "text": "River Branch checked out 1,420 children's books in July 2023, before the challenge began."
+        },
+        {
+          "id": "D",
+          "text": "In July 2024, River Branch checked out more children's books than North Branch did."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Park claims that the challenge increased checkouts of children's books, and B shows that checkouts rose at both branches once the challenge was offered: from 1,850 to 3,120 at North Branch and from 1,420 to 2,610 at River Branch. Choice A is incorrect because it compares the two branches with each other rather than comparing checkouts with and without the challenge. Choice C is incorrect because it gives checkouts for only one branch in only the year without the challenge, so it shows no change. Choice D is incorrect because it misreads the table: in July 2024, River Branch checked out 2,610 books, fewer than North Branch's 3,120."
+    },
+    {
       "id": "RW-0155",
       "section": "rw",
       "domain": "Information and Ideas",
@@ -1023,6 +1473,431 @@
       "explanation": "Choice A is the best answer. Kahale thinks that bleached corals that can switch to eating plankton are more likely to survive. A finding that bleached corals catching lots of plankton were more often alive a year later than those catching little plankton directly matches that idea. Choice B is incorrect because it is about when corals bleach, not about which bleached corals survive. Choice C is incorrect because it would weaken the hypothesis: if plankton feeding made no difference to survival, Kahale's explanation would not hold up. Choice D is incorrect because it is about how much heat the algae can stand, not about whether corals survive by feeding on plankton."
     },
     {
+      "id": "RW-0364",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Sea urchins graze on kelp, a large seaweed that forms underwater forests along rocky coasts, and sea otters eat sea urchins. Marine ecologist Talia Brooks surveyed four coastal sites, two where sea otters live and two where they are absent, counting sea urchins and measuring how much of the seafloor was covered by kelp. Brooks concluded that sea otters help kelp forests by keeping sea urchin numbers low, noting that ______",
+      "prompt": "Which choice most effectively uses data from the table to complete the statement?",
+      "assets": [
+        {
+          "id": "RW-0364-T1",
+          "kind": "table",
+          "title": "Sea Otters, Sea Urchins, and Kelp at Four Coastal Sites",
+          "altText": "Table listing four coastal sites, whether sea otters were present at each, the number of sea urchins per square meter, and the percentage of seafloor covered by kelp.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Sea Urchin Density and Kelp Cover at Sites With and Without Sea Otters",
+            "headers": [
+              "Site",
+              "Sea otters present",
+              "Sea urchins per square meter",
+              "Seafloor covered by kelp (%)"
+            ],
+            "rows": [
+              [
+                "Site 1",
+                "Yes",
+                "2",
+                "68"
+              ],
+              [
+                "Site 2",
+                "Yes",
+                "3",
+                "61"
+              ],
+              [
+                "Site 3",
+                "No",
+                "19",
+                "14"
+              ],
+              [
+                "Site 4",
+                "No",
+                "24",
+                "9"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Site 4, where sea otters were absent, had more sea urchins than any other site, with 24 per square meter."
+        },
+        {
+          "id": "B",
+          "text": "the sites with sea otters had much more kelp cover (68% and 61%) than the sites without sea otters (14% and 9%)."
+        },
+        {
+          "id": "C",
+          "text": "the sites with sea otters had only 2 to 3 sea urchins per square meter and more than 60% kelp cover, while the sites without sea otters had at least 19 sea urchins per square meter and no more than 14% kelp cover."
+        },
+        {
+          "id": "D",
+          "text": "Site 3 had both more sea urchins and more kelp cover than Site 2 did."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Brooks's conclusion links three things: otters, low urchin numbers, and healthy kelp. Choice C shows all three: the otter sites had few urchins (2 and 3 per square meter) and lots of kelp (68% and 61%), while the sites without otters had many urchins (19 and 24) and little kelp (14% and 9%). Choice A is incorrect because it describes only one site and says nothing about kelp cover. Choice B is incorrect because it shows only that kelp cover was higher where otters lived; it leaves out the urchin counts, so it doesn't show that otters help kelp by keeping urchin numbers low. Choice D is incorrect because it misreads the table: Site 3 had more urchins than Site 2 (19 compared with 3) but much less kelp cover (14% compared with 61%)."
+    },
+    {
+      "id": "RW-0365",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "In a few firefly species, thousands of males gather at night and flash their lights at the same moment, over and over. Entomologist Kofi Boateng hypothesizes that flashing in unison helps females of the species pick out their own males' signals in places where several firefly species are flashing at once. To test this idea, he showed females patterns of LED flashes that imitated males of their species, some flashing in unison and some flashing at random moments.",
+      "prompt": "Which finding from Boateng's test, if true, would most directly support his hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Females responded more often to flashes from bright LEDs than to flashes from dim LEDs."
+        },
+        {
+          "id": "B",
+          "text": "When lights imitating other firefly species were also flashing nearby, females responded far more often to the flashes in unison than to the random flashes, but when no other species' lights were present, females responded about equally to both."
+        },
+        {
+          "id": "C",
+          "text": "Females responded about equally to the flashes in unison and the random flashes, whether or not lights imitating other firefly species were also flashing nearby."
+        },
+        {
+          "id": "D",
+          "text": "Females took longer to respond to flashes of any kind when the room was cool than when it was warm."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Boateng's hypothesis is specifically about flashing in unison helping females when other species are also flashing. Choice B shows that flashing in unison made a big difference only when other species' lights were present, which is exactly the situation his hypothesis describes. Choice A is incorrect because the brightness of the flashes has nothing to do with whether they happen in unison. Choice C is incorrect because if females responded the same way to both patterns even with other species present, flashing in unison wouldn't be helping them, which weakens the hypothesis. Choice D is incorrect because the effect of temperature on response time says nothing about flashing in unison or about other species' signals."
+    },
+    {
+      "id": "RW-0366",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "On summer afternoons, city sidewalks can become much hotter than the surrounding air. Urban planner Óscar Villanueva claims that planting street trees lowers sidewalk temperatures more than painting sidewalks with a light-colored, reflective coating does. His team measured afternoon sidewalk temperatures on city blocks given different treatments.",
+      "prompt": "Which choice best describes data from the table that weaken Villanueva's claim?",
+      "assets": [
+        {
+          "id": "RW-0366-T1",
+          "kind": "table",
+          "title": "Sidewalk Temperatures Under Different Cooling Treatments",
+          "altText": "Table listing four sidewalk treatments (no treatment, a light-colored coating, street trees, and both street trees and a light-colored coating) and the average afternoon sidewalk temperature in degrees Celsius for each.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Average Afternoon Sidewalk Temperature in July",
+            "headers": [
+              "Treatment",
+              "Average sidewalk temperature (°C)"
+            ],
+            "rows": [
+              [
+                "No treatment",
+                "52"
+              ],
+              [
+                "Light-colored coating",
+                "41"
+              ],
+              [
+                "Street trees",
+                "44"
+              ],
+              [
+                "Street trees and light-colored coating",
+                "37"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Sidewalks with both street trees and a light-colored coating were the coolest, averaging 37°C."
+        },
+        {
+          "id": "B",
+          "text": "Sidewalks with no treatment were the hottest, averaging 52°C, compared with 44°C for sidewalks with street trees."
+        },
+        {
+          "id": "C",
+          "text": "Sidewalks with street trees averaged 44°C, which is 8 degrees cooler than the 52°C average of sidewalks with no treatment."
+        },
+        {
+          "id": "D",
+          "text": "Sidewalks with a light-colored coating averaged 41°C, which is cooler than the 44°C average of sidewalks with street trees."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Villanueva claims that trees cool sidewalks more than a light-colored coating does, so sidewalks with trees should be cooler than sidewalks with the coating. Choice D shows the opposite: coated sidewalks (41°C) were cooler than tree-shaded sidewalks (44°C). Choice A is incorrect because it describes sidewalks that had both treatments, so it can't show which treatment cools more on its own. Choice B is incorrect because it compares tree-shaded sidewalks only with untreated sidewalks, not with coated ones. Choice C is incorrect for the same reason: showing that trees cool sidewalks by 8 degrees doesn't compare trees with the coating, which cooled sidewalks by 11 degrees."
+    },
+    {
+      "id": "RW-0367",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "In 2021, a midsized city stopped charging fares on its public buses, and the number of bus trips taken rose sharply. Transportation economist Hye-jin Moon hypothesizes that the increase came mainly from people who had previously driven cars for those trips and switched to the bus once it became free.",
+      "prompt": "Which finding, if true, would most directly weaken Moon's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Surveys of new bus riders found that most had previously walked or biked for the trips they now take by bus, and car traffic on the city's main roads stayed about the same after fares ended."
+        },
+        {
+          "id": "B",
+          "text": "The number of bus trips taken in the city rose by about 30 percent in the first year after fares ended."
+        },
+        {
+          "id": "C",
+          "text": "Surveys of new bus riders found that most had previously driven for the trips they now take by bus, and car traffic on the city's main roads fell after fares ended."
+        },
+        {
+          "id": "D",
+          "text": "The city paid for the free bus service partly by raising the price of parking downtown."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Moon hypothesizes that most new bus riders are former drivers. If most new riders had previously walked or biked, and car traffic didn't drop, then the increase didn't come mainly from drivers, which weakens her hypothesis. Choice B is incorrect because it confirms that ridership rose but says nothing about who the new riders were. Choice C is incorrect because new riders who used to drive, along with falling car traffic, is what Moon predicts, so it supports her hypothesis. Choice D is incorrect because how the city paid for the service doesn't show whether new riders had previously driven."
+    },
+    {
+      "id": "RW-0368",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Hummingbirds feed on nectar, a sugary liquid made by flowers. Sweeter nectar provides more energy, but nectar with a lot of sugar is also thicker and slower to drink. Ecologist Fatima Benali hypothesizes that hummingbirds prefer sweeter nectar only up to a point, beyond which they visit a food source less often. She set out feeders filled with sugar water of different strengths and counted how often hummingbirds visited each one.",
+      "prompt": "Which choice best describes data from the table that support Benali's hypothesis?",
+      "assets": [
+        {
+          "id": "RW-0368-T1",
+          "kind": "table",
+          "title": "Hummingbird Visits to Feeders With Different Sugar Concentrations",
+          "altText": "Table listing five sugar concentrations in feeders, from 10% to 50%, and the average number of hummingbird visits per hour to feeders at each concentration.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Average Hummingbird Visits per Hour",
+            "headers": [
+              "Sugar concentration (%)",
+              "Visits per hour"
+            ],
+            "rows": [
+              [
+                "10",
+                "14"
+              ],
+              [
+                "20",
+                "31"
+              ],
+              [
+                "30",
+                "38"
+              ],
+              [
+                "40",
+                "22"
+              ],
+              [
+                "50",
+                "12"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Visits rose from 14 per hour at 10% sugar to 38 per hour at 30% sugar, then fell to 22 per hour at 40% sugar and 12 per hour at 50% sugar."
+        },
+        {
+          "id": "B",
+          "text": "Visits rose each time the sugar concentration increased, from 10% to 20% and from 20% to 30%."
+        },
+        {
+          "id": "C",
+          "text": "Feeders with 50% sugar received fewer visits per hour than feeders with 10% sugar did."
+        },
+        {
+          "id": "D",
+          "text": "Feeders with 40% sugar received more visits per hour than feeders with 20% sugar did."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Benali hypothesizes that hummingbirds like sweeter nectar up to a point and then visit less often. Choice A shows both parts of that pattern: visits climbed as sugar rose from 10% to 30% and then dropped as sugar rose to 40% and 50%. Choice B is incorrect because it shows only the rise in visits and leaves out the drop at higher concentrations, so it doesn't show that the preference stops at some point. Choice C is incorrect because comparing only the weakest and strongest mixtures (14 and 12 visits) doesn't show that visits first rose and then fell. Choice D is incorrect because it misreads the table: feeders with 40% sugar received 22 visits per hour, fewer than the 31 visits for feeders with 20% sugar."
+    },
+    {
+      "id": "RW-0369",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Before printing presses reached Europe, books there were copied by hand. Historian Nadia Petrov argues that at one medieval monastery, scribes did not each copy an entire book alone. Instead, she argues, several scribes worked on each book, with each scribe copying a different section.",
+      "prompt": "Which finding, if true, would most directly support Petrov's argument?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Many of the books copied at the monastery were decorated with thin sheets of gold."
+        },
+        {
+          "id": "B",
+          "text": "Some of the books copied at the monastery took several years to finish."
+        },
+        {
+          "id": "C",
+          "text": "Each book copied at the monastery is written in a single, consistent style of handwriting from beginning to end."
+        },
+        {
+          "id": "D",
+          "text": "Most of the books copied at the monastery contain several distinct styles of handwriting, each appearing in a different section, and the same styles appear across many of the books."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Petrov argues that several scribes worked on each book, each copying a different section. Different handwriting styles in different sections of a book suggest different scribes, and the same styles showing up in many books suggests the same scribes worked together repeatedly. Choice A is incorrect because how the books were decorated says nothing about how many scribes copied each one. Choice B is incorrect because a book could take years to finish whether it was copied by one scribe or by several. Choice C is incorrect because a single handwriting style throughout each book suggests that one scribe copied it, which weakens Petrov's argument."
+    },
+    {
+      "id": "RW-0370",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Over winter, rain and melting snow can wash soil off farm fields, especially fields on slopes. Agronomist Funmilayo Adeyemi compared winter soil loss on fields that were left bare with soil loss on fields planted with winter rye, a crop grown to cover the ground. Some of the fields were on gentle slopes, and some were on steep slopes. Adeyemi concluded that winter rye reduced soil loss on both kinds of slopes, noting that ______",
+      "prompt": "Which choice most effectively uses data from the table to complete the statement?",
+      "assets": [
+        {
+          "id": "RW-0370-T1",
+          "kind": "table",
+          "title": "Winter Soil Loss From Bare Fields and Fields Planted With Winter Rye",
+          "altText": "Table listing four kinds of fields, gentle or steep and either bare or planted with winter rye, with the average metric tons of soil per hectare each kind of field lost over one winter.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Average Soil Lost per Field Over One Winter",
+            "headers": [
+              "Slope",
+              "Ground cover",
+              "Soil lost (metric tons per hectare)"
+            ],
+            "rows": [
+              [
+                "Gentle",
+                "Bare",
+                "4.2"
+              ],
+              [
+                "Gentle",
+                "Winter rye",
+                "1.1"
+              ],
+              [
+                "Steep",
+                "Bare",
+                "11.8"
+              ],
+              [
+                "Steep",
+                "Winter rye",
+                "3.0"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "steep fields lost more soil than gentle fields did, whether the fields were bare or planted with winter rye."
+        },
+        {
+          "id": "B",
+          "text": "on gentle slopes, fields planted with winter rye lost 1.1 metric tons of soil per hectare, compared with 4.2 metric tons for bare fields."
+        },
+        {
+          "id": "C",
+          "text": "on both gentle and steep slopes, fields planted with winter rye lost far less soil than bare fields did (1.1 compared with 4.2 metric tons per hectare, and 3.0 compared with 11.8)."
+        },
+        {
+          "id": "D",
+          "text": "steep fields planted with winter rye lost less soil than gentle fields that were left bare."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Adeyemi concluded that rye reduced soil loss on both gentle and steep slopes, and C compares rye fields with bare fields on each kind of slope, showing much less soil loss with rye in both cases. Choice A is incorrect because it compares slopes rather than comparing rye fields with bare fields. Choice B is incorrect because it covers only gentle slopes, so it doesn't support the part of the conclusion about steep slopes. Choice D is incorrect because although it's accurate (3.0 is less than 4.2), it compares fields on different slopes, so it doesn't show what rye does on either kind of slope."
+    },
+    {
+      "id": "RW-0371",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Many students listen to music while they study. Cognitive psychologist Lucas Moreau hypothesizes that songs with lyrics interfere with reading comprehension more than instrumental music does, because following the words of a song uses the same mental resources needed to understand written text. To test this idea, he had students read passages and answer questions while listening to popular songs, either in their original versions with lyrics or in instrumental versions of the same songs.",
+      "prompt": "Which finding from Moreau's study, if true, would most directly weaken his hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In a later session, students who read in silence answered more questions correctly than students who had listened to songs with lyrics."
+        },
+        {
+          "id": "B",
+          "text": "Students who listened to songs with lyrics answered about as many questions correctly as students who listened to instrumental versions of the same songs."
+        },
+        {
+          "id": "C",
+          "text": "Students who listened to songs with lyrics answered fewer questions correctly than students who listened to instrumental versions of the same songs."
+        },
+        {
+          "id": "D",
+          "text": "Most students said they would rather study to songs with lyrics than to instrumental music."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Moreau hypothesizes that lyrics hurt comprehension more than instrumental music does. If students did about equally well with and without lyrics, the lyrics caused no extra harm, which weakens his hypothesis. Choice A is incorrect because comparing silence with songs with lyrics doesn't show whether lyrics are worse than instrumental music, and the result fits his hypothesis anyway. Choice C is incorrect because lower scores with lyrics are what Moreau predicts, so it supports his hypothesis. Choice D is incorrect because which music students prefer says nothing about how well they understood what they read."
+    },
+    {
+      "id": "RW-0372",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Large boulders, some as big as houses, sit scattered across a flat plain far from any mountains or cliffs from which they could have fallen. Geologist Arjun Pillai hypothesizes that the boulders were carried to the plain by huge sheets of ice that moved south across the region thousands of years ago and left the boulders behind when the ice melted.",
+      "prompt": "Which finding, if true, would most directly support Pillai's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The boulders are made of the same type of rock as the bedrock directly beneath the plain."
+        },
+        {
+          "id": "B",
+          "text": "Several kinds of lichen grow on the surfaces of the boulders."
+        },
+        {
+          "id": "C",
+          "text": "The boulders are made of a type of rock that matches bedrock found in mountains hundreds of kilometers to the north but not in any area closer to the plain."
+        },
+        {
+          "id": "D",
+          "text": "The plain is home to several kinds of grasses that grow nowhere else in the region."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Pillai hypothesizes that ice moving south carried the boulders to the plain. If the boulders match rock found only far to the north, they must have traveled a long way from the north, which is what southward-moving ice would have done. Choice A is incorrect because boulders made of the same rock as the ground beneath them suggest they formed nearby, which weakens the hypothesis. Choice B is incorrect because the lichen growing on the boulders says nothing about how they got to the plain. Choice D is incorrect because the plants of the plain don't show where the boulders came from."
+    },
+    {
       "id": "RW-0165",
       "section": "rw",
       "domain": "Information and Ideas",
@@ -1531,6 +2406,479 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is the best answer. Rahimi argues that how evenly a child's exposure is divided between two languages, not simply being bilingual, is what weakens mutual exclusivity. A child who spends more time hearing the less-used language is closer to an even split, and taking a new word to name the unfamiliar object less often means showing the tendency less strongly. So B shows the tendency weakening as exposure becomes more balanced even though every child compared is bilingual, which is just what her hypothesis predicts. Choice A is incorrect because both the bilingualism explanation and Rahimi's balance explanation predict that evenly balanced bilinguals would show the tendency less strongly than monolinguals, so this comparison can't show that balance is what matters. Choice C is incorrect because it is about how many words toddlers know, not about how strongly they show mutual exclusivity. Choice D is incorrect because it concerns monolingual toddlers hearing two names for the same object in one language, which says nothing about how evenly a child's exposure is divided between two languages."
+    },
+    {
+      "id": "RW-0373",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "A city launched a program that collects food scraps from households for composting. Households must sign up to join, and the city's four districts differ greatly in size. Sanitation official Haruto Ito concluded that, relative to its number of households, the Eastgate district has embraced the program more than any other district, even though Eastgate does not have the most participating households, noting that ______",
+      "prompt": "Which choice most effectively uses data from the table to complete the statement?",
+      "assets": [
+        {
+          "id": "RW-0373-T1",
+          "kind": "table",
+          "title": "Participation in a Food-Scrap Composting Program, by District",
+          "altText": "Table listing a city's four districts, the total number of households in each, the number of households participating in a composting program, and the percentage of households participating.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Households Participating in the Composting Program",
+            "headers": [
+              "District",
+              "Total households",
+              "Participating households",
+              "Share of households participating (%)"
+            ],
+            "rows": [
+              [
+                "Northside",
+                "48,000",
+                "2,400",
+                "5"
+              ],
+              [
+                "Eastgate",
+                "12,000",
+                "1,560",
+                "13"
+              ],
+              [
+                "Southview",
+                "30,000",
+                "2,700",
+                "9"
+              ],
+              [
+                "Westbrook",
+                "20,000",
+                "1,200",
+                "6"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Southview had 2,700 participating households, the most of any district and more than Eastgate's 1,560."
+        },
+        {
+          "id": "B",
+          "text": "13% of Eastgate's households participated, a larger share than in any other district, even though both Southview and Northside had more participating households than Eastgate did."
+        },
+        {
+          "id": "C",
+          "text": "Eastgate had 12,000 households in all, fewer than any other district in the city."
+        },
+        {
+          "id": "D",
+          "text": "Eastgate had more participating households than Westbrook did (1,560 compared with 1,200), even though Eastgate had fewer households in all."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Ito's conclusion has two parts: Eastgate has the largest share of households participating, and Eastgate does not have the most participating households. Choice B supports both parts: Eastgate's 13% is higher than the 5%, 9%, and 6% in the other districts, yet Southview (2,700) and Northside (2,400) each had more participating households than Eastgate (1,560). Choice A is incorrect because it supports only the second part of the conclusion and says nothing about the share of Eastgate's households that joined. Choice C is incorrect because it gives only Eastgate's total number of households, not how many of them joined the program. Choice D is incorrect because it compares Eastgate with only one district, so it can't show that Eastgate's share was larger than every other district's, and it doesn't address the districts that had more participants than Eastgate."
+    },
+    {
+      "id": "RW-0374",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "The flowers of some plants close their petals each evening and reopen in the morning. Botanist Marisol Castañeda studies a meadow wildflower whose flowers close at night. Some researchers have proposed that closing protects the flower's inner parts from cold night air, but Castañeda hypothesizes that its main function is to keep dew off the flower's pollen, since wet pollen spoils quickly. To test her hypothesis, she grew the plants in chambers in which she could control nighttime temperature and moisture separately.",
+      "prompt": "Which finding from Castañeda's experiment, if true, would most directly weaken her hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Pollen that was dampened in the chambers was much less likely to fertilize a flower than pollen that was kept dry."
+        },
+        {
+          "id": "B",
+          "text": "Flowers closed on nights when dew formed in the chambers and stayed open on dry nights, whether the chambers were kept warm or cool."
+        },
+        {
+          "id": "C",
+          "text": "The wildflower's pollen is carried from flower to flower mainly by bees, which are active only during the day."
+        },
+        {
+          "id": "D",
+          "text": "Flowers closed on cool nights even when the chambers were kept completely dry, but stayed open on warm nights even when dew formed on them."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Castañeda hypothesizes that the flowers close mainly to keep dew off their pollen, while the competing idea is that they close to avoid cold. If flowers closed whenever it was cool, even with no dew, and stayed open on warm nights even when dew formed, then closing follows temperature rather than dew, which weakens her hypothesis. Choice A is incorrect because evidence that wet pollen works poorly supports the reasoning behind her hypothesis rather than weakening it. Choice B is incorrect because flowers closing whenever dew formed, regardless of temperature, is what her hypothesis predicts, so it supports her hypothesis. Choice C is incorrect because bees being active only by day explains why closing at night costs the flower little, but it doesn't help decide whether the flowers close because of dew or because of cold."
+    },
+    {
+      "id": "RW-0375",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Supermarkets often add self-checkout machines to shorten the lines at their stores. Retail analyst Amaru Quispe claims that at two stores that recently added self-checkout machines, the machines cut customers' waiting times by more minutes during peak shopping hours, when lines are longest, than during off-peak hours.",
+      "prompt": "Which choice best describes data from the table that weaken Quispe's claim?",
+      "assets": [
+        {
+          "id": "RW-0375-T1",
+          "kind": "table",
+          "title": "Checkout Waiting Times Before and After Self-Checkout Machines Were Added",
+          "altText": "Table listing two stores, each at peak and off-peak hours, with the average number of minutes customers waited to begin checking out before and after self-checkout machines were added.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Average Wait to Begin Checking Out (minutes)",
+            "headers": [
+              "Store",
+              "Time of day",
+              "Before machines were added",
+              "After machines were added"
+            ],
+            "rows": [
+              [
+                "Store 1",
+                "Peak hours",
+                "14",
+                "9"
+              ],
+              [
+                "Store 1",
+                "Off-peak hours",
+                "8",
+                "2"
+              ],
+              [
+                "Store 2",
+                "Peak hours",
+                "16",
+                "12"
+              ],
+              [
+                "Store 2",
+                "Off-peak hours",
+                "9",
+                "2"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "At both stores, waiting times fell by more minutes during off-peak hours (6 and 7 minutes) than during peak hours (5 and 4 minutes)."
+        },
+        {
+          "id": "B",
+          "text": "At both stores, customers waited longer during peak hours than during off-peak hours, both before and after the machines were added."
+        },
+        {
+          "id": "C",
+          "text": "At Store 2, the average wait during peak hours fell from 16 minutes to 12 minutes after the machines were added."
+        },
+        {
+          "id": "D",
+          "text": "Waiting times during peak hours fell by more minutes at Store 1 (5 minutes) than at Store 2 (4 minutes)."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Quispe claims that the machines cut more minutes from waits during peak hours than during off-peak hours. Choice A shows the opposite at both stores: off-peak waits fell by 6 minutes (8 to 2) and 7 minutes (9 to 2), while peak waits fell by only 5 minutes (14 to 9) and 4 minutes (16 to 12). Choice B is incorrect because it describes which time of day had longer waits, not how much the machines shortened the waits at each time of day. Choice C is incorrect because it gives the drop for peak hours at one store without comparing it with the drop for off-peak hours. Choice D is incorrect because it compares peak hours at the two stores with each other; it doesn't compare peak hours with off-peak hours, which is what Quispe's claim is about."
+    },
+    {
+      "id": "RW-0376",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Several species of duck-billed dinosaurs had large, hollow bony crests on top of their heads. Some researchers have suggested that the crests helped the animals give off excess body heat. Paleontologist Chen Jing hypothesizes instead that the crests served mainly as displays for attracting mates. Among living animals, body structures used for such displays typically develop only as an animal nears adulthood and becomes able to breed.",
+      "prompt": "Which finding, if true, would most directly support Chen's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The crests contained networks of channels for blood vessels, similar to those in structures that some living animals use to give off heat."
+        },
+        {
+          "id": "B",
+          "text": "In fossils of young individuals, the crests were already about as large, relative to the size of the skull, as in fossils of adults."
+        },
+        {
+          "id": "C",
+          "text": "Fossils of young individuals have small crests or none at all, and the crests grew rapidly only as individuals approached adulthood, even though body size increased steadily throughout growth."
+        },
+        {
+          "id": "D",
+          "text": "Fossils of crested duck-billed dinosaurs have been found on several different continents."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The passage explains that display structures in living animals develop as an animal nears breeding age. Choice C shows that the crests followed this same pattern: they were small or missing in the young and grew quickly only near adulthood, rather than growing along with the body as a whole. Choice A is incorrect because blood vessel channels like those in heat-releasing structures would support the competing idea that the crests helped shed heat, not Chen's hypothesis. Choice B is incorrect because crests that were already full-sized in young animals don't fit the pattern of display structures described in the passage, so this would weaken Chen's hypothesis. Choice D is incorrect because where the fossils have been found says nothing about what the crests were used for."
+    },
+    {
+      "id": "RW-0377",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "In a marine reserve, fishing is banned so that fish populations can recover. Some ecologists argue that reserves also benefit nearby fishing grounds, as fish that grow up inside a reserve swim out across its boundary. Marine ecologist Siosaia Tupou counted fish at several distances outside a reserve's boundary. For comparison, he counted fish at the same distances from a line along a similar stretch of coast with no reserve. He concluded that the reserve raises fish numbers in nearby fished waters but that this effect fades with distance from the reserve.",
+      "prompt": "Which choice best describes data from the table that support Tupou's conclusion?",
+      "assets": [
+        {
+          "id": "RW-0377-T1",
+          "kind": "table",
+          "title": "Fish Density Outside a Marine Reserve and Along a Comparison Coast",
+          "altText": "Table listing four distances, from 0.5 to 4 kilometers, and the average number of fish per 100 square meters at each distance outside a marine reserve and along a comparison coast with no reserve.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Average Number of Fish per 100 Square Meters, by Distance",
+            "headers": [
+              "Distance from reserve boundary or comparison line (kilometers)",
+              "Near the reserve",
+              "Comparison coast (no reserve)"
+            ],
+            "rows": [
+              [
+                "0.5",
+                "42",
+                "18"
+              ],
+              [
+                "1",
+                "33",
+                "19"
+              ],
+              [
+                "2",
+                "24",
+                "17"
+              ],
+              [
+                "4",
+                "19",
+                "18"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "At every distance, there were at least as many fish per 100 square meters near the reserve as along the comparison coast."
+        },
+        {
+          "id": "B",
+          "text": "Near the reserve, fish density fell from 42 per 100 square meters at 0.5 kilometers to 19 at 4 kilometers, while along the comparison coast it stayed between 17 and 19 at every distance."
+        },
+        {
+          "id": "C",
+          "text": "At 4 kilometers, fish density near the reserve (19 per 100 square meters) was nearly the same as fish density along the comparison coast (18 per 100 square meters)."
+        },
+        {
+          "id": "D",
+          "text": "Near the reserve, there were more fish per 100 square meters at 2 kilometers than at 1 kilometer."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Tupou's conclusion has two parts: the reserve raises fish numbers nearby, and the effect fades with distance. Choice B supports both: close to the reserve, fish density (42) was far above the comparison coast's steady 17 to 19, and it dropped with distance until, at 4 kilometers, it (19) was about the same as on the comparison coast. Choice A is incorrect because although it shows more fish near the reserve, it doesn't show that the difference shrinks with distance. Choice C is incorrect because it describes only the farthest distance, so it doesn't show that the reserve raises fish numbers closer in. Choice D is incorrect because it misreads the table: near the reserve, there were 24 fish per 100 square meters at 2 kilometers, fewer than the 33 at 1 kilometer."
+    },
+    {
+      "id": "RW-0378",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Between 2019 and 2023, sales at independent bookstores rose across a region. During those years, a campaign ran ads in some of the region's towns urging residents to shop at small local businesses, and in some towns a large chain bookstore closed. Economist Priyanka Rao hypothesizes that the campaign, rather than the chain-store closings, was mainly responsible for the rise in independent bookstores' sales.",
+      "prompt": "Which finding, if true, would most directly weaken Rao's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Many owners of independent bookstores in towns where the campaign ran said that customers often mentioned the campaign's ads."
+        },
+        {
+          "id": "B",
+          "text": "Independent bookstores' sales rose in towns where a chain bookstore closed, whether or not the campaign ran there, but stayed about the same in towns where the campaign ran and no chain bookstore closed."
+        },
+        {
+          "id": "C",
+          "text": "Sales at other small businesses, such as bakeries and hardware stores, rose in the towns where the campaign ran but not in the other towns."
+        },
+        {
+          "id": "D",
+          "text": "Independent bookstores that sold used books along with new ones had larger sales increases than independent bookstores that sold only new books."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Rao hypothesizes that the campaign, not the chain-store closings, drove the rise in sales. Choice B separates the two causes: sales rose wherever a chain store closed, with or without the campaign, but did not rise where the campaign ran without a closing. That points to the closings, not the campaign, which weakens her hypothesis. Choice A is incorrect because customers mentioning the ads suggests the campaign had an effect, which supports her hypothesis rather than weakening it. Choice C is incorrect because rising sales at other small businesses in campaign towns suggest the campaign worked, which also supports her hypothesis. Choice D is incorrect because whether a store sold used books doesn't help decide whether the campaign or the closings caused the rise in sales."
+    },
+    {
+      "id": "RW-0379",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Learning researcher Daniyar Seitkali divided volunteers into two groups to learn the locations of 60 countries on a blank world map. Both groups practiced for the same total amount of time: one group practiced for 10 minutes a day for seven days, and the other practiced in a single 70-minute session. Each volunteer was tested one week and four weeks after practice ended. Seitkali concluded that the benefit of spreading practice out appeared only over the longer term, noting that ______",
+      "prompt": "Which choice most effectively uses data from the table to complete the statement?",
+      "assets": [
+        {
+          "id": "RW-0379-T1",
+          "kind": "table",
+          "title": "Countries Correctly Placed on a Blank Map After Two Practice Schedules",
+          "altText": "Table listing two practice schedules, 10 minutes a day for 7 days and one 70-minute session, with the total practice time for each and the average number of countries out of 60 that volunteers placed correctly one week and four weeks after practice.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Average Number of Countries Placed Correctly (out of 60)",
+            "headers": [
+              "Practice schedule",
+              "Total practice time (minutes)",
+              "One week after practice",
+              "Four weeks after practice"
+            ],
+            "rows": [
+              [
+                "10 minutes a day for 7 days",
+                "70",
+                "52",
+                "44"
+              ],
+              [
+                "One 70-minute session",
+                "70",
+                "55",
+                "31"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "both groups spent a total of 70 minutes practicing."
+        },
+        {
+          "id": "B",
+          "text": "from one week to four weeks after practice, the daily group's average score dropped by 8 countries, while the single-session group's dropped by 24 countries."
+        },
+        {
+          "id": "C",
+          "text": "both groups placed fewer countries correctly four weeks after practice than they had one week after practice."
+        },
+        {
+          "id": "D",
+          "text": "one week after practice, the single-session group placed slightly more countries correctly than the daily group did (55 compared with 52), but four weeks after practice, the daily group placed far more correctly (44 compared with 31)."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Seitkali concluded that spreading practice out helped only over the longer term, which means the daily group should have had no advantage at one week but an advantage at four weeks. Choice D shows exactly that: the daily group scored slightly lower at one week (52 compared with 55) but much higher at four weeks (44 compared with 31). Choice A is incorrect because it describes how the study was set up, not how either group performed. Choice B is incorrect because although its numbers are accurate (52 to 44 and 55 to 31), it describes only how much each group's score dropped; it doesn't show how the two groups compared at one week, so it can't show that the daily group had no advantage in the shorter term. Choice C is incorrect because both groups forgetting some countries doesn't show any difference between the two practice schedules."
+    },
+    {
+      "id": "RW-0380",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Take-all is a fungal disease that rots the roots of wheat plants. Certain soil bacteria that live on wheat roots can protect the plants from this disease. Microbiologist Aroha Ngata hypothesizes that one such bacterium protects roots mainly by releasing a compound that is toxic to the fungus, rather than by using up the nutrients the fungus needs to grow. To test her hypothesis, her team created a mutant strain of the bacterium that cannot make the compound.",
+      "prompt": "Which finding from Ngata's experiments, if true, would most directly support her hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The mutant strain grew and spread on wheat roots as well as the normal strain did, but unlike the normal strain, it did not protect the roots from take-all."
+        },
+        {
+          "id": "B",
+          "text": "Both the normal strain and the mutant strain multiplied quickly on wheat roots, using up much of the sugar that the roots released into the surrounding soil."
+        },
+        {
+          "id": "C",
+          "text": "Wheat plants whose roots were coated with the normal strain developed less take-all than wheat plants whose roots were left untreated."
+        },
+        {
+          "id": "D",
+          "text": "Wheat roots coated with the mutant strain developed as little take-all as wheat roots coated with the normal strain."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Ngata's hypothesis is that the toxic compound, not competition for nutrients, does the protecting. In A, the mutant strain still grew on roots as well as the normal strain, so it would have used up nutrients just as well, yet without the compound it gave no protection. That points to the compound as the source of protection. Choice B is incorrect because it shows that both strains could compete for nutrients but says nothing about which strain protected the roots. Choice C is incorrect because it shows only that the normal bacterium protects wheat, which both explanations agree on; it doesn't show how the protection works. Choice D is incorrect because if the mutant strain protected roots just as well without the compound, the compound wouldn't be the main source of protection, which weakens her hypothesis."
+    },
+    {
+      "id": "RW-0381",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Ecologist Hannah Greaves has counted the frogs in a pond every year since 2018. An invasive fish species that eats tadpoles was first found in the pond in 2021. Ewan MacLeod, the leader of a local conservation group, claims that the invasive fish is responsible for the decline in the pond's adult frog population from 2018 to 2022.",
+      "prompt": "Which choice best describes data from Greaves's counts in the table that weaken MacLeod's claim?",
+      "assets": [
+        {
+          "id": "RW-0381-T1",
+          "kind": "table",
+          "title": "Invasive Fish and Adult Frogs in a Pond, 2018–2022",
+          "altText": "Table listing the years 2018 through 2022 and, for each year, the number of invasive fish and the number of adult frogs counted in a pond.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Annual Counts at the Pond",
+            "headers": [
+              "Year",
+              "Invasive fish counted",
+              "Adult frogs counted"
+            ],
+            "rows": [
+              [
+                "2018",
+                "0",
+                "410"
+              ],
+              [
+                "2019",
+                "0",
+                "330"
+              ],
+              [
+                "2020",
+                "0",
+                "260"
+              ],
+              [
+                "2021",
+                "35",
+                "210"
+              ],
+              [
+                "2022",
+                "60",
+                "170"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "As the number of invasive fish counted rose from 35 in 2021 to 60 in 2022, the number of adult frogs fell from 210 to 170."
+        },
+        {
+          "id": "B",
+          "text": "Fewer adult frogs were counted in 2022 than in any other year shown."
+        },
+        {
+          "id": "C",
+          "text": "The number of adult frogs fell from 410 in 2018 to 260 in 2020, years in which no invasive fish were counted in the pond."
+        },
+        {
+          "id": "D",
+          "text": "The number of adult frogs fell by 50 from 2020 to 2021, the year invasive fish were first counted in the pond."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. MacLeod claims that the invasive fish caused the frogs' decline. Choice C shows that the frog population had already dropped by 150 (from 410 to 260) before any fish were counted, so something other than the fish must have been driving much of the decline. Choice A is incorrect because frogs falling as fish numbers rose fits MacLeod's claim, so it doesn't weaken it. Choice B is incorrect because it shows that the population was lowest in 2022 but says nothing about what caused the decline. Choice D is incorrect because a drop in frogs in the year the fish arrived is also consistent with MacLeod's claim rather than weakening it."
     }
   ]
 }

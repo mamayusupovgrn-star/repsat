@@ -304,6 +304,276 @@
       "explanation": "Choice B is the best answer. The first part of the sentence says some bamboo grows very fast, and the second part describes one bamboo shoot that grew 85 centimeters in a day. That shoot is an example of fast-growing bamboo, so \"for instance\" fits. Choice A is incorrect because \"nevertheless\" would mean the shoot grew fast in spite of bamboo being fast-growing, which makes no sense. Choice C is incorrect because the first part of the sentence is a general fact, not an earlier event that the measurement followed. Choice D is incorrect because the measurement does not restate the general claim; it gives a specific case that supports it."
     },
     {
+      "id": "RW-0517",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Sea otters, unlike most marine mammals, have no thick layer of blubber to keep them warm in cold ocean water. ______ they rely on their fur, which is the densest of any animal's and traps a layer of air against their skin.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Instead,"
+        },
+        {
+          "id": "B",
+          "text": "For example,"
+        },
+        {
+          "id": "C",
+          "text": "Similarly,"
+        },
+        {
+          "id": "D",
+          "text": "Afterward,"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The first sentence says what sea otters lack (blubber), and the second sentence names what they use in its place (thick fur). \"Instead\" signals that one thing takes the place of another. Choice B is incorrect because relying on fur is not an example of lacking blubber. Choice C is incorrect because \"Similarly\" signals that the second idea is like the first, but having warm fur is the opposite of lacking a warm layer, not a similar point. Choice D is incorrect because \"Afterward\" signals a later event in time, but otters do not start using their fur after some earlier event."
+    },
+    {
+      "id": "RW-0518",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Many students in the town of Ferndale told librarian Tomasz Wierzbicki that they had no quiet place to study on weekends, when the town library was closed. ______ the library began opening its doors on Saturdays and Sundays.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "For instance,"
+        },
+        {
+          "id": "B",
+          "text": "As a result,"
+        },
+        {
+          "id": "C",
+          "text": "Similarly,"
+        },
+        {
+          "id": "D",
+          "text": "In contrast,"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The first sentence explains a problem students reported, and the second sentence describes what the library did because of it. \"As a result\" signals this cause-and-effect relationship. Choice A is incorrect because the new weekend hours are not an example of students having nowhere to study. Choice C is incorrect because \"Similarly\" signals a second, similar situation, but the new hours are a response to the problem, not another case like it. Choice D is incorrect because \"In contrast\" signals a difference, but opening on weekends follows from the students' complaints rather than contrasting with them."
+    },
+    {
+      "id": "RW-0519",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Humans are not the only animals that use tools. ______ some chimpanzees strip the leaves from thin twigs and poke the twigs into termite mounds, then pull them out covered in insects to eat.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "However,"
+        },
+        {
+          "id": "B",
+          "text": "Afterward,"
+        },
+        {
+          "id": "C",
+          "text": "For example,"
+        },
+        {
+          "id": "D",
+          "text": "As a result,"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The first sentence makes a general claim that other animals besides humans use tools, and the second sentence gives one case of this: chimpanzees using twigs to catch termites. \"For example\" introduces an example of a general claim. Choice A is incorrect because \"However\" signals a contrast, but the chimpanzees support the first sentence rather than going against it. Choice B is incorrect because the chimpanzees' behavior does not happen after the first sentence's claim; it is evidence for it. Choice D is incorrect because chimpanzees do not use tools because humans are not the only tool users; the sentence illustrates that claim instead of describing its effect."
+    },
+    {
+      "id": "RW-0520",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "To make paper by hand, artist Nadia Haddad first soaks scraps of old cotton cloth in water and beats them into a soupy pulp. ______ she dips a flat screen into the pulp, lifts it out, and lets the thin layer of fibers on the screen dry into a sheet.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "For instance,"
+        },
+        {
+          "id": "B",
+          "text": "In contrast,"
+        },
+        {
+          "id": "C",
+          "text": "Similarly,"
+        },
+        {
+          "id": "D",
+          "text": "Next,"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The text describes the steps of Haddad's process in order: first she makes the pulp, and then she uses the screen to form a sheet. \"Next\" signals the following step in a sequence. Choice A is incorrect because dipping the screen is not an example of making pulp; it is a separate, later step. Choice B is incorrect because the two steps do not contrast; the second step builds on the first. Choice C is incorrect because \"Similarly\" signals that the second action is like the first, but forming a sheet is a different step, not a similar one."
+    },
+    {
+      "id": "RW-0521",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "A camel's hump is made mostly of fat, which the animal can break down for energy when food is hard to find. ______ a thirsty camel can drink dozens of liters of water in just a few minutes, which helps it survive long stretches of desert travel without water.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Additionally,"
+        },
+        {
+          "id": "B",
+          "text": "For example,"
+        },
+        {
+          "id": "C",
+          "text": "Instead,"
+        },
+        {
+          "id": "D",
+          "text": "Therefore,"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The first sentence describes one way camels survive hard conditions (stored fat), and the second sentence adds a second, separate way (drinking a lot of water quickly). \"Additionally\" signals that a new point is being added. Choice B is incorrect because drinking water quickly is not an example of storing fat in the hump. Choice C is incorrect because \"Instead\" signals a replacement, but camels do not drink water in place of storing fat; they do both. Choice D is incorrect because a camel's ability to drink quickly is not caused by the fat in its hump."
+    },
+    {
+      "id": "RW-0522",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Most kinds of cactus grow in hot, dry deserts, where their thick stems store water between rare rainfalls. ______ a few kinds of cactus grow in damp rainforests, where they cling to the branches of tall trees.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "For example,"
+        },
+        {
+          "id": "B",
+          "text": "However,"
+        },
+        {
+          "id": "C",
+          "text": "As a result,"
+        },
+        {
+          "id": "D",
+          "text": "Similarly,"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The first sentence says that most cacti grow in deserts, and the second sentence describes cacti that grow in the opposite kind of place: wet rainforests. \"However\" signals this contrast. Choice A is incorrect because rainforest cacti are not an example of desert cacti; they are an exception. Choice C is incorrect because cacti growing in rainforests is not a result of other cacti storing water in deserts. Choice D is incorrect because \"Similarly\" signals that the second idea matches the first, but a damp rainforest is very different from a dry desert."
+    },
+    {
+      "id": "RW-0523",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Coach Ines Barrera told the Halvert Hawks soccer team that Saturday's practice would go ahead \"rain or shine.\" ______ the players should expect to practice no matter what the weather turned out to be.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "For instance,"
+        },
+        {
+          "id": "B",
+          "text": "Nevertheless,"
+        },
+        {
+          "id": "C",
+          "text": "In other words,"
+        },
+        {
+          "id": "D",
+          "text": "Previously,"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The second sentence explains in plainer words what the coach meant by \"rain or shine\": practice will happen in any weather. \"In other words\" signals that an idea is being restated. Choice A is incorrect because the second sentence does not give an example; it explains the meaning of the coach's phrase. Choice B is incorrect because \"Nevertheless\" signals that something happens in spite of what came before, but the second sentence agrees with the coach's statement. Choice D is incorrect because \"Previously\" signals an earlier time, but the second sentence is about the same practice the coach described, not something that happened before."
+    },
+    {
+      "id": "RW-0524",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Hummingbirds can hover in midair in front of a flower by beating their wings extremely fast. ______ the hummingbird hawk-moth, an insect named for its resemblance to the bird, hovers in front of flowers while it sips nectar through its long, tubelike mouthpart.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In contrast,"
+        },
+        {
+          "id": "B",
+          "text": "For example,"
+        },
+        {
+          "id": "C",
+          "text": "As a result,"
+        },
+        {
+          "id": "D",
+          "text": "Similarly,"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The first sentence explains that hummingbirds hover in front of flowers, and the second sentence describes a moth that does the same thing. \"Similarly\" signals that the second idea is like the first. Choice A is incorrect because the moth's behavior matches the hummingbird's rather than differing from it. Choice B is incorrect because the hawk-moth is an insect, so it cannot be an example of a hummingbird. Choice C is incorrect because the moth does not hover because hummingbirds do; the two animals simply share a similar behavior."
+    },
+    {
+      "id": "RW-0525",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Marisol Okafor's bookstore in the town of Pell River is one of the smallest shops on Main Street, with room for only a few shelves and two chairs. ______ it hosts a reading by a local author every week, and the events often draw crowds that spill out onto the sidewalk.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Therefore,"
+        },
+        {
+          "id": "B",
+          "text": "For example,"
+        },
+        {
+          "id": "C",
+          "text": "Even so,"
+        },
+        {
+          "id": "D",
+          "text": "Similarly,"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The first sentence stresses how small the bookstore is, which would make it seem a poor place for events. The second sentence says it hosts popular weekly readings anyway. \"Even so\" signals that something happens despite what was just said. Choice A is incorrect because a small store would not cause big events; the events happen in spite of the small space. Choice B is incorrect because the readings are not an example of the store being small. Choice D is incorrect because hosting crowded events is not similar to having little room; it is surprising given the store's size."
+    },
+    {
       "id": "RW-0245",
       "section": "rw",
       "domain": "Expression of Ideas",
@@ -604,6 +874,276 @@
       "explanation": "Choice A is the best answer. The text describes the steps of Faleolo's study in order: she gave a first test, then added plants, and then tested the students again. \"Two months later\" continues this time sequence by telling when the second test happened. Choice B is incorrect because giving a second test does not contrast with adding plants; it is simply the next step. Choice C is incorrect because the second test is not an example of placing plants in classrooms. Choice D is incorrect because adding plants did not cause Faleolo to give a second test; she planned it as the next step of her study."
     },
     {
+      "id": "RW-0526",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "The platypus has the traits that define a mammal: its body is covered in fur, and the female produces milk to feed her young. ______ the platypus reproduces in a way typical of reptiles and birds rather than mammals, laying small, leathery eggs that hatch after about ten days.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Yet"
+        },
+        {
+          "id": "B",
+          "text": "Therefore,"
+        },
+        {
+          "id": "C",
+          "text": "For instance,"
+        },
+        {
+          "id": "D",
+          "text": "Likewise,"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The first sentence lists ways the platypus fits the definition of a mammal, and the second sentence describes a way it does not: it lays eggs like a reptile or bird. \"Yet\" signals this contrast. Choice B is incorrect because having fur and producing milk does not cause an animal to lay eggs; egg-laying is surprising for a mammal, not a result of being one. Choice C is incorrect because laying eggs is not an example of the mammal traits listed in the first sentence. Choice D is incorrect because \"Likewise\" signals a similar point, but egg-laying is unlike the mammal traits described before the blank."
+    },
+    {
+      "id": "RW-0527",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Dark surfaces such as asphalt roads and tar roofs absorb much of the sunlight that strikes them and then release that heat slowly into the air, even after sunset. Cities contain far more of these surfaces than the surrounding countryside does. ______ on summer nights, a city center is often several degrees warmer than the farmland around it.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nevertheless,"
+        },
+        {
+          "id": "B",
+          "text": "Consequently,"
+        },
+        {
+          "id": "C",
+          "text": "For example,"
+        },
+        {
+          "id": "D",
+          "text": "Previously,"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The first two sentences explain that dark surfaces release stored heat after sunset and that cities have many more of these surfaces than the countryside. The last sentence gives the effect: warmer city nights. \"Consequently\" signals this cause-and-effect relationship. Choice A is incorrect because \"Nevertheless\" signals an outcome that goes against what came before, but warmer nights are exactly what the earlier sentences lead a reader to expect. Choice C is incorrect because warmer city nights are an effect of the dark surfaces, not an example of them. Choice D is incorrect because the warmer nights do not happen before the heat is absorbed and released; they follow from it."
+    },
+    {
+      "id": "RW-0528",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Some musical instruments began as objects that had been thrown away. ______ the steelpan of Trinidad and Tobago was developed in the 1930s and 1940s from discarded metal containers, and today it is usually made by hammering one end of a 55-gallon oil drum into a curved bowl divided into separate notes.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "However,"
+        },
+        {
+          "id": "B",
+          "text": "As a result,"
+        },
+        {
+          "id": "C",
+          "text": "For instance,"
+        },
+        {
+          "id": "D",
+          "text": "Similarly,"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The first sentence makes a general claim about instruments made from discarded objects, and the second sentence gives a specific case of this claim: the steelpan, made from old metal containers. \"For instance\" introduces an example. Choice A is incorrect because \"However\" signals a contrast, but the steelpan supports the first sentence rather than going against it. Choice B is incorrect because the steelpan was not created as a result of the general claim; the claim describes a pattern, and the steelpan illustrates it. Choice D is incorrect because \"Similarly\" would require an earlier example for the steelpan to resemble, but the first sentence gives no specific instrument."
+    },
+    {
+      "id": "RW-0529",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "During the first season at the hilltop site, archaeologist Nnamdi Eze and his team did no digging at all. They spent the summer mapping the surface and recording the location of every piece of broken pottery scattered across the ground. ______ they used those maps to choose three spots where the pottery was most concentrated and began excavating there.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In contrast,"
+        },
+        {
+          "id": "B",
+          "text": "For example,"
+        },
+        {
+          "id": "C",
+          "text": "In other words,"
+        },
+        {
+          "id": "D",
+          "text": "The following year,"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The text explains that the team did not dig during its first season but instead made maps. The last sentence describes a later stage of the project, in which the team used the maps to decide where to dig. \"The following year\" signals this move forward in time. Choice A is incorrect because the digging is a planned next step that builds on the mapping, not an idea that contrasts with it. Choice B is incorrect because excavating three spots is not an example of mapping the surface. Choice C is incorrect because the last sentence describes a new activity rather than restating the mapping work."
+    },
+    {
+      "id": "RW-0530",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Teahouse owner Mei-Lin Zhao used to order all of her loose-leaf teas from a large distributor overseas. Frustrated by shipments that often arrived weeks late, she stopped placing those orders last spring. ______ she now buys directly from three small farms in China's Fujian Province, whose teas reach her shop in about a week.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Similarly,"
+        },
+        {
+          "id": "B",
+          "text": "Instead,"
+        },
+        {
+          "id": "C",
+          "text": "For example,"
+        },
+        {
+          "id": "D",
+          "text": "Nevertheless,"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The text explains that Zhao stopped ordering from the distributor, and the last sentence describes the new source she uses in its place. \"Instead\" signals that one option has replaced another. Choice A is incorrect because buying from small farms is not similar to stopping orders from the distributor; it is the alternative she chose. Choice C is incorrect because buying from farms is not an example of the late shipments or of stopping orders. Choice D is incorrect because \"Nevertheless\" signals an action taken despite what came before, but finding a new supplier is a natural response to dropping the old one, not something she did in spite of it."
+    },
+    {
+      "id": "RW-0531",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Ecologists call some species \"keystone species\" because, like the central stone that holds an arch together, they keep their communities stable. On rocky shores of the Pacific Northwest, the ochre sea star is one such species. When researchers removed the sea stars from stretches of shoreline, mussels, the sea stars' main prey, spread rapidly and crowded out many of the barnacles, snails, and seaweeds that had lived there. ______ by eating mussels, the sea stars keep any single species from taking over, allowing many kinds of organisms to share the shore.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nevertheless,"
+        },
+        {
+          "id": "B",
+          "text": "For instance,"
+        },
+        {
+          "id": "C",
+          "text": "In other words,"
+        },
+        {
+          "id": "D",
+          "text": "Meanwhile,"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The experiment shows that when sea stars are gone, mussels take over and many other species disappear. The last sentence restates this finding from the opposite direction: when sea stars are present, they keep mussels in check and the shore stays diverse. \"In other words\" signals a restatement. Choice A is incorrect because \"Nevertheless\" signals a contrast, but the last sentence agrees with the experiment's results. Choice B is incorrect because the last sentence is a general explanation of the results, not a specific example of them. Choice D is incorrect because \"Meanwhile\" signals something happening at the same time, but the last sentence explains the experiment's results rather than describing a separate, simultaneous event."
+    },
+    {
+      "id": "RW-0532",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Planting trees along city streets offers benefits that go beyond appearance. The shade from a single large tree can keep the pavement beneath it many degrees cooler on a hot afternoon. ______ tree roots soak up rainwater that would otherwise rush into storm drains, lowering the risk of flooding during heavy storms.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In contrast,"
+        },
+        {
+          "id": "B",
+          "text": "As a result,"
+        },
+        {
+          "id": "C",
+          "text": "That is,"
+        },
+        {
+          "id": "D",
+          "text": "Moreover,"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The first sentence says street trees have several benefits. The second sentence describes one (shade), and the third sentence adds another (absorbing rainwater). \"Moreover\" signals that an additional point is being added. Choice A is incorrect because the two benefits do not contrast; both support the claim in the first sentence. Choice B is incorrect because roots absorbing rainwater is not caused by shade cooling the pavement. Choice C is incorrect because \"That is\" signals a clarification of the previous idea, but flood control is a new benefit, not a restatement of shade."
+    },
+    {
+      "id": "RW-0533",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Novelist Ayodele Bankole wrote her first three books by hand in spiral notebooks before typing them up, a habit that added months to each project. After the third book, her editor urged her to start drafting on a computer to save time. ______ Bankole filled eleven more notebooks while writing her fourth novel, explaining that writing by hand forces her to slow down and choose each word with care.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nonetheless,"
+        },
+        {
+          "id": "B",
+          "text": "Therefore,"
+        },
+        {
+          "id": "C",
+          "text": "Similarly,"
+        },
+        {
+          "id": "D",
+          "text": "For example,"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The editor urged Bankole to switch to a computer, but she kept writing by hand anyway. \"Nonetheless\" signals that she acted in spite of the editor's advice. Choice B is incorrect because the editor's advice would lead her to stop using notebooks, not cause her to keep using them. Choice C is incorrect because continuing to write by hand is not similar to the editor's suggestion; it goes against it. Choice D is incorrect because filling more notebooks is not an example of the editor's advice or of the time handwriting cost her."
+    },
+    {
+      "id": "RW-0534",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Monarch butterfly caterpillars feed only on milkweed plants, which contain chemicals that are poisonous to many animals. The caterpillars store these chemicals in their bodies, and the chemicals remain after the caterpillars have turned into adult butterflies. ______ birds that eat a monarch often become sick, and they soon learn to avoid butterflies with the monarch's bright orange-and-black pattern.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "However,"
+        },
+        {
+          "id": "B",
+          "text": "As a result,"
+        },
+        {
+          "id": "C",
+          "text": "For instance,"
+        },
+        {
+          "id": "D",
+          "text": "Previously,"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The first two sentences explain that monarchs carry poisonous chemicals from milkweed into adulthood, and the last sentence describes the effect on birds that eat them. \"As a result\" signals this cause-and-effect relationship. Choice A is incorrect because birds getting sick is what the poison would lead a reader to expect, not a contrast with it. Choice C is incorrect because sick birds are an effect of the stored chemicals, not an example of caterpillars eating milkweed. Choice D is incorrect because birds learn to avoid monarchs after eating poisonous ones, not before the butterflies store the chemicals."
+    },
+    {
       "id": "RW-0255",
       "section": "rw",
       "domain": "Expression of Ideas",
@@ -902,6 +1442,276 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is the best answer. The text opens by explaining that replay during deep sleep strengthens new memories. The sentence before the blank reports that the scent led to more replay of the learning session in the scent group's brains, and the sentence after the blank reports what followed from that extra replay: better recall of the image positions the next morning. \"As a result\" signals this cause-and-effect relationship. Choice B is incorrect because better recall is what the opening explanation predicts from more replay, not something that happens in spite of it. Choice C is incorrect because, although both sentences concern memory, the recall score is not a rewording of the overnight replay; it is a separate measurement, taken later, of the outcome that replay is thought to produce. Choice D is incorrect because \"meanwhile\" signals that two things happen at the same time, but the recall test took place the next morning, after the replay was recorded overnight."
+    },
+    {
+      "id": "RW-0535",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Hundreds of tiny glass beads have been found at Kestrel Down, an Iron Age settlement in southern Britain. Because no furnace hot enough to make glass from sand has been discovered there, scholars long assumed that the beads were imported as finished goods. Archaeologist Imogen Achterberg doubts that the beads traveled so far, but she also doubts that they were made from raw materials at Kestrel Down. ______ she proposes that local artisans bought chunks of ready-made glass from traders and remelted them in small clay pots, a process that requires much lower temperatures than making glass from sand.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "For example,"
+        },
+        {
+          "id": "B",
+          "text": "Likewise,"
+        },
+        {
+          "id": "C",
+          "text": "Rather,"
+        },
+        {
+          "id": "D",
+          "text": "In addition,"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Achterberg rejects two explanations: that the beads were imported finished and that they were made from raw materials on site. The last sentence gives the explanation she offers in place of both. \"Rather\" signals an alternative that replaces ideas that have just been ruled out. Choice A is incorrect because her proposal is not an example of her doubts; it is a new explanation that answers them. Choice B is incorrect because \"Likewise\" signals a point similar to the one before, but her proposal differs from both explanations she doubts. Choice D is incorrect because \"In addition\" would introduce a further doubt or another point of the same kind, but the last sentence shifts from what she rejects to what she accepts."
+    },
+    {
+      "id": "RW-0536",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Film composers often give a major character a short musical theme that returns whenever that character appears, so that audiences come to link the melody with the person. Video game composer Renata Okonkwo-Lindahl uses repeated melodies for a different purpose: to give players information. In her score for the game Tidewater, a brief theme plays whenever a player comes near a hidden passage, so that over hours of play the music, rather than anything on the screen, teaches players where secrets lie. ______ in her earlier game Lanternfall, a three-note figure sounds a moment before an enemy attacks, giving attentive players a warning that the screen itself does not provide.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "By contrast,"
+        },
+        {
+          "id": "B",
+          "text": "Similarly,"
+        },
+        {
+          "id": "C",
+          "text": "Consequently,"
+        },
+        {
+          "id": "D",
+          "text": "In other words,"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The text says Okonkwo-Lindahl uses repeated melodies to give players information. In Tidewater, a theme reveals hidden passages that the screen does not show, and in Lanternfall, a figure warns of attacks that the screen does not show. Both games use music in the same way, so \"Similarly\" fits. Choice A is incorrect because, although the text contrasts film scores with Okonkwo-Lindahl's approach, the two games being compared use music for the same purpose rather than different ones. Choice C is incorrect because the Lanternfall music was not caused by the Tidewater music; Lanternfall is in fact the earlier game. Choice D is incorrect because the sentence describes a different game and a different use of a melody, not a restatement of the Tidewater example."
+    },
+    {
+      "id": "RW-0537",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Some critics argue that the late poems of Halina Wrzesniewska, written after she left the city for a farming village, are weaker than the crowded, energetic urban poems that made her famous. Literary scholar Tomasz Ebuka-Reyes disagrees. ______ the late poems are quieter than the earlier ones, and they draw on a much narrower vocabulary. But Ebuka-Reyes contends that this restraint is deliberate: the plain, repeated words echo the slow, repetitive rhythms of the rural life the poems describe.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Therefore,"
+        },
+        {
+          "id": "B",
+          "text": "Indeed,"
+        },
+        {
+          "id": "C",
+          "text": "Granted,"
+        },
+        {
+          "id": "D",
+          "text": "Similarly,"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. After saying that Ebuka-Reyes disagrees with the critics, the text admits a point that seems to support them: the late poems are quieter and use fewer words. The next sentence, beginning with \"But,\" explains why Ebuka-Reyes thinks this feature is a strength. \"Granted\" signals that a writer is conceding a point before answering it. Choice A is incorrect because the poems being quieter is not a conclusion drawn from Ebuka-Reyes's disagreement. Choice B is incorrect because \"Indeed\" would present the sentence as strengthening his disagreement, but quieter poems with a narrower vocabulary are a point the critics could use, which is why the text then answers it with \"But.\" Choice D is incorrect because the sentence does not describe something similar to his disagreement; it acknowledges a fact on the critics' side."
+    },
+    {
+      "id": "RW-0538",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "When populations of mammals become isolated on islands, they often evolve over many generations to differ in size from their relatives on the mainland. The change, however, does not run in a single direction. Small mammals such as rodents frequently grow larger, while large mammals such as elephants and deer frequently shrink; fossils show that elephants about one meter tall at the shoulder once lived on islands in the Mediterranean Sea. ______ island life seems to push mammals that start out very small or very large toward the middle of the size range.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In other words,"
+        },
+        {
+          "id": "B",
+          "text": "For example,"
+        },
+        {
+          "id": "C",
+          "text": "By contrast,"
+        },
+        {
+          "id": "D",
+          "text": "Meanwhile,"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The text explains that on islands, small mammals tend to get bigger and large mammals tend to get smaller. The last sentence sums up this same pattern in different terms: both groups move toward a medium size. \"In other words\" signals a restatement. Choice B is incorrect because the last sentence is a general summary of the pattern, not a specific case of it; the dwarf elephants are the example in the text. Choice C is incorrect because the last sentence agrees with the description of rodents and elephants rather than contrasting with it. Choice D is incorrect because \"Meanwhile\" signals a separate event happening at the same time, but the last sentence describes the same changes already discussed."
+    },
+    {
+      "id": "RW-0539",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "In 2016, an intense marine heat wave struck the shallow reefs around Sarap Island, and surveys that year found that more than half of the corals had bleached, expelling the algae that supply most of their food. Corals that remain bleached for more than a few weeks usually starve. ______ when marine biologist Lucía Bermejo-Tan's team returned to the reefs two years later, most of the bleached colonies had regained their algae and were growing again, a recovery she attributes to cool water that rose from the deep ocean soon after the heat wave ended.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Therefore,"
+        },
+        {
+          "id": "B",
+          "text": "Indeed,"
+        },
+        {
+          "id": "C",
+          "text": "For example,"
+        },
+        {
+          "id": "D",
+          "text": "However,"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The text says that more than half of the corals bleached and that bleached corals usually starve, which leads a reader to expect that many corals died. The last sentence reports the opposite: most bleached corals recovered. \"However\" signals this contrast between what was expected and what happened. Choice A is incorrect because recovery does not follow from the fact that bleached corals usually starve; it goes against it. Choice B is incorrect because \"Indeed\" would introduce a point that confirms or strengthens the warning about starvation, but the corals' recovery contradicts that warning. Choice C is incorrect because the recovering corals are not an example of corals starving; they are an exception to that pattern."
+    },
+    {
+      "id": "RW-0540",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Every known population of the Kelso cave beetle lives in total darkness, and the species has no working eyes. Biologist Amara Venkataraman-Hollis found, however, that the beetle still carries a functioning version of a gene that, in its sighted relatives, helps build the light-sensing cells of the eye. When she examined where in the cave beetle's body the gene is active, she found it switched on not in the head but in the beetle's legs, which are covered in tiny hairs that detect vibrations. ______ the gene appears to have been put to a new use after the beetle's ancestors moved underground and lost their sight.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Thus,"
+        },
+        {
+          "id": "B",
+          "text": "Nevertheless,"
+        },
+        {
+          "id": "C",
+          "text": "For instance,"
+        },
+        {
+          "id": "D",
+          "text": "Previously,"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The text explains that a gene used for eyes in related beetles is active in the cave beetle's vibration-sensing legs instead. The last sentence draws a conclusion from this evidence: the gene has taken on a new job. \"Thus\" signals a conclusion based on what came before. Choice B is incorrect because \"Nevertheless\" signals an idea that goes against the previous sentence, but the finding about the legs supports the conclusion rather than conflicting with it. Choice C is incorrect because the last sentence is a general conclusion about the gene, not a specific example of the findings. Choice D is incorrect because \"Previously\" signals an earlier time, but the last sentence interprets Venkataraman-Hollis's findings rather than describing what happened before her research or before the gene appeared in the legs."
+    },
+    {
+      "id": "RW-0541",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Medieval mapmakers did not always try to show distances and directions accurately. Many world maps of the period were organized around religious and historical meaning instead, placing holy sites at the center and filling the margins with scenes from legend. A map's shape could reflect these priorities as much as the shape of the land itself. ______ on a fourteenth-century world map now kept in the archive of the town of Saint-Aubert, Jerusalem sits at the exact middle, and the Mediterranean Sea is stretched into a narrow band so that the cities important to pilgrims fit neatly along its shores.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "However,"
+        },
+        {
+          "id": "B",
+          "text": "For instance,"
+        },
+        {
+          "id": "C",
+          "text": "In other words,"
+        },
+        {
+          "id": "D",
+          "text": "Similarly,"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The text claims that medieval maps were often shaped by religious meaning rather than accurate geography. The last sentence describes one particular map that shows this: Jerusalem is placed at the center, and the Mediterranean is distorted to fit pilgrimage cities. \"For instance\" introduces a specific example of a general claim. Choice A is incorrect because the Saint-Aubert map supports the claim about medieval maps rather than contradicting it. Choice C is incorrect because the last sentence does not restate the general claim; it moves from the general claim to a single specific map. Choice D is incorrect because \"Similarly\" would require an earlier specific map for the Saint-Aubert map to resemble, but the text before the blank describes medieval maps only in general."
+    },
+    {
+      "id": "RW-0542",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Supporters of a proposed light-rail line in the city of Brannock argue that it will ease congestion on the city's crowded east-west highway. Transportation planner Esi Mbeki-Larsen is skeptical of that claim. In other cities of Brannock's size, she notes, new rail lines have drawn most of their riders from existing bus routes rather than from drivers, leaving highway traffic largely unchanged. ______ she points out, the money needed to build the line would pay for doubling bus service along the east-west corridor for more than twenty years.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nevertheless,"
+        },
+        {
+          "id": "B",
+          "text": "In other words,"
+        },
+        {
+          "id": "C",
+          "text": "As a result,"
+        },
+        {
+          "id": "D",
+          "text": "Moreover,"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Mbeki-Larsen is skeptical of the light-rail line. Her first point is that rail lines elsewhere have not reduced highway traffic, and her second point is that the same money could pay for decades of extra bus service. Both points support her skepticism, so \"Moreover,\" which adds another point in the same direction, fits. Choice A is incorrect because \"Nevertheless\" signals a point that goes against what came before, but the cost comparison strengthens her case against the line. Choice B is incorrect because the cost comparison is a new argument, not a restatement of the point about where riders come from. Choice C is incorrect because the cost of the line is not caused by riders shifting from buses to rail; it is a separate reason to doubt the project."
+    },
+    {
+      "id": "RW-0543",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Psychologist Rangi Te Awa asked two groups of volunteers to learn the meanings of 40 made-up words. One group studied the words in a single two-hour session; the other studied for the same total time but spread across four half-hour sessions on different days. On a quiz given right after each group's final session, the two groups scored about the same. ______ when both groups were quizzed again a month later, the volunteers who had spread out their study remembered nearly twice as many words as those who had studied in one sitting.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "However,"
+        },
+        {
+          "id": "B",
+          "text": "Similarly,"
+        },
+        {
+          "id": "C",
+          "text": "As a result,"
+        },
+        {
+          "id": "D",
+          "text": "In other words,"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The text reports that the two groups scored about the same on the first quiz. The last sentence reports a very different outcome on the later quiz: one group remembered far more words than the other. \"However\" signals this contrast between the two results. Choice B is incorrect because \"Similarly\" would mean the second quiz matched the first, but the groups scored about the same the first time and very differently the second time. Choice C is incorrect because the equal scores on the first quiz did not cause the gap on the second quiz. Choice D is incorrect because the month-later result is a new finding that differs from the first quiz, not a restatement of it."
     }
   ]
 }

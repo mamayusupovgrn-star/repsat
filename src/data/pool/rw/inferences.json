@@ -304,6 +304,276 @@
       "explanation": "Choice B is the best answer. The text says the wind turns the sails, the sails power the grinding stones, and on a calm day the sails do not move, so the miller could not grind grain without wind. Choice A is incorrect because it reverses the text: calm days stop the sails, so less flour, not more, would be ground. Choice C is incorrect because the text describes the windmill grinding grain and never mentions pumping water. Choice D is incorrect because the text says nothing about the weight of the sails or how it affects grinding speed."
     },
     {
+      "id": "RW-0436",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Sea otters eat clams, mussels, and other shellfish with hard shells. To reach the food inside, an otter floats on its back at the water's surface, places a stone on its chest, and bangs the shellfish against the stone until the shell cracks. Many otters keep a favorite stone tucked into a loose pouch of skin under one front leg and carry it with them as they dive for more food. Keeping a stone in this pouch most likely means that an otter ______.",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "can crack shellfish only while it is deep underwater"
+        },
+        {
+          "id": "B",
+          "text": "does not have to search for a new stone each time it catches a shellfish"
+        },
+        {
+          "id": "C",
+          "text": "eats mostly soft foods that do not need to be cracked"
+        },
+        {
+          "id": "D",
+          "text": "uses the stone mainly to defend itself from predators"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The text says an otter needs a stone to crack open shellfish and that it carries a favorite stone in its pouch while it dives for food, so it already has a stone ready whenever it catches something. Choice A is incorrect because the text says the otter cracks shells while floating on its back at the surface. Choice C is incorrect because the text says sea otters eat shellfish with hard shells. Choice D is incorrect because the text describes the stone only as a tool for cracking shells and never mentions predators."
+    },
+    {
+      "id": "RW-0437",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Plants lose water through tiny openings in their leaves, and broad, flat leaves have a large surface through which water can escape. Most cactus plants, which grow in dry deserts, have no broad leaves at all. Instead, they are covered in thin spines, and they carry out most of their food-making in their thick green stems. This information suggests that a cactus's lack of broad leaves ______.",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "makes it harder for the cactus to survive in a desert"
+        },
+        {
+          "id": "B",
+          "text": "allows the cactus to grow faster than plants with broad leaves"
+        },
+        {
+          "id": "C",
+          "text": "means the cactus cannot make its own food"
+        },
+        {
+          "id": "D",
+          "text": "helps the cactus hold on to water in a dry environment"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The text says broad leaves have a large surface through which water escapes, and cacti, which live in dry deserts, have no broad leaves. Without that large surface, a cactus loses less water, which helps it in a dry place. Choice A is incorrect because it reverses the logic: losing less water would make desert survival easier, not harder. Choice B is incorrect because the text never compares how fast cacti and other plants grow. Choice C is incorrect because the text says cacti carry out most of their food-making in their green stems."
+    },
+    {
+      "id": "RW-0438",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Baker Tomás Arceo has noticed that bread dough rises quickly in his warm kitchen but much more slowly in his cool basement storeroom. He prefers to let his dough rise slowly overnight, because he finds that slowly risen dough gives his bread a richer flavor. Tonight, after mixing a batch of dough, Arceo will most likely ______.",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "leave the dough to rise in the cool basement storeroom"
+        },
+        {
+          "id": "B",
+          "text": "place the dough next to the warm oven in his kitchen"
+        },
+        {
+          "id": "C",
+          "text": "bake the dough right away without letting it rise"
+        },
+        {
+          "id": "D",
+          "text": "add extra flour so that the dough rises faster"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Arceo wants his dough to rise slowly overnight, and he has noticed that dough rises slowly in his cool basement storeroom, so he will most likely leave it there. Choice B is incorrect because the text says dough rises quickly in the warm kitchen, which is the opposite of what Arceo wants. Choice C is incorrect because the text says he prefers to let his dough rise overnight before baking. Choice D is incorrect because the text never mentions extra flour, and Arceo wants slower rising, not faster."
+    },
+    {
+      "id": "RW-0439",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "The Arctic fox lives in the far north, where the ground is covered in snow for much of the year. In winter, the fox's thick coat is white. When the snow melts in summer, revealing brown and gray rocks and soil, the fox sheds its white fur and grows a thinner brown or gray coat. This seasonal change in color suggests that the Arctic fox's coat ______.",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "stays the same color throughout the year"
+        },
+        {
+          "id": "B",
+          "text": "is thinnest during the coldest months"
+        },
+        {
+          "id": "C",
+          "text": "helps the fox blend in with its surroundings in each season"
+        },
+        {
+          "id": "D",
+          "text": "turns white only in places where snow never falls"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The fox's coat is white when the ground is snowy and brown or gray when the ground shows brown and gray rocks and soil, so in each season the coat matches its surroundings. Choice A is incorrect because the text says the coat changes from white in winter to brown or gray in summer. Choice B is incorrect because it reverses the text, which says the winter coat is thick and the summer coat is thinner. Choice D is incorrect because the text says the coat turns white in winter, when the ground is covered in snow."
+    },
+    {
+      "id": "RW-0440",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Beavers build dams across streams, creating deep ponds. In the middle of a pond, they build a dome-shaped home called a lodge out of sticks and mud. The entrances to the lodge are underwater, so a beaver must swim below the surface to get inside. Wolves, coyotes, and other animals that hunt beavers do most of their hunting on land and rarely dive underwater. The underwater entrances therefore most likely ______.",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "help keep beavers safe from predators that hunt on land"
+        },
+        {
+          "id": "B",
+          "text": "make it easier for wolves to reach beavers inside the lodge"
+        },
+        {
+          "id": "C",
+          "text": "allow beavers to enter the lodge without getting wet"
+        },
+        {
+          "id": "D",
+          "text": "are used mainly to store food for the winter"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. To get into the lodge, an animal must dive underwater, and the predators that hunt beavers mostly hunt on land and rarely dive. So the underwater entrances keep those predators out and help protect the beavers. Choice B is incorrect because it reverses the text: wolves rarely dive, so underwater entrances make the lodge harder for them to reach. Choice C is incorrect because the text says a beaver must swim below the surface to get inside. Choice D is incorrect because the text never mentions storing food."
+    },
+    {
+      "id": "RW-0441",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "On long sea voyages in the 1700s and 1800s, sailors often ate hardtack, a simple cracker made from flour, water, and sometimes salt. Hardtack was baked several times until almost all of its moisture was gone, leaving it extremely hard and dry. Because moisture helps mold and bacteria grow, foods with little moisture spoil slowly. As a result, hardtack ______.",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "had to be eaten within a day or two of baking"
+        },
+        {
+          "id": "B",
+          "text": "was soft and easy to chew"
+        },
+        {
+          "id": "C",
+          "text": "was made mostly from fresh fruit"
+        },
+        {
+          "id": "D",
+          "text": "could be stored for long periods during a voyage"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The text says hardtack had almost no moisture and that foods with little moisture spoil slowly, so hardtack could last a long time on a voyage. Choice A is incorrect because it reverses the text: a food that spoils slowly would not need to be eaten within a day or two. Choice B is incorrect because the text says hardtack was extremely hard and dry. Choice C is incorrect because the text says hardtack was made from flour, water, and sometimes salt."
+    },
+    {
+      "id": "RW-0442",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Fireflies are beetles that make light inside their bodies. At night, male fireflies fly through the air flashing their lights, and females waiting on the ground answer with flashes of their own. Each firefly species has its own flash pattern, with a particular number and length of flashes, and females usually answer only males that flash their own species' pattern. These details suggest that flash patterns help fireflies ______.",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "find their way home in the dark"
+        },
+        {
+          "id": "B",
+          "text": "find mates that belong to their own species"
+        },
+        {
+          "id": "C",
+          "text": "scare away animals that might eat them"
+        },
+        {
+          "id": "D",
+          "text": "spot the insects that they hunt for food"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Males flash, females answer, and females usually answer only males flashing their own species' pattern. This exchange lets males and females of the same species find each other. Choice A is incorrect because the text never mentions fireflies finding their way home. Choice C is incorrect because the text says nothing about predators. Choice D is incorrect because the text never mentions fireflies hunting."
+    },
+    {
+      "id": "RW-0443",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Honeybees do not hibernate in winter. Instead, the bees in a hive gather into a tight ball and shiver their flight muscles, which produces heat that keeps the group warm. All that shivering takes energy, which the bees get by eating honey they stored during the warmer months. A hive that stored only a small amount of honey before winter would most likely ______.",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "stay warmer than a hive that stored a large amount of honey"
+        },
+        {
+          "id": "B",
+          "text": "stop needing to shiver once the weather turned cold"
+        },
+        {
+          "id": "C",
+          "text": "have trouble keeping its bees warm through the winter"
+        },
+        {
+          "id": "D",
+          "text": "spend the winter hibernating instead of shivering"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The bees stay warm by shivering, and the energy for shivering comes from stored honey. A hive with little honey would run low on energy, so it would likely struggle to stay warm all winter. Choice A is incorrect because it reverses the logic: less honey means less energy for making heat. Choice B is incorrect because the text says shivering is how the bees keep warm in winter. Choice D is incorrect because the text says honeybees do not hibernate."
+    },
+    {
+      "id": "RW-0444",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "The ancient Romans built aqueducts, long channels that carried fresh water into their cities. Most aqueducts had no pumps. Instead, each channel sloped gently downhill along its whole length, so that gravity alone pulled the water from its source toward the city. For an aqueduct like this to work, the spring or lake that supplied its water had to be ______.",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "higher than the city it supplied"
+        },
+        {
+          "id": "B",
+          "text": "inside the walls of the city"
+        },
+        {
+          "id": "C",
+          "text": "lower than the city it supplied"
+        },
+        {
+          "id": "D",
+          "text": "connected to a set of pumps"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The channel sloped downhill from the water's source to the city, and gravity pulled the water along, so the source had to sit higher than the city. Choice B is incorrect because the text describes long channels that carried water into cities, which means the sources were outside them. Choice C is incorrect because water pulled only by gravity flows downhill, so a source lower than the city could not supply it. Choice D is incorrect because the text says most aqueducts had no pumps."
+    },
+    {
       "id": "RW-0185",
       "section": "rw",
       "domain": "Information and Ideas",
@@ -604,6 +874,276 @@
       "explanation": "Choice D is the best answer. The crystal is useful for finding the sun when clouds hide it, and Halvorsen's volunteers found the sun accurately under thin overcast but only guessed under thick clouds. So a crystal like this would have helped sailors most on thinly clouded days. Choice A is incorrect because the test showed the crystals do work under some cloudy skies, so nothing suggests the sagas exaggerated. Choice B is incorrect because volunteers succeeded under thin overcast, and the text says nothing about other ways sailors might have found their way. Choice C is incorrect because the text never compares the crystals with any other navigation method."
     },
     {
+      "id": "RW-0445",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Many frogs attract mates by calling, and a call that is drowned out by background noise may go unheard. Herpetologist Camila Ortiz studied one species of tree frog that lives beside both rushing mountain streams and quiet ponds. The roar of a stream is made up mostly of low-pitched sound. Ortiz found that frogs living beside streams called at a noticeably higher pitch than frogs living beside ponds. When she played recordings of stream noise near ponds, the pond frogs raised the pitch of their calls within minutes. These results suggest that ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "the frogs living beside streams belong to a different species from the frogs living beside ponds."
+        },
+        {
+          "id": "B",
+          "text": "frogs living beside ponds call more often than frogs living beside streams do."
+        },
+        {
+          "id": "C",
+          "text": "the frogs can adjust the pitch of their calls in a way that may keep the calls from being drowned out by low-pitched noise."
+        },
+        {
+          "id": "D",
+          "text": "high-pitched calls travel farther than low-pitched calls in every kind of environment."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Stream noise is mostly low-pitched, stream frogs call at a higher pitch, and pond frogs raised their pitch within minutes when they heard recorded stream noise. Together, these results show that the frogs can shift their pitch, and that they do so in a way that would move their calls away from the low-pitched noise that could drown them out. Choice A is incorrect because the text says Ortiz studied one species, and the pond frogs' quick change shows the difference is not due to separate species. Choice B is incorrect because the study measured the pitch of the calls, not how often the frogs called. Choice D is incorrect because the text never tests how far calls travel, let alone in every environment."
+    },
+    {
+      "id": "RW-0446",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Before printing, books were copied by hand, and each scribe could introduce new mistakes. When later copies share an unusual mistake, scholars often take this as a sign that those copies descend from the same flawed source. Historian Ingrid Solberg compared copies of a twelfth-century book about medicinal plants. The oldest surviving copy contains a complete passage on willow bark and spells every plant name in the usual way. Two later copies, one made at a monastery in Bavaria and one in Flanders, both leave out the same line of the willow-bark passage, and both misspell the name of one herb in a way found in no other known copy. Solberg's findings suggest that the Bavarian and Flemish copies ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "probably descend from a shared source that already lacked the line and contained the unusual misspelling."
+        },
+        {
+          "id": "B",
+          "text": "were both made by a single scribe who worked at the two monasteries."
+        },
+        {
+          "id": "C",
+          "text": "are more accurate than the oldest surviving copy of the book."
+        },
+        {
+          "id": "D",
+          "text": "were each copied directly from the oldest surviving copy of the book."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The two later copies share two unusual mistakes, a missing line and a misspelling found in no other copy, and the text says shared unusual mistakes are a sign of descent from the same flawed source. Since the oldest copy has neither mistake, the two copies most likely come from some other source that already had both errors. Choice B is incorrect because the text gives no information about who the scribes were, and a shared source explains the matching errors without requiring a single scribe. Choice C is incorrect because the later copies leave out a line that the oldest copy includes and misspell a name that the oldest copy spells correctly, so they are less accurate, not more. Choice D is incorrect because the oldest copy contains the full passage and the usual spelling, so copying directly from it would require two scribes to make the same two unusual mistakes on their own."
+    },
+    {
+      "id": "RW-0447",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "For decades, the farmers market in the town of Kestrel Bay was held on Saturday mornings. Two years ago, organizers moved it to Thursday evenings. Sociologist Rania Haddad compared visitor surveys from the year before the move and the year after it. The total number of visitors stayed nearly the same. However, the share of visitors under 40 years old rose from about one-quarter to about one-half, and the number of retired visitors fell by nearly as much as the number of younger visitors grew. Haddad's comparison suggests that moving the market to Thursday evenings ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "attracted many more visitors overall than the Saturday market had."
+        },
+        {
+          "id": "B",
+          "text": "made the market more popular with retired visitors than it had been before."
+        },
+        {
+          "id": "C",
+          "text": "led the market's vendors to raise their prices."
+        },
+        {
+          "id": "D",
+          "text": "changed who came to the market more than it changed how many people came."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. After the move, the total number of visitors stayed nearly the same, but the mix of visitors shifted sharply: younger visitors went from about a quarter to about half of the crowd, while retired visitors dropped by about the same number. So the move mainly changed who attended, not how many people attended. Choice A is incorrect because the text says the total number of visitors stayed nearly the same. Choice B is incorrect because the number of retired visitors fell after the move. Choice C is incorrect because the text never mentions vendors or prices."
+    },
+    {
+      "id": "RW-0448",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "A mountain wildflower studied by botanist Arjun Mehta closes its petals each evening. Because dusk brings both fading light and falling temperatures, it was unclear which change causes the flowers to close. On sunny afternoons, Mehta covered some open flowers with dark cloth that blocked the light without changing the air temperature around them, and those flowers closed within an hour. He chilled other open flowers with a stream of cold air while leaving them in full sunlight, and those flowers stayed open. Mehta's results suggest that ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "the flowers close each evening mainly to protect their pollen from cold night air."
+        },
+        {
+          "id": "B",
+          "text": "a drop in light, rather than a drop in temperature, likely causes the flowers to close."
+        },
+        {
+          "id": "C",
+          "text": "chilled flowers close more quickly than shaded flowers do."
+        },
+        {
+          "id": "D",
+          "text": "the flowers are unable to respond to any change in their surroundings."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Mehta separated the two changes that happen at dusk. Blocking the light without changing the temperature made the flowers close, while cooling them in full sunlight did not, so falling light, not falling temperature, appears to be the cause. Choice A is incorrect because the study tested what makes the flowers close, not why closing might help them, and cold air alone did not make them close. Choice C is incorrect because the chilled flowers stayed open, while the shaded flowers closed within an hour. Choice D is incorrect because the shaded flowers responded to the loss of light by closing."
+    },
+    {
+      "id": "RW-0449",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "On coral reefs, small fish called cleaner wrasse set up “cleaning stations” where larger fish come to have parasites picked off their bodies. Marine biologist Keoni Kahale removed all the cleaner wrasse from several small reef patches while leaving similar nearby patches untouched. After eighteen months, fish on the patches without wrasse carried more parasites than fish on the untouched patches, and divers counted fewer kinds of fish visiting the patches without wrasse. These findings suggest that ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "cleaner wrasse feed on other small reef fish as well as on parasites."
+        },
+        {
+          "id": "B",
+          "text": "the patches without wrasse came to have more living coral than the untouched patches."
+        },
+        {
+          "id": "C",
+          "text": "fish on a reef would carry no parasites at all as long as cleaner wrasse were present."
+        },
+        {
+          "id": "D",
+          "text": "the presence of cleaner wrasse may help draw a wider variety of fish to a reef patch."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Kahale compared similar patches that differed in whether wrasse were present. Where the wrasse were removed, fish carried more parasites and fewer kinds of fish visited, which suggests that having wrasse around helps attract a wider range of fish. Choice A is incorrect because the text describes wrasse picking parasites off fish and never says they eat other fish. Choice B is incorrect because the study did not measure the amount of coral. Choice C is incorrect because fish on the untouched patches carried fewer parasites than fish on the other patches, not none at all."
+    },
+    {
+      "id": "RW-0450",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Quinoa, a crop grown for its small seeds, was first raised in the Andes Mountains of South America. Wild quinoa plants produce small seeds with thick, hard coats. When people plant and harvest a crop year after year, the plants can gradually come to produce larger seeds with thinner coats, because farmers tend to replant the seeds that are easiest to cook and eat. Archaeologist Sofía Mamani examined charred quinoa seeds from a highland settlement. Seeds from the site's oldest layers were small and thick-coated, while seeds from its youngest layers were noticeably larger and thin-coated. Mamani's findings suggest that, over time, people at the site ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "shifted from gathering wild quinoa to growing it as a crop."
+        },
+        {
+          "id": "B",
+          "text": "stopped eating quinoa and began eating other plants instead."
+        },
+        {
+          "id": "C",
+          "text": "learned how to grow quinoa from people living along the coast."
+        },
+        {
+          "id": "D",
+          "text": "came to prefer thick-coated seeds because they kept longer in storage."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The oldest seeds match wild quinoa, with small, thick-coated seeds, while the youngest seeds are larger and thin-coated, the traits the text says develop when people plant and harvest a crop year after year. This change points to a shift from gathering wild plants to farming them. Choice B is incorrect because quinoa seeds appear in the youngest layers, so people were still using quinoa. Choice C is incorrect because the text says nothing about where the people learned to farm. Choice D is incorrect because the seeds became thin-coated over time, and the text never discusses storage."
+    },
+    {
+      "id": "RW-0451",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Many songbirds time their nesting so that their chicks hatch when the insects they eat are most plentiful. Ornithologist Gabriel Mensah has tracked a population of warblers that spends the winter in Africa and nests each spring in a European forest. Over twenty years, warming springs have caused the forest's caterpillars to reach their peak numbers about ten days earlier than they used to. During the same period, the date on which the warblers arrive in the forest has barely changed. These observations suggest that ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "the warblers decide when to migrate based on spring temperatures in the European forest."
+        },
+        {
+          "id": "B",
+          "text": "the caterpillars in the forest now reach their peak numbers later in spring than they once did."
+        },
+        {
+          "id": "C",
+          "text": "warbler chicks may increasingly hatch after the period when caterpillars are most plentiful."
+        },
+        {
+          "id": "D",
+          "text": "the number of warblers nesting in the forest has fallen by half over the twenty years."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The caterpillar peak now comes about ten days earlier, but the warblers still arrive at about the same time as before. If the birds nest on their old schedule, their chicks may hatch after the caterpillars have already peaked. Choice A is incorrect because the forest's springs have warmed, yet the warblers' arrival date has barely changed, which suggests they are not timing their trip by the forest's temperatures. Choice B is incorrect because it reverses the text, which says the peak now comes earlier. Choice D is incorrect because the text gives no information about the number of warblers."
+    },
+    {
+      "id": "RW-0452",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Bread goes stale mainly because starch molecules that were loosened during baking slowly line back up into stiff, orderly crystals, not simply because the bread dries out. Food scientist Kwame Owusu measured how quickly this crystallization happens at different temperatures. He found that it proceeds fastest at temperatures just above freezing, like those inside a refrigerator, more slowly at room temperature, and almost not at all once bread is frozen. Owusu's findings suggest that ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "bread goes stale only when it loses moisture to the surrounding air."
+        },
+        {
+          "id": "B",
+          "text": "a loaf kept in a refrigerator would likely go stale sooner than an identical loaf kept on a kitchen counter."
+        },
+        {
+          "id": "C",
+          "text": "freezing bread speeds up the process that makes it go stale."
+        },
+        {
+          "id": "D",
+          "text": "bread kept at room temperature will never go stale."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Staling comes mainly from starch crystallizing, and Owusu found that this happens fastest at refrigerator temperatures and more slowly at room temperature. So a refrigerated loaf should go stale sooner than one left on the counter. Choice A is incorrect because the text says staling is not simply a matter of drying out. Choice C is incorrect because it reverses the finding: crystallization almost stops once bread is frozen. Choice D is incorrect because crystallization still happens at room temperature, just more slowly."
+    },
+    {
+      "id": "RW-0453",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "In parts of the northern United States, large granite boulders sit alone in fields where the bedrock beneath is limestone. Geologist Aiyana Whitehorse found that the boulders' minerals closely match those of granite outcrops about 200 kilometers to the north. She found no trace of a river, past or present, running from those outcrops toward the fields, and the boulders are far too large to have been moved by wind or by people. During the last ice age, however, thick sheets of ice spread southward across the region, scraping up rock as they moved and dropping it when the ice later melted. Whitehorse's findings suggest that the boulders ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "formed in the fields from the limestone bedrock beneath them."
+        },
+        {
+          "id": "B",
+          "text": "were carried to the fields by a river that has since dried up."
+        },
+        {
+          "id": "C",
+          "text": "were moved to the fields by early farmers clearing their land."
+        },
+        {
+          "id": "D",
+          "text": "were likely carried south from the outcrops by the ice sheets and left behind when the ice melted."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The boulders match granite 200 kilometers to the north, and Whitehorse ruled out rivers, wind, and people as ways they could have arrived. The remaining explanation in the text is the ice sheets, which moved south across the region, picked up rock, and dropped it when they melted. Choice A is incorrect because the boulders are granite that matches outcrops to the north, not the limestone beneath the fields. Choice B is incorrect because Whitehorse found no trace of any river, past or present, running from the outcrops to the fields. Choice C is incorrect because the text says the boulders are far too large to have been moved by people."
+    },
+    {
       "id": "RW-0195",
       "section": "rw",
       "domain": "Information and Ideas",
@@ -879,7 +1419,7 @@
         }
       ],
       "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. A useful shelter in the study area must hold about 50 kilograms, and only Shelters 2 and 3 passed that test. Of those two, Shelter 2 stayed warmer (20 degrees above the outside air versus 12), so its blocks give the warmest shelter that can still bear the expected snow. Choice A is incorrect because Shelter 1's roof failed the 50-kilogram test, so it couldn't handle the heaviest expected snowfall even though it stayed warmest. Choice B is incorrect because the table shows only that Shelters 2 and 3 both held the load, not which roof was stronger, and Shelter 3 was much colder than Shelter 2. Choice C is incorrect because it reverses the pattern: in the table, denser blocks made the shelters colder, not warmer."
+      "explanation": "Choice D is the best answer. A useful shelter in the study area must hold about 50 kilograms, and only Shelters 2 and 3 passed that test. Of those two, Shelter 2 stayed warmer (20 degrees above the outside air versus 12), so its blocks give the warmest shelter that can still bear the expected snow. Choice A is incorrect because Shelter 1's roof failed the 50-kilogram test, so it couldn't handle the heaviest expected snowfall even though it stayed warmest. Choice B is incorrect because, although the text says denser snow makes a stronger roof, the roof needs only to hold about 50 kilograms, and Shelter 2 already does that while staying much warmer than Shelter 3 (20 degrees above the outside air versus 12). Choice C is incorrect because it reverses the pattern: in the table, denser blocks made the shelters colder, not warmer."
     },
     {
       "id": "RW-0203",
@@ -940,6 +1480,315 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is the best answer. The text says massive stars push gas away, and the area near the cluster now has little dense gas and no new stars forming, so the cluster may have stopped star formation nearby. The outer clumps, though, started collapsing before the cluster even existed, so the cluster can't have set them off. Choice B is incorrect because it reverses the timeline: the outer clumps began collapsing before the massive stars formed, so the stars' radiation could not have started that collapse. Choice C is incorrect because the text describes outer clumps that are still forming stars and gives no evidence about when star formation will end across the whole nebula. Choice D is incorrect because the text describes only one nebula and never says massive stars can form only at a nebula's center."
+    },
+    {
+      "id": "RW-0454",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "In a hilly farming region, ecologist Ruth Abernathy-Osei noticed that meadows grazed by goats contained more kinds of wildflowers than meadows that were not grazed. One explanation is that goats feed heavily on tall grasses that would otherwise shade out small flowering plants. Another is that farmers simply choose to graze goats on meadows with richer soil, which can support more plant species. To test these ideas, Abernathy-Osei fenced goats out of one half of each of several grazed meadows. After four years, the fenced halves had taller grass and fewer wildflower species than the grazed halves, even though soil tests showed that the two halves of each meadow had nearly identical soil. These results suggest that ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "goats in the region prefer to eat wildflowers rather than tall grasses."
+        },
+        {
+          "id": "B",
+          "text": "grazing itself likely helps maintain wildflower variety, so the original pattern was not simply a result of farmers choosing meadows with richer soil."
+        },
+        {
+          "id": "C",
+          "text": "soil quality has no effect on how many wildflower species a meadow can support."
+        },
+        {
+          "id": "D",
+          "text": "fencing goats out of a meadow would increase the number of wildflower species it contains."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. By splitting each meadow in half, Abernathy-Osei compared areas with nearly identical soil that differed only in whether goats grazed there. The grazed halves kept more wildflower species, while the fenced halves grew taller grass and lost species, so grazing itself seems to matter, and differences in soil can't explain the result. Choice A is incorrect because the grazed halves had more wildflower species, which would be unlikely if goats mainly ate wildflowers; the taller grass in the fenced halves instead fits goats eating grass. Choice C is incorrect because the study kept soil the same within each meadow, so it never tested whether soil quality matters. Choice D is incorrect because it reverses the result: the fenced halves had fewer wildflower species."
+    },
+    {
+      "id": "RW-0455",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "In the mid-1800s, one European country replaced its expensive postal rates, which depended on how far a letter traveled, with a single low rate for any letter sent within the country. Within two years, the number of letters mailed each year had more than doubled. Some historians credit this jump mainly to the lower price; others point out that more people were learning to read and write during the same period. Historian Teodora Vasić found that the adult literacy rate rose by only about two percentage points over those two years, roughly the same pace at which it had risen during the previous decade, when the yearly number of letters had barely changed. Vasić's findings suggest that ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "rising literacy had no effect at all on how many letters people sent during the 1800s."
+        },
+        {
+          "id": "B",
+          "text": "letters sent after the rate change were shorter, on average, than letters sent before it."
+        },
+        {
+          "id": "C",
+          "text": "most adults in the country could not read or write before the rate change."
+        },
+        {
+          "id": "D",
+          "text": "the new low rate, rather than growing literacy, likely accounts for most of the sudden increase in letters."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Literacy rose at the same slow, steady pace both before and after the rate change, yet letter volume barely changed during the earlier decade and then more than doubled right after the new rate began. Because the steady rise in literacy didn't produce a jump before, it is unlikely to explain the sudden jump after, which leaves the price cut as the better explanation. Choice A is incorrect because the findings show only that literacy can't explain this sudden jump, not that literacy never affected letter writing at any point in the century. Choice B is incorrect because the text says nothing about the length of letters. Choice C is incorrect because the text gives only how much the literacy rate changed, not what share of adults could read before the change."
+    },
+    {
+      "id": "RW-0456",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Traffic noise from a busy road can make it hard for students in nearby classrooms to concentrate. Acoustic engineer Hamid Rezaei tested four materials for a fence that a school plans to build along such a road. The school has set two requirements: the fence must reduce noise in the classrooms by at least 10 decibels, and each fence panel must weigh no more than 25 kilograms so that it can be mounted on the school's existing posts. Rezaei's results suggest that ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "recycled plastic is the only one of the four materials that meets both of the school's requirements."
+        },
+        {
+          "id": "B",
+          "text": "concrete would be the best choice for the school, since it reduced noise the most."
+        },
+        {
+          "id": "C",
+          "text": "wood would be the best choice for the school, since its panels were the lightest."
+        },
+        {
+          "id": "D",
+          "text": "the heavier a fence panel is, the more it reduces noise."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. A panel must cut noise by at least 10 decibels and weigh no more than 25 kilograms. Wood is light enough (18 kilograms) but cuts noise by only 8 decibels; steel sheet (9 decibels, 30 kilograms) and concrete (18 decibels, 60 kilograms) are too heavy. Only recycled plastic, at 12 decibels and 22 kilograms, meets both requirements. Choice B is incorrect because concrete panels weigh 60 kilograms, far more than the 25-kilogram limit. Choice C is incorrect because wood reduced noise by only 8 decibels, short of the required 10. Choice D is incorrect because the table breaks this pattern: steel sheet panels weigh more than recycled plastic panels (30 versus 22 kilograms) but reduce noise less (9 versus 12 decibels).",
+      "assets": [
+        {
+          "id": "RW-0456-T1",
+          "kind": "table",
+          "title": "Noise Reduction and Panel Weight of Four Fence Materials",
+          "altText": "Table listing four fence materials, how many decibels each reduced classroom noise, and how many kilograms each fence panel weighs.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Noise Reduction and Panel Weight of Four Fence Materials",
+            "headers": [
+              "Material",
+              "Noise reduction (decibels)",
+              "Weight per panel (kg)"
+            ],
+            "rows": [
+              [
+                "Wood",
+                "8",
+                "18"
+              ],
+              [
+                "Recycled plastic",
+                "12",
+                "22"
+              ],
+              [
+                "Steel sheet",
+                "9",
+                "30"
+              ],
+              [
+                "Concrete",
+                "18",
+                "60"
+              ]
+            ]
+          }
+        }
+      ]
+    },
+    {
+      "id": "RW-0457",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Around the year 1400, the residents of a low-lying coastal village abandoned it. Archaeologist Nomvula Dlamini has weighed two explanations: that the village was destroyed in a conflict, or that rising seawater spoiled the fields its people farmed. Dlamini found no burned buildings, damaged walls, or weapons dating from the time the village was abandoned. In soil from the village's fields, however, she found that pollen from salt-tolerant plants became abundant in the decades just before the village emptied. A neighboring village on higher ground, whose people farmed the same crops, remained occupied for another two centuries. Dlamini's evidence is most consistent with the idea that ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "the residents of the low-lying village moved to the neighboring village on higher ground."
+        },
+        {
+          "id": "B",
+          "text": "rising seawater forced people to abandon every village along that stretch of coast around 1400."
+        },
+        {
+          "id": "C",
+          "text": "seawater reaching the low-lying village's fields, rather than violence, led its residents to leave."
+        },
+        {
+          "id": "D",
+          "text": "the neighboring village was destroyed in a conflict soon after 1400."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Dlamini found no signs of conflict, such as burning, damaged walls, or weapons, but she did find that salt-tolerant plants spread through the fields just before the village emptied, which points to seawater reaching them. The neighboring village on higher ground, growing the same crops, lasted another two centuries, which fits a problem that struck low ground rather than one that ruined those crops everywhere. Choice A is incorrect because the text never says where the residents went after leaving. Choice B is incorrect because the neighboring village on higher ground stayed occupied for two more centuries, so not every village was abandoned. Choice D is incorrect because the text says the neighboring village remained occupied for another two centuries and gives no evidence of conflict there."
+    },
+    {
+      "id": "RW-0458",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "When a city adds a protected bike lane to a street, the number of cyclists on that street usually rises. Skeptics argue that such lanes mostly pull cyclists away from nearby streets rather than leading more people to cycle. Transportation researcher Akosua Mensah-Larbi counted cyclists for a year before and a year after the city of Port Aldine added protected lanes to five main streets. Cycling on those five streets rose by about 40 percent. On the parallel streets nearby, which got no new lanes, cyclist counts stayed nearly the same, and automatic counters across the rest of the city recorded a modest overall increase in cycling. Mensah-Larbi's data suggest that ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "most of the new cyclists on the five streets had previously driven cars to work."
+        },
+        {
+          "id": "B",
+          "text": "the new lanes likely led additional people to cycle rather than simply moving existing cyclists from nearby streets."
+        },
+        {
+          "id": "C",
+          "text": "the new lanes reduced the amount of car traffic on the five main streets."
+        },
+        {
+          "id": "D",
+          "text": "the rise in cycling on the five streets came almost entirely from cyclists who had once used the parallel streets."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. If the lanes had only pulled riders off nearby routes, cycling on the parallel streets should have dropped. Instead, counts there stayed nearly the same, and cycling rose modestly across the rest of the city. So the 40 percent gain on the five streets seems to reflect new cycling, not just cyclists switching routes. Choice A is incorrect because the study counted cyclists and never asked how the new cyclists had traveled before. Choice C is incorrect because the text gives no data on car traffic. Choice D is incorrect because cyclist counts on the parallel streets stayed nearly the same, which shows that riders did not leave those streets in large numbers."
+    },
+    {
+      "id": "RW-0459",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "An anonymous political pamphlet printed in 1774 has long been credited to the essayist Edmund Harrowgate, mainly because it uses several uncommon words that appear often in his signed essays. Literary scholar Marguerite Okonkwo-Ellis examined dozens of other pamphlets printed in the same city that year and found that those words were widely used by many writers there at the time. She also found that the pamphlet repeatedly spells certain words, such as “honor,” in ways that differ from the spellings, such as “honour,” that Harrowgate used in all of his surviving letters and signed works. Okonkwo-Ellis's findings ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "prove that Harrowgate could not have written the pamphlet."
+        },
+        {
+          "id": "B",
+          "text": "show that the pamphlet was written by one of the other writers whose pamphlets she examined."
+        },
+        {
+          "id": "C",
+          "text": "strengthen the case for Harrowgate's authorship, since the pamphlet shares his favorite words."
+        },
+        {
+          "id": "D",
+          "text": "weaken the main reason for crediting the pamphlet to Harrowgate and add a reason to doubt that he wrote it."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The pamphlet was credited to Harrowgate mainly because of shared vocabulary, but Okonkwo-Ellis found that many writers in the city used those words, so the vocabulary no longer points to him in particular. On top of that, the pamphlet's spellings clash with the ones Harrowgate used throughout his known writing, which gives a new reason for doubt. Choice A is incorrect because evidence that weakens a claim doesn't prove it false; the findings make Harrowgate a less likely author without ruling him out. Choice B is incorrect because the findings show that many writers used the same words, which doesn't point to any one of them as the author. Choice C is incorrect because the shared words turned out to be common among many writers, so they no longer single out Harrowgate."
+    },
+    {
+      "id": "RW-0460",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Some studies have found that potted houseplants can remove formaldehyde, a common indoor air pollutant, from sealed chambers. Environmental scientist Ji-woo Park investigated which part of a potted plant is responsible. In one sealed chamber, she placed a potted plant; in a second, a pot of the same soil with no plant; and in a third, the same kind of plant growing in soil that had been sterilized by heating, which kills the microorganisms that live in soil. Over two days, formaldehyde levels fell sharply in the first chamber and nearly as much in the second, but only slightly in the third. Park's results suggest that ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "microorganisms in the soil, rather than the plant itself, were responsible for most of the drop in formaldehyde."
+        },
+        {
+          "id": "B",
+          "text": "keeping houseplants would sharply reduce formaldehyde levels in ordinary homes, which are not sealed."
+        },
+        {
+          "id": "C",
+          "text": "the plant removed most of the formaldehyde by taking it in through its leaves."
+        },
+        {
+          "id": "D",
+          "text": "sterilized soil removes formaldehyde more effectively than ordinary soil does."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Soil with no plant removed nearly as much formaldehyde as a whole potted plant, so the plant wasn't needed for most of the effect. When the soil's microorganisms were killed, even a plant growing in that soil removed only a little. Together, these results point to the soil's microorganisms as the main cause. Choice B is incorrect because the study used only sealed chambers and says nothing about ordinary homes, where air moves in and out. Choice C is incorrect because the plant in sterilized soil removed only a little formaldehyde, which suggests the plant's leaves did not do most of the work. Choice D is incorrect because it reverses the results: the chamber with sterilized soil had the smallest drop."
+    },
+    {
+      "id": "RW-0461",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "On a moon with no wind or rain to wear down its surface, craters from meteorite impacts pile up over time, so an older surface generally shows more craters than a younger one. Planetary scientist Olusegun Bakare found that the smooth plains of one icy moon have far fewer craters than its rugged highlands. One explanation is that the plains are younger, having been covered by fresh material that buried the older craters. Another is that the plains are made of softer ice that slowly flows, gradually flattening craters until they disappear. Bakare found that the few craters on the plains have sharp rims and deep floors, just like recently formed craters in the highlands, and he found no shallow, slumped craters on the plains at all. Bakare's observations favor the view that ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "the highlands were covered by fresh material more recently than the plains were."
+        },
+        {
+          "id": "B",
+          "text": "the plains are made of softer ice than the highlands are."
+        },
+        {
+          "id": "C",
+          "text": "the plains have fewer craters because their surface is younger, not because their craters have gradually flattened away."
+        },
+        {
+          "id": "D",
+          "text": "meteorites strike the highlands more often than they strike the plains."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. If soft ice were slowly flattening the plains' craters, the plains should hold craters at every stage of flattening, including shallow, slumped ones. Instead, every crater there is sharp and deep like a fresh crater, and there are no slumped ones at all. That fits a young surface that has had little time to collect craters, not one where craters are fading away. Choice A is incorrect because it reverses the reasoning: the highlands have more craters, which marks them as the older surface. Choice B is incorrect because the lack of shallow, slumped craters is evidence against the soft-ice explanation. Choice D is incorrect because the text gives no reason to think impacts strike the two regions at different rates, and Bakare's crater-shape evidence bears only on the two explanations the text describes."
+    },
+    {
+      "id": "RW-0462",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "In many fishing communities, people sing while paddling, matching the beat of a song to the rhythm of their strokes. Ethnomusicologist Sipho Ndlovu recorded paddling songs in a lakeside community that, about forty years ago, replaced most of its heavy wooden canoes with lighter fiberglass boats, which are paddled with quicker strokes. Songs composed after the switch have faster tempos than songs composed before it, which might suggest that younger singers simply prefer faster music. But Ndlovu found that elders who now paddle fiberglass boats sing the old songs just as fast as young paddlers do, while the few young people who still paddle wooden canoes in races sing even the newer songs slowly. These findings suggest that the tempo at which the community's paddling songs are sung ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "depends mainly on the singer's age rather than on the kind of boat being paddled."
+        },
+        {
+          "id": "B",
+          "text": "seems to follow the stroke rate of the boat being paddled more than the singer's age or the date a song was composed."
+        },
+        {
+          "id": "C",
+          "text": "has slowed over the past forty years as fiberglass boats replaced wooden canoes."
+        },
+        {
+          "id": "D",
+          "text": "was faster in the past, before younger singers began learning the songs from recordings."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Ndlovu's findings separate the boat from the singer's age and from the song's age. Elders in fiberglass boats sing old songs fast, and young paddlers in wooden canoes sing new songs slowly. In each case, the tempo matches the boat's stroke rate, quick for fiberglass and slow for wooden canoes, regardless of who is singing or when the song was written. Choice A is incorrect because elders and young people sing at the same fast tempo in fiberglass boats, and young people sing slowly in wooden canoes, so age is not the deciding factor. Choice C is incorrect because it reverses the text: songs composed after the switch are faster. Choice D is incorrect because the text never mentions recordings as a way of learning songs, and it describes tempos speeding up, not slowing down."
     }
   ]
 }

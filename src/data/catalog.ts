@@ -4,10 +4,10 @@ import type { SectionType } from "./schemas/question-schema";
  * What the homepage says about the question bank, kept apart from the questions themselves
  * so the homepage downloads none of them. tests/catalog.test.ts fails if this drifts from the banks.
  */
-export const POOL_QUESTION_COUNT = 870;
+export const POOL_QUESTION_COUNT = 1140;
 
 /** Topic questions plus the fixed R&W, Math and intro sets */
-export const TOTAL_QUESTION_COUNT = 1021;
+export const TOTAL_QUESTION_COUNT = 1291;
 
 export const CATALOG_TOPICS: { slug: string; skill: string; section: SectionType }[] = [
   { slug: "area-and-volume", skill: "Area and volume", section: "math" },

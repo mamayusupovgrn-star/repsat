@@ -304,6 +304,276 @@
       "explanation": "Choice B is the best answer. Text 1 describes cities trying to reduce the number of pigeons, while Text 2 explains that falcons living in cities hunt pigeons often and that pigeons make up a large part of their diet. So Nwachukwu would likely point out that cutting pigeon numbers could take food away from these falcons. Choice A is incorrect because Nwachukwu never says anything about whether droppings damage buildings. Choice C is incorrect because Text 2 presents the falcons as part of city wildlife, not as a problem to be removed. Choice D is incorrect because Text 2 says the falcons eat city pigeons often, which suggests pigeons are common in cities, not rare."
     },
     {
+      "id": "RW-0382",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Text 1\nMany running coaches assume that stretching before a sprint is the best way to prevent leg injuries. Loosening the muscles beforehand, they reason, makes them less likely to tear during a hard effort.\n\nText 2\nSports scientist Tomas Ekwueme followed 300 amateur sprinters for one season. Half of them stretched before every race, and the other half jogged lightly for five minutes instead. By the end of the season, the two groups had suffered leg injuries at about the same rate. Ekwueme concludes that stretching may not deserve its reputation as the key to preventing injuries.",
+      "prompt": "Based on the texts, how would Ekwueme (Text 2) most likely respond to the assumption in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "He would agree with it, since the runners who stretched suffered fewer leg injuries."
+        },
+        {
+          "id": "B",
+          "text": "He would question it, since runners who jogged instead of stretching were injured about as often as runners who stretched."
+        },
+        {
+          "id": "C",
+          "text": "He would reject it, since stretching before a race made the runners' muscles more likely to tear."
+        },
+        {
+          "id": "D",
+          "text": "He would agree with it, since light jogging before a race caused many leg injuries."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Text 1 says coaches assume stretching is \"the best way to prevent leg injuries.\" Ekwueme found that runners who jogged instead of stretching were injured \"at about the same rate\" as runners who stretched, so he would question whether stretching is the best way to prevent injuries. Choice A is incorrect because the two groups were injured at about the same rate, not at different rates. Choice C is incorrect because Ekwueme never says stretching made muscles more likely to tear; the stretching group did no worse than the jogging group. Choice D is incorrect because the jogging group was injured no more often than the stretching group, so Text 2 gives no reason to think jogging caused many injuries."
+    },
+    {
+      "id": "RW-0383",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Text 1\nMembers of the Harlow library board want to open the town's library branches on Sundays. Many residents work during the day on weekdays, the board argues, so they have few chances to visit while the library is open.\n\nText 2\nLibrarian Odile Baptiste agrees that the library's hours should suit residents who work during the day. But her branch's sign-in records show that these residents mostly visit on weekday evenings, often arriving just before the 6 p.m. closing time. She argues that the money for Sunday hours would be better spent keeping branches open until 9 p.m. on weekdays.",
+      "prompt": "Based on the texts, the board members (Text 1) and Baptiste (Text 2) would most likely agree with which statement?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Opening on Sundays is the best way to serve residents who work on weekdays."
+        },
+        {
+          "id": "B",
+          "text": "Few residents who work during the day ever visit the library on weekday evenings."
+        },
+        {
+          "id": "C",
+          "text": "The library should spend less money on staff and keep its current hours."
+        },
+        {
+          "id": "D",
+          "text": "The library's schedule should take into account residents who work during the day."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The board wants Sunday hours because many residents \"work during the day on weekdays,\" and Baptiste \"agrees that the library's hours should suit residents who work during the day.\" They disagree only about which change would serve these residents best. Choice A is incorrect because Baptiste argues that the money for Sunday hours \"would be better spent\" on longer weekday hours. Choice B is incorrect because Baptiste's records show that working residents \"mostly visit on weekday evenings.\" Choice C is incorrect because both texts call for changing the library's hours, and neither suggests spending less on staff."
+    },
+    {
+      "id": "RW-0384",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Text 1\nSome food writers urge home cooks to buy fresh vegetables instead of frozen ones. Freezing, they claim, robs vegetables of much of their nutritional value, so fresh produce is always the healthier choice.\n\nText 2\nNutrition scientist Kwame Ofori-Atta points out that frozen vegetables are usually frozen within hours of being picked, while fresh vegetables may spend a week or more being shipped and stored before they are eaten, losing some vitamins along the way. When he compared frozen peas with fresh peas bought at grocery stores, the frozen peas contained just as much vitamin C.",
+      "prompt": "Which choice best describes a difference in how the food writers (Text 1) and Ofori-Atta (Text 2) view frozen vegetables?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The food writers believe frozen vegetables are less nutritious than fresh ones, whereas Ofori-Atta's findings suggest frozen vegetables can be just as nutritious."
+        },
+        {
+          "id": "B",
+          "text": "The food writers object to the cost of frozen vegetables, whereas Ofori-Atta objects to their flavor."
+        },
+        {
+          "id": "C",
+          "text": "The food writers recommend frozen vegetables to home cooks, whereas Ofori-Atta recommends fresh vegetables."
+        },
+        {
+          "id": "D",
+          "text": "The food writers think frozen vegetables are shipped too far, whereas Ofori-Atta thinks fresh vegetables are frozen too slowly."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The food writers claim freezing \"robs vegetables of much of their nutritional value,\" so fresh produce is \"always the healthier choice.\" Ofori-Atta found that frozen peas \"contained just as much vitamin C\" as store-bought fresh peas, which suggests frozen vegetables can be just as nutritious. Choice B is incorrect because neither text discusses the cost or flavor of frozen vegetables. Choice C is incorrect because it reverses the views: the food writers favor fresh vegetables, and Ofori-Atta's evidence defends frozen ones. Choice D is incorrect because Text 1 says nothing about shipping, and Text 2 says it is fresh vegetables that may spend a long time being shipped, while frozen ones are frozen \"within hours.\""
+    },
+    {
+      "id": "RW-0385",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Text 1\nMany hikers believe that moss grows mainly on the north side of tree trunks. If that is true, a hiker who is lost in the woods could find north simply by checking which side of the trees is covered in moss.\n\nText 2\nForest ecologist Birgit Nakashima examined 400 trees in a damp valley forest. On most of the trunks, moss covered every side. On trees where moss grew mainly on one side, that side faced a nearby stream more often than it faced north. Nakashima concludes that moss follows moisture rather than compass direction.",
+      "prompt": "Based on the texts, how would Nakashima (Text 2) most likely respond to the hikers' belief in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "She would support it, since moss grew on most of the trunks she examined."
+        },
+        {
+          "id": "B",
+          "text": "She would reject it, since moss in her study grew mainly on the south side of trunks."
+        },
+        {
+          "id": "C",
+          "text": "She would doubt it, since moss in her study grew where there was moisture rather than mainly on the north side of trunks."
+        },
+        {
+          "id": "D",
+          "text": "She would support it, since the forest she studied was damp."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The hikers believe moss grows \"mainly on the north side\" of trunks. Nakashima found moss on every side of most trunks, and where it favored one side, that side faced a stream more often than north. She concludes that moss \"follows moisture rather than compass direction,\" so she would doubt the hikers' belief. Choice A is incorrect because moss growing on most trunks, and on every side of them, does not show that it favors the north side. Choice B is incorrect because Nakashima never says moss favored the south side. Choice D is incorrect because the dampness of the forest explains why moss grew widely; it does not support the claim that moss grows mainly on the north side."
+    },
+    {
+      "id": "RW-0386",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Text 1\nHistorian Paul Renaud argues that the streetcar lines built in the city of Millbrook in the 1890s determined where its neighborhoods grew. Because early residents wanted to live within walking distance of a streetcar stop, he says, new houses went up along each route soon after the line opened.\n\nText 2\nHistorian Asha Varadarajan agrees that Millbrook's early residents wanted to live near public transportation. But land records show that several of the city's neighborhoods were built before any streetcar line reached them. In those cases, she argues, the streetcar company laid its tracks to serve neighborhoods that already existed.",
+      "prompt": "Based on the texts, Renaud (Text 1) and Varadarajan (Text 2) would most likely agree with which statement?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Early residents of Millbrook wanted to live close to public transportation."
+        },
+        {
+          "id": "B",
+          "text": "Every neighborhood in Millbrook was built after a streetcar line reached it."
+        },
+        {
+          "id": "C",
+          "text": "The streetcar company chose its routes without regard to where people lived."
+        },
+        {
+          "id": "D",
+          "text": "Early residents of Millbrook preferred to live far from streetcar stops."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Renaud says early residents \"wanted to live within walking distance of a streetcar stop,\" and Varadarajan \"agrees that Millbrook's early residents wanted to live near public transportation.\" Their disagreement is about whether the lines or the neighborhoods came first. Choice B is incorrect because Varadarajan points to land records showing that several neighborhoods were built \"before any streetcar line reached them.\" Choice C is incorrect because Varadarajan argues that the company laid tracks \"to serve neighborhoods that already existed,\" and Renaud never discusses how routes were chosen. Choice D is incorrect because both historians say residents wanted to live near transportation, not far from it."
+    },
+    {
+      "id": "RW-0387",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Text 1\nMany apartment developers assume that what renters want most is a large living room. As a result, new apartments often devote much of their floor space to one big shared living area.\n\nText 2\nArchitect Jun Park-Salazar surveyed 1,200 renters in five cities. Asked to choose between a larger living room and a small separate room that could be used as a home office, most renters chose the separate room. Park-Salazar suggests that developers may be giving renters the wrong kind of space.",
+      "prompt": "Based on the texts, how would Park-Salazar (Text 2) most likely respond to the developers' assumption in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "She would accept it, since the renters she surveyed lived in five different cities."
+        },
+        {
+          "id": "B",
+          "text": "She would accept it, since most renters she surveyed wanted more floor space overall."
+        },
+        {
+          "id": "C",
+          "text": "She would reject it, since the renters she surveyed did not want a living room at all."
+        },
+        {
+          "id": "D",
+          "text": "She would challenge it, since most renters she surveyed preferred a separate room to a larger living room."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The developers assume renters want \"a large living room\" most of all. When Park-Salazar asked renters to choose, \"most renters chose the separate room\" over a larger living room, and she suggests developers \"may be giving renters the wrong kind of space.\" Choice A is incorrect because the number of cities in the survey says nothing about whether renters prefer large living rooms. Choice B is incorrect because the survey asked renters to choose between two kinds of space, not whether they wanted more space overall. Choice C is incorrect because the renters chose between a larger and a smaller living room; nothing suggests they wanted no living room at all."
+    },
+    {
+      "id": "RW-0388",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Text 1\nSome music teachers argue that beginning piano students should learn to read sheet music before they try to play any songs by ear. Reading music first, these teachers say, gives students a solid foundation for everything they learn later.\n\nText 2\nPiano teacher Dalia Moreno-Fitch has her beginning students learn simple songs by ear during their first few months of lessons. Only after that does she introduce sheet music. Her students, she reports, practice more often and are less likely to quit than the students she taught when she started with sheet music.",
+      "prompt": "Which choice best describes a difference in how the music teachers (Text 1) and Moreno-Fitch (Text 2) approach teaching beginning piano students?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The teachers think beginners should practice less often, whereas Moreno-Fitch thinks beginners should practice more often."
+        },
+        {
+          "id": "B",
+          "text": "The teachers think students should learn to read music before playing by ear, whereas Moreno-Fitch has students play by ear before reading music."
+        },
+        {
+          "id": "C",
+          "text": "The teachers think playing by ear gives students a solid foundation, whereas Moreno-Fitch thinks reading music does."
+        },
+        {
+          "id": "D",
+          "text": "The teachers think students should never learn songs by ear, whereas Moreno-Fitch thinks students should never learn sheet music."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The teachers in Text 1 want students to read sheet music \"before they try to play any songs by ear.\" Moreno-Fitch does the opposite: her students learn songs by ear first, and only after that does she introduce sheet music. Choice A is incorrect because the teachers in Text 1 say nothing about how often students should practice. Choice C is incorrect because it reverses the views: the teachers say reading music first gives \"a solid foundation.\" Choice D is incorrect because neither view is that extreme: the teachers object only to playing by ear before reading, and Moreno-Fitch does teach sheet music after the first few months."
+    },
+    {
+      "id": "RW-0389",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Text 1\nMany shoppers assume that brown eggs are more nutritious than white eggs. Because brown eggs often cost more at the grocery store, these shoppers reason, they must be the healthier choice.\n\nText 2\nFood scientist Rafael Sandoval explains that an egg's shell color depends on the breed of the hen that laid it. When he compared brown and white eggs from hens that had been given the same feed, he found no difference in their nutrients. The higher price of brown eggs, he notes, comes mainly from the fact that the hens that lay them tend to be larger and eat more.",
+      "prompt": "Based on the texts, how would Sandoval (Text 2) most likely respond to the shoppers' assumption in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "He would agree with it, since brown eggs cost more to produce than white eggs do."
+        },
+        {
+          "id": "B",
+          "text": "He would agree with it, since the breed of a hen affects the nutrients in its eggs."
+        },
+        {
+          "id": "C",
+          "text": "He would reject it, since he found that brown and white eggs from hens given the same feed had the same nutrients."
+        },
+        {
+          "id": "D",
+          "text": "He would reject it, since he found that white eggs contain more nutrients than brown eggs do."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The shoppers assume brown eggs are \"more nutritious\" because they cost more. Sandoval found \"no difference in their nutrients\" between brown and white eggs from hens given the same feed, and he explains that the higher price comes from the hens' size and appetite. He would therefore reject the assumption. Choice A is incorrect because Sandoval explains the higher cost without linking it to nutrition, so the cost does not support the shoppers' view. Choice B is incorrect because Sandoval says breed determines shell color, not nutrients. Choice D is incorrect because Sandoval found no difference in nutrients, not that white eggs had more."
+    },
+    {
+      "id": "RW-0390",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Text 1\nEssayist Grace Liang argues that a handwritten thank-you note means more to the person who receives it than an email does. Writing by hand takes time and effort, she says, and readers can sense that the writer cared enough to make that effort.\n\nText 2\nPsychologist Ahmed Bello asked people to rate thank-you messages they had received. Handwritten notes and emails were rated as equally meaningful, as long as the message mentioned specific things the reader had done. Bello concludes that readers value signs that the writer gave real thought to the message, and that such signs can appear in any format.",
+      "prompt": "Based on the texts, Liang (Text 1) and Bello (Text 2) would most likely agree with which statement?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A handwritten note is more meaningful to its reader than an email is."
+        },
+        {
+          "id": "B",
+          "text": "An email is more meaningful to its reader than a handwritten note is."
+        },
+        {
+          "id": "C",
+          "text": "The format of a thank-you message matters more than what the message says."
+        },
+        {
+          "id": "D",
+          "text": "Readers appreciate a thank-you message more when it shows that the writer put effort or thought into it."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Liang says readers value a handwritten note because they \"can sense that the writer cared enough to make that effort,\" and Bello concludes that \"readers value signs that the writer gave real thought to the message.\" Both, then, think readers appreciate signs of the writer's effort or thought; they disagree about whether handwriting is needed to show it. Choice A is incorrect because Bello found handwritten notes and emails \"equally meaningful.\" Choice B is incorrect because neither author says emails are more meaningful. Choice C is incorrect because Bello finds that what the message says, such as mentioning specific things the reader did, matters regardless of format."
+    },
+    {
       "id": "RW-0007",
       "section": "rw",
       "domain": "Craft and Structure",
@@ -604,6 +874,276 @@
       "explanation": "Choice C is the best answer. Kovalenko uses a coin minted in 1648 to conclude that the ship sank around 1650. Ferreira-Lund agrees that the coin shows the ship \"could not have sunk before\" 1648, but she notes that coins stayed in use for decades, so the coin \"says little about how much later\" the sinking happened. She would therefore accept 1648 as the earliest date but doubt that the sinking happened close to 1650. Choice A is incorrect because Ferreira-Lund says the ship could not have sunk before 1648, so she would not argue it sank earlier. Choice B is incorrect because Text 2 never suggests the coins were added to the ship after it sank. Choice D is incorrect because Ferreira-Lund's point is that the coin does not pin the date down closely, since the sinking could have happened decades later."
     },
     {
+      "id": "RW-0391",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\nEconomist Hugo Arvidsson studied six towns that had replaced a downtown parking lot with a pedestrian plaza. In each town, stores bordering the new plaza saw their sales fall during the first year after the change. Arvidsson concludes that removing downtown parking harms nearby businesses.\n\nText 2\nUrban researcher Simone Achebe tracked sales at stores beside fourteen plazas built on former parking lots, following each for five years. Sales typically dipped in the first year, but by the third year they had risen above their levels before the change, as more people came to walk, shop, and eat in the plazas.",
+      "prompt": "Based on the texts, how would Achebe (Text 2) most likely respond to Arvidsson's conclusion in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "She would agree with it, since stores beside the plazas in her study lost sales permanently."
+        },
+        {
+          "id": "B",
+          "text": "She would question whether sales at the stores in his study actually fell during the first year."
+        },
+        {
+          "id": "C",
+          "text": "She would argue that his conclusion rests on too short a period of time, since sales near the plazas in her study recovered and then grew."
+        },
+        {
+          "id": "D",
+          "text": "She would argue that parking lots raise nearby sales more than plazas do over the long run."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Arvidsson bases his conclusion on sales \"during the first year after the change.\" Achebe followed stores for five years and found that sales dipped in the first year but by the third year \"had risen above their levels before the change.\" She would therefore say that his first-year data are too short-term to show lasting harm. Choice A is incorrect because the losses in Achebe's study were temporary, not permanent. Choice B is incorrect because Achebe also found a first-year dip, so she has no reason to doubt his first-year results. Choice D is incorrect because Achebe found that, after a few years, sales beside the plazas exceeded their earlier levels, which is the opposite of this claim."
+    },
+    {
+      "id": "RW-0392",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\nSociologist Gerald Ambrose notes that, in field experiments, city residents are less likely than small-town residents to help a stranger who drops a bag of groceries. He argues that the constant crowds of city life gradually wear people down until they stop paying attention to the needs of strangers.\n\nText 2\nPsychologist Leilani Kahale ran the same grocery test on people both before and after they moved from small towns to cities. Their willingness to help did not change after the move. However, even before they left, the people who later moved had helped strangers less often than their neighbors who stayed behind in small towns.",
+      "prompt": "Based on the texts, how would Kahale (Text 2) most likely respond to Ambrose's argument in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "She would argue that the difference he describes may reflect which people choose to move to cities rather than an effect of living there."
+        },
+        {
+          "id": "B",
+          "text": "She would agree that crowds gradually make city residents less attentive to the needs of strangers."
+        },
+        {
+          "id": "C",
+          "text": "She would question whether city residents actually help strangers less often than small-town residents do."
+        },
+        {
+          "id": "D",
+          "text": "She would argue that moving to a city makes people more willing to help strangers."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Ambrose argues that city life \"gradually\" wears people down. Kahale found that people's willingness to help \"did not change after the move,\" but that those who moved had helped less often even before leaving. Her results suggest that city residents may help less because less helpful people tend to move there, not because city life changes them. Choice B is incorrect because Kahale found no change in helpfulness after people moved, which undercuts the idea of gradual wearing down. Choice C is incorrect because Kahale never disputes the difference Ambrose reports; her findings offer another explanation for it. Choice D is incorrect because Kahale found that willingness to help stayed the same after the move."
+    },
+    {
+      "id": "RW-0393",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\nHistorian Benedikt Sauer argues that the arrival of cheap clocks and watches in nineteenth-century factory towns changed how workers thought about time. Once workers could check the time for themselves, he says, they came to treat arriving on time as a personal duty rather than a rule imposed by their employers.\n\nText 2\nHistorian Nadia Farouk agrees that workers in these towns came to value punctuality. But she points out that factory records show strict starting times, enforced by bells and by fines for lateness, decades before most workers could afford a clock. In her view, it was this discipline, not the clocks, that taught workers to be punctual.",
+      "prompt": "Based on the texts, Sauer (Text 1) and Farouk (Text 2) would most likely agree with which statement?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Cheap clocks were the main reason workers in factory towns became punctual."
+        },
+        {
+          "id": "B",
+          "text": "Fines for lateness did little to change how factory workers behaved."
+        },
+        {
+          "id": "C",
+          "text": "Most factory workers could afford clocks before factories set strict starting times."
+        },
+        {
+          "id": "D",
+          "text": "Workers in nineteenth-century factory towns came to place a high value on being on time."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Sauer says workers \"came to treat arriving on time as a personal duty,\" and Farouk \"agrees that workers in these towns came to value punctuality.\" They disagree only about what caused this change. Choice A is incorrect because Farouk argues that factory discipline, \"not the clocks,\" taught workers to be punctual. Choice B is incorrect because Farouk credits bells and fines with teaching punctuality, and Sauer never discusses fines. Choice C is incorrect because Farouk says strict starting times existed \"decades before most workers could afford a clock.\""
+    },
+    {
+      "id": "RW-0394",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\nSome ecologists argue that highway departments should mow the grass along roadsides far less often. Tall, uncut grass and wild flowers, they point out, provide food and shelter for bees, butterflies, and other insects whose numbers have been falling.\n\nText 2\nHighway engineer Soren Mbatha agrees that unmowed roadsides support more insects. But tall grass right next to the pavement can hide deer from drivers until the animals leap into the road. Mbatha therefore recommends regularly mowing a narrow strip beside the pavement while letting the rest of the roadside grow tall.",
+      "prompt": "Which choice best describes a difference in how the ecologists (Text 1) and Mbatha (Text 2) view mowing along roadsides?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The ecologists think tall roadside grass harms insects, whereas Mbatha thinks it helps them."
+        },
+        {
+          "id": "B",
+          "text": "The ecologists call for less mowing along roadsides in general, whereas Mbatha would keep regularly mowing the part of the roadside closest to the pavement."
+        },
+        {
+          "id": "C",
+          "text": "The ecologists consider driver safety the main concern, whereas Mbatha considers the decline of insects the main concern."
+        },
+        {
+          "id": "D",
+          "text": "The ecologists want roadsides left completely unmowed, whereas Mbatha wants them mowed as often as they are now."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The ecologists want roadsides mowed \"far less often\" without making any exception. Mbatha accepts that unmowed roadsides help insects, but because tall grass near the pavement can hide deer, he would keep \"regularly mowing a narrow strip beside the pavement.\" Choice A is incorrect because both the ecologists and Mbatha say tall grass supports insects. Choice C is incorrect because it reverses the concerns: the ecologists focus on insects, and Mbatha adds the concern about drivers. Choice D is incorrect because the ecologists call for mowing \"far less often,\" not never, and Mbatha would let most of the roadside \"grow tall,\" so he does not want mowing to continue as before."
+    },
+    {
+      "id": "RW-0395",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\nAn 1890 songbook includes a ballad called \"The Grey Lantern,\" which the book's editor said he heard sung in the fishing town of Brennock. Because the ballad's lyrics mention Brennock's harbor by name, musicologist Celia Vandermeer concludes that the song originated in Brennock.\n\nText 2\nFolklorist Ikenna Rowe has found the same tune, with nearly identical lyrics, in songbooks from three distant coastal towns, one of them printed in 1862. In each version, the harbor named in the song is the harbor of the town where the song was collected. Rowe notes that singers of the period commonly replaced the place names in songs with local ones.",
+      "prompt": "Based on the texts, how would Rowe (Text 2) most likely respond to Vandermeer's conclusion in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "He would accept it, since the editor of the 1890 songbook heard the ballad sung in Brennock."
+        },
+        {
+          "id": "B",
+          "text": "He would argue that the ballad was first composed in 1890 rather than at some earlier time."
+        },
+        {
+          "id": "C",
+          "text": "He would argue that the mention of Brennock's harbor may show only that local singers adapted an older song, not that the song began there."
+        },
+        {
+          "id": "D",
+          "text": "He would question whether the 1890 version of the ballad actually mentions Brennock's harbor."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Vandermeer treats the mention of Brennock's harbor as evidence that the song began there. Rowe found versions in other towns, one printed as early as 1862, each naming \"the harbor of the town where the song was collected,\" and he notes that singers \"commonly replaced the place names in songs with local ones.\" He would say the reference to Brennock may reflect local adaptation rather than origin. Choice A is incorrect because Rowe's evidence shows that a song heard in a town may have come from elsewhere, so hearing it in Brennock does not establish its origin. Choice B is incorrect because a version printed in 1862 shows the song existed before 1890. Choice D is incorrect because Rowe never doubts that the Brennock version names Brennock's harbor; his point is that each version names a local harbor."
+    },
+    {
+      "id": "RW-0396",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\nPhysician Rosa Iglesias-Grant gave half of the patients at her clinic daily text-message reminders to take their blood pressure medication. Over six months, the patients who received reminders took their medication on schedule far more consistently than the patients who did not. She recommends that clinics adopt such reminders widely.\n\nText 2\nHealth researcher Dev Kulkarni found a similar improvement among patients who received daily reminders, but only at first. After about a year, the reminded patients were taking their medication no more consistently than other patients, and many said they had begun ignoring the messages. Kulkarni suggests that clinics vary the wording and timing of reminders to keep patients' attention.",
+      "prompt": "Based on the texts, Iglesias-Grant (Text 1) and Kulkarni (Text 2) would most likely agree with which statement?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Daily text-message reminders can help patients take their medication more consistently, at least for a period of months."
+        },
+        {
+          "id": "B",
+          "text": "The benefits of daily reminders continue for as long as patients keep receiving them."
+        },
+        {
+          "id": "C",
+          "text": "Text-message reminders have no effect on how consistently patients take their medication."
+        },
+        {
+          "id": "D",
+          "text": "Varying the wording of reminders makes patients more likely to ignore them."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Iglesias-Grant found that reminded patients took their medication \"far more consistently\" over six months, and Kulkarni \"found a similar improvement\" at first. Both, then, found that reminders help for at least several months. Choice B is incorrect because Kulkarni found the benefit had disappeared after about a year. Choice C is incorrect because both researchers found that reminders improved consistency, at least at first. Choice D is incorrect because Kulkarni suggests varying the wording to \"keep patients' attention,\" which is the opposite of this claim, and Iglesias-Grant does not discuss wording."
+    },
+    {
+      "id": "RW-0397",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\nCritic Yvonne Drexler praises the documentary Tidewater for having no narrator. The film simply lets a group of fishermen describe their changing livelihoods in their own words, which, Drexler argues, frees viewers to draw their own conclusions instead of being told what to think.\n\nText 2\nCritic Bashir Contreras agrees that the fishermen's interviews are Tidewater's greatest strength. Yet the fishermen repeatedly mention a catch limit imposed in 2009 without ever explaining what it required or why it was introduced. Without a narrator to supply such background, Contreras argues, many viewers will be unable to judge the fishermen's complaints at all.",
+      "prompt": "Which choice best describes a difference in how Drexler (Text 1) and Contreras (Text 2) view the absence of a narrator in Tidewater?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Drexler thinks it weakens the fishermen's interviews, whereas Contreras thinks it strengthens them."
+        },
+        {
+          "id": "B",
+          "text": "Drexler sees it as freeing viewers to judge for themselves, whereas Contreras sees it as leaving viewers without information they need to judge."
+        },
+        {
+          "id": "C",
+          "text": "Drexler thinks the film should have explained the 2009 catch limit, whereas Contreras thinks the film explained the limit clearly."
+        },
+        {
+          "id": "D",
+          "text": "Drexler believes viewers will distrust the fishermen, whereas Contreras believes viewers will trust them too readily."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Drexler says the lack of a narrator \"frees viewers to draw their own conclusions.\" Contreras argues that without a narrator to explain background such as the 2009 catch limit, \"many viewers will be unable to judge the fishermen's complaints at all.\" Both care about viewers' judgment, but Drexler sees the missing narrator as helping it and Contreras sees it as hurting it. Choice A is incorrect because Drexler praises the film for having no narrator, and both critics admire the interviews. Choice C is incorrect because it misplaces the views: Drexler never mentions the catch limit, and Contreras complains that the film never explains it. Choice D is incorrect because neither critic discusses whether viewers will trust or distrust the fishermen."
+    },
+    {
+      "id": "RW-0398",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\nZoologist Hiroko Tanabe observed that Pallis ground squirrels give alarm calls when a hawk appears far more often when their own young are nearby than when no young are present. Tanabe concludes that these calls serve mainly to protect the caller's offspring.\n\nText 2\nBiologist Marco Oyelowo recorded alarm calls from Pallis ground squirrels that had no young of their own. These squirrels also called often when a hawk appeared, but only when brothers, sisters, or other close relatives were nearby. When the only squirrels nearby were unrelated to them, they rarely called.",
+      "prompt": "Based on the texts, how would Oyelowo (Text 2) most likely respond to Tanabe's conclusion in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "He would accept it, since the squirrels in his study called more often when their own offspring were nearby."
+        },
+        {
+          "id": "B",
+          "text": "He would argue that the calls serve mainly to protect the squirrels that make them."
+        },
+        {
+          "id": "C",
+          "text": "He would question whether squirrels with young actually call more often when their young are nearby."
+        },
+        {
+          "id": "D",
+          "text": "He would suggest that the calls protect close relatives in general rather than offspring in particular."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Tanabe concludes that alarm calls mainly protect \"the caller's offspring.\" Oyelowo found that squirrels with no young also called often when \"close relatives were nearby\" but rarely called near unrelated squirrels. His findings suggest that the calls protect relatives broadly, of which offspring are only one kind. Choice A is incorrect because the squirrels in Oyelowo's study \"had no young of their own.\" Choice B is incorrect because Oyelowo's squirrels rarely called when only unrelated squirrels were nearby, which suggests the calls are not mainly about protecting the caller. Choice C is incorrect because Oyelowo studied squirrels without young and gives no reason to doubt Tanabe's observations of squirrels with young."
+    },
+    {
+      "id": "RW-0399",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\nEducation researcher Olivia Brennan-Sato found that students who took short practice quizzes on new material remembered more of it a month later than students who spent the same amount of time rereading their notes. She argues that teachers should quiz students on new material frequently.\n\nText 2\nTeacher and researcher Mateo Ilunga agrees that quizzing helps students remember what they learn. In his classes, however, when frequent quizzes counted toward students' grades, students who reported high test anxiety remembered less than when the same quizzes were ungraded. Ilunga recommends that frequent quizzes carry no weight in final grades.",
+      "prompt": "Based on the texts, Brennan-Sato (Text 1) and Ilunga (Text 2) would most likely agree with which statement?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Taking quizzes on new material can help students remember that material."
+        },
+        {
+          "id": "B",
+          "text": "Frequent quizzes should count toward students' final grades."
+        },
+        {
+          "id": "C",
+          "text": "Rereading notes helps students remember more than taking quizzes does."
+        },
+        {
+          "id": "D",
+          "text": "Students with high test anxiety benefit most from quizzes that are graded."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Brennan-Sato found that quizzed students \"remembered more\" a month later than students who reread their notes, and Ilunga \"agrees that quizzing helps students remember what they learn.\" Choice B is incorrect because Ilunga recommends that quizzes \"carry no weight in final grades,\" and Brennan-Sato says nothing about grading. Choice C is incorrect because Brennan-Sato found that quizzing helped students remember more than rereading did. Choice D is incorrect because Ilunga found that anxious students remembered less when quizzes were graded."
+    },
+    {
       "id": "RW-0013",
       "section": "rw",
       "domain": "Craft and Structure",
@@ -902,6 +1442,276 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is the best answer. Abernathy concludes that flowering crops can sustain wild bees, so wild flower strips are less necessary. Halvorsen \"accepts that blooming crops give colonies a real boost,\" but she notes that canola blooms for only a few weeks while colonies need food all season, and her study found that colonies without nearby wild flowers produced fewer new queens. She would therefore agree that crops help but reject the idea that they reduce the need for wild flowers. Choice A is incorrect because Halvorsen says crops give colonies \"a real boost,\" so she does not think they provide no useful food. Choice B is incorrect because her point is that a few weeks of crop bloom is not enough, and her study shows colonies near canola still did worse without wild flowers. Choice D is incorrect because Halvorsen never questions why the colonies in his study grew during the bloom."
+    },
+    {
+      "id": "RW-0400",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nHistorians of the medieval book trade often judge how widely a work was read by counting its surviving handwritten copies. By this measure, the devotional handbook The Lantern of Hours, with more than 200 surviving copies, was among the most widely read books of its era, while the verse romance Sir Aldric, with only nine, reached a small audience.\n\nText 2\nManuscript scholar Agnieszka Duval notes that devotional handbooks were usually kept in monastery libraries, where they were handled rarely and stored with care. Romances, by contrast, passed from household to household and were read aloud at gatherings until their pages wore out. Household inventories from the period list copies of Sir Aldric far more often than its nine survivors would suggest. Duval does not claim that the romance outsold the handbook; her point concerns what surviving copies can show.",
+      "prompt": "Based on the texts, how would Duval (Text 2) most likely respond to the method described in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "She would argue that The Lantern of Hours was in fact rarely read, since books in monastery libraries were handled rarely."
+        },
+        {
+          "id": "B",
+          "text": "She would argue that Sir Aldric was more widely read than The Lantern of Hours, since household inventories list the romance often."
+        },
+        {
+          "id": "C",
+          "text": "She would accept the method but argue that household inventories undercount the copies of romances that once existed."
+        },
+        {
+          "id": "D",
+          "text": "She would contend that the method overlooks how differences in the way books were used and stored could affect how many copies survived."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The method in Text 1 treats the number of surviving copies as a measure of readership. Duval explains that handbooks were \"stored with care\" in monasteries while romances were read aloud \"until their pages wore out,\" and inventories show many more copies of Sir Aldric than survive. Her point is that survival depended on how books were used and kept, so survival counts can mislead. Choice A is incorrect because Duval says only that monastery books were handled rarely; she never concludes that the handbook had few readers. Choice B is incorrect because Text 2 states directly that Duval \"does not claim that the romance outsold the handbook.\" Choice C is incorrect because Duval uses the inventories as evidence that more romances existed than survive; she does not say the inventories undercount them, and she does not accept the method."
+    },
+    {
+      "id": "RW-0401",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nConservation biologist Ilse Rautenbach argues that zoos should reserve their limited breeding space for species that can realistically be returned to the wild within the next few decades. A species that survives only in captivity, she contends, has lost much of what makes it worth saving: its role in a living ecosystem.\n\nText 2\nBiologist Kofi Amankwah-Reyes agrees that returning animals to the wild should be the goal of zoo breeding whenever possible. But he points to several frog species wiped out in the wild by a fungal disease that still lingers in their former habitats. No one can say when, or whether, a treatment will be found, yet the captive frogs, he argues, are what keep the possibility of release open at all.",
+      "prompt": "Which choice best describes a difference in how Rautenbach (Text 1) and Amankwah-Reyes (Text 2) view zoo breeding programs?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Rautenbach believes breeding programs should aim to return animals to the wild, whereas Amankwah-Reyes believes that goal is not worth pursuing."
+        },
+        {
+          "id": "B",
+          "text": "Rautenbach would focus breeding on species with a realistic near-term chance of release, whereas Amankwah-Reyes sees value in breeding species whose chance of release is uncertain."
+        },
+        {
+          "id": "C",
+          "text": "Rautenbach thinks a species that survives only in captivity is still fully worth saving, whereas Amankwah-Reyes thinks it is not."
+        },
+        {
+          "id": "D",
+          "text": "Rautenbach believes the fungal disease will soon disappear from the frogs' former habitats, whereas Amankwah-Reyes believes it never will."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Rautenbach would reserve breeding space for species that \"can realistically be returned to the wild within the next few decades.\" Amankwah-Reyes shares the goal of release but defends breeding frogs whose release depends on a treatment that may come \"when, or whether\" no one can say, because captive populations keep \"the possibility of release open.\" Choice A is incorrect because Amankwah-Reyes \"agrees that returning animals to the wild should be the goal.\" Choice C is incorrect because it reverses Rautenbach's view: she says a captive-only species \"has lost much of what makes it worth saving,\" and Amankwah-Reyes defends keeping such species. Choice D is incorrect because Rautenbach never mentions the fungal disease, and Amankwah-Reyes says only that no one knows whether a treatment will be found."
+    },
+    {
+      "id": "RW-0402",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nLinguist Matthias Oduya argues that the islands' schools played a decisive part in the decline of the dialect once spoken throughout the Fennick Islands. After 1950, when classes began to be taught only in the national language, the number of young people who spoke the dialect fell sharply. Many children who were punished for speaking it at school, Oduya notes, later chose not to teach it to their own children.\n\nText 2\nLinguist Sunita Rahman-Volk agrees that the 1950 school policy discouraged use of the Fennick dialect. But surveys from the 1930s show that use of the dialect among young islanders was already falling then, as many left to take jobs on the mainland, where only the national language was useful. In her view, the school policy hastened a shift that economic change had already set in motion.",
+      "prompt": "Based on the texts, Oduya (Text 1) and Rahman-Volk (Text 2) would most likely agree with which statement?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The Fennick dialect began to decline only after the 1950 school policy took effect."
+        },
+        {
+          "id": "B",
+          "text": "Jobs on the mainland did more than the school policy to reduce use of the Fennick dialect."
+        },
+        {
+          "id": "C",
+          "text": "The 1950 school policy contributed to the decline of the Fennick dialect."
+        },
+        {
+          "id": "D",
+          "text": "Children who were punished for speaking the dialect at school usually went on to teach it to their own children."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Oduya argues that the schools \"played a decisive part\" in the dialect's decline, and Rahman-Volk agrees that the policy \"discouraged use\" of the dialect and \"hastened\" its decline. Both, then, see the policy as one cause of the decline, though they disagree about how it ranks against other causes. Choice A is incorrect because Rahman-Volk cites surveys showing the decline had begun by the 1930s. Choice B is incorrect because Rahman-Volk says only that economic change began the shift and the policy sped it up; she never ranks the two causes, and Oduya does not mention mainland jobs at all. Choice D is incorrect because Oduya says many punished children \"chose not to teach it to their own children.\""
+    },
+    {
+      "id": "RW-0403",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nPsychologist Nathaniel Ferris asked one group of volunteers to write down three things they were grateful for each evening and another group to write about three neutral events from their day, such as what they ate for lunch. After four weeks, the gratitude group reported greater life satisfaction than the comparison group did. Ferris concludes that focusing on gratitude, specifically, is what raised the volunteers' well-being.\n\nText 2\nPsychologist Mei-Ling Saraswati repeated Ferris's study but added a third group, whose members wrote each evening about something kind they had done for another person. After four weeks, both the gratitude group and the kindness group reported greater life satisfaction than the neutral group did, and by about the same amount.",
+      "prompt": "Based on the texts, how would Saraswati (Text 2) most likely respond to Ferris's conclusion in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "She would agree that the gratitude exercise raised well-being but doubt that gratitude specifically was the reason."
+        },
+        {
+          "id": "B",
+          "text": "She would reject it, arguing that writing about gratitude has no real effect on life satisfaction."
+        },
+        {
+          "id": "C",
+          "text": "She would argue that writing about kind acts raises well-being more than writing about gratitude does."
+        },
+        {
+          "id": "D",
+          "text": "She would question whether the volunteers in Ferris's study reported their life satisfaction honestly."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Ferris concludes that \"gratitude, specifically,\" raised well-being. Saraswati's gratitude group also improved, so she would not deny that the exercise helped. But her kindness group improved \"by about the same amount,\" which suggests that something other than gratitude in particular, such as reflecting on positive events, may explain the benefit. Choice B is incorrect because Saraswati's gratitude group reported greater life satisfaction than the neutral group. Choice C is incorrect because the two groups improved by about the same amount, not by different amounts. Choice D is incorrect because nothing in Text 2 questions the honesty of anyone's reports."
+    },
+    {
+      "id": "RW-0404",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nAfter beavers were reintroduced along Ardley Creek, ecologist Callum Reyes-Hartley found that their dams raised the water table in the surrounding meadows and that willows along the banks grew back vigorously. He proposes releasing beavers along streams throughout the region as an inexpensive way to restore them.\n\nText 2\nHydrologist Oksana Bilyk does not dispute what happened at Ardley Creek, whose broad, gently sloping valley lets water spread out behind a dam. Many of the region's other streams, however, run through steep, narrow valleys. There, she notes, spring floods regularly tear dams apart, and beavers released in such valleys have usually abandoned them within a year or two.",
+      "prompt": "Based on the texts, how would Bilyk (Text 2) most likely respond to Reyes-Hartley's proposal in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "She would reject it, arguing that beaver dams do not raise the water table along the region's streams."
+        },
+        {
+          "id": "B",
+          "text": "She would caution that the results at Ardley Creek may not carry over to streams in steep, narrow valleys."
+        },
+        {
+          "id": "C",
+          "text": "She would support it, provided that beavers are released first in the steepest valleys, where flooding is most severe."
+        },
+        {
+          "id": "D",
+          "text": "She would argue that the willows at Ardley Creek grew back because of spring floods rather than because of the dams."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Reyes-Hartley proposes releasing beavers \"throughout the region\" based on results at Ardley Creek. Bilyk accepts those results but explains that Ardley's broad valley suits dams, while in the region's \"steep, narrow valleys\" floods destroy dams and released beavers usually leave. She would therefore warn that his results may not apply everywhere he proposes releasing beavers. Choice A is incorrect because Bilyk \"does not dispute what happened at Ardley Creek,\" where the dams did raise the water table. Choice C is incorrect because Bilyk points to the steep valleys as the places where beaver releases have usually failed. Choice D is incorrect because Bilyk mentions floods only as a threat to dams in steep valleys, not as a cause of the willow growth at Ardley Creek."
+    },
+    {
+      "id": "RW-0405",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nLiterary scholar Hélène Marchetti argues that the diaries kept by explorer Thomas Venn during his 1868 river expedition were private records never meant for other eyes. She points to their frank admissions of fear, which explorers of the era rarely made in public, and to the many passages Venn crossed out and rewrote.\n\nText 2\nScholar Ravi Thorsen notes that Venn's publisher paid him for the diaries before the expedition began and that Venn mailed copies of many entries home to be read aloud to paying subscribers. Thorsen does not deny that the diaries contain candid confessions of fear. He suggests, however, that Venn included them deliberately, since readers of the time were drawn to adventurers who admitted their dread and pressed on anyway.",
+      "prompt": "Based on the texts, Marchetti (Text 1) and Thorsen (Text 2) would most likely agree with which statement?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Venn wrote his diaries without expecting that anyone else would read them."
+        },
+        {
+          "id": "B",
+          "text": "The passages Venn crossed out were changes he made at his publisher's request."
+        },
+        {
+          "id": "C",
+          "text": "Venn invented his admissions of fear to make his diaries more appealing to readers."
+        },
+        {
+          "id": "D",
+          "text": "Venn's diaries contain open admissions that he was afraid."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Marchetti points to the diaries' \"frank admissions of fear,\" and Thorsen \"does not deny that the diaries contain candid confessions of fear.\" They disagree about why the admissions are there, not about whether they are there. Choice A is incorrect because Thorsen's evidence, an advance payment and entries read aloud to subscribers, suggests Venn expected an audience. Choice B is incorrect because only Marchetti mentions the crossed-out passages, and she treats them as signs of private writing; Thorsen never connects them to the publisher. Choice C is incorrect because Thorsen says Venn included his confessions \"deliberately,\" not that he made them up, and Marchetti treats them as sincere."
+    },
+    {
+      "id": "RW-0406",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nLarge rounded boulders lie scattered across the Hallam Plain, far from any similar bedrock. Geologist Imani Sorensen has shown that their rock matches outcrops some 200 kilometers to the north, and she argues that glaciers advancing south during the last ice age carried the boulders to the plain and left them behind as the ice melted.\n\nText 2\nGeologist Tobias Mwangi-Ruiz accepts that the boulders came from the northern outcrops. But he notes that they lie in long ridges lined up with ancient channels cut into the plain, a pattern that melting glaciers rarely leave. He argues that the boulders were swept south by an enormous flood released when a glacier that had dammed a lake to the north suddenly gave way.",
+      "prompt": "Which choice best describes a difference in how Sorensen (Text 1) and Mwangi-Ruiz (Text 2) explain the presence of the boulders on the Hallam Plain?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Sorensen thinks the boulders came from outcrops to the north, whereas Mwangi-Ruiz thinks they came from bedrock beneath the plain."
+        },
+        {
+          "id": "B",
+          "text": "Sorensen thinks ice was involved in bringing the boulders to the plain, whereas Mwangi-Ruiz thinks ice played no part in it."
+        },
+        {
+          "id": "C",
+          "text": "Sorensen thinks the boulders were carried by glacial ice itself, whereas Mwangi-Ruiz thinks they were carried by floodwater released when a glacial dam broke."
+        },
+        {
+          "id": "D",
+          "text": "Sorensen bases her view on how the boulders are arranged, whereas Mwangi-Ruiz bases his view on the type of rock they are made of."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Sorensen argues that advancing glaciers \"carried the boulders to the plain and left them behind as the ice melted.\" Mwangi-Ruiz argues instead that the boulders \"were swept south by an enormous flood\" released when a glacier damming a lake gave way. The two agree on where the boulders came from but disagree about what moved them. Choice A is incorrect because Mwangi-Ruiz \"accepts that the boulders came from the northern outcrops.\" Choice B is incorrect because Mwangi-Ruiz's account still involves ice: the flood was released when a glacier that dammed a lake failed. Choice D is incorrect because it reverses the evidence: Sorensen relies on matching the rock type, and Mwangi-Ruiz relies on the boulders' arrangement in ridges."
+    },
+    {
+      "id": "RW-0407",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nHistorian Agathe Lemoine argues that the naturalist Johanna Vleck deserves credit as the first person to describe the complete life cycle of the Danver moth. Vleck's notebook of 1679 records each stage of the moth's development, from egg to caterpillar to cocoon to adult, in the order in which the stages occur.\n\nText 2\nHistorian Ji-woo Harrington points out that silk-raising manuals used by farmers in Vleck's region decades before 1679 already listed the Danver moth's stages in order, as instructions for raising the insects. Harrington grants that Vleck's account is far more detailed than the manuals and that hers is the first to illustrate every stage with drawings made from living specimens.",
+      "prompt": "Based on the texts, how would Harrington (Text 2) most likely respond to Lemoine's argument in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "He would argue that Vleck was not the first to describe the moth's full life cycle, though her account broke new ground in certain respects."
+        },
+        {
+          "id": "B",
+          "text": "He would argue that Vleck copied her account of the moth's life cycle from the farmers' manuals."
+        },
+        {
+          "id": "C",
+          "text": "He would reject it on the grounds that Vleck's notebook leaves out one or more stages of the moth's development."
+        },
+        {
+          "id": "D",
+          "text": "He would accept it, since the farmers' manuals were written as instructions rather than as descriptions."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Lemoine credits Vleck as \"the first person to describe the complete life cycle\" because her notebook lists every stage in order. Harrington points out that farmers' manuals \"decades before 1679 already listed the Danver moth's stages in order,\" so Vleck was not first. Yet he grants that her account is \"far more detailed\" and the first to illustrate every stage from living specimens. Choice B is incorrect because Harrington never suggests Vleck copied the manuals; he notes only that they came earlier. Choice C is incorrect because Text 1 says Vleck's notebook records each stage, and Harrington does not dispute this. Choice D is incorrect because Harrington cites the manuals as earlier accounts of the stages, so he would not use their instructional purpose to support Lemoine's claim."
+    },
+    {
+      "id": "RW-0408",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nBiologist Kai Osterberg found that Tarran finches living in the city of Holm let people come much closer before flying away than finches in the surrounding forests do. Chicks hatched in his laboratory from eggs collected in Holm also grew up bolder than chicks hatched there from forest eggs, even though all the chicks were raised the same way. Osterberg concludes that city finches have evolved a genetic tendency toward boldness.\n\nText 2\nBiologist Nadia Wexler accepts that Holm's finches are bolder than their forest relatives. She points out, however, that a mother bird passes hormones into her eggs and that the levels of these hormones can depend on the conditions she lives in. Such effects can shape a chick's temperament within a single generation, without any change in the birds' genes.",
+      "prompt": "Based on the texts, Osterberg (Text 1) and Wexler (Text 2) would most likely agree with which statement?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The boldness of Holm's finches results from genetic changes in the city population."
+        },
+        {
+          "id": "B",
+          "text": "Raising chicks in a laboratory removes any differences in boldness between city and forest finches."
+        },
+        {
+          "id": "C",
+          "text": "Finches in Holm tend to let people approach more closely than forest finches do."
+        },
+        {
+          "id": "D",
+          "text": "Hormones passed from mothers into eggs explain why Holm's finches are bold."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Osterberg found that Holm's finches \"let people come much closer before flying away\" than forest finches, and Wexler \"accepts that Holm's finches are bolder than their forest relatives.\" Their disagreement concerns the cause of the boldness, not whether it exists. Choice A is incorrect because Wexler offers a way the boldness could arise \"without any change in the birds' genes.\" Choice B is incorrect because Osterberg found that lab-raised chicks from city eggs were still bolder, and Wexler does not dispute this result. Choice D is incorrect because Wexler says only that maternal hormones can shape temperament, offering a possible explanation rather than a proven one, and Osterberg attributes the boldness to genes."
     }
   ]
 }
