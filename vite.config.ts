@@ -1,3 +1,4 @@
+import { createHash } from "node:crypto";
 import { defineConfig, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
@@ -45,8 +46,81 @@ function searchFiles(siteUrl: string): Plugin {
   };
 }
 
+/**
+ * Writes sw.js: the app's code is saved on the first visit so it opens offline afterwards.
+ * Pages always try the network first, so a new deploy shows up on the next visit.
+ */
+function serviceWorker(): Plugin {
+  return {
+    name: "repset-service-worker",
+    apply: "build",
+    generateBundle(_options, bundle) {
+      // Code, styles, and the Latin text and math fonts (other alphabets load on demand)
+      const built = Object.keys(bundle).filter(
+        (file) => /\.(js|css)$/.test(file) || /(-latin-(?!ext)|KaTeX_).*\.woff2$/.test(file),
+      );
+      const precache = ["/", "/manifest.webmanifest", "/favicon.svg", "/icon-192.png", ...built.map((file) => `/${file}`)];
+      const version = createHash("sha256").update(precache.sort().join("\n")).digest("hex").slice(0, 12);
+      const source = `const CACHE = "repset-${version}";
+const PRECACHE = ${JSON.stringify(precache)};
+
+self.addEventListener("install", (event) => {
+  event.waitUntil(caches.open(CACHE).then((cache) => cache.addAll(PRECACHE)));
+});
+
+self.addEventListener("activate", (event) => {
+  event.waitUntil(
+    caches.keys()
+      .then((keys) => Promise.all(keys.filter((key) => key.startsWith("repset-") && key !== CACHE).map((key) => caches.delete(key))))
+      .then(() => self.clients.claim()),
+  );
+});
+
+self.addEventListener("fetch", (event) => {
+  const request = event.request;
+  const url = new URL(request.url);
+  if (request.method !== "GET" || url.origin !== location.origin) return;
+
+  // Every route is the same single-page app: fresh from the network, the saved copy when offline
+  if (request.mode === "navigate") {
+    event.respondWith(
+      fetch(request)
+        .then((response) => {
+          if (response.ok) {
+            const copy = response.clone();
+            caches.open(CACHE).then((cache) => cache.put("/", copy));
+          }
+          return response;
+        })
+        .catch(() => caches.match("/", { ignoreVary: true })),
+    );
+    return;
+  }
+
+  // Built files have content hashes in their names, so a saved copy is never stale.
+  // ignoreVary: servers send "Vary: Origin", and crossorigin scripts would otherwise never match
+  event.respondWith(
+    caches.match(request, { ignoreVary: true }).then(
+      (hit) =>
+        hit ||
+        fetch(request).then((response) => {
+          if (response.ok && url.pathname.startsWith("/assets/")) {
+            const copy = response.clone();
+            caches.open(CACHE).then((cache) => cache.put(request, copy));
+          }
+          return response;
+        }),
+    ),
+  );
+});
+`;
+      this.emitFile({ type: "asset", fileName: "sw.js", source });
+    },
+  };
+}
+
 export default defineConfig({
-  plugins: [react(), tailwindcss(), searchFiles(SITE_URL)],
+  plugins: [react(), tailwindcss(), searchFiles(SITE_URL), serviceWorker()],
   test: {
     environment: "jsdom",
     globals: true,

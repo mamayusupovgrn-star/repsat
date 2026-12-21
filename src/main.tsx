@@ -5,8 +5,15 @@ import { RouterProvider } from "react-router/dom";
 import "./styles/global.css";
 import { HomePage } from "./pages/HomePage";
 import { startTheme } from "./theme";
+import { startInstallListener } from "./install";
 
 startTheme();
+startInstallListener();
+
+// Offline support and install: the worker is generated at build time, so it only exists in production
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  window.addEventListener("load", () => void navigator.serviceWorker.register("/sw.js"));
+}
 
 // Data router: it runs navigations inside startTransition, which is what <ViewTransition> animates
 const router = createBrowserRouter([

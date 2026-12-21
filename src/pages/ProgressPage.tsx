@@ -1,6 +1,7 @@
 import { useState } from "react";
 import { ConfirmDialog } from "../components/exam/ConfirmDialog";
 import { RecentRunsList } from "../components/home/RecentRunsList";
+import { BackupCard } from "../components/progress/BackupCard";
 import { ActivityCalendar } from "../components/progress/ActivityCalendar";
 import { DifficultySplit } from "../components/progress/DifficultySplit";
 import { StatsRow } from "../components/progress/StatsRow";
@@ -35,6 +36,7 @@ export function ProgressPage() {
         <ActivityCalendar log={log} today={today} streak={computeStreak(log, today)} />
       </div>
       <RecentRunsList runs={runs} onRequestClear={() => setClearDialogOpen(true)} />
+      <BackupCard />
 
       <ConfirmDialog
         isOpen={clearDialogOpen}

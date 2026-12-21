@@ -278,6 +278,14 @@ html[data-theme="dark"]:has(.app) body { background-color: #08111d; }
   transition: color 200ms var(--rs-ease), background-color 200ms var(--rs-ease);
 }
 
+.a-install {
+  border: 0;
+  background: none;
+  font: inherit;
+  cursor: pointer;
+  text-align: left;
+}
+
 .a-side-link:hover {
   color: var(--rs-ink);
   background-color: var(--rs-sunken);
@@ -1470,6 +1478,35 @@ a.a-mistake-text:hover {
   color: var(--rs-ink-faint, var(--ink-soft));
   font-size: 13px;
   font-variant-numeric: tabular-nums;
+}
+
+.a-backup {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px 24px;
+}
+
+.a-backup > div:first-child {
+  flex: 1 1 320px;
+}
+
+.a-backup-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px;
+}
+
+.a-backup-note {
+  flex-basis: 100%;
+  margin: 0;
+  color: var(--rs-ink-soft);
+  font-size: 14px;
+}
+
+.a-backup-note:empty {
+  display: none;
 }
 
 .a-player-bar {
@@ -3420,6 +3457,19 @@ a.a-mistake-text:hover {
 
   .a-side-link {
     display: none;
+  }
+
+  .a-side-foot {
+    flex-direction: row;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .a-side-link.a-install {
+    display: flex;
+    min-height: 40px;
+    padding: 0 12px;
+    background-color: var(--rs-sunken);
   }
 
   .app .h-theme {

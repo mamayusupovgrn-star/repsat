@@ -1,6 +1,6 @@
 import { ViewTransition, type CSSProperties } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
-import { ArrowUpRight, BookOpen, CalendarCheck, ChartColumn, Info, RotateCcw } from "lucide-react";
+import { ArrowUpRight, BookOpen, CalendarCheck, ChartColumn, Download, Info, RotateCcw } from "lucide-react";
 import { BrandMark } from "./BrandMark";
 import { FEEDBACK_FORM_URL, SITE_NAME } from "../../config/site";
 import { PublicFooter } from "../layout/PublicFooter";
@@ -8,6 +8,7 @@ import { ThemeSwitch } from "../layout/ThemeSwitch";
 import { findQuestion } from "../../data/questions";
 import { dueMistakeIds, loadMistakes } from "../../progress/mistakes";
 import { toIsoDay } from "../../progress/dates";
+import { useInstallPrompt } from "../../install";
 
 const NAV_ITEMS = [
   { to: "/app", label: "Today", Icon: CalendarCheck },
@@ -21,6 +22,7 @@ export function AppShell() {
   const { pathname } = useLocation();
   const activeIndex = NAV_ITEMS.findIndex(({ to }) => (to === "/app" ? pathname === to : pathname.startsWith(to)));
   // Ids that left the bank can never be reviewed, so they never count (same as the Mistakes page)
+  const install = useInstallPrompt();
   const dueCount = dueMistakeIds(loadMistakes(), toIsoDay(new Date())).filter((id) => findQuestion(id)).length;
 
   return (
@@ -52,6 +54,12 @@ export function AppShell() {
         </nav>
 
         <div className="a-side-foot">
+          {install && (
+            <button type="button" className="a-side-link a-install" onClick={install}>
+              <Download size={18} strokeWidth={1.9} aria-hidden="true" />
+              <span>Install app</span>
+            </button>
+          )}
           <Link to="/about" className="a-side-link">
             <Info size={18} strokeWidth={1.9} aria-hidden="true" />
             <span>How it works</span>
