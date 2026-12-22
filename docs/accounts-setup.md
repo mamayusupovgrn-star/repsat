@@ -16,7 +16,7 @@ Menu names in the Google and Supabase dashboards change now and then. If a name 
 2. Go to **APIs & Services → OAuth consent screen**. Choose **External**. App name: `Repset`. Add your support email. Scopes: `email`, `profile`, `openid` (the defaults).
 3. On the same screen, **publish the app** (move it from "Testing" to "In production"). While it is in Testing, only the test users you list can sign in.
 4. Go to **APIs & Services → Credentials → Create credentials → OAuth client ID**. Type: **Web application**.
-   - Authorised JavaScript origins: `https://getrepset.netlify.app` and `http://localhost:5173`.
+   - Authorised JavaScript origins: `https://getrepset.vercel.app` and `http://localhost:5173`.
    - Authorised redirect URI: `https://qkbopfbheomwyezhrqld.supabase.co/auth/v1/callback`
 5. Copy the **Client ID** and **Client secret**.
 
@@ -24,20 +24,20 @@ Menu names in the Google and Supabase dashboards change now and then. If a name 
 
 1. Open <https://supabase.com/dashboard>, project **repset**.
 2. **Authentication → Sign In / Providers → Google**: switch it on, paste the Client ID and Client secret, save.
-   The secret goes here and nowhere else. Never put it in the repo, in Netlify, or in a chat.
+   The secret goes here and nowhere else. Never put it in the repo, in Vercel, or in a chat.
 3. **Authentication → URL Configuration**:
-   - Site URL: `https://getrepset.netlify.app`
+   - Site URL: `https://getrepset.vercel.app`
    - Redirect URLs, one per line:
-     - `https://getrepset.netlify.app/account`
+     - `https://getrepset.vercel.app/account`
      - `http://localhost:5173/account`
      - `http://localhost:4173/account`
 
 ## 3. Tell the live site about the project
 
-1. Netlify → your site → **Site configuration → Environment variables**. Add two:
+1. Vercel → the **getrepset** project → **Settings → Environment Variables**. Add two, for Production and Preview:
    - `VITE_SUPABASE_URL` = `https://qkbopfbheomwyezhrqld.supabase.co`
    - `VITE_SUPABASE_ANON_KEY` = the publishable key. It is in `.env.local` on this computer, and in Supabase under **Project Settings → API Keys** (it starts with `sb_publishable_`). This key is meant to be public.
-2. **Deploys → Trigger deploy**. The settings are read when the site is built, so a new deploy is needed.
+2. **Deployments → the latest one → ⋯ → Redeploy**. The settings are read when the site is built, so a new deploy is needed.
 
 After that deploy, "Sign in" appears in the sidebar, on the Progress page and on the homepage.
 
@@ -58,11 +58,12 @@ Supabase's built-in email sender only allows a few emails an hour, so the email 
 2. Supabase → **Authentication → Emails → SMTP Settings**: switch on custom SMTP and enter the service's details.
 3. Supabase → **Authentication → Emails → Templates**: in both **Magic Link** and **Confirm signup**, replace the link with the code, for example: `Your Repset code is {{ .Token }}`.
 4. Supabase → **Authentication → Sign In / Providers → Email**: set **Email OTP Length** to `6`.
-5. Netlify → Environment variables: add `VITE_AUTH_EMAIL` = `1`, then trigger a deploy.
+5. Vercel → Environment Variables: add `VITE_AUTH_EMAIL` = `1`, then redeploy.
 
 ## Things to know
 
 - **The free project pauses** after about a week with no activity. Signed-in students then see "Couldn't sync" or "Offline" and keep practising from their own browser; they stay signed in, nothing is lost, and it syncs once the project is back. Un-pause it from the Supabase dashboard. If the site gets regular use, this never happens.
+- **Feedback reports** from the site's form land in the `feedback` table: Supabase → **Table Editor → feedback**. Nobody can read them from outside. The form needs two settings in Vercel, `VITE_FEEDBACK_URL` (`https://qkbopfbheomwyezhrqld.supabase.co/rest/v1/feedback`) and `VITE_FEEDBACK_KEY` (the same publishable key as above); they are separate from the account settings, so the form works before sign-in is switched on. While the project is paused, the form says "Couldn't send your message".
 - **To see the app without accounts on this computer,** rename `.env.local` and restart the dev server.
 - **To remove a student's account by hand,** Supabase → Authentication → Users → delete. Their saved progress goes with it.
 - **What is stored** is listed on the site's Privacy page. If you change what sync saves, update that page too.

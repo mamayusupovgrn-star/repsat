@@ -1,12 +1,13 @@
 import { type FormEvent, useId, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { usePageMeta } from "../components/app/usePageMeta";
+import { FEEDBACK_KEY, FEEDBACK_URL } from "../config/feedback";
 
 const TOPICS = ["Something isn't working", "A question looks wrong", "An idea", "Something else"] as const;
 
 /**
- * Sent to Netlify Forms, which needs no server of ours. Netlify learns the form from public/__forms.html
- * when the site is published: a field added here must be added there, or its answers are dropped.
+ * Sent straight to a table in the project's database, which needs no server of ours. The table accepts
+ * these four fields and nothing else: a field added here must be added there (supabase/migrations).
  */
 export function FeedbackPage() {
   usePageMeta("Send feedback");
@@ -23,14 +24,20 @@ export function FeedbackPage() {
       setError("Write your message first.");
       return;
     }
+    // The hidden field was filled in, so this is a robot: it is thanked and nothing is stored
+    if (fields.get("bot-field")) {
+      setStage("sent");
+      return;
+    }
     setStage("sending");
     setError("");
     try {
-      const response = await fetch("/__forms.html", {
+      if (!FEEDBACK_URL) throw new Error("This build has no feedback address");
+      const response = await fetch(FEEDBACK_URL, {
         method: "POST",
-        // The only encoding Netlify reads: a JSON body would be dropped without an error
-        headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams(Array.from(fields, ([name, value]) => [name, String(value)])).toString(),
+        // return=minimal: the table can be written to but not read, so asking for the row back would be refused
+        headers: { apikey: FEEDBACK_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
+        body: JSON.stringify(Object.fromEntries(["topic", "question", "message", "email"].map((name) => [name, String(fields.get(name) ?? "")]))),
       });
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       setStage("sent");
@@ -62,8 +69,7 @@ export function FeedbackPage() {
         </section>
       ) : (
         <section className="a-card a-account-card" aria-label="Feedback form">
-          <form className="a-account-form a-feedback-form" name="feedback" method="POST" onSubmit={(event) => void submit(event)}>
-            <input type="hidden" name="form-name" value="feedback" />
+          <form className="a-account-form a-feedback-form" onSubmit={(event) => void submit(event)}>
             {/* A trap for spam robots, which fill in every field: people never see it */}
             <p hidden>
               <label>
@@ -107,7 +113,7 @@ export function FeedbackPage() {
             </p>
           )}
           <p className="a-account-note">
-            Your message is stored by Netlify, the site&apos;s host. <Link to="/privacy">Privacy</Link>
+            Your message is stored in Repset&apos;s database, run by Supabase. <Link to="/privacy">Privacy</Link>
           </p>
         </section>
       )}

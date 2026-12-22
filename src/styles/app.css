@@ -125,7 +125,7 @@ html[data-theme="dark"]:has(.app) body { background-color: #08111d; }
   grid-template-areas:
     "side main"
     "side foot";
-  min-height: calc(100svh - var(--host-badge));
+  min-height: 100svh;
 }
 
 .a-skip {
@@ -157,7 +157,7 @@ html[data-theme="dark"]:has(.app) body { background-color: #08111d; }
   display: flex;
   flex-direction: column;
   gap: 28px;
-  height: calc(100svh - var(--host-badge));
+  height: 100svh;
   padding: 22px 16px 18px;
   background-color: var(--rs-card);
   box-shadow: 1px 0 0 var(--rs-line); /* taste-skill-ignore: sidebar edge */
@@ -1141,7 +1141,7 @@ a.a-mistake-text:hover {
 .app.a-player {
   display: flex;
   flex-direction: column;
-  min-height: calc(100svh - var(--host-badge));
+  min-height: 100svh;
 }
 
 .a-player-top {
@@ -1300,7 +1300,7 @@ a.a-mistake-text:hover {
 .a-player-passage {
   position: sticky;
   top: 76px;
-  max-height: calc(100svh - 96px - var(--host-badge));
+  max-height: calc(100svh - 96px);
   overflow: auto;
 }
 
@@ -1799,7 +1799,7 @@ button.pr-start {
 .a-player-bar {
   position: fixed;
   right: 0;
-  bottom: var(--host-badge);
+  bottom: 0;
   left: 0;
   z-index: 20;
   display: flex;
@@ -3691,7 +3691,7 @@ button.pr-start {
   .a-nav {
     position: fixed;
     right: 0;
-    bottom: var(--host-badge);
+    bottom: 0;
     left: 0;
     z-index: 30;
     display: grid;

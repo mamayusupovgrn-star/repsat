@@ -98,8 +98,8 @@ export function PrivacyPage() {
       <DocSection id="external-services-heading" heading="External Services">
         <ul>
           <li>
-            <strong>Netlify Hosting:</strong> Repset is hosted on Netlify. When
-            your browser loads pages or static assets, Netlify processes
+            <strong>Vercel Hosting:</strong> Repset is hosted on Vercel. When
+            your browser loads pages or static assets, Vercel processes
             standard HTTP web requests (such as IP address and request
             metadata) as part of delivering the site.
           </li>
@@ -113,8 +113,9 @@ export function PrivacyPage() {
           )}
           <li>
             <strong>Feedback form:</strong> Sending feedback is optional. What you write, the question ID if you
-            gave one, and your email address if you chose to add it are stored by Netlify, together with your IP
-            address and browser. They are used only to fix problems and to reply to you.
+            gave one, and your email address if you chose to add it are stored in Repset&apos;s database, which Supabase
+            runs. Supabase sees your IP address while it receives the message, as any web service does. What you send
+            is used only to fix problems and to reply to you.
           </li>
         </ul>
       </DocSection>

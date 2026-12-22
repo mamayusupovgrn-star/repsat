@@ -205,7 +205,7 @@ export function FloatingPanel({
       aria-label={title}
       onPointerDown={() => onBringToFront?.()}
       style={desktopStyle}
-      className="fixed bottom-[var(--host-badge)] left-0 right-0 flex max-h-[75vh] flex-col overflow-hidden rounded-none ui-glass-floating ui-enter-modal md:right-auto md:bottom-auto md:max-h-none md:rounded-none"
+      className="fixed bottom-0 left-0 right-0 flex max-h-[75vh] flex-col overflow-hidden rounded-none ui-glass-floating ui-enter-modal md:right-auto md:bottom-auto md:max-h-none md:rounded-none"
     >
       {/* Draggable header bar */}
       <div

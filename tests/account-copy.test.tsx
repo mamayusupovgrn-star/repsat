@@ -80,7 +80,8 @@ describe("what the site says once accounts exist", () => {
     expect(text).toContain("IP address and your browser");
     expect(text).toContain("Supabase");
     expect(text).toContain("Delete my account");
-    expect(text).toMatch(/Netlify/);
+    expect(text).toMatch(/Vercel/);
+    expect(text).not.toMatch(/Netlify/);
     expect(text).toContain("Feedback form");
     expect(text).not.toMatch(/Google Form/);
   });
@@ -135,7 +136,8 @@ describe("what the site says in a build without accounts", () => {
   it("keeps every no-account statement exactly as it was", () => {
     const privacy = textAt("/privacy");
     expect(privacy).toContain("No account, no user database");
-    expect(privacy).not.toContain("Supabase");
+    // Supabase is still named once, for the feedback form; the accounts entry is the one that must be gone
+    expect(privacy).not.toContain("accounts and the database");
     cleanup();
     expect(textAt("/terms")).not.toContain("13 and over");
     cleanup();

@@ -5,12 +5,10 @@ import { RouterProvider } from "react-router/dom";
 import "./styles/global.css";
 import { routes } from "./routes";
 import { startTheme } from "./theme";
-import { reserveHostBadge } from "./hostBadge";
 import { startInstallListener } from "./install";
 
 startTheme();
 startInstallListener();
-reserveHostBadge();
 
 // Offline support and install: the worker is generated at build time, so it only exists in production
 if (import.meta.env.PROD && "serviceWorker" in navigator) {

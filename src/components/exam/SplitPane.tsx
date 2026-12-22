@@ -107,7 +107,7 @@ export function SplitPane({
       {/* Split Workspace Container */}
       <div
         ref={containerRef}
-        className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col px-3 py-4 md:min-h-[calc(100vh-124px-var(--host-badge))] md:flex-row md:px-5 md:py-5"
+        className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col px-3 py-4 md:min-h-[calc(100vh-124px)] md:flex-row md:px-5 md:py-5"
       >
         {/* Left Pane — High-Contrast Frosted Paper (::before blur keeps fixed popovers viewport-anchored) */}
         <div

@@ -11,4 +11,7 @@ interface ImportMetaEnv {
   readonly VITE_SUPABASE_ANON_KEY?: string;
   /** "1" once an email service is connected: shows the email-code option */
   readonly VITE_AUTH_EMAIL?: string;
+  /** The feedback table's address and the publishable key that may add rows to it */
+  readonly VITE_FEEDBACK_URL?: string;
+  readonly VITE_FEEDBACK_KEY?: string;
 }

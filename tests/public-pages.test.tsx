@@ -110,7 +110,7 @@ describe("Public Pages & Routing", () => {
     expect(errorSpy).not.toHaveBeenCalled();
   });
 
-  it("renders /privacy with Netlify and feedback form disclosures and without zero tracking claim", () => {
+  it("renders /privacy with hosting and feedback form disclosures and without zero tracking claim", () => {
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     const { container } = renderRoute("/privacy");
 
@@ -119,9 +119,12 @@ describe("Public Pages & Routing", () => {
     ).toBeInTheDocument();
 
     const pageText = container.textContent ?? "";
-    expect(pageText).toMatch(/Netlify/i);
+    expect(pageText).toMatch(/hosted on Vercel/);
+    expect(pageText).not.toMatch(/Netlify/i);
     expect(pageText).toMatch(/Feedback form/);
-    expect(pageText).toMatch(/your IP address and browser/);
+    // Said on a build with no accounts too: the form uses the database either way
+    expect(pageText).toMatch(/stored in Repset's database, which Supabase runs/);
+    expect(pageText).toMatch(/your IP address/);
     expect(pageText).not.toMatch(/Google Form/i);
     expect(pageText).not.toMatch(/zero tracking/i);
     expect(pageText).not.toMatch(/100% browser-only/i);

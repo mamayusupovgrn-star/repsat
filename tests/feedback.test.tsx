@@ -3,8 +3,6 @@ import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import App from "../src/App";
 import { ExamFooter } from "../src/components/exam/ExamFooter";
-// The file as text, exactly as it is published
-import formsPage from "../public/__forms.html?raw";
 
 function renderRoute(path: string) {
   return render(
@@ -31,7 +29,7 @@ describe("feedback form", () => {
     expect(screen.getByLabelText("What is it about?")).toHaveValue("A question looks wrong");
   });
 
-  it("sends the message to the site's own form and thanks the student", async () => {
+  it("sends the message to the feedback table and thanks the student", async () => {
     const fetchMock = vi.fn().mockResolvedValue({ ok: true });
     vi.stubGlobal("fetch", fetchMock);
     renderRoute("/feedback");
@@ -42,18 +40,30 @@ describe("feedback form", () => {
     expect(await screen.findByText("Thanks. Your message was sent.")).toBeInTheDocument();
     expect(fetchMock).toHaveBeenCalledTimes(1);
     const [url, request] = fetchMock.mock.calls[0];
-    expect(url).toBe("/__forms.html");
+    // The address and key the tests are built with (vite.config.ts)
+    expect(url).toBe("https://db.test/rest/v1/feedback");
     expect(request.method).toBe("POST");
-    // Netlify reads form posts in this encoding only: JSON would be dropped
-    expect(request.headers).toEqual({ "Content-Type": "application/x-www-form-urlencoded" });
-    expect(Object.fromEntries(new URLSearchParams(request.body))).toEqual({
-      "form-name": "feedback",
-      "bot-field": "",
+    // return=minimal: the table can be written to but not read, so asking for the row back would be refused
+    expect(request.headers).toEqual({ apikey: "test-key", "Content-Type": "application/json", Prefer: "return=minimal" });
+    // Exactly the four fields the table accepts: one more and the database refuses the report
+    expect(JSON.parse(request.body)).toEqual({
       topic: "Something isn't working",
       question: "",
       message: MESSAGE,
       email: "a@b.co",
     });
+  });
+
+  it("thanks a spam robot without storing what it sent", async () => {
+    const fetchMock = vi.fn();
+    vi.stubGlobal("fetch", fetchMock);
+    const { container } = renderRoute("/feedback");
+    write(MESSAGE);
+    // People never see this field; robots fill in everything
+    fireEvent.change(container.querySelector('input[name="bot-field"]')!, { target: { value: "buy now" } });
+    send();
+    expect(await screen.findByText("Thanks. Your message was sent.")).toBeInTheDocument();
+    expect(fetchMock).not.toHaveBeenCalled();
   });
 
   it.each([
@@ -77,18 +87,6 @@ describe("feedback form", () => {
     send();
     expect(await screen.findByRole("alert")).toHaveTextContent("Write your message first.");
     expect(fetchMock).not.toHaveBeenCalled();
-  });
-
-  it("the copy Netlify reads when the site is published lists every field the form sends", () => {
-    const { container } = renderRoute("/feedback");
-    const sent = [...container.querySelector("form")!.elements].map((field) => field.getAttribute("name")).filter(Boolean);
-
-    const page = new DOMParser().parseFromString(formsPage, "text/html");
-    const form = page.querySelector('form[name="feedback"]')!;
-    expect(form.getAttribute("data-netlify")).toBe("true");
-    expect(form.getAttribute("netlify-honeypot")).toBe("bot-field");
-    expect(form.hasAttribute("hidden")).toBe(true);
-    expect([...form.querySelectorAll("[name]")].map((field) => field.getAttribute("name")).sort()).toEqual([...sent].sort());
   });
 });
 
