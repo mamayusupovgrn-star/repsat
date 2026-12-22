@@ -227,3 +227,14 @@
   .l-out b { font-size: 28px; }
 }
 @media (prefers-reduced-motion: reduce) { .l-chart i, .l-btn { transition: none; } }
+
+/* Phones: room for "Sign in" beside the logo and the button (only when that link exists) */
+@media (max-width: 420px) {
+  .l-nav .l-wrap:has(.l-nav-link) { gap: 10px; }
+  .l-nav-end:has(.l-nav-link) { gap: 12px; }
+  .l-nav-link { font-size: 14px; white-space: nowrap; }
+  .l-nav-end:has(.l-nav-link) .l-btn-sm { padding: 0 12px; font-size: 14px; white-space: nowrap; }
+}
+@media (max-width: 345px) {
+  .l-nav-link { display: none; }
+}

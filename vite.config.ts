@@ -122,13 +122,24 @@ self.addEventListener("fetch", (event) => {
 
 /** Draws the homepage into the built index.html (src/prerender.tsx), so it shows before the app's code loads */
 function prerenderHome(): Plugin {
+  let env: Record<string, unknown> = {};
   return {
     name: "repset-prerender-home",
     apply: "build",
+    configResolved(config) {
+      env = config.env;
+    },
     transformIndexHtml: {
       order: "post",
       async handler(html) {
-        const { module } = await runnerImport<{ prerenderIndexHtml(html: string): string }>(resolve("src/prerender.tsx"));
+        // runnerImport reads no .env files, so hand it the build's own settings: a homepage drawn
+        // without them would not match the one the browser builds (for example the "Sign in" link)
+        const define = Object.fromEntries(
+          Object.entries(env)
+            .filter(([key]) => key.startsWith("VITE_"))
+            .map(([key, value]) => [`import.meta.env.${key}`, JSON.stringify(value)]),
+        );
+        const { module } = await runnerImport<{ prerenderIndexHtml(html: string): string }>(resolve("src/prerender.tsx"), { define });
         return module.prerenderIndexHtml(html);
       },
     },
