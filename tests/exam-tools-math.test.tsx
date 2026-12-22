@@ -96,7 +96,7 @@ describe("Stage 6 Math Testing Suite Integration", () => {
     ).toBeInTheDocument();
 
     expect(errorSpy).not.toHaveBeenCalled();
-  });
+  }, 15_000); // about 3 s alone, twice that when the whole suite runs beside it
 
   it("opens ReferenceSheetModal with geometry SVGs and closes on Escape", () => {
     renderRun("/run/math?mode=untimed", "math");

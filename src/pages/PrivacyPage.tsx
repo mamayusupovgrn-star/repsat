@@ -1,32 +1,86 @@
 import { DocLayout, DocSection } from "../components/layout/DocLayout";
 import { usePageMeta } from "../components/app/usePageMeta";
 import { MAX_SAVED_RUNS } from "../storage/storage-schema";
+import { SYNC_CONFIGURED } from "../sync/config";
 
 export function PrivacyPage() {
-  usePageMeta("Privacy", "Repset keeps your practice in your own browser. No account, no ads, no tracking of your answers.");
+  usePageMeta(
+    "Privacy",
+    SYNC_CONFIGURED
+      ? "Repset works without an account and keeps your practice in your own browser. If you sign in, your progress is saved so it follows you. No ads, no tracking of your answers."
+      : "Repset keeps your practice in your own browser. No account, no ads, no tracking of your answers.",
+  );
   return (
     <DocLayout
       title="Privacy Note"
-      lead="No account, no user database. Your practice stays in this browser."
+      lead={
+        SYNC_CONFIGURED
+          ? "Repset works without an account, and then your practice stays in this browser. Accounts are optional."
+          : "No account, no user database. Your practice stays in this browser."
+      }
     >
       <DocSection id="no-account-heading" heading="No Account Required">
-        <p>
-          Repset does not require registration or sign-in. You are never asked
-          for your name, email address, phone number or password to practice.
-        </p>
+        {SYNC_CONFIGURED ? (
+          <p>
+            You can practice without registering or signing in, and you are then never asked for your name, email address,
+            phone number or password. Accounts are optional: signing in adds one thing, keeping your progress on every
+            device you use.
+          </p>
+        ) : (
+          <p>
+            Repset does not require registration or sign-in. You are never asked
+            for your name, email address, phone number or password to practice.
+          </p>
+        )}
       </DocSection>
 
-      <DocSection id="local-storage-heading" heading="Browser-Local Storage">
+      <DocSection id="local-storage-heading" heading={SYNC_CONFIGURED ? "Without an Account" : "Browser-Local Storage"}>
         <p>
           Your in-progress practice test (answers, flags, cross-outs, highlights,
           notes and timer deadline) and up to your {MAX_SAVED_RUNS} most recent completed
           tests are stored in your browser&apos;s <code>localStorage</code> on
-          this device only. Repset has no user database and does not sync
-          practice data across devices. Clearing your browser site data, or
+          this device only.{" "}
+          {SYNC_CONFIGURED
+            ? "While you are signed out, nothing you do in Repset is sent to a user database."
+            : "Repset has no user database and does not sync practice data across devices."}{" "}
+          Clearing your browser site data, or
           using the in-app Clear History action, deletes saved tests from your
           device.
         </p>
       </DocSection>
+
+      {SYNC_CONFIGURED && (
+        <DocSection id="account-heading" heading="If You Sign In">
+          <p>Signing in saves a copy of your progress on a server, so that it follows you. This is what is stored:</p>
+          <ul>
+            <li>
+              <strong>Your email address,</strong> which is how the account knows you.
+            </li>
+            <li>
+              <strong>Your progress:</strong> your finished practice sets and practice tests with the answers you gave, your
+              mistakes list, the days you practised, your daily-question answers and your test date. A test you are in the
+              middle of, and your light or dark theme, stay on the device.
+            </li>
+            <li>
+              <strong>With Google sign-in,</strong> the name and profile-picture address that Google sends. Repset
+              doesn&apos;t show or use them.
+            </li>
+            <li>
+              <strong>Sign-in records</strong> kept by the sign-in service: when you signed in, your IP address and your
+              browser.
+            </li>
+          </ul>
+          <p>
+            Repset does not sell this data, show ads against it, or share your answers with anyone. Other students cannot
+            read it: each account can reach only its own saved copy.
+          </p>
+          <p>
+            To remove it, open the Account page and choose <em>Delete my account</em>. That erases your account and your
+            saved progress from the server. Progress in your browser stays until you clear it. The sign-in service&apos;s
+            own log of past sign-ins is separate and is not erased by this.
+          </p>
+        </DocSection>
+      )}
 
       <DocSection id="analytics-heading" heading="Analytics">
         <p>
@@ -45,6 +99,14 @@ export function PrivacyPage() {
             standard HTTP web requests (such as IP address and request
             metadata) as part of delivering the site.
           </li>
+          {SYNC_CONFIGURED && (
+            <li>
+              <strong>Supabase:</strong> runs Repset&apos;s accounts and the database that holds signed-in students&apos;
+              progress. It is contacted only when you open the Account page or are signed in. If you choose Google
+              sign-in, Google confirms who you are; if you choose an emailed code, your address is passed to the service
+              that delivers that email.
+            </li>
+          )}
           <li>
             <strong>Google Form Feedback:</strong> Clicking{" "}
             <em>&ldquo;Feedback&rdquo;</em> or{" "}

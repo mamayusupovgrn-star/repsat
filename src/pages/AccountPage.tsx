@@ -293,7 +293,7 @@ export function AccountPage() {
       <ConfirmDialog
         isOpen={deleting}
         title="Delete your account?"
-        body="This erases your account and everything saved on the server. Progress in this browser stays. This can't be undone."
+        body="This erases your account and the progress saved on the server. Progress in this browser stays. This can't be undone."
         cancelLabel="Cancel"
         confirmLabel="Delete account"
         confirmVariant="destructive"

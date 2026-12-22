@@ -9,6 +9,7 @@ import {
 } from "../storage/storage-service";
 import { ModuleSummaryScreen } from "../components/summary/ModuleSummaryScreen";
 import { usePageMeta } from "../components/app/usePageMeta";
+import { useSync } from "../sync/useSync";
 
 function formatCompletionDateTime(epochMs: number): string {
   return new Intl.DateTimeFormat("en-US", {
@@ -22,6 +23,7 @@ function formatCompletionDateTime(epochMs: number): string {
 
 export function SavedRunReviewPage() {
   usePageMeta("Test review");
+  const { signedIn } = useSync();
   const { runId } = useParams();
   const navigate = useNavigate();
   const record = runId ? getCompletedRunById(runId) : null;
@@ -42,8 +44,9 @@ export function SavedRunReviewPage() {
             </h1>
 
             <p className="mt-2.5 text-[15px] font-normal leading-[1.6] text-[var(--ink-soft)]">
-              This practice test is no longer stored in this browser. Practice
-              history is saved locally on this device only.
+              {signedIn
+                ? "This practice test is no longer saved."
+                : "This practice test is no longer stored in this browser. Practice history is saved locally on this device only."}
             </p>
 
             <div className="mt-6">

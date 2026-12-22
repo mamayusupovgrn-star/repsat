@@ -1,5 +1,6 @@
 import { DocLayout, DocSection } from "../components/layout/DocLayout";
 import { usePageMeta } from "../components/app/usePageMeta";
+import { SYNC_CONFIGURED } from "../sync/config";
 
 export function TermsPage() {
   usePageMeta("Terms");
@@ -44,11 +45,21 @@ export function TermsPage() {
         <p>
           Repset is provided free of charge for personal, non-commercial study
           on an &ldquo;as-is&rdquo; basis, without warranties of uninterrupted
-          availability or error-free operation. Because practice data lives in your
-          browser storage, clearing browser data or switching devices may erase
-          saved progress.
+          availability or error-free operation.{" "}
+          {SYNC_CONFIGURED
+            ? "Unless you are signed in, practice data lives only in your browser storage, so clearing browser data or switching devices may erase saved progress."
+            : "Because practice data lives in your browser storage, clearing browser data or switching devices may erase saved progress."}
         </p>
       </DocSection>
+
+      {SYNC_CONFIGURED && (
+        <DocSection id="accounts-heading" heading="Accounts">
+          <p>
+            An account is optional and only keeps your progress on every device you use. Accounts are for students aged 13 and
+            over. You can delete your account at any time from the Account page.
+          </p>
+        </DocSection>
+      )}
     </DocLayout>
   );
 }

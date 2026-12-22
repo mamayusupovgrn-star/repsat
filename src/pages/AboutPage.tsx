@@ -8,6 +8,7 @@ import { RehearseStrip } from "../components/home/RehearseStrip";
 import { TimingShowcase } from "../components/home/TimingShowcase";
 import { FEEDBACK_FORM_URL, SECONDARY_PHRASE } from "../config/site";
 import { usePageMeta } from "../components/app/usePageMeta";
+import { SYNC_CONFIGURED } from "../sync/config";
 
 export function AboutPage() {
   usePageMeta("How it works", "How Repset works: original digital SAT questions, the test-day tools, and a mistakes list that brings every miss back until you get it right.");
@@ -23,7 +24,7 @@ export function AboutPage() {
           <div className="h-wrap d-body">
             <DocSection id="open-source-notices-heading" heading="Open-Source Notices">
               <p>
-                Repset runs entirely in your browser, using open-source libraries and
+                Repset runs {SYNC_CONFIGURED ? "" : "entirely "}in your browser, using open-source libraries and
                 self-hosted fonts:
               </p>
               <ul>
@@ -44,6 +45,11 @@ export function AboutPage() {
                 <li>
                   <strong>Lucide React</strong> (1.75.0, ISC) for interface icons.
                 </li>
+                {SYNC_CONFIGURED && (
+                  <li>
+                    <strong>Supabase JS</strong> (2.x, MIT) for optional sign-in and sync, loaded only if you sign in.
+                  </li>
+                )}
                 <li>
                   <strong>
                     Fontsource Archivo, Big Shoulders, Public Sans, Noto Serif and
@@ -142,8 +148,9 @@ export function AboutPage() {
       <DocSection id="v1-includes-heading" heading="What V1 Includes">
         <ul>
           <li>
-            Free public browser access with no accounts, sign-up walls, ads or
-            subscriptions.
+            {SYNC_CONFIGURED
+              ? "Free public browser access with no sign-up walls, ads or subscriptions. An account is optional."
+              : "Free public browser access with no accounts, sign-up walls, ads or subscriptions."}
           </li>
           <li>
             Module-length practice tests: a 4-question untimed intro tour,

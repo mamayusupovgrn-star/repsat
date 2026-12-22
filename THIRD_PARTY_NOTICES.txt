@@ -25,6 +25,11 @@ installed package metadata and license files in node_modules.
   License: ISC
   Copyright (c) 2026 Lucide Icons and Contributors.
 
+- @supabase/supabase-js (2.x)
+  License: MIT
+  Copyright (c) 2020 Supabase.
+  Used only for optional sign-in and sync; loaded only for students who sign in.
+
 - katex (0.19.1)
   License: MIT
   Copyright (c) 2013-2020 Khan Academy and other contributors.

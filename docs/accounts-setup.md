@@ -1,0 +1,69 @@
+# Turning on accounts
+
+The code for optional sign-in and sync is built. It stays hidden on the live site until you finish the steps below. Until then nothing changes for students.
+
+What already exists:
+
+- A free Supabase project named **repset** (region: Frankfurt). Its address is `https://qkbopfbheomwyezhrqld.supabase.co`.
+- The database table and its rules (`supabase/migrations/20261222000000_progress.sql`), already applied.
+- A file on this computer, `.env.local`, holding the two settings the app needs. It is not in git.
+
+Menu names in the Google and Supabase dashboards change now and then. If a name below is slightly different, look for the closest match.
+
+## 1. Register Repset with Google
+
+1. Open <https://console.cloud.google.com/> and create a project (any name, for example "Repset").
+2. Go to **APIs & Services → OAuth consent screen**. Choose **External**. App name: `Repset`. Add your support email. Scopes: `email`, `profile`, `openid` (the defaults).
+3. On the same screen, **publish the app** (move it from "Testing" to "In production"). While it is in Testing, only the test users you list can sign in.
+4. Go to **APIs & Services → Credentials → Create credentials → OAuth client ID**. Type: **Web application**.
+   - Authorised JavaScript origins: your site address (for example `https://your-site.netlify.app`) and `http://localhost:5173`.
+   - Authorised redirect URI: `https://qkbopfbheomwyezhrqld.supabase.co/auth/v1/callback`
+5. Copy the **Client ID** and **Client secret**.
+
+## 2. Give them to Supabase
+
+1. Open <https://supabase.com/dashboard>, project **repset**.
+2. **Authentication → Sign In / Providers → Google**: switch it on, paste the Client ID and Client secret, save.
+   The secret goes here and nowhere else. Never put it in the repo, in Netlify, or in a chat.
+3. **Authentication → URL Configuration**:
+   - Site URL: your live site address.
+   - Redirect URLs, one per line:
+     - `https://<your site>/account`
+     - `http://localhost:5173/account`
+     - `http://localhost:4173/account`
+
+## 3. Tell the live site about the project
+
+1. Netlify → your site → **Site configuration → Environment variables**. Add two:
+   - `VITE_SUPABASE_URL` = `https://qkbopfbheomwyezhrqld.supabase.co`
+   - `VITE_SUPABASE_ANON_KEY` = the publishable key. It is in `.env.local` on this computer, and in Supabase under **Project Settings → API Keys** (it starts with `sb_publishable_`). This key is meant to be public.
+2. **Deploys → Trigger deploy**. The settings are read when the site is built, so a new deploy is needed.
+
+After that deploy, "Sign in" appears in the sidebar, on the Progress page and on the homepage.
+
+## 4. Check it works
+
+1. Open the live site, choose **Sign in → Continue with Google**, and finish Google's screens.
+2. You should land on the Account page showing your email and "Synced just now".
+3. Open the site in a second browser (or your phone), sign in with the same Google account, and open Progress. It should show the same tests.
+4. Finish a set on one device. Within about ten seconds, and after a reload on the other device, it should appear there.
+
+If Google shows "redirect_uri_mismatch", the redirect URI in step 1.4 doesn't match exactly. If you land back on the Account page with "Sign-in didn't finish", check the Redirect URLs in step 2.3.
+
+## 5. Later: sign-in by emailed code
+
+Supabase's built-in email sender only allows a few emails an hour, so the email option is off until you connect a real email service.
+
+1. Create an account with an email service (for example Resend or Brevo) and verify a sending address.
+2. Supabase → **Authentication → Emails → SMTP Settings**: switch on custom SMTP and enter the service's details.
+3. Supabase → **Authentication → Emails → Templates**: in both **Magic Link** and **Confirm signup**, replace the link with the code, for example: `Your Repset code is {{ .Token }}`.
+4. Supabase → **Authentication → Sign In / Providers → Email**: set **Email OTP Length** to `6`.
+5. Netlify → Environment variables: add `VITE_AUTH_EMAIL` = `1`, then trigger a deploy.
+
+## Things to know
+
+- **The free project pauses** after about a week with no activity. Signed-in students then see "Couldn't sync" and keep practising from their own browser; nothing is lost. Un-pause it from the Supabase dashboard. If the site gets regular use, this never happens.
+- **To see the app without accounts on this computer,** rename `.env.local` and restart the dev server.
+- **To remove a student's account by hand,** Supabase → Authentication → Users → delete. Their saved progress goes with it.
+- **What is stored** is listed on the site's Privacy page. If you change what sync saves, update that page too.
+- **Never share** the Google client secret or Supabase's secret ("service role") key. The app needs neither.

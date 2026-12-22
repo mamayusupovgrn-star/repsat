@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import type { CompletedRunRecord } from "../../storage/storage-schema";
 import { formatDurationReadable } from "../summary/ModuleSummaryScreen";
 import { buildDomainStats } from "../../progress/stats";
+import { useSync } from "../../sync/useSync";
 
 export interface RecentRunsListProps {
   runs: CompletedRunRecord[];
@@ -88,6 +89,7 @@ function formatSavedDate(epochMs: number): string {
 }
 
 export function RecentRunsList({ runs, onRequestClear }: RecentRunsListProps) {
+  const { signedIn } = useSync();
   if (runs.length === 0) {
     return (
       <section aria-labelledby="recent-runs-heading" className="rs-recent">
@@ -114,7 +116,7 @@ export function RecentRunsList({ runs, onRequestClear }: RecentRunsListProps) {
       <div className="rs-section-head" data-reveal>
         <h2 id="recent-runs-heading" className="rs-h2">Recent Tests</h2>
         <div className="rs-section-tools">
-          <p className="rs-section-note">Saved only in this browser on this device.</p>
+          <p className="rs-section-note">{signedIn ? "Saved to your account." : "Saved only in this browser on this device."}</p>
           <button type="button" onClick={onRequestClear} className="rs-link rs-link-danger">
             Clear History
           </button>

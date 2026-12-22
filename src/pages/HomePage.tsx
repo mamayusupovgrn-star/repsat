@@ -14,6 +14,8 @@ const TOTAL_QUESTIONS = TOTAL_QUESTION_COUNT;
 const RW_TOPICS = CATALOG_TOPICS.filter((t) => t.section === "rw");
 const MATH_TOPICS = CATALOG_TOPICS.filter((t) => t.section === "math");
 const fmt = (n: number) => n.toLocaleString("en-US");
+// With optional sign-in, "no account" would read as "there are none"
+const noAccount = () => (SYNC_CONFIGURED ? "No account needed" : "No account");
 const fmtDay = (iso: string) =>
   new Date(`${iso}T08:00`).toLocaleDateString("en-US", { weekday: "short", month: "long", day: "numeric", year: "numeric" });
 
@@ -191,9 +193,9 @@ export function HomePage() {
               Short sets on the skill you pick, with the same tools as test day. Every miss comes back until you get it right.
             </p>
             {START}
-            <span className="l-sub-cta">No account. Start in seconds.</span>
+            <span className="l-sub-cta">{noAccount()}. Start in seconds.</span>
             <ul className="l-trust">
-              {["No account", "No ads", "Progress saved on your device"].map((t) => (
+              {[noAccount(), "No ads", "Progress saved on your device"].map((t) => (
                 <li key={t}><Check size={16} strokeWidth={3} aria-hidden="true" />{t}</li>
               ))}
             </ul>
@@ -356,7 +358,7 @@ export function HomePage() {
             </div>
             <ul className="l-free">
               {FREE.map((f) => <li key={f}>{f}<span className="l-badge">FREE</span></li>)}
-              <li>Account, email or card<span className="l-badge l-badge-no">NOPE</span></li>
+              <li>{SYNC_CONFIGURED ? "Sign-up wall or card" : "Account, email or card"}<span className="l-badge l-badge-no">NOPE</span></li>
             </ul>
           </div>
         </section>
@@ -367,7 +369,7 @@ export function HomePage() {
             <div className="l-faq">
               <details open><summary>Is this the official SAT?</summary><p>No. {SITE_NAME} is an independent practice tool. Use it alongside Bluebook, which has the official practice tests.</p></details>
               <details><summary>Are these real SAT questions?</summary><p>No. All {fmt(TOTAL_QUESTIONS)} questions are original, written to match the skills and difficulty mix of the digital SAT.</p></details>
-              <details><summary>Do I need an account?</summary><p>No. Open it and start a set. Your progress is saved in your browser.</p></details>
+              <details><summary>Do I need an account?</summary><p>No. Open it and start a set. Your progress is saved in your browser.{SYNC_CONFIGURED && " Sign in only if you want your progress on every device."}</p></details>
               <details><summary>Does it predict my score?</summary><p>No. It shows your accuracy by skill and difficulty, not an SAT score.</p></details>
             </div>
           </div>
