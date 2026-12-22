@@ -89,6 +89,28 @@ describe("Stage 7 Check Your Work & Submission Flow", () => {
     expect(errorSpy).not.toHaveBeenCalled();
   });
 
+  it("switches the Hide timer button off once the module is submitted", () => {
+    renderRun("/run/rw?mode=timed", "rw");
+
+    const hide = screen.getByRole("button", { name: "Hide timer" });
+    expect(hide).toBeEnabled();
+
+    fireEvent.click(screen.getByRole("button", { name: "Question 1 of 27" }));
+    fireEvent.click(
+      screen.getByRole("button", { name: "Go to Check Your Work" }),
+    );
+    fireEvent.click(screen.getByRole("button", { name: "Submit Module" }));
+    fireEvent.click(
+      within(
+        screen.getByRole("dialog", { name: "Submit this module?" }),
+      ).getByRole("button", { name: "Submit Module" }),
+    );
+
+    // The clock is frozen and the button no longer does anything, so it is switched off like Directions
+    expect(screen.getByRole("button", { name: "Directions" })).toBeDisabled();
+    expect(screen.getByRole("button", { name: "Hide timer" })).toBeDisabled();
+  });
+
   it("shows unanswered-count confirmation on Submit Module, respects Keep Reviewing, and permanently locks upon confirming", () => {
     renderRun("/run/rw?mode=untimed", "rw");
 
