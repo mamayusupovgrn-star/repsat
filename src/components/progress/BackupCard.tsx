@@ -1,20 +1,20 @@
 import { useRef, useState } from "react";
+import { Link } from "react-router";
 import { ConfirmDialog } from "../exam/ConfirmDialog";
-import { type Backup, createBackup, readBackup, restoreBackup } from "../../storage/backup";
-import { toIsoDay } from "../../progress/dates";
+import { type Backup, downloadBackup, readBackup, restoreBackup } from "../../storage/backup";
+import { SYNC_KEYS } from "../../sync/keys";
+import { forceKeys } from "../../sync/runtime";
+import { syncStatusLine } from "../../sync/status";
+import { useSync } from "../../sync/useSync";
 
 export function BackupCard() {
   const fileInput = useRef<HTMLInputElement>(null);
   const [pending, setPending] = useState<Backup | null>(null);
   const [message, setMessage] = useState("");
+  const sync = useSync();
 
   function download() {
-    const url = URL.createObjectURL(new Blob([createBackup()], { type: "application/json" }));
-    const link = document.createElement("a");
-    link.href = url;
-    link.download = `repset-backup-${toIsoDay(new Date())}.json`;
-    link.click();
-    URL.revokeObjectURL(url);
+    downloadBackup();
     setMessage("Backup saved to your downloads.");
   }
 
@@ -38,9 +38,21 @@ export function BackupCard() {
         <h2 id="backup-heading" className="a-h2">
           Your data
         </h2>
-        <p className="a-sub">
-          Your progress lives only in this browser. Save a backup file to keep it safe or move it to another device.
-        </p>
+        {sync.signedIn ? (
+          <p className="a-sub">
+            Your progress is saved to your account. <span role="status">{syncStatusLine(sync)}</span> ·{" "}
+            <Link to="/account">Account</Link>
+          </p>
+        ) : sync.configured ? (
+          <p className="a-sub">
+            Your progress lives only in this browser. <Link to="/account">Sign in</Link> to keep it on every device, or save a backup
+            file.
+          </p>
+        ) : (
+          <p className="a-sub">
+            Your progress lives only in this browser. Save a backup file to keep it safe or move it to another device.
+          </p>
+        )}
       </div>
       <div className="a-backup-actions">
         <button type="button" className="a-btn a-btn-primary" onClick={download}>
@@ -65,7 +77,7 @@ export function BackupCard() {
       <ConfirmDialog
         isOpen={pending !== null}
         title="Replace your progress with this backup?"
-        body={`Everything saved in this browser will be replaced by the backup${
+        body={`Everything ${sync.signedIn ? "in your account, on every device," : "saved in this browser"} will be replaced by the backup${
           savedOn && !Number.isNaN(savedOn.getTime())
             ? ` from ${savedOn.toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" })}`
             : ""
@@ -76,6 +88,8 @@ export function BackupCard() {
         onCancel={() => setPending(null)}
         onConfirm={() => {
           if (pending) restoreBackup(pending);
+          // Signed in: the backup also replaces the account's copy, whatever it holds (a no-op when signed out)
+          forceKeys(SYNC_KEYS);
           // Every page reads storage when it mounts, so a reload shows the restored progress everywhere
           window.location.reload();
         }}

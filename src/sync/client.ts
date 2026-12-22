@@ -45,6 +45,13 @@ export function createBackend(): Backend {
     },
 
     async signInWithGoogle(redirectTo) {
+      // Asked first, so a project where Google isn't switched on yet says so here instead of on an error page
+      const settings: unknown = await fetch(`${SUPABASE_URL}/auth/v1/settings`, { headers: { apikey: SUPABASE_KEY } })
+        .then((response) => response.json())
+        .catch(() => null);
+      if ((settings as { external?: { google?: boolean } } | null)?.external?.google === false) {
+        throw new Error("Google sign-in isn't set up yet.");
+      }
       const { error } = await client.auth.signInWithOAuth({ provider: "google", options: { redirectTo } });
       if (error) throw new Error(error.message);
     },

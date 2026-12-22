@@ -9,14 +9,17 @@ import { TopicAccuracy } from "../components/progress/TopicAccuracy";
 import { computeStreak, loadActivity } from "../progress/activity";
 import { toIsoDay } from "../progress/dates";
 import { buildDifficultyStats, buildDomainStats, buildPracticeStats } from "../progress/stats";
-import type { CompletedRunRecord } from "../storage/storage-schema";
+import { type CompletedRunRecord, RUN_HISTORY_STORAGE_KEY } from "../storage/storage-schema";
 import { clearRunHistory, loadRunHistory } from "../storage/storage-service";
 import { usePageMeta } from "../components/app/usePageMeta";
+import { forceKeys } from "../sync/runtime";
+import { useSync } from "../sync/useSync";
 
 export function ProgressPage() {
   usePageMeta("Progress");
   const [runs, setRuns] = useState<CompletedRunRecord[]>(() => loadRunHistory().runs);
   const [clearDialogOpen, setClearDialogOpen] = useState(false);
+  const { signedIn } = useSync();
   const [today] = useState(() => toIsoDay(new Date()));
   const [log] = useState(loadActivity);
 
@@ -25,7 +28,7 @@ export function ProgressPage() {
       <div className="a-page-head">
         <div>
           <h1 className="a-h1">Progress</h1>
-          <p className="a-lede">Built from the tests saved in this browser.</p>
+          <p className="a-lede">Built from the tests saved {signedIn ? "to your account" : "in this browser"}.</p>
         </div>
       </div>
 
@@ -41,13 +44,17 @@ export function ProgressPage() {
       <ConfirmDialog
         isOpen={clearDialogOpen}
         title="Clear all recent tests?"
-        body="This will permanently remove your saved practice history from this browser."
+        body={`This will permanently remove your saved practice history from ${
+          signedIn ? "your account and every device" : "this browser"
+        }.`}
         cancelLabel="Cancel"
         confirmLabel="Clear History"
         confirmVariant="destructive"
         onCancel={() => setClearDialogOpen(false)}
         onConfirm={() => {
           clearRunHistory();
+          // Signed in: the empty history replaces the account's (a no-op when signed out)
+          forceKeys([RUN_HISTORY_STORAGE_KEY]);
           setRuns([]);
           setClearDialogOpen(false);
         }}

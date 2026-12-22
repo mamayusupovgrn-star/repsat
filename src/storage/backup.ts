@@ -1,3 +1,4 @@
+import { toIsoDay } from "../progress/dates";
 import {
   ACTIVE_RUN_STORAGE_KEY,
   ACTIVITY_STORAGE_KEY,
@@ -83,4 +84,14 @@ export function restoreBackup(backup: Backup): void {
     if (value === undefined) localStorage.removeItem(key);
     else localStorage.setItem(key, value);
   }
+}
+
+/** Saves a backup file to the student's downloads */
+export function downloadBackup(): void {
+  const url = URL.createObjectURL(new Blob([createBackup()], { type: "application/json" }));
+  const link = document.createElement("a");
+  link.href = url;
+  link.download = `repset-backup-${toIsoDay(new Date())}.json`;
+  link.click();
+  URL.revokeObjectURL(url);
 }

@@ -7,6 +7,7 @@ import { MathText } from "../exam/MathText";
 import { McqOptions } from "../exam/McqOptions";
 import { PassagePane } from "../exam/PassagePane";
 import { ReportQuestion } from "./ReportQuestion";
+import { SyncNudge } from "../sync/SyncNudge";
 
 type Choice = "A" | "B" | "C" | "D";
 
@@ -219,6 +220,7 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
           <button type="button" className="a-btn a-btn-primary" onClick={onExit}>
             Done
           </button>
+          <SyncNudge />
         </section>
       </PlayerFrame>
     );

@@ -24,6 +24,7 @@ import type {
 import { MathText } from "../exam/MathText";
 import { LegalDisclaimer } from "../layout/LegalDisclaimer";
 import { QuestionReviewModal } from "./QuestionReviewModal";
+import { SyncNudge } from "../sync/SyncNudge";
 
 export type { ToolUsageStats };
 
@@ -302,6 +303,8 @@ export function ModuleSummaryScreen({
           )}
         </div>
       </section>
+
+      <SyncNudge />
 
       {/* 2. Tools Used Card (Secondary, Non-Scored) */}
       <section

@@ -1,0 +1,284 @@
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
+import App from "../src/App";
+import { SyncNudge } from "../src/components/sync/SyncNudge";
+import { RUN_HISTORY_STORAGE_KEY } from "../src/storage/storage-schema";
+import { runs } from "./sync-helpers";
+import { resetSync, runtimeMock, setSync, SIGNED_IN, SIGNED_OUT } from "./sync-mock";
+
+const flags = vi.hoisted(() => ({ configured: true, email: true }));
+
+vi.mock("../src/sync/runtime", async () => (await import("./sync-mock")).runtimeMock);
+vi.mock("../src/sync/config", () => ({
+  get SYNC_CONFIGURED() {
+    return flags.configured;
+  },
+  get EMAIL_SIGN_IN() {
+    return flags.email;
+  },
+  SUPABASE_URL: "",
+  SUPABASE_KEY: "",
+}));
+
+function renderAt(path: string) {
+  return render(
+    <MemoryRouter initialEntries={[path]}>
+      <App />
+    </MemoryRouter>,
+  );
+}
+
+beforeEach(() => {
+  resetSync();
+  flags.configured = true;
+  flags.email = true;
+});
+
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
+
+describe("Account page, signed out", () => {
+  it("says accounts aren't set up when the build has none", () => {
+    flags.configured = false;
+    renderAt("/account");
+    expect(screen.getByRole("heading", { level: 1, name: "Accounts aren't set up yet" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Continue with Google" })).toBeNull();
+    expect(screen.getByRole("link", { name: "Back to practice" })).toHaveAttribute("href", "/app");
+  });
+
+  it("offers Google sign-in, and loads the sign-in code only here", () => {
+    setSync(SIGNED_OUT);
+    renderAt("/account");
+    expect(screen.getByRole("heading", { level: 1, name: "Sign in" })).toBeInTheDocument();
+    expect(screen.getByText(/Practice works the same without an account/)).toBeInTheDocument();
+    expect(runtimeMock.start).toHaveBeenCalledWith({ force: true });
+    fireEvent.click(screen.getByRole("button", { name: "Continue with Google" }));
+    expect(runtimeMock.signInWithGoogle).toHaveBeenCalled();
+  });
+
+  it("hides the email option until an email service is connected", () => {
+    flags.email = false;
+    setSync(SIGNED_OUT);
+    renderAt("/account");
+    expect(screen.queryByLabelText("Email")).toBeNull();
+  });
+
+  it("signs in with an emailed code", async () => {
+    setSync(SIGNED_OUT);
+    renderAt("/account");
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: " a@b.co " } });
+    fireEvent.click(screen.getByRole("button", { name: "Email me a code" }));
+    expect(runtimeMock.sendEmailCode).toHaveBeenCalledWith("a@b.co");
+    fireEvent.change(await screen.findByLabelText("6-digit code"), { target: { value: "123456" } });
+    fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
+    expect(runtimeMock.verifyEmailCode).toHaveBeenCalledWith("a@b.co", "123456");
+  });
+
+  it("says in plain words why sign-in failed", async () => {
+    setSync(SIGNED_OUT);
+    runtimeMock.signInWithGoogle.mockRejectedValueOnce(new Error("Google sign-in isn't set up yet."));
+    renderAt("/account");
+    fireEvent.click(screen.getByRole("button", { name: "Continue with Google" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Google sign-in isn't set up yet.");
+
+    runtimeMock.sendEmailCode.mockRejectedValueOnce(new TypeError("Failed to fetch"));
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "a@b.co" } });
+    fireEvent.click(screen.getByRole("button", { name: "Email me a code" }));
+    expect(await screen.findByText("Couldn't reach the server. Check your connection and try again.")).toBeInTheDocument();
+  });
+
+  it("rejects a wrong code without a stack trace", async () => {
+    setSync(SIGNED_OUT);
+    runtimeMock.verifyEmailCode.mockRejectedValueOnce(new Error("Token has expired or is invalid"));
+    renderAt("/account");
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "a@b.co" } });
+    fireEvent.click(screen.getByRole("button", { name: "Email me a code" }));
+    fireEvent.change(await screen.findByLabelText("6-digit code"), { target: { value: "000000" } });
+    fireEvent.click(screen.getByRole("button", { name: "Sign in" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("That code didn't work. Check it, or ask for a new one.");
+  });
+
+  it("explains a Google sign-in that came back unfinished", () => {
+    setSync(SIGNED_OUT);
+    renderAt("/account?error=access_denied&error_description=User+denied");
+    expect(screen.getByRole("alert")).toHaveTextContent("Sign-in didn't finish. Try again.");
+  });
+});
+
+describe("Account page, signed in", () => {
+  it("shows the email, when it last synced, and syncs on request", () => {
+    setSync({ ...SIGNED_IN, lastSyncedAt: Date.now() });
+    renderAt("/account");
+    expect(screen.getByRole("heading", { level: 1, name: "Account" })).toBeInTheDocument();
+    expect(screen.getByText("a@b.co")).toBeInTheDocument();
+    expect(screen.getByText("Synced just now")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Sync now" }));
+    expect(runtimeMock.syncNow).toHaveBeenCalled();
+  });
+
+  it.each([
+    [{ status: "idle", lastSyncedAt: Date.now() - 5 * 60_000 }, "Synced 5 minutes ago"],
+    [{ status: "idle", lastSyncedAt: Date.now() - 60_000 }, "Synced 1 minute ago"],
+    [{ status: "syncing" }, "Syncing…"],
+    [{ status: "offline" }, "Offline: will sync when you're back online"],
+    [{ status: "error" }, "Couldn't sync. It will try again."],
+    [{ status: "outdated" }, "Update Repset to keep syncing"],
+  ] as const)("says %j as %s", (patch, line) => {
+    setSync({ ...SIGNED_IN, ...patch });
+    renderAt("/account");
+    expect(screen.getByText(line)).toBeInTheDocument();
+  });
+
+  it("asks whether signed-out practice on this browser is yours", () => {
+    setSync({ ...SIGNED_IN, question: "is-it-yours" });
+    renderAt("/account");
+    const panel = screen.getByRole("region", { name: "This browser already has practice on it. Is it yours?" });
+    expect(within(panel).getByText(/Add it to your account, or leave it out/)).toBeInTheDocument();
+    expect(within(panel).getByRole("button", { name: "Download a backup first" })).toBeInTheDocument();
+    fireEvent.click(within(panel).getByRole("button", { name: "Add it to my account" }));
+    expect(runtimeMock.answerQuestion).toHaveBeenLastCalledWith("merge");
+    fireEvent.click(within(panel).getByRole("button", { name: "It's not mine" }));
+    expect(runtimeMock.answerQuestion).toHaveBeenLastCalledWith("replace");
+    // Nothing else can be done to the account until the question is answered
+    expect(screen.queryByRole("button", { name: "Sync now" })).toBeNull();
+  });
+
+  it("asks before replacing another account's progress", () => {
+    setSync({ ...SIGNED_IN, question: "replace" });
+    renderAt("/account");
+    const panel = screen.getByRole("region", { name: "This browser has progress from another account" });
+    expect(within(panel).getByText("Replace it with yours? The two are never mixed.")).toBeInTheDocument();
+    fireEvent.click(within(panel).getByRole("button", { name: "Replace it with mine" }));
+    expect(runtimeMock.answerQuestion).toHaveBeenLastCalledWith("replace");
+    fireEvent.click(within(panel).getByRole("button", { name: "Cancel" }));
+    expect(runtimeMock.answerQuestion).toHaveBeenLastCalledWith("cancel");
+  });
+
+  it("signing out asks whether to keep or remove this browser's progress", async () => {
+    setSync({ ...SIGNED_IN, lastSyncedAt: Date.now() });
+    renderAt("/account");
+    fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
+    const panel = screen.getByRole("region", { name: "Sign out" });
+    expect(within(panel).getByText(/Your account keeps its copy either way/)).toBeInTheDocument();
+    expect(within(panel).queryByText(/hasn't synced yet/)).toBeNull();
+    fireEvent.click(within(panel).getByRole("button", { name: "Keep it here" }));
+    expect(runtimeMock.signOut).toHaveBeenLastCalledWith(true);
+
+    await waitFor(() => expect(screen.getByRole("button", { name: "Sign out" })).toBeEnabled());
+    fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
+    fireEvent.click(screen.getByRole("button", { name: "Remove from this browser" }));
+    expect(runtimeMock.signOut).toHaveBeenLastCalledWith(false);
+  });
+
+  it("can back out of signing out", () => {
+    setSync(SIGNED_IN);
+    renderAt("/account");
+    fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
+    fireEvent.click(screen.getByRole("button", { name: "Stay signed in" }));
+    expect(screen.queryByRole("region", { name: "Sign out" })).toBeNull();
+    expect(runtimeMock.signOut).not.toHaveBeenCalled();
+  });
+
+  it("warns when the latest practice hasn't reached the account", () => {
+    setSync({ ...SIGNED_IN, status: "offline" });
+    renderAt("/account");
+    fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
+    expect(screen.getByText(/Your latest practice hasn't synced yet\./)).toBeInTheDocument();
+  });
+
+  it("downloads a backup before anything is replaced", () => {
+    const createObjectURL = vi.fn(() => "blob:backup");
+    vi.stubGlobal("URL", Object.assign(URL, { createObjectURL, revokeObjectURL: vi.fn() }));
+    const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+    setSync(SIGNED_IN);
+    renderAt("/account");
+    fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
+    fireEvent.click(screen.getByRole("button", { name: "Download a backup first" }));
+    expect(createObjectURL).toHaveBeenCalled();
+    expect(click).toHaveBeenCalled();
+    vi.unstubAllGlobals();
+  });
+
+  it("deletes the account only after a clear warning", async () => {
+    setSync(SIGNED_IN);
+    renderAt("/account");
+    fireEvent.click(screen.getByRole("button", { name: "Delete my account" }));
+    const dialog = screen.getByRole("dialog", { name: "Delete your account?" });
+    expect(within(dialog).getByText(/Progress in this browser stays\. This can't be undone\./)).toBeInTheDocument();
+    expect(runtimeMock.deleteAccount).not.toHaveBeenCalled();
+    fireEvent.click(within(dialog).getByRole("button", { name: "Delete account" }));
+    expect(runtimeMock.deleteAccount).toHaveBeenCalled();
+  });
+
+  it("says so when deleting the account failed", async () => {
+    setSync(SIGNED_IN);
+    runtimeMock.deleteAccount.mockRejectedValueOnce(new TypeError("Failed to fetch"));
+    renderAt("/account");
+    fireEvent.click(screen.getByRole("button", { name: "Delete my account" }));
+    fireEvent.click(screen.getByRole("button", { name: "Delete account" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Couldn't reach the server");
+  });
+});
+
+describe("sign-in entry points", () => {
+  it("the sidebar links to the account, and says which state you are in", () => {
+    setSync(SIGNED_OUT);
+    renderAt("/progress");
+    const nav = screen.getByRole("complementary");
+    expect(within(nav).getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/account");
+    act(() => setSync(SIGNED_IN));
+    expect(within(nav).getByRole("link", { name: "Account" })).toHaveAttribute("href", "/account");
+    expect(within(nav).queryByRole("link", { name: "Sign in" })).toBeNull();
+  });
+
+  it("the homepage offers sign-in next to Open the app", () => {
+    setSync(SIGNED_OUT);
+    renderAt("/");
+    const nav = screen.getAllByRole("navigation")[0];
+    expect(within(nav).getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/account");
+  });
+
+  it("nothing about accounts shows in a build without them", () => {
+    flags.configured = false;
+    renderAt("/progress");
+    expect(screen.queryByRole("link", { name: "Sign in" })).toBeNull();
+    expect(screen.queryByRole("link", { name: "Account" })).toBeNull();
+    cleanup();
+    renderAt("/");
+    expect(screen.queryByRole("link", { name: "Sign in" })).toBeNull();
+  });
+
+  it("the set-complete line shows only to a signed-out student", () => {
+    setSync(SIGNED_OUT);
+    const { container } = render(
+      <MemoryRouter>
+        <SyncNudge />
+      </MemoryRouter>,
+    );
+    expect(screen.getByRole("link", { name: "Sign in to keep this on all your devices" })).toHaveAttribute("href", "/account");
+    act(() => setSync(SIGNED_IN));
+    expect(container).toBeEmptyDOMElement();
+    act(() => resetSync());
+    expect(container).toBeEmptyDOMElement();
+  });
+});
+
+describe("App", () => {
+  it("tells sync which page is open, and starts it", () => {
+    renderAt("/progress");
+    expect(runtimeMock.start).toHaveBeenCalledWith();
+    expect(runtimeMock.setPath).toHaveBeenLastCalledWith("/progress");
+  });
+
+  it("re-reads progress after a sync changed it", () => {
+    setSync(SIGNED_IN);
+    renderAt("/progress");
+    expect(screen.getByText(/No tests yet/)).toBeInTheDocument();
+    localStorage.setItem(RUN_HISTORY_STORAGE_KEY, runs(["r1", Date.now()]));
+    act(() => setSync({ progressVersion: 1 }));
+    expect(screen.queryByText(/No tests yet/)).toBeNull();
+  });
+});

@@ -1,12 +1,20 @@
-import { afterEach, describe, expect, it } from "vitest";
-import { cleanup, render, screen, within } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import App from "../src/App";
 import { getQuestionBank } from "../src/data/questions";
 import { toIsoDay } from "../src/progress/dates";
 import { saveCompletedRun } from "../src/storage/storage-service";
+import { RUN_HISTORY_STORAGE_KEY } from "../src/storage/storage-schema";
+import { validRun } from "./sync-helpers";
+import { resetSync, runtimeMock, setSync, SIGNED_IN } from "./sync-mock";
 
-afterEach(cleanup);
+vi.mock("../src/sync/runtime", async () => (await import("./sync-mock")).runtimeMock);
+
+afterEach(() => {
+  cleanup();
+  resetSync();
+});
 
 function renderProgress() {
   return render(
@@ -60,5 +68,25 @@ describe("Progress page", () => {
     expect(container.querySelector(`[title^="${toIsoDay(new Date())}:"]`)).not.toBeNull();
     expect(screen.getByText(/Pace/)).toBeInTheDocument();
     expect(container.textContent).not.toMatch(/NaN/);
+  });
+
+  it("Clear History says it only affects this browser when signed out", () => {
+    saveCompletedRun(validRun("r1", Date.now()));
+    renderProgress();
+    fireEvent.click(screen.getByRole("button", { name: "Clear History" }));
+    expect(screen.getByRole("dialog")).toHaveTextContent("from this browser");
+    fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Clear History" }));
+    expect(localStorage.getItem(RUN_HISTORY_STORAGE_KEY)).toBeNull();
+  });
+
+  it("Clear History while signed in clears the account's copy too", () => {
+    saveCompletedRun(validRun("r1", Date.now()));
+    setSync(SIGNED_IN);
+    renderProgress();
+    expect(screen.getByText("Built from the tests saved to your account.")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Clear History" }));
+    expect(screen.getByRole("dialog")).toHaveTextContent("from your account and every device");
+    fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Clear History" }));
+    expect(runtimeMock.forceKeys).toHaveBeenCalledWith([RUN_HISTORY_STORAGE_KEY]);
   });
 });

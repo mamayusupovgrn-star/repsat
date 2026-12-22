@@ -67,6 +67,9 @@
 .l-links { display: flex; gap: 28px; font-size: 15px; font-weight: 550; }
 .l-links a { text-decoration: none; color: var(--l-soft); }
 .l-links a:hover { color: var(--l-navy); }
+.l-nav-end { display: flex; align-items: center; gap: 20px; }
+.l-nav-link { font-size: 15px; font-weight: 550; color: var(--l-soft); text-decoration: none; }
+.l-nav-link:hover { color: var(--l-navy); }
 
 /* Hero (Aniko: centred headline, marker words, handwritten notes around it) */
 .l-hero { position: relative; padding: 70px 0 40px; text-align: center; }

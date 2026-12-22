@@ -4,6 +4,7 @@ import { Calculator, Check, Clock, Highlighter, RotateCcw, Strikethrough, Table,
 import { BrandMark } from "../components/app/BrandMark";
 import { planReps } from "../components/landing/planReps";
 import { COMPLEMENT_STATEMENT, SITE_NAME, TRADEMARK_DISCLAIMER } from "../config/site";
+import { SYNC_CONFIGURED } from "../sync/config";
 import { upcomingTestDates } from "../config/sat-dates";
 import { CATALOG_TOPICS, POOL_QUESTION_COUNT, TOTAL_QUESTION_COUNT } from "../data/catalog";
 import { usePageMeta } from "../components/app/usePageMeta";
@@ -153,7 +154,10 @@ export function HomePage() {
             <a href="#free">Free</a>
             <a href="#faq">FAQ</a>
           </div>
-          <Link to="/app" className="l-btn l-btn-sm">Open the app</Link>
+          <div className="l-nav-end">
+            {SYNC_CONFIGURED && <Link to="/account" className="l-nav-link">Sign in</Link>}
+            <Link to="/app" className="l-btn l-btn-sm">Open the app</Link>
+          </div>
         </div>
       </nav>
 
