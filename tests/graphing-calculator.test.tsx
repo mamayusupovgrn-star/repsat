@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, render, screen } from "@testing-library/react";
 import { INITIAL_CALCULATOR_STATE } from "../src/components/tools/calculator-state";
 
@@ -54,6 +54,12 @@ async function finishScript(outcome: "load" | "error", api?: unknown) {
 }
 
 describe("the graphing calculator", () => {
+  // The built-in calculator brings a large math library. Loaded once here, with time to spare,
+  // so a busy machine can't make the fallback tests run out of time while it loads
+  beforeAll(async () => {
+    await import("../src/components/tools/ScientificCalculator");
+  }, 30000);
+
   beforeEach(() => {
     setting.key = "test-desmos-key";
   });
