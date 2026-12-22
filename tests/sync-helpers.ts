@@ -28,3 +28,38 @@ export function validRun(runId: string, completedAtEpochMs: number): CompletedRu
 }
 
 export const runs = (...ids: [string, number][]) => JSON.stringify(ids.map(([id, at]) => validRun(id, at)));
+
+import type { RemoteDoc, RemoteStore } from "../src/sync/engine";
+
+type Row = { doc: RemoteDoc; version: number };
+
+/** An in-memory account row with the same "replace version N" rule as the server */
+export function fakeRemote(initial: Row | null = null) {
+  const remote = {
+    row: initial as Row | null,
+    loads: 0,
+    saves: 0,
+    /** Runs once, after the next load: stages a change made while a sync is in flight */
+    afterLoad: undefined as (() => void) | undefined,
+    /** Runs once, at the start of the next save: stages another device saving first */
+    beforeSave: undefined as (() => void) | undefined,
+    async load(): Promise<Row | null> {
+      remote.loads += 1;
+      const row = remote.row ? structuredClone(remote.row) : null;
+      const hook = remote.afterLoad;
+      remote.afterLoad = undefined;
+      hook?.();
+      return row;
+    },
+    async save(doc: RemoteDoc, expectedVersion: number | null): Promise<boolean> {
+      const hook = remote.beforeSave;
+      remote.beforeSave = undefined;
+      hook?.();
+      if ((remote.row?.version ?? null) !== expectedVersion) return false;
+      remote.saves += 1;
+      remote.row = { doc: structuredClone(doc), version: (expectedVersion ?? 0) + 1 };
+      return true;
+    },
+  };
+  return remote satisfies RemoteStore;
+}
