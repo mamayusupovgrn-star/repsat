@@ -1,5 +1,6 @@
 import { Lightbulb, X } from "lucide-react";
 import type { RunType } from "../../data/schemas/question-schema";
+import { CALCULATOR_NAME } from "../../config/desmos";
 
 export interface MiniRunHintProps {
   runType: RunType;
@@ -17,7 +18,7 @@ const INTRO_HINTS: Record<string, string> = {
   "INTRO-02":
     "Select text in the passage to highlight it, or turn on Cross-Out Mode to eliminate answer choices.",
   "INTRO-03":
-    "Try opening the Scientific Calculator or Reference Sheet from the top toolbar.",
+    `Try opening the ${CALCULATOR_NAME} or Reference Sheet from the top toolbar.`,
   "INTRO-04":
     "Type fractions like 3/4 or decimals like .75 — check the live Answer Preview below.",
 };

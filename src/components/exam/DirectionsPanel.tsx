@@ -1,5 +1,6 @@
 import { useEffect, useRef } from "react";
 import { X } from "lucide-react";
+import { CALCULATOR_NAME } from "../../config/desmos";
 
 export interface DirectionsPanelProps {
   runType: "intro" | "rw" | "math";
@@ -35,7 +36,7 @@ const directionsCopy = (
   math: {
     heading: "Math Module Directions",
     paragraphs: [
-      `This module contains ${questions} original Math questions, including multiple-choice items (A–D) and student-produced response (grid-in) questions. You may use the built-in Scientific Calculator and Reference Sheet from the top toolbar throughout the module.`,
+      `This module contains ${questions} original Math questions, including multiple-choice items (A–D) and student-produced response (grid-in) questions. You may use the built-in ${CALCULATOR_NAME} and Reference Sheet from the top toolbar throughout the module.`,
       `Unless stated otherwise, all variables represent real numbers, figures are drawn to scale unless noted, and lines shown as straight are straight. In Timed Mode, you have ${clock(seconds)} for the module; use Check Your Work before final submission.`,
     ],
   },

@@ -157,7 +157,7 @@ export function CalculatorFragment() {
   return (
     <div className="h-ui theme-light" data-ui aria-hidden="true">
       <div className="h-ui-bar">
-        <span>Scientific Calculator</span>
+        <span>Calculator</span>
         <span className="bg-white px-2 py-0.5 text-[12px] font-bold text-[var(--ink)]">
           DEG
         </span>

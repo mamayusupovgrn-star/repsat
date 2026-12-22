@@ -8,6 +8,7 @@ import { RehearseStrip } from "../components/home/RehearseStrip";
 import { TimingShowcase } from "../components/home/TimingShowcase";
 import { feedbackPath, SECONDARY_PHRASE } from "../config/site";
 import { usePageMeta } from "../components/app/usePageMeta";
+import { DESMOS_KEY } from "../config/desmos";
 import { SYNC_CONFIGURED } from "../sync/config";
 
 export function AboutPage() {
@@ -24,7 +25,7 @@ export function AboutPage() {
           <div className="h-wrap d-body">
             <DocSection id="open-source-notices-heading" heading="Open-Source Notices">
               <p>
-                Repset runs {SYNC_CONFIGURED ? "" : "entirely "}in your browser, using open-source libraries and
+                Repset runs {SYNC_CONFIGURED || DESMOS_KEY ? "" : "entirely "}in your browser, using open-source libraries and
                 self-hosted fonts:
               </p>
               <ul>
@@ -40,8 +41,14 @@ export function AboutPage() {
                 <li>
                   <strong>Math.js</strong> (15.2.0, Apache-2.0), which includes{" "}
                   <code>decimal.js</code> (MIT) and CSparse sparse-matrix routines
-                  (LGPL-2.1+), powering the scientific calculator.
+                  (LGPL-2.1+), powering the {DESMOS_KEY ? "built-in scientific calculator used when you are offline" : "scientific calculator"}.
                 </li>
+                {DESMOS_KEY && (
+                  <li>
+                    The <strong>Desmos graphing calculator</strong> in Math tests is not open source: it is Desmos&apos;s
+                    own, loaded from desmos.com when you open it and used under Desmos&apos;s terms.
+                  </li>
+                )}
                 <li>
                   <strong>Lucide React</strong> (1.75.0, ISC) for interface icons.
                 </li>
@@ -125,7 +132,7 @@ export function AboutPage() {
         <ol>
           <li>
             Take the 4-question untimed intro tour to get used to
-            split-screen passages, highlighting, Cross-Out Mode, the scientific
+            split-screen passages, highlighting, Cross-Out Mode, the
             calculator and Grid-In entry.
           </li>
           <li>
@@ -155,8 +162,8 @@ export function AboutPage() {
           <li>
             Built-in exam tools: a hideable countdown timer with a 5-minute
             alert, a resizable split-screen workspace, R&amp;W highlights and
-            notes, Cross-Out Mode with Undo, Mark for Review, an open-source
-            scientific calculator, a floating reference sheet, diagram zoom,
+            notes, Cross-Out Mode with Undo, Mark for Review,{" "}
+            {DESMOS_KEY ? "the Desmos graphing calculator" : "an open-source scientific calculator"}, a floating reference sheet, diagram zoom,
             Grid-In validation and Check Your Work.
           </li>
           <li>

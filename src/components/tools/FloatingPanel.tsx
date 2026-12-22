@@ -14,6 +14,8 @@ export interface FloatingPanelProps {
   zIndex?: number;
   onBringToFront?: () => void;
   onClose: () => void;
+  /** Extra buttons for the title bar, shown before Minimize */
+  headerActions?: React.ReactNode;
   children: React.ReactNode;
 }
 
@@ -69,6 +71,7 @@ export function FloatingPanel({
   zIndex = 40,
   onBringToFront,
   onClose,
+  headerActions,
   children,
 }: FloatingPanelProps) {
   const [isDesktop, setIsDesktop] = useState<boolean>(getIsDesktopViewport);
@@ -233,6 +236,7 @@ export function FloatingPanel({
         </div>
 
         <div className="flex shrink-0 items-center gap-1">
+          {headerActions}
           <button
             type="button"
             aria-label={minimized ? `Expand ${title}` : `Minimize ${title}`}

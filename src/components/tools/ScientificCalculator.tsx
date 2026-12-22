@@ -17,6 +17,8 @@ export interface ScientificCalculatorProps {
   onClose: () => void;
   zIndex?: number;
   onBringToFront?: () => void;
+  /** A line above the keys, for when this calculator is standing in for the graphing one */
+  notice?: string;
 }
 
 interface KeypadButtonSpec {
@@ -67,6 +69,7 @@ export function ScientificCalculator({
   onClose,
   zIndex,
   onBringToFront,
+  notice,
 }: ScientificCalculatorProps) {
   const [historyOpen, setHistoryOpen] = useState(false);
 
@@ -165,6 +168,11 @@ export function ScientificCalculator({
       onClose={onClose}
     >
       <div className="space-y-3 p-3.5">
+        {notice && (
+          <p role="status" className="text-[13px] leading-snug text-[var(--muted)]">
+            {notice}
+          </p>
+        )}
         {/* Sub-header: Angle Mode & Frac/Dec Toggle */}
         <div className="flex items-center justify-between gap-2">
           <button

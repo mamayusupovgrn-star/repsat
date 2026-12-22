@@ -1,6 +1,7 @@
 import { DocLayout, DocSection } from "../components/layout/DocLayout";
 import { usePageMeta } from "../components/app/usePageMeta";
 import { MAX_SAVED_RUNS } from "../storage/storage-schema";
+import { DESMOS_KEY } from "../config/desmos";
 import { SYNC_CONFIGURED } from "../sync/config";
 
 export function PrivacyPage() {
@@ -109,6 +110,14 @@ export function PrivacyPage() {
               progress. It is contacted only when you open the Account page or are signed in. If you choose Google
               sign-in, Google confirms who you are; if you choose an emailed code, your address is passed to the service
               that delivers that email.
+            </li>
+          )}
+          {DESMOS_KEY && (
+            <li>
+              <strong>Desmos:</strong> The graphing calculator in Math tests is made by Desmos and is loaded from
+              desmos.com, only when you open the calculator. Desmos sees your IP address while it delivers the
+              calculator, as any web service does. Repset sends Desmos nothing about you or your answers, and does
+              not store what you type into the calculator.
             </li>
           )}
           <li>

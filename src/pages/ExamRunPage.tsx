@@ -1,4 +1,4 @@
-import { Suspense, lazy, useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 import { AlertTriangle, X } from "lucide-react";
 import type { QuestionAsset, RunType } from "../data/schemas/question-schema";
@@ -45,6 +45,7 @@ import { PassagePane } from "../components/exam/PassagePane";
 import { QuestionPane } from "../components/exam/QuestionPane";
 import { DiagramZoomModal } from "../components/exam/DiagramZoomModal";
 import { INITIAL_CALCULATOR_STATE, type CalculatorState } from "../components/tools/calculator-state";
+import { GraphingCalculator } from "../components/tools/GraphingCalculator";
 import { ReferenceSheetModal } from "../components/tools/ReferenceSheetModal";
 import { CheckYourWorkScreen } from "../components/summary/CheckYourWorkScreen";
 import { ModuleSummaryScreen } from "../components/summary/ModuleSummaryScreen";
@@ -52,11 +53,6 @@ import { MiniRunCompleteScreen } from "../components/summary/MiniRunCompleteScre
 import { recordRunPractice } from "../progress/record";
 import { recordPracticeModule } from "../practice-test/store";
 import { usePageMeta } from "../components/app/usePageMeta";
-
-// The calculator brings the math library with it, so it loads only in runs that have math tools
-const ScientificCalculator = lazy(() =>
-  import("../components/tools/ScientificCalculator").then((m) => ({ default: m.ScientificCalculator })),
-);
 
 export interface ExamRunPageProps {
   runType: RunType;
@@ -287,6 +283,8 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
   const [calculatorState, setCalculatorState] = useState<CalculatorState>(
     INITIAL_CALCULATOR_STATE,
   );
+  // The Desmos graph, when that is the calculator: not React state, so drawing on it re-renders nothing here
+  const graphRef = useRef<unknown>(null);
   const [topPanel, setTopPanel] = useState<"calculator" | "reference">(
     "calculator",
   );
@@ -336,6 +334,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
       setCalculatorOpen(false);
       setReferenceSheetOpen(false);
       setCalculatorState(INITIAL_CALCULATOR_STATE);
+      graphRef.current = null;
       setZoomedAssetState(null);
       setToolUsage(INITIAL_TOOL_USAGE);
     },
@@ -1105,16 +1104,15 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
 
       {/* Mounted for the whole run, so the panel keeps its place when an intro run moves between sections */}
       {runType !== "rw" && (
-        <Suspense fallback={null}>
-          <ScientificCalculator
-            isOpen={calculatorOpen && showMathTools && !isLocked}
-            state={calculatorState}
-            onStateChange={setCalculatorState}
-            onClose={handleCloseCalculator}
-            zIndex={topPanel === "calculator" ? 41 : 40}
-            onBringToFront={() => setTopPanel("calculator")}
-          />
-        </Suspense>
+        <GraphingCalculator
+          isOpen={calculatorOpen && showMathTools && !isLocked}
+          state={calculatorState}
+          onStateChange={setCalculatorState}
+          graph={graphRef}
+          onClose={handleCloseCalculator}
+          zIndex={topPanel === "calculator" ? 41 : 40}
+          onBringToFront={() => setTopPanel("calculator")}
+        />
       )}
 
       <ReferenceSheetModal
