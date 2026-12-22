@@ -43,6 +43,29 @@ body {
 
 html {
   scroll-behavior: smooth;
+  /* Height of the strip left to the host's badge (hostBadge.ts). Anything pinned to the bottom sits above it. */
+  --host-badge: 0px;
+}
+
+/* shortcut: the badge's closed height is hard-coded, re-measure if Netlify changes its badge */
+html.host-badge {
+  --host-badge: 64px;
+}
+
+html.host-badge body {
+  padding-bottom: var(--host-badge);
+}
+
+/* The strip itself: the badge's own dark, so the badge reads as sitting on a bar and no page shows under it */
+html.host-badge body::after {
+  content: "";
+  position: fixed;
+  right: 0;
+  bottom: 0;
+  left: 0;
+  z-index: 2147483000;
+  height: var(--host-badge);
+  background-color: #0e1e25;
 }
 
 @media (prefers-reduced-motion: reduce) {

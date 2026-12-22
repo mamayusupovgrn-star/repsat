@@ -962,7 +962,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
   );
 
   return (
-    <div className="flex min-h-svh flex-col ui-canvas">
+    <div className="flex min-h-[calc(100svh-var(--host-badge))] flex-col ui-canvas">
       <ExamHeader
         runType={runType}
         moduleTitle={bank.title}

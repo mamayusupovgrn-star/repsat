@@ -87,7 +87,7 @@ export function DiagramZoomModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(11,16,51,0.55)] p-4"
+      className="fixed inset-0 bottom-[var(--host-badge)] z-50 flex items-center justify-center bg-[rgba(11,16,51,0.55)] p-4"
       onClick={(event) => {
         if (event.target === event.currentTarget) {
           onClose();

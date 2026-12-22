@@ -85,7 +85,7 @@ export function QuestionNavigator({
         width: 360,
         maxWidth: "calc(100vw - 24px)",
       }}
-      className="fixed bottom-[72px] left-1/2 z-40 rounded-none ui-glass-floating ui-enter-popover p-5"
+      className="fixed bottom-[calc(72px+var(--host-badge))] left-1/2 z-40 -translate-x-1/2 rounded-none ui-glass-floating ui-enter-popover p-5"
     >
       <div className="flex items-center justify-between gap-2">
         <h2

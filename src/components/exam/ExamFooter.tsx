@@ -44,7 +44,7 @@ export function ExamFooter({
   const isLast = currentIndex >= totalQuestions - 1;
 
   return (
-    <footer className="sticky bottom-0 z-20 w-full ui-glass-chrome px-4 py-2.5 md:px-6">
+    <footer className="sticky bottom-[var(--host-badge)] z-20 w-full ui-glass-chrome px-4 py-2.5 md:px-6">
       <div className="mx-auto flex min-h-[40px] w-full max-w-[1440px] flex-wrap items-center justify-between gap-2 md:grid md:grid-cols-[1fr_auto_1fr] md:gap-4">
         {/* Left: Report an issue */}
         <div className="flex items-center md:justify-self-start">
