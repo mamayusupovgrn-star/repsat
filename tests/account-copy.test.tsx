@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import App from "../src/App";
+import { createResultCardBlob } from "../src/components/summary/shareResultCard";
 import { saveCompletedRun } from "../src/storage/storage-service";
 import { validRun } from "./sync-helpers";
 import { resetSync, setSync, SIGNED_IN, SIGNED_OUT } from "./sync-mock";
@@ -33,7 +34,41 @@ beforeEach(() => {
   setSync(SIGNED_OUT);
 });
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.restoreAllMocks();
+});
+
+/** Every line of text the share card draws, with the canvas itself stood in for */
+async function shareCardText(): Promise<string[]> {
+  const drawn: string[] = [];
+  const pen = new Proxy(
+    {},
+    {
+      get: (_target, name) =>
+        name === "fillText"
+          ? (text: string) => drawn.push(text)
+          : name === "measureText"
+            ? () => ({ width: 100 })
+            : name === "createRadialGradient" || name === "createLinearGradient"
+              ? () => ({ addColorStop() {} })
+              : () => undefined,
+      set: () => true,
+    },
+  );
+  vi.spyOn(HTMLCanvasElement.prototype, "getContext").mockReturnValue(pen as never);
+  vi.spyOn(HTMLCanvasElement.prototype, "toBlob").mockImplementation((done) => done(new Blob()));
+  await createResultCardBlob({
+    moduleTitle: "Reading and Writing",
+    timingMode: "timed",
+    correctCount: 20,
+    totalQuestions: 27,
+    accuracyPercent: 74,
+    elapsedSeconds: 1500,
+    isNewBest: false,
+  });
+  return drawn;
+}
 
 describe("what the site says once accounts exist", () => {
   it("the Privacy page lists what signing in stores and how to remove it", () => {
@@ -47,6 +82,18 @@ describe("what the site says once accounts exist", () => {
     expect(text).toContain("Delete my account");
     expect(text).toMatch(/Netlify/);
     expect(text).toMatch(/Google Form/);
+  });
+
+  it("the Privacy page says what signing in keeps in this browser", () => {
+    const text = textAt("/privacy");
+    expect(text).toContain("a sign-in token, which keeps you signed in until you sign out");
+    expect(text).toContain("your account's ID");
+  });
+
+  it("the share card says an account isn't needed, not that none exists", async () => {
+    expect(await shareCardText()).toContain("Free digital SAT practice · no account needed");
+    flags.configured = false;
+    expect(await shareCardText()).toContain("Free digital SAT practice · no account");
   });
 
   it("the Terms page gives the age for accounts and stops blaming device switches", () => {

@@ -5,6 +5,9 @@ const ago = (count: number, unit: string) => `Synced ${count} ${unit}${count ===
 /** True once this browser's progress is the account's. False while a sign-in question still waits for an answer. */
 export const savedToAccount = (sync: Pick<SyncSnapshot, "signedIn" | "question">): boolean => sync.signedIn && sync.question === null;
 
+/** True for a failure to reach the server at all, in any browser's words (Safari says "Load failed") */
+export const isNetworkFailure = (message: string): boolean => /fetch|network|load failed/i.test(message);
+
 /** One plain line saying where the student's progress stands */
 export function syncStatusLine(sync: Pick<SyncSnapshot, "status" | "lastSyncedAt" | "question">, now = Date.now()): string {
   if (sync.question) return "Waiting for your answer on the Account page";

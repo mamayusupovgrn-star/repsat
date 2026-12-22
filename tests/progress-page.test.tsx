@@ -90,6 +90,18 @@ describe("Progress page", () => {
     expect(screen.getByRole("dialog")).not.toHaveTextContent("every device");
   });
 
+  it("flags a waiting sign-in question on app pages, with a link to answer it", () => {
+    setSync(SIGNED_IN);
+    renderProgress();
+    expect(screen.queryByRole("link", { name: "Answer it" })).toBeNull();
+    cleanup();
+
+    setSync({ ...SIGNED_IN, question: "replace" });
+    renderProgress();
+    expect(screen.getByText("Sign-in isn't finished. One question is waiting for your answer.")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Answer it" })).toHaveAttribute("href", "/account");
+  });
+
   it("Clear History while signed in clears the account's copy too", () => {
     saveCompletedRun(validRun("r1", Date.now()));
     setSync(SIGNED_IN);

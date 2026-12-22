@@ -367,6 +367,19 @@ html[data-theme="dark"]:has(.app) body { background-color: #08111d; }
   flex: 1;
 }
 
+/* In the shell, above the page: lines up with the page column below */
+.a-notice-shell {
+  margin-inline: max(clamp(20px, 4vw, 48px), calc((100% - 1120px) / 2 + clamp(20px, 4vw, 48px)));
+}
+
+.a-notice-link {
+  padding: 10px 8px;
+  color: inherit;
+  font-weight: 700;
+  text-underline-offset: 3px;
+  white-space: nowrap;
+}
+
 .a-notice-close {
   display: inline-grid;
   place-items: center;

@@ -1,4 +1,5 @@
 import { toIsoDay } from "../progress/dates";
+import { isValidValue, SYNC_KEYS, type SyncKey } from "../sync/keys";
 import {
   ACTIVE_RUN_STORAGE_KEY,
   ACTIVITY_STORAGE_KEY,
@@ -63,9 +64,9 @@ export function readBackup(text: string): { ok: true; backup: Backup } | { ok: f
       if (value !== "light" && value !== "dark") return fail("This backup is damaged.");
       continue;
     }
-    // Saved as plain text, not JSON
-    if (key === TEST_DATE_STORAGE_KEY) {
-      if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return fail("This backup is damaged.");
+    // Progress must be in the shape the app reads: anything else would be wiped on load, here and on the account
+    if ((SYNC_KEYS as readonly string[]).includes(key)) {
+      if (!isValidValue(key as SyncKey, value)) return fail("This backup is damaged.");
       continue;
     }
     try {

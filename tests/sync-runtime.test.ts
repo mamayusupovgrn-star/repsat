@@ -67,7 +67,8 @@ describe("sync runtime", () => {
 
   it("decides which question to ask", () => {
     expect(runtime.decideQuestion(state({ userId: "u1" }), "u1", true, true)).toBeNull();
-    expect(runtime.decideQuestion(state({ userId: "u1" }), "u2", false, false)).toBe("replace");
+    expect(runtime.decideQuestion(state({ userId: "u1" }), "u2", true, false)).toBe("replace");
+    expect(runtime.decideQuestion(state({ userId: "u1" }), "u2", false, false)).toBeNull();
     expect(runtime.decideQuestion(state({ userId: null }), "u2", true, true)).toBe("is-it-yours");
     expect(runtime.decideQuestion(state({ userId: null }), "u2", true, false)).toBeNull();
     expect(runtime.decideQuestion(state({ userId: null }), "u2", false, true)).toBeNull();
@@ -85,18 +86,49 @@ describe("sync runtime", () => {
 
   it("asks before mixing existing practice into an account that has progress, and merges on yes", async () => {
     localStorage.setItem(T, "2027-03-13");
+    localStorage.setItem(H, runs(["mine", 30]));
     const backend = fakeBackend({ user: U1, row: row({ [H]: runs(["theirs", 20]) }) });
     boot(backend);
     await runtime.start({ force: true });
     expect(runtime.getSnapshot().question).toBe("is-it-yours");
     expect(backend.store.saves).toBe(0);
-    expect(localStorage.getItem(H)).toBeNull();
+    expect(ids(localStorage.getItem(H))).toEqual(["mine"]);
 
     await runtime.answerQuestion("merge");
     expect(runtime.getSnapshot().question).toBeNull();
     expect(backend.store.row!.doc.keys[T]).toBe("2027-03-13");
-    expect(ids(localStorage.getItem(H))).toEqual(["theirs"]);
+    expect(ids(localStorage.getItem(H))).toEqual(["mine", "theirs"]);
     expect(localStorage.getItem(T)).toBe("2027-03-13");
+  });
+
+  it("does not ask about a test date on its own: it joins the account quietly", async () => {
+    localStorage.setItem(T, "2027-03-13");
+    const backend = fakeBackend({ user: U1, row: row({ [H]: runs(["theirs", 20]) }) });
+    boot(backend);
+    await runtime.start({ force: true });
+    expect(runtime.getSnapshot()).toMatchObject({ signedIn: true, question: null });
+    expect(ids(localStorage.getItem(H))).toEqual(["theirs"]);
+    expect(backend.store.row!.doc.keys[T]).toBe("2027-03-13");
+  });
+
+  it("does not ask to replace a browser that holds nothing from the last account", async () => {
+    saveSyncState(state({ userId: "u1", signedIn: false }));
+    const backend = fakeBackend({ user: U2, row: row({ [H]: runs(["theirs", 20]) }) });
+    boot(backend);
+    await runtime.start({ force: true });
+    expect(runtime.getSnapshot()).toMatchObject({ signedIn: true, question: null });
+    expect(ids(localStorage.getItem(H))).toEqual(["theirs"]);
+    expect(loadSyncState()).toMatchObject({ userId: "u2", signedIn: true });
+  });
+
+  it("still asks before another account's test date could reach this one", async () => {
+    saveSyncState(state({ userId: "u1", signedIn: false }));
+    localStorage.setItem(T, "2027-03-13");
+    const backend = fakeBackend({ user: U2, row: row({ [H]: runs(["theirs", 20]) }) });
+    boot(backend);
+    await runtime.start({ force: true });
+    expect(runtime.getSnapshot().question).toBe("replace");
+    expect(backend.store.saves).toBe(0);
   });
 
   it("replaces this browser's progress on 'It's not mine'", async () => {
@@ -146,6 +178,14 @@ describe("sync runtime", () => {
     };
     await runtime.start();
     expect(runtime.getSnapshot()).toMatchObject({ signedIn: false, status: "off" });
+  });
+
+  it("reads Safari's 'Load failed' as offline too", async () => {
+    const backend = fakeBackend();
+    signedIn(backend);
+    backend.store.load = () => Promise.reject(new TypeError("Load failed"));
+    await runtime.start();
+    expect(runtime.getSnapshot()).toMatchObject({ signedIn: true, status: "offline" });
   });
 
   it("says offline for a network failure and error for anything else", async () => {

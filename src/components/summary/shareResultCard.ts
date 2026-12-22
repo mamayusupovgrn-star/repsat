@@ -1,3 +1,4 @@
+import { SYNC_CONFIGURED } from "../../sync/config";
 import { formatDurationReadable } from "./ModuleSummaryScreen";
 
 export interface ResultCardData {
@@ -94,7 +95,8 @@ export async function createResultCardBlob(data: ResultCardData): Promise<Blob |
   ctx.font = `500 30px ${UI}`;
   ctx.fillStyle = "rgba(255, 255, 255, 0.7)";
   ctx.fillText("Raw practice accuracy · not an official SAT score", 80, 1210);
-  ctx.fillText("Free digital SAT practice · no account", 80, 1260);
+  // With optional sign-in, "no account" would read as "there are none"
+  ctx.fillText(`Free digital SAT practice · ${SYNC_CONFIGURED ? "no account needed" : "no account"}`, 80, 1260);
 
   return new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
 }

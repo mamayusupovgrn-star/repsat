@@ -90,6 +90,21 @@ describe("Account page, signed out", () => {
     expect(await screen.findByText("Couldn't reach the server. Check your connection and try again.")).toBeInTheDocument();
   });
 
+  it("explains a dropped connection in Safari's words too", async () => {
+    setSync(SIGNED_OUT);
+    runtimeMock.sendEmailCode.mockRejectedValueOnce(new TypeError("Load failed"));
+    renderAt("/account");
+    fireEvent.change(screen.getByLabelText("Email"), { target: { value: "a@b.co" } });
+    fireEvent.click(screen.getByRole("button", { name: "Email me a code" }));
+    expect(await screen.findByText("Couldn't reach the server. Check your connection and try again.")).toBeInTheDocument();
+  });
+
+  it("does not repeat the waiting question's notice on the Account page itself", () => {
+    setSync({ ...SIGNED_IN, question: "is-it-yours" });
+    renderAt("/account");
+    expect(screen.queryByRole("link", { name: "Answer it" })).toBeNull();
+  });
+
   it("rejects a wrong code without a stack trace", async () => {
     setSync(SIGNED_OUT);
     runtimeMock.verifyEmailCode.mockRejectedValueOnce(new Error("Token has expired or is invalid"));

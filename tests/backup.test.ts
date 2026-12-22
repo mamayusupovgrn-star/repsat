@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
+import { runs } from "./sync-helpers";
 import { createBackup, readBackup, restoreBackup } from "../src/storage/backup";
 import * as schema from "../src/storage/storage-schema";
 import {
@@ -44,6 +45,15 @@ describe("progress backup", () => {
 
     const bad = JSON.stringify({ app: "repset", version: 1, exportedAt: "x", data: { [TEST_DATE_STORAGE_KEY]: "soon" } });
     expect(readBackup(bad).ok).toBe(false);
+  });
+
+  it("rejects a file whose progress the app could not read, before anything is replaced", () => {
+    const file = (data: Record<string, string>) => JSON.stringify({ app: "repset", version: 1, exportedAt: "x", data });
+    // Valid JSON in the wrong shape: restoring it would leave no history, here and on the account
+    expect(readBackup(file({ [RUN_HISTORY_STORAGE_KEY]: '{"runs":[]}' }))).toEqual({ ok: false, error: "This backup is damaged." });
+    expect(readBackup(file({ [RUN_HISTORY_STORAGE_KEY]: '[{"runId":"half a record"}]' })).ok).toBe(false);
+    expect(readBackup(file({ [MISTAKES_STORAGE_KEY]: "[]" })).ok).toBe(false);
+    expect(readBackup(file({ [RUN_HISTORY_STORAGE_KEY]: runs(["r1", 10]), [MISTAKES_STORAGE_KEY]: "{}" })).ok).toBe(true);
   });
 
   it("backs up every storage key the app defines", () => {

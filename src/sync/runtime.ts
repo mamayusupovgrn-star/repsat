@@ -1,10 +1,12 @@
 // Sign-in and background sync, as one small store the pages read with useSync().
+import { TEST_DATE_STORAGE_KEY } from "../storage/storage-schema";
 import type { Backend } from "./client";
 import { SYNC_CONFIGURED } from "./config";
 import { type RemoteStore, syncOnce } from "./engine";
 import { type Bundle, readLocalBundle, type SyncKey } from "./keys";
 import { reconcile } from "./merge";
 import { clearLocalProgress, clearSyncState, hasLocalChanges, loadSyncState, saveSyncState, type SyncState } from "./state";
+import { isNetworkFailure } from "./status";
 
 /** What to ask before this browser's progress and an account's meet for the first time */
 export type Question = "is-it-yours" | "replace" | null;
@@ -77,18 +79,23 @@ export function getSnapshot(): SyncSnapshot {
 const onExamPath = () => EXAM_PATH.test(path);
 const isOffline = (error: unknown) =>
   (typeof navigator !== "undefined" && navigator.onLine === false) ||
-  /fetch|network/i.test(String((error as { message?: unknown } | null)?.message ?? error));
+  isNetworkFailure(String((error as { message?: unknown } | null)?.message ?? error));
 
-/** True when a bundle holds any real progress (a cleared list doesn't count) */
-const hasProgress = (bundle: Bundle) => Object.values(bundle).some((value) => value !== "[]" && value !== "{}");
+const held = (value: string) => value !== "[]" && value !== "{}";
+
+/** True when a bundle holds anything a merge would carry over (a cleared list doesn't count) */
+const hasProgress = (bundle: Bundle) => Object.values(bundle).some(held);
+
+/** True when a bundle holds practice. A test date on its own is not worth a question. */
+const hasPractice = (bundle: Bundle) => Object.entries(bundle).some(([key, value]) => key !== TEST_DATE_STORAGE_KEY && held(value));
 
 /** A fresh record for an account this browser hasn't synced with: everything gets merged, nothing is assumed */
 const freshState = (userId: string): SyncState => ({ userId, signedIn: true, base: {}, version: null, forced: [], lastSyncedAt: null });
 
 export function decideQuestion(state: SyncState, userId: string, localHasProgress: boolean, remoteHasProgress: boolean): Question {
   if (state.userId === userId) return null;
-  // Progress that belongs to another account is never mixed in
-  if (state.userId !== null) return "replace";
+  // Progress that belongs to another account is never mixed in. A browser holding none has nothing to ask about.
+  if (state.userId !== null) return localHasProgress ? "replace" : null;
   // Signed-out practice on a shared computer may be a sibling's: ask before it joins an account that has its own
   return localHasProgress && remoteHasProgress ? "is-it-yours" : null;
 }
@@ -159,12 +166,15 @@ async function adopt(account: User, store: RemoteStore): Promise<boolean> {
     return true;
   }
   const local = readLocalBundle();
+  const signedOutPractice = state.userId === null && hasPractice(local);
   let remoteHasProgress = false;
-  if (state.userId === null && hasProgress(local)) {
+  if (signedOutPractice) {
     const row = await store.load();
-    remoteHasProgress = row !== null && hasProgress(reconcile({ local: {}, remote: row.doc.keys ?? {}, base: {}, forced: [] }));
+    remoteHasProgress = row !== null && hasPractice(reconcile({ local: {}, remote: row.doc.keys ?? {}, base: {}, forced: [] }));
   }
-  const question = decideQuestion(state, account.id, hasProgress(local), remoteHasProgress);
+  // Another account's leftovers count down to a test date; a signed-out browser is only asked about practice
+  const localHasProgress = state.userId === null ? signedOutPractice : hasProgress(local);
+  const question = decideQuestion(state, account.id, localHasProgress, remoteHasProgress);
   if (question) {
     set({ question, status: "idle" });
     return false;
