@@ -1099,6 +1099,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
           onGoToCheckYourWork={handleGoToCheckYourWork}
           onBack={handleBack}
           onNext={handleNext}
+          questionId={currentQuestionId}
         />
       )}
 

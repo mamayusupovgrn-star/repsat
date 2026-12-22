@@ -1,0 +1,22 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="robots" content="noindex" />
+    <title>Repset forms</title>
+  </head>
+  <body>
+    <!--
+      Netlify reads this page when the site is published, to learn which forms exist.
+      Students use the real form at /feedback. Every field name here must match src/pages/FeedbackPage.tsx.
+    -->
+    <form name="feedback" method="POST" data-netlify="true" netlify-honeypot="bot-field" hidden>
+      <input type="hidden" name="form-name" value="feedback" />
+      <input name="bot-field" />
+      <input type="text" name="topic" />
+      <input type="text" name="question" />
+      <textarea name="message"></textarea>
+      <input type="email" name="email" />
+    </form>
+  </body>
+</html>

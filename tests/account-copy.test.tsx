@@ -81,7 +81,8 @@ describe("what the site says once accounts exist", () => {
     expect(text).toContain("Supabase");
     expect(text).toContain("Delete my account");
     expect(text).toMatch(/Netlify/);
-    expect(text).toMatch(/Google Form/);
+    expect(text).toContain("Feedback form");
+    expect(text).not.toMatch(/Google Form/);
   });
 
   it("the Privacy page says what signing in keeps in this browser", () => {

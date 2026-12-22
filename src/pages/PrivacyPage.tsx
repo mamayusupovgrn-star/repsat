@@ -112,12 +112,9 @@ export function PrivacyPage() {
             </li>
           )}
           <li>
-            <strong>Google Form Feedback:</strong> Clicking{" "}
-            <em>&ldquo;Feedback&rdquo;</em> or{" "}
-            <em>&ldquo;Report an issue / Give feedback&rdquo;</em> opens an
-            external Google Form in a new tab. Submitting feedback is optional,
-            and any information you enter there is handled under Google&apos;s
-            privacy policy.
+            <strong>Feedback form:</strong> Sending feedback is optional. What you write, the question ID if you
+            gave one, and your email address if you chose to add it are stored by Netlify, together with your IP
+            address and browser. They are used only to fix problems and to reply to you.
           </li>
         </ul>
       </DocSection>

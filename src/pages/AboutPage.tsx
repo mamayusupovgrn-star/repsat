@@ -1,12 +1,12 @@
 import { Link } from "react-router";
-import { ArrowRight, ArrowUpRight } from "lucide-react";
+import { ArrowRight } from "lucide-react";
 import { DocLayout, DocSection } from "../components/layout/DocLayout";
 import { LegalDisclaimer } from "../components/layout/LegalDisclaimer";
 import { WorkspaceFragment } from "../components/home/WorkspaceFragment";
 import { FaqSection } from "../components/home/FaqSection";
 import { RehearseStrip } from "../components/home/RehearseStrip";
 import { TimingShowcase } from "../components/home/TimingShowcase";
-import { FEEDBACK_FORM_URL, SECONDARY_PHRASE } from "../config/site";
+import { feedbackPath, SECONDARY_PHRASE } from "../config/site";
 import { usePageMeta } from "../components/app/usePageMeta";
 import { SYNC_CONFIGURED } from "../sync/config";
 
@@ -87,15 +87,10 @@ export function AboutPage() {
                   <span>Start the Intro Tour — 4 Questions</span>
                   <ArrowRight size={20} strokeWidth={2} aria-hidden="true" />
                 </Link>
-                <a
-                  href={FEEDBACK_FORM_URL}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  className="h-btn d-btn-plain"
-                >
+                <Link to={feedbackPath()} className="h-btn d-btn-plain">
                   <span>Report an issue / Give feedback</span>
-                  <ArrowUpRight size={18} strokeWidth={2} aria-hidden="true" />
-                </a>
+                  <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />
+                </Link>
               </div>
             </div>
           </section>

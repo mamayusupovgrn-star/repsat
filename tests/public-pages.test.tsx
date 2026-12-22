@@ -110,7 +110,7 @@ describe("Public Pages & Routing", () => {
     expect(errorSpy).not.toHaveBeenCalled();
   });
 
-  it("renders /privacy with Netlify and Google Form disclosures and without zero tracking claim", () => {
+  it("renders /privacy with Netlify and feedback form disclosures and without zero tracking claim", () => {
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     const { container } = renderRoute("/privacy");
 
@@ -120,7 +120,9 @@ describe("Public Pages & Routing", () => {
 
     const pageText = container.textContent ?? "";
     expect(pageText).toMatch(/Netlify/i);
-    expect(pageText).toMatch(/Google Form/i);
+    expect(pageText).toMatch(/Feedback form/);
+    expect(pageText).toMatch(/your IP address and browser/);
+    expect(pageText).not.toMatch(/Google Form/i);
     expect(pageText).not.toMatch(/zero tracking/i);
     expect(pageText).not.toMatch(/100% browser-only/i);
 

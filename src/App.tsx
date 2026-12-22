@@ -17,6 +17,7 @@ import { ExamRunPage } from "./pages/ExamRunPage";
 import { SavedRunReviewPage } from "./pages/SavedRunReviewPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { AccountPage } from "./pages/AccountPage";
+import { FeedbackPage } from "./pages/FeedbackPage";
 import { HomePage } from "./pages/HomePage";
 import { loadRunHistory } from "./storage/storage-service";
 import { backfillActivity } from "./progress/activity";
@@ -59,6 +60,7 @@ export default function App() {
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/terms" element={<TermsPage />} />
         <Route path="/account" element={<AccountPage />} />
+        <Route path="/feedback" element={<FeedbackPage />} />
         <Route path="*" element={<NotFoundPage />} />
       </Route>
       <Route

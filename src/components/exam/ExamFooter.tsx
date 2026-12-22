@@ -1,6 +1,6 @@
 import { useRef } from "react";
 import { ChevronDown, ChevronLeft, ChevronRight, ChevronUp, Flag } from "lucide-react";
-import { FEEDBACK_FORM_URL } from "../../config/site";
+import { feedbackPath } from "../../config/site";
 import {
   QuestionNavigator,
   type QuestionNavigatorItem,
@@ -18,6 +18,8 @@ export interface ExamFooterProps {
   onGoToCheckYourWork: () => void;
   onBack: () => void;
   onNext: () => void;
+  /** The question on screen, so a report about it arrives with its ID */
+  questionId?: string;
 }
 
 const NAVIGATOR_POPOVER_ID = "question-navigator-popover";
@@ -34,6 +36,7 @@ export function ExamFooter({
   onGoToCheckYourWork,
   onBack,
   onNext,
+  questionId,
 }: ExamFooterProps) {
   const triggerRef = useRef<HTMLButtonElement>(null);
   const currentNumber = currentIndex + 1;
@@ -46,7 +49,7 @@ export function ExamFooter({
         {/* Left: Report an issue */}
         <div className="flex items-center md:justify-self-start">
           <a
-            href={FEEDBACK_FORM_URL}
+            href={feedbackPath(questionId)}
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex min-h-[44px] items-center gap-1.5 rounded-none text-[14px] font-medium text-[var(--ink)] no-underline hover:text-[var(--accent)] hover:underline md:min-h-[40px]"

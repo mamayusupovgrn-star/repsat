@@ -4,8 +4,9 @@ export const PRIMARY_SLOGAN = "One more rep." as const;
 
 export const SECONDARY_PHRASE = "Do it again." as const;
 
-export const FEEDBACK_FORM_URL =
-  "https://docs.google.com/forms/d/e/1FAIpQLScXKEEJ2dpgXgK80TO40_UqXYEN6jlVDAQGhaDqu6DvUiMkmw/viewform" as const;
+/** The site's own feedback form, opened with a question's ID filled in when the report is about one */
+export const feedbackPath = (questionId?: string) =>
+  questionId ? `/feedback?question=${encodeURIComponent(questionId)}` : "/feedback";
 
 export const TRADEMARK_DISCLAIMER =
   "SAT® is a registered trademark of the College Board. Bluebook™ is a trademark of the College Board. Repset is an independent product and is not affiliated with, endorsed by, or sponsored by the College Board." as const;

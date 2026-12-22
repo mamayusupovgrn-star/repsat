@@ -1565,6 +1565,19 @@ a.a-mistake-text:hover {
   font-variant-numeric: tabular-nums;
 }
 
+/* The feedback form's wider fields */
+.a-feedback-form select.rs-input {
+  padding-right: 8px;
+}
+
+.a-feedback-form textarea.rs-input {
+  max-width: none;
+  min-height: 140px;
+  padding: 10px 12px;
+  line-height: 1.5;
+  resize: vertical;
+}
+
 .a-account-or,
 .a-account-note,
 .a-account-status,

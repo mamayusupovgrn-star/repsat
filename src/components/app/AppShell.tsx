@@ -1,9 +1,9 @@
 import { type CSSProperties } from "react";
 import { Link, NavLink, Outlet, useLocation } from "react-router";
 import { PageTransition } from "./PageTransition";
-import { ArrowUpRight, BookOpen, CalendarCheck, ChartColumn, Download, Info, RotateCcw, User } from "lucide-react";
+import { BookOpen, CalendarCheck, ChartColumn, Download, Info, MessageSquare, RotateCcw, User } from "lucide-react";
 import { BrandMark } from "./BrandMark";
-import { FEEDBACK_FORM_URL, SITE_NAME } from "../../config/site";
+import { feedbackPath, SITE_NAME } from "../../config/site";
 import { PublicFooter } from "../layout/PublicFooter";
 import { ThemeSwitch } from "../layout/ThemeSwitch";
 import { findQuestion } from "../../data/questions";
@@ -73,10 +73,10 @@ export function AppShell() {
             <Info size={18} strokeWidth={1.9} aria-hidden="true" />
             <span>How it works</span>
           </Link>
-          <a href={FEEDBACK_FORM_URL} target="_blank" rel="noopener noreferrer" className="a-side-link">
-            <ArrowUpRight size={18} strokeWidth={1.9} aria-hidden="true" />
+          <Link to={feedbackPath()} className="a-side-link">
+            <MessageSquare size={18} strokeWidth={1.9} aria-hidden="true" />
             <span>Feedback</span>
-          </a>
+          </Link>
           <ThemeSwitch />
         </div>
       </aside>
