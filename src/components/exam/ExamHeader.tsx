@@ -115,12 +115,13 @@ export function ExamHeader({
                   aria-pressed={calculatorOpen}
                   disabled={locked}
                   onClick={() => onToggleCalculator?.()}
+                  title="Calculator"
                   className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-none px-3.5 py-2 text-[14px] disabled:cursor-not-allowed disabled:opacity-50 md:min-h-[40px] ${
                     calculatorOpen ? "x-chip x-chip-on font-bold" : "x-chip font-medium"
                   }`}
                 >
                   <Calculator size={18} strokeWidth={2} aria-hidden="true" />
-                  <span className="max-md:sr-only">Calculator</span>
+                  <span className="max-xl:sr-only">Calculator</span>
                 </button>
 
                 <button
@@ -128,6 +129,7 @@ export function ExamHeader({
                   aria-pressed={referenceSheetOpen}
                   disabled={locked}
                   onClick={() => onToggleReferenceSheet?.()}
+                  title="Reference Sheet"
                   className={`inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-none px-3.5 py-2 text-[14px] disabled:cursor-not-allowed disabled:opacity-50 md:min-h-[40px] ${
                     referenceSheetOpen
                       ? "x-chip x-chip-on font-bold"
@@ -135,7 +137,7 @@ export function ExamHeader({
                   }`}
                 >
                   <BookOpen size={18} strokeWidth={2} aria-hidden="true" />
-                  <span className="max-md:sr-only">Reference Sheet</span>
+                  <span className="max-xl:sr-only">Reference Sheet</span>
                 </button>
               </>
             )}
@@ -143,10 +145,11 @@ export function ExamHeader({
             <button
               type="button"
               onClick={onRequestExit}
+              title="Exit Test"
               className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-none x-chip px-3.5 py-2 text-[14px] font-medium md:min-h-[40px]"
             >
               <LogOut size={18} strokeWidth={2} aria-hidden="true" />
-              <span className="max-md:sr-only">Exit Test</span>
+              <span className="max-xl:sr-only">Exit Test</span>
             </button>
           </div>
         </div>
