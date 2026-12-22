@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, Bookmark, Clock, Strikethrough, X } from "lucide-react";
+import { ArrowLeft, ArrowRight, Bookmark, Calculator, Clock, Strikethrough, X } from "lucide-react";
 import type { Question } from "../../data/schemas/question-schema";
 import { gradeSingleQuestion } from "../../engine/scoring-engine";
 import { GridInInput } from "../exam/GridInInput";
@@ -7,6 +7,8 @@ import { MathText } from "../exam/MathText";
 import { McqOptions } from "../exam/McqOptions";
 import { PassagePane } from "../exam/PassagePane";
 import { ReportQuestion } from "./ReportQuestion";
+import { INITIAL_CALCULATOR_STATE } from "../tools/calculator-state";
+import { GraphingCalculator } from "../tools/GraphingCalculator";
 import { SyncNudge } from "../sync/SyncNudge";
 
 type Choice = "A" | "B" | "C" | "D";
@@ -125,6 +127,10 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
   const [crossOutMode, setCrossOutMode] = useState(false);
   const [finished, setFinished] = useState(false);
   const resultRef = useRef<HTMLDivElement>(null);
+  // One calculator for the whole set, as on the test: what the student typed or graphed stays between questions
+  const [calculatorOpen, setCalculatorOpen] = useState(false);
+  const [calculatorState, setCalculatorState] = useState(INITIAL_CALCULATOR_STATE);
+  const graphRef = useRef<unknown>(null);
 
   const question = questions[index];
   const answer = answers[index];
@@ -320,6 +326,17 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
             <span className="a-q-topic">{question.domain}</span>
             <span className="a-chip">{DIFFICULTY[question.difficulty]}</span>
             <span className="a-q-tools">
+              {question.section === "math" && (
+                <button
+                  type="button"
+                  className="a-icon-btn"
+                  aria-label="Calculator"
+                  aria-pressed={calculatorOpen}
+                  onClick={() => setCalculatorOpen(!calculatorOpen)}
+                >
+                  <Calculator size={18} strokeWidth={2} aria-hidden="true" />
+                </button>
+              )}
               <button
                 type="button"
                 className="a-icon-btn"
@@ -379,6 +396,13 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
           )}
         </section>
       </div>
+      <GraphingCalculator
+        isOpen={calculatorOpen && question.section === "math"}
+        state={calculatorState}
+        onStateChange={setCalculatorState}
+        graph={graphRef}
+        onClose={() => setCalculatorOpen(false)}
+      />
     </PlayerFrame>
   );
 }

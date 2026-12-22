@@ -50,7 +50,7 @@ export function AboutPage() {
                 </li>
                 {DESMOS_KEY && (
                   <li>
-                    The <strong>Desmos graphing calculator</strong> in Math tests is not open source: it is Desmos&apos;s
+                    The <strong>Desmos graphing calculator</strong> for Math questions is not open source: it is Desmos&apos;s
                     own, loaded from desmos.com when you open it and used under Desmos&apos;s terms.
                   </li>
                 )}

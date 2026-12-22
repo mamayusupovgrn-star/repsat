@@ -3786,6 +3786,12 @@ button.pr-start {
   color: var(--on-ink);
 }
 
+/* A tool panel's title bar (the calculator) stays navy in dark mode, so its text stays white */
+[data-theme="dark"] .a-player .x-bar,
+[data-theme="dark"] .a-player .x-bar .text-white {
+  color: #ffffff;
+}
+
 @media (prefers-reduced-motion: reduce) {
   .rs-drawer,
   .rs-panel,
