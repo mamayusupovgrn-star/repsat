@@ -156,7 +156,7 @@ function isValidActiveRun(raw: unknown): raw is ActiveRunState {
   return true;
 }
 
-function isValidCompletedRunRecord(raw: unknown): raw is CompletedRunRecord {
+export function isValidCompletedRunRecord(raw: unknown): raw is CompletedRunRecord {
   if (!isPlainObject(raw)) return false;
   if (raw.schemaVersion !== 1) return false;
   if (typeof raw.runId !== "string" || raw.runId.length === 0) return false;
