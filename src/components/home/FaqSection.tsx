@@ -1,3 +1,5 @@
+import { TOTAL_QUESTION_COUNT } from "../../data/catalog";
+
 
 // The five questions students ask first; storage, pausing, devices and
 // feedback are answered on the Privacy page, timing section, hero and footer.
@@ -12,11 +14,11 @@ const FAQ_ITEMS: Array<{ q: string; a: string }> = [
   },
   {
     q: "Are these real SAT questions?",
-    a: "No. All 49 questions are original, written for Repset to follow the published mix of topics and difficulty.",
+    a: `No. All ${TOTAL_QUESTION_COUNT.toLocaleString("en-US")} questions are original, written for Repset to follow the published mix of topics and difficulty.`,
   },
   {
     q: "Is it adaptive like the real test?",
-    a: "No. Each module is a fixed set of questions: a module-length practice test, not a full adaptive section.",
+    a: "No. Every practice test is a fixed set of questions. The real test picks your second module from how you did on the first; Repset doesn't.",
   },
   {
     q: "What does the score mean?",

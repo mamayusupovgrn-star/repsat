@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen, within } from "@testing-library/rea
 import { MemoryRouter } from "react-router";
 import App from "../src/App";
 import { COMPLEMENT_STATEMENT, TRADEMARK_DISCLAIMER } from "../src/config/site";
+import { CATALOG_TOPICS, POOL_QUESTION_COUNT, TOTAL_QUESTION_COUNT } from "../src/data/catalog";
 
 function renderRoute(initialEntry: string) {
   return render(
@@ -76,6 +77,28 @@ describe("Public Pages & Routing", () => {
 
     fireEvent.click(screen.getByRole("radio", { name: "Untimed Mode" }));
     expect(screen.getByRole("link", { name: "Start R&W Set 2" })).toHaveAttribute("href", "/run/rw?mode=untimed&module=2");
+  });
+
+  it("describes the question bank the About page's visitor will actually find", () => {
+    renderRoute("/about");
+    const text = document.body.textContent ?? "";
+    const math = CATALOG_TOPICS.filter((topic) => topic.section === "math").length;
+
+    expect(text).toContain(`All ${TOTAL_QUESTION_COUNT.toLocaleString("en-US")} questions are original`);
+    expect(text).toContain(
+      `${POOL_QUESTION_COUNT.toLocaleString("en-US")} of them are grouped into ${CATALOG_TOPICS.length} skills (${math} Math, ${CATALOG_TOPICS.length - math} Reading & Writing)`,
+    );
+    expect(text).toMatch(/Mistakes list/);
+    expect(text).toMatch(/daily question/i);
+  });
+
+  it("no longer describes the first version on the About page", () => {
+    renderRoute("/about");
+    const text = document.body.textContent ?? "";
+
+    expect(text).not.toMatch(/49 questions/);
+    expect(text).not.toMatch(/V1/);
+    expect(text).not.toMatch(/one\s+original 27-question/);
   });
 
   it("never says RepSAT on the About page", () => {

@@ -9,7 +9,12 @@ import { TimingShowcase } from "../components/home/TimingShowcase";
 import { feedbackPath, SECONDARY_PHRASE } from "../config/site";
 import { usePageMeta } from "../components/app/usePageMeta";
 import { DESMOS_KEY } from "../config/desmos";
+import { CATALOG_TOPICS, POOL_QUESTION_COUNT, TOTAL_QUESTION_COUNT } from "../data/catalog";
+import { MODULE_NUMBERS } from "../data/questions";
 import { SYNC_CONFIGURED } from "../sync/config";
+
+const fmt = (n: number) => n.toLocaleString("en-US");
+const MATH_TOPICS = CATALOG_TOPICS.filter((topic) => topic.section === "math").length;
 
 export function AboutPage() {
   usePageMeta("How it works", "How Repset works: original digital SAT questions, the test-day tools, and a mistakes list that brings every miss back until you get it right.");
@@ -136,18 +141,21 @@ export function AboutPage() {
             calculator and Grid-In entry.
           </li>
           <li>
-            Take a timed or untimed module-length practice session: Reading
-            &amp; Writing (27 questions, 32:00) or Math (22 questions, 35:00).
+            Practise by skill: pick one of the {CATALOG_TOPICS.length} skills and work through its questions, with
+            the answer and a short explanation after each one.
           </li>
           <li>
-            Review your answers and short explanations on the end-of-test
-            summary, then &ldquo;{SECONDARY_PHRASE}&rdquo; until every tool
-            feels automatic.
+            Take a timed or untimed practice test: a full module of Reading &amp; Writing (27 questions, 32:00) or
+            Math (22 questions, 35:00), or a short 10-question test.
+          </li>
+          <li>
+            Review your answers on the end-of-test summary. Questions you miss go to your Mistakes list and come
+            back until you get them right. Then &ldquo;{SECONDARY_PHRASE}&rdquo;
           </li>
         </ol>
       </DocSection>
 
-      <DocSection id="v1-includes-heading" heading="What V1 Includes">
+      <DocSection id="includes-heading" heading="What Repset Includes">
         <ul>
           <li>
             {SYNC_CONFIGURED
@@ -155,9 +163,21 @@ export function AboutPage() {
               : "Free public browser access with no accounts, sign-up walls, ads or subscriptions."}
           </li>
           <li>
-            Module-length practice tests: a 4-question untimed intro tour,
-            one original 27-question Reading &amp; Writing module, and one
-            original 22-question Math module (Timed or Untimed).
+            {fmt(TOTAL_QUESTION_COUNT)} original questions. {fmt(POOL_QUESTION_COUNT)} of them are grouped into{" "}
+            {CATALOG_TOPICS.length} skills ({MATH_TOPICS} Math, {CATALOG_TOPICS.length - MATH_TOPICS} Reading &amp;
+            Writing), each at three levels of difficulty.
+          </li>
+          <li>
+            Practice tests, timed or untimed: {MODULE_NUMBERS.length} ready-made Reading &amp; Writing modules,{" "}
+            {MODULE_NUMBERS.length} ready-made Math modules, tests built from the skill questions at the difficulty
+            and length you choose, and the 4-question intro tour.
+          </li>
+          <li>
+            A daily question with a streak, and a Mistakes list that brings back every question you miss until you
+            get it right.
+          </li>
+          <li>
+            Progress by skill and by difficulty, kept in your browser, with a backup file you can save and restore.
           </li>
           <li>
             Built-in exam tools: a hideable countdown timer with a 5-minute
