@@ -9,10 +9,10 @@ import {
   TEST_DATE_STORAGE_KEY,
   THEME_STORAGE_KEY,
 } from "../src/storage/storage-schema";
-import { syncOnce } from "../src/sync/engine";
+import { syncOnce, toRemoteDoc } from "../src/sync/engine";
 import { fingerprint } from "../src/sync/merge";
 import { clearLocalProgress, hasLocalChanges, loadSyncState, saveSyncState } from "../src/sync/state";
-import { fakeRemote, runs } from "./sync-helpers";
+import { fakeRemote, runs, validRun } from "./sync-helpers";
 
 const H = RUN_HISTORY_STORAGE_KEY;
 const M = MISTAKES_STORAGE_KEY;
@@ -80,7 +80,75 @@ describe("syncOnce", () => {
     const remote = fakeRemote({ doc: { format: 1, keys: { [T]: "2027-03-13" } }, version: 1 });
     expect(await syncOnce(remote, { ...opts, canWriteLocal: () => false })).toEqual({ kind: "busy" });
     expect(localStorage.getItem(T)).toBeNull();
-    expect(loadSyncState().version).toBeNull();
+    expect(loadSyncState().base[T]).toBeUndefined(); // not taken yet, so not recorded as taken
+  });
+
+  it("a review done after a sync that ended on an exam screen is not undone", async () => {
+    const m0 = { q1: { box: 1, dueOn: "2026-12-20", addedOn: "2026-12-01" } };
+    localStorage.setItem(M, JSON.stringify(m0));
+    const remote = fakeRemote();
+    await syncOnce(remote, opts);
+    // A set adds a miss; the sync that uploads it finishes after the student opened the review
+    const m1 = { ...m0, q2: { box: 1, dueOn: "2026-12-22", addedOn: "2026-12-22" } };
+    localStorage.setItem(M, JSON.stringify(m1));
+    expect(await syncOnce(remote, { ...opts, canWriteLocal: () => false })).toEqual({ kind: "busy" });
+    // The review moves both questions up a box
+    const m2 = JSON.stringify({
+      q1: { box: 2, dueOn: "2026-12-25", addedOn: "2026-12-01" },
+      q2: { box: 2, dueOn: "2026-12-25", addedOn: "2026-12-22" },
+    });
+    localStorage.setItem(M, m2);
+    await syncOnce(remote, opts);
+    expect(localStorage.getItem(M)).toBe(m2);
+    expect(remote.row!.doc.keys[M]).toBe(m2);
+  });
+
+  it("a second change made during the round trip is not merged away at the next sync", async () => {
+    const entry = { box: 1, dueOn: "2026-12-20", addedOn: "2026-12-01" };
+    localStorage.setItem(M, JSON.stringify({ q1: entry, q2: entry, q3: entry }));
+    const remote = fakeRemote();
+    await syncOnce(remote, opts);
+    // The student removes q1, and removes q2 while that sync is in flight
+    localStorage.setItem(M, JSON.stringify({ q2: entry, q3: entry }));
+    remote.afterLoad = () => localStorage.setItem(M, JSON.stringify({ q3: entry }));
+    await syncOnce(remote, opts);
+    await syncOnce(remote, opts);
+    expect(Object.keys(JSON.parse(localStorage.getItem(M)!))).toEqual(["q3"]);
+    expect(Object.keys(JSON.parse(remote.row!.doc.keys[M]!))).toEqual(["q3"]);
+  });
+
+  it("settles when the account holds 20 finished practice tests and this browser has one in progress", async () => {
+    const test = (id: string, at?: number) => ({ id, sections: ["rw"], timingMode: "timed", startedAtEpochMs: 1, modules: {}, ...(at ? { completedAtEpochMs: at } : {}) });
+    const twenty = Array.from({ length: 20 }, (_, i) => test(`d${i}`, 1000 - i));
+    localStorage.setItem(P, JSON.stringify([test("open"), ...twenty.slice(1)]));
+    const remote = fakeRemote({ doc: { format: 1, keys: { [P]: JSON.stringify(twenty) } }, version: 1 });
+    expect(await syncOnce(remote, opts)).toEqual({ kind: "synced", wroteLocal: true });
+    expect(ids(localStorage.getItem(P))).toEqual(["open", ...twenty.map((t) => t.id)]);
+    expect(hasLocalChanges(loadSyncState())).toBe(false);
+    expect(await syncOnce(remote, opts)).toEqual({ kind: "synced", wroteLocal: false });
+  });
+
+  it("leaves a value it can't read on the account exactly as it is, and still syncs the rest", async () => {
+    localStorage.setItem(H, runs(["old1", 10]));
+    const remote = fakeRemote();
+    await syncOnce(remote, opts);
+    // A newer app saved a kind of set this version doesn't know
+    const newer = JSON.stringify([{ ...validRun("set4", 50), moduleNumber: 4 }, validRun("old1", 10)]);
+    remote.row = { doc: { format: 1, keys: { [H]: newer } }, version: 2 };
+    localStorage.setItem(H, runs(["mine", 60], ["old1", 10]));
+    localStorage.setItem(T, "2027-03-13");
+    expect(await syncOnce(remote, opts)).toEqual({ kind: "synced", wroteLocal: false, unreadable: true });
+    expect(remote.row!.doc.keys[H]).toBe(newer);
+    expect(remote.row!.doc.keys[T]).toBe("2027-03-13");
+    expect(ids(localStorage.getItem(H))).toEqual(["mine", "old1"]);
+    expect(hasLocalChanges(loadSyncState())).toBe(true); // still owed to the account
+  });
+
+  it("Clear History still replaces a value it can't read", async () => {
+    const remote = fakeRemote({ doc: { format: 1, keys: { [H]: '[{"runId":"x"}]' } }, version: 1 });
+    saveSyncState({ ...loadSyncState(), forced: [H] });
+    expect(await syncOnce(remote, opts)).toEqual({ kind: "synced", wroteLocal: true });
+    expect(remote.row!.doc.keys[H]).toBe("[]");
   });
 
   it("stops for a newer format and writes nothing", async () => {
@@ -144,6 +212,26 @@ describe("syncOnce", () => {
     const remote = fakeRemote({ doc: { format: 1, keys: { "repsat:v1:future": "x" } as never }, version: 1 });
     await syncOnce(remote, opts);
     expect(remote.row!.doc.keys).toEqual({ "repsat:v1:future": "x", [T]: "2027-03-13" });
+  });
+});
+
+describe("toRemoteDoc", () => {
+  it("passes a readable row through", () => {
+    expect(toRemoteDoc({ format: 1, keys: { [T]: "2027-03-13" } })).toEqual({ format: 1, keys: { [T]: "2027-03-13" } });
+  });
+
+  it("keeps the format number of a row it can't read, so a newer one is never written over", async () => {
+    expect(toRemoteDoc({ format: 2, keys: ["reshaped"] }).format).toBe(2);
+    const remote = fakeRemote({ doc: toRemoteDoc({ format: 2, entries: {} }), version: 1 });
+    localStorage.setItem(T, "2027-03-13");
+    expect(await syncOnce(remote, opts)).toEqual({ kind: "outdated" });
+    expect(remote.saves).toBe(0);
+  });
+
+  it("treats anything else as an empty row", () => {
+    for (const raw of [null, {}, "x", { format: 1, keys: [] }, { format: "1", keys: {} }]) {
+      expect(toRemoteDoc(raw)).toEqual({ format: 1, keys: {} });
+    }
   });
 });
 

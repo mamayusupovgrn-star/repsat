@@ -57,8 +57,20 @@ function serviceWorker(): Plugin {
     apply: "build",
     generateBundle(_options, bundle) {
       // Code, styles, and the Latin text and math fonts (other alphabets load on demand)
+      // Not the sign-in code: only students who sign in download it (it is saved on first use, like any other file)
+      const signIn = (file: string) => {
+        const chunk = bundle[file];
+        return (
+          chunk.type === "chunk" &&
+          chunk.isDynamicEntry &&
+          !chunk.isEntry &&
+          (chunk.facadeModuleId ?? "").replaceAll("\\", "/").includes("/src/sync/client.")
+        );
+      };
+      // If the build ever stops splitting it out, fail here instead of quietly shipping it to everyone
+      if (!Object.keys(bundle).some(signIn)) this.error("The sign-in code (src/sync/client.ts) must be in a chunk of its own");
       const built = Object.keys(bundle).filter(
-        (file) => /\.(js|css)$/.test(file) || /(-latin-(?!ext)|KaTeX_).*\.woff2$/.test(file),
+        (file) => (/\.(js|css)$/.test(file) && !signIn(file)) || /(-latin-(?!ext)|KaTeX_).*\.woff2$/.test(file),
       );
       const precache = ["/", "/manifest.webmanifest", "/favicon.svg", "/icon-192.png", ...built.map((file) => `/${file}`)];
       const version = createHash("sha256").update(precache.sort().join("\n")).digest("hex").slice(0, 12);

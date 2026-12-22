@@ -2,7 +2,7 @@
 // library is downloaded only by students who sign in.
 import { createClient, isAuthRetryableFetchError } from "@supabase/supabase-js";
 import { SUPABASE_KEY, SUPABASE_URL } from "./config";
-import { FORMAT, type RemoteDoc, type RemoteStore } from "./engine";
+import { type RemoteStore, toRemoteDoc } from "./engine";
 
 export interface Backend {
   /** The signed-in student, or null. Throws when that can't be known (offline). */
@@ -17,12 +17,6 @@ export interface Backend {
 }
 
 const UNIQUE_VIOLATION = "23505";
-
-function isDoc(value: unknown): value is RemoteDoc {
-  if (typeof value !== "object" || value === null) return false;
-  const { format, keys } = value as Record<string, unknown>;
-  return typeof format === "number" && typeof keys === "object" && keys !== null && !Array.isArray(keys);
-}
 
 export function createBackend(): Backend {
   const client = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { flowType: "pkce" } });
@@ -83,8 +77,7 @@ export function createBackend(): Backend {
           const { data, error } = await client.from("progress").select("data, version").eq("user_id", userId).maybeSingle();
           if (error) throw new Error(error.message);
           if (!data) return null;
-          // A row this app can't read counts as empty: the merge then keeps the device's progress
-          return { doc: isDoc(data.data) ? data.data : { format: FORMAT, keys: {} }, version: Number(data.version) };
+          return { doc: toRemoteDoc(data.data), version: Number(data.version) };
         },
 
         async save(doc, expectedVersion) {

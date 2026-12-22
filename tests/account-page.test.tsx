@@ -136,7 +136,7 @@ describe("Account page, signed in", () => {
     setSync({ ...SIGNED_IN, question: "is-it-yours" });
     renderAt("/account");
     const panel = screen.getByRole("region", { name: "This browser already has practice on it. Is it yours?" });
-    expect(within(panel).getByText(/Add it to your account, or leave it out/)).toBeInTheDocument();
+    expect(within(panel).getByText(/Add it to your account, or remove it from this browser/)).toBeInTheDocument();
     expect(within(panel).getByRole("button", { name: "Download a backup first" })).toBeInTheDocument();
     fireEvent.click(within(panel).getByRole("button", { name: "Add it to my account" }));
     expect(runtimeMock.answerQuestion).toHaveBeenLastCalledWith("merge");
@@ -171,6 +171,14 @@ describe("Account page, signed in", () => {
     fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
     fireEvent.click(screen.getByRole("button", { name: "Remove from this browser" }));
     expect(runtimeMock.signOut).toHaveBeenLastCalledWith(false);
+  });
+
+  it("tries a sync as the sign-out choice opens, so its warning is about now", () => {
+    setSync(SIGNED_IN);
+    renderAt("/account");
+    expect(runtimeMock.syncNow).not.toHaveBeenCalled();
+    fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
+    expect(runtimeMock.syncNow).toHaveBeenCalledTimes(1);
   });
 
   it("can back out of signing out", () => {

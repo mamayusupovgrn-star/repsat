@@ -63,7 +63,8 @@ export function toStored(key: SyncKey, synced: string | null, currentStored: str
   const current = currentStored !== null && isValidValue(key, currentStored) ? (parse(currentStored) as unknown[]) : [];
   const unfinished = current.find((test) => !isFinished(test));
   const finished = synced === null ? [] : (parse(synced) as unknown[]);
-  const tests = (unfinished === undefined ? finished : [unfinished, ...finished]).slice(0, MAX_SYNCED_TESTS);
+  // No trimming here: what is written must read back as exactly what was synced, or the two never settle
+  const tests = unfinished === undefined ? finished : [unfinished, ...finished];
   return tests.length > 0 ? JSON.stringify(tests) : null;
 }
 

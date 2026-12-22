@@ -32,6 +32,8 @@ let loadBackend: () => Promise<Backend> | Backend = async () => (await import(".
 let backend: Backend | null = null;
 let user: User | null = null;
 let remote: RemoteStore | null = null;
+/** The account this tab has already matched with this browser's progress */
+let adoptedFor: string | null = null;
 let path = currentPath();
 let running: Promise<void> | null = null;
 let runAgain = false;
@@ -103,7 +105,8 @@ function attachTriggers(): void {
   };
   const onOnline = () => void sync();
   const timer = window.setInterval(() => {
-    if (user && !snapshot.question && hasLocalChanges(loadSyncState())) void sync();
+    // "outdated" waits for a new version of the app, not for ten more seconds
+    if (user && !snapshot.question && snapshot.status !== "outdated" && hasLocalChanges(loadSyncState())) void sync();
   }, SYNC_EVERY_MS);
   document.addEventListener("visibilitychange", onVisible);
   window.addEventListener("online", onOnline);
@@ -118,6 +121,7 @@ function attachTriggers(): void {
 function becomeSignedOut(): void {
   user = null;
   remote = null;
+  adoptedFor = null;
   set({ signedIn: false, email: null, status: "off", question: null });
 }
 
@@ -142,6 +146,7 @@ async function resolveUser(): Promise<void> {
   }
   user = found;
   remote = service.remote(found.id);
+  adoptedFor = null;
   set({ signedIn: true, email: found.email, status: snapshot.status === "off" ? "idle" : snapshot.status });
   await sync();
 }
@@ -172,11 +177,18 @@ async function syncRound(account: User, store: RemoteStore): Promise<void> {
   set({ status: "syncing" });
   let failure: unknown = null;
   try {
-    if (!(await adopt(account, store))) return;
+    if (adoptedFor === account.id) {
+      // Another tab may have signed out since, or signed in as someone else: follow it, never undo it
+      const state = loadSyncState();
+      if (state.userId !== account.id || !state.signedIn) return becomeSignedOut();
+    } else {
+      if (!(await adopt(account, store))) return;
+      adoptedFor = account.id;
+    }
     const outcome = await syncOnce(store, { canWriteLocal: () => !onExamPath(), now: Date.now });
     if (outcome.kind === "synced") {
       set({
-        status: "idle",
+        status: outcome.unreadable ? "outdated" : "idle",
         lastSyncedAt: loadSyncState().lastSyncedAt,
         progressVersion: snapshot.progressVersion + (outcome.wroteLocal ? 1 : 0),
       });
@@ -199,6 +211,8 @@ async function syncRound(account: User, store: RemoteStore): Promise<void> {
 
 /** One sync at a time; a request that arrives during one runs right after it */
 function sync(): Promise<void> {
+  // The app was opened without a connection: who is signed in is still unknown, so find out first
+  if (!user && !starting && SYNC_CONFIGURED && loadSyncState().signedIn) return start();
   if (!user || !remote || snapshot.question || onExamPath()) return Promise.resolve();
   if (running) {
     runAgain = true;
@@ -222,7 +236,7 @@ export function start({ force = false }: { force?: boolean } = {}): Promise<void
   if (!force && !loadSyncState().signedIn) return Promise.resolve();
   if (user) return sync();
   starting ??= resolveUser()
-    .catch(() => set({ status: loadSyncState().signedIn ? "error" : "off" }))
+    .catch((error: unknown) => set({ status: !loadSyncState().signedIn ? "off" : isOffline(error) ? "offline" : "error" }))
     .finally(() => {
       starting = null;
     });
@@ -306,6 +320,7 @@ export function __setBackendForTests(factory: (() => Backend) | null): void {
   backend = null;
   user = null;
   remote = null;
+  adoptedFor = null;
   running = null;
   runAgain = false;
   starting = null;

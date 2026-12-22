@@ -221,7 +221,7 @@ export function AccountPage() {
       {sync.question === "is-it-yours" ? (
         <Panel
           title="This browser already has practice on it. Is it yours?"
-          body="Add it to your account, or leave it out and use only what your account already has."
+          body="Add it to your account, or remove it from this browser and use only what your account already has."
         >
           <div className="a-backup-actions">
             <button type="button" className="a-btn a-btn-primary" onClick={() => void attempt(() => answerQuestion("merge"))}>
@@ -276,7 +276,16 @@ export function AccountPage() {
             <button type="button" className="a-btn a-btn-primary" disabled={sync.status === "syncing"} onClick={() => void syncNow()}>
               Sync now
             </button>
-            <button type="button" className="a-btn a-btn-ghost" disabled={busy} onClick={() => setSigningOut(true)}>
+            <button
+              type="button"
+              className="a-btn a-btn-ghost"
+              disabled={busy}
+              onClick={() => {
+                setSigningOut(true);
+                // So the choice's "hasn't synced yet" warning describes this moment, not the last sync
+                void syncNow();
+              }}
+            >
               Sign out
             </button>
           </div>

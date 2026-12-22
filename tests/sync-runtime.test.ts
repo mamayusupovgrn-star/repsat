@@ -5,7 +5,7 @@ import {
   TEST_DATE_STORAGE_KEY,
 } from "../src/storage/storage-schema";
 import * as runtime from "../src/sync/runtime";
-import { loadSyncState, saveSyncState, SYNC_STATE_KEY, type SyncState } from "../src/sync/state";
+import { clearLocalProgress, clearSyncState, loadSyncState, saveSyncState, SYNC_STATE_KEY, type SyncState } from "../src/sync/state";
 import { fakeBackend, runs } from "./sync-helpers";
 
 vi.mock("../src/sync/config", () => ({ SYNC_CONFIGURED: true, EMAIL_SIGN_IN: true, SUPABASE_URL: "u", SUPABASE_KEY: "k" }));
@@ -167,6 +167,81 @@ describe("sync runtime", () => {
     await runtime.start();
     expect(runtime.getSnapshot()).toMatchObject({ signedIn: true, status: "offline" });
     expect(loadSyncState().signedIn).toBe(true);
+  });
+
+  it("starts syncing once the connection returns, when the app was opened without one", async () => {
+    const backend = fakeBackend();
+    const getUser = backend.getUser;
+    backend.getUser = () => Promise.reject(new TypeError("Failed to fetch"));
+    signedIn(backend);
+    await runtime.start();
+    expect(runtime.getSnapshot().status).toBe("offline");
+
+    backend.getUser = getUser;
+    localStorage.setItem(T, "2027-03-13");
+    window.dispatchEvent(new Event("online"));
+    await vi.waitFor(() => expect(backend.store.row?.doc.keys[T]).toBe("2027-03-13"));
+    expect(runtime.getSnapshot()).toMatchObject({ signedIn: true, status: "idle", email: "a@b.co" });
+  });
+
+  it("recovers when the sign-in code itself couldn't be downloaded at first", async () => {
+    const backend = fakeBackend();
+    saveSyncState(state({ userId: "u1", signedIn: true }));
+    backend.user = U1;
+    let online = false;
+    runtime.__setBackendForTests(() => {
+      if (!online) throw new TypeError("Failed to fetch dynamically imported module");
+      return backend;
+    });
+    await runtime.start();
+    expect(runtime.getSnapshot()).toMatchObject({ signedIn: true, status: "offline" });
+
+    online = true;
+    localStorage.setItem(T, "2027-03-13");
+    await runtime.syncNow();
+    expect(backend.store.row?.doc.keys[T]).toBe("2027-03-13");
+    expect(runtime.getSnapshot().status).toBe("idle");
+  });
+
+  it("follows another tab that signed out and removed everything", async () => {
+    const backend = fakeBackend({ row: row({ [H]: runs(["theirs", 20]) }) });
+    signedIn(backend);
+    await runtime.start();
+    expect(ids(localStorage.getItem(H))).toEqual(["theirs"]);
+    // The other tab: "Remove from this browser"
+    clearLocalProgress();
+    clearSyncState();
+    const loads = backend.store.loads;
+
+    await runtime.syncNow();
+    expect(runtime.getSnapshot()).toMatchObject({ signedIn: false, status: "off" });
+    expect(loadSyncState()).toEqual(blank); // not marked as that account's again
+    expect(localStorage.getItem(H)).toBeNull(); // and nothing downloaded back
+    expect(backend.store.loads).toBe(loads);
+  });
+
+  it("follows another tab that signed out and kept its progress", async () => {
+    const backend = fakeBackend();
+    signedIn(backend);
+    await runtime.start();
+    saveSyncState({ ...loadSyncState(), signedIn: false });
+    localStorage.setItem(T, "2027-03-13");
+    await runtime.syncNow();
+    expect(runtime.getSnapshot().signedIn).toBe(false);
+    expect(backend.store.row?.doc.keys[T]).toBeUndefined();
+  });
+
+  it("says to update, and stops asking every ten seconds, when the account holds something it can't read", async () => {
+    vi.useFakeTimers();
+    const backend = fakeBackend({ row: row({ [H]: '[{"runId":"from-a-newer-app"}]' }) });
+    localStorage.setItem(H, runs(["mine", 30]));
+    signedIn(backend);
+    await runtime.start();
+    expect(runtime.getSnapshot().status).toBe("outdated");
+    const loads = backend.store.loads;
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(backend.store.loads).toBe(loads);
+    expect(backend.store.row?.doc.keys[H]).toBe('[{"runId":"from-a-newer-app"}]');
   });
 
   it("waits on exam screens and syncs on leaving", async () => {

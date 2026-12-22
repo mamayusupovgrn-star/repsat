@@ -82,6 +82,8 @@ For each key the device knows three things: its current value, the server's valu
 
 **Sync never removes a whole key.** A value that is absent, or that fails its check, counts as "no data on that side", and the other side's value is kept. This holds in all three cases. Without it, a history that the app wiped after failing its own shape check would look like a deliberate deletion and spread to every device.
 
+*Changed after the code review:* a value on the server that this version of the app can't read is no longer treated as "no data" and replaced. It is left on the server exactly as it is, that key is skipped on this device, and the status says "Update Repset to keep syncing". Otherwise a browser still running an older copy of the app could overwrite what a newer copy saved. Clear History and Restore still replace it.
+
 **Checks.** Each synced key has a validator with the same shape checks its loader uses (for `history`, the checks in `loadRunHistory`; `test-date` is plain text `YYYY-MM-DD`, not JSON). A server value is checked before it is used or written into the browser, so sync can never write something a loader would then wipe.
 
 **The two deliberate replacements** are forced, not merged, when signed in:
