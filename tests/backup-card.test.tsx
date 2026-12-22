@@ -67,6 +67,19 @@ describe("BackupCard", () => {
     expect(screen.getByRole("link", { name: "Account" })).toHaveAttribute("href", "/account");
   });
 
+  it("a restore while a sign-in question is waiting only promises to replace this browser's progress", async () => {
+    setSync({ ...SIGNED_IN, question: "replace" });
+    render(
+      <MemoryRouter>
+        <BackupCard />
+      </MemoryRouter>,
+    );
+    upload(JSON.stringify({ app: "repset", version: 1, exportedAt: "2026-12-01T09:00:00Z", data: { [MISTAKES_STORAGE_KEY]: '{"a":1}' } }));
+    const dialog = await screen.findByRole("dialog", { name: "Replace your progress with this backup?" });
+    expect(dialog).toHaveTextContent("Everything saved in this browser will be replaced by the backup");
+    expect(dialog).not.toHaveTextContent("every device");
+  });
+
   it("a restore while signed in replaces the account's copy too", async () => {
     const reload = vi.fn();
     vi.stubGlobal("location", { ...window.location, reload });

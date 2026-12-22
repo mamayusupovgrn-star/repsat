@@ -9,6 +9,7 @@ import {
 } from "../storage/storage-service";
 import { ModuleSummaryScreen } from "../components/summary/ModuleSummaryScreen";
 import { usePageMeta } from "../components/app/usePageMeta";
+import { savedToAccount } from "../sync/status";
 import { useSync } from "../sync/useSync";
 
 function formatCompletionDateTime(epochMs: number): string {
@@ -23,7 +24,7 @@ function formatCompletionDateTime(epochMs: number): string {
 
 export function SavedRunReviewPage() {
   usePageMeta("Test review");
-  const { signedIn } = useSync();
+  const signedIn = savedToAccount(useSync());
   const { runId } = useParams();
   const navigate = useNavigate();
   const record = runId ? getCompletedRunById(runId) : null;

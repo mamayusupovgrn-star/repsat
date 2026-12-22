@@ -2,6 +2,9 @@ import type { SyncSnapshot } from "./runtime";
 
 const ago = (count: number, unit: string) => `Synced ${count} ${unit}${count === 1 ? "" : "s"} ago`;
 
+/** True once this browser's progress is the account's. False while a sign-in question still waits for an answer. */
+export const savedToAccount = (sync: Pick<SyncSnapshot, "signedIn" | "question">): boolean => sync.signedIn && sync.question === null;
+
 /** One plain line saying where the student's progress stands */
 export function syncStatusLine(sync: Pick<SyncSnapshot, "status" | "lastSyncedAt" | "question">, now = Date.now()): string {
   if (sync.question) return "Waiting for your answer on the Account page";

@@ -13,13 +13,14 @@ import { type CompletedRunRecord, RUN_HISTORY_STORAGE_KEY } from "../storage/sto
 import { clearRunHistory, loadRunHistory } from "../storage/storage-service";
 import { usePageMeta } from "../components/app/usePageMeta";
 import { forceKeys } from "../sync/runtime";
+import { savedToAccount } from "../sync/status";
 import { useSync } from "../sync/useSync";
 
 export function ProgressPage() {
   usePageMeta("Progress");
   const [runs, setRuns] = useState<CompletedRunRecord[]>(() => loadRunHistory().runs);
   const [clearDialogOpen, setClearDialogOpen] = useState(false);
-  const { signedIn } = useSync();
+  const signedIn = savedToAccount(useSync());
   const [today] = useState(() => toIsoDay(new Date()));
   const [log] = useState(loadActivity);
 

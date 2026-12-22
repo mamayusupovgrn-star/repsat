@@ -79,6 +79,17 @@ describe("Progress page", () => {
     expect(localStorage.getItem(RUN_HISTORY_STORAGE_KEY)).toBeNull();
   });
 
+  it("while a sign-in question is waiting, says this browser's progress is not in the account yet", () => {
+    saveCompletedRun(validRun("r1", Date.now()));
+    setSync({ ...SIGNED_IN, question: "is-it-yours" });
+    renderProgress();
+    expect(screen.getByText("Built from the tests saved in this browser.")).toBeInTheDocument();
+    expect(screen.getByText("Saved only in this browser on this device.")).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Clear History" }));
+    expect(screen.getByRole("dialog")).toHaveTextContent("from this browser.");
+    expect(screen.getByRole("dialog")).not.toHaveTextContent("every device");
+  });
+
   it("Clear History while signed in clears the account's copy too", () => {
     saveCompletedRun(validRun("r1", Date.now()));
     setSync(SIGNED_IN);

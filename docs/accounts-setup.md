@@ -62,7 +62,7 @@ Supabase's built-in email sender only allows a few emails an hour, so the email 
 
 ## Things to know
 
-- **The free project pauses** after about a week with no activity. Signed-in students then can't sync (they see "Couldn't sync", or may be shown as signed out) and keep practising from their own browser; nothing is lost, and it syncs once the project is back and they are signed in. Un-pause it from the Supabase dashboard. If the site gets regular use, this never happens.
+- **The free project pauses** after about a week with no activity. Signed-in students then see "Couldn't sync" or "Offline" and keep practising from their own browser; they stay signed in, nothing is lost, and it syncs once the project is back. Un-pause it from the Supabase dashboard. If the site gets regular use, this never happens.
 - **To see the app without accounts on this computer,** rename `.env.local` and restart the dev server.
 - **To remove a student's account by hand,** Supabase → Authentication → Users → delete. Their saved progress goes with it.
 - **What is stored** is listed on the site's Privacy page. If you change what sync saves, update that page too.

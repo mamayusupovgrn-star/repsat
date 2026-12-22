@@ -3,6 +3,7 @@ import { Link } from "react-router";
 import type { CompletedRunRecord } from "../../storage/storage-schema";
 import { formatDurationReadable } from "../summary/ModuleSummaryScreen";
 import { buildDomainStats } from "../../progress/stats";
+import { savedToAccount } from "../../sync/status";
 import { useSync } from "../../sync/useSync";
 
 export interface RecentRunsListProps {
@@ -89,7 +90,7 @@ function formatSavedDate(epochMs: number): string {
 }
 
 export function RecentRunsList({ runs, onRequestClear }: RecentRunsListProps) {
-  const { signedIn } = useSync();
+  const signedIn = savedToAccount(useSync());
   if (runs.length === 0) {
     return (
       <section aria-labelledby="recent-runs-heading" className="rs-recent">

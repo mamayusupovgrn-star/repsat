@@ -1,6 +1,6 @@
 // The only file that imports the Supabase library. Reach it through import("./client") so the
 // library is downloaded only by students who sign in.
-import { createClient, isAuthRetryableFetchError } from "@supabase/supabase-js";
+import { createClient, isAuthRetryableFetchError, isAuthSessionMissingError } from "@supabase/supabase-js";
 import { SUPABASE_KEY, SUPABASE_URL } from "./config";
 import { type RemoteStore, toRemoteDoc } from "./engine";
 
@@ -33,7 +33,10 @@ export function createBackend(): Backend {
       // Then the server: the account may have been deleted from another device
       const { data, error } = await client.auth.getUser();
       if (data.user) return { id: data.user.id, email: data.user.email ?? "" };
-      if (error && isAuthRetryableFetchError(error)) return local;
+      // Only the server saying "not you" signs this browser out. A busy, broken or paused server says nothing
+      // about the student, who stays signed in on the saved session.
+      const refused = !error || isAuthSessionMissingError(error) || error.status === 401 || error.status === 403;
+      if (!refused) return local;
       await client.auth.signOut({ scope: "local" });
       return null;
     },

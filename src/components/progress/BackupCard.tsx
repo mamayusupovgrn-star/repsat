@@ -4,7 +4,7 @@ import { ConfirmDialog } from "../exam/ConfirmDialog";
 import { type Backup, downloadBackup, readBackup, restoreBackup } from "../../storage/backup";
 import { SYNC_KEYS } from "../../sync/keys";
 import { forceKeys } from "../../sync/runtime";
-import { syncStatusLine } from "../../sync/status";
+import { savedToAccount, syncStatusLine } from "../../sync/status";
 import { useSync } from "../../sync/useSync";
 
 export function BackupCard() {
@@ -77,7 +77,7 @@ export function BackupCard() {
       <ConfirmDialog
         isOpen={pending !== null}
         title="Replace your progress with this backup?"
-        body={`Everything ${sync.signedIn ? "in your account, on every device," : "saved in this browser"} will be replaced by the backup${
+        body={`Everything ${savedToAccount(sync) ? "in your account, on every device," : "saved in this browser"} will be replaced by the backup${
           savedOn && !Number.isNaN(savedOn.getTime())
             ? ` from ${savedOn.toLocaleDateString(undefined, { month: "long", day: "numeric", year: "numeric" })}`
             : ""

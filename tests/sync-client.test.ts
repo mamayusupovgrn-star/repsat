@@ -1,0 +1,62 @@
+import { beforeEach, describe, expect, it, vi } from "vitest";
+import { AuthApiError, AuthRetryableFetchError, AuthSessionMissingError, AuthUnknownError } from "@supabase/supabase-js";
+import { createBackend } from "../src/sync/client";
+
+/** A stand-in for the Supabase client's sign-in half */
+const auth = vi.hoisted(() => ({
+  session: null as { user: { id: string; email: string } } | null,
+  server: { data: { user: null as { id: string; email: string } | null }, error: null as unknown },
+  signOut: vi.fn(async () => ({ error: null })),
+}));
+
+vi.mock("@supabase/supabase-js", async (importOriginal) => ({
+  ...(await importOriginal<typeof import("@supabase/supabase-js")>()),
+  createClient: () => ({
+    auth: {
+      getSession: async () => ({ data: { session: auth.session }, error: null }),
+      getUser: async () => auth.server,
+      signOut: auth.signOut,
+    },
+  }),
+}));
+
+const SAVED = { id: "u1", email: "a@b.co" };
+
+beforeEach(() => {
+  auth.session = { user: SAVED };
+  auth.server = { data: { user: null }, error: null };
+  auth.signOut.mockClear();
+});
+
+describe("who is signed in", () => {
+  it("is nobody without a saved session", async () => {
+    auth.session = null;
+    expect(await createBackend().getUser()).toBeNull();
+  });
+
+  it("is the student the server confirms", async () => {
+    auth.server = { data: { user: { id: "u1", email: "new@b.co" } }, error: null };
+    expect(await createBackend().getUser()).toEqual({ id: "u1", email: "new@b.co" });
+  });
+
+  it.each([
+    ["the account was deleted", new AuthApiError("User from sub claim in JWT does not exist", 403, "user_not_found")],
+    ["the sign-in is no longer accepted", new AuthApiError("Invalid JWT", 401, "bad_jwt")],
+    ["the session was ended elsewhere", new AuthSessionMissingError()],
+  ])("signs this browser out when %s", async (_why, error) => {
+    auth.server = { data: { user: null }, error };
+    expect(await createBackend().getUser()).toBeNull();
+    expect(auth.signOut).toHaveBeenCalledWith({ scope: "local" });
+  });
+
+  it.each([
+    ["the server can't be reached", new AuthRetryableFetchError("Failed to fetch", 0)],
+    ["the server is asking everyone to slow down", new AuthApiError("Request rate limit reached", 429, "over_request_rate_limit")],
+    ["the server has a fault of its own", new AuthApiError("Internal error", 500, "unexpected_failure")],
+    ["the server answers with something unreadable (a paused project)", new AuthUnknownError("Unexpected token <", null)],
+  ])("keeps the student signed in when %s", async (_why, error) => {
+    auth.server = { data: { user: null }, error };
+    expect(await createBackend().getUser()).toEqual(SAVED);
+    expect(auth.signOut).not.toHaveBeenCalled();
+  });
+});
