@@ -17,4 +17,4 @@ export const COMPLEMENT_STATEMENT =
  * The live address, with no trailing slash, e.g. "https://repset.app". Leave empty until the site has one:
  * the build then skips what needs a full address (sitemap.xml and the link-preview image).
  */
-export const SITE_URL = "" as const;
+export const SITE_URL = "https://getrepset.netlify.app" as const;

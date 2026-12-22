@@ -16,7 +16,7 @@ Menu names in the Google and Supabase dashboards change now and then. If a name 
 2. Go to **APIs & Services → OAuth consent screen**. Choose **External**. App name: `Repset`. Add your support email. Scopes: `email`, `profile`, `openid` (the defaults).
 3. On the same screen, **publish the app** (move it from "Testing" to "In production"). While it is in Testing, only the test users you list can sign in.
 4. Go to **APIs & Services → Credentials → Create credentials → OAuth client ID**. Type: **Web application**.
-   - Authorised JavaScript origins: your site address (for example `https://your-site.netlify.app`) and `http://localhost:5173`.
+   - Authorised JavaScript origins: `https://getrepset.netlify.app` and `http://localhost:5173`.
    - Authorised redirect URI: `https://qkbopfbheomwyezhrqld.supabase.co/auth/v1/callback`
 5. Copy the **Client ID** and **Client secret**.
 
@@ -26,9 +26,9 @@ Menu names in the Google and Supabase dashboards change now and then. If a name 
 2. **Authentication → Sign In / Providers → Google**: switch it on, paste the Client ID and Client secret, save.
    The secret goes here and nowhere else. Never put it in the repo, in Netlify, or in a chat.
 3. **Authentication → URL Configuration**:
-   - Site URL: your live site address.
+   - Site URL: `https://getrepset.netlify.app`
    - Redirect URLs, one per line:
-     - `https://<your site>/account`
+     - `https://getrepset.netlify.app/account`
      - `http://localhost:5173/account`
      - `http://localhost:4173/account`
 
