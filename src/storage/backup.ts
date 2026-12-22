@@ -62,6 +62,11 @@ export function readBackup(text: string): { ok: true; backup: Backup } | { ok: f
       if (value !== "light" && value !== "dark") return fail("This backup is damaged.");
       continue;
     }
+    // Saved as plain text, not JSON
+    if (key === TEST_DATE_STORAGE_KEY) {
+      if (!/^\d{4}-\d{2}-\d{2}$/.test(value)) return fail("This backup is damaged.");
+      continue;
+    }
     try {
       JSON.parse(value);
     } catch {

@@ -5,6 +5,7 @@ import {
   ACTIVITY_STORAGE_KEY,
   MISTAKES_STORAGE_KEY,
   RUN_HISTORY_STORAGE_KEY,
+  TEST_DATE_STORAGE_KEY,
   THEME_STORAGE_KEY,
 } from "../src/storage/storage-schema";
 
@@ -30,6 +31,19 @@ describe("progress backup", () => {
     expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe("dark");
     // A restore replaces progress: keys the backup lacks are cleared
     expect(localStorage.getItem(RUN_HISTORY_STORAGE_KEY)).toBeNull();
+  });
+
+  it("restores a backup that holds a test date", () => {
+    // The date is saved as plain text (2027-03-13), not JSON
+    localStorage.setItem(TEST_DATE_STORAGE_KEY, "2027-03-13");
+    const parsed = readBackup(createBackup());
+    if (!parsed.ok) throw new Error(parsed.error);
+    localStorage.clear();
+    restoreBackup(parsed.backup);
+    expect(localStorage.getItem(TEST_DATE_STORAGE_KEY)).toBe("2027-03-13");
+
+    const bad = JSON.stringify({ app: "repset", version: 1, exportedAt: "x", data: { [TEST_DATE_STORAGE_KEY]: "soon" } });
+    expect(readBackup(bad).ok).toBe(false);
   });
 
   it("backs up every storage key the app defines", () => {
