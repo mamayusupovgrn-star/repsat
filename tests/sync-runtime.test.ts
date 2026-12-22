@@ -1,0 +1,298 @@
+import { afterEach, describe, expect, it, vi } from "vitest";
+import {
+  ACTIVE_RUN_STORAGE_KEY,
+  RUN_HISTORY_STORAGE_KEY,
+  TEST_DATE_STORAGE_KEY,
+} from "../src/storage/storage-schema";
+import * as runtime from "../src/sync/runtime";
+import { loadSyncState, saveSyncState, SYNC_STATE_KEY, type SyncState } from "../src/sync/state";
+import { fakeBackend, runs } from "./sync-helpers";
+
+vi.mock("../src/sync/config", () => ({ SYNC_CONFIGURED: true, EMAIL_SIGN_IN: true, SUPABASE_URL: "u", SUPABASE_KEY: "k" }));
+
+const H = RUN_HISTORY_STORAGE_KEY;
+const T = TEST_DATE_STORAGE_KEY;
+const U1 = { id: "u1", email: "a@b.co" };
+const U2 = { id: "u2", email: "c@d.co" };
+const blank: SyncState = { userId: null, signedIn: false, base: {}, version: null, forced: [], lastSyncedAt: null };
+const state = (overrides: Partial<SyncState>) => ({ ...blank, ...overrides });
+const row = (keys: Record<string, string>, version = 1) => ({ doc: { format: 1, keys }, version });
+const ids = (stored: string | null | undefined) => JSON.parse(stored!).map((run: { runId: string }) => run.runId);
+
+/** A fresh runtime wired to the given sign-in service; counts how often that service is loaded */
+function boot(backend: ReturnType<typeof fakeBackend>) {
+  const loaded = { count: 0 };
+  runtime.__setBackendForTests(() => {
+    loaded.count += 1;
+    return backend;
+  });
+  return loaded;
+}
+
+/** A browser already signed in as u1 and in step with the account */
+function signedIn(backend: ReturnType<typeof fakeBackend>) {
+  saveSyncState(state({ userId: "u1", signedIn: true }));
+  backend.user = U1;
+  return boot(backend);
+}
+
+afterEach(() => {
+  runtime.__setBackendForTests(null);
+  vi.useRealTimers();
+  vi.restoreAllMocks();
+});
+
+describe("sync runtime", () => {
+  it("is off, and loads nothing, when the build has no Supabase settings", async () => {
+    vi.resetModules();
+    vi.doMock("../src/sync/config", () => ({ SYNC_CONFIGURED: false, EMAIL_SIGN_IN: false, SUPABASE_URL: "", SUPABASE_KEY: "" }));
+    const off = await import("../src/sync/runtime");
+    let loaded = 0;
+    off.__setBackendForTests(() => {
+      loaded += 1;
+      return fakeBackend();
+    });
+    await off.start({ force: true });
+    expect(off.getSnapshot()).toMatchObject({ configured: false, signedIn: false, status: "off" });
+    expect(loaded).toBe(0);
+    vi.doUnmock("../src/sync/config");
+  });
+
+  it("does not load the sign-in code for a browser that never signed in", async () => {
+    const loaded = boot(fakeBackend({ user: U1 }));
+    await runtime.start();
+    expect(loaded.count).toBe(0);
+    expect(runtime.getSnapshot()).toMatchObject({ configured: true, signedIn: false, status: "off" });
+  });
+
+  it("decides which question to ask", () => {
+    expect(runtime.decideQuestion(state({ userId: "u1" }), "u1", true, true)).toBeNull();
+    expect(runtime.decideQuestion(state({ userId: "u1" }), "u2", false, false)).toBe("replace");
+    expect(runtime.decideQuestion(state({ userId: null }), "u2", true, true)).toBe("is-it-yours");
+    expect(runtime.decideQuestion(state({ userId: null }), "u2", true, false)).toBeNull();
+    expect(runtime.decideQuestion(state({ userId: null }), "u2", false, true)).toBeNull();
+  });
+
+  it("uploads signed-out practice to a new account without asking", async () => {
+    localStorage.setItem(T, "2027-03-13");
+    const backend = fakeBackend({ user: U1 });
+    boot(backend);
+    await runtime.start({ force: true });
+    expect(runtime.getSnapshot()).toMatchObject({ signedIn: true, email: "a@b.co", question: null, status: "idle" });
+    expect(backend.store.row!.doc.keys).toEqual({ [T]: "2027-03-13" });
+    expect(loadSyncState()).toMatchObject({ userId: "u1", signedIn: true });
+  });
+
+  it("asks before mixing existing practice into an account that has progress, and merges on yes", async () => {
+    localStorage.setItem(T, "2027-03-13");
+    const backend = fakeBackend({ user: U1, row: row({ [H]: runs(["theirs", 20]) }) });
+    boot(backend);
+    await runtime.start({ force: true });
+    expect(runtime.getSnapshot().question).toBe("is-it-yours");
+    expect(backend.store.saves).toBe(0);
+    expect(localStorage.getItem(H)).toBeNull();
+
+    await runtime.answerQuestion("merge");
+    expect(runtime.getSnapshot().question).toBeNull();
+    expect(backend.store.row!.doc.keys[T]).toBe("2027-03-13");
+    expect(ids(localStorage.getItem(H))).toEqual(["theirs"]);
+    expect(localStorage.getItem(T)).toBe("2027-03-13");
+  });
+
+  it("replaces this browser's progress on 'It's not mine'", async () => {
+    localStorage.setItem(H, runs(["mine", 30]));
+    localStorage.setItem(ACTIVE_RUN_STORAGE_KEY, "{}");
+    const backend = fakeBackend({ user: U1, row: row({ [H]: runs(["theirs", 20]) }) });
+    boot(backend);
+    await runtime.start({ force: true });
+    await runtime.answerQuestion("replace");
+    expect(ids(localStorage.getItem(H))).toEqual(["theirs"]);
+    expect(localStorage.getItem(ACTIVE_RUN_STORAGE_KEY)).toBeNull();
+    expect(backend.store.saves).toBe(0);
+  });
+
+  it("never merges two accounts", async () => {
+    saveSyncState(state({ userId: "u1" }));
+    localStorage.setItem(H, runs(["mine", 30]));
+    const backend = fakeBackend({ user: U2, row: row({ [H]: runs(["theirs", 20]) }) });
+    boot(backend);
+    await runtime.start({ force: true });
+    expect(runtime.getSnapshot().question).toBe("replace");
+    expect(backend.store.loads).toBe(0);
+
+    await runtime.answerQuestion("cancel");
+    expect(backend.calls).toContain("signOut");
+    expect(runtime.getSnapshot()).toMatchObject({ signedIn: false, question: null });
+    expect(ids(localStorage.getItem(H))).toEqual(["mine"]);
+    expect(backend.store.saves).toBe(0);
+  });
+
+  it("goes quietly back to signed-out when the session is gone", async () => {
+    saveSyncState(state({ userId: "u1", signedIn: true }));
+    localStorage.setItem(T, "2027-03-13");
+    boot(fakeBackend({ user: null }));
+    await runtime.start();
+    expect(runtime.getSnapshot()).toMatchObject({ signedIn: false, status: "off" });
+    expect(loadSyncState().signedIn).toBe(false);
+    expect(localStorage.getItem(T)).toBe("2027-03-13");
+  });
+
+  it("signs out quietly when the account was deleted on another device", async () => {
+    const backend = fakeBackend();
+    signedIn(backend);
+    backend.store.load = async () => {
+      backend.user = null; // the server no longer knows this user
+      throw new Error("violates foreign key constraint");
+    };
+    await runtime.start();
+    expect(runtime.getSnapshot()).toMatchObject({ signedIn: false, status: "off" });
+  });
+
+  it("says offline for a network failure and error for anything else", async () => {
+    const backend = fakeBackend();
+    signedIn(backend);
+    backend.store.load = () => Promise.reject(new TypeError("Failed to fetch"));
+    await runtime.start();
+    expect(runtime.getSnapshot()).toMatchObject({ signedIn: true, status: "offline" });
+
+    backend.store.load = () => Promise.reject(new Error("permission denied"));
+    await runtime.syncNow();
+    expect(runtime.getSnapshot()).toMatchObject({ signedIn: true, status: "error" });
+  });
+
+  it("stays signed in while the sign-in service can't be reached", async () => {
+    const backend = fakeBackend();
+    signedIn(backend);
+    backend.getUser = () => Promise.reject(new TypeError("Failed to fetch"));
+    await runtime.start();
+    expect(runtime.getSnapshot()).toMatchObject({ signedIn: true, status: "offline" });
+    expect(loadSyncState().signedIn).toBe(true);
+  });
+
+  it("waits on exam screens and syncs on leaving", async () => {
+    const backend = fakeBackend({ row: row({ [T]: "2027-03-13" }) });
+    signedIn(backend);
+    runtime.setPath("/run/rw");
+    await runtime.start();
+    await runtime.syncNow();
+    expect(backend.store.loads).toBe(0);
+    expect(localStorage.getItem(T)).toBeNull();
+
+    runtime.setPath("/progress");
+    await vi.waitFor(() => expect(localStorage.getItem(T)).toBe("2027-03-13"));
+  });
+
+  it("bumps progressVersion only when a sync changed local progress", async () => {
+    const backend = fakeBackend({ row: row({ [T]: "2027-03-13" }) });
+    signedIn(backend);
+    const before = runtime.getSnapshot().progressVersion;
+    await runtime.start();
+    expect(runtime.getSnapshot().progressVersion).toBe(before + 1);
+    await runtime.syncNow();
+    expect(runtime.getSnapshot().progressVersion).toBe(before + 1);
+    expect(runtime.getSnapshot().lastSyncedAt).not.toBeNull();
+  });
+
+  it("uploads a local change about ten seconds later", async () => {
+    vi.useFakeTimers();
+    const backend = fakeBackend();
+    signedIn(backend);
+    await runtime.start();
+    localStorage.setItem(T, "2027-03-13");
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(backend.store.row!.doc.keys[T]).toBe("2027-03-13");
+  });
+
+  it("syncs when the tab comes back and when the connection returns", async () => {
+    const backend = fakeBackend();
+    signedIn(backend);
+    await runtime.start();
+    const loads = backend.store.loads;
+    window.dispatchEvent(new Event("online"));
+    await vi.waitFor(() => expect(backend.store.loads).toBe(loads + 1));
+    document.dispatchEvent(new Event("visibilitychange"));
+    await vi.waitFor(() => expect(backend.store.loads).toBe(loads + 2));
+  });
+
+  it("signs in with an emailed code", async () => {
+    const backend = fakeBackend();
+    boot(backend);
+    await runtime.sendEmailCode("a@b.co");
+    expect(backend.calls).toEqual(["send:a@b.co"]);
+    await runtime.verifyEmailCode("a@b.co", "123456");
+    expect(backend.calls).toContain("verify:a@b.co:123456");
+    expect(runtime.getSnapshot()).toMatchObject({ signedIn: true, email: "a@b.co" });
+  });
+
+  it("sends Google back to the account page", async () => {
+    const backend = fakeBackend();
+    boot(backend);
+    await runtime.signInWithGoogle();
+    expect(backend.calls).toEqual([`google:${window.location.origin}/account`]);
+  });
+
+  it("signing out can keep this browser's progress", async () => {
+    const backend = fakeBackend();
+    signedIn(backend);
+    localStorage.setItem(H, runs(["mine", 30]));
+    await runtime.start();
+    localStorage.setItem(T, "2027-03-13"); // not synced yet
+    await runtime.signOut(true);
+    expect(backend.store.row!.doc.keys[T]).toBe("2027-03-13"); // went up first
+    expect(backend.calls).toContain("signOut");
+    expect(ids(localStorage.getItem(H))).toEqual(["mine"]);
+    expect(loadSyncState()).toMatchObject({ userId: "u1", signedIn: false });
+    expect(runtime.getSnapshot()).toMatchObject({ signedIn: false, status: "off" });
+  });
+
+  it("signing out can remove this browser's progress", async () => {
+    const backend = fakeBackend();
+    signedIn(backend);
+    localStorage.setItem(H, runs(["mine", 30]));
+    await runtime.start();
+    localStorage.setItem(T, "2027-03-13");
+    const before = runtime.getSnapshot().progressVersion;
+    await runtime.signOut(false);
+    expect(backend.store.row!.doc.keys[T]).toBe("2027-03-13");
+    expect(localStorage.getItem(H)).toBeNull();
+    expect(localStorage.getItem(SYNC_STATE_KEY)).toBeNull();
+    expect(runtime.getSnapshot().progressVersion).toBe(before + 1);
+  });
+
+  it("deleting the account keeps local progress and forgets the account", async () => {
+    const backend = fakeBackend();
+    signedIn(backend);
+    localStorage.setItem(H, runs(["mine", 30]));
+    await runtime.start();
+    await runtime.deleteAccount();
+    expect(backend.calls).toContain("deleteAccount");
+    expect(loadSyncState()).toMatchObject({ userId: null, signedIn: false, base: {} });
+    expect(ids(localStorage.getItem(H))).toEqual(["mine"]);
+    expect(runtime.getSnapshot()).toMatchObject({ signedIn: false, email: null });
+  });
+
+  it("forceKeys is a no-op when signed out", () => {
+    boot(fakeBackend());
+    runtime.forceKeys([H]);
+    expect(loadSyncState().forced).toEqual([]);
+  });
+
+  it("forceKeys sends a cleared history to the account", async () => {
+    const backend = fakeBackend({ row: row({ [H]: runs(["r1", 10]) }) });
+    signedIn(backend);
+    await runtime.start();
+    localStorage.removeItem(H);
+    runtime.forceKeys([H]);
+    await vi.waitFor(() => expect(backend.store.row!.doc.keys[H]).toBe("[]"));
+  });
+
+  it("tells subscribers when something changes", async () => {
+    const backend = fakeBackend({ user: U1 });
+    boot(backend);
+    const listener = vi.fn();
+    const unsubscribe = runtime.subscribe(listener);
+    await runtime.start({ force: true });
+    expect(listener).toHaveBeenCalled();
+    unsubscribe();
+  });
+});

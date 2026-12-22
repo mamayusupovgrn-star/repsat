@@ -63,3 +63,42 @@ export function fakeRemote(initial: Row | null = null) {
   };
   return remote satisfies RemoteStore;
 }
+
+import type { Backend } from "../src/sync/client";
+
+/** A sign-in service and account row that live in memory */
+export function fakeBackend(options: { user?: { id: string; email: string } | null; row?: Row | null } = {}) {
+  const store = fakeRemote(options.row ?? null);
+  const backend = {
+    user: options.user ?? null,
+    /** Who a correct email code signs in */
+    nextUser: { id: "u1", email: "a@b.co" } as { id: string; email: string } | null,
+    store,
+    calls: [] as string[],
+    async getUser() {
+      return backend.user;
+    },
+    async signInWithGoogle(redirectTo: string) {
+      backend.calls.push(`google:${redirectTo}`);
+    },
+    async sendEmailCode(email: string) {
+      backend.calls.push(`send:${email}`);
+    },
+    async verifyEmailCode(email: string, code: string) {
+      backend.calls.push(`verify:${email}:${code}`);
+      backend.user = backend.nextUser;
+    },
+    async signOut() {
+      backend.calls.push("signOut");
+      backend.user = null;
+    },
+    async deleteAccount() {
+      backend.calls.push("deleteAccount");
+      store.row = null;
+    },
+    remote() {
+      return store;
+    },
+  };
+  return backend satisfies Backend;
+}

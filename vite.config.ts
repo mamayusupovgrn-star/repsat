@@ -141,5 +141,7 @@ export default defineConfig({
     environment: "jsdom",
     globals: true,
     setupFiles: ["./tests/setup.ts"],
+    // Tests run as a build with no accounts, whatever .env.local holds
+    env: { VITE_SUPABASE_URL: "", VITE_SUPABASE_ANON_KEY: "", VITE_AUTH_EMAIL: "" },
   },
 });
