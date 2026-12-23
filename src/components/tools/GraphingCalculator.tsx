@@ -1,6 +1,7 @@
 import { lazy, Suspense, useEffect, useRef, useState } from "react";
 import { Maximize2, Minimize2 } from "lucide-react";
 import { DESMOS_KEY } from "../../config/desmos";
+import { LoadingMark } from "../app/LoadingMark";
 import { FloatingPanel } from "./FloatingPanel";
 import { loadDesmos, type DesmosApi } from "./load-desmos";
 import type { ScientificCalculatorProps } from "./ScientificCalculator";
@@ -95,9 +96,12 @@ export function GraphingCalculator({ graph, ...builtIn }: GraphingCalculatorProp
       {api ? (
         <DesmosSurface api={api} graph={graph} large={large} />
       ) : (
-        <p role="status" className="p-6 text-center text-[14px] text-[var(--ink-soft)]">
+        <div role="status" className="flex h-[240px] flex-col items-center justify-center gap-5 text-[14px] text-[var(--ink-soft)]">
+          <span className="text-[var(--ink)]">
+            <LoadingMark size={44} />
+          </span>
           Loading the calculator…
-        </p>
+        </div>
       )}
     </FloatingPanel>
   );

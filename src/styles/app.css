@@ -2330,3 +2330,154 @@
     font-size: 14px;
   }
 }
+
+/* ---------- Waiting ---------- */
+.w-open,
+.w-wait {
+  position: fixed;
+  inset: 0;
+  z-index: 100;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  background-color: var(--ground);
+  color: var(--ink);
+}
+
+/* First opening (index.html): the mark, then the name slides out from behind it.
+   The app takes about 0.4 s to start even when it is saved, so it waits 0.5 s: a quick opening shows nothing */
+#root:not(:empty) ~ .w-open {
+  display: none;
+}
+
+.w-open-row {
+  display: flex;
+  align-items: center;
+  animation:
+    wShow 0.3s 0.5s backwards,
+    wRow 3.2s 0.5s var(--move) infinite backwards;
+}
+
+.w-open-word {
+  overflow: hidden;
+  padding-left: 14px;
+}
+
+.w-open-word svg {
+  display: block;
+  animation: wWord 3.2s 0.5s var(--move) infinite backwards;
+}
+
+@keyframes wShow {
+  from {
+    opacity: 0;
+  }
+}
+
+/* 64.5px is half of the name and its gap, so the mark alone sits in the middle */
+@keyframes wRow {
+  0%,
+  10%,
+  100% {
+    transform: translateX(64.5px);
+  }
+
+  36%,
+  78% {
+    transform: none;
+  }
+}
+
+@keyframes wWord {
+  0%,
+  10%,
+  100% {
+    transform: translateX(-115%);
+  }
+
+  36%,
+  78% {
+    transform: none;
+  }
+}
+
+/* Between pages: held back at first, so a quick change shows nothing */
+.w-wait {
+  animation: wCover 0.25s 0.3s backwards;
+}
+
+@keyframes wCover {
+  from {
+    visibility: hidden;
+    opacity: 0;
+  }
+}
+
+.w-pale {
+  opacity: 0.16;
+}
+
+.w-solid {
+  animation: wFade 2.2s infinite;
+}
+
+.w-solid path {
+  stroke-dasharray: 1 1.05;
+  animation: wDraw 2.2s infinite;
+}
+
+/* At rest the green line is past the end, and only the logo is left */
+.w-run path {
+  stroke: var(--lime);
+  stroke-dasharray: 0.24 1.9;
+  stroke-dashoffset: -1.02;
+  animation: wRun 2.2s infinite;
+}
+
+@keyframes wDraw {
+  0% {
+    stroke-dashoffset: 1.02;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+  }
+
+  56%,
+  100% {
+    stroke-dashoffset: 0;
+  }
+}
+
+@keyframes wRun {
+  0% {
+    stroke-dashoffset: 0.24;
+    animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
+  }
+
+  56%,
+  100% {
+    stroke-dashoffset: -1.02;
+  }
+}
+
+@keyframes wFade {
+  0%,
+  86% {
+    opacity: 1;
+  }
+
+  100% {
+    opacity: 0;
+  }
+}
+
+/* Less motion: the finished logo, still, after the same short pause */
+@media (prefers-reduced-motion: reduce) {
+  .w-open-row,
+  .w-wait {
+    animation: wCover 0.01ms 0.5s backwards !important;
+  }
+
+  .w-open-word svg,
+  .w-mark * {
+    animation: none !important;
+  }
+}
