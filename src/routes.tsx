@@ -1,5 +1,6 @@
 import { Outlet, ScrollRestoration, type RouteObject } from "react-router";
 import { HomePage } from "./pages/HomePage";
+import { scrollKey } from "./scroll-key";
 
 /** The app's routes: the browser runs them (main.tsx), and the build draws the homepage with them (prerender.tsx) */
 export const routes: RouteObject[] = [
@@ -8,7 +9,7 @@ export const routes: RouteObject[] = [
     // has just started scrolls itself to the top (ExamRunPage), and that has to come after this
     element: (
       <>
-        <ScrollRestoration />
+        <ScrollRestoration getKey={scrollKey} />
         <Outlet />
       </>
     ),
