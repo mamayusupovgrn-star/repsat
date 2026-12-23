@@ -262,7 +262,9 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
   const [directionsOpen, setDirectionsOpen] = useState(false);
   const [exitDialogOpen, setExitDialogOpen] = useState(false);
   const [navigatorOpen, setNavigatorOpen] = useState(false);
-  const [currentIndex, setCurrentIndex] = useState(boot.currentIndex);
+  const [pickedIndex, setCurrentIndex] = useState(boot.currentIndex);
+  // Capped: when the address changes to a shorter set, the page draws once before the run is reset
+  const currentIndex = Math.min(pickedIndex, totalQuestions - 1);
 
   // A new question, screen or run opens at its top. They are swapped by setting state, which the router's
   // scroll restoration never sees, so the window would keep the place of the screen before. A run picked
