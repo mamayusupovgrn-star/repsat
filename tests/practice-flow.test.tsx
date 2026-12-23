@@ -94,7 +94,7 @@ describe("Practice by topic", () => {
 
   it("sends an unknown topic back to Practice", () => {
     renderAt("/practice/topic/not-a-topic");
-    expect(screen.getByRole("heading", { level: 1, name: "Pick what to practise" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Pick what to practice" })).toBeInTheDocument();
   });
 });
 
@@ -129,7 +129,7 @@ describe("Mistakes", () => {
     expect(loadMistakes()[math.id]).toMatchObject({ box: 1, dueOn: today });
   });
 
-  it("lets you practise early without moving the step", () => {
+  it("lets you practice early without moving the step", () => {
     const today = toIsoDay(new Date());
     const question = getQuestionBank("math").questions[0];
     addMistakes([question.id], today);
@@ -137,7 +137,7 @@ describe("Mistakes", () => {
     const before = loadMistakes()[question.id];
 
     renderAt("/mistakes");
-    expect(screen.getByRole("link", { name: "Practise early" })).toHaveAttribute("href", "/mistakes/review?early=1");
+    expect(screen.getByRole("link", { name: "Practice early" })).toHaveAttribute("href", "/mistakes/review?early=1");
     cleanup();
 
     renderAt("/mistakes/review?early=1");
@@ -147,7 +147,7 @@ describe("Mistakes", () => {
     expect(loadMistakes()[question.id]).toEqual(before);
   });
 
-  it("opens a single mistake to practise it", () => {
+  it("opens a single mistake to practice it", () => {
     const today = toIsoDay(new Date());
     const [first, second] = getQuestionBank("math").questions;
     addMistakes([first.id, second.id], today);
@@ -163,7 +163,7 @@ describe("Mistakes", () => {
     const question = getQuestionBank("math").questions[0];
     addMistakes([question.id], today);
     renderAt("/mistakes");
-    expect(screen.getByRole("link", { name: /Practise this question/ })).toHaveAttribute("href", `/mistakes/review?id=${question.id}`);
+    expect(screen.getByRole("link", { name: /Practice this question/ })).toHaveAttribute("href", `/mistakes/review?id=${question.id}`);
 
     fireEvent.click(screen.getByRole("button", { name: /^Remove/ }));
     expect(loadMistakes()[question.id]).toBeUndefined();

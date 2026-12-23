@@ -19,11 +19,11 @@ describe("Public Pages & Routing", () => {
     vi.restoreAllMocks();
   });
 
-  it("renders /practice with its three ways to practise, the intro run, and footer disclaimer", () => {
+  it("renders /practice with its three ways to practice, the intro run, and footer disclaimer", () => {
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     renderRoute("/practice");
 
-    expect(screen.getByRole("heading", { level: 1, name: "Pick what to practise" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Pick what to practice" })).toBeInTheDocument();
     for (const name of ["Build a test", "Full modules", "By topic"]) {
       expect(screen.getByRole("heading", { level: 2, name })).toBeInTheDocument();
     }

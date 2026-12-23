@@ -23,7 +23,7 @@ export function PracticePage() {
       {resumeBanner}
       <div className="a-page pr">
         <header className="pr-head">
-          <h1 className="a-h1">Pick what to practise</h1>
+          <h1 className="a-h1">Pick what to practice</h1>
           <p className="a-lede">Take a full adaptive practice test, build a test at one difficulty, take a module, or drill a single topic.</p>
         </header>
 

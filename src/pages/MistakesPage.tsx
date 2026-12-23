@@ -71,7 +71,7 @@ export function MistakesPage() {
             {due.length === 0 && next && ` · next review ${dueLabel(next, view.today).replace("Due ", "")}`}
           </p>
           {due.length === 0 && live.length > 0 && (
-            <p className="a-sub">Practising early doesn't change when a question comes back.</p>
+            <p className="a-sub">Practicing early doesn't change when a question comes back.</p>
           )}
         </div>
         <div className="a-due-actions">
@@ -83,7 +83,7 @@ export function MistakesPage() {
             ))
           ) : live.length > 0 ? (
             <Link to="/mistakes/review?early=1" className="a-btn a-btn-ghost">
-              Practise early
+              Practice early
             </Link>
           ) : (
             <span className="a-btn a-btn-primary" aria-disabled="true">
@@ -132,7 +132,7 @@ export function MistakesPage() {
                         </p>
                       ) : (
                         <>
-                          <Link to={`/mistakes/review?id=${encodeURIComponent(id)}`} className="a-mistake-text" aria-label={`Practise this question: ${text}`}>
+                          <Link to={`/mistakes/review?id=${encodeURIComponent(id)}`} className="a-mistake-text" aria-label={`Practice this question: ${text}`}>
                             {text}
                           </Link>
                           <p className="a-mistake-meta">

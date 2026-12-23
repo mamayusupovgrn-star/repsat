@@ -89,7 +89,7 @@ export function TodayPage() {
               nextSet === 1
                 ? `${SECTION_NAMES[view.section]} module`
                 : `${SECTION_NAMES[view.section]} module · Set ${nextSet}`,
-            note: `Practised least this week · ${SECTION_SIZES[view.section]} questions`,
+            note: `Practiced least this week · ${SECTION_SIZES[view.section]} questions`,
             done: false,
             subject: view.section,
             onStart: () => start(moduleRunUrl(view.section, "timed", nextSet)),

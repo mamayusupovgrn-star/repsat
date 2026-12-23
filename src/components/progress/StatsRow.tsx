@@ -32,7 +32,7 @@ export function StatsRow({ stats }: { stats: PracticeStats }) {
         <p className="a-big a-num">{stats.runs}</p>
       </div>
       <div className="a-card a-stat a-rise" style={{ "--i": 1 } as React.CSSProperties}>
-        <p className="a-stat-label">Hours practised</p>
+        <p className="a-stat-label">Hours practiced</p>
         <p className="a-big a-num">{(stats.seconds / 3600).toFixed(1)}</p>
       </div>
       <div className="a-card a-stat a-rise" style={{ "--i": 2 } as React.CSSProperties}>

@@ -114,7 +114,7 @@ describe("what the site says once accounts exist", () => {
   it("the homepage says an account isn't needed, not that none exists", () => {
     const text = textAt("/");
     expect(text).toContain("No account needed");
-    expect(text).not.toContain("No account. Start in seconds.");
+    expect(text).not.toContain("No accountNo ads");
     expect(text).toContain("Sign in only if you want your progress on every device.");
   });
 
@@ -144,7 +144,7 @@ describe("what the site says in a build without accounts", () => {
     expect(textAt("/about")).toContain("no accounts, sign-up walls");
     cleanup();
     const home = textAt("/");
-    expect(home).toContain("No account. Start in seconds.");
+    expect(home).toContain("No accountNo ads");
     expect(home).not.toContain("Sign in only if");
   });
 });

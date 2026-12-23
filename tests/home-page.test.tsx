@@ -45,9 +45,34 @@ describe("Homepage", () => {
     renderHome();
     expect(screen.getByRole("heading", { level: 1, name: "SAT practice that sticks." })).toBeInTheDocument();
     expect(screen.queryByRole("navigation", { name: "Primary" })).toBeNull();
-    const starts = screen.getAllByRole("link", { name: "Start practising free" });
+    const starts = screen.getAllByRole("link", { name: "Start practicing free" });
     expect(starts.length).toBeGreaterThan(0);
     for (const link of starts) expect(link).toHaveAttribute("href", "/app");
+  });
+
+  it("shows pictures of the real test screen, with a phone version of each", () => {
+    renderHome();
+    const files = Object.keys(import.meta.glob("../public/home/*.webp"));
+    const pictures = [
+      screen.getByRole("img", { name: /Reading and Writing question/ }),
+      screen.getByRole("img", { name: /Math question/ }),
+    ];
+    for (const picture of pictures) {
+      // Sizes are reserved up front, so the page doesn't jump when a picture arrives
+      expect(picture).toHaveAttribute("width");
+      expect(picture).toHaveAttribute("height");
+      const phone = picture.closest("picture")!.querySelector("source")!;
+      for (const file of [picture.getAttribute("src"), phone.getAttribute("srcset")]) {
+        expect(files).toContain(`../public${file}`);
+      }
+    }
+  });
+
+  it("keeps every heading plain text, with nothing that can cover or hide a word", () => {
+    renderHome();
+    const headings = within(screen.getByRole("main")).getAllByRole("heading");
+    expect(headings.length).toBeGreaterThan(8);
+    for (const heading of headings) expect(heading.childElementCount, heading.textContent!).toBe(0);
   });
 
   it("uses the real question and skill counts", () => {

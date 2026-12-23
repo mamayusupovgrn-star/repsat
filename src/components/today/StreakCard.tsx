@@ -33,7 +33,7 @@ export function StreakCard({ log, today, current, longest }: { log: ActivityLog;
             data-active={cell.active}
             data-today={cell.isToday}
             data-future={cell.future}
-            title={`${cell.day}${cell.active ? ": practised" : ""}`}
+            title={`${cell.day}${cell.active ? ": practiced" : ""}`}
           >
             <span className="a-week-dot" />
             <span className="a-week-label">{cell.label}</span>

@@ -141,7 +141,7 @@ export function AboutPage() {
             calculator and Grid-In entry.
           </li>
           <li>
-            Practise by skill: pick one of the {CATALOG_TOPICS.length} skills and work through its questions, with
+            Practice by skill: pick one of the {CATALOG_TOPICS.length} skills and work through its questions, with
             the answer and a short explanation after each one.
           </li>
           <li>
