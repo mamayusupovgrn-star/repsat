@@ -69,8 +69,8 @@
   .ui-btn-primary,
   .ui-btn-active,
   .x-chip-on {
-    background-color: var(--ink);
-    color: var(--on-ink);
+    background-color: var(--brand);
+    color: var(--on-brand);
   }
 
   .ui-btn-secondary,
@@ -91,8 +91,8 @@
   }
 
   .x-chip-on {
-    background-color: var(--ink);
-    color: var(--on-ink);
+    background-color: var(--brand);
+    color: var(--on-brand);
   }
 
   .ui-btn-primary:hover:not(:disabled),
@@ -110,7 +110,7 @@
   .ui-btn-secondary:active:not(:disabled),
   .ui-btn-active:active:not(:disabled),
   .x-chip:active:not(:disabled) {
-    transform: scale(0.97);
+    transform: scale(0.965);
   }
 
   .ui-btn-primary:disabled,
@@ -127,12 +127,30 @@
     min-height: 60px;
     border: 2px solid transparent;
     border-radius: 18px;
+    position: relative;
+    overflow: hidden;
     background-color: var(--surface-2);
+    isolation: isolate;
     transition:
       background-color 0.25s,
       border-color 0.25s,
       opacity 0.4s,
       transform 0.4s var(--move);
+  }
+
+  /* Choosing one pours the color in from the point that was pressed (McqOptions) */
+  :is(.ui-option-tile, .ui-option-selected)::before {
+    position: absolute;
+    z-index: -1;
+    inset: 0;
+    background-color: var(--tint);
+    clip-path: circle(0 at var(--x, 50%) var(--y, 50%));
+    content: "";
+    transition: clip-path 0.6s var(--move);
+  }
+
+  .ui-option-selected::before {
+    clip-path: circle(150% at var(--x, 50%) var(--y, 50%));
   }
 
   .ui-option-tile:hover:not(:disabled) {
@@ -144,7 +162,7 @@
   }
 
   .ui-option-selected {
-    border-color: var(--ink);
+    border-color: var(--brand);
   }
 
   .ui-option-crossed {
@@ -162,7 +180,7 @@
 
   .ui-input-well:focus,
   .ui-input-well:focus-within {
-    border-color: var(--ink);
+    border-color: var(--brand);
   }
 
   .ui-input-well-error,

@@ -1,3 +1,4 @@
+import { CountUp } from "../app/CountUp";
 import { accuracyTone, type DifficultyStats } from "../../progress/stats";
 
 const LEVELS = [
@@ -23,7 +24,7 @@ export function DifficultySplit({ stats }: { stats: DifficultyStats }) {
               <span className="a-bar" data-tone={accuracy === null ? undefined : accuracyTone(accuracy)}>
                 <span style={{ "--pct": `${accuracy ?? 0}%`, "--i": i } as React.CSSProperties} />
               </span>
-              <span className="a-topic-pct a-num">{accuracy === null ? "—" : `${accuracy}%`}</span>
+              <span className="a-topic-pct a-num">{accuracy === null ? "—" : <CountUp value={accuracy} suffix="%" />}</span>
               <span className="a-topic-meta a-num">{attempted === 0 ? "Not tried yet" : `${correct} of ${attempted} right`}</span>
             </li>
           );

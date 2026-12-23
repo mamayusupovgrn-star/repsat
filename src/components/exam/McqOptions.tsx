@@ -1,4 +1,4 @@
-import { RotateCcw, Strikethrough } from "lucide-react";
+import { Check, RotateCcw, Strikethrough } from "lucide-react";
 import type { McqQuestion } from "../../data/schemas/question-schema";
 import { MathText } from "./MathText";
 
@@ -61,7 +61,7 @@ export function McqOptions({
             "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--ground)] text-[14px] font-bold text-[var(--ink-soft)]";
         } else if (isSelected) {
           badgeClassName =
-            "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--accent-strong)] bg-[var(--accent)] text-[14px] font-bold text-[var(--on-ink)]";
+            "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--accent-strong)] bg-[var(--accent)] text-[14px] font-bold text-[var(--on-brand)]";
         } else {
           badgeClassName =
             "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--surface)] text-[14px] font-bold text-[var(--ink)]";
@@ -79,8 +79,14 @@ export function McqOptions({
               aria-checked={isSelected}
               aria-disabled={disabled || isCrossedOut ? "true" : undefined}
               disabled={disabled}
-              onClick={() => {
+              onClick={(event) => {
                 if (!disabled && !isCrossedOut) {
+                  // The color spreads from where it was pressed; a key press has no place, so from the middle
+                  const button = event.currentTarget;
+                  const box = button.getBoundingClientRect();
+                  const pressed = event.detail > 0;
+                  button.style.setProperty("--x", pressed ? `${event.clientX - box.left}px` : "50%");
+                  button.style.setProperty("--y", pressed ? `${event.clientY - box.top}px` : "50%");
                   onSelect(choice.id);
                 }
               }}
@@ -104,7 +110,12 @@ export function McqOptions({
                 <span className="sr-only"> (crossed out)</span>
               )}
 
-              {revealed === "correct" && <span className="a-choice-tag">Correct answer</span>}
+              {revealed === "correct" && (
+                <span className="a-choice-tag">
+                  <Check className="a-draw" size={15} strokeWidth={3} aria-hidden="true" />
+                  Correct answer
+                </span>
+              )}
               {revealed === "wrong" && <span className="a-choice-tag">Your answer</span>}
             </button>
 

@@ -198,7 +198,7 @@ export function ScientificCalculator({
                 }
                 className={`cursor-pointer px-3 py-1 text-[12px] font-bold transition-colors ${
                   state.displayFormat === "DEC"
-                    ? "bg-[var(--accent)] text-[var(--on-ink)]"
+                    ? "bg-[var(--accent)] text-[var(--on-brand)]"
                     : "bg-[var(--accent-soft)] text-[var(--accent-strong)] hover:bg-[var(--accent-soft)]"
                 }`}
               >
@@ -212,7 +212,7 @@ export function ScientificCalculator({
                 }
                 className={`cursor-pointer px-3 py-1 text-[12px] font-bold transition-colors ${
                   state.displayFormat === "FRAC"
-                    ? "bg-[var(--accent)] text-[var(--on-ink)]"
+                    ? "bg-[var(--accent)] text-[var(--on-brand)]"
                     : "bg-[var(--accent-soft)] text-[var(--accent-strong)] hover:bg-[var(--accent-soft)]"
                 }`}
               >

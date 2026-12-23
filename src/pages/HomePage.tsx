@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { Liquid } from "../components/app/Liquid";
 import { Row } from "../components/app/Row";
 import { TopBar } from "../components/app/TopBar";
 import { usePageMeta } from "../components/app/usePageMeta";
@@ -35,9 +36,11 @@ export function HomePage() {
             Start practicing
           </Link>
           <div className="l-bars" aria-hidden="true">
-            <i />
-            <i />
-            <i />
+            {[0.2, 0.52, 0.86].map((level) => (
+              <i key={level}>
+                <Liquid level={level} />
+              </i>
+            ))}
           </div>
         </section>
 

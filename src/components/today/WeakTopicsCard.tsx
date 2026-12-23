@@ -1,4 +1,5 @@
 import { Link } from "react-router";
+import { CountUp } from "../app/CountUp";
 import { accuracyLabel, accuracyTone, type DomainStat } from "../../progress/stats";
 
 /** The three lowest-accuracy topics */
@@ -27,7 +28,7 @@ export function WeakTopicsCard({ stats }: { stats: DomainStat[] }) {
               <span className="a-bar" data-tone={accuracyTone(stat.accuracy)}>
                 <span style={{ "--pct": `${stat.accuracy}%`, "--i": i } as React.CSSProperties} />
               </span>
-              <span className="a-topic-pct a-num">{stat.accuracy}%</span>
+              <span className="a-topic-pct a-num"><CountUp value={stat.accuracy} suffix="%" /></span>
               <span className="a-topic-meta a-num">
                 {accuracyLabel(stat.accuracy)} · {stat.correct} of {stat.attempted} right
               </span>

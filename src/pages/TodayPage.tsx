@@ -64,6 +64,7 @@ export function TodayPage() {
           title: "No mistakes due",
           note: view.queued > 0 ? "The next review comes up soon" : "Questions you miss come back here",
           done: true,
+          idle: true,
         },
     view.runToday && view.runToday.runType !== "intro"
       ? {

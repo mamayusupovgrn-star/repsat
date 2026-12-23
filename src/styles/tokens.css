@@ -1,5 +1,6 @@
 /*
- * Repset design tokens. Ink on white, one soft panel tone, and lime only where something was got right.
+ * Repset design tokens. Ink on white, with one fresh green: deep for what you press, a pale
+ * tint for panels, and lime as the liquid that fills them and the mark of something done.
  * Every component uses these names, never raw hex. They are declared again on .theme-auto so the
  * aliases at the end pick up the dark values there. The timed test stays light, like test day.
  */
@@ -19,6 +20,12 @@
   --on-ink: #ffffff;
   --glass: rgba(255, 255, 255, 0.8);
   --lime: #b8f23a;
+  --brand: #0e5a3c;
+  --on-brand: #ffffff;
+  --tint: #e9f7d9;
+  --tint-2: #d9efbf;
+  --wave: #b8f23a;
+  --wave-soft: #d3f88a;
   --go: #6fae0b;
 
   --color-success-text: #2f7d1f;
@@ -34,15 +41,15 @@
   --color-hl-pink: #ffd6e7;
   --color-hl-green: #d9f2e1;
 
-  /* The accent is the ink itself */
-  --accent: var(--ink);
-  --accent-strong: var(--ink);
-  --accent-soft: var(--surface-2);
+  /* Older names for the green */
+  --accent: var(--brand);
+  --accent-strong: var(--brand);
+  --accent-soft: var(--tint);
   --accent-line: var(--line);
-  --color-brand-primary: var(--ink);
-  --color-brand-primary-hover: var(--ink);
-  --color-brand-navy: var(--ink);
-  --color-brand-soft: var(--surface-2);
+  --color-brand-primary: var(--brand);
+  --color-brand-primary-hover: var(--brand);
+  --color-brand-navy: var(--brand);
+  --color-brand-soft: var(--tint);
   --color-bg-page: var(--surface-2);
   --color-bg-surface: var(--surface);
   --color-text-primary: var(--ink);
@@ -54,7 +61,7 @@
   --font-reading: "Noto Serif", Georgia, serif;
   --font-math-support: "STIX Two Text", "Noto Serif", Georgia, serif;
 
-  --focus-ring: 2px solid var(--ink);
+  --focus-ring: 2px solid var(--brand);
   --focus-offset: 3px;
 
   /* One curve everywhere: quick to answer, slow to settle */
@@ -77,6 +84,12 @@
   --on-ink: #0c0e11;
   --glass: rgba(12, 14, 17, 0.78);
   --go: #b8f23a;
+  --brand: #b8f23a;
+  --on-brand: #12230a;
+  --tint: #15221a;
+  --tint-2: #1f3225;
+  --wave: #2b6330;
+  --wave-soft: #1f4a29;
   --color-success-text: #a9dd63;
   --color-success-bg: #182111;
   --color-error-text: #ff8d82;

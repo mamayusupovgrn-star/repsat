@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { Check } from "lucide-react";
+import { Liquid } from "../app/Liquid";
 import { Row } from "../app/Row";
 
 export interface PlanItem {
@@ -7,14 +8,18 @@ export interface PlanItem {
   title: string;
   note: string;
   done: boolean;
+  /** Nothing to do here today, so it doesn't count toward the plan */
+  idle?: boolean;
   /** A link target, or a click handler for runs that may need the replace dialog */
   to?: string;
   onStart?: () => void;
 }
 
-/** Today's three things: the next one to do on its own, the rest as a short list */
+/** Today's things: the next one to do on its own, the rest as a short list. The panel fills up as they get done. */
 export function TodayPlan({ items }: { items: PlanItem[] }) {
   const next = items.find((item) => !item.done);
+  const tasks = items.filter((item) => !item.idle);
+  const done = tasks.filter((item) => item.done).length;
   const rest = items.filter((item) => item !== next);
   const go = next && (
     <>
@@ -25,8 +30,9 @@ export function TodayPlan({ items }: { items: PlanItem[] }) {
   return (
     <>
       <section className="a-panel a-next" aria-labelledby="next-title">
+        <Liquid level={done / tasks.length} />
         <div>
-          <p className="a-sub">{next ? "Up next" : "Today's plan"}</p>
+          <p className="a-sub a-num">{`${next ? "Up next" : "Today's plan"} · ${done} of ${tasks.length} done`}</p>
           <h2 id="next-title" className="a-panel-title">
             {next ? next.title : "Done for today"}
           </h2>
@@ -65,7 +71,7 @@ export function TodayPlan({ items }: { items: PlanItem[] }) {
               mark={
                 item.done && (
                   <span className="a-tick" aria-hidden="true">
-                    <Check size={13} strokeWidth={3} />
+                    <Check className="a-draw" size={13} strokeWidth={3} />
                   </span>
                 )
               }

@@ -5,6 +5,7 @@ import App from "../src/App";
 import { greetingFor, suggestSection } from "../src/progress/today";
 import { RUN_HISTORY_STORAGE_KEY, type CompletedRunRecord } from "../src/storage/storage-schema";
 import { addMistakes } from "../src/progress/mistakes";
+import { saveDailyAttempt } from "../src/progress/daily";
 import { toIsoDay } from "../src/progress/dates";
 
 afterEach(cleanup);
@@ -52,6 +53,17 @@ describe("Today page", () => {
     expect(within(next).getByText("One question, about two minutes")).toBeInTheDocument();
     expect(within(next).queryByText(/module/)).toBeNull();
     expect(screen.getByRole("button", { name: /Reading & Writing module/ })).toBeInTheDocument();
+  });
+
+  it("counts only real tasks, and counts one more after the daily question", () => {
+    // Nothing is due yet, so there are two things to do, and none is done for you
+    renderAt("/app");
+    expect(within(screen.getByRole("region", { name: "Daily question" })).getByText("Up next · 0 of 2 done")).toBeInTheDocument();
+    cleanup();
+
+    saveDailyAttempt(toIsoDay(new Date()), { questionId: "RW1-01", answer: "A", correct: true });
+    renderAt("/app");
+    expect(screen.getByText("Up next · 1 of 2 done")).toBeInTheDocument();
   });
 
   it("shows the weak-topic empty state with no history", () => {

@@ -1,3 +1,4 @@
+import { CountUp } from "../app/CountUp";
 import { TEST_DAY_PACE, type PracticeStats } from "../../progress/stats";
 
 function PaceLine({ label, pace, target }: { label: string; pace: number | null; target: number }) {
@@ -29,15 +30,15 @@ export function StatsRow({ stats }: { stats: PracticeStats }) {
     <section className="a-stats" aria-label="Practice totals">
       <div className="a-card a-stat">
         <p className="a-stat-label">Tests finished</p>
-        <p className="a-big a-num">{stats.runs}</p>
+        <p className="a-big a-num"><CountUp value={stats.runs} /></p>
       </div>
       <div className="a-card a-stat">
         <p className="a-stat-label">Hours practiced</p>
-        <p className="a-big a-num">{(stats.seconds / 3600).toFixed(1)}</p>
+        <p className="a-big a-num"><CountUp value={stats.seconds / 3600} decimals={1} /></p>
       </div>
       <div className="a-card a-stat">
         <p className="a-stat-label">Accuracy</p>
-        <p className="a-big a-num">{stats.accuracy === null ? "—" : `${stats.accuracy}%`}</p>
+        <p className="a-big a-num">{stats.accuracy === null ? "—" : <CountUp value={stats.accuracy} suffix="%" />}</p>
       </div>
       <div className="a-card a-stat">
         <p className="a-stat-label">Pace per question</p>
