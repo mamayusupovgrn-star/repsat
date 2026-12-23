@@ -168,6 +168,8 @@ export function QuestionNavigator({
               onClick={() => {
                 onSelectQuestion(idx);
                 onClose();
+                // The question already shown: no new screen takes the focus
+                if (isCurrent) triggerRef.current?.focus();
               }}
               style={
                 isCurrent

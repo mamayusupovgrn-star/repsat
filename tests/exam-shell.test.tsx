@@ -93,9 +93,9 @@ describe("Stage 3 Exam Shell", () => {
     expect(screen.getByText("05:00")).toBeInTheDocument();
     expect(screen.queryByText("Timer hidden")).toBeNull();
     expect(screen.queryByRole("button", { name: "Hide timer" })).toBeNull();
-    expect(screen.getByRole("status")).toHaveTextContent(
-      "5 minutes remaining.",
-    );
+    expect(
+      screen.getAllByRole("status").map((status) => status.textContent),
+    ).toContain("5 minutes remaining.");
 
     // Advance past remaining 5 minutes -> expired, locked & auto-submitted
     act(() => {

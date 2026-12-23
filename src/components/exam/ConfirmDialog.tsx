@@ -68,7 +68,8 @@ export function ConfirmDialog({
     document.addEventListener("keydown", handleKeyDown, true);
     return () => {
       document.removeEventListener("keydown", handleKeyDown, true);
-      if (previousFocusRef.current?.isConnected) {
+      // Only if closing the dialog lost the focus: the page may have sent it to a new screen already
+      if (previousFocusRef.current?.isConnected && document.activeElement === document.body) {
         previousFocusRef.current.focus();
       }
       previousFocusRef.current = null;

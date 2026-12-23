@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type FocusEvent } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 import { AlertTriangle, X } from "lucide-react";
 import type { QuestionAsset, RunType } from "../data/schemas/question-schema";
@@ -272,11 +272,44 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
   // paint, so nothing is seen sliding past.
   const shownScreen = `${runId}:${view}:${currentIndex}`;
   const shownScreenRef = useRef(boot.resumed ? shownScreen : "");
+  const screenName =
+    view === "submitted"
+      ? runType === "intro"
+        ? "Intro Tour complete"
+        : "Results"
+      : view === "check-your-work"
+        ? "Check Your Work"
+        : `Question ${currentIndex + 1} of ${totalQuestions}`;
+  const mainRef = useRef<HTMLElement>(null);
+  const announcementRef = useRef<HTMLParagraphElement>(null);
   useLayoutEffect(() => {
-    if (shownScreenRef.current === shownScreen) return;
+    const before = shownScreenRef.current;
+    if (before === shownScreen) return;
     shownScreenRef.current = shownScreen;
     window.scrollTo({ top: 0, behavior: "instant" });
-  }, [shownScreen]);
+    if (before === "" || !mainRef.current || !announcementRef.current) return;
+
+    // The button that was pressed is often gone with the old screen, or switched off: focus then goes to
+    // the start of the new one, and its name is read out. Next and Back keep the focus, so that they can
+    // be pressed again; the name is announced instead.
+    const focused = document.activeElement;
+    const focusLost = !focused || focused === document.body || focused.matches(":disabled");
+    announcementRef.current.textContent = focusLost ? "" : screenName;
+    if (focusLost) {
+      mainRef.current.tabIndex = -1;
+      mainRef.current.focus({ preventScroll: true });
+    }
+  }, [shownScreen, screenName]);
+  // One <main> element for every screen: React keeps it when the screen changes. It can hold the focus
+  // only while it was sent there: otherwise any click on its text would take the focus, and Tab would
+  // start again from the top. When another window comes to the front it blurs but stays the active element.
+  const mainProps = {
+    ref: mainRef,
+    "aria-label": screenName,
+    onBlur: (e: FocusEvent<HTMLElement>) => {
+      if (e.target === e.currentTarget && document.activeElement !== e.target) e.target.removeAttribute("tabindex");
+    },
+  };
 
   const [attempts, setAttempts] = useState<Record<string, QuestionAttemptState>>(
     boot.attempts,
@@ -980,6 +1013,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
 
   return (
     <div className="flex min-h-svh flex-col ui-canvas">
+      <p ref={announcementRef} role="status" data-testid="screen-announcement" className="sr-only" />
       <ExamHeader
         runType={runType}
         moduleTitle={bank.title}
@@ -1038,7 +1072,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
       )}
 
       {view === "submitted" && submissionResult ? (
-        <main className="flex w-full flex-1 flex-col bg-transparent">
+        <main {...mainProps} className="flex w-full flex-1 flex-col bg-transparent">
           {submissionResult.runType === "intro" ? (
             <MiniRunCompleteScreen
               result={submissionResult}
@@ -1056,7 +1090,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
           )}
         </main>
       ) : view === "check-your-work" ? (
-        <main className="flex w-full flex-1 flex-col bg-transparent">
+        <main {...mainProps} className="flex w-full flex-1 flex-col bg-transparent">
           <CheckYourWorkScreen
             moduleTitle={bank.title}
             runType={runType}
@@ -1069,7 +1103,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
           />
         </main>
       ) : isSplitLayout ? (
-        <main className="flex w-full flex-1 flex-col bg-transparent">
+        <main {...mainProps} className="flex w-full flex-1 flex-col bg-transparent">
           <SplitPane
             leftLabel={
               currentQuestion.section === "rw" ? "Passage" : "Figure / Table"
@@ -1093,7 +1127,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
           />
         </main>
       ) : (
-        <main className="mx-auto flex w-full max-w-[1040px] flex-1 flex-col justify-center gap-5 px-4 py-6 md:px-6 md:py-8">
+        <main {...mainProps} className="mx-auto flex w-full max-w-[1040px] flex-1 flex-col justify-center gap-5 px-4 py-6 md:px-6 md:py-8">
           <section
             aria-label="Math question workspace"
             className="mx-auto w-full max-w-[760px] rounded-none ui-paper p-5 md:p-7"

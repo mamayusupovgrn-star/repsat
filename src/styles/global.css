@@ -72,6 +72,11 @@ textarea:focus-visible,
   outline-offset: var(--focus-offset);
 }
 
+/* Focus is sent to a whole screen only to give the keyboard its place: nothing there to press, so no ring */
+main[tabindex="-1"]:focus-visible {
+  outline: none;
+}
+
 .tabular-timer {
   font-family: var(--font-ui);
   font-weight: 700;
