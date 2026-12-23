@@ -1,21 +1,15 @@
-/* Archivo — the Repset app interface, wordmark and headings (self-hosted, variable weight and width) */
+/* Archivo: everything except passages and math (self-hosted, variable weight and width) */
 @import "@fontsource-variable/archivo/wdth.css";
 
-/* Big Shoulders — display headlines, timer specimens (self-hosted, variable) */
-@import "@fontsource-variable/big-shoulders/wght.css";
-
-/* Public Sans — UI, navigation, buttons, body copy (self-hosted, variable) */
-@import "@fontsource-variable/public-sans/wght.css";
-
-/* Noto Serif — passages, question prompts, answer choices */
+/* Noto Serif: passages, question prompts, answer choices */
 @import "@fontsource/noto-serif/400.css";
 @import "@fontsource/noto-serif/700.css";
 
-/* STIX Two Text — supporting math typography */
+/* STIX Two Text: supporting math typography */
 @import "@fontsource/stix-two-text/400.css";
 @import "@fontsource/stix-two-text/600.css";
 @import "@fontsource/stix-two-text/400-italic.css";
 @import "@fontsource/stix-two-text/600-italic.css";
 
-/* KaTeX — bundled locally (zero CDN) */
+/* KaTeX, bundled locally (zero CDN) */
 @import "katex/dist/katex.min.css";

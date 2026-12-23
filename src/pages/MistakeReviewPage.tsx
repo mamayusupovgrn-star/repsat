@@ -42,11 +42,11 @@ export function MistakeReviewPage() {
   if (session.questions.length === 0) {
     return (
       <PlayerFrame title={title} onExit={exit}>
-        <section className="a-card a-summary a-rise" aria-labelledby="review-empty">
+        <section className="a-summary" aria-labelledby="review-empty">
           <h1 id="review-empty" className="a-h1">
             Nothing due. Nice work.
           </h1>
-          <p className="a-lede">Missed questions come back after 1, 3 and 7 days.</p>
+          <p className="a-lede">Missed questions come back the same day, 3 days later, then 7 days after that.</p>
           <Link to="/mistakes" className="a-btn a-btn-primary">
             Back to Mistakes
           </Link>

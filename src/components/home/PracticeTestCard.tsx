@@ -1,6 +1,5 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { ArrowRight } from "lucide-react";
 import type { SectionType } from "../../data/schemas/question-schema";
 import { moduleRunUrl } from "../../data/questions";
 import { MODULE_SPEC } from "../../practice-test/assemble";
@@ -41,34 +40,36 @@ export function PracticeTestCard({ onStart }: { onStart: (targetUrl: string) => 
   const step = current ? nextStep(current, Date.now()) : null;
 
   return (
-    <section id="test" aria-labelledby="test-heading" className="pr-block">
-      <div className="pr-block-head">
-        <h2 id="test-heading" className="pr-h2">
-          Full practice test
-        </h2>
-        <p className="pr-note">
-          Two modules per section. Module 2 gets harder or easier depending on how you do in Module 1, like the real
-          SAT.
-        </p>
+    <section aria-labelledby="test-heading">
+      <div className="pr-head">
+        <div>
+          <h2 id="test-heading" className="a-section-title">
+            Full practice test
+          </h2>
+          <p className="a-sub">
+            Two modules per section. Module 2 gets harder or easier depending on how you do in Module 1, like the real
+            SAT.
+          </p>
+        </div>
       </div>
 
       {lastRange && last && (
-        <p className="pr-last">
+        <p className="a-sub pr-last">
           Last practice test: <b>{lastRange.low}–{lastRange.high}</b> (rough estimate).{" "}
           <Link to={`/test?id=${last.id}`}>See results</Link>
         </p>
       )}
 
       {current && step ? (
-        <div className="pr-ticket pr-test-ticket" data-subject={step.kind === "module" ? step.section : undefined}>
-          <div className="pr-ticket-top">
-            <p className="pr-ticket-kicker">In progress</p>
-            <p className="pr-ticket-title">
+        <div className="a-panel pr-ticket">
+          <div>
+            <p className="a-sub">In progress</p>
+            <p className="a-panel-title">
               {current.sections.length === 2 ? "Full practice test" : `Practice test · ${SECTION_NAMES[current.sections[0]]}`}
             </p>
           </div>
           <div className="pr-ticket-body">
-            <p className="pr-ticket-line">
+            <p>
               {step.kind === "break"
                 ? `On break. ${SECTION_NAMES[step.section]} is next.`
                 : step.kind === "module"
@@ -76,9 +77,8 @@ export function PracticeTestCard({ onStart }: { onStart: (targetUrl: string) => 
                   : "Finished."}
             </p>
             <div className="pr-ticket-foot">
-              <Link to="/test" className="pr-start">
-                <span>Continue test</span>
-                <ArrowRight size={18} strokeWidth={2.25} aria-hidden="true" />
+              <Link to="/test" className="a-btn a-btn-primary">
+                Continue test
               </Link>
             </div>
           </div>
@@ -98,17 +98,17 @@ export function PracticeTestCard({ onStart }: { onStart: (targetUrl: string) => 
             />
           </div>
 
-          <section aria-labelledby="test-ticket-heading" className="pr-ticket" data-subject={scope === "full" ? undefined : scope}>
-            <div className="pr-ticket-top">
-              <h3 id="test-ticket-heading" className="pr-ticket-kicker">
+          <section aria-labelledby="test-ticket-heading" className="a-panel pr-ticket">
+            <div>
+              <h3 id="test-ticket-heading" className="a-sub">
                 Your practice test
               </h3>
-              <p className="pr-ticket-title">
+              <p className="a-panel-title">
                 {scope === "full" ? "Full practice test" : `Practice test\u00a0· ${SECTION_NAMES[scope]}`}
               </p>
             </div>
             <div className="pr-ticket-body">
-              <dl className="pr-ticket-stats">
+              <dl className="a-facts">
                 <div>
                   <dt>Questions</dt>
                   <dd>{questionsIn(sections)}</dd>
@@ -122,8 +122,8 @@ export function PracticeTestCard({ onStart }: { onStart: (targetUrl: string) => 
                   <dd>{sections.length * 2}</dd>
                 </div>
               </dl>
-              <p className="pr-ticket-line">Ends with an estimated score range</p>
-              <p className="pr-ticket-line pr-ticket-soft">
+              <p>Ends with an estimated score range</p>
+              <p className="a-sub">
                 {sections.length === 2 ? "Plus a 10-minute break between sections. " : ""}You can stop between modules and
                 come back later.
               </p>
@@ -139,9 +139,8 @@ export function PracticeTestCard({ onStart }: { onStart: (targetUrl: string) => 
                     { value: "untimed", label: "Untimed" },
                   ]}
                 />
-                <button type="button" onClick={start} className="pr-start">
-                  <span>Start test</span>
-                  <ArrowRight size={18} strokeWidth={2.25} aria-hidden="true" />
+                <button type="button" onClick={start} className="a-btn a-btn-primary">
+                  Start test
                 </button>
               </div>
             </div>

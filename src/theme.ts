@@ -32,6 +32,13 @@ export function saveThemePreference(preference: ThemePreference): void {
   applyTheme(preference);
 }
 
+/** Flips light and dark. Landing on what the device already shows means following the device again. */
+export function toggleTheme(): void {
+  const next = document.documentElement.dataset.theme === "dark" ? "light" : "dark";
+  const device = darkQuery?.matches === true ? "dark" : "light";
+  saveThemePreference(next === device ? "auto" : next);
+}
+
 /** Run once at startup: apply the saved choice and follow the device while on Auto. */
 export function startTheme(): void {
   applyTheme(loadThemePreference());

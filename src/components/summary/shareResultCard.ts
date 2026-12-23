@@ -11,11 +11,16 @@ export interface ResultCardData {
   isNewBest: boolean;
 }
 
-const INK = "#0E1B2C";
-const SIGNAL = "#B8F23A";
-const PALE = "#E3E9DA";
-const DISPLAY = '"Archivo Variable", "Arial Narrow", sans-serif';
-const UI = '"Archivo Variable", system-ui, sans-serif';
+const INK = "#15181c";
+const SOFT = "#636a72";
+const LIME = "#b8f23a";
+const FONT = '"Archivo Variable", system-ui, sans-serif';
+/** The three-line logo, as in public/icon-512.png */
+const MARK = [
+  "M14 100V8.5H57a26.5 26.5 0 0 1 9.5 51.2L90 100.4",
+  "M26 100V20.5H57a14.5 14.5 0 0 1 0 29H46.9L76.3 100.4",
+  "M38 100V32.5H57a2.5 2.5 0 0 1 0 5H38M38 58.1L62.4 100.4",
+];
 
 /** Draws a 1080×1350 (4:5, story- and feed-friendly) result card and returns it as a PNG. */
 export async function createResultCardBlob(data: ResultCardData): Promise<Blob | null> {
@@ -26,77 +31,50 @@ export async function createResultCardBlob(data: ResultCardData): Promise<Blob |
   if (!ctx) return null;
 
   // Canvas only draws webfonts that have finished loading.
-  await Promise.all([
-    document.fonts?.load(`800 300px ${DISPLAY}`),
-    document.fonts?.load(`600 40px ${UI}`),
-  ]).catch(() => undefined);
+  await Promise.all([document.fonts?.load(`600 280px ${FONT}`), document.fonts?.load(`400 36px ${FONT}`)]).catch(() => undefined);
 
-  ctx.fillStyle = INK;
-  ctx.fillRect(0, 0, 1080, 1350);
-
-  // The same drifting highlighter ink as the site, frozen
-  const glow = (x: number, y: number, r: number, colour: string) => {
-    const g = ctx.createRadialGradient(x, y, 0, x, y, r);
-    g.addColorStop(0, colour);
-    g.addColorStop(1, "rgba(14, 27, 44, 0)");
-    ctx.fillStyle = g;
-    ctx.fillRect(0, 0, 1080, 1350);
-  };
-  glow(120, 160, 620, "rgba(184, 242, 58, 0.22)");
-  glow(1000, 620, 560, "rgba(14, 138, 124, 0.30)");
-  glow(380, 1250, 520, "rgba(91, 79, 214, 0.24)");
-
-  ctx.textBaseline = "alphabetic";
-  // The mark: three rising bars, the last one lime
-  for (const [x, y, h, colour] of [
-    [80, 112, 22, PALE],
-    [101, 97, 37, PALE],
-    [122, 78, 56, SIGNAL],
-  ] as const) {
+  const write = (text: string, y: number, size: number, colour: string, weight = 400) => {
+    ctx.font = `${weight} ${size}px ${FONT}`;
     ctx.fillStyle = colour;
-    ctx.fillRect(x, y, 16, h);
-  }
+    ctx.fillText(text, 90, y, 900);
+  };
+
   ctx.fillStyle = "#ffffff";
-  ctx.font = `800 44px ${UI}`;
-  ctx.fillText("Repset", 158, 130);
+  ctx.fillRect(0, 0, 1080, 1350);
+  ctx.textBaseline = "alphabetic";
 
-  ctx.font = `600 34px ${UI}`;
-  ctx.fillStyle = "rgba(255, 255, 255, 0.75)";
-  const mode = data.timingMode === "timed" ? "Timed" : "Untimed";
-  ctx.fillText(`${data.moduleTitle} · ${mode}`, 80, 330);
+  ctx.save();
+  ctx.translate(90, 90);
+  ctx.beginPath();
+  ctx.rect(0, 0, 92, 92);
+  ctx.clip();
+  ctx.scale(92 / 87, 92 / 87);
+  ctx.translate(-10.5, -5);
+  ctx.strokeStyle = INK;
+  ctx.lineWidth = 7;
+  for (const line of MARK) ctx.stroke(new Path2D(line));
+  ctx.restore();
+  ctx.font = `600 58px ${FONT}`;
+  ctx.fillStyle = INK;
+  ctx.fillText("Repset", 206, 156);
 
-  // The score, with its lime highlighter stroke underneath
-  const score = `${data.correctCount} / ${data.totalQuestions}`;
-  ctx.font = `800 300px ${DISPLAY}`;
-  const scoreWidth = Math.min(ctx.measureText(score).width, 920);
-  ctx.fillStyle = SIGNAL;
-  ctx.fillRect(70, 610, scoreWidth + 20, 46);
-  ctx.fillStyle = "#ffffff";
-  ctx.fillText(score, 80, 640, 920);
+  write(`${data.moduleTitle} · ${data.timingMode === "timed" ? "Timed" : "Untimed"}`, 480, 38, SOFT);
+  ctx.letterSpacing = "-14px";
+  write(`${data.correctCount} / ${data.totalQuestions}`, 760, 280, INK, 600);
+  ctx.letterSpacing = "0px";
 
-  ctx.font = `800 120px ${DISPLAY}`;
-  ctx.fillStyle = SIGNAL;
-  ctx.fillText(`${data.accuracyPercent}%`, 80, 800);
+  // Accuracy as one line across the card
+  ctx.fillStyle = "#e6e8eb";
+  ctx.fillRect(90, 840, 900, 12);
+  ctx.fillStyle = LIME;
+  ctx.fillRect(90, 840, 9 * data.accuracyPercent, 12);
 
-  ctx.font = `600 40px ${UI}`;
-  ctx.fillStyle = "#ffffff";
-  ctx.fillText(formatDurationReadable(data.elapsedSeconds), 80, 890);
+  write(`${data.accuracyPercent}% right in ${formatDurationReadable(data.elapsedSeconds)}`, 930, 44, INK, 500);
+  if (data.isNewBest) write("New personal best", 1000, 44, SOFT);
 
-  if (data.isNewBest) {
-    ctx.font = `800 52px ${DISPLAY}`;
-    const label = "NEW PERSONAL BEST";
-    const w = ctx.measureText(label).width;
-    ctx.fillStyle = SIGNAL;
-    ctx.fillRect(80, 950, w + 48, 84);
-    ctx.fillStyle = INK;
-    ctx.fillText(label, 104, 1010);
-  }
-
-  ctx.font = `500 30px ${UI}`;
-  ctx.fillStyle = "rgba(255, 255, 255, 0.7)";
-  ctx.fillText("Raw practice accuracy · not an official SAT score", 80, 1210);
+  write("Raw practice accuracy · not an official SAT score", 1200, 30, SOFT);
   // With optional sign-in, "no account" would read as "there are none"
-  ctx.fillText(`Free digital SAT practice · ${SYNC_CONFIGURED ? "no account needed" : "no account"}`, 80, 1260);
+  write(`Free digital SAT practice · ${SYNC_CONFIGURED ? "no account needed" : "no account"}`, 1250, 30, SOFT);
 
   return new Promise((resolve) => canvas.toBlob(resolve, "image/png"));
 }

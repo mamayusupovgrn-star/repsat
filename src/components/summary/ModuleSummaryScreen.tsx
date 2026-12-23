@@ -111,7 +111,7 @@ export function describeChangeSinceLastRun(
 function OutcomeBadge({ outcome }: { outcome: GradedQuestionResult["outcome"] }) {
   if (outcome === "correct") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-[8px] border border-[var(--color-success-text)] bg-[var(--color-success-bg)] px-2.5 py-1 text-[12px] font-bold text-[var(--color-success-text)]">
+      <span className="inline-flex items-center gap-1 rounded-full border border-[var(--color-success-text)] bg-[var(--color-success-bg)] px-2.5 py-1 text-[12px] font-bold text-[var(--color-success-text)]">
         <CheckCircle2 size={14} strokeWidth={2} aria-hidden="true" />
         <span>Correct</span>
       </span>
@@ -119,14 +119,14 @@ function OutcomeBadge({ outcome }: { outcome: GradedQuestionResult["outcome"] })
   }
   if (outcome === "incorrect") {
     return (
-      <span className="inline-flex items-center gap-1 rounded-[8px] border border-[var(--color-error-text)] bg-[var(--color-error-bg)] px-2.5 py-1 text-[12px] font-bold text-[var(--color-error-text)]">
+      <span className="inline-flex items-center gap-1 rounded-full border border-[var(--color-error-text)] bg-[var(--color-error-bg)] px-2.5 py-1 text-[12px] font-bold text-[var(--color-error-text)]">
         <XCircle size={14} strokeWidth={2} aria-hidden="true" />
         <span>Incorrect</span>
       </span>
     );
   }
   return (
-    <span className="inline-flex items-center gap-1 rounded-[8px] border border-[var(--color-border-control)] bg-[var(--color-bg-page)] px-2.5 py-1 text-[12px] font-bold text-[var(--color-text-secondary)]">
+    <span className="inline-flex items-center gap-1 rounded-full border border-[var(--color-border-control)] bg-[var(--color-bg-page)] px-2.5 py-1 text-[12px] font-bold text-[var(--color-text-secondary)]">
       <MinusCircle size={14} strokeWidth={2} aria-hidden="true" />
       <span>Unanswered</span>
     </span>
@@ -207,17 +207,11 @@ export function ModuleSummaryScreen({
     : "Switch to Reading & Writing Module";
 
   return (
-    <div className="h-liquid r-results mx-auto my-6 flex w-[calc(100%-32px)] max-w-[880px] flex-col gap-5 md:w-full">
-      <div className="h-ink r-ink" aria-hidden="true">
-        <span />
-        <span />
-        <span />
-      </div>
-
+    <div className="r-results">
       {result.expiredByTimer && (
         <div
           role="alert"
-          className="flex items-center gap-2.5 rounded-[14px] border border-[var(--color-error-text)] bg-[var(--color-error-bg)] px-4 py-3 text-[15px] font-medium text-[var(--color-error-text)]"
+          className="flex items-center gap-2.5 border border-[var(--color-error-text)] bg-[var(--color-error-bg)] px-4 py-3 text-[15px] font-medium text-[var(--color-error-text)]"
         >
           <Clock
             size={18}
@@ -229,79 +223,43 @@ export function ModuleSummaryScreen({
         </div>
       )}
 
-      {/* 1. Score Hero Card */}
-      <section
-        aria-labelledby="summary-eyebrow-heading"
-        className="r-score x-bar ui-reveal ui-stagger-0 p-6 md:p-8"
-      >
-        <div className="flex flex-wrap items-center justify-between gap-2">
-          <h2
-            id="summary-eyebrow-heading"
-            className="text-[14px] font-bold text-[var(--signal)]"
-          >
-            PRACTICE TEST COMPLETE
-          </h2>
-
-          <span className="inline-flex items-center rounded-[10px] x-label px-3 py-1 text-[13px] font-medium">
-            {result.moduleTitle} ·{" "}
-            {result.timingMode === "timed" ? "Timed Mode" : "Untimed Mode"}
-          </span>
-        </div>
-
-        <div className="mt-5 flex flex-wrap items-baseline gap-x-5 gap-y-2">
-          <ViewTransition name={scoreTransitionName} share="auto" default="none">
-          <p className="r-score-num pb-3 font-display text-[80px] font-extrabold leading-[0.9] text-white [font-variant-numeric:tabular-nums] md:text-[112px]">
-            {result.correctCount === null ? "–" : shownCorrect} / {result.totalQuestions}
-          </p>
-          </ViewTransition>
-          <p className="font-display text-[44px] font-extrabold leading-none text-[var(--signal)] [font-variant-numeric:tabular-nums] md:text-[60px]">
-            {result.accuracyPercent}%
-          </p>
-        </div>
-
-        {isNewBest && (
-          <p className="r-best mt-3">
-            New best on {result.moduleTitle.replace(/ Module$/, "")}
-          </p>
-        )}
-
-        <p className="mt-2 text-[14px] font-normal text-white/75">
-          Raw practice accuracy · not an official SAT score
+      {/* 1. The score */}
+      <section aria-labelledby="summary-eyebrow-heading" className="r-score ui-reveal ui-stagger-0">
+        <h2 id="summary-eyebrow-heading" className="r-soft">
+          Practice test complete
+        </h2>
+        <p className="r-soft">
+          {result.moduleTitle} · {result.timingMode === "timed" ? "Timed Mode" : "Untimed Mode"}
         </p>
 
-        {/* Pacing 2-Column Strip */}
-        <div
-          className={`mt-5 grid grid-cols-1 gap-3 ${previousRun ? "sm:grid-cols-3" : "sm:grid-cols-2"}`}
-        >
-          <div className="rounded-[14px] bg-white/10 px-4 py-3.5">
-            <p className="text-[13px] font-medium text-white/75">
-              Time spent
-            </p>
-            <p className="mt-1 text-[18px] font-bold text-white [font-variant-numeric:tabular-nums]">
-              {formatDurationReadable(result.elapsedSeconds)}
-            </p>
-          </div>
+        <ViewTransition name={scoreTransitionName} share="auto" default="none">
+          <p className="r-score-num">
+            {result.correctCount === null ? "–" : shownCorrect} / {result.totalQuestions}
+          </p>
+        </ViewTransition>
+        {isNewBest && <p className="r-best">New best on {result.moduleTitle.replace(/ Module$/, "")}</p>}
+        <p className="r-soft">Raw practice accuracy · not an official SAT score</p>
 
-          <div className="rounded-[14px] bg-white/10 px-4 py-3.5">
-            <p className="text-[13px] font-medium text-white/75">
-              Average per question
-            </p>
-            <p className="mt-1 text-[18px] font-bold text-white [font-variant-numeric:tabular-nums]">
-              {formatDurationReadable(result.averageSecondsPerQuestion)}
-            </p>
+        <dl className="r-facts">
+          <div>
+            <dt>Accuracy</dt>
+            <dd>{result.accuracyPercent}%</dd>
           </div>
-
+          <div>
+            <dt>Time spent</dt>
+            <dd>{formatDurationReadable(result.elapsedSeconds)}</dd>
+          </div>
+          <div>
+            <dt>Average per question</dt>
+            <dd>{formatDurationReadable(result.averageSecondsPerQuestion)}</dd>
+          </div>
           {previousRun && (
-            <div className="rounded-[14px] bg-white/10 px-4 py-3.5">
-              <p className="text-[13px] font-medium text-white/75">
-                Since your last test
-              </p>
-              <p className="mt-1 text-[18px] font-bold text-[var(--signal)] [font-variant-numeric:tabular-nums]">
-                {describeChangeSinceLastRun(result, previousRun)}
-              </p>
+            <div>
+              <dt>Since your last test</dt>
+              <dd>{describeChangeSinceLastRun(result, previousRun)}</dd>
             </div>
           )}
-        </div>
+        </dl>
       </section>
 
       <SyncNudge />
@@ -309,12 +267,12 @@ export function ModuleSummaryScreen({
       {/* 2. Tools Used Card (Secondary, Non-Scored) */}
       <section
         aria-labelledby="tools-used-heading"
-        className="r-glass ui-reveal ui-stagger-1 p-5 md:p-6"
+        className="ui-reveal ui-stagger-1"
       >
         <div>
           <h3
             id="tools-used-heading"
-            className="text-[14px] font-bold text-[var(--ink)]"
+            className="r-title"
           >
             Tools used
           </h3>
@@ -357,11 +315,11 @@ export function ModuleSummaryScreen({
       {/* 3. Question Review Card */}
       <section
         aria-labelledby="question-review-heading"
-        className="r-glass ui-reveal ui-stagger-2 p-5 md:p-6"
+        className="ui-reveal ui-stagger-2"
       >
         <h3
           id="question-review-heading"
-          className="text-[18px] font-bold text-[var(--ink)]"
+          className="r-title"
         >
           Question review
         </h3>
@@ -380,7 +338,7 @@ export function ModuleSummaryScreen({
                 aria-label={`${tab.label} (${tab.count})`}
                 aria-pressed={isActive}
                 onClick={() => setFilter(tab.id)}
-                className={`inline-flex min-h-[36px] cursor-pointer items-center gap-1 rounded-[10px] px-3.5 py-1.5 text-[14px] ${
+                className={`inline-flex min-h-[36px] cursor-pointer items-center gap-1 px-3.5 py-1.5 text-[14px] ${
                   isActive ? "ui-btn-active font-bold" : "ui-btn-secondary font-medium"
                 }`}
               >
@@ -396,13 +354,13 @@ export function ModuleSummaryScreen({
             No questions match this filter.
           </p>
         ) : (
-          <div className="space-y-2.5">
+          <div>
             {filteredResults.map((item) => {
               const questionIndex = item.questionNumber - 1;
               return (
                 <div
                   key={item.questionId}
-                  className="r-item flex flex-wrap items-center justify-between gap-3 px-4 py-3"
+                  className="r-item flex flex-wrap items-center justify-between gap-3 py-4"
                 >
                   <div className="min-w-0 space-y-1">
                     <div className="flex flex-wrap items-center gap-2">
@@ -429,7 +387,7 @@ export function ModuleSummaryScreen({
 
                   <div className="flex flex-wrap items-center gap-2">
                     {item.flagged && (
-                      <span className="inline-flex items-center gap-1 rounded-[8px] border border-[var(--color-warning-text)] bg-[var(--color-warning-bg)] px-2.5 py-0.5 text-[12px] font-bold text-[var(--color-warning-text)]">
+                      <span className="inline-flex items-center gap-1 rounded-full border border-[var(--color-warning-text)] bg-[var(--color-warning-bg)] px-2.5 py-0.5 text-[12px] font-bold text-[var(--color-warning-text)]">
                         <Flag size={12} strokeWidth={2} aria-hidden="true" />
                         <span>Flagged</span>
                       </span>
@@ -444,7 +402,7 @@ export function ModuleSummaryScreen({
                         triggerElRef.current = event.currentTarget;
                         setActiveReviewIndex(questionIndex);
                       }}
-                      className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-[10px] ui-btn-secondary px-3 py-1.5 text-[13px] font-medium"
+                      className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 ui-btn-secondary px-3 py-1.5 text-[13px] font-medium"
                     >
                       <BookOpen
                         size={14}
@@ -466,7 +424,7 @@ export function ModuleSummaryScreen({
         <button
           type="button"
           onClick={onOneMoreRun}
-          className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[14px] ui-btn-primary px-5 py-2.5 text-[15px] font-medium"
+          className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 ui-btn-primary px-5 py-2.5 text-[15px] font-medium"
         >
           <RotateCcw size={16} strokeWidth={2} aria-hidden="true" />
           <span>Go again →</span>
@@ -477,7 +435,7 @@ export function ModuleSummaryScreen({
             type="button"
             onClick={handleShare}
             disabled={shareState === "working"}
-            className="r-share inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[14px] px-5 py-2.5 text-[15px] font-semibold"
+            className="ui-btn-secondary inline-flex min-h-[44px] cursor-pointer items-center gap-2 px-5 py-2.5 text-[15px] font-semibold"
           >
             <Share2 size={16} strokeWidth={2} aria-hidden="true" />
             <span>
@@ -494,7 +452,7 @@ export function ModuleSummaryScreen({
           <button
             type="button"
             onClick={onSwitchModule}
-            className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-[14px] ui-btn-secondary px-[18px] py-2.5 text-[15px] font-medium"
+            className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 ui-btn-secondary px-[18px] py-2.5 text-[15px] font-medium"
           >
             <span>{otherModuleLabel}</span>
             <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
@@ -502,7 +460,7 @@ export function ModuleSummaryScreen({
         ) : (
           <Link
             to={otherModulePath}
-            className="inline-flex min-h-[44px] items-center gap-2 rounded-[14px] ui-btn-secondary px-[18px] py-2.5 text-[15px] font-medium no-underline"
+            className="inline-flex min-h-[44px] items-center gap-2 ui-btn-secondary px-[18px] py-2.5 text-[15px] font-medium no-underline"
           >
             <span>{otherModuleLabel}</span>
             <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
@@ -511,7 +469,7 @@ export function ModuleSummaryScreen({
 
         <Link
           to="/app"
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-[14px] ui-btn-secondary px-[18px] py-2.5 text-[15px] font-medium no-underline"
+          className="inline-flex min-h-[44px] items-center gap-2 ui-btn-secondary px-[18px] py-2.5 text-[15px] font-medium no-underline"
         >
           <Home size={16} strokeWidth={2} aria-hidden="true" />
           <span>Back to Home</span>

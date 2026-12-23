@@ -183,7 +183,7 @@ describe("Stage 4 Question Rendering & SplitPane Layout", () => {
       "Time expired — your module was submitted automatically.",
     );
     expect(
-      screen.getByRole("heading", { level: 2, name: "PRACTICE TEST COMPLETE" }),
+      screen.getByRole("heading", { level: 2, name: "Practice test complete" }),
     ).toBeInTheDocument();
     expect(screen.queryAllByRole("radio")).toHaveLength(0);
     expect(screen.getByRole("button", { name: "Calculator" })).toBeDisabled();

@@ -35,10 +35,8 @@ export function ProgressPage() {
 
       <StatsRow stats={buildPracticeStats(runs)} />
       <TopicAccuracy stats={buildDomainStats(runs)} />
-      <div className="a-split">
-        <DifficultySplit stats={buildDifficultyStats(runs)} />
-        <ActivityCalendar log={log} today={today} streak={computeStreak(log, today)} />
-      </div>
+      <DifficultySplit stats={buildDifficultyStats(runs)} />
+      <ActivityCalendar log={log} today={today} streak={computeStreak(log, today)} />
       <RecentRunsList runs={runs} onRequestClear={() => setClearDialogOpen(true)} />
       <BackupCard />
 

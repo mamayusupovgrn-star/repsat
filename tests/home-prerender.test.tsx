@@ -18,7 +18,7 @@ describe("homepage built ahead of time", () => {
     const container = document.createElement("div");
     container.innerHTML = renderHomePage();
     document.body.append(container);
-    expect(container.textContent).toContain("Plan your reps");
+    expect(container.textContent).toContain("Choose a skill");
 
     vi.setSystemTime(new Date("2027-02-14T18:30:00"));
     const errors: unknown[] = [];
@@ -29,9 +29,6 @@ describe("homepage built ahead of time", () => {
       });
     });
     expect(errors).toEqual([]);
-    // The dated planner fills in after taking over, for the visitor's day
-    const select = container.querySelector<HTMLSelectElement>(".l-planner select");
-    expect(select?.value.startsWith("2027-")).toBe(true);
     act(() => root.unmount());
   });
 
@@ -40,7 +37,7 @@ describe("homepage built ahead of time", () => {
       '<html><head><title>x</title></head><body><div id="root"></div><script type="module" src="/main.js"></script></body></html>',
     );
     const page = new DOMParser().parseFromString(html, "text/html");
-    expect(page.getElementById("root")?.textContent).toContain("Open the app");
+    expect(page.getElementById("root")?.textContent).toContain("Start practicing");
     const [theme, clear] = [...page.querySelectorAll("script:not([src])")].map((s) => s.textContent ?? "");
     expect(theme).toContain("repsat:v1:theme");
     expect(clear).toContain('location.pathname!=="/"');

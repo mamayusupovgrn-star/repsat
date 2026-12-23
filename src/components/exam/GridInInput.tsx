@@ -45,7 +45,7 @@ export function GridInInput({
       {/* Directions Box */}
       <section
         aria-label="Student-Produced Response Directions"
-        className="rounded-none border border-[var(--line)] bg-[var(--ground)] px-4 py-3.5"
+        className="rounded-2xl border border-[var(--line)] bg-[var(--ground)] px-4 py-3.5"
       >
         <h3 className="text-[15px] font-bold text-[var(--ink)]">
           Student-Produced Response
@@ -99,7 +99,7 @@ export function GridInInput({
         {rejectedReason !== null && (
           <div
             role="alert"
-            className="mt-2.5 flex items-start gap-2 rounded-none border border-[var(--color-error-text)] bg-[var(--color-error-bg)] px-3 py-2 text-[13px] font-medium text-[var(--color-error-text)]"
+            className="mt-2.5 flex items-start gap-2 rounded-2xl border border-[var(--color-error-text)] bg-[var(--color-error-bg)] px-3 py-2 text-[13px] font-medium text-[var(--color-error-text)]"
           >
             <AlertCircle
               size={16}
@@ -113,7 +113,7 @@ export function GridInInput({
       </div>
 
       {/* Non-Judgmental Answer Preview Box */}
-      <div className="rounded-none border border-[var(--accent-line)] bg-[var(--accent-soft)] px-4 py-3">
+      <div className="rounded-2xl border border-[var(--accent-line)] bg-[var(--accent-soft)] px-4 py-3">
         <p className="text-[13px] font-bold text-[var(--ink)]">
           Answer Preview
         </p>

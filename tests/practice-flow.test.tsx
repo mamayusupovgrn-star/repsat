@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import App from "../src/App";
 import { getQuestionBank } from "../src/data/questions";
@@ -62,18 +62,11 @@ describe("Daily question", () => {
 });
 
 describe("Practice by topic", () => {
-  it("lists every pool topic on the Practice page, one section at a time", () => {
+  it("lists every pool topic on the Practice page", () => {
     renderAt("/practice");
-    const expectTopics = (section: "rw" | "math") => {
-      for (const topic of POOL_TOPICS) {
-        const link = screen.queryByRole("link", { name: `Practice ${topic.skill}` });
-        if (topic.section === section) expect(link).toHaveAttribute("href", `/practice/topic/${topic.slug}`);
-        else expect(link).toBeNull();
-      }
-    };
-    expectTopics("rw");
-    fireEvent.click(within(screen.getByRole("radiogroup", { name: "Topics for" })).getByRole("radio", { name: "Math" }));
-    expectTopics("math");
+    for (const topic of POOL_TOPICS) {
+      expect(screen.getByRole("link", { name: `Practice ${topic.skill}` })).toHaveAttribute("href", `/practice/topic/${topic.slug}`);
+    }
   });
 
   it("checks each answer, keeps misses for review and counts toward the streak", () => {
@@ -94,7 +87,7 @@ describe("Practice by topic", () => {
 
   it("sends an unknown topic back to Practice", () => {
     renderAt("/practice/topic/not-a-topic");
-    expect(screen.getByRole("heading", { level: 1, name: "Pick what to practice" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Practice" })).toBeInTheDocument();
   });
 });
 

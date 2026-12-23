@@ -69,7 +69,7 @@ export function TimerDisplay({
     <div className="flex items-center justify-center gap-2.5 max-[37.5rem]:contents">
       {timerHidden ? (
         <>
-          <span className="inline-block min-w-[92px] text-center text-[14px] font-medium text-white/75">
+          <span className="inline-block min-w-[92px] text-center text-[14px] font-medium text-[var(--ink-soft)]">
             Timer hidden
           </span>
           {allowHide && (
@@ -88,7 +88,7 @@ export function TimerDisplay({
         </>
       ) : (
         <>
-          <span className="tabular-timer inline-block min-w-[72px] text-center text-[22px] leading-none text-white">
+          <span className="tabular-timer inline-block min-w-[72px] text-center text-[22px] leading-none text-[var(--ink)]">
             {formatSecondsMMSS(seconds)}
           </span>
           {allowHide && (

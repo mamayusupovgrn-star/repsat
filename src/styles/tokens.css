@@ -1,136 +1,90 @@
 /*
- * Repset design tokens — v2 "One More Run" system.
- * Flat colour, square corners, tone steps instead of lines and shadows.
- * Every component references these variables, never raw hex.
- *
- * Re-declared on .theme-auto so the legacy var() aliases resolve against night values there,
- * and on .theme-light for islands that stay light at night (exam illustrations, the yellow timing field).
+ * Repset design tokens. Ink on white, one soft panel tone, and lime only where something was got right.
+ * Every component uses these names, never raw hex. They are declared again on .theme-auto so the
+ * aliases at the end pick up the dark values there. The timed test stays light, like test day.
  */
 :root,
-.theme-auto,
-.theme-light {
-  /* Ground, surfaces and ink */
-  --ground: #f3f4f7;
+.theme-auto {
+  --ground: #ffffff;
   --surface: #ffffff;
-  --surface-2: #e9ebf0;
-  --surface-3: #dcdfe6;
-  --ink: #0b1033;
-  --ink-soft: #4a5168;
-  --ink-faint: #6b7186;
-
-  /* Lines are reserved for form fields, tables and exam controls */
-  --line: #cdd1da;
-  --line-strong: #7a8297;
-
-  /* Brand */
-  --accent: #2e47c2;
-  --accent-strong: #233799;
-  --accent-soft: #e4e9fb;
-  --accent-line: #9aabeb;
-  --signal: #fedb00;
-  /* Navy fills (score card, footer, exam chrome) stay dark in both themes; --ink is text */
-  --navy: #0b1033;
-  /* Text on fills painted with --ink (primary button, segmented thumb) */
+  --surface-2: #f5f6f7;
+  --surface-3: #e8eaed;
+  --ink: #15181c;
+  --ink-soft: #636a72;
+  --line: #e4e6e9;
+  /* Edges of things you type into or press need 3:1 */
+  --line-strong: #878e96;
+  --track: #e6e8eb;
+  --thumb: #ffffff;
   --on-ink: #ffffff;
+  --glass: rgba(255, 255, 255, 0.8);
+  --lime: #b8f23a;
+  --go: #6fae0b;
 
-  /* Frosted glass over the drifting blobs */
-  --glass: rgba(255, 255, 255, 0.5);
-  --glass-strong: rgba(255, 255, 255, 0.8);
-  --glass-edge: rgba(255, 255, 255, 0.8);
+  --color-success-text: #2f7d1f;
+  --color-success-bg: #f0f8e6;
+  --color-error-text: #c0362c;
+  --color-error-bg: #fdf1ef;
+  --color-warning-text: #8a5a00;
+  --color-warning-bg: #fdf4dc;
 
-  /* Liquid background blobs: saturated versions of the highlighter colours */
-  --blob-blue: #8fb3ff;
-  --blob-pink: #ff9cc6;
-
-  /* Highlighter colours (also the colour fields of the homepage) */
+  /* Highlighter colours */
   --color-hl-yellow: #fff1a8;
   --color-hl-blue: #d6e6ff;
   --color-hl-pink: #ffd6e7;
   --color-hl-green: #d9f2e1;
 
-  /* Semantic states (text >= 4.5:1 on white) */
-  --color-success-text: #176b3a;
-  --color-success-bg: #eaf5ee;
-  --color-error-text: #b42336;
-  --color-error-bg: #fcecee;
-  --color-warning-text: #8a5a00;
-  --color-warning-bg: #fff4d6;
-
-  /* Legacy names kept so older components resolve to the new palette */
-  --color-brand-primary: var(--accent);
-  --color-brand-primary-hover: var(--accent-strong);
+  /* The accent is the ink itself */
+  --accent: var(--ink);
+  --accent-strong: var(--ink);
+  --accent-soft: var(--surface-2);
+  --accent-line: var(--line);
+  --color-brand-primary: var(--ink);
+  --color-brand-primary-hover: var(--ink);
   --color-brand-navy: var(--ink);
-  --color-brand-soft: var(--accent-soft);
-  --color-brand-accent: var(--signal);
-  --color-bg-page: var(--ground);
+  --color-brand-soft: var(--surface-2);
+  --color-bg-page: var(--surface-2);
   --color-bg-surface: var(--surface);
   --color-text-primary: var(--ink);
   --color-text-secondary: var(--ink-soft);
   --color-border-subtle: var(--line);
   --color-border-control: var(--line-strong);
 
-  /* Typography */
-  --font-display: "Big Shoulders Variable", "Arial Narrow", system-ui, sans-serif;
-  --font-ui: "Public Sans Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
+  --font-ui: "Archivo Variable", system-ui, -apple-system, "Segoe UI", sans-serif;
   --font-reading: "Noto Serif", Georgia, serif;
   --font-math-support: "STIX Two Text", "Noto Serif", Georgia, serif;
 
-  /* Type steps (homepage uses five; app screens reuse small/body/lead) */
-  --step-small: clamp(0.8125rem, 0.79rem + 0.1vw, 0.875rem);
-  --step-body: clamp(1.0625rem, 1rem + 0.25vw, 1.1875rem);
-  --step-lead: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
-  --step-head: clamp(2.5rem, 1.2rem + 5vw, 5.5rem);
+  --focus-ring: 2px solid var(--ink);
+  --focus-offset: 3px;
 
-  /* Layout */
-  --margin: clamp(16px, 2.2vw, 32px);
-  --section-gap: clamp(96px, 12vw, 200px);
-
-  /* Focus ring */
-  --focus-ring: 3px solid var(--accent);
-  --focus-offset: 2px;
-
-  /* Motion */
-  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
-  --dur-press: 140ms;
-  --dur-ui: 200ms;
-  --dur-reveal: 700ms;
+  /* One curve everywhere: quick to answer, slow to settle */
+  --move: cubic-bezier(0.32, 0.72, 0, 1);
 }
 
-/*
- * Night study theme on the public pages (`theme-auto`). <html data-theme> is set by src/theme.ts
- * from the header switch: Auto follows the device, or Light / Dark.
- * The exam itself stays light, like test day.
- */
+/* <html data-theme> is set by src/theme.ts: the header switch, or the device */
 [data-theme="dark"] .theme-auto {
   color-scheme: dark;
-  --ground: #0a0e26;
-  --surface: #141a3d;
-  --surface-2: #1d2452;
-  --surface-3: #283066;
-  --ink: #eef0fa;
-  --ink-soft: #b9bfd9;
-  --ink-faint: #8e95b4;
-  --line: #2f3770;
-  --line-strong: #6b74a6;
-  --accent: #9db0ff;
-  --accent-strong: #c3cfff;
-  --accent-soft: #1f2a66;
-  --accent-line: #4a5bb8;
-  --navy: #161d4f;
-  --on-ink: #0b1033;
-  --blob-blue: #3d5bd9;
-  --blob-pink: #c2417f;
+  --ground: #0c0e11;
+  --surface: #0c0e11;
+  --surface-2: #17191d;
+  --surface-3: #24282e;
+  --ink: #f2f3f5;
+  --ink-soft: #9aa1aa;
+  --line: #282c32;
+  --line-strong: #6d757f;
+  --track: #2a2e34;
+  --thumb: #34393f;
+  --on-ink: #0c0e11;
+  --glass: rgba(12, 14, 17, 0.78);
+  --go: #b8f23a;
+  --color-success-text: #a9dd63;
+  --color-success-bg: #182111;
+  --color-error-text: #ff8d82;
+  --color-error-bg: #2a1614;
+  --color-warning-text: #f0c35a;
+  --color-warning-bg: #2a220f;
   --color-hl-yellow: rgba(254, 219, 0, 0.3);
   --color-hl-blue: rgba(110, 150, 255, 0.32);
   --color-hl-pink: rgba(255, 110, 170, 0.3);
   --color-hl-green: rgba(80, 200, 130, 0.28);
-  --color-success-text: #6fdc9b;
-  --color-success-bg: #12301f;
-  --color-error-text: #ff8a98;
-  --color-error-bg: #3a1420;
-  --color-warning-text: #ffcf5c;
-  --color-warning-bg: #3a2c05;
-  --glass: rgba(20, 26, 61, 0.55);
-  --glass-strong: rgba(29, 36, 82, 0.85);
-  --glass-edge: rgba(255, 255, 255, 0.08);
 }

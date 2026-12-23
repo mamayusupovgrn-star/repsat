@@ -1,5 +1,5 @@
 import { afterEach, describe, expect, it } from "vitest";
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import App from "../src/App";
 import { greetingFor, suggestSection } from "../src/progress/today";
@@ -43,6 +43,15 @@ describe("Today page", () => {
     expect(screen.getByRole("link", { name: /Daily question/ })).toHaveAttribute("href", "/daily");
     expect(screen.getByText("No mistakes due")).toBeInTheDocument();
     expect(screen.getByRole("heading", { level: 2, name: "When is your SAT?" })).toBeInTheDocument();
+  });
+
+  it("puts the next thing to do first and the rest of the plan under it", () => {
+    renderAt("/app");
+    const next = screen.getByRole("region", { name: "Daily question" });
+    expect(within(next).getByRole("link", { name: "Start Daily question" })).toHaveAttribute("href", "/daily");
+    expect(within(next).getByText("One question, about two minutes")).toBeInTheDocument();
+    expect(within(next).queryByText(/module/)).toBeNull();
+    expect(screen.getByRole("button", { name: /Reading & Writing module/ })).toBeInTheDocument();
   });
 
   it("shows the weak-topic empty state with no history", () => {

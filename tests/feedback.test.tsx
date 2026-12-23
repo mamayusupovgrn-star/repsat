@@ -91,10 +91,10 @@ describe("feedback form", () => {
 });
 
 describe("links to the feedback form", () => {
-  it("lead to the form on the site from the sidebar, the page and the footer", () => {
+  it("lead to the form on the site from the page and the footer", () => {
     renderRoute("/about");
     const links = screen.getAllByRole("link", { name: /feedback/i });
-    expect(links.length).toBeGreaterThanOrEqual(3);
+    expect(links.length).toBeGreaterThanOrEqual(2);
     for (const link of links) expect(link).toHaveAttribute("href", "/feedback");
   });
 

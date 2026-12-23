@@ -104,7 +104,7 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
       "Time expired — your module was submitted automatically.",
     );
     expect(
-      screen.getByRole("heading", { level: 2, name: "PRACTICE TEST COMPLETE" }),
+      screen.getByRole("heading", { level: 2, name: "Practice test complete" }),
     ).toBeInTheDocument();
     expect(window.localStorage.getItem(ACTIVE_RUN_STORAGE_KEY)).toBeNull();
     expect(window.localStorage.getItem(RUN_HISTORY_STORAGE_KEY)).not.toBeNull();
@@ -139,7 +139,7 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
       lastSavedAtEpochMs: start,
     });
 
-    renderApp("/practice");
+    renderApp("/practice#modules");
 
     expect(
       screen.getByRole("heading", {
@@ -186,7 +186,7 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
     );
 
     expect(
-      screen.getByRole("heading", { level: 2, name: "PRACTICE TEST COMPLETE" }),
+      screen.getByRole("heading", { level: 2, name: "Practice test complete" }),
     ).toBeInTheDocument();
 
     mathMount.unmount();
@@ -212,7 +212,7 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
       screen.getByRole("heading", { level: 1, name: "Saved Test Review" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { level: 2, name: "PRACTICE TEST COMPLETE" }),
+      screen.getByRole("heading", { level: 2, name: "Practice test complete" }),
     ).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Review Question 1" }));

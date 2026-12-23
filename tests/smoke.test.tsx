@@ -23,14 +23,18 @@ describe("Stage 2 Smoke Test", () => {
     expect(nav.style.getPropertyValue("--i")).toBe("3");
   });
 
-  it("shows the Repset mark and name in the sidebar", () => {
+  it("shows the Repset mark and name at the top", () => {
     render(
       <MemoryRouter initialEntries={["/app"]}>
         <App />
       </MemoryRouter>,
     );
     const home = screen.getByRole("link", { name: "Repset home" });
-    expect(home.querySelector("svg.a-mark")).not.toBeNull();
+    const mark = home.querySelector("svg.a-mark")!;
+    // The R stands on its own, in the color of the text around it: no tile, no colors of its own
+    expect(mark.querySelectorAll("path")).toHaveLength(2);
+    expect(mark.querySelector("rect")).toBeNull();
+    expect(mark).toHaveAttribute("stroke", "currentColor");
     expect(home).toHaveTextContent("Repset");
   });
 

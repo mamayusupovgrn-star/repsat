@@ -26,6 +26,7 @@ function runGoingOn({ pathname, search }: Location): string | null {
  * belongs to the run it was left in, and with no run going it gets a key that is never asked for again.
  */
 export function scrollKey(location: Location): string {
-  if (!location.pathname.startsWith("/run/")) return location.key;
+  // Every page opened by its address has the key "default", so the path tells them apart
+  if (!location.pathname.startsWith("/run/")) return `${location.pathname}:${location.key}`;
   return `${location.key}:${runGoingOn(location) ?? `none-${Date.now()}`}`;
 }

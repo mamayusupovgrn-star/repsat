@@ -28,22 +28,16 @@ const FAQ_ITEMS: Array<{ q: string; a: string }> = [
 
 export function FaqSection() {
   return (
-    <section aria-labelledby="faq-heading" className="h-grid h-wrap h-faq">
-      <h2 id="faq-heading" className="h-head" data-reveal>
+    <section aria-labelledby="faq-heading">
+      <h2 id="faq-heading" className="a-section-title">
         Questions
       </h2>
-      <div className="h-faq-text">
-        {FAQ_ITEMS.map((item, index) => (
-          <p
-            key={item.q}
-            data-reveal
-            style={{ "--i": index % 4 } as React.CSSProperties}
-          >
-            <strong>{item.q}</strong>
-            {item.a}
-          </p>
-        ))}
-      </div>
+      {FAQ_ITEMS.map((item) => (
+        <div key={item.q}>
+          <h3>{item.q}</h3>
+          <p>{item.a}</p>
+        </div>
+      ))}
     </section>
   );
 }

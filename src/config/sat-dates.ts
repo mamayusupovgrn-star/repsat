@@ -22,8 +22,3 @@ export const SAT_TEST_DATES: SatTestDate[] = [
   { date: "2027-11-06", anticipated: true },
   { date: "2027-12-04", anticipated: true },
 ];
-
-/** Dates still ahead of `now` (a test starts around 8 a.m. local time) */
-export function upcomingTestDates(now: Date): SatTestDate[] {
-  return SAT_TEST_DATES.filter((entry) => new Date(`${entry.date}T08:00`) > now);
-}

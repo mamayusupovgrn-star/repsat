@@ -1,9 +1,8 @@
 import { useState } from "react";
-import { Link } from "react-router";
-import { ArrowRight } from "lucide-react";
+import { Row } from "../components/app/Row";
 import { useRunStarter } from "../components/app/useRunStarter";
 import { TestDateCard } from "../components/home/TestDateCard";
-import { TodayChecklist, type ChecklistItem } from "../components/today/TodayChecklist";
+import { TodayPlan, type PlanItem } from "../components/today/TodayPlan";
 import { StreakCard } from "../components/today/StreakCard";
 import { WeakTopicsCard } from "../components/today/WeakTopicsCard";
 import { computeStreak, loadActivity } from "../progress/activity";
@@ -40,7 +39,7 @@ export function TodayPage() {
     };
   });
 
-  const items: ChecklistItem[] = [
+  const items: PlanItem[] = [
     {
       key: "daily",
       title: "Daily question",
@@ -72,7 +71,6 @@ export function TodayPage() {
           title: view.runToday.moduleTitle,
           note: `Done today · ${view.runToday.correctCount}/${view.runToday.totalQuestions}`,
           done: true,
-          subject: view.runToday.runType,
           to: `/review/${view.runToday.runId}`,
         }
       : (() => {
@@ -91,7 +89,6 @@ export function TodayPage() {
                 : `${SECTION_NAMES[view.section]} module · Set ${nextSet}`,
             note: `Practiced least this week · ${SECTION_SIZES[view.section]} questions`,
             done: false,
-            subject: view.section,
             onStart: () => start(moduleRunUrl(view.section, "timed", nextSet)),
           };
         })(),
@@ -101,57 +98,35 @@ export function TodayPage() {
 
   return (
     <>
-      {resumeBanner}
       <div className="a-page">
-        <div className="rs-hero a-today-hero">
-          <div className="rs-hero-text">
-            <h1 className="a-h1">{greetingFor(view.now)}</h1>
-            <p className="a-lede">
-              {view.now.toLocaleDateString(undefined, { weekday: "long", month: "long", day: "numeric" })}. Here is
-              today's practice.
-            </p>
-          </div>
+        <header>
+          <p className="a-sub">{view.now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}</p>
+          <h1 className="a-h1">{greetingFor(view.now)}</h1>
           <TestDateCard runs={runs} />
-        </div>
-
-        <div className="a-today">
-          <TodayChecklist items={items} />
-          <StreakCard log={view.log} today={view.today} current={view.streak.current} longest={view.streak.longest} />
-          <WeakTopicsCard stats={view.stats} />
-          <section className="a-card a-rise" aria-labelledby="last-run" style={{ "--i": 4 } as React.CSSProperties}>
-            <div className="a-card-head">
-              <h2 id="last-run" className="a-h2">
-                Last test
-              </h2>
-              {lastRun && (
-                <span className="a-sub">
-                  {new Date(lastRun.completedAtEpochMs).toLocaleDateString(undefined, { month: "short", day: "numeric" })}
-                </span>
+        </header>
+        {resumeBanner}
+        <TodayPlan items={items} />
+        <StreakCard log={view.log} today={view.today} current={view.streak.current} longest={view.streak.longest} />
+        <WeakTopicsCard stats={view.stats} />
+        <section className="a-card" aria-labelledby="last-run">
+          <h2 id="last-run" className="a-h2">
+            Last test
+          </h2>
+          <ul className="a-list">
+            <li>
+              {lastRun ? (
+                <Row
+                  title={lastRun.moduleTitle}
+                  note={new Date(lastRun.completedAtEpochMs).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
+                  side={`${lastRun.correctCount}/${lastRun.totalQuestions}`}
+                  to={`/review/${lastRun.runId}`}
+                />
+              ) : (
+                <Row title="Choose a module" note="No tests yet. A full module takes about 35 minutes." to="/practice#modules" />
               )}
-            </div>
-            {lastRun ? (
-              <>
-                <p className="a-last">
-                  <span className="a-dot" data-subject={lastRun.runType} />
-                  <span>{lastRun.moduleTitle}</span>
-                  <strong className="a-num">
-                    {lastRun.correctCount}/{lastRun.totalQuestions}
-                  </strong>
-                </p>
-                <Link to={`/review/${lastRun.runId}`} className="a-link">
-                  Review answers <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
-                </Link>
-              </>
-            ) : (
-              <>
-                <p className="a-empty">No tests yet. A full module takes about 35 minutes.</p>
-                <Link to="/practice" className="a-link">
-                  Choose a module <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
-                </Link>
-              </>
-            )}
-          </section>
-        </div>
+            </li>
+          </ul>
+        </section>
       </div>
       {dialogs}
     </>

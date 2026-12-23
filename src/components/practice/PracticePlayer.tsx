@@ -10,16 +10,11 @@ import { ReportQuestion } from "./ReportQuestion";
 import { INITIAL_CALCULATOR_STATE } from "../tools/calculator-state";
 import { GraphingCalculator } from "../tools/GraphingCalculator";
 import { SyncNudge } from "../sync/SyncNudge";
+import { snippet } from "./snippet";
 
 type Choice = "A" | "B" | "C" | "D";
 
 export const DIFFICULTY = { easy: "Easy", medium: "Medium", hard: "Hard" } as const;
-
-/** A one-line preview: the passage when there is one (R&W prompts are generic), else the prompt */
-export function snippet(question: Question): string {
-  const text = (question.passage ?? question.prompt).replace(/[$*_]/g, "").replace(/\s+/g, " ").trim();
-  return text.length > 90 ? `${text.slice(0, 90).trimEnd()}…` : text;
-}
 
 /** Full-screen frame for practice: close button, title, optional centre content (the question boxes) */
 export function PlayerFrame({
@@ -163,13 +158,9 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
 
   const check = () => {
     setGraded(update(graded, index, grade(index)));
-    // Let the result render, then bring it into view
-    requestAnimationFrame(() =>
-      resultRef.current?.scrollIntoView?.({
-        behavior: window.matchMedia?.("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth",
-        block: "nearest",
-      }),
-    );
+    // Let the result slide open (.a-open), then bring it into view
+    const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
+    window.setTimeout(() => resultRef.current?.scrollIntoView?.({ behavior: still ? "auto" : "smooth", block: "nearest" }), still ? 0 : 420);
   };
 
   const finish = () => {
@@ -188,7 +179,7 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
     const right = graded.filter((g) => g?.correct).length;
     return (
       <PlayerFrame title={title} onExit={onExit}>
-        <section className="a-card a-summary a-rise" aria-labelledby="summary-title">
+        <section className="a-summary" aria-labelledby="summary-title">
           <h1 id="summary-title" className="a-h1 a-num">
             {right} of {questions.length} correct
           </h1>
@@ -306,9 +297,9 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
       <p className="sr-only" role="status">
         {result ? resultSentence(question, answer, result.correct) : ""}
       </p>
-      <div key={question.id} className="a-player-body a-rise" data-split={hasLeft}>
+      <div key={question.id} className="a-player-body" data-split={hasLeft}>
         {hasLeft && (
-          <section className="a-card a-player-passage" aria-label={question.section === "rw" ? "Passage" : "Figure"}>
+          <section className="a-player-passage" aria-label={question.section === "rw" ? "Passage" : "Figure"}>
             <PassagePane
               questionId={question.id}
               passage={question.passage}
@@ -318,13 +309,13 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
             />
           </section>
         )}
-        <section className="a-card a-player-question" aria-labelledby="question-title">
+        <section className="a-player-question" aria-labelledby="question-title">
           <div className="a-q-head">
             <h1 id="question-title" className="a-q-title">
               Question {index + 1}
             </h1>
             <span className="a-q-topic">{question.domain}</span>
-            <span className="a-chip">{DIFFICULTY[question.difficulty]}</span>
+            <span className="a-q-topic">{DIFFICULTY[question.difficulty]}</span>
             <span className="a-q-tools">
               {question.section === "math" && (
                 <button
@@ -390,7 +381,7 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
           )}
 
           {result && (
-            <div ref={resultRef}>
+            <div ref={resultRef} className="a-open">
               <Feedback question={question} answer={answer} correct={result.correct} note={result.note} />
             </div>
           )}

@@ -19,7 +19,7 @@ function PaceLine({ label, pace, target }: { label: string; pace: number | null;
 export function StatsRow({ stats }: { stats: PracticeStats }) {
   if (stats.runs === 0) {
     return (
-      <section className="a-card a-rise" aria-label="Practice totals">
+      <section className="a-card" aria-label="Practice totals">
         <p className="a-empty">No tests yet. Finish a Reading &amp; Writing or Math module to fill these in.</p>
       </section>
     );
@@ -27,19 +27,19 @@ export function StatsRow({ stats }: { stats: PracticeStats }) {
 
   return (
     <section className="a-stats" aria-label="Practice totals">
-      <div className="a-card a-stat a-rise" style={{ "--i": 0 } as React.CSSProperties}>
+      <div className="a-card a-stat">
         <p className="a-stat-label">Tests finished</p>
         <p className="a-big a-num">{stats.runs}</p>
       </div>
-      <div className="a-card a-stat a-rise" style={{ "--i": 1 } as React.CSSProperties}>
+      <div className="a-card a-stat">
         <p className="a-stat-label">Hours practiced</p>
         <p className="a-big a-num">{(stats.seconds / 3600).toFixed(1)}</p>
       </div>
-      <div className="a-card a-stat a-rise" style={{ "--i": 2 } as React.CSSProperties}>
+      <div className="a-card a-stat">
         <p className="a-stat-label">Accuracy</p>
         <p className="a-big a-num">{stats.accuracy === null ? "—" : `${stats.accuracy}%`}</p>
       </div>
-      <div className="a-card a-stat a-rise" style={{ "--i": 3 } as React.CSSProperties}>
+      <div className="a-card a-stat">
         <p className="a-stat-label">Pace per question</p>
         <PaceLine label="R&W" pace={stats.pace.rw} target={TEST_DAY_PACE.rw} />
         <PaceLine label="Math" pace={stats.pace.math} target={TEST_DAY_PACE.math} />

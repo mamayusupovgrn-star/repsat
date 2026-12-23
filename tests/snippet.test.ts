@@ -1,0 +1,24 @@
+import { describe, expect, it } from "vitest";
+import { snippet } from "../src/components/practice/snippet";
+import { getAllSectionQuestions } from "../src/data/questions";
+import { POOL_TOPICS } from "../src/data/pool";
+import type { Question } from "../src/data/schemas/question-schema";
+
+const ALL = [...getAllSectionQuestions("rw"), ...getAllSectionQuestions("math"), ...POOL_TOPICS.flatMap((topic) => topic.questions)];
+const short = (prompt: string) => snippet({ prompt } as Question);
+
+describe("the one-line preview of a question", () => {
+  it("turns math code into signs a person can read", () => {
+    expect(short("Side $\\overline{BC}$ of triangle ABC")).toBe("Side BC of triangle ABC");
+    expect(short("angles of $x^\\circ$ and $(2x)^{\\circ}$")).toBe("angles of x° and (2x)°");
+    expect(short("If $\\frac{x+1}{2} \\le 3$")).toBe("If (x+1)/2 ≤ 3");
+    expect(short("What is $\\sqrt{\\frac{1}{4}}$?")).toBe("What is √(1/4)?");
+    expect(short("$\\sqrt[3]{x^2} \\cdot x$")).toBe("³√(x²) · x");
+    expect(short("the graph of $y = x^2 - 3x^{10}$")).toBe("the graph of y = x² - 3x¹⁰");
+  });
+
+  it("leaves no code in any question's preview", () => {
+    const withCode = ALL.map(snippet).filter((text) => /[\\{}]|sqrt|overline/.test(text));
+    expect(withCode).toEqual([]);
+  });
+});

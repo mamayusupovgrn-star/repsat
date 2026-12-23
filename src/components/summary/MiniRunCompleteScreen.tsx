@@ -69,7 +69,7 @@ export function MiniRunCompleteScreen({
       {/* 1. Completion Card */}
       <section
         aria-labelledby="mini-run-complete-heading"
-        className="rounded-none ui-glass ui-reveal ui-stagger-0 p-5 md:p-6"
+        className="rounded-2xl ui-glass ui-reveal ui-stagger-0 p-5 md:p-6"
       >
         <h2
           id="mini-run-complete-heading"
@@ -88,10 +88,10 @@ export function MiniRunCompleteScreen({
           {checklistItems.map((item) => (
             <li
               key={item.id}
-              className={`flex items-center gap-2.5 rounded-none px-3.5 py-2.5 text-[14px] font-medium ${
+              className={`flex items-center gap-2.5 rounded-2xl px-3.5 py-2.5 text-[14px] font-medium ${
                 item.tried
                   ? "border border-[var(--color-success-text)] bg-[var(--color-success-bg)] text-[var(--color-success-text)]"
-                  : "border border-[var(--line)] bg-white/75 text-[var(--ink-soft)]"
+                  : "border border-[var(--line)] bg-[var(--surface)] text-[var(--ink-soft)]"
               }`}
             >
               {item.tried ? (
@@ -123,13 +123,13 @@ export function MiniRunCompleteScreen({
       </section>
 
       {/* 2. Optional 4-Answer Review Toggle Card */}
-      <section className="rounded-none ui-glass ui-reveal ui-stagger-1 p-5 md:p-6">
+      <section className="rounded-2xl ui-glass ui-reveal ui-stagger-1 p-5 md:p-6">
         <button
           type="button"
           aria-expanded={answersExpanded}
           aria-controls={answersPanelId}
           onClick={() => setAnswersExpanded((prev) => !prev)}
-          className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-none ui-btn-secondary px-[18px] py-2.5 text-[15px] font-medium"
+          className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 ui-btn-secondary px-[18px] py-2.5 text-[15px] font-medium"
         >
           <BookOpen size={16} strokeWidth={2} aria-hidden="true" />
           <span>Review the 4 Answers</span>
@@ -142,7 +142,7 @@ export function MiniRunCompleteScreen({
               return (
                 <div
                   key={item.questionId}
-                  className="flex flex-wrap items-center justify-between gap-3 rounded-none border border-[var(--line)] bg-white/85 px-4 py-3"
+                  className="flex flex-wrap items-center justify-between gap-3 rounded-2xl border border-[var(--line)] bg-[var(--surface)] px-4 py-3"
                 >
                   <div className="min-w-0 space-y-0.5">
                     <p className="text-[15px] font-bold text-[var(--ink)]">
@@ -166,7 +166,7 @@ export function MiniRunCompleteScreen({
                       triggerElRef.current = event.currentTarget;
                       setActiveReviewIndex(questionIndex);
                     }}
-                    className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-none ui-btn-secondary px-3 py-1.5 text-[13px] font-medium"
+                    className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 ui-btn-secondary px-3 py-1.5 text-[13px] font-medium"
                   >
                     <BookOpen size={14} strokeWidth={2} aria-hidden="true" />
                     <span>Review</span>
@@ -182,7 +182,7 @@ export function MiniRunCompleteScreen({
       <div className="flex flex-wrap items-center gap-3 ui-reveal ui-stagger-2">
         <Link
           to="/run/rw?mode=timed"
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-none ui-btn-primary px-5 py-2.5 text-[15px] font-medium no-underline"
+          className="inline-flex min-h-[44px] items-center gap-2 ui-btn-primary px-5 py-2.5 text-[15px] font-medium no-underline"
         >
           <span>Start Reading &amp; Writing Module</span>
           <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
@@ -190,7 +190,7 @@ export function MiniRunCompleteScreen({
 
         <Link
           to="/run/math?mode=timed"
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-none ui-btn-secondary px-[18px] py-2.5 text-[15px] font-medium no-underline"
+          className="inline-flex min-h-[44px] items-center gap-2 ui-btn-secondary px-[18px] py-2.5 text-[15px] font-medium no-underline"
         >
           <span>Start Math Module</span>
           <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
@@ -198,7 +198,7 @@ export function MiniRunCompleteScreen({
 
         <Link
           to="/app"
-          className="inline-flex min-h-[44px] items-center gap-2 rounded-none ui-btn-secondary px-[18px] py-2.5 text-[15px] font-medium no-underline"
+          className="inline-flex min-h-[44px] items-center gap-2 ui-btn-secondary px-[18px] py-2.5 text-[15px] font-medium no-underline"
         >
           <Home size={16} strokeWidth={2} aria-hidden="true" />
           <span>Back to Home</span>

@@ -1063,7 +1063,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
               type="button"
               aria-label="Dismiss recovery notice"
               onClick={() => setRecoveryVisible(false)}
-              className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-none text-[var(--color-warning-text)] transition-colors hover:bg-black/5"
+              className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-[var(--color-warning-text)] transition-colors hover:bg-[var(--surface-2)]"
             >
               <X size={16} strokeWidth={2} aria-hidden="true" />
             </button>
@@ -1130,7 +1130,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
         <main {...mainProps} className="mx-auto flex w-full max-w-[1040px] flex-1 flex-col justify-center gap-5 px-4 py-6 md:px-6 md:py-8">
           <section
             aria-label="Math question workspace"
-            className="mx-auto w-full max-w-[760px] rounded-none ui-paper p-5 md:p-7"
+            className="mx-auto w-full max-w-[760px] rounded-2xl ui-paper p-5 md:p-7"
           >
             {questionPaneElement}
           </section>

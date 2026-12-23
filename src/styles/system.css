@@ -1,15 +1,13 @@
 /*
- * Repset UI system (v2).
- * Rules: flat fills, square corners, tone steps between surfaces,
- * lines only on form controls, shadows only on things that float.
+ * Pieces shared by the timed test, the results and the app.
+ * In a layer, so a Tailwind class on the element still wins.
  */
-
-.ui-canvas {
-  background-color: var(--ground);
-  color: var(--ink);
-}
-
 @layer components {
+  .ui-canvas {
+    background-color: var(--ground);
+    color: var(--ink);
+  }
+
   /* ---------- Surfaces ---------- */
   .ui-glass,
   .ui-paper,
@@ -21,195 +19,150 @@
     position: relative;
   }
 
+  /* Bars above and below the test: glass, with one hairline */
+  .x-bar,
   .ui-glass-chrome {
-    position: relative;
     background-color: var(--surface);
-  }
-
-  /* Screen titles inside a run (Check Your Work, summaries): the display face */
-  .x-title {
-    font-family: var(--font-display);
-    font-weight: 800;
-    text-transform: uppercase;
-    font-size: clamp(2.25rem, 1.7rem + 1.8vw, 3.25rem);
-    line-height: 0.92;
     color: var(--ink);
-    text-wrap: balance;
   }
 
-  /* Exam chrome: the ink bar at the top of every run */
   .x-bar {
-    background-color: var(--navy);
-    color: #ffffff;
+    border-bottom: 1px solid var(--line);
   }
 
-  .x-bar :focus-visible {
-    outline-color: var(--signal);
+  .ui-glass-chrome {
+    border-top: 1px solid var(--line);
   }
 
-  .x-chip {
-    background-color: rgba(255, 255, 255, 0.1);
-    color: #ffffff;
-    border-radius: 0;
-    cursor: pointer;
-    transition:
-      background-color var(--dur-ui) var(--ease-out),
-      color var(--dur-ui) var(--ease-out),
-      transform var(--dur-press) var(--ease-out);
-  }
-
-  .x-chip:hover:not(:disabled) {
-    background-color: rgba(255, 255, 255, 0.2);
-  }
-
-  .x-chip:active:not(:disabled) {
-    transform: scale(0.97);
-  }
-
-  .x-chip-on,
-  .x-chip-on:hover:not(:disabled) {
-    background-color: #ffffff;
-    color: var(--navy);
-  }
-
-  .x-label {
-    background-color: rgba(255, 255, 255, 0.1);
-    color: #ffffff;
-  }
-
-  .x-timer-warn {
-    background-color: var(--signal);
-    color: var(--navy);
+  .x-title {
+    margin: 0;
+    font-size: clamp(30px, 3.4vw, 40px);
+    font-weight: 600;
+    line-height: 1.1;
+    letter-spacing: -0.028em;
+    text-wrap: balance;
   }
 
   /* Things that truly float: calculator, reference sheet, navigator, dialogs, popovers */
   .ui-glass-floating {
+    border-radius: 24px;
     background-color: var(--surface);
-    box-shadow: /* taste-skill-ignore: real overlays (dialogs, calculator, popovers) */
-      0 0 0 1px rgba(11, 16, 51, 0.12),
-      0 24px 48px -16px rgba(11, 16, 51, 0.28);
+    box-shadow:
+      0 0 0 1px var(--line),
+      0 24px 64px -20px rgba(12, 14, 17, 0.28);
   }
 
   /* ---------- Buttons ---------- */
   .ui-btn-primary,
   .ui-btn-secondary,
   .ui-btn-active,
-  .ui-btn-ghost {
-    border-radius: 0;
+  .x-chip {
+    border-radius: 999px;
     cursor: pointer;
     transition:
-      background-color var(--dur-ui) var(--ease-out),
-      color var(--dur-ui) var(--ease-out),
-      transform var(--dur-press) var(--ease-out);
+      background-color 0.25s,
+      color 0.25s,
+      opacity 0.25s,
+      transform 0.4s var(--move);
   }
 
-  .ui-btn-primary {
+  .ui-btn-primary,
+  .ui-btn-active,
+  .x-chip-on {
     background-color: var(--ink);
     color: var(--on-ink);
   }
 
-  .ui-btn-primary:hover:not(:disabled) {
-    background-color: var(--accent);
-  }
-
-  .ui-btn-secondary {
+  .ui-btn-secondary,
+  .x-chip,
+  .x-label {
     background-color: var(--surface-2);
     color: var(--ink);
   }
 
-  .ui-btn-secondary:hover:not(:disabled) {
+  .x-label,
+  .x-timer-warn {
+    border-radius: 999px;
+  }
+
+  .x-timer-warn {
+    background-color: var(--color-warning-bg);
+    color: var(--color-warning-text);
+  }
+
+  .x-chip-on {
+    background-color: var(--ink);
+    color: var(--on-ink);
+  }
+
+  .ui-btn-primary:hover:not(:disabled),
+  .ui-btn-active:hover:not(:disabled),
+  .x-chip-on:hover:not(:disabled) {
+    opacity: 0.86;
+  }
+
+  .ui-btn-secondary:hover:not(:disabled),
+  .x-chip:not(.x-chip-on):hover:not(:disabled) {
     background-color: var(--surface-3);
-  }
-
-  /* Toggled-on state for exam tool buttons (Mark for Review, Cross-Out Mode, Calculator …) */
-  .ui-btn-active {
-    background-color: var(--accent-soft);
-    color: var(--accent-strong);
-    outline: 2px solid var(--accent);
-    outline-offset: -2px;
-  }
-
-  .ui-btn-active:hover:not(:disabled) {
-    background-color: #d6ddf8;
-  }
-
-  .ui-btn-ghost {
-    background-color: transparent;
-    color: var(--ink);
-  }
-
-  .ui-btn-ghost:hover:not(:disabled) {
-    background-color: var(--surface-2);
   }
 
   .ui-btn-primary:active:not(:disabled),
   .ui-btn-secondary:active:not(:disabled),
   .ui-btn-active:active:not(:disabled),
-  .ui-btn-ghost:active:not(:disabled) {
+  .x-chip:active:not(:disabled) {
     transform: scale(0.97);
   }
 
   .ui-btn-primary:disabled,
   .ui-btn-secondary:disabled,
-  .ui-btn-active:disabled,
-  .ui-btn-ghost:disabled {
+  .ui-btn-active:disabled {
     cursor: not-allowed;
     opacity: 0.45;
   }
 
-  .ui-btn-discard {
-    color: var(--color-error-text);
-  }
-
-  .ui-btn-discard:hover:not(:disabled) {
-    background-color: var(--color-error-bg);
-  }
-
   /* ---------- Answer choices ---------- */
-  .ui-option-tile {
-    background-color: var(--surface);
-    border: 2px solid var(--line);
-    border-radius: 0;
+  .ui-option-tile,
+  .ui-option-selected,
+  .ui-option-crossed {
+    min-height: 60px;
+    border: 2px solid transparent;
+    border-radius: 18px;
+    background-color: var(--surface-2);
     transition:
-      border-color var(--dur-ui) var(--ease-out),
-      background-color var(--dur-ui) var(--ease-out),
-      transform var(--dur-press) var(--ease-out);
+      background-color 0.25s,
+      border-color 0.25s,
+      opacity 0.4s,
+      transform 0.4s var(--move);
   }
 
-  .ui-option-tile:hover:not(:disabled):not(.ui-option-selected):not(.ui-option-crossed) {
-    border-color: var(--line-strong);
-    background-color: #fafbfc;
+  .ui-option-tile:hover:not(:disabled) {
+    background-color: var(--surface-3);
   }
 
-  .ui-option-tile:active:not(:disabled):not(.ui-option-crossed) {
-    transform: scale(0.992);
+  .ui-option-tile:active:not(:disabled) {
+    transform: scale(0.99);
   }
 
   .ui-option-selected {
-    background-color: var(--accent-soft);
-    border: 2px solid var(--accent);
-    border-radius: 0;
-    outline: 1px solid var(--accent);
-    outline-offset: -3px;
+    border-color: var(--ink);
   }
 
   .ui-option-crossed {
-    background-color: var(--ground);
-    border: 2px solid var(--line);
-    border-radius: 0;
+    border-color: var(--line);
+    background-color: transparent;
   }
 
   /* ---------- Inputs ---------- */
   .ui-input-well {
+    border: 1px solid var(--line-strong);
+    border-radius: 14px;
     background-color: var(--surface);
-    border: 2px solid var(--line-strong);
-    border-radius: 0;
-    transition: border-color var(--dur-ui) var(--ease-out);
+    transition: border-color 0.25s;
   }
 
   .ui-input-well:focus,
   .ui-input-well:focus-within {
-    border-color: var(--accent);
+    border-color: var(--ink);
   }
 
   .ui-input-well-error,
@@ -218,198 +171,56 @@
     border-color: var(--color-error-text);
   }
 
-  /* ---------- Rows and cards ---------- */
-  .ui-card-interactive {
-    transition: background-color var(--dur-ui) var(--ease-out);
-  }
-
-  .ui-card-interactive:hover {
-    background-color: #fafbfc;
-  }
-
-  /* ---------- Small pieces ---------- */
   .ui-tabular {
     font-variant-numeric: tabular-nums;
   }
 
-  .ui-meta-pill {
-    display: inline-flex;
-    align-items: center;
-    background-color: var(--surface-2);
-    color: var(--ink);
-    font-size: var(--step-small);
-    font-weight: 500;
-    padding: 4px 10px;
-  }
-
-  .ui-section-h2 {
-    font-family: var(--font-display);
-    font-weight: 800;
-    text-transform: uppercase;
-    font-size: clamp(2.25rem, 1.5rem + 2.6vw, 3.75rem);
-    line-height: 0.92;
-    letter-spacing: -0.005em;
-    color: var(--ink);
-  }
-
-  .ui-card-h3 {
-    font-size: 1.25rem;
-    font-weight: 700;
-    line-height: 1.25;
-    color: var(--ink);
-  }
-
-  .ui-header-link {
-    display: inline-flex;
-    align-items: center;
-    min-height: 44px;
-    padding: 0 10px;
-    font-size: 15px;
-    font-weight: 500;
-    color: var(--ink);
-    text-decoration: none;
-    transition: color var(--dur-ui) var(--ease-out);
-  }
-
-  .ui-header-link:hover {
-    color: var(--accent);
-  }
-
-  /* ---------- Segmented control (timing mode) ---------- */
-  .ui-segmented-track {
-    position: relative;
-    border-radius: 14px;
-    display: inline-grid;
-    grid-template-columns: 1fr 1fr;
-    background-color: var(--surface-2);
-    padding: 4px;
-    max-width: 100%;
-  }
-
-  .ui-segmented-thumb {
-    position: absolute;
-    top: 4px;
-    bottom: 4px;
-    left: 4px;
-    width: calc(50% - 4px);
-    border-radius: 10px;
-    background-color: var(--ink);
-    transition: transform 260ms var(--ease-out);
-  }
-
-  .ui-segmented-thumb-right {
-    transform: translateX(100%);
-  }
-
-  .ui-segmented-btn {
-    position: relative;
-    z-index: 1;
-    min-height: 44px;
-    padding: 0 14px;
-    font-size: 14px;
-    font-weight: 600;
-    color: var(--ink);
-    background: transparent;
-    border: 0;
-    border-radius: 0;
-    cursor: pointer;
-    white-space: nowrap;
-    transition: color var(--dur-ui) var(--ease-out);
-  }
-
-  @media (min-width: 440px) {
-    .ui-segmented-btn {
-      padding: 0 20px;
-      font-size: 15px;
-    }
-  }
-
-  /* The thumb slides; once it lands the button takes the same ink fill, so
-     its label is measured (and read) against ink, not the track. */
-  .ui-segmented-btn-active,
-  .ui-segmented-btn-active:hover {
-    border-radius: 10px;
-    color: var(--on-ink);
-    background-color: var(--ink);
-    transition:
-      color var(--dur-ui) var(--ease-out),
-      background-color 0s linear 260ms;
-  }
-
   /* ---------- Entrances ---------- */
-  .ui-enter-modal {
-    animation: uiModalEnter var(--dur-ui) var(--ease-out) both;
-  }
-
+  .ui-enter-modal,
   .ui-enter-popover {
-    animation: uiPopoverEnter var(--dur-ui) var(--ease-out) both;
+    animation: uiFloat 0.4s var(--move) both;
   }
 
   .ui-reveal {
-    animation: uiRevealEnter 420ms var(--ease-out) both;
+    animation: uiRise 0.7s var(--move) both;
   }
 
-  .ui-stagger-0 { animation-delay: 0ms; }
   .ui-stagger-1 { animation-delay: 60ms; }
   .ui-stagger-2 { animation-delay: 120ms; }
   .ui-stagger-3 { animation-delay: 180ms; }
-  .ui-stagger-4 { animation-delay: 240ms; }
 
   .ui-question-enter {
-    animation: uiQuestionEnter 220ms var(--ease-out) both;
+    animation: uiFade 0.3s var(--move) both;
   }
 
   /* A new page fades in live (PageTransition). Backwards fill only: a fill that outlasts the
      animation would keep a stacking context on every page, under its dialogs */
   .ui-route-enter {
-    animation: uiRouteEnter 260ms var(--ease-out) 90ms backwards;
+    animation: uiFade 0.4s var(--move) 0.09s backwards;
   }
 }
 
-@keyframes uiModalEnter {
-  from { opacity: 0; transform: translateY(12px) scale(0.985); }
-  to { opacity: 1; transform: none; }
+@keyframes uiFloat {
+  from { opacity: 0; transform: translateY(10px) scale(0.985); }
 }
 
-@keyframes uiPopoverEnter {
-  from { opacity: 0; transform: translateY(6px); }
-  to { opacity: 1; transform: none; }
-}
-
-@keyframes uiRevealEnter {
+@keyframes uiRise {
   from { opacity: 0; transform: translateY(14px); }
-  to { opacity: 1; transform: none; }
 }
 
-@keyframes uiQuestionEnter {
+@keyframes uiFade {
   from { opacity: 0; }
-  to { opacity: 1; }
 }
 
-@keyframes uiRouteEnter {
-  from { opacity: 0; }
-  to { opacity: 1; }
-}
-
+/* Nothing travels for people who asked their device for less motion */
 @media (prefers-reduced-motion: reduce) {
-  .ui-enter-modal,
-  .ui-enter-popover,
-  .ui-reveal,
-  .ui-question-enter,
-  .ui-route-enter {
-    animation: none;
-  }
-
-  .ui-segmented-thumb {
-    transition: none;
-  }
-
-  .ui-btn-primary:active,
-  .ui-btn-secondary:active,
-  .ui-btn-active:active,
-  .ui-btn-ghost:active,
-  .ui-option-tile:active {
-    transform: none;
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-delay: 0ms !important;
+    transition-duration: 0.01ms !important;
+    transition-delay: 0ms !important;
   }
 }
 
@@ -436,26 +247,26 @@
 
   ::view-transition-group(*) {
     animation-duration: 360ms;
-    animation-timing-function: var(--ease-out);
+    animation-timing-function: var(--move);
   }
 }
 
 /* The app's top bar and tab bar (AppShell) get their own layers. Without them the page's layer is
    painted over the whole root, so content that scrolled behind a bar showed on top of it mid-change.
    They don't fade: the old picture is hidden and the new one is live, so the nav pill still slides. */
-::view-transition-group(app-side),
+::view-transition-group(app-top),
 ::view-transition-group(app-nav) {
   z-index: 10;
   animation: none;
 }
 
-::view-transition-old(app-side),
+::view-transition-old(app-top),
 ::view-transition-old(app-nav) {
   animation: none;
   opacity: 0;
 }
 
-::view-transition-new(app-side),
+::view-transition-new(app-top),
 ::view-transition-new(app-nav) {
   animation: none;
 }

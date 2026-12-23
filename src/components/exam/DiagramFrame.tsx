@@ -14,12 +14,12 @@ export function DiagramFrame({ asset, onZoom }: DiagramFrameProps) {
   if (asset.kind === "table" && asset.tableData) {
     const { caption, headers, rows } = asset.tableData;
     return (
-      <figure className="rounded-none border border-[var(--line)] bg-[var(--ground)] p-3.5">
+      <figure className="rounded-2xl border border-[var(--line)] bg-[var(--ground)] p-3.5">
         <figcaption className="mb-2.5 text-[14px] font-bold text-[var(--ink)]">
           <MathText text={caption || asset.title} />
         </figcaption>
 
-        <div className="overflow-x-auto rounded-none border border-[var(--line)] bg-[var(--surface)]">
+        <div className="overflow-x-auto rounded-2xl border border-[var(--line)] bg-[var(--surface)]">
           <table
             aria-label={asset.altText}
             className="w-full border-collapse text-left text-[14px]"
@@ -62,7 +62,7 @@ export function DiagramFrame({ asset, onZoom }: DiagramFrameProps) {
 
   if (asset.kind === "svg" && asset.svgMarkup) {
     return (
-      <figure className="rounded-none border border-[var(--line)] bg-[var(--ground)] p-4">
+      <figure className="rounded-2xl border border-[var(--line)] bg-[var(--ground)] p-4">
         <div className="mb-3 flex flex-wrap items-center justify-between gap-2">
           <figcaption className="text-[14px] font-bold text-[var(--ink)]">
             {asset.title}
@@ -73,7 +73,7 @@ export function DiagramFrame({ asset, onZoom }: DiagramFrameProps) {
               ref={zoomButtonRef}
               type="button"
               onClick={() => onZoom?.(asset, zoomButtonRef.current)}
-              className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 rounded-none ui-btn-secondary px-3 py-1.5 text-[13px] font-medium"
+              className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 ui-btn-secondary px-3 py-1.5 text-[13px] font-medium"
             >
               <ZoomIn size={16} strokeWidth={2} aria-hidden="true" />
               <span>Zoom diagram</span>
@@ -84,7 +84,7 @@ export function DiagramFrame({ asset, onZoom }: DiagramFrameProps) {
         <div
           role="img"
           aria-label={asset.altText}
-          className="flex justify-center overflow-x-auto rounded-none border border-[var(--line)] bg-white p-3 [&_svg]:h-auto [&_svg]:max-w-full"
+          className="flex justify-center overflow-x-auto rounded-2xl border border-[var(--line)] bg-white p-3 [&_svg]:h-auto [&_svg]:max-w-full"
           dangerouslySetInnerHTML={{ __html: asset.svgMarkup }}
         />
       </figure>

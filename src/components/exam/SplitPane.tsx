@@ -83,8 +83,8 @@ export function SplitPane({
           onClick={() => setMobileTab("left")}
           className={
             mobileTab === "left"
-              ? "min-h-[44px] flex-1 cursor-pointer rounded-none ui-btn-primary px-3 py-2 text-[14px] font-bold"
-              : "min-h-[44px] flex-1 cursor-pointer rounded-none ui-btn-secondary px-3 py-2 text-[14px] font-medium"
+              ? "min-h-[44px] flex-1 cursor-pointer ui-btn-primary px-3 py-2 text-[14px] font-bold"
+              : "min-h-[44px] flex-1 cursor-pointer ui-btn-secondary px-3 py-2 text-[14px] font-medium"
           }
         >
           {leftLabel}
@@ -96,8 +96,8 @@ export function SplitPane({
           onClick={() => setMobileTab("right")}
           className={
             mobileTab === "right"
-              ? "min-h-[44px] flex-1 cursor-pointer rounded-none ui-btn-primary px-3 py-2 text-[14px] font-bold"
-              : "min-h-[44px] flex-1 cursor-pointer rounded-none ui-btn-secondary px-3 py-2 text-[14px] font-medium"
+              ? "min-h-[44px] flex-1 cursor-pointer ui-btn-primary px-3 py-2 text-[14px] font-bold"
+              : "min-h-[44px] flex-1 cursor-pointer ui-btn-secondary px-3 py-2 text-[14px] font-medium"
           }
         >
           {rightLabel}
@@ -107,7 +107,7 @@ export function SplitPane({
       {/* Split Workspace Container */}
       <div
         ref={containerRef}
-        className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col px-3 py-4 md:min-h-[calc(100vh-124px)] md:flex-row md:px-5 md:py-5"
+        className="mx-auto flex w-full max-w-[1440px] flex-1 flex-col px-3 py-4 md:min-h-[calc(100vh-126px)] md:flex-row md:px-5 md:py-5"
       >
         {/* Left Pane — High-Contrast Frosted Paper (::before blur keeps fixed popovers viewport-anchored) */}
         <div

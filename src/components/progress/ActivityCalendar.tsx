@@ -14,7 +14,7 @@ export function ActivityCalendar({ log, today, streak }: { log: ActivityLog; tod
   const total = weeks.flat().reduce((sum, cell) => sum + cell.count, 0);
 
   return (
-    <section className="a-card a-rise" aria-labelledby="activity-title" style={{ "--i": 2 } as React.CSSProperties}>
+    <section className="a-card" aria-labelledby="activity-title">
       <div className="a-card-head">
         <h2 id="activity-title" className="a-h2">
           Last 12 weeks

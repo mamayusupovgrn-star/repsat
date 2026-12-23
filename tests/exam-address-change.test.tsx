@@ -31,7 +31,7 @@ function openLongSetOnQuestion15() {
 
 function expectShortSetFromTheStart() {
   expect(screen.getByRole("button", { name: "Question 1 of 10" })).toBeInTheDocument();
-  expect(screen.queryByRole("heading", { name: "PRACTICE TEST COMPLETE" })).toBeNull();
+  expect(screen.queryByRole("heading", { name: "Practice test complete" })).toBeNull();
   // A run of its own, saved under the short set, that can be answered and moved through
   expect(loadActiveRun().run).toMatchObject({ build: "easy-short-1", currentIndex: 0, view: "question", attempts: {} });
   fireEvent.change(screen.getByLabelText("Your Answer"), { target: { value: "7" } });
@@ -62,7 +62,7 @@ describe("the address changing to a shorter set under the test page", () => {
     fireEvent.click(
       within(screen.getByRole("dialog", { name: "Submit this module?" })).getByRole("button", { name: "Submit Module" }),
     );
-    expect(screen.getByRole("heading", { name: "PRACTICE TEST COMPLETE" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { name: "Practice test complete" })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Jump to the short set" }));
 

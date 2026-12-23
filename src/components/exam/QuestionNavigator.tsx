@@ -85,7 +85,7 @@ export function QuestionNavigator({
         width: 360,
         maxWidth: "calc(100vw - 24px)",
       }}
-      className="fixed bottom-[72px] left-1/2 z-40 -translate-x-1/2 rounded-none ui-glass-floating ui-enter-popover p-5"
+      className="fixed bottom-[72px] left-1/2 z-40 -translate-x-1/2 ui-glass-floating ui-enter-popover p-5"
     >
       <div className="flex items-center justify-between gap-2">
         <h2
@@ -102,7 +102,7 @@ export function QuestionNavigator({
             onClose();
             triggerRef.current?.focus();
           }}
-          className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-none text-[var(--ink-soft)] transition-colors hover:bg-[var(--accent-soft)] hover:text-[var(--ink)]"
+          className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[var(--ink-soft)] transition-colors hover:bg-[var(--accent-soft)] hover:text-[var(--ink)]"
         >
           <X size={18} strokeWidth={2} aria-hidden="true" />
         </button>
@@ -174,11 +174,11 @@ export function QuestionNavigator({
               style={
                 isCurrent
                   ? {
-                      boxShadow: "0 0 0 2px #FFFFFF, 0 0 0 4px var(--accent)",
+                      boxShadow: "0 0 0 2px var(--surface), 0 0 0 4px var(--accent)",
                     }
                   : undefined
               }
-              className={`relative flex h-[44px] w-[44px] cursor-pointer items-center justify-center rounded-none text-[14px] font-bold ${
+              className={`relative flex h-[44px] w-[44px] cursor-pointer items-center justify-center rounded-2xl text-[14px] font-bold ${
                 item.answered
                   ? "ui-btn-primary"
                   : "ui-btn-secondary border-dashed"
@@ -215,7 +215,7 @@ export function QuestionNavigator({
             onGoToCheckYourWork();
             onClose();
           }}
-          className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center rounded-none ui-btn-primary px-4 py-2 text-[14px] font-medium"
+          className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center ui-btn-primary px-4 py-2 text-[14px] font-medium"
         >
           Go to Check Your Work
         </button>

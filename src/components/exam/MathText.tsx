@@ -98,7 +98,6 @@ export function MathText({ text }: MathTextProps) {
             style={{
               display: "inline-block",
               overflow: "visible",
-              verticalAlign: "middle",
             }}
             dangerouslySetInnerHTML={{ __html: html }}
           />

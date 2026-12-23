@@ -63,7 +63,7 @@ export function CheckYourWorkScreen({
   return (
     <section
       aria-labelledby="check-your-work-heading"
-      className="mx-auto my-6 w-[calc(100%-32px)] max-w-[820px] rounded-none ui-glass ui-reveal ui-stagger-0 p-5 md:w-full md:p-7"
+      className="mx-auto my-6 w-[calc(100%-32px)] max-w-[820px] rounded-2xl ui-glass ui-reveal ui-stagger-0 p-5 md:w-full md:p-7"
     >
       <p className="mb-1 text-[13px] font-medium text-[var(--ink-soft)]">
         {moduleTitle}
@@ -83,17 +83,17 @@ export function CheckYourWorkScreen({
 
       {/* Status Summary Strip */}
       <div className="mt-4 mb-5 flex flex-wrap gap-3">
-        <div className="inline-flex items-center gap-1.5 rounded-none border border-[var(--color-success-text)] bg-[var(--color-success-bg)] px-3.5 py-1.5 text-[14px] font-medium text-[var(--color-success-text)]">
+        <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-success-text)] bg-[var(--color-success-bg)] px-3.5 py-1.5 text-[14px] font-medium text-[var(--color-success-text)]">
           <CheckCircle2 size={16} strokeWidth={2} aria-hidden="true" />
           <span>Answered: {answeredCount}</span>
         </div>
 
-        <div className="inline-flex items-center gap-1.5 rounded-none border border-[var(--line)] bg-white/80 px-3.5 py-1.5 text-[14px] font-medium text-[var(--ink)]">
+        <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--line)] bg-[var(--surface)] px-3.5 py-1.5 text-[14px] font-medium text-[var(--ink)]">
           <Circle size={16} strokeWidth={2} aria-hidden="true" />
           <span>Unanswered: {unansweredCount}</span>
         </div>
 
-        <div className="inline-flex items-center gap-1.5 rounded-none border border-[var(--color-warning-text)] bg-[var(--color-warning-bg)] px-3.5 py-1.5 text-[14px] font-medium text-[var(--color-warning-text)]">
+        <div className="inline-flex items-center gap-1.5 rounded-full border border-[var(--color-warning-text)] bg-[var(--color-warning-bg)] px-3.5 py-1.5 text-[14px] font-medium text-[var(--color-warning-text)]">
           <Flag size={16} strokeWidth={2} aria-hidden="true" />
           <span>Marked for Review: {flaggedCount}</span>
         </div>
@@ -118,7 +118,7 @@ export function CheckYourWorkScreen({
               disabled={disabled}
               aria-label={tileLabel}
               onClick={() => onSelectQuestion(item.index)}
-              className={`relative flex min-h-[56px] cursor-pointer flex-col items-center justify-center gap-1 rounded-none text-[16px] font-bold disabled:cursor-not-allowed disabled:opacity-60 ${
+              className={`relative flex min-h-[56px] cursor-pointer flex-col items-center justify-center gap-1 rounded-2xl text-[16px] font-bold disabled:cursor-not-allowed disabled:opacity-60 ${
                 item.isAnswered ? "ui-btn-primary" : "ui-btn-secondary border-dashed"
               }`}
             >
@@ -155,7 +155,7 @@ export function CheckYourWorkScreen({
           type="button"
           disabled={disabled}
           onClick={onBackToQuestions}
-          className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-none ui-btn-secondary px-[18px] py-2.5 text-[15px] font-medium disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 ui-btn-secondary px-[18px] py-2.5 text-[15px] font-medium disabled:cursor-not-allowed disabled:opacity-50"
         >
           <ArrowLeft size={18} strokeWidth={2} aria-hidden="true" />
           <span>Back to Questions</span>
@@ -165,7 +165,7 @@ export function CheckYourWorkScreen({
           type="button"
           disabled={disabled}
           onClick={onRequestSubmit}
-          className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 rounded-none ui-btn-primary px-5 py-2.5 text-[15px] font-medium disabled:cursor-not-allowed disabled:opacity-50"
+          className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 ui-btn-primary px-5 py-2.5 text-[15px] font-medium disabled:cursor-not-allowed disabled:opacity-50"
         >
           <span>{submitLabel}</span>
           <Send size={18} strokeWidth={2} aria-hidden="true" />

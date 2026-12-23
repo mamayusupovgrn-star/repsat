@@ -8,7 +8,7 @@ const LEVELS = [
 
 export function DifficultySplit({ stats }: { stats: DifficultyStats }) {
   return (
-    <section className="a-card a-rise" aria-labelledby="difficulty-title" style={{ "--i": 1 } as React.CSSProperties}>
+    <section className="a-card" aria-labelledby="difficulty-title">
       <div className="a-card-head">
         <h2 id="difficulty-title" className="a-h2">
           By difficulty
@@ -19,16 +19,12 @@ export function DifficultySplit({ stats }: { stats: DifficultyStats }) {
           const { accuracy, attempted, correct } = stats[level];
           return (
             <li key={level} className="a-topic">
-              <div className="a-topic-head">
-                <span className="a-topic-name">{label}</span>
-                <span className="a-topic-pct a-num">{accuracy === null ? "—" : `${accuracy}%`}</span>
-              </div>
-              <div className="a-bar" data-tone={accuracy === null ? undefined : accuracyTone(accuracy)}>
+              <span className="a-topic-name">{label}</span>
+              <span className="a-bar" data-tone={accuracy === null ? undefined : accuracyTone(accuracy)}>
                 <span style={{ "--pct": `${accuracy ?? 0}%`, "--i": i } as React.CSSProperties} />
-              </div>
-              <p className="a-topic-meta a-num">
-                {attempted === 0 ? "Not tried yet" : `${correct} of ${attempted} right`}
-              </p>
+              </span>
+              <span className="a-topic-pct a-num">{accuracy === null ? "—" : `${accuracy}%`}</span>
+              <span className="a-topic-meta a-num">{attempted === 0 ? "Not tried yet" : `${correct} of ${attempted} right`}</span>
             </li>
           );
         })}

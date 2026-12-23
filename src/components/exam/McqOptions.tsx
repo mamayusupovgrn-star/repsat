@@ -61,7 +61,7 @@ export function McqOptions({
             "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--ground)] text-[14px] font-bold text-[var(--ink-soft)]";
         } else if (isSelected) {
           badgeClassName =
-            "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--accent-strong)] bg-[var(--accent)] text-[14px] font-bold text-white";
+            "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--accent-strong)] bg-[var(--accent)] text-[14px] font-bold text-[var(--on-ink)]";
         } else {
           badgeClassName =
             "flex h-7 w-7 shrink-0 items-center justify-center rounded-full border border-[var(--line)] bg-[var(--surface)] text-[14px] font-bold text-[var(--ink)]";
@@ -118,7 +118,7 @@ export function McqOptions({
                 }
                 aria-pressed={isCrossedOut}
                 onClick={() => onToggleCrossOut(choice.id)}
-                className="inline-flex min-h-[44px] min-w-[44px] shrink-0 cursor-pointer items-center justify-center self-center rounded-none ui-btn-secondary md:min-h-[36px] md:min-w-[36px]"
+                className="inline-flex min-h-[44px] min-w-[44px] shrink-0 cursor-pointer items-center justify-center self-center ui-btn-secondary md:min-h-[36px] md:min-w-[36px]"
               >
                 {isCrossedOut ? (
                   <RotateCcw size={16} strokeWidth={2} aria-hidden="true" />

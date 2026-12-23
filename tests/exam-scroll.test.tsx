@@ -188,7 +188,7 @@ describe("where the test page's screens open", () => {
     expect(scrollTo).toHaveBeenCalledTimes(1);
 
     confirmSubmit();
-    expect(screen.getByRole("heading", { level: 2, name: "PRACTICE TEST COMPLETE" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Practice test complete" })).toBeInTheDocument();
     expect(scrollTo).toHaveBeenCalledTimes(2);
     expect(scrollTo).toHaveBeenLastCalledWith(TOP);
   });

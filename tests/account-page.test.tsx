@@ -247,20 +247,20 @@ describe("Account page, signed in", () => {
 });
 
 describe("sign-in entry points", () => {
-  it("the sidebar links to the account, and says which state you are in", () => {
+  it("the top bar links to the account, and says which state you are in", () => {
     setSync(SIGNED_OUT);
     renderAt("/progress");
-    const nav = screen.getByRole("complementary");
+    const nav = screen.getByRole("banner");
     expect(within(nav).getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/account");
     act(() => setSync(SIGNED_IN));
     expect(within(nav).getByRole("link", { name: "Account" })).toHaveAttribute("href", "/account");
     expect(within(nav).queryByRole("link", { name: "Sign in" })).toBeNull();
   });
 
-  it("the homepage offers sign-in next to Open the app", () => {
+  it("the homepage offers sign-in in the top bar", () => {
     setSync(SIGNED_OUT);
     renderAt("/");
-    const nav = screen.getAllByRole("navigation")[0];
+    const nav = screen.getByRole("banner");
     expect(within(nav).getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/account");
   });
 

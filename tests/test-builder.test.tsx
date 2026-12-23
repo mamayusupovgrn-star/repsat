@@ -52,14 +52,14 @@ describe("practice test picker", () => {
   const stats = () => within(ticket()).getAllByRole("definition").map((dd) => dd.textContent);
 
   it("starts on a medium R&W short test and says what it holds before the clock starts", () => {
-    renderAt("/practice");
+    renderAt("/practice#build");
     expect(within(ticket()).getByText("Reading & Writing · Medium · Short 1")).toBeInTheDocument();
     expect(stats().slice(0, 2)).toEqual(["10", "12"]);
     expect(startLink()).toHaveAttribute("href", "/run/rw?mode=timed&build=medium-short-1");
   });
 
   it("builds the link from section, length, difficulty and timing", () => {
-    renderAt("/practice");
+    renderAt("/practice#build");
     pick("Section", "Math");
     pick("Length", "Module");
     pick("Difficulty", "Hard");
@@ -72,7 +72,7 @@ describe("practice test picker", () => {
 
   it("offers the next test you haven't finished and marks the finished ones", () => {
     saveBuiltRun("hard-short-1");
-    renderAt("/practice");
+    renderAt("/practice#build");
     pick("Difficulty", "Hard");
     expect(startLink()).toHaveAttribute("href", "/run/rw?mode=timed&build=hard-short-2");
     const squares = screen.getByRole("radiogroup", { name: "Hard tests: 1 of 19 finished" });
@@ -81,7 +81,7 @@ describe("practice test picker", () => {
   });
 
   it("lets you pick any test by number, and starts over when the kind of test changes", () => {
-    renderAt("/practice");
+    renderAt("/practice#build");
     pick("Medium tests: 0 of 19 finished", "Test 4");
     expect(startLink()).toHaveAttribute("href", "/run/rw?mode=timed&build=medium-short-4");
     expect(within(ticket()).getByText("Reading & Writing · Medium · Short 4")).toBeInTheDocument();
@@ -90,7 +90,7 @@ describe("practice test picker", () => {
   });
 
   it("shows each length's size on its tile for the chosen section", () => {
-    renderAt("/practice");
+    renderAt("/practice#build");
     const length = screen.getByRole("radiogroup", { name: "Length" });
     expect(within(length).getByRole("radio", { name: "Module" })).toHaveAccessibleDescription(/27 questions · 32 min/);
     pick("Section", "Math");
@@ -98,11 +98,13 @@ describe("practice test picker", () => {
     expect(within(length).getByRole("radio", { name: "Module" })).toHaveAccessibleDescription(/22 questions · 35 min/);
   });
 
-  it("shows the difficulty split of the mixed sets and of each topic", () => {
-    renderAt("/practice");
+  it("shows the difficulty split of the mixed sets, and how many questions each skill has", () => {
+    renderAt("/practice#modules");
     expect(screen.getAllByText("8 easy · 14 medium · 5 hard").length).toBeGreaterThan(0);
     expect(screen.getAllByText("7 easy · 11 medium · 4 hard").length).toBeGreaterThan(0);
-    expect(screen.getAllByText("19 easy · 19 medium · 19 hard").length).toBeGreaterThan(0);
+    cleanup();
+    renderAt("/practice");
+    expect(screen.getAllByText("57 questions").length).toBeGreaterThan(0);
   });
 
   it("runs a built test in the exam player, with directions that match its size", () => {

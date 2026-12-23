@@ -77,7 +77,7 @@ export function DirectionsPanel({
     <section
       id={panelId}
       aria-label="Module directions"
-      className="w-full border-b ui-glass-floating ui-enter-modal px-4 py-4 md:px-6"
+      className="w-full border-b border-[var(--line)] bg-[var(--surface)] ui-enter-modal px-4 py-4 md:px-6"
     >
       <div className="mx-auto flex w-full max-w-[800px] flex-col gap-3">
         <div className="flex flex-wrap items-center justify-between gap-2">
@@ -87,7 +87,7 @@ export function DirectionsPanel({
           <button
             type="button"
             onClick={onClose}
-            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 rounded-none ui-btn-secondary px-3.5 py-2 text-[14px] font-medium md:min-h-[40px]"
+            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1.5 ui-btn-secondary px-3.5 py-2 text-[14px] font-medium md:min-h-[40px]"
           >
             <X size={18} strokeWidth={2} aria-hidden="true" />
             <span>Close directions</span>

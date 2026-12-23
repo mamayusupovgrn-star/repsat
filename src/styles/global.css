@@ -2,25 +2,9 @@
 @import "./tokens.css";
 @import "./fonts.css";
 @import "./system.css";
-@import "./home.css";
 @import "./app.css";
-@import "./landing.css";
 
-/* Expose tokens to Tailwind utilities: bg-ink, text-ink-soft, font-display … */
 @theme inline {
-  --color-ground: var(--ground);
-  --color-surface: var(--surface);
-  --color-surface-2: var(--surface-2);
-  --color-surface-3: var(--surface-3);
-  --color-ink: var(--ink);
-  --color-ink-soft: var(--ink-soft);
-  --color-line: var(--line);
-  --color-line-strong: var(--line-strong);
-  --color-accent: var(--accent);
-  --color-accent-strong: var(--accent-strong);
-  --color-accent-soft: var(--accent-soft);
-  --color-signal: var(--signal);
-  --font-display: var(--font-display);
   --font-ui: var(--font-ui);
   --font-reading: var(--font-reading);
   --font-math: var(--font-math-support);
@@ -41,6 +25,12 @@ body {
   text-rendering: optimizeLegibility;
 }
 
+/* The page behind the app follows the switch too, or its edges flash white in the dark */
+html[data-theme="dark"]:has(.theme-auto),
+html[data-theme="dark"]:has(.theme-auto) body {
+  background-color: #0c0e11;
+}
+
 html {
   scroll-behavior: smooth;
 }
@@ -58,8 +48,8 @@ html {
 }
 
 ::selection {
-  background-color: var(--signal);
-  color: var(--ink);
+  background-color: var(--lime);
+  color: #15181c;
 }
 
 a:focus-visible,
@@ -78,7 +68,7 @@ main[tabindex="-1"]:focus-visible {
 }
 
 .tabular-timer {
-  font-family: var(--font-ui);
-  font-weight: 700;
+  font-weight: 600;
   font-variant-numeric: tabular-nums;
+  letter-spacing: -0.02em;
 }

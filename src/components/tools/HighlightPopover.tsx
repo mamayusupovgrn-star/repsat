@@ -104,7 +104,7 @@ export function HighlightPopover({
         width: 280,
         maxWidth: "calc(100vw - 32px)",
       }}
-      className="z-40 rounded-none ui-glass-floating ui-enter-modal p-3.5"
+      className="z-40 ui-glass-floating ui-enter-modal p-3.5"
     >
       <div className="flex items-center justify-between gap-2">
         <h3
@@ -117,7 +117,7 @@ export function HighlightPopover({
           type="button"
           aria-label="Cancel"
           onClick={onCancel}
-          className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-none text-[var(--ink-soft)] transition-colors hover:bg-[var(--accent-soft)] hover:text-[var(--ink)]"
+          className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-[var(--ink-soft)] transition-colors hover:bg-[var(--accent-soft)] hover:text-[var(--ink)]"
         >
           <X size={16} strokeWidth={2} aria-hidden="true" />
         </button>
@@ -176,7 +176,7 @@ export function HighlightPopover({
           <button
             type="button"
             onClick={onDelete}
-            className="inline-flex min-h-[36px] cursor-pointer items-center gap-1 rounded-none border border-[var(--color-error-text)] bg-[var(--color-error-bg)] px-2.5 py-1.5 text-[13px] font-medium text-[var(--color-error-text)] transition-opacity hover:opacity-90"
+            className="inline-flex min-h-[36px] cursor-pointer items-center gap-1 rounded-full border border-[var(--color-error-text)] bg-[var(--color-error-bg)] px-2.5 py-1.5 text-[13px] font-medium text-[var(--color-error-text)] transition-opacity hover:opacity-90"
           >
             <Trash2 size={14} strokeWidth={2} aria-hidden="true" />
             <span>Delete highlight</span>
@@ -189,14 +189,14 @@ export function HighlightPopover({
           <button
             type="button"
             onClick={onCancel}
-            className="inline-flex min-h-[36px] cursor-pointer items-center justify-center rounded-none ui-btn-secondary px-3 py-1.5 text-[13px] font-medium"
+            className="inline-flex min-h-[36px] cursor-pointer items-center justify-center ui-btn-secondary px-3 py-1.5 text-[13px] font-medium"
           >
             Cancel
           </button>
           <button
             type="button"
             onClick={() => onSave(color, note.trim().slice(0, 240))}
-            className="inline-flex min-h-[36px] cursor-pointer items-center justify-center rounded-none ui-btn-primary px-3 py-1.5 text-[13px] font-medium"
+            className="inline-flex min-h-[36px] cursor-pointer items-center justify-center ui-btn-primary px-3 py-1.5 text-[13px] font-medium"
           >
             Save
           </button>

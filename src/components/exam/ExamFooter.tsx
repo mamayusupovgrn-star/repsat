@@ -52,7 +52,7 @@ export function ExamFooter({
             href={feedbackPath(questionId)}
             target="_blank"
             rel="noopener noreferrer"
-            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-none text-[14px] font-medium text-[var(--ink)] no-underline hover:text-[var(--accent)] hover:underline md:min-h-[40px]"
+            className="inline-flex min-h-[44px] items-center gap-1.5 rounded-full text-[14px] font-medium text-[var(--ink)] no-underline hover:text-[var(--accent)] hover:underline md:min-h-[40px]"
           >
             <Flag
               size={18}
@@ -74,7 +74,7 @@ export function ExamFooter({
             aria-controls={NAVIGATOR_POPOVER_ID}
             disabled={isLocked}
             onClick={onToggleNavigator}
-            className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 rounded-none ui-btn-secondary px-4 py-2 text-[14px] font-medium disabled:cursor-not-allowed disabled:opacity-50 md:min-h-[40px]"
+            className="inline-flex min-h-[44px] cursor-pointer items-center justify-center gap-1.5 ui-btn-secondary px-4 py-2 text-[14px] font-medium disabled:cursor-not-allowed disabled:opacity-50 md:min-h-[40px]"
           >
             <span>
               Question {currentNumber} of {totalQuestions}
@@ -104,7 +104,7 @@ export function ExamFooter({
             type="button"
             disabled={isFirst || isLocked}
             onClick={onBack}
-            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-none ui-btn-secondary px-3.5 py-2 text-[14px] font-medium disabled:cursor-not-allowed disabled:opacity-50 md:min-h-[40px]"
+            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1 ui-btn-secondary px-3.5 py-2 text-[14px] font-medium disabled:cursor-not-allowed disabled:opacity-50 md:min-h-[40px]"
           >
             <ChevronLeft size={18} strokeWidth={2} aria-hidden="true" />
             <span>Back</span>
@@ -114,7 +114,7 @@ export function ExamFooter({
             type="button"
             disabled={isLocked}
             onClick={onNext}
-            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1 rounded-none ui-btn-primary px-4 py-2 text-[14px] font-medium disabled:cursor-not-allowed disabled:opacity-50 md:min-h-[40px]"
+            className="inline-flex min-h-[44px] cursor-pointer items-center gap-1 ui-btn-primary px-4 py-2 text-[14px] font-medium disabled:cursor-not-allowed disabled:opacity-50 md:min-h-[40px]"
           >
             <span>{isLast ? "Check Your Work" : "Next"}</span>
             <ChevronRight size={18} strokeWidth={2} aria-hidden="true" />

@@ -82,12 +82,12 @@ export function ConfirmDialog({
 
   const confirmClasses =
     confirmVariant === "destructive"
-      ? "inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-none bg-[var(--color-error-text)] px-4 py-2 text-[14px] font-medium text-white transition-transform duration-180 hover:-translate-y-0.5 active:scale-[0.985] md:min-h-[40px]"
-      : "inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-none ui-btn-primary px-4 py-2 text-[14px] font-medium md:min-h-[40px]";
+      ? "inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-full bg-[var(--color-error-text)] px-4 py-2 text-[14px] font-medium text-[var(--on-ink)] transition-transform duration-180 hover:-translate-y-0.5 active:scale-[0.985] md:min-h-[40px]"
+      : "inline-flex min-h-[44px] cursor-pointer items-center justify-center ui-btn-primary px-4 py-2 text-[14px] font-medium md:min-h-[40px]";
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(11,16,51,0.55)] p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(12,14,17,0.4)] p-4"
       onClick={(e) => {
         if (e.target === e.currentTarget) {
           onCancel();
@@ -100,7 +100,7 @@ export function ConfirmDialog({
         aria-modal="true"
         aria-labelledby={titleId}
         aria-describedby={bodyId}
-        className="w-[calc(100%-32px)] max-w-[440px] rounded-none ui-glass-floating ui-enter-modal p-6"
+        className="w-[calc(100%-32px)] max-w-[440px] ui-glass-floating ui-enter-modal p-6"
       >
         <h2
           id={titleId}
@@ -121,7 +121,7 @@ export function ConfirmDialog({
             ref={cancelButtonRef}
             type="button"
             onClick={onCancel}
-            className="inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-none ui-btn-secondary px-3.5 py-2 text-[14px] font-medium md:min-h-[40px]"
+            className="inline-flex min-h-[44px] cursor-pointer items-center justify-center ui-btn-secondary px-3.5 py-2 text-[14px] font-medium md:min-h-[40px]"
           >
             {cancelLabel}
           </button>

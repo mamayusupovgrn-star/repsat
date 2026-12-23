@@ -32,7 +32,7 @@ export function SavedRunReviewPage() {
   if (!record || record.runType === "intro") {
     return (
       <div className="mx-auto flex w-full max-w-[1040px] flex-col justify-center px-4 py-12 md:px-6">
-          <section className="mx-auto w-full max-w-[640px] rounded-none ui-glass p-6 md:p-7 ui-reveal ui-stagger-0">
+          <section className="mx-auto w-full max-w-[640px] rounded-2xl ui-glass p-6 md:p-7 ui-reveal ui-stagger-0">
             <FileQuestion
               size={28}
               strokeWidth={2}
@@ -53,7 +53,7 @@ export function SavedRunReviewPage() {
             <div className="mt-6">
               <Link
                 to="/app"
-                className="inline-flex min-h-[44px] items-center justify-center rounded-none ui-btn-primary px-5 py-2.5 text-[15px] font-medium no-underline"
+                className="inline-flex min-h-[44px] items-center justify-center ui-btn-primary px-5 py-2.5 text-[15px] font-medium no-underline"
               >
                 Back to Home
               </Link>

@@ -5,7 +5,8 @@ import { findQuestion } from "../data/questions";
 import type { Question } from "../data/schemas/question-schema";
 import { toIsoDay } from "../progress/dates";
 import { loadMistakes, removeMistake, restoreMistake, type MistakeEntry } from "../progress/mistakes";
-import { DIFFICULTY, snippet } from "../components/practice/PracticePlayer";
+import { DIFFICULTY } from "../components/practice/PracticePlayer";
+import { snippet } from "../components/practice/snippet";
 import { usePageMeta } from "../components/app/usePageMeta";
 
 function dueLabel(dueOn: string, today: string): string {
@@ -59,13 +60,13 @@ export function MistakesPage() {
       <div className="a-page-head">
         <div>
           <h1 className="a-h1">Mistakes</h1>
-          <p className="a-lede">Questions you missed come back after 1, 3 and 7 days, until you get one right three times.</p>
+          <p className="a-lede">A miss comes back the same day, 3 days later, then 7 days after that. Get it right all three times and it leaves the list.</p>
         </div>
       </div>
 
-      <section className="a-card a-due a-rise" aria-label="Due today">
+      <section className="a-panel a-next" aria-label="Due today">
         <div>
-          <p className="a-big a-num">{due.length} due today</p>
+          <p className="a-panel-title a-num">{due.length} due today</p>
           <p className="a-sub a-num">
             {live.length} in your queue
             {due.length === 0 && next && ` · next review ${dueLabel(next, view.today).replace("Due ", "")}`}
@@ -94,7 +95,7 @@ export function MistakesPage() {
       </section>
 
       {view.rows.length === 0 ? (
-        <section className="a-card a-rise" style={{ "--i": 1 } as React.CSSProperties}>
+        <section className="a-card">
           <p className="a-empty">
             Your queue is empty. Questions you miss in a module or the daily question land here.
           </p>
@@ -103,19 +104,15 @@ export function MistakesPage() {
           </Link>
         </section>
       ) : (
-        <div className="a-stack">
-          {view.byDomain.map(([domain, rows], i) => (
+        <div>
+          {view.byDomain.map(([domain, rows]) => (
             <section
               key={domain}
-              className="a-card a-rise"
+              className="a-card"
               aria-label={domain}
-              style={{ "--i": i + 1 } as React.CSSProperties}
             >
               <div className="a-card-head">
-                <h2 className="a-h2 a-with-dot">
-                  <span className="a-dot" data-subject={rows[0].question.section} />
-                  {domain}
-                </h2>
+                <h2 className="a-h2">{domain}</h2>
                 <span className="a-sub a-num">{rows.filter((row) => !removed[row.id]).length}</span>
               </div>
               <ul className="a-mistakes">
@@ -136,7 +133,7 @@ export function MistakesPage() {
                             {text}
                           </Link>
                           <p className="a-mistake-meta">
-                            <span className="a-chip">{DIFFICULTY[question.difficulty]}</span>
+                            <span className="a-sub">{DIFFICULTY[question.difficulty]}</span>
                             <span className="a-steps" aria-label={`Step ${entry.box} of 3`}>
                               {[1, 2, 3].map((step) => (
                                 <span key={step} data-on={step <= entry.box} />

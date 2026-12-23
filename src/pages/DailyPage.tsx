@@ -22,7 +22,7 @@ export function DailyPage() {
     const answered = findQuestion(day.attempt.questionId) ?? day.question;
     return (
       <PlayerFrame title="Daily question" onExit={exit}>
-        <section className="a-card a-summary a-rise" aria-labelledby="daily-done">
+        <section className="a-summary" aria-labelledby="daily-done">
           <h1 id="daily-done" className="a-h1">
             You answered today's question
           </h1>

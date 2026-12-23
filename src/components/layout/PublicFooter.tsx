@@ -1,21 +1,25 @@
 import { Link } from "react-router";
 import { COMPLEMENT_STATEMENT, feedbackPath, TRADEMARK_DISCLAIMER } from "../../config/site";
+import { useInstallPrompt } from "../../install";
 
-/** Links and the legal lines, under every app page */
+/** Links and the legal lines, under every page */
 export function PublicFooter() {
+  const install = useInstallPrompt();
   return (
-    <footer className="h-footer a-footer">
-      <nav aria-label="Footer" className="h-footer-links">
-        <Link to="/about">About</Link>
+    <footer className="a-footer">
+      <nav aria-label="Footer" className="a-footer-links">
+        <Link to="/about">How it works</Link>
         <Link to="/privacy">Privacy</Link>
         <Link to="/terms">Terms</Link>
-        <Link to={feedbackPath()}>Report an issue / Give feedback</Link>
+        <Link to={feedbackPath()}>Feedback</Link>
+        {install && (
+          <button type="button" onClick={install}>
+            Install app
+          </button>
+        )}
       </nav>
-
-      <div className="h-footer-legal">
-        <p>{TRADEMARK_DISCLAIMER}</p>
-        <p>{COMPLEMENT_STATEMENT}</p>
-      </div>
+      <p>{TRADEMARK_DISCLAIMER}</p>
+      <p>{COMPLEMENT_STATEMENT}</p>
     </footer>
   );
 }

@@ -169,7 +169,7 @@ export function ScientificCalculator({
     >
       <div className="space-y-3 p-3.5">
         {notice && (
-          <p role="status" className="text-[13px] leading-snug text-[var(--muted)]">
+          <p role="status" className="text-[13px] leading-snug text-[var(--ink-soft)]">
             {notice}
           </p>
         )}
@@ -179,7 +179,7 @@ export function ScientificCalculator({
             type="button"
             onClick={handleToggleAngleMode}
             aria-label={`Angle mode ${state.angleMode}. Toggle DEG or RAD`}
-            className="inline-flex min-h-[28px] cursor-pointer items-center rounded-none ui-btn-active px-3 py-1 text-[12px] font-bold"
+            className="inline-flex min-h-[28px] cursor-pointer items-center ui-btn-active px-3 py-1 text-[12px] font-bold"
           >
             {state.angleMode}
           </button>
@@ -188,7 +188,7 @@ export function ScientificCalculator({
             <div
               role="group"
               aria-label="Result format"
-              className="inline-flex overflow-hidden rounded-none border border-[var(--accent)]"
+              className="inline-flex overflow-hidden rounded-full border border-[var(--accent)]"
             >
               <button
                 type="button"
@@ -198,7 +198,7 @@ export function ScientificCalculator({
                 }
                 className={`cursor-pointer px-3 py-1 text-[12px] font-bold transition-colors ${
                   state.displayFormat === "DEC"
-                    ? "bg-[var(--accent)] text-white"
+                    ? "bg-[var(--accent)] text-[var(--on-ink)]"
                     : "bg-[var(--accent-soft)] text-[var(--accent-strong)] hover:bg-[var(--accent-soft)]"
                 }`}
               >
@@ -212,7 +212,7 @@ export function ScientificCalculator({
                 }
                 className={`cursor-pointer px-3 py-1 text-[12px] font-bold transition-colors ${
                   state.displayFormat === "FRAC"
-                    ? "bg-[var(--accent)] text-white"
+                    ? "bg-[var(--accent)] text-[var(--on-ink)]"
                     : "bg-[var(--accent-soft)] text-[var(--accent-strong)] hover:bg-[var(--accent-soft)]"
                 }`}
               >
@@ -246,7 +246,7 @@ export function ScientificCalculator({
             {state.lastResult && !state.lastResult.ok ? (
               <p
                 role="status"
-                className="inline-block rounded-none bg-[var(--color-error-bg)] px-2.5 py-0.5 text-[14px] font-bold text-[var(--color-error-text)]"
+                className="inline-block rounded-full bg-[var(--color-error-bg)] px-2.5 py-0.5 text-[14px] font-bold text-[var(--color-error-text)]"
               >
                 {state.lastResult.error}
               </p>
@@ -281,7 +281,7 @@ export function ScientificCalculator({
                 type="button"
                 aria-label={btn.ariaLabel ?? btn.label}
                 onClick={() => handleButtonPress(btn)}
-                className={`inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-none px-1.5 text-[14px] font-medium md:min-h-[40px] ${
+                className={`inline-flex min-h-[44px] cursor-pointer items-center justify-center rounded-full px-1.5 text-[14px] font-medium md:min-h-[40px] ${
                   btn.colSpan2 ? "col-span-2" : ""
                 } ${colorClasses}`}
               >
@@ -329,7 +329,7 @@ export function ScientificCalculator({
                         },
                       }))
                     }
-                    className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-none border border-[var(--color-border-subtle)] bg-[var(--color-bg-page)] px-2.5 py-1.5 text-left text-[13px] transition-colors hover:bg-[var(--color-brand-soft)]"
+                    className="flex w-full cursor-pointer items-center justify-between gap-2 rounded-2xl border border-[var(--color-border-subtle)] bg-[var(--color-bg-page)] px-2.5 py-1.5 text-left text-[13px] transition-colors hover:bg-[var(--color-brand-soft)]"
                   >
                     <span className="truncate text-[var(--color-text-primary)]">
                       {item.expression}

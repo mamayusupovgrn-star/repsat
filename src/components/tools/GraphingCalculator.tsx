@@ -85,7 +85,7 @@ export function GraphingCalculator({ graph, ...builtIn }: GraphingCalculatorProp
             type="button"
             aria-label={large ? "Make the calculator smaller" : "Make the calculator larger"}
             onClick={() => setLarge((prev) => !prev)}
-            className="hidden h-8 w-8 cursor-pointer items-center justify-center rounded-none text-white transition-colors hover:bg-white/15 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-white md:inline-flex"
+            className="hidden h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[var(--ink)] transition-colors hover:bg-[var(--surface-2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--ink)] md:inline-flex"
           >
             <SizeIcon size={15} strokeWidth={2} aria-hidden="true" />
           </button>
@@ -95,7 +95,7 @@ export function GraphingCalculator({ graph, ...builtIn }: GraphingCalculatorProp
       {api ? (
         <DesmosSurface api={api} graph={graph} large={large} />
       ) : (
-        <p role="status" className="p-6 text-center text-[14px] text-[var(--muted)]">
+        <p role="status" className="p-6 text-center text-[14px] text-[var(--ink-soft)]">
           Loading the calculator…
         </p>
       )}

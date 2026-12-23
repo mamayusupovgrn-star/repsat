@@ -1,6 +1,5 @@
 import { useId, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
-import { ArrowRight } from "lucide-react";
 import {
   buildTestCount,
   getQuestionBank,
@@ -11,14 +10,12 @@ import {
 import { POOL_TOPICS } from "../../data/pool";
 import type { DifficultyLevel, SectionType } from "../../data/schemas/question-schema";
 import type { CompletedRunRecord, TimingMode } from "../../storage/storage-schema";
-import { DifficultyBars } from "./DifficultyBars";
 
 export interface ChoiceOption<T extends string> {
   value: T;
   label: string;
   /** Read after the label, as the option's description */
   detail?: ReactNode;
-  icon?: ReactNode;
   /** Accessible name when the visible label is too short, e.g. "Test 3, finished" */
   name?: string;
   done?: boolean;
@@ -62,7 +59,7 @@ export function Choice<T extends string>({
         role="radiogroup"
         aria-labelledby={`${id}-label`}
         className={`pr-${variant}`}
-        style={{ "--n": options.length } as React.CSSProperties}
+        style={{ "--n": options.length, "--s": current } as React.CSSProperties}
       >
         {options.map((option, index) => (
           <button
@@ -81,7 +78,6 @@ export function Choice<T extends string>({
             onKeyDown={onKeyDown}
             className="pr-option"
           >
-            {option.icon}
             <span className="pr-option-label">{option.label}</span>
             {option.detail && (
               <span id={`${id}-${option.value}`} className="pr-option-detail">
@@ -159,12 +155,14 @@ export function TestBuilder({ runs, onStart }: TestBuilderProps) {
   };
 
   return (
-    <section id="build" aria-labelledby="build-heading" className="pr-block">
-      <div className="pr-block-head">
-        <h2 id="build-heading" className="pr-h2">
+    <section aria-labelledby="build-heading">
+      <div className="pr-head">
+        <div>
+        <h2 id="build-heading" className="a-section-title">
           Build a test
         </h2>
-        <p className="pr-note">One difficulty at a time, with the test-day timer and tools.</p>
+        <p className="a-sub">One difficulty at a time, with the test-day timer and tools.</p>
+        </div>
       </div>
 
       <div className="pr-build">
@@ -177,13 +175,11 @@ export function TestBuilder({ runs, onStart }: TestBuilderProps) {
               {
                 value: "rw",
                 label: "Reading and Writing",
-                icon: <span className="pr-glyph" data-subject="rw" aria-hidden="true">Aa</span>,
                 detail: `${poolSize("rw")} questions`,
               },
               {
                 value: "math",
                 label: "Math",
-                icon: <span className="pr-glyph" data-subject="math" aria-hidden="true">π</span>,
                 detail: `${poolSize("math")} questions`,
               },
             ]}
@@ -212,25 +208,24 @@ export function TestBuilder({ runs, onStart }: TestBuilderProps) {
             options={(["easy", "medium", "hard"] as const).map((value) => ({
               value,
               label: LEVEL_NAMES[value],
-              icon: <DifficultyBars level={value} />,
               detail: `${buildTestCount(section, length, value)} tests`,
             }))}
           />
         </div>
 
-        <section aria-labelledby="ticket-heading" className="pr-ticket" data-subject={section}>
-          <div className="pr-ticket-top">
-            <h3 id="ticket-heading" className="pr-ticket-kicker">
+        <section aria-labelledby="ticket-heading" className="a-panel pr-ticket">
+          <div>
+            <h3 id="ticket-heading" className="a-sub">
               Your test
             </h3>
-            <p key={build} className="pr-ticket-title pr-swap">
+            <p className="a-panel-title">
               {/* Keeps each "·" on the line before it, so no line starts with one */}
               {bank.title.replaceAll(" · ", "\u00a0· ")}
             </p>
           </div>
 
           <div className="pr-ticket-body">
-            <dl key={`${build}-${timing}`} className="pr-ticket-stats pr-swap">
+            <dl className="a-facts">
               <div>
                 <dt>Questions</dt>
                 <dd>{bank.questions.length}</dd>
@@ -245,11 +240,10 @@ export function TestBuilder({ runs, onStart }: TestBuilderProps) {
               </div>
             </dl>
 
-            <p className="pr-ticket-line">
-              <DifficultyBars level={level} />
+            <p>
               All {level} questions
             </p>
-            <p className="pr-ticket-line pr-ticket-soft">{TOOLS[section]}</p>
+            <p className="a-sub">{TOOLS[section]}</p>
 
             <Choice
               label={`${LEVEL_NAMES[level]} tests: ${done.size} of ${count} finished`}
@@ -279,12 +273,11 @@ export function TestBuilder({ runs, onStart }: TestBuilderProps) {
                   { value: "untimed", label: "Untimed" },
                 ]}
               />
-              <Link to={href} onClick={onLinkClick} className="pr-start">
-                <span>Start test</span>
-                <ArrowRight size={18} strokeWidth={2.25} aria-hidden="true" />
+              <Link to={href} onClick={onLinkClick} className="a-btn a-btn-primary">
+                Start test
               </Link>
             </div>
-            <p className="pr-ticket-note">
+            <p className="a-sub">
               {timing === "timed"
                 ? "The clock starts on the first question. You get a warning with 5 minutes left."
                 : "No clock. Take the time you need."}

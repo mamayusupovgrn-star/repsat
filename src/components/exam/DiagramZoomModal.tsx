@@ -87,7 +87,7 @@ export function DiagramZoomModal({
 
   return (
     <div
-      className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(11,16,51,0.55)] p-4"
+      className="fixed inset-0 z-50 flex items-center justify-center bg-[rgba(12,14,17,0.4)] p-4"
       onClick={(event) => {
         if (event.target === event.currentTarget) {
           onClose();
@@ -100,7 +100,7 @@ export function DiagramZoomModal({
         aria-modal="true"
         aria-labelledby={titleId}
         tabIndex={-1}
-        className="flex max-h-[88vh] w-[calc(100%-32px)] max-w-[900px] flex-col rounded-none ui-glass-floating ui-enter-modal p-5 focus:outline-none"
+        className="flex max-h-[88vh] w-[calc(100%-32px)] max-w-[900px] flex-col ui-glass-floating ui-enter-modal p-5 focus:outline-none"
       >
         <div className="mb-3 flex flex-wrap items-center justify-between gap-3">
           <h2
@@ -114,7 +114,7 @@ export function DiagramZoomModal({
             ref={closeButtonRef}
             type="button"
             onClick={onClose}
-            className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 rounded-none ui-btn-secondary px-3.5 py-2 text-[14px] font-medium"
+            className="inline-flex min-h-[40px] cursor-pointer items-center gap-1.5 ui-btn-secondary px-3.5 py-2 text-[14px] font-medium"
           >
             <X size={16} strokeWidth={2} aria-hidden="true" />
             <span>Close</span>
@@ -124,7 +124,7 @@ export function DiagramZoomModal({
         <div
           role="img"
           aria-label={asset.altText}
-          className="flex flex-1 items-center justify-center overflow-auto rounded-none border border-[var(--line)] bg-white p-4 [&_svg]:h-auto [&_svg]:w-full [&_svg]:max-w-[680px]"
+          className="flex flex-1 items-center justify-center overflow-auto rounded-2xl border border-[var(--line)] bg-white p-4 [&_svg]:h-auto [&_svg]:w-full [&_svg]:max-w-[680px]"
           dangerouslySetInnerHTML={{ __html: asset.svgMarkup }}
         />
 

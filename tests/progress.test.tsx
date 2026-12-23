@@ -143,18 +143,19 @@ describe("Test-day countdown and since-last-run", () => {
     expect(buildPracticePlan(1, [], now)).toEqual({ runsThisWeek: 0, runsAhead: 1 });
   });
 
-  it("remembers the theme chosen in the header switch", () => {
+  it("remembers the theme chosen in the header, and follows the device again when the choice matches it", () => {
     render(
       <MemoryRouter initialEntries={["/app"]}>
         <App />
       </MemoryRouter>,
     );
-    fireEvent.click(screen.getByRole("button", { name: "Dark theme" }));
+    const toggle = screen.getByRole("button", { name: "Switch between light and dark" });
+    fireEvent.click(toggle);
     expect(document.documentElement.dataset.theme).toBe("dark");
     expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBe("dark");
-    expect(screen.getByRole("button", { name: "Dark theme" })).toHaveAttribute("aria-pressed", "true");
 
-    fireEvent.click(screen.getByRole("button", { name: "Match device theme" }));
+    fireEvent.click(toggle);
+    expect(document.documentElement.dataset.theme).toBe("light");
     expect(window.localStorage.getItem(THEME_STORAGE_KEY)).toBeNull();
   });
 });

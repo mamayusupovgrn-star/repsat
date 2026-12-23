@@ -19,19 +19,28 @@ describe("Public Pages & Routing", () => {
     vi.restoreAllMocks();
   });
 
-  it("renders /practice with its three ways to practice, the intro run, and footer disclaimer", () => {
+  it("opens /practice on the skills, with the other ways to practice one click away", () => {
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     renderRoute("/practice");
 
-    expect(screen.getByRole("heading", { level: 1, name: "Pick what to practice" })).toBeInTheDocument();
-    for (const name of ["Build a test", "Full modules", "By topic"]) {
+    expect(screen.getByRole("heading", { level: 1, name: "Practice" })).toBeInTheDocument();
+    const tabs = screen.getByRole("navigation", { name: "Ways to practice" });
+    expect(within(tabs).getByRole("link", { name: "Skills" })).toHaveAttribute("aria-current", "true");
+    for (const name of ["Reading and Writing", "Math"]) {
       expect(screen.getByRole("heading", { level: 2, name })).toBeInTheDocument();
     }
-    const jump = screen.getByRole("navigation", { name: "Practice sections" });
-    expect(within(jump).getByRole("link", { name: /^Full modules/ })).toHaveAttribute("href", "#modules");
-    expect(screen.getByRole("heading", { level: 3, name: "Intro Tour" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 3, name: "Reading & Writing Set 1" })).toBeInTheDocument();
-    expect(screen.getByRole("heading", { level: 3, name: "Math Set 3" })).toBeInTheDocument();
+
+    for (const [tab, heading] of [
+      ["Modules", "Full modules"],
+      ["Full test", "Full practice test"],
+      ["Build", "Build a test"],
+    ]) {
+      fireEvent.click(within(tabs).getByRole("link", { name: tab }));
+      expect(within(tabs).getByRole("link", { name: tab })).toHaveAttribute("aria-current", "true");
+      expect(screen.getByRole("heading", { level: 2, name: heading })).toBeInTheDocument();
+      // One way at a time
+      expect(screen.queryByRole("heading", { level: 2, name: "Reading and Writing" })).toBeNull();
+    }
 
     // Timing and tool demos now live on How It Works
     expect(
@@ -45,7 +54,7 @@ describe("Public Pages & Routing", () => {
   });
 
   it("switches full modules between Timed Mode (Standard) and Untimed Mode and updates the set links", () => {
-    renderRoute("/practice");
+    renderRoute("/practice#modules");
 
     const timedRadio = screen.getByRole("radio", { name: "Timed Mode (Standard)" });
     const untimedRadio = screen.getByRole("radio", { name: "Untimed Mode" });
@@ -70,7 +79,7 @@ describe("Public Pages & Routing", () => {
   });
 
   it("gives every set of each section its own start link", () => {
-    renderRoute("/practice");
+    renderRoute("/practice#modules");
 
     expect(screen.getByRole("link", { name: "Start R&W Set 2" })).toHaveAttribute("href", "/run/rw?mode=timed&module=2");
     expect(screen.getByRole("link", { name: "Start Math Set 3" })).toHaveAttribute("href", "/run/math?mode=timed&module=3");

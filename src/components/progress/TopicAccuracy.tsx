@@ -9,7 +9,7 @@ const SECTIONS = [
 export function TopicAccuracy({ stats }: { stats: DomainStat[] }) {
   if (stats.length === 0) {
     return (
-      <section className="a-card a-rise" aria-labelledby="topics-title">
+      <section className="a-card" aria-labelledby="topics-title">
         <h2 id="topics-title" className="a-h2">
           Accuracy by topic
         </h2>
@@ -19,21 +19,17 @@ export function TopicAccuracy({ stats }: { stats: DomainStat[] }) {
   }
 
   return (
-    <div className="a-pair">
-      {SECTIONS.map(({ section, title }, cardIndex) => {
+    <>
+      {SECTIONS.map(({ section, title }) => {
         const rows = stats.filter((stat) => stat.section === section);
         return (
           <section
             key={section}
-            className="a-card a-rise"
+            className="a-card"
             aria-label={`${section === "rw" ? "Reading & Writing" : "Math"} topics`}
-            style={{ "--i": cardIndex } as React.CSSProperties}
           >
             <div className="a-card-head">
-              <h2 className="a-h2 a-with-dot">
-                <span className="a-dot" data-subject={section} />
-                {title}
-              </h2>
+              <h2 className="a-h2">{title}</h2>
               <span className="a-sub">Weakest first</span>
             </div>
             {rows.length === 0 ? (
@@ -42,19 +38,14 @@ export function TopicAccuracy({ stats }: { stats: DomainStat[] }) {
               <ul className="a-topics">
                 {rows.map((stat, i) => (
                   <li key={stat.domain} className="a-topic">
-                    <div className="a-topic-head">
-                      <span className="a-topic-name">{stat.domain}</span>
-                      <span className="a-topic-pct a-num">{stat.accuracy}%</span>
-                    </div>
-                    <div className="a-bar" data-tone={accuracyTone(stat.accuracy)}>
+                    <span className="a-topic-name">{stat.domain}</span>
+                    <span className="a-bar" data-tone={accuracyTone(stat.accuracy)}>
                       <span style={{ "--pct": `${stat.accuracy}%`, "--i": i } as React.CSSProperties} />
-                    </div>
-                    <p className="a-topic-meta a-num">
-                      <span className="a-chip" data-tone={accuracyTone(stat.accuracy)}>
-                        {accuracyLabel(stat.accuracy)}
-                      </span>
-                      {stat.correct} of {stat.attempted} right
-                    </p>
+                    </span>
+                    <span className="a-topic-pct a-num">{stat.accuracy}%</span>
+                    <span className="a-topic-meta a-num">
+                      {accuracyLabel(stat.accuracy)} · {stat.correct} of {stat.attempted} right
+                    </span>
                   </li>
                 ))}
               </ul>
@@ -62,6 +53,6 @@ export function TopicAccuracy({ stats }: { stats: DomainStat[] }) {
           </section>
         );
       })}
-    </div>
+    </>
   );
 }
