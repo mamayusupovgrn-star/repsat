@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen, within } from "@testing-library/rea
 import { MemoryRouter } from "react-router";
 import App from "../src/App";
 import { planReps } from "../src/components/landing/planReps";
+import { CATALOG_TOPICS, TOTAL_QUESTION_COUNT } from "../src/data/catalog";
 import { POOL_TOPICS } from "../src/data/pool";
 import { getAllSectionQuestions, getQuestionBank } from "../src/data/questions";
 
@@ -43,29 +44,43 @@ describe("planReps", () => {
 describe("Homepage", () => {
   it("shows the marketing page at / without the app's sidebar", () => {
     renderHome();
-    expect(screen.getByRole("heading", { level: 1, name: "SAT practice that sticks." })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: /Miss it once\.\s+Nail it three times\./ })).toBeInTheDocument();
     expect(screen.queryByRole("navigation", { name: "Primary" })).toBeNull();
     const starts = screen.getAllByRole("link", { name: "Start practicing free" });
     expect(starts.length).toBeGreaterThan(0);
     for (const link of starts) expect(link).toHaveAttribute("href", "/app");
   });
 
-  it("shows pictures of the real test screen, with a phone version of each", () => {
-    renderHome();
-    const files = Object.keys(import.meta.glob("../public/home/*.webp"));
-    const pictures = [
-      screen.getByRole("img", { name: /Reading and Writing question/ }),
-      screen.getByRole("img", { name: /Math question/ }),
-    ];
-    for (const picture of pictures) {
-      // Sizes are reserved up front, so the page doesn't jump when a picture arrives
-      expect(picture).toHaveAttribute("width");
-      expect(picture).toHaveAttribute("height");
-      const phone = picture.closest("picture")!.querySelector("source")!;
-      for (const file of [picture.getAttribute("src"), phone.getAttribute("srcset")]) {
-        expect(files).toContain(`../public${file}`);
-      }
-    }
+  it("shows no screenshots of the app", () => {
+    const { container } = renderHome();
+    expect(container.querySelectorAll("img, picture")).toHaveLength(0);
+  });
+
+  it("sends the ball up the steps again when you miss one", () => {
+    const { container } = renderHome();
+    const before = container.querySelector(".l-climb-x");
+    fireEvent.click(screen.getByRole("button", { name: "Miss one" }));
+    // A new element is what restarts the animation
+    expect(container.querySelector(".l-climb-x")).not.toBe(before);
+  });
+
+  it("draws one square per question, and names the skill behind the one you point at", () => {
+    const { container } = renderHome();
+    const squares = container.querySelectorAll<HTMLElement>(".l-wall i");
+    expect(squares).toHaveLength(TOTAL_QUESTION_COUNT);
+
+    const first = CATALOG_TOPICS.filter((t) => t.section === "rw")[0];
+    fireEvent.pointerOver(squares[0]);
+    const link = screen.getByRole("link", { name: `${first.skill}: ${first.count} questions` });
+    expect(link).toHaveAttribute("href", `/practice/topic/${first.slug}`);
+    // Every square of that skill answers together, and only those
+    expect(container.querySelectorAll(".l-wall i.hot")).toHaveLength(first.count);
+    expect(squares[first.count]).not.toHaveClass("hot");
+
+    // The last squares are the fixed modules, which have no single skill
+    fireEvent.pointerOver(squares[TOTAL_QUESTION_COUNT - 1]);
+    expect(screen.getByRole("link", { name: "Timed modules: 151 questions" })).toHaveAttribute("href", "/practice");
+    expect(squares[0]).not.toHaveClass("hot");
   });
 
   it("keeps every heading plain text, with nothing that can cover or hide a word", () => {
@@ -83,7 +98,7 @@ describe("Homepage", () => {
       getAllSectionQuestions("rw").length +
       getAllSectionQuestions("math").length +
       getQuestionBank("intro").questions.length;
-    expect(screen.getAllByText(total.toLocaleString("en-US")).length).toBeGreaterThan(0);
+    expect(screen.getByRole("heading", { name: new RegExp(`${total.toLocaleString("en-US")} questions`) })).toBeInTheDocument();
     expect(screen.getByRole("heading", { name: `Pick from ${POOL_TOPICS.length} skills` })).toBeInTheDocument();
   });
 

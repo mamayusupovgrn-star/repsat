@@ -1,8 +1,10 @@
 import { useEffect, useState, useSyncExternalStore } from "react";
 import { Link } from "react-router";
-import { Calculator, Check, Clock, Highlighter, RotateCcw, Strikethrough, Table, Timer } from "lucide-react";
 import { BrandMark } from "../components/app/BrandMark";
+import { Ball } from "../components/landing/Ball";
+import { Comeback } from "../components/landing/Comeback";
 import { planReps } from "../components/landing/planReps";
+import { QuestionWall } from "../components/landing/QuestionWall";
 import { COMPLEMENT_STATEMENT, SITE_NAME, TRADEMARK_DISCLAIMER } from "../config/site";
 import { SYNC_CONFIGURED } from "../sync/config";
 import { upcomingTestDates } from "../config/sat-dates";
@@ -101,29 +103,56 @@ function RepPlanner() {
   );
 }
 
-/** A picture of the real app in public/home, with a phone-shaped one for small screens */
-function AppPicture({ name, width, height, phoneHeight, alt, first }: { name: string; width: number; height: number; phoneHeight: number; alt: string; first?: boolean }) {
-  return (
-    <picture className="l-shot">
-      <source media="(max-width: 640px)" srcSet={`/home/${name}-phone.webp`} width={720} height={phoneHeight} />
-      <img src={`/home/${name}.webp`} width={width} height={height} alt={alt} loading={first ? undefined : "lazy"} fetchPriority={first ? "high" : undefined} />
-    </picture>
-  );
+function TestClock() {
+  const [left, setLeft] = useState(32 * 60);
+  useEffect(() => {
+    const id = setInterval(() => setLeft((s) => (s > 0 ? s - 1 : 32 * 60)), 1000);
+    return () => clearInterval(id);
+  }, []);
+  return <>{`${String(Math.floor(left / 60)).padStart(2, "0")}:${String(left % 60).padStart(2, "0")}`}</>;
 }
 
-const Steps = ({ on }: { on: number }) => (
-  <span className="l-steps3" aria-hidden="true">
-    {[1, 2, 3].map((n) => <i key={n} className={n <= on ? "on" : undefined} />)}
-  </span>
-);
-
+/** Each tool, shown doing its own job */
 const TOOLS = [
-  { Icon: Timer, name: "Timer", note: "Hide it if it distracts you." },
-  { Icon: Highlighter, name: "Highlights", note: "Mark up the passage." },
-  { Icon: Strikethrough, name: "Cross-out", note: "Eliminate choices." },
-  { Icon: Calculator, name: "Calculator", note: "One click away." },
-  { Icon: Table, name: "Reference sheet", note: "The math formulas." },
+  { name: "Timer", note: "Hide it if it distracts you.", art: <TestClock /> },
+  { name: "Highlights", note: "Keep the line that matters.", art: <>Mark up the <mark>passage</mark></> },
+  { name: "Cross-out", note: "Rule out answers as you go.", art: <span className="l-choices"><s>A</s><span>B</span><s>C</s><s>D</s></span> },
+  {
+    name: "Calculator",
+    note: "Graphs too, one click away.",
+    art: (
+      <svg viewBox="0 0 220 110" fill="none" strokeWidth="5" strokeLinecap="round">
+        <path d="M10 92H210M60 104V6" stroke="#3a4f6b" strokeWidth="3" />
+        <path d="M70 10C96 128 156 128 186 10" stroke="currentColor" />
+      </svg>
+    ),
+  },
+  { name: "Reference sheet", note: "Every formula you're given.", art: <>A = πr²</> },
 ];
+
+/** The eight days a missed question takes, with the three it comes back on */
+const DAYS = ["Today", "1", "2", "3", "4", "5", "6", "7"];
+
+const SOME_SKILLS = ["Transitions", "Circles", "Inferences", "Percentages", "Boundaries", "Linear functions", "Words in Context"];
+
+/** Drops each .l-drop ball in when it scrolls into view; without a browser that can tell, they just sit there */
+function useDrops() {
+  useEffect(() => {
+    if (typeof IntersectionObserver === "undefined") return;
+    const observer = new IntersectionObserver(
+      (entries) => {
+        for (const { isIntersecting, target } of entries) {
+          if (!isIntersecting) continue;
+          target.classList.add("in");
+          observer.unobserve(target);
+        }
+      },
+      { rootMargin: "0px 0px -12% 0px" },
+    );
+    document.querySelectorAll(".l-drop").forEach((ball) => observer.observe(ball));
+    return () => observer.disconnect();
+  }, []);
+}
 
 const FREE = [
   `Practice by topic, all ${CATALOG_TOPICS.length} skills`,
@@ -136,6 +165,7 @@ const FREE = [
 
 export function HomePage() {
   usePageMeta(null);
+  useDrops();
   // Once the listed dates have all passed, the planner and its menu link step aside instead of showing nothing
   const [hasTestDates] = useState(() => upcomingTestDates(new Date()).length > 0);
   return (
@@ -162,78 +192,53 @@ export function HomePage() {
 
       <main>
         <header className="l-hero">
-          <div className="l-wrap">
-            <div className="l-hero-top">
-              <div>
-                <h1>SAT practice that sticks.</h1>
-                <p className="l-lede">
-                  Short sets on the skill you pick, with the same tools as test day. Every miss comes back until you get it right.
-                </p>
-                {START}
-                <ul className="l-trust">
-                  {[noAccount(), "No ads", "Progress saved on your device"].map((t) => (
-                    <li key={t}><Check size={16} strokeWidth={3} aria-hidden="true" />{t}</li>
-                  ))}
-                </ul>
-              </div>
-              <AppPicture first name="test" width={1600} height={1088} phoneHeight={1440} alt="Repset's test screen on a Reading and Writing question, with the clock running, a highlighted phrase and answers crossed out" />
+          <h1>{"Miss it once.\nNail it three times."}</h1>
+          <div className="l-stage-hero">
+            <div className="l-hero-copy">
+              <p className="l-lede">
+                Free SAT practice that remembers what you got wrong. Every miss comes back the same day, then 3 and 7 days later.
+              </p>
+              {START}
+              <ul className="l-trust">
+                {[noAccount(), "No ads", "Progress saved on your device"].map((t) => <li key={t}>{t}</li>)}
+              </ul>
             </div>
-            <dl className="l-facts">
-              <div><dt>original questions</dt><dd>{fmt(TOTAL_QUESTIONS)}</dd></div>
-              <div><dt>SAT skills</dt><dd>{CATALOG_TOPICS.length}</dd></div>
-              <div><dt>days until a miss comes back</dt><dd>3 and 7</dd></div>
-              <div><dt>to use all of it</dt><dd>$0</dd></div>
-            </dl>
+            <Comeback />
           </div>
         </header>
 
-        <section className="l-band l-center" id="how">
+        <QuestionWall />
+
+        <section className="l-band l-edge" id="how">
+          <Ball is="miss" className="l-drop l-drop-right" />
           <div className="l-wrap">
             <h2>How a set works</h2>
-            <div className="l-steps">
-              <div className="l-step">
-                <div className="l-mock" aria-hidden="true">
-                  {[["Transitions", "rw", 80], ["Words in Context", "rw", 55], ["Linear functions", "math", 35], ["Circles", "math", 10]].map(([name, s, w]) => (
-                    <div className="l-row" key={name}>
-                      <span><span className={`l-dot l-dot-${s}`} />{name}</span>
-                      <span className="l-bar"><i style={{ width: `${w}%` }} /></span>
-                    </div>
-                  ))}
-                </div>
-                <span className="l-n">01</span>
+            <ol className="l-how">
+              <li className="l-how-pick">
+                <div className="l-art l-chips" aria-hidden="true">{SOME_SKILLS.map((t) => <span key={t}>{t}</span>)}</div>
                 <h3>Pick from {CATALOG_TOPICS.length} skills</h3>
                 <p>Grouped the way the SAT groups them, {fmt(POOL_SIZE)} questions in all.</p>
-              </div>
-              <div className="l-step">
-                <div className="l-mock" aria-hidden="true">
-                  <div className="l-row"><span>Question 1</span><span className="l-pill l-good">Correct</span></div>
-                  <div className="l-row"><span>Question 2</span><span className="l-pill l-good">Correct</span></div>
-                  <div className="l-row"><span>Question 3</span><span className="l-pill l-bad">Not quite</span></div>
-                  <div className="l-row"><strong>This set</strong><strong>8 of 10</strong></div>
-                </div>
-                <span className="l-n">02</span>
+              </li>
+              <li className="l-how-check">
+                <div className="l-art l-marks" aria-hidden="true"><Ball is="hit" /><Ball is="hit" /><Ball is="miss" /><Ball is="hit" /></div>
                 <h3>Check as you go</h3>
                 <p>See right away whether you got it, and why.</p>
-              </div>
-              <div className="l-step">
-                <div className="l-mock" aria-hidden="true">
-                  <div className="l-row"><span>Command of Evidence</span><Steps on={1} /></div>
-                  <div className="l-row"><span>Percentages</span><Steps on={2} /></div>
-                  <div className="l-row"><span>Boundaries</span><Steps on={3} /></div>
-                  <div className="l-row"><strong>Due today</strong><strong>5</strong></div>
-                </div>
-                <span className="l-n">03</span>
+              </li>
+              <li className="l-how-back">
+                <div className="l-art l-digits" aria-hidden="true"><b>0</b><b>3</b><b>7</b></div>
                 <h3>Misses come back</h3>
                 <p>Review each one the same day, then 3 and 7 days later, until you get it right three times.</p>
-              </div>
-            </div>
-            <p className="l-example">Example screens. Your lists start empty.</p>
+              </li>
+            </ol>
           </div>
         </section>
 
         <div className="l-statement">
           <div className="l-wrap">
-            <p>You don't get better by reading answers. You get better by doing it again.</p>
+            <p>
+              You don't get better by reading answers. You get better by doing it{" "}
+              <span className="l-nowrap">again<span className="sr-only">.</span><Ball is="hit" className="l-drop" /></span>
+            </p>
           </div>
         </div>
 
@@ -252,55 +257,46 @@ export function HomePage() {
         <section className="l-feat" id="mistakes">
           <div className="l-wrap">
             <div className="l-feat-head">
-              <div>
-                <span className="l-label"><i><RotateCcw size={16} aria-hidden="true" /></i>Mistakes</span>
-                <h2>Never miss the same one twice</h2>
-              </div>
+              <h2>Never miss the same one twice</h2>
               <div>
                 <p>Every wrong answer joins your list. Review a section at a time, practice one early, or remove the ones you've got.</p>
                 <Link to="/app" className="l-btn">Get started free</Link>
               </div>
             </div>
-            <div className="l-stage l-cols" aria-hidden="true">
-              <div>
-                <div className="l-colh"><span>Reading and Writing</span><span className="l-btn l-btn-xs">Review R&amp;W (3)</span></div>
-                <div className="l-row"><span>Inferences</span><Steps on={1} /></div>
-                <div className="l-row"><span>Transitions</span><Steps on={2} /></div>
-                <div className="l-row"><span>Cross-Text Connections</span><span className="l-pill">Due Friday</span></div>
-              </div>
-              <div>
-                <div className="l-colh"><span>Math</span><span className="l-btn l-btn-xs">Review Math (2)</span></div>
-                <div className="l-row"><span>Systems of equations</span><Steps on={1} /></div>
-                <div className="l-row"><span>Right triangles</span><Steps on={2} /></div>
-                <div className="l-row"><span>Percentages</span><span className="l-pill">Due tomorrow</span></div>
-              </div>
+            <div className="l-days" aria-hidden="true">
+              {DAYS.map((day, i) => (
+                <div key={day} className={i % 7 && i !== 3 ? undefined : "on"}>
+                  <span className="l-day-ball">
+                    {i === 0 && <Ball is="miss" />}
+                    {(i === 0 || i === 3) && <Ball is="hit" />}
+                    {i === 7 && <Ball is="done" />}
+                  </span>
+                  <span className="l-day-name">{i ? <><span>Day </span>{day}</> : day}</span>
+                </div>
+              ))}
             </div>
-            <p className="l-example">Example list. Yours fills up as you practice.</p>
           </div>
         </section>
 
         <section className="l-feat l-exam" id="tools">
           <div className="l-wrap">
             <div className="l-feat-head">
-              <div>
-                <span className="l-label"><i><Clock size={16} aria-hidden="true" /></i>Test-day tools</span>
-                <h2>Test day, before test day</h2>
-              </div>
+              <h2>Test day, before test day</h2>
               <div>
                 <p>The timer, the split screen and the built-in tools, so nothing on the screen is new when it counts.</p>
                 <Link to="/practice" className="l-btn l-btn-lime">Try a timed module</Link>
               </div>
             </div>
-            <AppPicture name="math" width={2000} height={1059} phoneHeight={1274} alt="Repset's test screen on a Math question, with the reference sheet open beside it" />
             <ul className="l-tools">
-              {TOOLS.map(({ Icon, name, note }) => (
-                <li key={name}><Icon size={22} aria-hidden="true" /><strong>{name}</strong><span>{note}</span></li>
+              {TOOLS.map(({ name, note, art }) => (
+                <li key={name}><div className="l-tool-art" aria-hidden="true">{art}</div><strong>{name}</strong><span>{note}</span></li>
               ))}
             </ul>
           </div>
         </section>
 
-        <section className="l-band l-center">
+        <section className="l-band l-edge l-center">
+          <Ball is="hit" className="l-drop l-drop-left" />
           <div className="l-wrap">
             <h2>Less like homework, more like a workout</h2>
             <div className="l-games" aria-hidden="true">
@@ -335,7 +331,7 @@ export function HomePage() {
               <p className="l-intro">No trial, no premium tier, no card. Every feature below is free.</p>
             </div>
             <ul className="l-free">
-              {FREE.map((f) => <li key={f}><Check size={18} strokeWidth={3} aria-hidden="true" />{f}</li>)}
+              {FREE.map((f) => <li key={f}><Ball is="hit" />{f}</li>)}
             </ul>
           </div>
         </section>
@@ -352,10 +348,11 @@ export function HomePage() {
           </div>
         </section>
 
-        <section className="l-final">
+        <section className="l-final l-edge">
+          <Ball is="done" className="l-drop l-drop-center" />
           <div className="l-wrap">
             <h2>Ready for rep one?</h2>
-            <p>Pick a skill. Ten questions. See what comes back tomorrow.</p>
+            <p>Pick a skill. Ten questions. See what comes back.</p>
             <Link to="/app" className="l-btn l-btn-lime">Start practicing free</Link>
           </div>
         </section>

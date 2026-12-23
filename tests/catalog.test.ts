@@ -8,7 +8,7 @@ import { getAllSectionQuestions, getQuestionBank } from "../src/data/questions";
 // The homepage reads these numbers instead of loading the banks, so they must match them
 describe("homepage catalog", () => {
   it("lists every pool topic, in order", () => {
-    expect(CATALOG_TOPICS).toEqual(POOL_TOPICS.map(({ slug, skill, section }) => ({ slug, skill, section })));
+    expect(CATALOG_TOPICS).toEqual(POOL_TOPICS.map(({ slug, skill, section, questions }) => ({ slug, skill, section, count: questions.length })));
   });
 
   it("counts the same questions as the banks", () => {
