@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useMemo, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState } from "react";
 import { useNavigate, useSearchParams } from "react-router";
 import { AlertTriangle, X } from "lucide-react";
 import type { QuestionAsset, RunType } from "../data/schemas/question-schema";
@@ -104,6 +104,8 @@ interface HydratedBootSnapshot {
   tipsSkipped: boolean;
   toolUsage: ToolUsageStats;
   corruptedStorageRecovered: boolean;
+  /** The run was picked up from a save, not started just now */
+  resumed: boolean;
 }
 
 function computeBootSnapshot(
@@ -153,6 +155,7 @@ function computeBootSnapshot(
       tipsSkipped: savedRun.tipsSkipped,
       toolUsage: savedRun.toolUsage,
       corruptedStorageRecovered: corrupted,
+      resumed: true,
     };
   }
 
@@ -180,6 +183,7 @@ function computeBootSnapshot(
     tipsSkipped: false,
     toolUsage: INITIAL_TOOL_USAGE,
     corruptedStorageRecovered: corrupted,
+    resumed: false,
   };
 }
 
@@ -259,6 +263,18 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
   const [exitDialogOpen, setExitDialogOpen] = useState(false);
   const [navigatorOpen, setNavigatorOpen] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(boot.currentIndex);
+
+  // A new question, screen or run opens at its top. They are swapped by setting state, which the router's
+  // scroll restoration never sees, so the window would keep the place of the screen before. A run picked
+  // up from a save is the screen that was left, so a reload or Back keeps its place. Instant, before the
+  // paint, so nothing is seen sliding past.
+  const shownScreen = `${runId}:${view}:${currentIndex}`;
+  const shownScreenRef = useRef(boot.resumed ? shownScreen : "");
+  useLayoutEffect(() => {
+    if (shownScreenRef.current === shownScreen) return;
+    shownScreenRef.current = shownScreen;
+    window.scrollTo({ top: 0, behavior: "instant" });
+  }, [shownScreen]);
 
   const [attempts, setAttempts] = useState<Record<string, QuestionAttemptState>>(
     boot.attempts,

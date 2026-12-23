@@ -4,7 +4,8 @@ import { HomePage } from "./pages/HomePage";
 /** The app's routes: the browser runs them (main.tsx), and the build draws the homepage with them (prerender.tsx) */
 export const routes: RouteObject[] = [
   {
-    // New pages open at the top; Back returns to where you were
+    // New pages open at the top; Back returns to where you were. It stays before the Outlet: a test that
+    // has just started scrolls itself to the top (ExamRunPage), and that has to come after this
     element: (
       <>
         <ScrollRestoration />
