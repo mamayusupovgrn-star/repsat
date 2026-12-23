@@ -1,6 +1,7 @@
 import { POOL_TOPICS } from "../data/pool";
 import type { DifficultyLevel, Question, SectionType } from "../data/schemas/question-schema";
 import { gradeSingleQuestion } from "../engine/scoring-engine";
+import { estimateSectionScore } from "../progress/sat-estimate";
 
 export type Route = "harder" | "easier";
 export type ModuleStage = 1 | 2;
@@ -130,23 +131,13 @@ export interface SectionEstimate {
   route: Route;
 }
 
-const roundTo10 = (n: number) => Math.round(n / 10) * 10;
-const clampScore = (n: number) => Math.min(800, Math.max(200, n));
-
-/**
- * shortcut: a straight line from share of right answers to the 200–800 scale, with the easier
- * Module 2 topping out near 610 as on the real test. The SAT uses item statistics we don't have;
- * replace this once there is real calibration data.
- */
-export function estimateSection(ids: string[], answers: Record<string, string | null>, route: Route): SectionEstimate {
+export function estimateSection(
+  section: SectionType,
+  ids: string[],
+  answers: Record<string, string | null>,
+  route: Route,
+): SectionEstimate {
   const correct = countCorrect(ids, answers);
-  const share = ids.length > 0 ? correct / ids.length : 0;
-  const middle = route === "harder" ? 440 + 360 * share : 200 + 410 * share;
-  return {
-    low: clampScore(roundTo10(middle - 30)),
-    high: clampScore(roundTo10(middle + 30)),
-    correct,
-    total: ids.length,
-    route,
-  };
+  const { low, high } = estimateSectionScore(section, correct, ids.length, route);
+  return { low, high, correct, total: ids.length, route };
 }

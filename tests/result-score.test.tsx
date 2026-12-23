@@ -4,7 +4,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { ModuleSummaryScreen } from "../src/components/summary/ModuleSummaryScreen";
 import { getQuestionBank } from "../src/data/questions";
 import { scoreCompletedRun } from "../src/engine/scoring-engine";
-import { estimateModuleScore } from "../src/progress/sat-estimate";
+import { estimateModuleScore, estimateSectionScore } from "../src/progress/sat-estimate";
 
 afterEach(cleanup);
 
@@ -32,6 +32,40 @@ describe("the estimated SAT score of one module", () => {
   it("gives a range that stays on the 200 to 800 scale", () => {
     expect(estimateModuleScore("rw", 27, 27)).toEqual({ score: 800, low: 760, high: 800 });
     expect(estimateModuleScore("math", 0, 22)).toEqual({ score: 200, low: 200, high: 240 });
+  });
+});
+
+describe("the estimated score of a whole section, both modules", () => {
+  it("comes within 30 points of scores the official app gave", () => {
+    // Bluebook practice test 1, published by Applerouth: right answers, second module, score
+    const real = [
+      ["rw", 43, 54, "easier", 560],
+      ["rw", 30, 54, "harder", 560],
+      ["math", 15, 44, "harder", 460],
+    ] as const;
+    for (const [section, right, total, route, score] of real) {
+      expect(Math.abs(estimateSectionScore(section, right, total, route).score - score)).toBeLessThanOrEqual(30);
+    }
+  });
+
+  it("puts a single module between the two routes for the same share right", () => {
+    for (const section of ["rw", "math"] as const) {
+      for (const share of [0.4, 0.6, 0.75]) {
+        const one = estimateModuleScore(section, share * 100, 100).score;
+        const harder = estimateSectionScore(section, share * 100, 100, "harder").score;
+        expect(harder).toBeGreaterThan(one);
+        expect(harder - one).toBeLessThanOrEqual(80);
+        expect(estimateSectionScore(section, share * 100, 100, "easier").score).toBeLessThan(one);
+      }
+    }
+  });
+
+  it("reaches 800 only with every answer right on the harder route", () => {
+    expect(estimateSectionScore("rw", 54, 54, "harder")).toEqual({ score: 800, low: 770, high: 800 });
+    expect(estimateSectionScore("rw", 53, 54, "harder").score).toBeLessThan(800);
+    // The most the easier route allows: 16 of 27 in Module 1, then all of Module 2
+    expect(estimateSectionScore("rw", 43, 54, "easier").score).toBeLessThanOrEqual(600);
+    expect(estimateSectionScore("math", 35, 44, "easier").score).toBeLessThanOrEqual(600);
   });
 });
 

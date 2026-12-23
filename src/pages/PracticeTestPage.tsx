@@ -94,9 +94,9 @@ function Results({ test }: { test: PracticeTest }) {
       </ul>
 
       <p className="pt-fine">
-        Repset estimates from how many you got right and which Module 2 you earned. The real SAT also weighs each
-        question by statistics from millions of test takers, so your official score can differ. Wrong answers are in
-        your Mistakes list.
+        Estimated from how many you got right and which Module 2 you earned, using the score tables the College Board
+        prints for its practice tests. The real SAT also weighs every question, so your official score can differ. Wrong
+        answers are in your Mistakes list.
       </p>
       <div className="pt-actions">
         <Link to="/mistakes" className="a-btn a-btn-primary">

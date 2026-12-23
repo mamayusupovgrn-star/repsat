@@ -206,7 +206,7 @@ export function practiceTestResult(test: PracticeTest): PracticeTestResult {
     const first = test.modules[`${section}-1`];
     const second = test.modules[`${section}-2`];
     const ids = [...(first?.questionIds ?? []), ...(second?.questionIds ?? [])];
-    return { section, ...estimateSection(ids, { ...first?.answers, ...second?.answers }, second?.route ?? "easier") };
+    return { section, ...estimateSection(section, ids, { ...first?.answers, ...second?.answers }, second?.route ?? "easier") };
   });
   // The section ranges added up, so the total always matches what's shown beside it
   const total =

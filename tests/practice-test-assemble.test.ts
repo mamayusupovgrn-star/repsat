@@ -66,13 +66,12 @@ describe("practice test modules", () => {
     expect(routeFor(ids, answers(13))).toBe("easier"); // 13 of 22 = 59%
   });
 
-  it("estimates a range that rises with right answers and caps the easier route", () => {
+  it("estimates a range that rises with right answers and is lower on the easier route", () => {
     const ids = pickModule("rw", "first", new Set(), new Set(), seeded(5));
     const all = Object.fromEntries(ids.map((id) => [id, rightAnswer(poolQuestion(id)!)]));
-    expect(estimateSection(ids, all, "harder")).toMatchObject({ low: 770, high: 800, correct: 27 });
-    expect(estimateSection(ids, all, "easier").high).toBeLessThanOrEqual(640);
-    expect(estimateSection(ids, {}, "easier")).toMatchObject({ low: 200, high: 230, correct: 0 });
+    expect(estimateSection("rw", ids, all, "harder")).toMatchObject({ low: 770, high: 800, correct: 27 });
+    expect(estimateSection("rw", ids, {}, "easier")).toMatchObject({ low: 200, high: 230, correct: 0 });
     const half = Object.fromEntries(ids.slice(0, 14).map((id) => [id, all[id]]));
-    expect(estimateSection(ids, half, "harder").low).toBeGreaterThan(estimateSection(ids, half, "easier").high);
+    expect(estimateSection("rw", ids, half, "harder").low).toBeGreaterThan(estimateSection("rw", ids, half, "easier").high);
   });
 });
