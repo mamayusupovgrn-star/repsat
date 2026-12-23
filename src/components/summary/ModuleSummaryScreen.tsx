@@ -1,4 +1,4 @@
-import { ViewTransition, useEffect, useMemo, useRef, useState } from "react";
+import { ViewTransition, useMemo, useRef, useState } from "react";
 import { Link } from "react-router";
 import {
   ArrowRight,
@@ -21,8 +21,12 @@ import type {
   CompletedRunRecord,
   ToolUsageStats,
 } from "../../storage/storage-schema";
+import { estimateModuleScore } from "../../progress/sat-estimate";
+import { CountUp } from "../app/CountUp";
+import { Liquid } from "../app/Liquid";
 import { MathText } from "../exam/MathText";
 import { LegalDisclaimer } from "../layout/LegalDisclaimer";
+import { Medal } from "./Medal";
 import { QuestionReviewModal } from "./QuestionReviewModal";
 import { SyncNudge } from "../sync/SyncNudge";
 
@@ -38,6 +42,10 @@ export interface ModuleSummaryScreenProps {
   earlierRuns?: Array<Pick<CompletedRunRecord, "correctCount" | "elapsedSeconds">>;
   /** Shared with the Recent Tests row, so its score morphs into this one on navigation */
   scoreTransitionName?: string;
+  /** A built test or a practice test module, which gives no SAT score of its own */
+  build?: string | null;
+  /** Just finished, so the score makes its entrance; an old result is simply there */
+  fresh?: boolean;
 }
 
 type ReviewFilter = "all" | "incorrect" | "unanswered" | "flagged";
@@ -60,30 +68,10 @@ export function isNewPersonalBest(current: RunNumbers, earlier: RunNumbers[]): b
   return earlier.every((run) => run.correctCount === null || score > run.correctCount);
 }
 
-/** Counts 0 → target once on mount; shows the target at once without motion or rAF. */
-function useCountUp(target: number, durationMs = 900): number {
-  const [value, setValue] = useState(() =>
-    typeof window !== "undefined" &&
-    typeof window.requestAnimationFrame === "function" &&
-    window.matchMedia?.("(prefers-reduced-motion: no-preference)").matches
-      ? 0
-      : target,
-  );
-  useEffect(() => {
-    if (value === target) return;
-    let frame = 0;
-    const start = performance.now();
-    const tick = (now: number) => {
-      const t = Math.min(1, (now - start) / durationMs);
-      setValue(Math.round(target * (1 - Math.pow(1 - t, 3))));
-      if (t < 1) frame = requestAnimationFrame(tick);
-    };
-    frame = requestAnimationFrame(tick);
-    return () => cancelAnimationFrame(frame);
-    // Runs once per target; value is only the starting point.
-  }, [target, durationMs]);
-  return value;
-}
+const SECTION_NAMES = { rw: "Reading and Writing", math: "Math" } as const;
+
+/** Share of right answers that earns the medal: 25 of 27, 20 of 22, 9 of 10 */
+const MEDAL_SHARE = 0.9;
 
 /** "+3 correct · 2 min 10 sec faster" compared with the previous run of the module. */
 export function describeChangeSinceLastRun(
@@ -141,10 +129,18 @@ export function ModuleSummaryScreen({
   onSwitchModule,
   earlierRuns = [],
   scoreTransitionName,
+  build,
+  fresh = false,
 }: ModuleSummaryScreenProps) {
   const previousRun = earlierRuns[0] ?? null;
   const isNewBest = isNewPersonalBest(result, earlierRuns);
-  const shownCorrect = useCountUp(result.correctCount ?? 0);
+  const correct = result.correctCount ?? 0;
+  const section = result.runType === "math" ? "math" : "rw";
+  const estimate = build ? null : estimateModuleScore(section, correct, result.totalQuestions);
+  const perfect = correct === result.totalQuestions;
+  const medal = correct / result.totalQuestions >= MEDAL_SHARE;
+  const label = estimate ? `Estimated SAT ${SECTION_NAMES[section]} score` : "Right answers";
+  const likely = estimate && `Likely ${estimate.low} to ${estimate.high}, out of 800`;
   const [shareState, setShareState] = useState<"idle" | "working" | "failed">("idle");
 
   const handleShare = async () => {
@@ -158,6 +154,7 @@ export function ModuleSummaryScreen({
       accuracyPercent: result.accuracyPercent ?? 0,
       elapsedSeconds: result.elapsedSeconds,
       isNewBest,
+      satScore: estimate && { section: SECTION_NAMES[section], score: estimate.score },
     });
     setShareState(ok ? "idle" : "failed");
   };
@@ -223,8 +220,8 @@ export function ModuleSummaryScreen({
         </div>
       )}
 
-      {/* 1. The score */}
-      <section aria-labelledby="summary-eyebrow-heading" className="r-score ui-reveal ui-stagger-0">
+      {/* 1. The score: SAT points where the test can give them, right answers where it can't */}
+      <section aria-labelledby="summary-eyebrow-heading" className="ui-reveal ui-stagger-0">
         <h2 id="summary-eyebrow-heading" className="r-soft">
           Practice test complete
         </h2>
@@ -232,15 +229,49 @@ export function ModuleSummaryScreen({
           {result.moduleTitle} · {result.timingMode === "timed" ? "Timed Mode" : "Untimed Mode"}
         </p>
 
-        <ViewTransition name={scoreTransitionName} share="auto" default="none">
-          <p className="r-score-num">
-            {result.correctCount === null ? "–" : shownCorrect} / {result.totalQuestions}
-          </p>
-        </ViewTransition>
+        {medal ? (
+          <div className="a-panel r-hero r-hero-medal" data-fresh={fresh}>
+            <Medal face={estimate ? String(estimate.score) : `${correct}/${result.totalQuestions}`} perfect={perfect} arrive={fresh} />
+            <p className="r-word">{perfect ? "Perfect" : "Outstanding"}</p>
+            {estimate && <p className="sr-only">{estimate.score}</p>}
+            <p className="r-label">{label}</p>
+            {estimate && <p className="r-label">{likely}</p>}
+          </div>
+        ) : (
+          <div className="a-panel r-hero" data-fresh={fresh}>
+            <Liquid level={estimate ? (estimate.score - 200) / 600 : correct / result.totalQuestions} />
+            <p className="r-label">{label}</p>
+            <ViewTransition name={scoreTransitionName} share="auto" default="none">
+              <p className="r-score-num">
+                {estimate ? (
+                  fresh ? <CountUp value={estimate.score} /> : estimate.score
+                ) : (
+                  `${result.correctCount === null ? "–" : correct} / ${result.totalQuestions}`
+                )}
+              </p>
+            </ViewTransition>
+            {estimate && <p className="r-label">{likely}</p>}
+          </div>
+        )}
+
         {isNewBest && <p className="r-best">New best on {result.moduleTitle.replace(/ Module$/, "")}</p>}
-        <p className="r-soft">Raw practice accuracy · not an official SAT score</p>
+        <p className="r-fine">
+          {estimate
+            ? "Estimated from how many you got right, using the score tables the College Board prints for its practice tests. The real SAT has two modules in each section and weighs every question, so your official score can differ."
+            : build?.startsWith("pt-")
+              ? "This module is part of a full practice test, and the full test has your score."
+              : `This test has only ${questions[0]?.difficulty ?? "one kind of"} questions. The real SAT mixes levels, so take a full module to see an SAT score.`}
+        </p>
 
         <dl className="r-facts">
+          {estimate && (
+            <div>
+              <dt>Right answers</dt>
+              <dd>
+                {correct} of {result.totalQuestions}
+              </dd>
+            </div>
+          )}
           <div>
             <dt>Accuracy</dt>
             <dd>{result.accuracyPercent}%</dd>

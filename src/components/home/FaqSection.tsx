@@ -18,11 +18,11 @@ const FAQ_ITEMS: Array<{ q: string; a: string }> = [
   },
   {
     q: "Is it adaptive like the real test?",
-    a: "No. Every practice test is a fixed set of questions. The real test picks your second module from how you did on the first; Repset doesn't.",
+    a: "The full practice test is: your first module decides whether the second is harder or easier, like the real SAT. Single modules are fixed sets of questions.",
   },
   {
     q: "What does the score mean?",
-    a: "It's raw practice accuracy: how many you got right out of the total. It isn't an official SAT score and doesn't predict one.",
+    a: "It's an estimate of your SAT section score, from 200 to 800, based on how many you got right and the score tables the College Board prints for its practice tests. It isn't an official score, and yours can be higher or lower.",
   },
 ];
 

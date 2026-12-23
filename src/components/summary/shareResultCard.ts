@@ -9,6 +9,8 @@ export interface ResultCardData {
   accuracyPercent: number;
   elapsedSeconds: number;
   isNewBest: boolean;
+  /** The estimated section score, for a test that can give one */
+  satScore?: { section: string; score: number } | null;
 }
 
 const INK = "#15181c";
@@ -60,19 +62,21 @@ export async function createResultCardBlob(data: ResultCardData): Promise<Blob |
 
   write(`${data.moduleTitle} · ${data.timingMode === "timed" ? "Timed" : "Untimed"}`, 480, 38, SOFT);
   ctx.letterSpacing = "-14px";
-  write(`${data.correctCount} / ${data.totalQuestions}`, 760, 280, INK, 600);
+  write(data.satScore ? String(data.satScore.score) : `${data.correctCount} / ${data.totalQuestions}`, 760, 280, INK, 600);
   ctx.letterSpacing = "0px";
+
+  if (data.satScore) write(`Estimated SAT ${data.satScore.section} score, out of 800`, 815, 34, SOFT);
 
   // Accuracy as one line across the card
   ctx.fillStyle = "#e6e8eb";
-  ctx.fillRect(90, 840, 900, 12);
+  ctx.fillRect(90, 860, 900, 12);
   ctx.fillStyle = LIME;
-  ctx.fillRect(90, 840, 9 * data.accuracyPercent, 12);
+  ctx.fillRect(90, 860, 9 * data.accuracyPercent, 12);
 
-  write(`${data.accuracyPercent}% right in ${formatDurationReadable(data.elapsedSeconds)}`, 930, 44, INK, 500);
-  if (data.isNewBest) write("New personal best", 1000, 44, SOFT);
+  write(`${data.satScore ? `${data.correctCount} of ${data.totalQuestions}` : `${data.accuracyPercent}%`} right in ${formatDurationReadable(data.elapsedSeconds)}`, 950, 44, INK, 500);
+  if (data.isNewBest) write("New personal best", 1020, 44, SOFT);
 
-  write("Raw practice accuracy · not an official SAT score", 1200, 30, SOFT);
+  write(data.satScore ? "An estimate from one practice module, not an official SAT score" : "Practice accuracy, not an SAT score", 1200, 30, SOFT);
   // With optional sign-in, "no account" would read as "there are none"
   write(`Free digital SAT practice · ${SYNC_CONFIGURED ? "no account needed" : "no account"}`, 1250, 30, SOFT);
 

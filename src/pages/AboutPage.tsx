@@ -98,8 +98,8 @@ export function AboutPage() {
             Grid-In validation and Check Your Work.
           </li>
           <li>
-            Raw practice accuracy and question-by-question review only, with no
-            official scaled 400–1600 SAT score predictions.
+            An estimated SAT section score after a full module, and an estimated
+            total after a full practice test. These are estimates, not official scores.
           </li>
         </ul>
       </DocSection>

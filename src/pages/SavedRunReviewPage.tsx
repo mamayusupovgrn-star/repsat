@@ -114,6 +114,7 @@ export function SavedRunReviewPage() {
           result={reconstructedResult}
           questions={bank.questions}
           toolUsage={record.toolUsage}
+          build={record.build}
           scoreTransitionName={`score-${record.runId}`}
           earlierRuns={findEarlierRuns(
             loadRunHistory().runs,

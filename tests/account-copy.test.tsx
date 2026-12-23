@@ -68,11 +68,19 @@ async function shareCardText(): Promise<string[]> {
     accuracyPercent: 74,
     elapsedSeconds: 1500,
     isNewBest: false,
+    satScore: { section: "Reading and Writing", score: 610 },
   });
   return drawn;
 }
 
 describe("what the site says once accounts exist", () => {
+  it("the shared card leads with the estimated score and says it is not official", async () => {
+    const drawn = await shareCardText();
+    expect(drawn).toContain("610");
+    expect(drawn).toContain("20 of 27 right in 25 min 00 sec");
+    expect(drawn.join(" ")).toMatch(/not an official SAT score/);
+  });
+
   it("the Privacy page lists what signing in stores and how to remove it", () => {
     const text = textAt("/privacy");
     expect(text).not.toContain("No account, no user database");

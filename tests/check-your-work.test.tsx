@@ -148,10 +148,10 @@ describe("Stage 7 Check Your Work & Submission Flow", () => {
     expect(
       screen.getByRole("heading", { level: 2, name: "Practice test complete" }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/1\s*\/\s*27/)).toBeInTheDocument();
+    expect(screen.getByText("1 of 27")).toBeInTheDocument();
     expect(screen.getByText("3.7%")).toBeInTheDocument();
     expect(
-      screen.getByText("Raw practice accuracy · not an official SAT score"),
+      screen.getByText("Estimated SAT Reading and Writing score"),
     ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Directions" })).toBeDisabled();
     expect(screen.queryByRole("button", { name: "Back" })).toBeNull();
@@ -193,7 +193,7 @@ describe("Stage 7 Check Your Work & Submission Flow", () => {
     expect(screen.queryByText(/%/)).toBeNull();
     expect(screen.queryByText(/Practice test complete/)).toBeNull();
     expect(
-      screen.queryByText("Raw practice accuracy · not an official SAT score"),
+      screen.queryByText(/Estimated SAT/),
     ).toBeNull();
     expect(screen.getByRole("link", { name: "Back to Home" })).toBeInTheDocument();
   });
@@ -221,7 +221,7 @@ describe("Stage 7 Check Your Work & Submission Flow", () => {
     expect(
       screen.queryByRole("region", { name: "Module directions" }),
     ).toBeNull();
-    expect(screen.getByText(/1\s*\/\s*27/)).toBeInTheDocument();
+    expect(screen.getByText("1 of 27")).toBeInTheDocument();
 
     cleanup();
 

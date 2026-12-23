@@ -1086,6 +1086,8 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
               toolUsage={toolUsage}
               onOneMoreRun={handleOneMoreRun}
               earlierRuns={earlierRuns}
+              build={build}
+              fresh
             />
           )}
         </main>

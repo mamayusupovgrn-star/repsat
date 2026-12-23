@@ -75,10 +75,10 @@ describe("Stage 8 Completion, Summary & QuestionReviewModal", () => {
     expect(
       screen.getByRole("heading", { level: 2, name: "Practice test complete" }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/1\s*\/\s*27/)).toBeInTheDocument();
+    expect(screen.getByText("1 of 27")).toBeInTheDocument();
     expect(screen.getByText("3.7%")).toBeInTheDocument();
     expect(
-      screen.getByText("Raw practice accuracy · not an official SAT score"),
+      screen.getByText("Estimated SAT Reading and Writing score"),
     ).toBeInTheDocument();
     expect(screen.getByText("Time spent")).toBeInTheDocument();
     expect(screen.getByText("1 min 30 sec")).toBeInTheDocument();
@@ -271,7 +271,7 @@ describe("Stage 8 Completion, Summary & QuestionReviewModal", () => {
     expect(
       screen.getByRole("heading", { level: 2, name: "Practice test complete" }),
     ).toBeInTheDocument();
-    expect(screen.getByText(/1\s*\/\s*22/)).toBeInTheDocument();
+    expect(screen.getByText("1 of 22")).toBeInTheDocument();
     expect(screen.getByText("4.5%")).toBeInTheDocument();
     expect(screen.getByText(/Calculator:/i).parentElement).toHaveTextContent(
       "Calculator: Opened",
