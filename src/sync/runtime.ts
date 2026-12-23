@@ -1,5 +1,5 @@
 // Sign-in and background sync, as one small store the pages read with useSync().
-import { TEST_DATE_STORAGE_KEY } from "../storage/storage-schema";
+import { GOAL_STORAGE_KEY, TEST_DATE_STORAGE_KEY } from "../storage/storage-schema";
 import type { Backend } from "./client";
 import { SYNC_CONFIGURED } from "./config";
 import { type RemoteStore, syncOnce } from "./engine";
@@ -86,8 +86,9 @@ const held = (value: string) => value !== "[]" && value !== "{}";
 /** True when a bundle holds anything a merge would carry over (a cleared list doesn't count) */
 const hasProgress = (bundle: Bundle) => Object.values(bundle).some(held);
 
-/** True when a bundle holds practice. A test date on its own is not worth a question. */
-const hasPractice = (bundle: Bundle) => Object.entries(bundle).some(([key, value]) => key !== TEST_DATE_STORAGE_KEY && held(value));
+/** True when a bundle holds practice. A test date or a goal on its own is not worth a question. */
+const hasPractice = (bundle: Bundle) =>
+  Object.entries(bundle).some(([key, value]) => key !== TEST_DATE_STORAGE_KEY && key !== GOAL_STORAGE_KEY && held(value));
 
 /** A fresh record for an account this browser hasn't synced with: everything gets merged, nothing is assumed */
 const freshState = (userId: string): SyncState => ({ userId, signedIn: true, base: {}, version: null, forced: [], lastSyncedAt: null });

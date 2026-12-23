@@ -6,7 +6,9 @@ import { ModulePicker } from "../components/home/ModulePicker";
 import { PracticeTestCard } from "../components/home/PracticeTestCard";
 import { TestBuilder } from "../components/home/TestBuilder";
 import { TopicList } from "../components/home/TopicList";
+import { POOL_TOPICS } from "../data/pool";
 import { currentPracticeTest } from "../practice-test/store";
+import { topicLink } from "../progress/stats";
 
 const TABS = [
   { hash: "#skills", label: "Skills" },
@@ -22,7 +24,9 @@ export function PracticePage() {
   const { hash } = useLocation();
   // A practice test in progress is what you came back for
   const [fallback] = useState(() => (currentPracticeTest() ? "#test" : "#skills"));
-  const named = TABS.findIndex((tab) => tab.hash === hash);
+  // A topic's own address (#algebra) is a place in the skills
+  const asked = POOL_TOPICS.some((topic) => topicLink(topic.domain) === `/practice${hash}`) ? "#skills" : hash;
+  const named = TABS.findIndex((tab) => tab.hash === asked);
   const active = named >= 0 ? named : TABS.findIndex((tab) => tab.hash === fallback);
   const tab = TABS[active].hash;
 

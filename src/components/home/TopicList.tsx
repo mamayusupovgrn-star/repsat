@@ -1,7 +1,7 @@
 import { Row } from "../app/Row";
 import { POOL_TOPICS } from "../../data/pool";
 import type { CompletedRunRecord } from "../../storage/storage-schema";
-import { buildDomainStats } from "../../progress/stats";
+import { buildDomainStats, topicLink } from "../../progress/stats";
 
 const SECTIONS = [
   { title: "Reading and Writing", domains: ["Craft and Structure", "Information and Ideas", "Standard English Conventions", "Expression of Ideas"] },
@@ -18,7 +18,7 @@ export function TopicList({ runs }: { runs: CompletedRunRecord[] }) {
       {domains.map((domain) => {
         const stat = stats.find((s) => s.domain === domain);
         return (
-          <div key={domain} className="pr-group">
+          <div key={domain} id={topicLink(domain).split("#")[1]} className="pr-group">
             <div className="a-card-head">
               <h3 className="a-h2">{domain}</h3>
               {stat && <span className="a-sub a-num">{stat.accuracy}% in modules</span>}

@@ -1,4 +1,5 @@
-import { useState } from "react";
+import { type CSSProperties, useId, useState } from "react";
+import { type Goal, loadGoal, saveGoal, splitGoal } from "../../progress/goal";
 import type { ScoreHistory, ScorePoint } from "../../progress/score-history";
 import { CountUp } from "../app/CountUp";
 import { Liquid } from "../app/Liquid";
@@ -6,6 +7,12 @@ import { Liquid } from "../app/Liquid";
 const NAMES = { rw: "Reading and Writing", math: "Math" } as const;
 /** More dots than this can't be pressed apart on a phone */
 const SHOWN = 10;
+
+/** How full a section's box is at a score. An 800 stays under the edge, so its goal line can be seen. */
+const level = (score: number) => ((score - 200) / 600) * 0.84;
+
+const toGoal = (goal: number, score: number, unit: string) =>
+  score >= goal ? `Goal ${goal} reached` : `Goal ${goal} · ${goal - score} ${unit}`;
 
 const day = (point: ScorePoint) =>
   new Date(point.atEpochMs).toLocaleDateString("en-US", { month: "short", day: "numeric" });
@@ -58,14 +65,93 @@ function LiquidHistory({ points, picked, onPick }: { points: ScorePoint[]; picke
   );
 }
 
+/** The goal under the total: a line of text, or the slider that sets it. The section lines follow the slider. */
+function GoalSetter({
+  goal,
+  score,
+  now,
+  draft,
+  onDraft,
+  onSave,
+}: {
+  goal: number | null;
+  /** The score on show, which may be an earlier one */
+  score: number;
+  now: number;
+  draft: number | null;
+  onDraft: (total: number | null) => void;
+  onSave: (total: number | null) => void;
+}) {
+  const id = useId();
+  const [opened, setOpened] = useState(false);
+  const least = Math.min(1600, now + 10);
+
+  if (draft === null) {
+    if (goal === null && now >= 1600) return null;
+    return (
+      <p className="r-label a-goal">
+        {goal !== null && <span>{toGoal(goal, score, "points to go")}</span>}
+        <button
+          type="button"
+          className="a-link"
+          // Back to this button when the slider closes
+          autoFocus={opened}
+          onClick={() => {
+            setOpened(true);
+            onDraft(Math.max(least, goal ?? Math.min(1600, Math.ceil((now + 50) / 100) * 100)));
+          }}
+        >
+          {goal === null ? "Set a goal" : "Change goal"}
+        </button>
+      </p>
+    );
+  }
+
+  return (
+    <form
+      className="a-goal-form"
+      onSubmit={(event) => {
+        event.preventDefault();
+        onSave(draft);
+      }}
+    >
+      <div className="a-goal-head">
+        <label htmlFor={id} className="r-label">
+          Goal score
+        </label>
+        <output htmlFor={id}>{draft}</output>
+      </div>
+      <input id={id} type="range" min={least} max={1600} step={10} value={draft} autoFocus onChange={(event) => onDraft(Number(event.target.value))} />
+      <p className="r-label">The points left are split evenly between the two sections.</p>
+      <div className="a-goal-actions">
+        <button type="submit" className="a-btn a-btn-primary">
+          Save goal
+        </button>
+        <button type="button" className="a-btn a-btn-ghost" onClick={() => onDraft(null)}>
+          Cancel
+        </button>
+        {goal !== null && (
+          <button type="button" className="a-link" onClick={() => onSave(null)}>
+            Remove goal
+          </button>
+        )}
+      </div>
+    </form>
+  );
+}
+
 /** The estimated SAT score at the top of Progress. Nothing shows until a full module gives one. */
 export function ScoreCard({ history }: { history: ScoreHistory }) {
   const main = history.total.length > 0 ? "total" : history.rw.length > 0 ? "rw" : "math";
   const points = history[main];
   const [picked, setPicked] = useState<ScorePoint | null>(null);
+  const [goal, setGoal] = useState<Goal | null>(loadGoal);
+  const [draft, setDraft] = useState<number | null>(null);
   const latest = points.at(-1);
   if (!latest) return null;
   const point = picked && points.includes(picked) ? picked : latest;
+  const split = (total: number) => splitGoal(total, history.rw.at(-1)!.score, history.math.at(-1)!.score);
+  const aim = draft === null ? goal : split(draft);
 
   return (
     <section aria-labelledby="score-heading" className="a-score">
@@ -80,6 +166,21 @@ export function ScoreCard({ history }: { history: ScoreHistory }) {
         {main !== "total" && (
           <p className="r-label">Finish a {NAMES[main === "rw" ? "math" : "rw"]} module to see your total</p>
         )}
+        {main === "total" && (
+          <GoalSetter
+            goal={goal && goal.rw + goal.math}
+            score={point.score}
+            now={latest.score}
+            draft={draft}
+            onDraft={setDraft}
+            onSave={(total) => {
+              const next = total === null ? null : split(total);
+              saveGoal(next);
+              setGoal(next);
+              setDraft(null);
+            }}
+          />
+        )}
         {points.length > 1 ? (
           <LiquidHistory points={points} picked={point} onPick={setPicked} />
         ) : (
@@ -91,11 +192,13 @@ export function ScoreCard({ history }: { history: ScoreHistory }) {
           const now = history[section][history[section].length - 1];
           return (
             <div key={section} className="a-panel a-score-part">
-              <Liquid level={(now.score - 200) / 600} />
+              <Liquid level={level(now.score)} />
+              {aim && <span className="a-goal-line" style={{ "--fill": 0.1 + level(aim[section]) * 0.98 } as CSSProperties} aria-hidden="true" />}
               <h3 className="r-label">{NAMES[section]}</h3>
               <p className="r-score-num">
                 <CountUp value={now.score} />
               </p>
+              {aim && <p className="r-label a-goal-text">{toGoal(aim[section], now.score, "to go")}</p>}
               <p className="r-label">{change(history[section], now)}</p>
               <p className="r-label">
                 Likely {now.low} to {now.high}

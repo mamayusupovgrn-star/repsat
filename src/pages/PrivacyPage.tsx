@@ -59,7 +59,7 @@ export function PrivacyPage() {
             </li>
             <li>
               <strong>Your progress:</strong> your finished practice sets and practice tests with the answers you gave, your
-              mistakes list, the days you practiced, your daily-question answers and your test date. A test you are in the
+              mistakes list, the days you practiced, your daily-question answers, your test date and your goal score. A test you are in the
               middle of, and your light or dark theme, stay on the device.
             </li>
             <li>

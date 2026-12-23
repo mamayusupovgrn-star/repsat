@@ -1,8 +1,8 @@
 import { Link } from "react-router";
 import { CountUp } from "../app/CountUp";
-import { accuracyLabel, accuracyTone, type DomainStat } from "../../progress/stats";
+import { accuracyLabel, accuracyTone, topicLink, type DomainStat } from "../../progress/stats";
 
-/** The three lowest-accuracy topics */
+/** The three lowest-accuracy topics, each opening its skills */
 export function WeakTopicsCard({ stats }: { stats: DomainStat[] }) {
   const weakest = stats.slice(0, 3);
 
@@ -23,15 +23,18 @@ export function WeakTopicsCard({ stats }: { stats: DomainStat[] }) {
       ) : (
         <ul className="a-topics">
           {weakest.map((stat, i) => (
-            <li key={stat.domain} className="a-topic">
-              <span className="a-topic-name">{stat.domain}</span>
-              <span className="a-bar" data-tone={accuracyTone(stat.accuracy)}>
-                <span style={{ "--pct": `${stat.accuracy}%`, "--i": i } as React.CSSProperties} />
-              </span>
-              <span className="a-topic-pct a-num"><CountUp value={stat.accuracy} suffix="%" /></span>
-              <span className="a-topic-meta a-num">
-                {accuracyLabel(stat.accuracy)} · {stat.correct} of {stat.attempted} right
-              </span>
+            <li key={stat.domain}>
+              <Link to={topicLink(stat.domain)} className="a-topic">
+                <span className="a-topic-name">{stat.domain}</span>
+                <span className="a-bar" data-tone={accuracyTone(stat.accuracy)}>
+                  <span style={{ "--pct": `${stat.accuracy}%`, "--i": i } as React.CSSProperties} />
+                </span>
+                <span className="a-topic-pct a-num"><CountUp value={stat.accuracy} suffix="%" /></span>
+                <span className="a-topic-meta a-num">
+                  {accuracyLabel(stat.accuracy)} · {stat.correct} of {stat.attempted} right
+                </span>
+                <span className="a-chev" aria-hidden="true" />
+              </Link>
             </li>
           ))}
         </ul>

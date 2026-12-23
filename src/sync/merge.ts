@@ -1,6 +1,7 @@
 import {
   ACTIVITY_STORAGE_KEY,
   DAILY_STORAGE_KEY,
+  GOAL_STORAGE_KEY,
   MAX_SAVED_RUNS,
   MISTAKES_STORAGE_KEY,
   PRACTICE_TESTS_STORAGE_KEY,
@@ -68,6 +69,7 @@ function combineActivity(local: Dict, remote: Dict): string {
 export function combine(key: SyncKey, local: string, remote: string): string {
   switch (key) {
     case TEST_DATE_STORAGE_KEY:
+    case GOAL_STORAGE_KEY:
       return local;
     case RUN_HISTORY_STORAGE_KEY:
       return unionNewestFirst(JSON.parse(local), JSON.parse(remote), "runId", MAX_SAVED_RUNS);
@@ -89,6 +91,7 @@ const EMPTY: Partial<Record<SyncKey, string>> = {
   [MISTAKES_STORAGE_KEY]: "{}",
   [ACTIVITY_STORAGE_KEY]: "{}",
   [DAILY_STORAGE_KEY]: "{}",
+  [GOAL_STORAGE_KEY]: "{}",
 };
 
 export interface ReconcileInput {

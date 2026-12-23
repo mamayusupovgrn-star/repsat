@@ -20,6 +20,9 @@ export function accuracyLabel(pct: number): (typeof TONE_LABELS)[AccuracyTone] {
 /** Test-day seconds per question: 32 min / 27 and 35 min / 22 */
 export const TEST_DAY_PACE = { rw: 71, math: 95 } as const;
 
+/** The skills of one topic: its place in the Practice list */
+export const topicLink = (domain: string) => `/practice#${domain.toLowerCase().replace(/[^a-z]+/g, "-")}`;
+
 export interface GradedAnswer {
   questionId: string;
   section: SectionType;
@@ -28,7 +31,7 @@ export interface GradedAnswer {
   correct: boolean;
 }
 
-export function gradeRun(run: CompletedRunRecord): GradedAnswer[] {
+export function gradeRun(run: Pick<CompletedRunRecord, "submittedAnswers">): GradedAnswer[] {
   const graded: GradedAnswer[] = [];
   for (const [questionId, answer] of Object.entries(run.submittedAnswers)) {
     const question = findQuestion(questionId);

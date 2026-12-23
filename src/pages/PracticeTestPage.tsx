@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from "react-router";
 import { Check } from "lucide-react";
 import { PlayerFrame } from "../components/practice/PracticePlayer";
 import { ConfirmDialog } from "../components/exam/ConfirmDialog";
+import { PracticeNext } from "../components/summary/PracticeNext";
 import { ScoreHero } from "../components/summary/ScoreHero";
 import { usePageMeta } from "../components/app/usePageMeta";
 import { useRunStarter } from "../components/app/useRunStarter";
@@ -22,6 +23,7 @@ import {
   practiceTestResult,
   skipPracticeBreak,
 } from "../practice-test/store";
+import { gradeRun } from "../progress/stats";
 import { clearActiveRun } from "../storage/storage-service";
 
 const TOOLS: Record<SectionType, string> = {
@@ -99,13 +101,15 @@ function Results({ test, fresh }: { test: PracticeTest; fresh: boolean }) {
         ))}
       </ul>
 
+      <PracticeNext answers={Object.values(test.modules).flatMap((module) => gradeRun({ submittedAnswers: module.answers ?? {} }))} />
+
       <p className="pt-fine">
         Estimated from how many you got right and which Module 2 you earned, using the score tables the College Board
         prints for its practice tests. The real SAT also weighs every question, so your official score can differ. Wrong
         answers are in your Mistakes list.
       </p>
       <div className="pt-actions">
-        <Link to="/mistakes" className="a-btn a-btn-primary">
+        <Link to="/mistakes" className="a-btn a-btn-ghost">
           Go to Mistakes
         </Link>
         <Link to="/practice" className="a-btn a-btn-ghost">

@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import {
   ACTIVE_RUN_STORAGE_KEY,
   RUN_HISTORY_STORAGE_KEY,
+  GOAL_STORAGE_KEY,
   TEST_DATE_STORAGE_KEY,
 } from "../src/storage/storage-schema";
 import * as runtime from "../src/sync/runtime";
@@ -109,6 +110,15 @@ describe("sync runtime", () => {
     expect(runtime.getSnapshot()).toMatchObject({ signedIn: true, question: null });
     expect(ids(localStorage.getItem(H))).toEqual(["theirs"]);
     expect(backend.store.row!.doc.keys[T]).toBe("2027-03-13");
+  });
+
+  it("does not ask about a goal on its own either", async () => {
+    localStorage.setItem(GOAL_STORAGE_KEY, '{"rw":750,"math":650}');
+    const backend = fakeBackend({ user: U1, row: row({ [H]: runs(["theirs", 20]) }) });
+    boot(backend);
+    await runtime.start({ force: true });
+    expect(runtime.getSnapshot()).toMatchObject({ signedIn: true, question: null });
+    expect(backend.store.row!.doc.keys[GOAL_STORAGE_KEY]).toBe('{"rw":750,"math":650}');
   });
 
   it("does not ask to replace a browser that holds nothing from the last account", async () => {

@@ -6,6 +6,7 @@ export const ACTIVE_RUN_STORAGE_KEY = "repsat:v1:active-run";
 export const RUN_HISTORY_STORAGE_KEY = "repsat:v1:history";
 export const MAX_SAVED_RUNS = 50;
 export const TEST_DATE_STORAGE_KEY = "repsat:v1:test-date";
+export const GOAL_STORAGE_KEY = "repsat:v1:goal";
 export const THEME_STORAGE_KEY = "repsat:v1:theme";
 export const ACTIVITY_STORAGE_KEY = "repsat:v1:activity";
 export const MISTAKES_STORAGE_KEY = "repsat:v1:mistakes";

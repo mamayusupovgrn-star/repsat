@@ -24,6 +24,7 @@ import type {
 import { estimateModuleScore } from "../../progress/sat-estimate";
 import { MathText } from "../exam/MathText";
 import { LegalDisclaimer } from "../layout/LegalDisclaimer";
+import { PracticeNext } from "./PracticeNext";
 import { ScoreHero } from "./ScoreHero";
 import { QuestionReviewModal } from "./QuestionReviewModal";
 import { SyncNudge } from "../sync/SyncNudge";
@@ -267,6 +268,8 @@ export function ModuleSummaryScreen({
           )}
         </dl>
       </section>
+
+      <PracticeNext answers={result.questionResults.map(({ domain, outcome }) => ({ domain, correct: outcome === "correct" }))} />
 
       <SyncNudge />
 
