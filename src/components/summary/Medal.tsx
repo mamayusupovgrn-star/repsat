@@ -91,7 +91,7 @@ export function Medal({ face, perfect, arrive }: { face: string; perfect: boolea
           <i key={z} style={{ transform: `translateZ(${z}px)` }} />
         ))}
         <span className="r-face">
-          <b>{face}</b>
+          <b data-long={face.length > 3}>{face}</b>
           <u />
         </span>
         <span className="r-face r-face-back">

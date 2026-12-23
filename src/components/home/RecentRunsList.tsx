@@ -2,83 +2,13 @@ import { ViewTransition } from "react";
 import { Link } from "react-router";
 import type { CompletedRunRecord } from "../../storage/storage-schema";
 import { formatDurationReadable } from "../summary/ModuleSummaryScreen";
-import { buildDomainStats } from "../../progress/stats";
+import { runScore } from "../../progress/score-history";
 import { savedToAccount } from "../../sync/status";
 import { useSync } from "../../sync/useSync";
 
 export interface RecentRunsListProps {
   runs: CompletedRunRecord[];
   onRequestClear: () => void;
-}
-
-export interface ModuleTrend {
-  runType: CompletedRunRecord["runType"];
-  label: string;
-  totalQuestions: number;
-  /** Correct answers per run, oldest first */
-  values: number[];
-}
-
-/** Score trend per module, for modules with at least two scored runs. */
-export function buildModuleTrends(runs: CompletedRunRecord[]): ModuleTrend[] {
-  const trends: ModuleTrend[] = [];
-  for (const runType of ["rw", "math"] as const) {
-    const scored = runs
-      .filter((run) => run.runType === runType && run.correctCount !== null)
-      .reverse();
-    if (scored.length < 2) continue;
-    const latest = scored[scored.length - 1];
-    trends.push({
-      runType,
-      label: latest.moduleTitle.replace(/ Module(?: \d+)?$/, ""),
-      totalQuestions: latest.totalQuestions,
-      values: scored.map((run) => run.correctCount as number),
-    });
-  }
-  return trends;
-}
-
-function TrendCard({ trend, lostMost }: { trend: ModuleTrend; lostMost?: string }) {
-  const width = 320;
-  const height = 72;
-  const pad = 6;
-  const { values, totalQuestions } = trend;
-  // Scale to the student's own range so a 17 → 19 climb is visible, not a flat line near the top
-  const low = Math.min(...values);
-  const span = Math.max(...values) - low;
-  const points = values.map((value, i) => {
-    const x = pad + (i / (values.length - 1)) * (width - pad * 2);
-    const y = span === 0 ? height / 2 : height - pad - ((value - low) / span) * (height - pad * 2);
-    return [x, y] as const;
-  });
-  const line = points.map((p) => p.join(",")).join(" ");
-  const [lastX, lastY] = points[points.length - 1];
-  const change = values[values.length - 1] - values[0];
-
-  return (
-    <div className="rs-trend" data-subject={trend.runType} data-reveal>
-      <div className="rs-trend-head">
-        <p className="rs-trend-label">{trend.label}</p>
-        <p className="rs-trend-change" data-up={change > 0}>
-          {change === 0
-            ? "Holding steady"
-            : `${change > 0 ? "+" : "−"}${Math.abs(change)} since your first`}
-        </p>
-      </div>
-      <svg
-        className="rs-trend-line"
-        viewBox={`0 0 ${width} ${height}`}
-        role="img"
-        aria-label={`Correct answers in your last ${values.length} ${trend.label} tests: ${values.join(", ")} out of ${totalQuestions}`}
-      >
-        <polygon points={`${pad},${height} ${line} ${width - pad},${height}`} />
-        <polyline points={line} />
-        <circle cx={lastX} cy={lastY} r={4} />
-      </svg>
-      <p className="rs-trend-figures">{values.join(" → ")}</p>
-      {lostMost && <p className="rs-trend-figures">Lost the most points: {lostMost}</p>}
-    </div>
-  );
 }
 
 function formatSavedDate(epochMs: number): string {
@@ -107,11 +37,6 @@ export function RecentRunsList({ runs, onRequestClear }: RecentRunsListProps) {
     );
   }
 
-  const trends = buildModuleTrends(runs);
-  // Most questions missed across saved runs, per section
-  const missed = buildDomainStats(runs).sort((a, b) => b.attempted - b.correct - (a.attempted - a.correct));
-  const lostMostIn = (runType: string) => missed.find((stat) => stat.section === runType && stat.correct < stat.attempted)?.domain;
-
   return (
     <section aria-labelledby="recent-runs-heading" className="rs-recent">
       <div className="rs-section-head" data-reveal>
@@ -123,14 +48,6 @@ export function RecentRunsList({ runs, onRequestClear }: RecentRunsListProps) {
           </button>
         </div>
       </div>
-
-      {trends.length > 0 && (
-        <div className="rs-trends">
-          {trends.map((trend) => (
-            <TrendCard key={trend.runType} trend={trend} lostMost={lostMostIn(trend.runType)} />
-          ))}
-        </div>
-      )}
 
       <ul className="rs-runs">
         {/* shortcut: the newest 10 only; add paging if students ask for older runs */}
@@ -152,11 +69,11 @@ export function RecentRunsList({ runs, onRequestClear }: RecentRunsListProps) {
             </span>
             <span className="rs-run-score">
               <ViewTransition name={`score-${run.runId}`} share="auto" default="none">
-                <span>
-                  {run.correctCount} / {run.totalQuestions}
-                </span>
-              </ViewTransition>{" "}
-              · {run.accuracyPercent}%
+                <span>{runScore(run)?.score ?? `${run.correctCount} / ${run.totalQuestions}`}</span>
+              </ViewTransition>
+              <span className="rs-run-soft">
+                {runScore(run) && ` · ${run.correctCount} / ${run.totalQuestions}`} · {run.accuracyPercent}%
+              </span>
             </span>
             <span className="rs-run-soft">{formatDurationReadable(run.elapsedSeconds)}</span>
             <Link to={`/review/${run.runId}`} className="rs-btn rs-btn-ghost rs-btn-sm">

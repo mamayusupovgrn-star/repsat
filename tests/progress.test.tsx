@@ -17,7 +17,6 @@ import {
   describeChangeSinceLastRun,
   isNewPersonalBest,
 } from "../src/components/summary/ModuleSummaryScreen";
-import { buildModuleTrends } from "../src/components/home/RecentRunsList";
 import { buildPracticePlan } from "../src/components/home/TestDateCard";
 
 function run(runId: string, runType: CompletedRunRecord["runType"]) {
@@ -82,21 +81,6 @@ describe("Test-day countdown and since-last-run", () => {
     expect(isNewPersonalBest(run(20), [run(18), run(20)])).toBe(false);
     expect(isNewPersonalBest(run(21), [])).toBe(false);
     expect(isNewPersonalBest(run(null), [run(3)])).toBe(false);
-  });
-
-  it("builds an oldest-first score trend per module with two or more runs", () => {
-    const rec = (runType: "rw" | "math", correctCount: number) =>
-      ({
-        runType,
-        correctCount,
-        totalQuestions: runType === "rw" ? 27 : 22,
-        moduleTitle: runType === "rw" ? "Reading & Writing Module" : "Math Module",
-      }) as CompletedRunRecord;
-    // history is newest first
-    const trends = buildModuleTrends([rec("rw", 21), rec("math", 15), rec("rw", 19), rec("rw", 17)]);
-    expect(trends).toEqual([
-      { runType: "rw", label: "Reading & Writing", totalQuestions: 27, values: [17, 19, 21] },
-    ]);
   });
 
   it("lets a student set their SAT date and shows the countdown", () => {

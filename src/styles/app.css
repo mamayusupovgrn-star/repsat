@@ -1433,60 +1433,13 @@
 
 .rs-section-note,
 .rs-empty,
-.rs-run-soft,
-.rs-trend-change,
-.rs-trend-figures {
+.rs-run-soft {
   color: var(--ink-soft);
   font-size: 15px;
 }
 
 .rs-empty-line {
   display: none;
-}
-
-.rs-trends {
-  display: grid;
-  grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
-  gap: 32px 48px;
-  margin: 24px 0 36px;
-}
-
-.rs-trend-head {
-  display: flex;
-  justify-content: space-between;
-  gap: 12px;
-}
-
-.rs-trend-label {
-  font-weight: 550;
-}
-
-.rs-trend-change[data-up="true"] {
-  color: var(--color-success-text);
-}
-
-.rs-trend-line {
-  width: 100%;
-  margin: 12px 0;
-  overflow: visible;
-}
-
-.rs-trend-line polygon {
-  fill: none;
-}
-
-.rs-trend-line polyline {
-  fill: none;
-  stroke: var(--brand);
-  stroke-width: 2;
-  stroke-linecap: round;
-  stroke-linejoin: round;
-}
-
-.rs-trend-line circle {
-  fill: var(--go);
-  stroke: var(--ground);
-  stroke-width: 2;
 }
 
 .rs-runs {
@@ -2236,6 +2189,91 @@
   font-size: 17px;
 }
 
+/* Progress: the total with its history in the liquid, and the two sections under it */
+.a-score {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 16px;
+  margin-top: 40px;
+}
+
+.a-score > .a-panel {
+  position: relative;
+  margin-top: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.a-score > :is(.a-score-main, .r-fine) {
+  grid-column: 1 / -1;
+}
+
+.a-score > .r-fine {
+  margin-top: 0;
+}
+
+.a-score-main:has(.a-tide) {
+  padding-bottom: 0;
+}
+
+.a-score-part .r-score-num {
+  font-size: clamp(44px, 6vw, 64px);
+}
+
+.a-tide {
+  position: relative;
+  height: 200px;
+  margin: 0 -36px;
+}
+
+.a-tide svg {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  fill: var(--wave);
+  animation: liquidIn 1.7s var(--move) 0.15s backwards;
+}
+
+.a-tide path:first-child {
+  fill: var(--wave-soft);
+  animation: tideSwell 5s ease-in-out infinite alternate;
+}
+
+@keyframes tideSwell {
+  from { transform: translateY(-4px); }
+  to { transform: translateY(-9px); }
+}
+
+.a-tide button {
+  position: absolute;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 44px;
+  margin: -22px 0 0 -14px;
+  animation: uiFade 0.5s ease 1.1s backwards;
+}
+
+.a-tide button::before {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background-color: var(--brand);
+  content: "";
+  transition: transform 0.35s var(--move);
+}
+
+.a-tide button[aria-pressed="true"]::before {
+  transform: scale(1.9);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a-tide :is(svg, path:first-child, button) {
+    animation: none;
+  }
+}
+
 /* An old result is simply there */
 .r-hero[data-fresh="false"] .a-liquid > span {
   animation: none;
@@ -2333,6 +2371,11 @@
   border: 2.5px solid;
   border-radius: 50%;
   content: "";
+}
+
+/* A full test's score has four digits */
+.r-face b[data-long="true"] {
+  font-size: 56px;
 }
 
 .r-face b {
@@ -2447,6 +2490,15 @@
   .rs-panel {
     padding: 26px;
     border-radius: 24px;
+  }
+
+  .a-score {
+    grid-template-columns: 1fr;
+  }
+
+  .a-tide {
+    height: 170px;
+    margin: 0 -26px;
   }
 
   .a-next .a-btn,

@@ -1,4 +1,4 @@
-import { ViewTransition, useMemo, useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { Link } from "react-router";
 import {
   ArrowRight,
@@ -22,11 +22,9 @@ import type {
   ToolUsageStats,
 } from "../../storage/storage-schema";
 import { estimateModuleScore } from "../../progress/sat-estimate";
-import { CountUp } from "../app/CountUp";
-import { Liquid } from "../app/Liquid";
 import { MathText } from "../exam/MathText";
 import { LegalDisclaimer } from "../layout/LegalDisclaimer";
-import { Medal } from "./Medal";
+import { ScoreHero } from "./ScoreHero";
 import { QuestionReviewModal } from "./QuestionReviewModal";
 import { SyncNudge } from "../sync/SyncNudge";
 
@@ -69,9 +67,6 @@ export function isNewPersonalBest(current: RunNumbers, earlier: RunNumbers[]): b
 }
 
 const SECTION_NAMES = { rw: "Reading and Writing", math: "Math" } as const;
-
-/** Share of right answers that earns the medal: 25 of 27, 20 of 22, 9 of 10 */
-const MEDAL_SHARE = 0.9;
 
 /** "+3 correct · 2 min 10 sec faster" compared with the previous run of the module. */
 export function describeChangeSinceLastRun(
@@ -137,10 +132,6 @@ export function ModuleSummaryScreen({
   const correct = result.correctCount ?? 0;
   const section = result.runType === "math" ? "math" : "rw";
   const estimate = build ? null : estimateModuleScore(section, correct, result.totalQuestions);
-  const perfect = correct === result.totalQuestions;
-  const medal = correct / result.totalQuestions >= MEDAL_SHARE;
-  const label = estimate ? `Estimated SAT ${SECTION_NAMES[section]} score` : "Right answers";
-  const likely = estimate && `Likely ${estimate.low} to ${estimate.high}, out of 800`;
   const [shareState, setShareState] = useState<"idle" | "working" | "failed">("idle");
 
   const handleShare = async () => {
@@ -229,30 +220,14 @@ export function ModuleSummaryScreen({
           {result.moduleTitle} · {result.timingMode === "timed" ? "Timed Mode" : "Untimed Mode"}
         </p>
 
-        {medal ? (
-          <div className="a-panel r-hero r-hero-medal" data-fresh={fresh}>
-            <Medal face={estimate ? String(estimate.score) : `${correct}/${result.totalQuestions}`} perfect={perfect} arrive={fresh} />
-            <p className="r-word">{perfect ? "Perfect" : "Outstanding"}</p>
-            {estimate && <p className="sr-only">{estimate.score}</p>}
-            <p className="r-label">{label}</p>
-            {estimate && <p className="r-label">{likely}</p>}
-          </div>
-        ) : (
-          <div className="a-panel r-hero" data-fresh={fresh}>
-            <Liquid level={estimate ? (estimate.score - 200) / 600 : correct / result.totalQuestions} />
-            <p className="r-label">{label}</p>
-            <ViewTransition name={scoreTransitionName} share="auto" default="none">
-              <p className="r-score-num">
-                {estimate ? (
-                  fresh ? <CountUp value={estimate.score} /> : estimate.score
-                ) : (
-                  `${result.correctCount === null ? "–" : correct} / ${result.totalQuestions}`
-                )}
-              </p>
-            </ViewTransition>
-            {estimate && <p className="r-label">{likely}</p>}
-          </div>
-        )}
+        <ScoreHero
+          label={estimate ? `Estimated SAT ${SECTION_NAMES[section]} score` : "Right answers"}
+          correct={correct}
+          total={result.totalQuestions}
+          estimate={estimate && { ...estimate, outOf: 800 }}
+          fresh={fresh}
+          scoreTransitionName={scoreTransitionName}
+        />
 
         {isNewBest && <p className="r-best">New best on {result.moduleTitle.replace(/ Module$/, "")}</p>}
         <p className="r-fine">

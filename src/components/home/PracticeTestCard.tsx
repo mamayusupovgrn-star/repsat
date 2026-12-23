@@ -55,7 +55,7 @@ export function PracticeTestCard({ onStart }: { onStart: (targetUrl: string) => 
 
       {lastRange && last && (
         <p className="a-sub pr-last">
-          Last practice test: <b>{lastRange.low}–{lastRange.high}</b> (rough estimate).{" "}
+          Last practice test: <b>{lastRange.score}</b>, likely {lastRange.low} to {lastRange.high}.{" "}
           <Link to={`/test?id=${last.id}`}>See results</Link>
         </p>
       )}

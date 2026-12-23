@@ -197,7 +197,7 @@ export function practiceTestBank(section: SectionType, build: string): QuestionB
 export interface PracticeTestResult {
   sections: Array<SectionEstimate & { section: SectionType }>;
   /** Only when both sections were taken */
-  total: { low: number; high: number } | null;
+  total: { score: number; low: number; high: number } | null;
 }
 
 /** Score ranges for a finished test; both modules of a section count together */
@@ -211,7 +211,7 @@ export function practiceTestResult(test: PracticeTest): PracticeTestResult {
   // The section ranges added up, so the total always matches what's shown beside it
   const total =
     sections.length === 2
-      ? { low: sections[0].low + sections[1].low, high: sections[0].high + sections[1].high }
+      ? { score: sections[0].score + sections[1].score, low: sections[0].low + sections[1].low, high: sections[0].high + sections[1].high }
       : null;
   return { sections, total };
 }

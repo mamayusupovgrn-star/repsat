@@ -11,6 +11,7 @@ import { toIsoDay } from "../progress/dates";
 import { findQuestion, MODULE_NUMBERS, moduleRunUrl, type ModuleNumber } from "../data/questions";
 import { dueMistakeIds, loadMistakes } from "../progress/mistakes";
 import { buildDomainStats } from "../progress/stats";
+import { runResult, runScore } from "../progress/score-history";
 import { greetingFor, suggestSection } from "../progress/today";
 import { usePageMeta } from "../components/app/usePageMeta";
 
@@ -70,7 +71,7 @@ export function TodayPage() {
       ? {
           key: "module",
           title: view.runToday.moduleTitle,
-          note: `Done today · ${view.runToday.correctCount}/${view.runToday.totalQuestions}`,
+          note: `Done today · ${runScore(view.runToday) ? "about " : ""}${runResult(view.runToday)}`,
           done: true,
           to: `/review/${view.runToday.runId}`,
         }
@@ -119,7 +120,7 @@ export function TodayPage() {
                 <Row
                   title={lastRun.moduleTitle}
                   note={new Date(lastRun.completedAtEpochMs).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
-                  side={`${lastRun.correctCount}/${lastRun.totalQuestions}`}
+                  side={runResult(lastRun)}
                   to={`/review/${lastRun.runId}`}
                 />
               ) : (

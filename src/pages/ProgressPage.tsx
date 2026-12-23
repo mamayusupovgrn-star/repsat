@@ -4,8 +4,11 @@ import { RecentRunsList } from "../components/home/RecentRunsList";
 import { BackupCard } from "../components/progress/BackupCard";
 import { ActivityCalendar } from "../components/progress/ActivityCalendar";
 import { DifficultySplit } from "../components/progress/DifficultySplit";
+import { ScoreCard } from "../components/progress/ScoreCard";
 import { StatsRow } from "../components/progress/StatsRow";
 import { TopicAccuracy } from "../components/progress/TopicAccuracy";
+import { loadPracticeTests } from "../practice-test/store";
+import { buildScoreHistory } from "../progress/score-history";
 import { computeStreak, loadActivity } from "../progress/activity";
 import { toIsoDay } from "../progress/dates";
 import { buildDifficultyStats, buildDomainStats, buildPracticeStats } from "../progress/stats";
@@ -19,6 +22,7 @@ import { useSync } from "../sync/useSync";
 export function ProgressPage() {
   usePageMeta("Progress");
   const [runs, setRuns] = useState<CompletedRunRecord[]>(() => loadRunHistory().runs);
+  const [tests] = useState(loadPracticeTests);
   const [clearDialogOpen, setClearDialogOpen] = useState(false);
   const signedIn = savedToAccount(useSync());
   const [today] = useState(() => toIsoDay(new Date()));
@@ -33,6 +37,7 @@ export function ProgressPage() {
         </div>
       </div>
 
+      <ScoreCard history={buildScoreHistory(runs, tests)} />
       <StatsRow stats={buildPracticeStats(runs)} />
       <TopicAccuracy stats={buildDomainStats(runs)} />
       <DifficultySplit stats={buildDifficultyStats(runs)} />

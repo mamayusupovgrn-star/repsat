@@ -124,6 +124,7 @@ export function routeFor(module1Ids: string[], answers: Record<string, string | 
 }
 
 export interface SectionEstimate {
+  score: number;
   low: number;
   high: number;
   correct: number;
@@ -138,6 +139,5 @@ export function estimateSection(
   route: Route,
 ): SectionEstimate {
   const correct = countCorrect(ids, answers);
-  const { low, high } = estimateSectionScore(section, correct, ids.length, route);
-  return { low, high, correct, total: ids.length, route };
+  return { ...estimateSectionScore(section, correct, ids.length, route), correct, total: ids.length, route };
 }

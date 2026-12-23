@@ -22,7 +22,7 @@ export function TermsPage() {
       <DocSection id="no-score-claims-heading" heading="No Official Score Claims">
         <p>
           Repset shows estimated SAT scores: a section score after a full
-          module, and a score range after a full practice test. They come from how many
+          module, a score after a full practice test, and your total on the Progress page. They come from how many
           questions you got right and are not official scores. The College
           Board does not check or approve them, your real score can be higher or
           lower, and Repset makes no guarantee about it.

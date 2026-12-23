@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from "react-router";
 import { Check } from "lucide-react";
 import { PlayerFrame } from "../components/practice/PracticePlayer";
 import { ConfirmDialog } from "../components/exam/ConfirmDialog";
+import { ScoreHero } from "../components/summary/ScoreHero";
 import { usePageMeta } from "../components/app/usePageMeta";
 import { useRunStarter } from "../components/app/useRunStarter";
 import { moduleRunUrl } from "../data/questions";
@@ -55,17 +56,21 @@ function Steps({ test, current }: { test: PracticeTest; current: ModuleKey | "br
   );
 }
 
-function Results({ test }: { test: PracticeTest }) {
+function Results({ test, fresh }: { test: PracticeTest; fresh: boolean }) {
   const result = practiceTestResult(test);
   const headline = result.total ?? result.sections[0];
   return (
     <section className="pt-card" aria-labelledby="pt-score-heading">
-      <p className="pt-kicker">Practice test finished</p>
-      <h1 id="pt-score-heading" className="pt-score">
-        <span className="sr-only">Estimated score </span>
-        {headline.low}–{headline.high}
+      <h1 id="pt-score-heading" className="pt-kicker">
+        Practice test finished
       </h1>
-      <p className="pt-label">Rough estimate</p>
+      <ScoreHero
+        label={`Estimated SAT ${result.total ? "" : `${SECTION_NAMES[result.sections[0].section]} `}score`}
+        correct={result.sections.reduce((sum, s) => sum + s.correct, 0)}
+        total={result.sections.reduce((sum, s) => sum + s.total, 0)}
+        estimate={{ ...headline, outOf: result.total ? 1600 : 800 }}
+        fresh={fresh}
+      />
 
       <ul className="pt-sections">
         {result.sections.map((s) => (
@@ -73,11 +78,12 @@ function Results({ test }: { test: PracticeTest }) {
             <div>
               <h2 className="pt-section-name">{SECTION_NAMES[s.section]}</h2>
               <p className="pt-note">
-                {s.correct} of {s.total} right · {s.route === "harder" ? "Harder" : "Easier"} Module 2
+                {s.correct} of {s.total} right · {s.route === "harder" ? "Harder" : "Easier"} Module 2 · Likely {s.low} to{" "}
+                {s.high}
               </p>
             </div>
             <b className="pt-section-score">
-              {s.low}–{s.high}
+              {s.score}
             </b>
             <div className="pt-reviews">
               {([1, 2] as const).map((stage) => {
@@ -174,7 +180,7 @@ export function PracticeTestPage() {
           current={step.kind === "done" ? null : step.kind === "break" ? "break" : `${step.section}-${step.stage}`}
         />
 
-        {step.kind === "done" && <Results test={test} />}
+        {step.kind === "done" && <Results test={test} fresh={!searchParams.get("id")} />}
 
         {step.kind === "break" && (
           <section className="pt-card" aria-labelledby="pt-break-heading">

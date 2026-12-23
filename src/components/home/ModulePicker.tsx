@@ -3,6 +3,7 @@ import { Row } from "../app/Row";
 import { getQuestionBank, MODULE_NUMBERS, moduleRunUrl, type ModuleNumber } from "../../data/questions";
 import type { Question } from "../../data/schemas/question-schema";
 import type { CompletedRunRecord, TimingMode } from "../../storage/storage-schema";
+import { runScore } from "../../progress/score-history";
 import { Choice } from "./TestBuilder";
 
 export interface ModulePickerProps {
@@ -22,8 +23,8 @@ function scoreLine(runs: CompletedRunRecord[], runType: "rw" | "math", moduleNum
       run.runType === runType && !run.build && (run.moduleNumber ?? 1) === moduleNumber && run.correctCount !== null,
   );
   if (scored.length === 0) return undefined;
-  const last = `Last ${scored[0].correctCount}/${scored[0].totalQuestions}`;
-  return scored.length > 1 ? `${last} · Best ${Math.max(...scored.map((run) => run.correctCount as number))}` : last;
+  const scores = scored.map((run) => runScore(run)?.score ?? 0);
+  return scores.length > 1 ? `Last ${scores[0]} · Best ${Math.max(...scores)}` : `Last ${scores[0]}`;
 }
 
 function difficultyLine(questions: Question[]): string {
