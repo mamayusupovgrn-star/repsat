@@ -1,18 +1,22 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { ArrowRight } from "lucide-react";
+import { ArrowRight, ChevronDown } from "lucide-react";
 import { findQuestion } from "../data/questions";
 import type { Question } from "../data/schemas/question-schema";
 import { toIsoDay } from "../progress/dates";
-import { loadMistakes, removeMistake, restoreMistake, type MistakeEntry } from "../progress/mistakes";
+import { learnedMistakes, loadMistakes, removeMistake, restoreMistake, type MistakeEntry } from "../progress/mistakes";
+import { Liquid } from "../components/app/Liquid";
 import { DIFFICULTY } from "../components/practice/PracticePlayer";
 import { snippet } from "../components/practice/snippet";
 import { usePageMeta } from "../components/app/usePageMeta";
 
+function dayLabel(day: string, weekday?: "short"): string {
+  const [y, m, d] = day.split("-").map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString("en-US", { weekday, month: "short", day: "numeric" });
+}
+
 function dueLabel(dueOn: string, today: string): string {
-  if (dueOn <= today) return "Due today";
-  const [y, m, d] = dueOn.split("-").map(Number);
-  return `Due ${new Date(y, m - 1, d).toLocaleDateString("en-US", { weekday: "short", month: "short", day: "numeric" })}`;
+  return dueOn <= today ? "Due today" : `Due ${dayLabel(dueOn, "short")}`;
 }
 
 const SECTIONS = [
@@ -36,7 +40,7 @@ export function MistakesPage() {
       .sort((a, b) => a.entry.dueOn.localeCompare(b.entry.dueOn));
     const byDomain = new Map<string, Row[]>();
     for (const row of rows) byDomain.set(row.question.domain, [...(byDomain.get(row.question.domain) ?? []), row]);
-    return { today, rows, byDomain: [...byDomain] };
+    return { today, rows, byDomain: [...byDomain], learned: learnedMistakes() };
   });
   // Removed rows stay on screen with an Undo until the page is left
   const [removed, setRemoved] = useState<Record<string, MistakeEntry>>({});
@@ -60,39 +64,67 @@ export function MistakesPage() {
       <div className="a-page-head">
         <div>
           <h1 className="a-h1">Mistakes</h1>
-          <p className="a-lede">A miss comes back the same day, 3 days later, then 7 days after that. Get it right all three times and it leaves the list.</p>
+          <p className="a-lede">A miss comes back the same day, 3 days later, then 7 days after that. Get it right all three times and it's learned.</p>
         </div>
       </div>
 
-      <section className="a-panel a-next" aria-label="Due today">
-        <div>
-          <p className="a-panel-title a-num">{due.length} due today</p>
-          <p className="a-sub a-num">
-            {live.length} in your queue
-            {due.length === 0 && next && ` · next review ${dueLabel(next, view.today).replace("Due ", "")}`}
-          </p>
-          {due.length === 0 && live.length > 0 && (
-            <p className="a-sub">Practicing early doesn't change when a question comes back.</p>
-          )}
-        </div>
-        <div className="a-due-actions">
-          {due.length > 0 ? (
-            SECTIONS.filter((s) => dueIn(s.id) > 0).map((s) => (
-              <Link key={s.id} to={`/mistakes/review?section=${s.id}`} className="a-btn a-btn-primary">
-                Review {s.label} ({dueIn(s.id)})
+      <div className={view.learned.length > 0 ? "a-score" : undefined}>
+        <section className="a-panel a-next" aria-label="Due today">
+          <div>
+            <p className="a-panel-title a-num">{due.length} due today</p>
+            <p className="a-sub a-num">
+              {live.length} in your queue
+              {due.length === 0 && next && ` · next review ${dueLabel(next, view.today).replace("Due ", "")}`}
+            </p>
+            {due.length === 0 && live.length > 0 && (
+              <p className="a-sub">Practicing early doesn't change when a question comes back.</p>
+            )}
+          </div>
+          <div className="a-due-actions">
+            {due.length > 0 ? (
+              SECTIONS.filter((s) => dueIn(s.id) > 0).map((s) => (
+                <Link key={s.id} to={`/mistakes/review?section=${s.id}`} className="a-btn a-btn-primary">
+                  Review {s.label} ({dueIn(s.id)})
+                </Link>
+              ))
+            ) : live.length > 0 ? (
+              <Link to="/mistakes/review?early=1" className="a-btn a-btn-ghost">
+                Practice early
               </Link>
-            ))
-          ) : live.length > 0 ? (
-            <Link to="/mistakes/review?early=1" className="a-btn a-btn-ghost">
-              Practice early
-            </Link>
-          ) : (
-            <span className="a-btn a-btn-primary" aria-disabled="true">
-              Start review
-            </span>
-          )}
-        </div>
-      </section>
+            ) : (
+              <span className="a-btn a-btn-primary" aria-disabled="true">
+                Start review
+              </span>
+            )}
+          </div>
+        </section>
+        {view.learned.length > 0 && (
+          <section className="a-panel a-score-part" aria-label="Learned">
+            <Liquid level={view.learned.length / (view.learned.length + live.length)} />
+            <p className="r-score-num">{view.learned.length}</p>
+            <p>{live.length > 0 ? `learned, ${live.length} still coming back` : "learned, none left to review"}</p>
+          </section>
+        )}
+      </div>
+
+      {view.learned.length > 0 && (
+        <details className="a-learned-list">
+          <summary>
+            See what you learned
+            <ChevronDown size={18} strokeWidth={2} aria-hidden="true" />
+          </summary>
+          <ul>
+            {view.learned.map(({ question, learnedOn }) => (
+              <li key={question.id} className="a-mistake">
+                <p>{snippet(question)}</p>
+                <p className="a-sub">
+                  {question.domain} · Learned {dayLabel(learnedOn)}
+                </p>
+              </li>
+            ))}
+          </ul>
+        </details>
+      )}
 
       {view.rows.length === 0 ? (
         <section className="a-card">

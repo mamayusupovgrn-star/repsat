@@ -1550,6 +1550,90 @@ a.a-topic:hover {
   background-color: var(--go);
 }
 
+/* A mistake learned: three filled steps slide together and become one check */
+.a-learned {
+  margin-top: 20px;
+  padding: 30px 24px 28px;
+  border-radius: 28px;
+  background-color: var(--tint);
+  text-align: center;
+}
+
+.a-learned-mark {
+  position: relative;
+  display: block;
+  width: 126px;
+  height: 104px;
+  margin: 0 auto 14px;
+}
+
+.a-learned-mark > :is(i, b) {
+  position: absolute;
+  overflow: hidden;
+}
+
+.a-learned-mark > i {
+  top: 6px;
+  width: 34px;
+  height: 92px;
+  border-radius: 17px;
+  background-color: var(--tint-2);
+  isolation: isolate;
+  visibility: hidden;
+  animation: learnedJoin 2.5s var(--move);
+}
+
+.a-learned-mark > i:nth-child(1) { left: 0; --join: 46px; }
+.a-learned-mark > i:nth-child(2) { left: 46px; --join: 0px; }
+.a-learned-mark > i:nth-child(3) { left: 92px; --join: -46px; }
+
+/* The first two were filled on earlier days; only today's rises */
+.a-learned-mark > i:nth-child(-n + 2) .a-liquid > span { animation: none; }
+.a-learned-mark > i:nth-child(3) .a-liquid > span { animation-duration: 1.2s; animation-delay: 0.5s; }
+
+.a-learned-mark > b {
+  inset: 4px 15px;
+  display: grid;
+  place-items: center;
+  border-radius: 50%;
+  background-color: var(--wave);
+  color: var(--brand);
+}
+
+.a-learned[data-fresh="true"] b { animation: learnedPop 0.6s var(--move) 2.05s backwards; }
+.a-learned[data-fresh="true"] .a-draw path { animation-delay: 2.5s; }
+.a-learned[data-fresh="true"] p { animation: uiFade 0.6s ease 2.4s backwards; }
+.a-learned[data-fresh="false"] .a-draw path { animation: none; }
+
+@keyframes learnedJoin {
+  0%, 70% { visibility: visible; transform: none; }
+  /* Still there while the check grows over them, so the panel is never empty */
+  90%, 100% { visibility: visible; transform: translateX(var(--join)) scale(0.85); }
+}
+
+@keyframes learnedPop {
+  from { transform: scale(0.3); opacity: 0; }
+}
+
+.a-learned-list {
+  margin-top: 16px;
+}
+
+.a-learned-list summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  cursor: pointer;
+}
+
+.a-learned-list summary svg { transition: transform 0.3s var(--move); }
+.a-learned-list[open] summary svg { transform: rotate(180deg); }
+
+.a-learned-list li {
+  padding-bottom: 14px;
+}
+
 /* ---------- Text pages ---------- */
 .a-doc > section {
   margin-top: 64px;

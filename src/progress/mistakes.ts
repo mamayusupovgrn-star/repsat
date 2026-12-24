@@ -1,4 +1,6 @@
-import { MISTAKES_STORAGE_KEY, type CompletedRunRecord } from "../storage/storage-schema";
+import { findQuestion } from "../data/questions";
+import type { Question } from "../data/schemas/question-schema";
+import { LEARNED_STORAGE_KEY, MISTAKES_STORAGE_KEY, type CompletedRunRecord } from "../storage/storage-schema";
 import { addDays, ISO_DAY } from "./dates";
 import { gradeRun } from "./stats";
 
@@ -47,12 +49,48 @@ function saveMistakes(queue: MistakeQueue): void {
   }
 }
 
+/** Question id → the day it was answered right for the third time */
+function loadLearned(): Record<string, string> {
+  try {
+    const raw: unknown = JSON.parse(localStorage.getItem(LEARNED_STORAGE_KEY) ?? "{}");
+    if (typeof raw !== "object" || raw === null || Array.isArray(raw)) return {};
+    return Object.fromEntries(Object.entries(raw).filter(([, day]) => typeof day === "string" && ISO_DAY.test(day)));
+  } catch {
+    return {};
+  }
+}
+
+function saveLearned(learned: Record<string, string>): void {
+  try {
+    localStorage.setItem(LEARNED_STORAGE_KEY, JSON.stringify(learned));
+  } catch {
+    // storage full or blocked: the count misses this one
+  }
+}
+
+/** The mistakes answered right three times, newest first. One that was missed again is a mistake, not learned. */
+export function learnedMistakes(): Array<{ question: Question; learnedOn: string }> {
+  const queue = loadMistakes();
+  return Object.entries(loadLearned())
+    .flatMap(([id, learnedOn]) => {
+      const question = queue[id] ? undefined : findQuestion(id);
+      return question ? [{ question, learnedOn }] : [];
+    })
+    .sort((a, b) => b.learnedOn.localeCompare(a.learnedOn));
+}
+
 export function addMistakes(ids: string[], today: string): void {
   const queue = loadMistakes();
   for (const id of ids) {
     queue[id] = { box: 1, dueOn: today, addedOn: queue[id]?.addedOn ?? today };
   }
   saveMistakes(queue);
+  const learned = loadLearned();
+  const missedAgain = ids.filter((id) => id in learned);
+  if (missedAgain.length > 0) {
+    for (const id of missedAgain) delete learned[id];
+    saveLearned(learned);
+  }
 }
 
 export function answerMistake(id: string, correct: boolean, today: string): "promoted" | "mastered" | "reset" {
@@ -64,6 +102,7 @@ export function answerMistake(id: string, correct: boolean, today: string): "pro
     outcome = "reset";
   } else if (entry.box === 3) {
     delete queue[id];
+    saveLearned({ ...loadLearned(), [id]: today });
     outcome = "mastered";
   } else {
     queue[id] = { ...entry, box: (entry.box + 1) as 2 | 3, dueOn: addDays(today, NEXT_GAP[entry.box]) };

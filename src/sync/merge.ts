@@ -2,6 +2,7 @@ import {
   ACTIVITY_STORAGE_KEY,
   DAILY_STORAGE_KEY,
   GOAL_STORAGE_KEY,
+  LEARNED_STORAGE_KEY,
   MAX_SAVED_RUNS,
   MISTAKES_STORAGE_KEY,
   PRACTICE_TESTS_STORAGE_KEY,
@@ -57,6 +58,15 @@ function combineMistakes(local: Dict, remote: Dict): string {
   return JSON.stringify(out);
 }
 
+/** Learned on either device counts, on the later day. The queue wins over this list when it is read. */
+function combineLearned(local: Dict, remote: Dict): string {
+  const out: Dict = { ...remote, ...local };
+  for (const id of Object.keys(local)) {
+    if (text(remote[id]) > text(local[id])) out[id] = remote[id];
+  }
+  return JSON.stringify(out);
+}
+
 function combineActivity(local: Dict, remote: Dict): string {
   const out: Dict = { ...remote, ...local };
   for (const day of Object.keys(local)) {
@@ -77,6 +87,8 @@ export function combine(key: SyncKey, local: string, remote: string): string {
       return unionNewestFirst(JSON.parse(local), JSON.parse(remote), "id", MAX_SYNCED_TESTS);
     case MISTAKES_STORAGE_KEY:
       return combineMistakes(JSON.parse(local), JSON.parse(remote));
+    case LEARNED_STORAGE_KEY:
+      return combineLearned(JSON.parse(local), JSON.parse(remote));
     case ACTIVITY_STORAGE_KEY:
       return combineActivity(JSON.parse(local), JSON.parse(remote));
     case DAILY_STORAGE_KEY:
@@ -89,6 +101,7 @@ const EMPTY: Partial<Record<SyncKey, string>> = {
   [RUN_HISTORY_STORAGE_KEY]: "[]",
   [PRACTICE_TESTS_STORAGE_KEY]: "[]",
   [MISTAKES_STORAGE_KEY]: "{}",
+  [LEARNED_STORAGE_KEY]: "{}",
   [ACTIVITY_STORAGE_KEY]: "{}",
   [DAILY_STORAGE_KEY]: "{}",
   [GOAL_STORAGE_KEY]: "{}",

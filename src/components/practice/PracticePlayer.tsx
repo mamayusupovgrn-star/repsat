@@ -6,6 +6,7 @@ import { GridInInput } from "../exam/GridInInput";
 import { MathText } from "../exam/MathText";
 import { McqOptions } from "../exam/McqOptions";
 import { PassagePane } from "../exam/PassagePane";
+import { Learned } from "./Learned";
 import { ReportQuestion } from "./ReportQuestion";
 import { INITIAL_CALCULATOR_STATE } from "../tools/calculator-state";
 import { GraphingCalculator } from "../tools/GraphingCalculator";
@@ -63,11 +64,14 @@ export function Feedback({
   answer,
   correct,
   note,
+  learned,
 }: {
   question: Question;
   answer: string | null;
   correct: boolean;
   note?: string;
+  /** Shown in place of the note when this answer was a mistake's last step */
+  learned?: ReactNode;
 }) {
   const [verdict, ...rest] = resultSentence(question, answer, correct).split(" ");
   return (
@@ -75,7 +79,7 @@ export function Feedback({
       <p className="a-result-line">
         <strong data-correct={correct}>{verdict}</strong> {rest.join(" ")}
       </p>
-      {note && <p className="a-result-note">{note}</p>}
+      {learned ?? (note && <p className="a-result-note">{note}</p>)}
       <section className="a-explain" aria-labelledby={`explain-${question.id}`}>
         <h3 id={`explain-${question.id}`} className="a-explain-head">
           Explanation
@@ -92,8 +96,11 @@ export function Feedback({
 export interface PracticePlayerProps {
   title: string;
   questions: Question[];
-  /** Called once per graded answer; may return a note such as "Next review in 3 days" */
-  onResult: (question: Question, answer: string | null, correct: boolean) => string | void;
+  /**
+   * Called once per graded answer; may return a note such as "Next review in 3 days".
+   * `learned` marks a mistake's last step, with how many are learned now.
+   */
+  onResult: (question: Question, answer: string | null, correct: boolean) => string | { note: string; learned: number } | void;
   onExit: () => void;
   finishLabel: string;
 }
@@ -101,6 +108,7 @@ export interface PracticePlayerProps {
 interface Graded {
   correct: boolean;
   note?: string;
+  learned?: number;
 }
 
 const isAnswered = (answer: string | null | undefined) => Boolean(answer && answer.trim() !== "");
@@ -121,6 +129,8 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
   const [seconds, setSeconds] = useState<number[]>(() => questions.map(() => 0));
   const [crossOutMode, setCrossOutMode] = useState(false);
   const [finished, setFinished] = useState(false);
+  // Where a mistake was just learned: its animation plays there once
+  const [justLearned, setJustLearned] = useState<number | "end" | null>(null);
   const resultRef = useRef<HTMLDivElement>(null);
   // One calculator for the whole set, as on the test: what the student typed or graphed stays between questions
   const [calculatorOpen, setCalculatorOpen] = useState(false);
@@ -146,25 +156,30 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
 
   const grade = (at: number): Graded => {
     const correct = gradeSingleQuestion(questions[at], answers[at]).outcome === "correct";
-    const note = onResult(questions[at], answers[at], correct) ?? undefined;
-    return { correct, note };
+    const result = onResult(questions[at], answers[at], correct) ?? undefined;
+    return typeof result === "object" ? { correct, ...result } : { correct, note: result };
   };
 
   const goTo = (at: number) => {
     setIndex(at);
+    setJustLearned(null);
     setCrossOutMode(false);
     window.scrollTo?.({ top: 0 });
   };
 
   const check = () => {
-    setGraded(update(graded, index, grade(index)));
-    // Let the result slide open (.a-open), then bring it into view
+    const now = grade(index);
+    setGraded(update(graded, index, now));
+    if (now.learned) setJustLearned(index);
+    // Let the result slide open (.a-open), then bring it into view. Without motion it still opens one frame late.
     const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    window.setTimeout(() => resultRef.current?.scrollIntoView?.({ behavior: still ? "auto" : "smooth", block: "nearest" }), still ? 0 : 420);
+    window.setTimeout(() => resultRef.current?.scrollIntoView?.({ behavior: still ? "auto" : "smooth", block: "nearest" }), still ? 60 : 420);
   };
 
   const finish = () => {
-    setGraded(graded.map((g, i) => g ?? (isAnswered(answers[i]) ? grade(i) : undefined)));
+    const all = graded.map((g, i) => g ?? (isAnswered(answers[i]) ? grade(i) : undefined));
+    setGraded(all);
+    setJustLearned(all.some((g, i) => g?.learned && !graded[i]) ? "end" : null);
     setFinished(true);
     window.scrollTo?.({ top: 0 });
   };
@@ -177,12 +192,14 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
 
   if (finished) {
     const right = graded.filter((g) => g?.correct).length;
+    const learned = graded.flatMap((g) => g?.learned ?? []);
     return (
       <PlayerFrame title={title} onExit={onExit}>
         <section className="a-summary" aria-labelledby="summary-title">
           <h1 id="summary-title" className="a-h1 a-num">
             {right} of {questions.length} correct
           </h1>
+          {learned.length > 0 && <Learned count={learned.length} total={Math.max(...learned)} fresh={justLearned === "end"} />}
           <ol className="a-summary-list">
             {questions.map((q, i) => {
               const g = graded[i];
@@ -295,7 +312,7 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
       }
     >
       <p className="sr-only" role="status">
-        {result ? resultSentence(question, answer, result.correct) : ""}
+        {result ? `${resultSentence(question, answer, result.correct)}${result.learned ? " Learned." : ""}` : ""}
       </p>
       <div key={question.id} className="a-player-body" data-split={hasLeft}>
         {hasLeft && (
@@ -382,7 +399,13 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
 
           {result && (
             <div ref={resultRef} className="a-open">
-              <Feedback question={question} answer={answer} correct={result.correct} note={result.note} />
+              <Feedback
+                question={question}
+                answer={answer}
+                correct={result.correct}
+                note={result.note}
+                learned={result.learned && <Learned count={1} total={result.learned} fresh={justLearned === index} />}
+              />
             </div>
           )}
         </section>

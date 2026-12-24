@@ -5,7 +5,7 @@ import { findQuestion } from "../data/questions";
 import type { Question } from "../data/schemas/question-schema";
 import { recordActivity } from "../progress/activity";
 import { toIsoDay } from "../progress/dates";
-import { answerMistake, dueMistakeIds, loadMistakes } from "../progress/mistakes";
+import { answerMistake, dueMistakeIds, learnedMistakes, loadMistakes } from "../progress/mistakes";
 import { usePageMeta } from "../components/app/usePageMeta";
 
 /**
@@ -65,7 +65,7 @@ export function MistakeReviewPage() {
         recordActivity(session.today, 1);
         if (session.practiceOnly) return "Practice only. Its review schedule stays the same.";
         const outcome = answerMistake(question.id, correct, session.today);
-        if (outcome === "mastered") return "Mastered. It leaves your queue.";
+        if (outcome === "mastered") return { note: "Learned", learned: learnedMistakes().length };
         if (outcome === "reset") return "Back to step 1. It returns tomorrow.";
         const box = loadMistakes()[question.id]?.box;
         return `Moved to step ${box} of 3. Next review in ${box === 2 ? 3 : 7} days.`;
