@@ -110,6 +110,12 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // Icons and the manifest keep their names when they change: fresh from the network, the saved copy when offline
+  if (!url.pathname.startsWith("/assets/")) {
+    event.respondWith(fetch(request).catch(() => caches.match(request, { ignoreVary: true, ignoreSearch: true })));
+    return;
+  }
+
   // Built files have content hashes in their names, so a saved copy is never stale.
   // ignoreVary: servers send "Vary: Origin", and crossorigin scripts would otherwise never match
   event.respondWith(
@@ -117,7 +123,7 @@ self.addEventListener("fetch", (event) => {
       (hit) =>
         hit ||
         fetch(request).then((response) => {
-          if (response.ok && url.pathname.startsWith("/assets/")) {
+          if (response.ok) {
             const copy = response.clone();
             caches.open(CACHE).then((cache) => cache.put(request, copy));
           }
