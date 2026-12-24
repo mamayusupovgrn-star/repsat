@@ -47,6 +47,14 @@ function isValidToolUsage(raw: unknown): raw is ToolUsageStats {
   );
 }
 
+function isQuestionSeconds(raw: unknown): raw is Record<string, number> | undefined {
+  return (
+    raw === undefined ||
+    (isPlainObject(raw) &&
+      Object.values(raw).every((s) => typeof s === "number" && Number.isFinite(s) && s >= 0))
+  );
+}
+
 function isChoiceArray(raw: unknown): raw is Array<"A" | "B" | "C" | "D"> {
   return (
     Array.isArray(raw) &&
@@ -146,6 +154,7 @@ function isValidActiveRun(raw: unknown): raw is ActiveRunState {
   }
   if (typeof raw.tipsSkipped !== "boolean") return false;
   if (!isValidToolUsage(raw.toolUsage)) return false;
+  if (!isQuestionSeconds(raw.questionSeconds)) return false;
   if (
     typeof raw.lastSavedAtEpochMs !== "number" ||
     !Number.isFinite(raw.lastSavedAtEpochMs)
@@ -212,6 +221,7 @@ export function isValidCompletedRunRecord(raw: unknown): raw is CompletedRunReco
     return false;
   }
   if (!isValidToolUsage(raw.toolUsage)) return false;
+  if (!isQuestionSeconds(raw.questionSeconds)) return false;
   if (!isPlainObject(raw.submittedAnswers)) return false;
   for (const val of Object.values(raw.submittedAnswers)) {
     if (val !== null && typeof val !== "string") return false;

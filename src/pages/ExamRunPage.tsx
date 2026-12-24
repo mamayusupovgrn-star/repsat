@@ -53,6 +53,7 @@ import { MiniRunCompleteScreen } from "../components/summary/MiniRunCompleteScre
 import { recordRunPractice } from "../progress/record";
 import { recordPracticeModule } from "../practice-test/store";
 import { usePageMeta } from "../components/app/usePageMeta";
+import { useQuestionTime, type QuestionSeconds } from "./useQuestionTime";
 
 export interface ExamRunPageProps {
   runType: RunType;
@@ -103,6 +104,7 @@ interface HydratedBootSnapshot {
   dismissedHints: string[];
   tipsSkipped: boolean;
   toolUsage: ToolUsageStats;
+  questionSeconds: QuestionSeconds | undefined;
   corruptedStorageRecovered: boolean;
   /** The run was picked up from a save, not started just now */
   resumed: boolean;
@@ -154,6 +156,7 @@ function computeBootSnapshot(
       dismissedHints: savedRun.dismissedHints,
       tipsSkipped: savedRun.tipsSkipped,
       toolUsage: savedRun.toolUsage,
+      questionSeconds: savedRun.questionSeconds,
       corruptedStorageRecovered: corrupted,
       resumed: true,
     };
@@ -182,6 +185,7 @@ function computeBootSnapshot(
     dismissedHints: [],
     tipsSkipped: false,
     toolUsage: INITIAL_TOOL_USAGE,
+    questionSeconds: {},
     corruptedStorageRecovered: corrupted,
     resumed: false,
   };
@@ -330,6 +334,18 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
   const toolUsageRef = useRef(toolUsage);
   toolUsageRef.current = toolUsage;
 
+  const { read: readTimes, reset: resetTimes } = useQuestionTime({
+    runId,
+    questionId: view === "question" ? bank.questions[currentIndex].id : null,
+    deadline: deadlineEpochMs,
+    saved: boot.questionSeconds,
+    onLeave: () => {
+      const { run } = loadActiveRun();
+      if (run?.runId === runIdRef.current) saveActiveRun({ ...run, questionSeconds: readTimes() });
+    },
+  });
+  const timesRef = useRef({ read: readTimes, reset: resetTimes });
+
   const [calculatorOpen, setCalculatorOpen] = useState(false);
   const [referenceSheetOpen, setReferenceSheetOpen] = useState(false);
   const [calculatorState, setCalculatorState] = useState<CalculatorState>(
@@ -350,6 +366,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
   const resetRunState = useCallback(
     (nextMode: "timed" | "untimed", durationSeconds: number | null) => {
       clearActiveRun();
+      timesRef.current.reset();
       const freshId = generateRunId();
       const freshStart = Date.now();
       const freshDeadline =
@@ -418,6 +435,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
         bank,
         timingMode,
         attempts: attemptsRef.current,
+        questionSeconds: bank.bankId === "intro" ? undefined : timesRef.current.read(),
         startedAtEpochMs,
         submittedAtEpochMs,
         expiredByTimer,
@@ -428,11 +446,13 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
       if (bank.bankId === "rw" || bank.bankId === "math") {
         const submittedAnswers: Record<string, string | null> = {};
         const flaggedQuestionIds: string[] = [];
+        const questionSeconds: QuestionSeconds = {};
         for (const item of result.questionResults) {
           submittedAnswers[item.questionId] = item.submittedAnswer;
           if (item.flagged) {
             flaggedQuestionIds.push(item.questionId);
           }
+          if (item.seconds !== undefined) questionSeconds[item.questionId] = item.seconds;
         }
         const savedRuns = saveCompletedRun({
           schemaVersion: 1,
@@ -451,6 +471,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
           toolUsage: toolUsageRef.current,
           submittedAnswers,
           flaggedQuestionIds,
+          ...(result.questionResults.some((item) => item.seconds !== undefined) ? { questionSeconds } : {}),
         });
         recordRunPractice(result, new Date(submittedAtEpochMs));
         if (practiceStage !== null) {
@@ -512,6 +533,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
       dismissedHints,
       tipsSkipped,
       toolUsage,
+      questionSeconds: timesRef.current.read(),
       lastSavedAtEpochMs: Date.now(),
     };
 

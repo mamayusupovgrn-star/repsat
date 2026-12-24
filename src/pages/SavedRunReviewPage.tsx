@@ -83,6 +83,7 @@ export function SavedRunReviewPage() {
     bank,
     timingMode: record.timingMode,
     attempts: reconstructedAttempts,
+    questionSeconds: record.questionSeconds,
     startedAtEpochMs,
     submittedAtEpochMs: record.completedAtEpochMs,
     expiredByTimer: record.expiredByTimer,

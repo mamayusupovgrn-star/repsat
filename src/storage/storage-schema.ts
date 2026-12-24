@@ -54,6 +54,8 @@ export interface ActiveRunState {
   dismissedHints: string[];
   tipsSkipped: boolean;
   toolUsage: ToolUsageStats;
+  /** Seconds each question has been on the screen; omitted for a run begun before they were measured */
+  questionSeconds?: Record<string, number>;
   lastSavedAtEpochMs: number;
 }
 
@@ -76,4 +78,6 @@ export interface CompletedRunRecord {
   toolUsage: ToolUsageStats;
   submittedAnswers: Record<string, string | null>;
   flaggedQuestionIds?: string[];
+  /** Whole seconds on each question; omitted on older saves */
+  questionSeconds?: Record<string, number>;
 }

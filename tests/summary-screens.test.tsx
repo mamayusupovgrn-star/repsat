@@ -82,8 +82,9 @@ describe("Stage 8 Completion, Summary & answer review", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("Time spent")).toBeInTheDocument();
     expect(screen.getByText("1 min 30 sec")).toBeInTheDocument();
-    expect(screen.getByText("Average per question")).toBeInTheDocument();
-    expect(screen.getByText("0 min 03 sec")).toBeInTheDocument();
+    // The time of each question says more than an average
+    expect(screen.queryByText("Average per question")).toBeNull();
+    expect(screen.getByRole("button", { name: "Time" })).toBeInTheDocument();
     expect(
       screen.getByRole("complementary", {
         name: "Trademark and companion notice",

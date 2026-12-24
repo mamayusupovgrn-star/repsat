@@ -1,6 +1,8 @@
 import type { Ref } from "react";
 import { Flag } from "lucide-react";
+import { slowestQuestions, timeLevel } from "../../engine/question-time";
 import type { GradedQuestionResult } from "../../engine/scoring-engine";
+import { formatClock } from "../../engine/timer-engine";
 
 export const OUTCOME_WORDS = { correct: "Correct", incorrect: "Incorrect", unanswered: "Skipped" } as const;
 
@@ -51,6 +53,46 @@ export function AnswerMap({ label, results, current, currentRef, onSelect }: Ans
           <span key={outcome}>
             <i className="v-tile" data-outcome={outcome} aria-hidden="true" />
             <span>{`${word} ${count(outcome)}`}</span>
+          </span>
+        ))}
+      </p>
+    </>
+  );
+}
+
+/** Every question of a module as a number with the time it took: the slow ones are darker */
+export function TimeMap({ results, seconds, pace, onSelect }: Pick<AnswerMapProps, "results" | "onSelect"> & {
+  seconds: number[];
+  /** Untimed practice has no pace: its slowest questions stand out instead */
+  pace: number | null;
+}) {
+  const slowest = slowestQuestions(seconds);
+  const levelOf = (i: number) => (pace === null ? (slowest.includes(i) && seconds[i] > 0 ? 2 : 0) : timeLevel(seconds[i], pace));
+  const legend = pace === null ? [[2, "Your slowest 3"]] : [[0, "On pace"], [1, `Over ${formatClock(pace)}`], [2, "More than double"]];
+
+  return (
+    <>
+      <ol className="v-map v-times" aria-label="Your time">
+        {results.map((item, i) => (
+          <li key={item.questionId}>
+            <button
+              type="button"
+              className="v-tile a-num"
+              data-level={levelOf(i)}
+              aria-label={`Question ${i + 1}, ${Math.floor(seconds[i] / 60)} min ${seconds[i] % 60} sec, ${OUTCOME_WORDS[item.outcome]}`}
+              onClick={(event) => onSelect(i, event.currentTarget)}
+            >
+              {i + 1}
+              <small>{formatClock(seconds[i])}</small>
+            </button>
+          </li>
+        ))}
+      </ol>
+      <p className="v-legend">
+        {legend.map(([level, words]) => (
+          <span key={level}>
+            <i className="v-tile" data-level={level} aria-hidden="true" />
+            <span>{words}</span>
           </span>
         ))}
       </p>

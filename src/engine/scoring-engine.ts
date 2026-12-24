@@ -19,6 +19,8 @@ export interface GradedQuestionResult {
   correctAnswerDisplay: string;
   outcome: QuestionOutcome;
   flagged: boolean;
+  /** Whole seconds on this question; undefined when the run has no times */
+  seconds?: number;
 }
 
 export interface RunSubmissionResult {
@@ -33,6 +35,8 @@ export interface RunSubmissionResult {
   accuracyPercent: number | null;
   elapsedSeconds: number;
   averageSecondsPerQuestion: number;
+  /** The seconds a question can take for the module to end in time; null in untimed mode */
+  paceSeconds: number | null;
   expiredByTimer: boolean;
   questionResults: GradedQuestionResult[];
 }
@@ -76,6 +80,8 @@ export function scoreCompletedRun(params: {
   bank: QuestionBank;
   timingMode: "timed" | "untimed";
   attempts: Record<string, { answer: string | null; flagged: boolean }>;
+  /** Left out for a run without times */
+  questionSeconds?: Record<string, number>;
   startedAtEpochMs: number;
   submittedAtEpochMs: number;
   expiredByTimer: boolean;
@@ -84,6 +90,7 @@ export function scoreCompletedRun(params: {
     bank,
     timingMode,
     attempts,
+    questionSeconds,
     startedAtEpochMs,
     submittedAtEpochMs,
     expiredByTimer,
@@ -102,6 +109,11 @@ export function scoreCompletedRun(params: {
 
   const averageSecondsPerQuestion =
     totalQuestions > 0 ? Math.round(elapsedSeconds / totalQuestions) : 0;
+
+  const paceSeconds =
+    timingMode === "timed" && bank.defaultDurationSeconds !== null && totalQuestions > 0
+      ? Math.round(bank.defaultDurationSeconds / totalQuestions)
+      : null;
 
   let answeredCount = 0;
   let unansweredCount = 0;
@@ -144,6 +156,7 @@ export function scoreCompletedRun(params: {
         correctAnswerDisplay,
         outcome,
         flagged,
+        seconds: questionSeconds && Math.round(questionSeconds[question.id] ?? 0),
       };
     },
   );
@@ -168,6 +181,7 @@ export function scoreCompletedRun(params: {
     accuracyPercent,
     elapsedSeconds,
     averageSecondsPerQuestion,
+    paceSeconds,
     expiredByTimer,
     questionResults,
   };

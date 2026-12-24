@@ -1,5 +1,5 @@
 import { useEffect, useId, useRef } from "react";
-import { Check, Circle, Flag, MapPin, X } from "lucide-react";
+import { Flag, X } from "lucide-react";
 
 export interface QuestionNavigatorItem {
   id: string;
@@ -19,10 +19,7 @@ export interface QuestionNavigatorProps {
   onGoToCheckYourWork: () => void;
   onClose: () => void;
   triggerRef: React.RefObject<HTMLButtonElement | null>;
-  title?: string;
   doneLabel?: string;
-  /** Practice: the legend explains right and wrong answers too */
-  graded?: boolean;
 }
 
 export function QuestionNavigator({
@@ -34,9 +31,7 @@ export function QuestionNavigator({
   onGoToCheckYourWork,
   onClose,
   triggerRef,
-  title = "Question Navigator",
   doneLabel = "Go to Check Your Work",
-  graded = false,
 }: QuestionNavigatorProps) {
   const headingId = useId();
   const popoverRef = useRef<HTMLDivElement>(null);
@@ -84,175 +79,108 @@ export function QuestionNavigator({
     return null;
   }
 
-  // A long practice set gets more columns, so most of it shows at once
-  const long = items.length > 30;
+  const count = (test: (item: QuestionNavigatorItem) => unknown) => items.filter(test).length;
+  const blank = count((item) => !item.answered);
+  const marked = count((item) => item.flagged);
+  const right = count((item) => item.result === "correct");
+  const wrong = count((item) => item.result === "incorrect");
+  const unchecked = count((item) => item.answered && !item.result);
 
   return (
-    <div
-      id={id}
-      ref={popoverRef}
-      role="dialog"
-      aria-labelledby={headingId}
-      style={{
-        width: long ? 448 : 360,
-        maxWidth: "calc(100vw - 24px)",
-      }}
-      className="fixed bottom-[72px] left-1/2 max-h-[calc(100svh-84px)] overflow-y-auto z-40 -translate-x-1/2 ui-glass-floating ui-enter-popover p-5"
-    >
-      <div className="flex items-center justify-between gap-2">
-        <h2
-          id={headingId}
-          className="text-[16px] font-bold text-[var(--ink)]"
-        >
-          {title}
-        </h2>
-
+    <div id={id} ref={popoverRef} role="dialog" aria-labelledby={headingId} className="v-pop q-list">
+      <div className="c-head">
+        <h2 id={headingId}>Questions</h2>
+        <p className="v-legend">
+          {right > 0 && (
+            <span>
+              <i className="v-tile" data-outcome="correct" aria-hidden="true" />
+              <span>{`Right ${right}`}</span>
+            </span>
+          )}
+          {wrong > 0 && (
+            <span>
+              <i className="v-tile" data-outcome="incorrect" aria-hidden="true" />
+              <span>{`Wrong ${wrong}`}</span>
+            </span>
+          )}
+          {/* Practice: filled in, but not checked yet */}
+          {right + wrong > 0 && unchecked > 0 && (
+            <span>
+              <i className="v-tile" data-answered="true" aria-hidden="true" />
+              <span>{`Answered ${unchecked}`}</span>
+            </span>
+          )}
+          <span>
+            <i className="v-tile" data-answered="false" aria-hidden="true" />
+            <span>{`Not answered ${blank}`}</span>
+          </span>
+          <span>
+            <i className="v-flag" aria-hidden="true">
+              <Flag size={10} strokeWidth={2.5} />
+            </i>
+            <span>{`Marked ${marked}`}</span>
+          </span>
+        </p>
         <button
           type="button"
-          aria-label="Close question navigator"
+          className="a-icon-btn"
+          aria-label="Close question list"
           onClick={() => {
             onClose();
             triggerRef.current?.focus();
           }}
-          className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[var(--ink-soft)] transition-colors hover:bg-[var(--accent-soft)] hover:text-[var(--ink)]"
         >
           <X size={18} strokeWidth={2} aria-hidden="true" />
         </button>
       </div>
 
-      {/* Legend (non-color redundancy) */}
-      <div className="mt-3 flex flex-wrap gap-x-4 gap-y-1.5 border-b border-[var(--line)] pb-3 text-[12px] font-medium text-[var(--ink-soft)]">
-        <span className="inline-flex items-center gap-1">
-          <MapPin
-            size={14}
-            strokeWidth={2}
-            className="text-[var(--color-brand-navy)]"
-            aria-hidden="true"
-          />
-          <span>Current</span>
-        </span>
-        <span className="inline-flex items-center gap-1">
-          {graded ? (
-            <span className="h-3 w-3 rounded-[4px] bg-[var(--brand)]" aria-hidden="true" />
-          ) : (
-            <Check
-              size={14}
-              strokeWidth={2}
-              className="text-[var(--color-brand-primary)]"
-              aria-hidden="true"
-            />
-          )}
-          <span>Answered</span>
-        </span>
-        {graded && (
-          <span className="inline-flex items-center gap-1">
-            <Check size={14} strokeWidth={2} className="text-[var(--color-success-text)]" aria-hidden="true" />
-            <span>Correct</span>
-          </span>
-        )}
-        {graded && (
-          <span className="inline-flex items-center gap-1">
-            <X size={14} strokeWidth={2} className="text-[var(--color-error-text)]" aria-hidden="true" />
-            <span>Incorrect</span>
-          </span>
-        )}
-        <span className="inline-flex items-center gap-1">
-          <Circle
-            size={14}
-            strokeWidth={2}
-            className="text-[var(--color-border-control)]"
-            aria-hidden="true"
-          />
-          <span>Unanswered</span>
-        </span>
-        <span className="inline-flex items-center gap-1">
-          <Flag
-            size={14}
-            strokeWidth={2}
-            className="text-[var(--color-warning-text)]"
-            aria-hidden="true"
-          />
-          <span>Marked for Review</span>
-        </span>
-      </div>
-
-      {/* Numbered Grid */}
-      <div className={`mt-4 grid justify-items-center gap-2.5 overflow-y-auto p-1.5 ${long ? "max-h-[min(340px,42svh)] grid-cols-5 min-[480px]:grid-cols-7" : "max-h-[240px] grid-cols-5"}`}>
+      <ol className="v-map" aria-label="Questions">
         {items.map((item, idx) => {
           const isCurrent = idx === currentIndex;
-          const tileLabel = `Question ${item.number}, ${
-            item.result ? { correct: "Correct", incorrect: "Incorrect" }[item.result] : item.answered ? "Answered" : "Unanswered"
-          }${isCurrent ? ", Current" : ""}${
-            item.flagged ? ", Marked for review" : ""
-          }`;
-
+          const state = item.result
+            ? { correct: "Correct", incorrect: "Incorrect" }[item.result]
+            : item.answered
+              ? "Answered"
+              : "Unanswered";
           return (
-            <button
-              key={item.id}
-              ref={isCurrent ? currentTileRef : undefined}
-              type="button"
-              aria-label={tileLabel}
-              aria-current={isCurrent ? "step" : undefined}
-              onClick={() => {
-                onSelectQuestion(idx);
-                onClose();
-                // The question already shown: no new screen takes the focus
-                if (isCurrent) triggerRef.current?.focus();
-              }}
-              style={
-                isCurrent
-                  ? {
-                      boxShadow: "0 0 0 2px var(--surface), 0 0 0 4px var(--accent)",
-                    }
-                  : undefined
-              }
-              data-result={item.result}
-              className={`relative flex h-[44px] w-[44px] cursor-pointer items-center justify-center rounded-2xl text-[14px] font-bold ${
-                item.answered
-                  ? "ui-btn-primary"
-                  : "ui-btn-secondary border-dashed"
-              }`}
-            >
-              <span>{item.number}</span>
-
-              {item.result === "incorrect" ? (
-                <X size={10} strokeWidth={2.5} className="absolute bottom-0.5 right-0.5" aria-hidden="true" />
-              ) : (
-                (graded ? item.result : item.answered) && (
-                  <Check
-                    size={10}
-                    strokeWidth={2.5}
-                    className="absolute bottom-0.5 right-0.5"
-                    aria-hidden="true"
-                  />
-                )
-              )}
-
-              {item.flagged && (
-                <span
-                  aria-hidden="true"
-                  className="absolute -right-1.5 -top-1.5 flex h-[18px] w-[18px] items-center justify-center rounded-full border border-[var(--color-warning-text)] bg-[var(--color-warning-bg)] text-[var(--color-warning-text)]"
-                >
-                  <Flag size={10} strokeWidth={2.5} className="fill-current" />
-                </span>
-              )}
-            </button>
+            <li key={item.id}>
+              <button
+                ref={isCurrent ? currentTileRef : undefined}
+                type="button"
+                className="v-tile a-num"
+                data-outcome={item.result}
+                data-answered={item.result ? undefined : item.answered}
+                aria-label={`Question ${item.number}, ${state}${isCurrent ? ", Current" : ""}${item.flagged ? ", Marked for review" : ""}`}
+                aria-current={isCurrent ? "step" : undefined}
+                onClick={() => {
+                  onSelectQuestion(idx);
+                  onClose();
+                  // The question already shown: no new screen takes the focus
+                  if (isCurrent) triggerRef.current?.focus();
+                }}
+              >
+                {item.number}
+                {item.flagged && (
+                  <span className="v-flag" aria-hidden="true">
+                    <Flag size={10} strokeWidth={2.5} />
+                  </span>
+                )}
+              </button>
+            </li>
           );
         })}
-      </div>
+      </ol>
 
-      <div className="mt-4 border-t border-[var(--line)] pt-3">
-        <button
-          type="button"
-          onClick={() => {
-            onGoToCheckYourWork();
-            onClose();
-          }}
-          className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center ui-btn-primary px-4 py-2 text-[14px] font-medium"
-        >
-          {doneLabel}
-        </button>
-      </div>
+      <button
+        type="button"
+        className="a-test-btn"
+        onClick={() => {
+          onGoToCheckYourWork();
+          onClose();
+        }}
+      >
+        {doneLabel}
+      </button>
     </div>
   );
 }

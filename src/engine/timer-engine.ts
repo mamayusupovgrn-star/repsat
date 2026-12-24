@@ -42,6 +42,11 @@ export function formatSecondsMMSS(totalSeconds: number): string {
   return `${String(minutes).padStart(2, "0")}:${String(seconds).padStart(2, "0")}`;
 }
 
+/** A length of time as a clock shows it: "3:40" */
+export function formatClock(seconds: number): string {
+  return `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+}
+
 /**
  * Return true strictly during the final 5 minutes (0 < remaining <= 300).
  */

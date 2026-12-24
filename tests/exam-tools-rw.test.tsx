@@ -90,15 +90,11 @@ describe("Stage 5 Exam Tools (Highlights, Cross-Out, Flag, Navigator, Intro Hint
     fireEvent.click(navTrigger);
 
     const navigatorDialog = screen.getByRole("dialog", {
-      name: "Question Navigator",
+      name: "Questions",
     });
     expect(navigatorDialog).toBeInTheDocument();
-    expect(within(navigatorDialog).getByText("Current")).toBeInTheDocument();
-    expect(within(navigatorDialog).getByText("Answered")).toBeInTheDocument();
-    expect(within(navigatorDialog).getByText("Unanswered")).toBeInTheDocument();
-    expect(
-      within(navigatorDialog).getByText("Marked for Review"),
-    ).toBeInTheDocument();
+    expect(within(navigatorDialog).getByText("Not answered 27")).toBeInTheDocument();
+    expect(within(navigatorDialog).getByText("Marked 1")).toBeInTheDocument();
 
     const tile1 = within(navigatorDialog).getByRole("button", {
       name: /Question 1, Unanswered, Current, Marked for review/i,
@@ -108,14 +104,14 @@ describe("Stage 5 Exam Tools (Highlights, Cross-Out, Flag, Navigator, Intro Hint
     // Press Escape -> closes navigator and returns focus to trigger
     fireEvent.keyDown(document, { key: "Escape" });
     expect(
-      screen.queryByRole("dialog", { name: "Question Navigator" }),
+      screen.queryByRole("dialog", { name: "Questions" }),
     ).toBeNull();
     expect(document.activeElement).toBe(navTrigger);
 
     // Reopen and jump directly to Question 3
     fireEvent.click(navTrigger);
     const reopenedDialog = screen.getByRole("dialog", {
-      name: "Question Navigator",
+      name: "Questions",
     });
     const tile3 = within(reopenedDialog).getByRole("button", {
       name: /Question 3,/i,
@@ -123,7 +119,7 @@ describe("Stage 5 Exam Tools (Highlights, Cross-Out, Flag, Navigator, Intro Hint
     fireEvent.click(tile3);
 
     expect(
-      screen.queryByRole("dialog", { name: "Question Navigator" }),
+      screen.queryByRole("dialog", { name: "Questions" }),
     ).toBeNull();
     expect(
       screen.getByRole("button", { name: "Question 3 of 27" }),

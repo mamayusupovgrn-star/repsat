@@ -2,8 +2,7 @@ import { useEffect, useRef, useState, type ReactNode, type RefObject } from "rea
 import { BookOpen, Calculator, ChevronDown, ChevronUp, Clock, Highlighter, LogOut, X } from "lucide-react";
 import { QuestionNavigator, type QuestionNavigatorItem } from "../exam/QuestionNavigator";
 import { ToolButton } from "../exam/ToolButton";
-
-const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
+import { formatClock } from "../../engine/timer-engine";
 
 export interface TestFrameProps {
   title: string;
@@ -100,7 +99,7 @@ export function TestFrame({
             </span>
           ) : (
             <span className="a-num" role="timer" aria-label="Time on this question">
-              {clock(seconds)}
+              {formatClock(seconds)}
             </span>
           )}
           <button type="button" aria-label={clockHidden ? "Show clock" : "Hide clock"} onClick={() => setClockHidden(!clockHidden)}>
@@ -163,8 +162,6 @@ export function TestFrame({
             </button>
             <QuestionNavigator
               id="practice-questions"
-              title="Questions"
-              graded
               isOpen={listOpen}
               currentIndex={index}
               items={items}

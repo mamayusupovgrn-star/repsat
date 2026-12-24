@@ -8,7 +8,9 @@ import {
   Share2,
 } from "lucide-react";
 import type { Question } from "../../data/schemas/question-schema";
+import { timeSentence } from "../../engine/question-time";
 import type { RunSubmissionResult } from "../../engine/scoring-engine";
+import { formatClock } from "../../engine/timer-engine";
 import type {
   CompletedRunRecord,
   ToolUsageStats,
@@ -17,7 +19,7 @@ import { estimateModuleScore } from "../../progress/sat-estimate";
 import { LegalDisclaimer } from "../layout/LegalDisclaimer";
 import { PracticeNext } from "./PracticeNext";
 import { ScoreHero } from "./ScoreHero";
-import { AnswerMap } from "./AnswerMap";
+import { AnswerMap, TimeMap } from "./AnswerMap";
 import { AnswerReview, missedIndexes, type ReviewView } from "./AnswerReview";
 import { useReviewStep } from "./useReviewStep";
 import { SyncNudge } from "../sync/SyncNudge";
@@ -118,6 +120,11 @@ export function ModuleSummaryScreen({
   };
   const { review, open: openReview, close: closeReview } = useReviewStep<{ start: number; view: ReviewView; opener: HTMLElement }>();
   const mistakes = missedIndexes(result.questionResults);
+  // Older tests were saved without the time of each question
+  const seconds = result.questionResults.flatMap((item) => item.seconds ?? []);
+  const hasTimes = seconds.length > 0;
+  const [showTimes, setShowTimes] = useState(false);
+  const openQuestion = (start: number, opener: HTMLElement) => openReview({ start, view: "all", opener });
 
   const isRw = result.runType === "rw";
   const otherModulePath = isRw ? "/run/math?mode=timed" : "/run/rw?mode=timed";
@@ -186,10 +193,12 @@ export function ModuleSummaryScreen({
             <dt>Time spent</dt>
             <dd>{formatDurationReadable(result.elapsedSeconds)}</dd>
           </div>
-          <div>
-            <dt>Average per question</dt>
-            <dd>{formatDurationReadable(result.averageSecondsPerQuestion)}</dd>
-          </div>
+          {!hasTimes && (
+            <div>
+              <dt>Average per question</dt>
+              <dd>{formatDurationReadable(result.averageSecondsPerQuestion)}</dd>
+            </div>
+          )}
           {previousRun && (
             <div>
               <dt>Since your last test</dt>
@@ -201,15 +210,32 @@ export function ModuleSummaryScreen({
 
       {/* 2. Every answer on a map, and the way into the review */}
       <section aria-labelledby="question-review-heading" className="ui-reveal ui-stagger-1">
-        <h3 id="question-review-heading" className="r-title">
-          Your answers
-        </h3>
-        <p className="r-soft">Tap a number to open that question.</p>
-        <AnswerMap
-          label="Your answers"
-          results={result.questionResults}
-          onSelect={(start, opener) => openReview({ start, view: "all", opener })}
-        />
+        <div className="v-head">
+          <h3 id="question-review-heading" className="r-title">
+            Your answers
+          </h3>
+          {hasTimes && (
+            <div className="v-switch" role="group" aria-label="What the numbers show">
+              <button type="button" aria-pressed={!showTimes} onClick={() => setShowTimes(false)}>
+                Answers
+              </button>
+              <button type="button" aria-pressed={showTimes} onClick={() => setShowTimes(true)}>
+                Time
+              </button>
+            </div>
+          )}
+        </div>
+        {hasTimes && <p className="v-lead">{timeSentence(seconds)}</p>}
+        <p className="r-soft">
+          {showTimes && result.paceSeconds !== null
+            ? `To finish on time you have about ${formatClock(result.paceSeconds)} for each question.`
+            : "Tap a number to open that question."}
+        </p>
+        {showTimes ? (
+          <TimeMap results={result.questionResults} seconds={seconds} pace={result.paceSeconds} onSelect={openQuestion} />
+        ) : (
+          <AnswerMap label="Your answers" results={result.questionResults} onSelect={openQuestion} />
+        )}
         <div className="v-start">
           {mistakes.length > 0 && (
             <button

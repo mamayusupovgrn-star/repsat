@@ -174,8 +174,14 @@ describe("practice in the real test's layout", () => {
 
   it("tells a checked answer from one that is only filled in", () => {
     practise(math);
-    press("Question 1 of 3");
-    for (const word of ["Answered", "Correct", "Incorrect", "Unanswered"]) expect(within(list()).getByText(word)).toBeInTheDocument();
+    fireEvent.click(screen.getAllByRole("radio")[0]);
+    press("Check");
+    press("Next");
+    fireEvent.click(screen.getAllByRole("radio")[0]);
+    press("Question 2 of 3");
+    expect(within(list()).getByText(/^(Right|Wrong) 1$/)).toBeInTheDocument();
+    expect(within(list()).getByText("Answered 1")).toBeInTheDocument();
+    expect(within(list()).getByText("Not answered 1")).toBeInTheDocument();
   });
 
   it("sets the names of paired texts apart", () => {

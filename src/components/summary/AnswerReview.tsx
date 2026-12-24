@@ -1,8 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode, type Ref } from "react";
 import { Link } from "react-router";
-import { ArrowLeft, ChevronDown, ChevronUp, Flag, X } from "lucide-react";
+import { ArrowLeft, ChevronDown, ChevronUp, Clock, Flag, X } from "lucide-react";
 import type { Question, QuestionAsset } from "../../data/schemas/question-schema";
 import type { GradedQuestionResult } from "../../engine/scoring-engine";
+import { formatClock } from "../../engine/timer-engine";
 import { toIsoDay } from "../../progress/dates";
 import { dueMistakeIds, loadMistakes } from "../../progress/mistakes";
 import { DiagramZoomModal } from "../exam/DiagramZoomModal";
@@ -211,9 +212,10 @@ export function AnswerReview({ title, questions, results, start, startView = "al
                   {result.flagged && (
                     <span className="v-marked">
                       <Flag size={14} strokeWidth={2} aria-hidden="true" />
-                      Marked for review
+                      <span>Marked for review</span>
                     </span>
                   )}
+                  <TimeSpent seconds={result.seconds} />
                 </div>
                 <div className="a-test-prompt font-reading">
                   <MathText text={question.prompt} />
@@ -277,6 +279,16 @@ export function AnswerReview({ title, questions, results, start, startView = "al
       )}
       <DiagramZoomModal asset={zoomed?.asset ?? null} returnFocusTo={zoomed?.from ?? null} onClose={() => setZoomed(null)} />
     </div>
+  );
+}
+
+function TimeSpent({ seconds }: { seconds: number | undefined }) {
+  if (seconds === undefined) return null;
+  return (
+    <span className="v-spent">
+      <Clock size={14} strokeWidth={2} aria-hidden="true" />
+      <span>You spent {formatClock(seconds)} here</span>
+    </span>
   );
 }
 
@@ -347,6 +359,7 @@ function Mistake({
         <p>
           Mistake {number} of {total} · {question.domain}
         </p>
+        <TimeSpent seconds={result.seconds} />
         <h2>
           {yours ? `You ${mcq ? "chose" : "entered"} ${yours.trim()}. ` : "You skipped this one. "}
           The answer is <MathText text={result.correctAnswerDisplay} />.
