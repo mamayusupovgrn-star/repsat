@@ -12,6 +12,7 @@ import type { RunSubmissionResult } from "../../engine/scoring-engine";
 import { LegalDisclaimer } from "../layout/LegalDisclaimer";
 import type { ToolUsageStats } from "../../storage/storage-schema";
 import { AnswerReview } from "./AnswerReview";
+import { useReviewStep } from "./useReviewStep";
 
 export interface MiniRunCompleteScreenProps {
   result: RunSubmissionResult;
@@ -26,7 +27,7 @@ export function MiniRunCompleteScreen({
 }: MiniRunCompleteScreenProps) {
   const answersPanelId = useId();
   const [answersExpanded, setAnswersExpanded] = useState(false);
-  const [review, setReview] = useState<{ start: number; opener: HTMLElement } | null>(null);
+  const { review, open: openReview, close: closeReview } = useReviewStep<{ start: number; opener: HTMLElement }>();
 
   const checklistItems = [
     {
@@ -160,7 +161,7 @@ export function MiniRunCompleteScreen({
                     type="button"
                     aria-label={`Review Question ${item.questionNumber}`}
                     onClick={(event) => {
-                      setReview({ start: questionIndex, opener: event.currentTarget });
+                      openReview({ start: questionIndex, opener: event.currentTarget });
                     }}
                     className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 ui-btn-secondary px-3 py-1.5 text-[13px] font-medium"
                   >
@@ -212,7 +213,7 @@ export function MiniRunCompleteScreen({
           start={review.start}
           graded={false}
           opener={review.opener}
-          onClose={() => setReview(null)}
+          onClose={closeReview}
         />
       )}
     </div>

@@ -1,6 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type FocusEvent } from "react";
 import { useNavigate, useSearchParams } from "react-router";
-import { AlertTriangle, X } from "lucide-react";
+import { AlertTriangle, ArrowLeft, X } from "lucide-react";
 import type { QuestionAsset, RunType } from "../data/schemas/question-schema";
 import {
   getQuestionBank,
@@ -1013,7 +1013,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
   );
 
   return (
-    <div className={view === "question" ? "a-test ui-canvas" : "flex min-h-svh flex-col ui-canvas"}>
+    <div className={view === "submitted" ? "flex min-h-svh flex-col ui-canvas" : "a-test ui-canvas"}>
       <p ref={announcementRef} role="status" data-testid="screen-announcement" className="sr-only" />
       {view === "submitted" ? (
         // The test is over, so its bar with the clock and the tools goes with it
@@ -1104,16 +1104,13 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
           )}
         </main>
       ) : view === "check-your-work" ? (
-        <main {...mainProps} className="flex w-full flex-1 flex-col bg-transparent">
+        <main {...mainProps} className="a-test-main c-main">
           <CheckYourWorkScreen
-            moduleTitle={bank.title}
             runType={runType}
             questions={bank.questions}
             attempts={attempts}
             disabled={isLocked}
             onSelectQuestion={handleSelectQuestion}
-            onBackToQuestions={handleBackToQuestions}
-            onRequestSubmit={handleRequestSubmit}
           />
         </main>
       ) : (
@@ -1157,6 +1154,27 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
           onNext={handleNext}
           about={currentQuestion.domain}
         />
+      )}
+
+      {view === "check-your-work" && (
+        <footer className="a-test-foot">
+          <span className="a-test-about">{totalQuestions} questions</span>
+          <div className="a-test-actions">
+            <button
+              type="button"
+              className="a-test-btn"
+              aria-label="Back to Questions"
+              disabled={isLocked}
+              onClick={handleBackToQuestions}
+            >
+              <ArrowLeft size={18} aria-hidden="true" />
+              <span>Back</span>
+            </button>
+            <button type="button" className="a-test-btn a-test-btn-main" disabled={isLocked} onClick={handleRequestSubmit}>
+              {submitDialogConfirmLabel}
+            </button>
+          </div>
+        </footer>
       )}
 
       {/* Mounted for the whole run, so the panel keeps its place when an intro run moves between sections */}

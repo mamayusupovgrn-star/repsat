@@ -1,5 +1,5 @@
-import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { MemoryRouter } from "react-router";
+import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { createMemoryRouter, MemoryRouter, RouterProvider } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { ModuleSummaryScreen } from "../src/components/summary/ModuleSummaryScreen";
 import { getQuestionBank } from "../src/data/questions";
@@ -15,7 +15,7 @@ afterEach(() => {
 const WRONG_PICK = { A: "B", B: "A", C: "A", D: "A" } as const;
 
 /** A finished module: every answer right, except the wrong and the skipped question numbers */
-function show(runType: "rw" | "math", { wrong = [], skipped = [], flagged = [] }: Record<string, number[]> = {}) {
+function finished(runType: "rw" | "math", { wrong = [], skipped = [], flagged = [] }: Record<string, number[]> = {}) {
   const bank = getQuestionBank(runType);
   const attempts = Object.fromEntries(
     bank.questions.map((q, i) => {
@@ -33,17 +33,21 @@ function show(runType: "rw" | "math", { wrong = [], skipped = [], flagged = [] }
     submittedAtEpochMs: 60_000,
     expiredByTimer: false,
   });
-  render(
-    <MemoryRouter>
-      <ModuleSummaryScreen
-        result={result}
-        questions={bank.questions}
-        toolUsage={{ highlightsCreated: 0, crossOutsUsed: 0, questionsFlagged: 0, calculatorOpened: false, referenceSheetOpened: false, usedNavigation: false, gridInEntered: false }}
-        onOneMoreRun={() => {}}
-      />
-    </MemoryRouter>,
+  const screenOf = (
+    <ModuleSummaryScreen
+      result={result}
+      questions={bank.questions}
+      toolUsage={{ highlightsCreated: 0, crossOutsUsed: 0, questionsFlagged: 0, calculatorOpened: false, referenceSheetOpened: false, usedNavigation: false, gridInEntered: false }}
+      onOneMoreRun={() => {}}
+    />
   );
-  return bank.questions;
+  return { questions: bank.questions, screenOf };
+}
+
+function show(...args: Parameters<typeof finished>) {
+  const { questions, screenOf } = finished(...args);
+  render(<MemoryRouter>{screenOf}</MemoryRouter>);
+  return questions;
 }
 
 const press = (name: string | RegExp) => fireEvent.click(screen.getByRole("button", { name }));
@@ -124,6 +128,74 @@ describe("looking through all the questions", () => {
     expect(within(review(27)).queryByRole("button", { name: "Next" })).toBeNull();
     press("Done");
     expect(screen.queryByRole("dialog")).toBeNull();
+  });
+});
+
+describe("the Back button of the phone or the browser", () => {
+  /** The results, opened from the Progress page */
+  async function open() {
+    const { questions, screenOf } = finished("rw", { wrong: [2] });
+    addMistakes([questions[1].id], toIsoDay(new Date()));
+    const router = createMemoryRouter(
+      [
+        { path: "/progress", element: <p>Progress page</p> },
+        { path: "/review/1", element: screenOf },
+        { path: "/mistakes/review", element: <p>Practice page</p> },
+      ],
+      { initialEntries: ["/progress", "/review/1?from=progress"] },
+    );
+    await act(async () => void render(<RouterProvider router={router} />));
+    const click = (name: string) => act(async () => press(name));
+    return { router, click, back: () => act(async () => void (await router.navigate(-1))) };
+  }
+
+  it("closes the review and stays on the results, at the same place", async () => {
+    const scrollTo = vi.spyOn(window, "scrollTo").mockImplementation(() => {});
+    const { router, click, back } = await open();
+    vi.spyOn(window, "scrollY", "get").mockReturnValue(640);
+    await click("Question 2, Incorrect");
+    expect(review(2)).toBeInTheDocument();
+    await click("Next");
+
+    await back();
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(router.state.location).toMatchObject({ pathname: "/review/1", search: "?from=progress" });
+    expect(screen.getByRole("button", { name: "Question 2, Incorrect" })).toHaveFocus();
+    expect(scrollTo).toHaveBeenLastCalledWith({ top: 640, behavior: "instant" });
+
+    await back();
+    expect(screen.getByText("Progress page")).toBeInTheDocument();
+    vi.restoreAllMocks();
+  });
+
+  it("leaves nothing extra behind when the review is closed on the page, even when pressed twice", async () => {
+    const { click, back } = await open();
+    await click("Review all");
+    const close = screen.getByRole("button", { name: "Close" });
+    await act(async () => {
+      fireEvent.click(close);
+      fireEvent.click(close);
+    });
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.getByRole("button", { name: "Review all" })).toBeInTheDocument();
+
+    // And it opens and closes again
+    await click("Review all");
+    await click("Close");
+    expect(screen.queryByRole("dialog")).toBeNull();
+    await back();
+    expect(screen.getByText("Progress page")).toBeInTheDocument();
+  });
+
+  it("goes from practicing the mistakes back to the results", async () => {
+    const { back } = await open();
+    await act(async () => press("Review 1 mistake"));
+    await act(async () => press("Finish"));
+    await act(async () => void fireEvent.click(screen.getByRole("link", { name: "Practice mistakes" })));
+    expect(screen.getByText("Practice page")).toBeInTheDocument();
+    await back();
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(screen.getByRole("button", { name: "Review all" })).toBeInTheDocument();
   });
 });
 

@@ -99,7 +99,8 @@ export function AnswerReview({ title, questions, results, start, startView = "al
     return () => {
       document.removeEventListener("keydown", onKeyDown, true);
       document.documentElement.style.overflow = before;
-      if (opener?.isConnected) opener.focus();
+      // The results put themselves back where they were (useReviewStep)
+      if (opener?.isConnected) opener.focus({ preventScroll: true });
     };
   }, [opener]);
 
@@ -390,7 +391,7 @@ function End({ ref, mistakes, onClose }: { ref: Ref<HTMLHeadingElement>; mistake
       </p>
       <div>
         {canPractice && (
-          <Link to={`/mistakes/review?section=${mistakes[0].section}`} className="a-test-btn a-test-btn-main">
+          <Link to={`/mistakes/review?section=${mistakes[0].section}`} replace className="a-test-btn a-test-btn-main">
             Practice mistakes
           </Link>
         )}

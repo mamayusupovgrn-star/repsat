@@ -3151,6 +3151,90 @@ button.v-tile:active {
   border-radius: 6px;
 }
 
+/* Check Your Work: every question on one card, between the test's two bars */
+.c-main {
+  display: grid;
+  overflow-y: auto;
+}
+
+.c-check {
+  width: min(700px, 100% - 40px);
+  margin: auto;
+  padding: 28px 0;
+  text-align: center;
+}
+
+.c-check > h2 {
+  font-size: 44px;
+  font-weight: 600;
+  letter-spacing: -0.03em;
+  line-height: 1.05;
+}
+
+.c-check > p {
+  margin-top: 12px;
+  color: var(--ink-soft);
+  font-size: 17px;
+  line-height: 1.5;
+  text-wrap: balance;
+}
+
+.c-card {
+  margin-top: 26px;
+  padding: 28px 32px 32px;
+  border-radius: 18px;
+  background-color: var(--surface);
+  box-shadow: 0 0 0 1px var(--line), 0 18px 40px -26px rgba(0, 0, 0, 0.33);
+}
+
+.c-card + p {
+  margin-top: 22px;
+  font-size: 15px;
+}
+
+.c-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px 20px;
+  padding-bottom: 16px;
+  border-bottom: 1px solid var(--line);
+}
+
+.c-head h3 {
+  font-size: 17px;
+  font-weight: 600;
+}
+
+.c-head .v-legend {
+  margin-top: 0;
+}
+
+.c-check .v-map {
+  grid-template-columns: repeat(10, 46px);
+  justify-content: space-between;
+  gap: 18px 12px;
+  max-width: none;
+}
+
+.c-check .v-tile[data-answered="true"] {
+  background-color: var(--brand);
+  color: var(--on-brand);
+}
+
+.c-check .v-tile[data-answered="false"] {
+  border: 2px dashed var(--line-strong);
+}
+
+.c-check .v-flag {
+  background-color: var(--color-warning-text);
+}
+
+.c-head .v-flag {
+  position: static;
+}
+
 .v-start {
   display: flex;
   flex-wrap: wrap;
@@ -3707,6 +3791,38 @@ button.v-tile:active {
     padding: 4px 20px 22px;
   }
 
+  .c-main {
+    overflow: visible;
+  }
+
+  .c-check {
+    margin: 0 auto;
+    padding: 22px 0;
+  }
+
+  .c-check > h2 {
+    font-size: 32px;
+  }
+
+  .c-check > p {
+    font-size: 15.5px;
+  }
+
+  .c-card {
+    margin-top: 20px;
+    padding: 18px 16px 20px;
+  }
+
+  .c-card + p {
+    margin-top: 16px;
+    font-size: 14.5px;
+  }
+
+  .c-check .v-map {
+    grid-template-columns: repeat(auto-fill, 46px);
+    gap: 14px 12px;
+  }
+
   .v-steps {
     gap: 4px;
     padding: 20px 20px 0;
@@ -3760,6 +3876,33 @@ button.v-tile:active {
 
 /* A phone on its side: thinner bars leave room for the question */
 @media (min-width: 761px) and (max-height: 520px) {
+  .c-check {
+    padding: 14px 0 18px;
+  }
+
+  .c-check > h2 {
+    font-size: 28px;
+  }
+
+  .c-check > p {
+    margin-top: 6px;
+    font-size: 15px;
+  }
+
+  .c-card {
+    margin-top: 14px;
+    padding: 14px 24px 20px;
+  }
+
+  .c-head {
+    padding-bottom: 10px;
+  }
+
+  .c-check .v-map {
+    row-gap: 12px;
+    margin-top: 16px;
+  }
+
   .v-pop {
     max-height: calc(100svh - 130px);
     bottom: calc(100% + 6px);
@@ -3797,6 +3940,10 @@ button.v-tile:active {
 
 /* Small phones: Undo is its arrow alone, so the bar over the question stays one line */
 @media (max-width: 380px) {
+  .c-check .v-map {
+    column-gap: 8px;
+  }
+
   .v-sub {
     display: none;
   }

@@ -19,6 +19,7 @@ import { PracticeNext } from "./PracticeNext";
 import { ScoreHero } from "./ScoreHero";
 import { AnswerMap } from "./AnswerMap";
 import { AnswerReview, missedIndexes, type ReviewView } from "./AnswerReview";
+import { useReviewStep } from "./useReviewStep";
 import { SyncNudge } from "../sync/SyncNudge";
 
 export type { ToolUsageStats };
@@ -115,7 +116,7 @@ export function ModuleSummaryScreen({
     });
     setShareState(ok ? "idle" : "failed");
   };
-  const [review, setReview] = useState<{ start: number; view: ReviewView; opener: HTMLElement } | null>(null);
+  const { review, open: openReview, close: closeReview } = useReviewStep<{ start: number; view: ReviewView; opener: HTMLElement }>();
   const mistakes = missedIndexes(result.questionResults);
 
   const isRw = result.runType === "rw";
@@ -207,14 +208,14 @@ export function ModuleSummaryScreen({
         <AnswerMap
           label="Your answers"
           results={result.questionResults}
-          onSelect={(start, opener) => setReview({ start, view: "all", opener })}
+          onSelect={(start, opener) => openReview({ start, view: "all", opener })}
         />
         <div className="v-start">
           {mistakes.length > 0 && (
             <button
               type="button"
               className="a-btn a-btn-primary"
-              onClick={(event) => setReview({ start: mistakes[0], view: "mistakes", opener: event.currentTarget })}
+              onClick={(event) => openReview({ start: mistakes[0], view: "mistakes", opener: event.currentTarget })}
             >
               Review {mistakes.length} {mistakes.length === 1 ? "mistake" : "mistakes"}
             </button>
@@ -222,7 +223,7 @@ export function ModuleSummaryScreen({
           <button
             type="button"
             className="a-btn a-btn-ghost"
-            onClick={(event) => setReview({ start: 0, view: "all", opener: event.currentTarget })}
+            onClick={(event) => openReview({ start: 0, view: "all", opener: event.currentTarget })}
           >
             Review all
           </button>
@@ -349,7 +350,7 @@ export function ModuleSummaryScreen({
           start={review.start}
           startView={review.view}
           opener={review.opener}
-          onClose={() => setReview(null)}
+          onClose={closeReview}
         />
       )}
     </div>

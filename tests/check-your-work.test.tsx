@@ -47,9 +47,8 @@ describe("Stage 7 Check Your Work & Submission Flow", () => {
     expect(
       screen.getByRole("heading", { level: 2, name: "Check Your Work" }),
     ).toBeInTheDocument();
-    expect(screen.getByText("Answered: 0")).toBeInTheDocument();
-    expect(screen.getByText("Unanswered: 27")).toBeInTheDocument();
-    expect(screen.getByText("Marked for Review: 1")).toBeInTheDocument();
+    expect(screen.getByText("Not answered 27")).toBeInTheDocument();
+    expect(screen.getByText("Marked 1")).toBeInTheDocument();
 
     // Jump directly to Question 1 via tile and select an answer
     const q1Tile = screen.getByRole("button", {
@@ -71,9 +70,8 @@ describe("Stage 7 Check Your Work & Submission Flow", () => {
     expect(
       screen.getByRole("heading", { level: 2, name: "Check Your Work" }),
     ).toBeInTheDocument();
-    expect(screen.getByText("Answered: 1")).toBeInTheDocument();
-    expect(screen.getByText("Unanswered: 26")).toBeInTheDocument();
-    expect(screen.getByText("Marked for Review: 1")).toBeInTheDocument();
+    expect(screen.getByText("Not answered 26")).toBeInTheDocument();
+    expect(screen.getByText("Marked 1")).toBeInTheDocument();
     expect(
       screen.getByRole("button", {
         name: "Question 1, Answered, Marked for review",
@@ -87,6 +85,42 @@ describe("Stage 7 Check Your Work & Submission Flow", () => {
     ).toBeInTheDocument();
 
     expect(errorSpy).not.toHaveBeenCalled();
+  });
+
+  it("keeps the test's bottom bar, with Back and Submit in it", () => {
+    renderRun("/run/rw?mode=untimed", "rw");
+    fireEvent.click(screen.getByRole("button", { name: "Question 1 of 27" }));
+    fireEvent.click(screen.getByRole("button", { name: "Go to Check Your Work" }));
+
+    const bar = within(screen.getByRole("contentinfo"));
+    expect(bar.getByText("27 questions")).toBeInTheDocument();
+    expect(bar.getByRole("button", { name: "Submit Module" })).toBeInTheDocument();
+    fireEvent.click(bar.getByRole("button", { name: "Back to Questions" }));
+    expect(screen.getByRole("button", { name: "Question 1 of 27" })).toBeInTheDocument();
+  });
+
+  it("says a guess is better than a blank only while something is blank, and never in the intro", () => {
+    const tip = /a guess is better than a blank/;
+    const toCheck = () => fireEvent.click(screen.getByRole("button", { name: "Check Your Work" }));
+    renderRun("/run/rw?mode=untimed", "rw");
+    for (let i = 0; i < 27; i += 1) {
+      if (i < 26) fireEvent.click(screen.getAllByRole("radio")[0]);
+      if (i < 26) fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    }
+    toCheck();
+    expect(screen.getByText(tip)).toBeInTheDocument();
+    fireEvent.click(screen.getByRole("button", { name: "Question 27, Unanswered" }));
+    fireEvent.click(screen.getAllByRole("radio")[0]);
+    toCheck();
+    expect(screen.getByText("Not answered 0")).toBeInTheDocument();
+    expect(screen.queryByText(tip)).toBeNull();
+    cleanup();
+
+    renderRun("/run/intro", "intro");
+    for (let i = 0; i < 3; i += 1) fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    toCheck();
+    expect(screen.getByText("Not answered 4")).toBeInTheDocument();
+    expect(screen.queryByText(tip)).toBeNull();
   });
 
   it("takes the clock and the tools away once the module is submitted", () => {
