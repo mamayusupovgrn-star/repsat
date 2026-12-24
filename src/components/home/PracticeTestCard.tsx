@@ -1,13 +1,11 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import type { SectionType } from "../../data/schemas/question-schema";
-import { moduleRunUrl } from "../../data/questions";
 import { MODULE_SPEC } from "../../practice-test/assemble";
 import {
   SECTION_NAMES,
   currentPracticeTest,
   loadPracticeTests,
-  moduleBuild,
   nextStep,
   practiceTestResult,
   startPracticeTest,
@@ -32,7 +30,7 @@ export function PracticeTestCard({ onStart }: { onStart: (targetUrl: string) => 
 
   const start = () => {
     startPracticeTest(sections, timing);
-    onStart(moduleRunUrl(sections[0], timing, 1, moduleBuild(1)));
+    onStart("/test");
   };
 
   const lastResult = last ? practiceTestResult(last) : null;

@@ -3,6 +3,7 @@ import { Link, useNavigate, useSearchParams } from "react-router";
 import { Check } from "lucide-react";
 import { PlayerFrame } from "../components/practice/PracticePlayer";
 import { ConfirmDialog } from "../components/exam/ConfirmDialog";
+import { BreakScreen, ModuleOver, ModuleStart, SCREEN_HEADING_ID } from "../components/exam/ModuleScreens";
 import { PracticeNext } from "../components/summary/PracticeNext";
 import { ScoreHero } from "../components/summary/ScoreHero";
 import { usePageMeta } from "../components/app/usePageMeta";
@@ -12,7 +13,6 @@ import type { SectionType } from "../data/schemas/question-schema";
 import { MODULE_SPEC, type ModuleStage } from "../practice-test/assemble";
 import {
   SECTION_NAMES,
-  type ModuleKey,
   type PracticeTest,
   currentPracticeTest,
   discardPracticeTest,
@@ -26,32 +26,21 @@ import {
 import { gradeRun } from "../progress/stats";
 import { clearActiveRun } from "../storage/storage-service";
 
-const TOOLS: Record<SectionType, string> = {
-  rw: "Timer, highlighter, cross-out and flag for review",
-  math: "Timer, calculator, reference sheet, cross-out and flag for review",
-};
-
-const clock = (seconds: number) =>
-  `${String(Math.floor(seconds / 60)).padStart(2, "0")}:${String(seconds % 60).padStart(2, "0")}`;
-
-/** The steps of the test with the current one marked; the break sits between the sections */
-function Steps({ test, current }: { test: PracticeTest; current: ModuleKey | "break" | null }) {
-  const items: Array<{ key: ModuleKey | "break"; label: string }> = [];
-  moduleOrder(test).forEach((key, i) => {
-    if (i === 2) items.push({ key: "break", label: "Break" });
+/** The parts of a finished test, all ticked; the break sits between the sections */
+function Steps({ test }: { test: PracticeTest }) {
+  const labels = moduleOrder(test).map((key) => {
     const [section, stage] = key.split("-") as [SectionType, string];
-    items.push({ key, label: `${SECTION_NAMES[section]} ${stage}` });
+    return `${SECTION_NAMES[section]} ${stage}`;
   });
-  const currentIndex = current === null ? items.length : items.findIndex((item) => item.key === current);
+  if (labels.length > 2) labels.splice(2, 0, "Break");
   return (
     <ol className="pt-steps" aria-label="Test progress">
-      {items.map((item, i) => (
-        <li key={item.key} data-state={i < currentIndex ? "done" : i === currentIndex ? "now" : "next"}>
+      {labels.map((label) => (
+        <li key={label}>
           <span className="pt-step-dot" aria-hidden="true">
-            {i < currentIndex && <Check size={12} strokeWidth={3} />}
+            <Check size={12} strokeWidth={3} />
           </span>
-          {item.label}
-          {i === currentIndex && <span className="sr-only"> (current)</span>}
+          {label}
         </li>
       ))}
     </ol>
@@ -126,7 +115,7 @@ export function PracticeTestPage() {
   const [searchParams] = useSearchParams();
   const runStarter = useRunStarter();
   const [now, setNow] = useState(() => Date.now());
-  const [test, setTest] = useState<PracticeTest | null>(() => {
+  const [test] = useState<PracticeTest | null>(() => {
     const id = searchParams.get("id");
     if (id) return loadPracticeTests().find((t) => t.id === id) ?? null;
     // Straight after the last module there is no unfinished test, so show the one just finished
@@ -143,6 +132,16 @@ export function PracticeTestPage() {
     const id = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(id);
   }, [onBreak]);
+
+  // Handing in a module, or the break ending by itself, swaps the whole screen: open the new one at its
+  // top, with the focus on its name. The results have no such heading, and keep their place.
+  const screen = step && `${step.kind}:${step.kind === "module" ? step.stage : ""}`;
+  useEffect(() => {
+    const heading = document.getElementById(SCREEN_HEADING_ID);
+    if (!heading) return;
+    window.scrollTo({ top: 0, behavior: "instant" });
+    heading.focus({ preventScroll: true });
+  }, [screen]);
 
   const startModule = (section: SectionType, stage: ModuleStage) => {
     if (!test) return;
@@ -171,75 +170,59 @@ export function PracticeTestPage() {
     );
   }
 
-  const resuming =
-    step.kind === "module" &&
-    runStarter.activeRun?.runType === step.section &&
-    runStarter.activeRun.build === moduleBuild(step.stage);
+  if (step.kind === "done") {
+    return (
+      <PlayerFrame title="Practice test" onExit={exit}>
+        <div className="pt-page">
+          <Steps test={test} />
+          <Results test={test} fresh={!searchParams.get("id")} />
+        </div>
+      </PlayerFrame>
+    );
+  }
+
+  if (step.kind === "break") {
+    return (
+      <>
+        <BreakScreen
+          secondsLeft={Math.max(0, Math.ceil((step.endsAtEpochMs - now) / 1000))}
+          nextSection={SECTION_NAMES[step.section]}
+          onStart={() => {
+            skipPracticeBreak();
+            startModule(step.section, 1);
+          }}
+          onExit={exit}
+        />
+        {runStarter.dialogs}
+      </>
+    );
+  }
+
+  const { section, stage } = step;
+  const active = runStarter.activeRun;
+  const underway = active?.runType === section && active.build === moduleBuild(stage) ? active : null;
+  const shared = {
+    questions: test.modules[`${section}-${stage}`]?.questionIds.length ?? MODULE_SPEC[section].questions,
+    minutesAllowed: test.timingMode === "timed" ? MODULE_SPEC[section].seconds / 60 : null,
+    onStart: () => startModule(section, stage),
+    onDiscard: () => setDiscardOpen(true),
+    onExit: exit,
+  };
 
   return (
-    <PlayerFrame title="Practice test" onExit={exit}>
-      <div className="pt-page">
-        <Steps
-          test={test}
-          current={step.kind === "done" ? null : step.kind === "break" ? "break" : `${step.section}-${step.stage}`}
+    <>
+      {stage === 2 && !underway ? (
+        <ModuleOver {...shared} />
+      ) : (
+        <ModuleStart
+          {...shared}
+          title={`${SECTION_NAMES[section]}, Module ${stage}`}
+          section={section}
+          stage={stage}
+          resuming={underway !== null}
+          minutesLeft={underway?.deadlineEpochMs ? Math.max(0, Math.ceil((underway.deadlineEpochMs - now) / 60_000)) : null}
         />
-
-        {step.kind === "done" && <Results test={test} fresh={!searchParams.get("id")} />}
-
-        {step.kind === "break" && (
-          <section className="pt-card" aria-labelledby="pt-break-heading">
-            <p className="pt-kicker">Break</p>
-            <h1 id="pt-break-heading" className="a-h1">
-              Take 10 minutes
-            </h1>
-            <p className="pt-clock" role="timer" aria-live="off">
-              {clock(Math.max(0, Math.ceil((step.endsAtEpochMs - now) / 1000)))}
-            </p>
-            <p className="pt-note">
-              Stand up, drink some water. {SECTION_NAMES[step.section]} starts when the break ends, or now if you're
-              ready.
-            </p>
-            <div className="pt-actions">
-              <button
-                type="button"
-                className="a-btn a-btn-primary"
-                onClick={() => {
-                  skipPracticeBreak();
-                  setTest(currentPracticeTest());
-                  setNow(Date.now());
-                }}
-              >
-                End break now
-              </button>
-            </div>
-          </section>
-        )}
-
-        {step.kind === "module" && (
-          <section className="pt-card" aria-labelledby="pt-module-heading">
-            <p className="pt-kicker">{SECTION_NAMES[step.section]}</p>
-            <h1 id="pt-module-heading" className="a-h1">
-              {step.stage === 1 ? "Module 1" : "Module 2 is ready"}
-            </h1>
-            <p className="pt-note">
-              {test.modules[`${step.section}-${step.stage}`]?.questionIds.length} questions ·{" "}
-              {test.timingMode === "timed" ? `${MODULE_SPEC[step.section].seconds / 60} minutes` : "untimed"} ·{" "}
-              {TOOLS[step.section]}
-            </p>
-            {step.stage === 2 && (
-              <p className="pt-note">Like the real test, Module 2 was chosen from how you did in Module 1.</p>
-            )}
-            <div className="pt-actions">
-              <button type="button" className="a-btn a-btn-primary" onClick={() => startModule(step.section, step.stage)}>
-                {resuming ? `Resume Module ${step.stage}` : `Start Module ${step.stage}`}
-              </button>
-              <button type="button" className="a-btn a-btn-ghost" onClick={() => setDiscardOpen(true)}>
-                Discard test
-              </button>
-            </div>
-          </section>
-        )}
-      </div>
+      )}
 
       {runStarter.dialogs}
       <ConfirmDialog
@@ -251,12 +234,11 @@ export function PracticeTestPage() {
         confirmVariant="destructive"
         onCancel={() => setDiscardOpen(false)}
         onConfirm={() => {
-          const active = runStarter.activeRun;
           if (active?.build?.startsWith("pt-")) clearActiveRun();
           discardPracticeTest();
           navigate("/practice");
         }}
       />
-    </PlayerFrame>
+    </>
   );
 }

@@ -2420,7 +2420,196 @@ a.a-topic:hover {
 .a-summary-row[data-state="correct"] .a-summary-state { color: var(--color-success-text); }
 .a-summary-row[data-state="wrong"] .a-summary-state { color: var(--color-error-text); }
 
-/* ---------- Full practice test: between modules ---------- */
+/* ---------- Full practice test: around the modules, in the test's own light look ---------- */
+#pt-heading:focus {
+  outline: none;
+}
+
+.a-test-top > .a-test-tools {
+  grid-column: 3;
+}
+
+.t-quiet {
+  justify-self: start;
+  min-height: 44px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.t-quiet:hover {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.t-start {
+  display: grid;
+  flex: 1;
+  min-height: 0;
+  padding: 40px 24px;
+  overflow-y: auto;
+}
+
+.t-start > div {
+  width: 100%;
+  max-width: 640px;
+  margin: auto;
+  animation: uiRise 0.7s var(--move) backwards;
+}
+
+.t-start h1,
+.t-over h1,
+.t-break h1 {
+  font-size: clamp(32px, 3.6vw, 46px);
+  font-weight: 600;
+  line-height: 1.05;
+  letter-spacing: -0.03em;
+}
+
+.t-start h1 + p {
+  margin-top: 10px;
+  color: var(--ink-soft);
+}
+
+.t-start ul {
+  margin-top: 28px;
+}
+
+.t-start li {
+  display: grid;
+  grid-template-columns: 22px 1fr;
+  gap: 20px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+}
+
+.t-start strong,
+.t-break strong {
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.01em;
+}
+
+.t-start li p,
+.t-break li p {
+  margin-top: 2px;
+  color: var(--ink-soft);
+  font-size: 16px;
+}
+
+/* Module over, and the break: no bars, just the mark and the way out */
+.t-over,
+.t-break {
+  height: auto;
+  min-height: 100svh;
+}
+
+.t-over {
+  background-color: var(--surface-2);
+}
+
+:is(.t-over, .t-break) > header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 16px clamp(14px, 2.2vw, 32px);
+}
+
+.t-over > main {
+  display: grid;
+  flex: 1;
+  align-content: center;
+  justify-items: center;
+  gap: 16px;
+  padding: 16px 16px 76px;
+}
+
+.t-over > main > div {
+  width: 100%;
+  max-width: 680px;
+  padding: clamp(36px, 5vw, 56px) clamp(22px, 5vw, 64px);
+  border: 1px solid var(--line);
+  border-radius: 18px;
+  background-color: var(--surface);
+  text-align: center;
+  animation: uiRise 0.7s var(--move) backwards;
+}
+
+.t-over p {
+  margin-top: 16px;
+  color: var(--ink-soft);
+  text-wrap: balance;
+}
+
+.t-over .a-test-btn {
+  margin-top: 30px;
+}
+
+.t-over .t-quiet {
+  justify-self: center;
+}
+
+.t-break {
+  --ink: #ffffff;
+  --ink-soft: #b4bac2;
+  --line: #353b42;
+  --surface-3: #2a2f36;
+  --focus-ring: 2px solid var(--lime);
+  background-color: #15181c;
+}
+
+/* The same dark past the page's edges when a phone overscrolls */
+html:has(.t-break) {
+  background-color: #15181c;
+}
+
+.t-break > main {
+  display: grid;
+  flex: 1;
+  grid-template-columns: 1fr 1fr;
+  align-items: center;
+  gap: clamp(32px, 7vw, 88px);
+  width: 100%;
+  max-width: 1280px;
+  margin: 0 auto;
+  padding: 8px clamp(24px, 7.5vw, 96px) 84px;
+  animation: uiFade 0.6s var(--move) backwards;
+}
+
+.t-break-clock {
+  padding: clamp(20px, 5vh, 40px) 16px clamp(24px, 5vh, 44px);
+  border: 1px solid #5b636c;
+  border-radius: 18px;
+  text-align: center;
+}
+
+.t-break-clock [role="timer"] {
+  margin: 0.14em 0 0.24em;
+  font-size: clamp(76px, min(10.5vw, 24vh), 132px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-variant-numeric: tabular-nums;
+}
+
+.t-break-clock .a-test-btn {
+  min-height: 48px;
+  border-color: var(--lime);
+  background-color: var(--lime);
+  color: #12230a;
+}
+
+.t-break ul {
+  margin-top: 26px;
+}
+
+.t-break li {
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
 .pt-steps {
   display: flex;
   flex-wrap: wrap;
@@ -2443,21 +2632,8 @@ a.a-topic:hover {
   width: 18px;
   height: 18px;
   border-radius: 50%;
-  background-color: var(--track);
-}
-
-.pt-steps li[data-state="done"] .pt-step-dot {
   background-color: var(--lime);
   color: #15181c;
-}
-
-.pt-steps li[data-state="now"] {
-  color: var(--ink);
-  font-weight: 600;
-}
-
-.pt-steps li[data-state="now"] .pt-step-dot {
-  background-color: var(--brand);
 }
 
 .pt-kicker,
@@ -2484,7 +2660,6 @@ a.a-topic:hover {
   margin-top: 32px;
 }
 
-.pt-clock,
 .pt-score,
 .r-score-num {
   font-size: clamp(56px, 9vw, 104px);
@@ -2492,10 +2667,6 @@ a.a-topic:hover {
   line-height: 1.05;
   letter-spacing: -0.045em;
   font-variant-numeric: tabular-nums;
-}
-
-.pt-clock {
-  margin-top: 24px;
 }
 
 .pt-sections {
@@ -3150,6 +3321,30 @@ a.a-topic:hover {
 
   .pt-steps {
     justify-content: flex-start;
+  }
+
+  .t-start {
+    padding: 32px 20px;
+  }
+
+  :is(.t-over, .t-break) > header {
+    padding: 14px 8px 14px 20px;
+  }
+
+  :is(.t-over, .t-break) .a-test-btn {
+    padding: 0 26px;
+    font-size: 16px;
+  }
+
+  .t-break > main {
+    grid-template-columns: minmax(0, 1fr);
+    align-content: start;
+    gap: 28px;
+    padding: 8px 20px 36px;
+  }
+
+  .t-break ul {
+    margin-top: 18px;
   }
 }
 
