@@ -7,7 +7,7 @@ import mathModuleBank1 from "../src/data/questions/math-module-1.json";
 import mathModuleBank2 from "../src/data/questions/math-module-2.json";
 import mathModuleBank3 from "../src/data/questions/math-module-3.json";
 import { findQuestion, getQuestionBank } from "../src/data/questions";
-import { POOL_TOPICS } from "../src/data/pool";
+import { FULL_TOPICS } from "./full-topics";
 import { validateQuestionBank } from "../src/data/schemas/validate-bank";
 import type { GridInAnswerSpec } from "../src/data/schemas/question-schema";
 import { gradeGridInAnswer } from "../src/engine/grid-in-validator";
@@ -164,8 +164,8 @@ describe("Question Banks & Schema Validator", () => {
       ),
     );
     const seen = new Set<string>();
-    expect(POOL_TOPICS).toHaveLength(29);
-    for (const topic of POOL_TOPICS) {
+    expect(FULL_TOPICS).toHaveLength(29);
+    for (const topic of FULL_TOPICS) {
       const { issues } = validateQuestionBank({
         bankId: topic.section,
         title: topic.skill,

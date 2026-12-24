@@ -1,5 +1,5 @@
 import { getAllSectionQuestions } from "../data/questions";
-import type { Question } from "../data/schemas/question-schema";
+import type { QuestionInfo } from "../data/schemas/question-schema";
 import { DAILY_STORAGE_KEY } from "../storage/storage-schema";
 import { ISO_DAY } from "./dates";
 
@@ -10,7 +10,7 @@ function daysSinceEpoch(day: string): number {
 }
 
 /** Even days take R&W, odd days Math, so sections always alternate */
-export function pickDailyQuestion(day: string): Question {
+export function pickDailyQuestion(day: string): QuestionInfo {
   const n = daysSinceEpoch(day);
   const questions = getAllSectionQuestions(n % 2 === 0 ? "rw" : "math");
   return questions[Math.floor(n / 2) % questions.length];

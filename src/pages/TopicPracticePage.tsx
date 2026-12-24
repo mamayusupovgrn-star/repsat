@@ -1,6 +1,7 @@
 import { Navigate, useNavigate, useParams } from "react-router";
 import { PracticePlayer } from "../components/practice/PracticePlayer";
 import { findPoolTopic } from "../data/pool";
+import { textOf } from "../data/question-store";
 import { recordActivity } from "../progress/activity";
 import { toIsoDay } from "../progress/dates";
 import { addMistakes } from "../progress/mistakes";
@@ -16,7 +17,7 @@ export function TopicPracticePage() {
   return (
     <PracticePlayer
       title={topic.skill}
-      questions={topic.questions}
+      questions={textOf(topic.questions)}
       finishLabel="See results"
       onExit={() => navigate("/practice")}
       onResult={(question, _answer, correct) => {

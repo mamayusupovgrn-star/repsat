@@ -8,7 +8,7 @@ import { WeakTopicsCard } from "../components/today/WeakTopicsCard";
 import { computeStreak, loadActivity } from "../progress/activity";
 import { loadDailyAttempts } from "../progress/daily";
 import { toIsoDay } from "../progress/dates";
-import { findQuestion, MODULE_NUMBERS, moduleRunUrl, type ModuleNumber } from "../data/questions";
+import { findQuestionInfo, MODULE_NUMBERS, moduleRunUrl, type ModuleNumber } from "../data/questions";
 import { dueMistakeIds, loadMistakes } from "../progress/mistakes";
 import { buildDomainStats } from "../progress/stats";
 import { runResult, runScore } from "../progress/score-history";
@@ -30,8 +30,8 @@ export function TodayPage() {
       now,
       today,
       daily: loadDailyAttempts()[today],
-      due: dueMistakeIds(queue, today).filter((id) => findQuestion(id)).length,
-      queued: Object.keys(queue).filter((id) => findQuestion(id)).length,
+      due: dueMistakeIds(queue, today).filter((id) => findQuestionInfo(id)).length,
+      queued: Object.keys(queue).filter((id) => findQuestionInfo(id)).length,
       log,
       streak: computeStreak(log, today),
       stats: buildDomainStats(runs),

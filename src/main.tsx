@@ -10,13 +10,23 @@ import { startInstallListener } from "./install";
 startTheme();
 startInstallListener();
 
-// Offline support and install: the worker is generated at build time, so it only exists in production
-if (import.meta.env.PROD && "serviceWorker" in navigator) {
-  window.addEventListener("load", () => void navigator.serviceWorker.register("/sw.js"));
-}
-
 // Data router: it runs navigations inside startTransition, which is what <ViewTransition> animates
 const router = createBrowserRouter(routes);
+
+// Offline support and install: the worker is generated at build time, so it only exists in production.
+// It saves every question, so it waits until the first page has the ones it shows
+if (import.meta.env.PROD && "serviceWorker" in navigator) {
+  const register = () => void navigator.serviceWorker.register("/sw.js");
+  const start = () => (document.readyState === "complete" ? register() : window.addEventListener("load", register, { once: true }));
+  if (router.state.initialized) start();
+  else {
+    const stop = router.subscribe(({ initialized }) => {
+      if (!initialized) return;
+      stop();
+      start();
+    });
+  }
+}
 
 // Fetch the app in the background once the homepage is up, so "Open the app" doesn't wait on the download
 if (location.pathname === "/") {

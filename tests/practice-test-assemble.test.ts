@@ -7,7 +7,7 @@ import {
   poolQuestion,
   routeFor,
 } from "../src/practice-test/assemble";
-import type { Question } from "../src/data/schemas/question-schema";
+import type { QuestionInfo } from "../src/data/schemas/question-schema";
 
 /** Deterministic random numbers, so a failure can be replayed */
 function seeded(seed: number) {
@@ -24,7 +24,7 @@ const levelsOf = (ids: string[]) =>
     return acc;
   }, {});
 
-function rightAnswer(q: Question): string {
+function rightAnswer(q: QuestionInfo): string {
   return q.type === "mcq" ? q.correctAnswer : q.acceptedAnswers.displayAnswer;
 }
 

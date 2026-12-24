@@ -1,0 +1,44 @@
+import { matchPath } from "react-router";
+import { findPoolTopic } from "./data/pool";
+import { loadQuestions } from "./data/question-store";
+import { getBankInfo, savedRunBank } from "./data/questions";
+import type { RunType } from "./data/schemas/question-schema";
+import { currentPracticeTest } from "./practice-test/store";
+import { loadDailyAttempts, pickDailyQuestion } from "./progress/daily";
+import { toIsoDay } from "./progress/dates";
+import { learnedMistakes, loadMistakes } from "./progress/mistakes";
+import { getCompletedRunById } from "./storage/storage-service";
+
+/** The questions whose text a page shows */
+function shownOn({ pathname, search }: { pathname: string; search: string }): string[] {
+  const at = (path: string) => matchPath(path, pathname)?.params;
+  const ids = (list: { id: string }[] | undefined) => (list ?? []).map((question) => question.id);
+
+  const runType = at("/run/:runType")?.runType?.toLowerCase();
+  if (runType === "intro" || runType === "rw" || runType === "math") {
+    const params = new URLSearchParams(search);
+    return ids(getBankInfo(runType as RunType, params.get("module"), params.get("build")).questions);
+  }
+  const slug = at("/practice/topic/:slug")?.slug;
+  if (slug) return ids(findPoolTopic(slug)?.questions);
+  if (at("/daily")) {
+    const today = toIsoDay(new Date());
+    const answered = loadDailyAttempts()[today]?.questionId;
+    return [pickDailyQuestion(today).id, ...(answered ? [answered] : [])];
+  }
+  if (at("/mistakes/review")) return Object.keys(loadMistakes());
+  if (at("/mistakes")) return [...Object.keys(loadMistakes()), ...learnedMistakes().map(({ question }) => question.id)];
+  const runId = at("/review/:runId")?.runId;
+  const record = runId ? getCompletedRunById(runId) : null;
+  return record ? ids(savedRunBank(record).questions) : [];
+}
+
+/** Downloads what a page shows. Returns undefined when the page can open right away. */
+export function loadPageQuestions(url: { pathname: string; search: string }): Promise<unknown> | undefined {
+  // The start page of a practice test module is read for a while: its questions come in meanwhile
+  if (matchPath("/test", url.pathname)) {
+    const modules = Object.values(currentPracticeTest()?.modules ?? {});
+    loadQuestions(modules.filter((module) => !module.answers).flatMap((module) => module.questionIds))?.catch(() => {});
+  }
+  return loadQuestions(shownOn(url));
+}

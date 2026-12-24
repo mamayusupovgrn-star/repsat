@@ -8,7 +8,7 @@ import { computeStreak, loadActivity } from "../src/progress/activity";
 import { loadDailyAttempts, pickDailyQuestion } from "../src/progress/daily";
 import { addDays, toIsoDay } from "../src/progress/dates";
 import { addMistakes, answerMistake, loadMistakes } from "../src/progress/mistakes";
-import type { Question } from "../src/data/schemas/question-schema";
+import type { QuestionInfo } from "../src/data/schemas/question-schema";
 
 afterEach(cleanup);
 
@@ -21,7 +21,7 @@ function renderAt(path: string) {
 }
 
 /** Answers a question the way a student would, correctly or with a wrong choice */
-function answer(question: Question, correct: boolean) {
+function answer(question: QuestionInfo, correct: boolean) {
   if (question.type === "mcq") {
     const choice = correct ? question.correctAnswer : question.correctAnswer === "A" ? "B" : "A";
     fireEvent.click(screen.getAllByRole("radio")["ABCD".indexOf(choice)]);

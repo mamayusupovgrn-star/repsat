@@ -1,36 +1,35 @@
+import { sets } from "../question-index";
 import type {
+  BankInfo,
   DifficultyLevel,
-  Question,
   QuestionBank,
+  QuestionInfo,
   RunType,
   SectionType,
 } from "../schemas/question-schema";
 import { POOL_TOPICS } from "../pool";
-import { practiceTestBank } from "../../practice-test/store";
-import miniRunRaw from "./mini-run.json";
-import rwModule1Raw from "./rw-module-1.json";
-import rwModule2Raw from "./rw-module-2.json";
-import rwModule3Raw from "./rw-module-3.json";
-import mathModule1Raw from "./math-module-1.json";
-import mathModule2Raw from "./math-module-2.json";
-import mathModule3Raw from "./math-module-3.json";
+import { findQuestion, findQuestionInfo, textOf } from "../question-store";
+import { practiceTestBank, savedTestBank } from "../../practice-test/store";
+import type { CompletedRunRecord } from "../../storage/storage-schema";
+
+export { findQuestion, findQuestionInfo };
 
 export type ModuleNumber = 1 | 2 | 3;
 
 export const MODULE_NUMBERS: readonly ModuleNumber[] = [1, 2, 3];
 
-const INTRO_BANK = miniRunRaw as QuestionBank;
+const INTRO_BANK = sets["mini-run"];
 
-const RW_MODULES: Record<ModuleNumber, QuestionBank> = {
-  1: rwModule1Raw as QuestionBank,
-  2: rwModule2Raw as QuestionBank,
-  3: rwModule3Raw as QuestionBank,
+const RW_MODULES: Record<ModuleNumber, BankInfo> = {
+  1: sets["rw-module-1"],
+  2: sets["rw-module-2"],
+  3: sets["rw-module-3"],
 };
 
-const MATH_MODULES: Record<ModuleNumber, QuestionBank> = {
-  1: mathModule1Raw as QuestionBank,
-  2: mathModule2Raw as QuestionBank,
-  3: mathModule3Raw as QuestionBank,
+const MATH_MODULES: Record<ModuleNumber, BankInfo> = {
+  1: sets["math-module-1"],
+  2: sets["math-module-2"],
+  3: sets["math-module-3"],
 };
 
 export function resolveModuleNumber(
@@ -54,7 +53,7 @@ export const TEST_SIZES: Record<SectionType, Record<TestLength, { questions: num
 const SECTION_NAMES: Record<SectionType, string> = { rw: "Reading & Writing", math: "Math" };
 
 /** One difficulty's pool questions, taken round-robin across topics so every test spreads across skills */
-function levelQuestions(section: SectionType, level: DifficultyLevel): Question[] {
+function levelQuestions(section: SectionType, level: DifficultyLevel): QuestionInfo[] {
   const perTopic = POOL_TOPICS.filter((t) => t.section === section).map((t) =>
     t.questions.filter((q) => q.difficulty === level),
   );
@@ -76,9 +75,9 @@ export function parseBuildId(section: SectionType, build: string | null | undefi
   return number >= 1 && number <= buildTestCount(section, length, level) ? { level, length, number } : null;
 }
 
-const builtBanks = new Map<string, QuestionBank>();
+const builtBanks = new Map<string, BankInfo>();
 
-function builtBank(section: SectionType, build: string): QuestionBank | null {
+function builtBank(section: SectionType, build: string): BankInfo | null {
   const key = `${section}:${build}`;
   const cached = builtBanks.get(key);
   if (cached) return cached;
@@ -86,7 +85,7 @@ function builtBank(section: SectionType, build: string): QuestionBank | null {
   if (!spec) return null;
   const { questions, seconds } = TEST_SIZES[section][spec.length];
   const level = spec.level[0].toUpperCase() + spec.level.slice(1);
-  const bank: QuestionBank = {
+  const bank: BankInfo = {
     bankId: section,
     version: "built-1",
     title: `${SECTION_NAMES[section]} · ${level} · ${spec.length === "short" ? "Short" : "Module"} ${spec.number}`,
@@ -97,11 +96,12 @@ function builtBank(section: SectionType, build: string): QuestionBank | null {
   return bank;
 }
 
-export function getQuestionBank(
+/** A test's name, time and questions, without their text */
+export function getBankInfo(
   runType: RunType,
-  moduleNumber: number = 1,
+  moduleNumber?: string | number | null,
   build?: string | null,
-): QuestionBank {
+): BankInfo {
   if (runType === "intro") return INTRO_BANK;
   const practice = build?.startsWith("pt-") ? practiceTestBank(runType, build) : null;
   if (practice) return practice;
@@ -109,6 +109,30 @@ export function getQuestionBank(
   if (built) return built;
   const resolved = resolveModuleNumber(moduleNumber);
   return runType === "rw" ? RW_MODULES[resolved] : MATH_MODULES[resolved];
+}
+
+const fullBanks = new WeakMap<BankInfo, QuestionBank>();
+
+/** The same test with the text of its questions, which must be loaded by now */
+export function withText(info: BankInfo): QuestionBank {
+  let bank = fullBanks.get(info);
+  if (!bank) {
+    bank = { ...info, questions: textOf(info.questions) };
+    fullBanks.set(info, bank);
+  }
+  return bank;
+}
+
+export function getQuestionBank(runType: RunType, moduleNumber: number = 1, build?: string | null): QuestionBank {
+  return withText(getBankInfo(runType, moduleNumber, build));
+}
+
+/** The test a saved run was taken on */
+export function savedRunBank(record: CompletedRunRecord): BankInfo {
+  return (
+    (record.build?.startsWith("pt-") ? savedTestBank(record) : null) ??
+    getBankInfo(record.runType, record.moduleNumber, record.build)
+  );
 }
 
 export function moduleRunUrl(
@@ -124,21 +148,7 @@ export function moduleRunUrl(
   return resolved === 1 ? base : `${base}&module=${resolved}`;
 }
 
-export function getAllSectionQuestions(section: SectionType): Question[] {
+export function getAllSectionQuestions(section: SectionType): QuestionInfo[] {
   const modules = section === "rw" ? RW_MODULES : MATH_MODULES;
   return MODULE_NUMBERS.flatMap((n) => modules[n].questions);
-}
-
-/** Looks a question up by id across every bank and the topic pool */
-export function findQuestion(id: string): Question | undefined {
-  const allBanks: QuestionBank[] = [
-    ...MODULE_NUMBERS.map((n) => RW_MODULES[n]),
-    ...MODULE_NUMBERS.map((n) => MATH_MODULES[n]),
-    INTRO_BANK,
-  ];
-  for (const bank of [...allBanks, ...POOL_TOPICS]) {
-    const question = bank.questions.find((q) => q.id === id);
-    if (question) return question;
-  }
-  return undefined;
 }

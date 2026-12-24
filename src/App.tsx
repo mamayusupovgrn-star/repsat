@@ -25,6 +25,7 @@ import { backfillMistakes } from "./progress/mistakes";
 import { toIsoDay } from "./progress/dates";
 import { setPath, start } from "./sync/runtime";
 import { useSync } from "./sync/useSync";
+import { loadPageQuestions } from "./page-questions";
 
 /** Seeds the activity log and mistakes queue from older saved runs; a no-op once they exist */
 function backfillFromHistory() {
@@ -34,12 +35,41 @@ function backfillFromHistory() {
   return true;
 }
 
+let backfilled = false;
+
+/** Runs before each page opens: the text of the questions it shows, if it isn't here yet */
+export function loader({ request }: { request: Request }): Promise<unknown> | null {
+  // First, so the mistakes of older runs are in the queue when their text is picked
+  if (!backfilled) backfilled = backfillFromHistory();
+  return loadPageQuestions(new URL(request.url)) ?? null;
+}
+
+/** A sync that changed this browser's progress redraws the page, once the text of any new questions is here */
+function useDrawnVersion(version: number, { pathname, search }: { pathname: string; search: string }): number {
+  const [drawn, setDrawn] = useState(version);
+  useLayoutEffect(() => {
+    if (drawn === version) return;
+    const wait = loadPageQuestions({ pathname, search });
+    if (!wait) return setDrawn(version);
+    let left = false;
+    wait.then(
+      () => !left && setDrawn(version),
+      () => {}, // Offline: the page stays as it is, and the next one reads the new values
+    );
+    return () => {
+      left = true;
+    };
+  }, [drawn, version, pathname, search]);
+  return drawn;
+}
+
 export default function App() {
   // Before the first render, so every page (and a run finished on first visit) sees the seeded data
   useState(backfillFromHistory);
 
-  const { pathname } = useLocation();
-  const { progressVersion } = useSync();
+  const location = useLocation();
+  const { pathname } = location;
+  const drawnVersion = useDrawnVersion(useSync().progressVersion, location);
   // Sync must know about an exam screen before anything on it can be overwritten
   useLayoutEffect(() => setPath(pathname), [pathname]);
   useEffect(() => {
@@ -47,8 +77,8 @@ export default function App() {
   }, []);
 
   return (
-    // A sync that changed this browser's progress remounts the page, so it reads the new values
-    <Routes key={progressVersion}>
+    // A new version remounts the page, so it reads the new values
+    <Routes key={drawnVersion}>
       <Route path="/" element={<HomePage />} />
       <Route element={<AppShell />}>
         <Route path="/app" element={<TodayPage />} />

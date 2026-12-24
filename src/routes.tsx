@@ -1,5 +1,6 @@
 import { Outlet, ScrollRestoration, type RouteObject } from "react-router";
 import { PageWait } from "./components/app/LoadingMark";
+import { LoadFailed } from "./components/app/LoadFailed";
 import { HomePage } from "./pages/HomePage";
 import { scrollKey } from "./scroll-key";
 
@@ -18,9 +19,16 @@ export const routes: RouteObject[] = [
     // Nothing: while #root is empty, index.html shows the Repset name
     HydrateFallback: () => null,
     children: [
-      // The homepage ships on its own; the app, with every question, loads only once someone opens it
+      // The homepage ships on its own; the app loads only once someone opens it, and questions only with the page that shows them
       { path: "/", element: <HomePage /> },
-      { path: "*", lazy: async () => ({ Component: (await import("./App")).default }) },
+      {
+        path: "*",
+        lazy: async () => {
+          const app = await import("./App");
+          return { Component: app.default, loader: app.loader };
+        },
+        errorElement: <LoadFailed />,
+      },
     ],
   },
 ];

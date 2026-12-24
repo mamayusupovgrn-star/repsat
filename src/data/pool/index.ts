@@ -1,4 +1,5 @@
-import type { Question, SectionType } from "../schemas/question-schema";
+import { topics } from "../question-index";
+import type { QuestionInfo, SectionType } from "../schemas/question-schema";
 
 export interface PoolTopic {
   /** The file name, used in the URL: /practice/topic/<slug> */
@@ -7,15 +8,11 @@ export interface PoolTopic {
   section: SectionType;
   domain: string;
   /** Ordered easy to hard, as in the file */
-  questions: Question[];
+  questions: QuestionInfo[];
 }
 
-// Every topic file in rw/ and math/ is picked up, so new ones need no code change
-const files = import.meta.glob<Omit<PoolTopic, "slug">>("./*/*.json", { eager: true, import: "default" });
-
-export const POOL_TOPICS: PoolTopic[] = Object.entries(files)
-  .sort(([a], [b]) => a.localeCompare(b))
-  .map(([path, topic]) => ({ ...topic, slug: path.slice(path.lastIndexOf("/") + 1, -".json".length) }));
+// Every topic file in rw/ and math/ is picked up (vite-questions.ts), so new ones need no code change
+export const POOL_TOPICS: PoolTopic[] = topics;
 
 export function findPoolTopic(slug: string): PoolTopic | undefined {
   return POOL_TOPICS.find((topic) => topic.slug === slug);

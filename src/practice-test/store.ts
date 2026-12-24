@@ -1,5 +1,5 @@
-import type { QuestionBank, SectionType } from "../data/schemas/question-schema";
-import { MISTAKES_STORAGE_KEY, PRACTICE_TESTS_STORAGE_KEY, type TimingMode } from "../storage/storage-schema";
+import type { BankInfo, SectionType } from "../data/schemas/question-schema";
+import { MISTAKES_STORAGE_KEY, PRACTICE_TESTS_STORAGE_KEY, type CompletedRunRecord, type TimingMode } from "../storage/storage-schema";
 import { loadRunHistory } from "../storage/storage-service";
 import {
   MODULE_SPEC,
@@ -172,26 +172,40 @@ export function discardPracticeTest(): void {
   saveTests(loadPracticeTests().filter((t) => t.completedAtEpochMs !== undefined));
 }
 
-const bankCache = new Map<string, QuestionBank>();
+const bankCache = new Map<string, BankInfo>();
+
+function moduleBank(testId: string, section: SectionType, stage: ModuleStage, questionIds: string[]): BankInfo {
+  const key = `${testId}:${section}-${stage}`;
+  let bank = bankCache.get(key);
+  if (!bank) {
+    bank = {
+      bankId: section,
+      version: "practice-test-1",
+      title: `Practice test · ${SECTION_NAMES[section]} · Module ${stage}`,
+      defaultDurationSeconds: MODULE_SPEC[section].seconds,
+      questions: questionIds.map((id) => poolQuestion(id)).filter((q) => q !== undefined),
+    };
+    bankCache.set(key, bank);
+  }
+  return bank;
+}
 
 /** The current test's module as a question bank for the run page, or null if the test has no such module */
-export function practiceTestBank(section: SectionType, build: string): QuestionBank | null {
+export function practiceTestBank(section: SectionType, build: string): BankInfo | null {
   const stage = build === "pt-1" ? 1 : build === "pt-2" ? 2 : null;
   const test = currentPracticeTest();
   const module = stage && test?.modules[`${section}-${stage}`];
-  if (!stage || !test || !module) return null;
-  const key = `${test.id}:${section}-${stage}`;
-  const cached = bankCache.get(key);
-  if (cached) return cached;
-  const bank: QuestionBank = {
-    bankId: section,
-    version: "practice-test-1",
-    title: `Practice test · ${SECTION_NAMES[section]} · Module ${stage}`,
-    defaultDurationSeconds: MODULE_SPEC[section].seconds,
-    questions: module.questionIds.map((id) => poolQuestion(id)).filter((q) => q !== undefined),
-  };
-  bankCache.set(key, bank);
-  return bank;
+  return stage && test && module ? moduleBank(test.id, section, stage, module.questionIds) : null;
+}
+
+/** The module of a practice test that a saved run was, also once that test has ended */
+export function savedTestBank(record: CompletedRunRecord): BankInfo | null {
+  if (record.runType === "intro") return null;
+  // The test keeps the order of its questions. Once it is gone (only the newest are kept), the run still has the questions
+  const module = loadPracticeTests()
+    .flatMap((test) => Object.values(test.modules))
+    .find((m) => m.runId === record.runId);
+  return moduleBank(record.runId, record.runType, record.build === "pt-2" ? 2 : 1, module?.questionIds ?? Object.keys(record.submittedAnswers));
 }
 
 export interface PracticeTestResult {

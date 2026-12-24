@@ -1,5 +1,5 @@
 import { POOL_TOPICS } from "../data/pool";
-import type { DifficultyLevel, Question, SectionType } from "../data/schemas/question-schema";
+import type { DifficultyLevel, QuestionInfo, SectionType } from "../data/schemas/question-schema";
 import { gradeSingleQuestion } from "../engine/scoring-engine";
 import { estimateSectionScore } from "../progress/sat-estimate";
 
@@ -44,7 +44,7 @@ export const ROUTE_THRESHOLD = 0.6;
 
 const POOL_BY_ID = new Map(POOL_TOPICS.flatMap((topic) => topic.questions.map((q) => [q.id, q] as const)));
 
-export function poolQuestion(id: string): Question | undefined {
+export function poolQuestion(id: string): QuestionInfo | undefined {
   return POOL_BY_ID.get(id);
 }
 
@@ -86,7 +86,7 @@ export function pickModule(
   const slots = mix.flatMap(([domain, n]) => Array<string>(n).fill(domain));
 
   const taken = new Set<string>();
-  const picked: Question[] = [];
+  const picked: QuestionInfo[] = [];
   slots.forEach((domain, i) => {
     const candidates = POOL_TOPICS.filter((t) => t.section === section && t.domain === domain)
       .flatMap((t) => t.questions)
@@ -107,7 +107,7 @@ export function pickModule(
 
   // RW runs domain by domain and easy to hard within each; Math runs easy to hard
   const domainOrder = mix.map(([domain]) => domain);
-  const rank = (q: Question) =>
+  const rank = (q: QuestionInfo) =>
     (section === "rw" ? domainOrder.indexOf(q.domain) * 10 : 0) + LEVELS.indexOf(q.difficulty);
   return picked.sort((a, b) => rank(a) - rank(b)).map((q) => q.id);
 }

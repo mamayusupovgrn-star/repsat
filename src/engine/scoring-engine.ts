@@ -1,6 +1,6 @@
 import type {
-  Question,
   QuestionBank,
+  QuestionInfo,
   QuestionType,
   RunType,
   SectionType,
@@ -46,7 +46,7 @@ export interface RunSubmissionResult {
  * to exact BigInt rational / accepted decimal matching via gradeGridInAnswer.
  */
 export function gradeSingleQuestion(
-  question: Question,
+  question: QuestionInfo,
   submittedAnswer: string | null,
 ): { outcome: QuestionOutcome; correctAnswerDisplay: string } {
   const correctAnswerDisplay =

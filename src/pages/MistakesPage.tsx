@@ -40,7 +40,10 @@ export function MistakesPage() {
       .sort((a, b) => a.entry.dueOn.localeCompare(b.entry.dueOn));
     const byDomain = new Map<string, Row[]>();
     for (const row of rows) byDomain.set(row.question.domain, [...(byDomain.get(row.question.domain) ?? []), row]);
-    return { today, rows, byDomain: [...byDomain], learned: learnedMistakes() };
+    return { today, rows, byDomain: [...byDomain], learned: learnedMistakes().flatMap(({ question, learnedOn }) => {
+      const full = findQuestion(question.id);
+      return full ? [{ question: full, learnedOn }] : [];
+    }) };
   });
   // Removed rows stay on screen with an Undo until the page is left
   const [removed, setRemoved] = useState<Record<string, MistakeEntry>>({});

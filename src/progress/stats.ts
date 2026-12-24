@@ -1,4 +1,4 @@
-import { findQuestion } from "../data/questions";
+import { findQuestionInfo } from "../data/questions";
 import type { DifficultyLevel, SectionType } from "../data/schemas/question-schema";
 import { gradeSingleQuestion } from "../engine/scoring-engine";
 import type { CompletedRunRecord } from "../storage/storage-schema";
@@ -34,7 +34,7 @@ export interface GradedAnswer {
 export function gradeRun(run: Pick<CompletedRunRecord, "submittedAnswers">): GradedAnswer[] {
   const graded: GradedAnswer[] = [];
   for (const [questionId, answer] of Object.entries(run.submittedAnswers)) {
-    const question = findQuestion(questionId);
+    const question = findQuestionInfo(questionId);
     if (!question) continue;
     graded.push({
       questionId,

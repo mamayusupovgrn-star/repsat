@@ -2,7 +2,7 @@ import { useId, useRef, useState, type ReactNode } from "react";
 import { Link } from "react-router";
 import {
   buildTestCount,
-  getQuestionBank,
+  getBankInfo,
   moduleRunUrl,
   TEST_SIZES,
   type TestLength,
@@ -137,7 +137,7 @@ export function TestBuilder({ runs, onStart }: TestBuilderProps) {
   const number = picked !== null && picked <= count ? picked : firstOpen;
 
   const build = `${level}-${length}-${number}`;
-  const bank = getQuestionBank(section, 1, build);
+  const bank = getBankInfo(section, 1, build);
   const href = moduleRunUrl(section, timing, 1, build);
   const domains = new Set(bank.questions.map((q) => q.domain)).size;
 

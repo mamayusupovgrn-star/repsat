@@ -1,11 +1,11 @@
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { PracticePlayer } from "../src/components/practice/PracticePlayer";
-import { POOL_TOPICS } from "../src/data/pool";
+import { FULL_TOPICS } from "./full-topics";
 
 // Tests run as a build with no Desmos key (vite.config.ts), so the calculator that opens is the built-in one
-const math = POOL_TOPICS.find((topic) => topic.section === "math")!.questions[0];
-const reading = POOL_TOPICS.find((topic) => topic.section === "rw")!.questions[0];
+const math = FULL_TOPICS.find((topic) => topic.section === "math")!.questions[0];
+const reading = FULL_TOPICS.find((topic) => topic.section === "rw")!.questions[0];
 
 function practise(questions: (typeof math)[]) {
   return render(

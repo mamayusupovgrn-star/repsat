@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { Feedback, PlayerFrame, PracticePlayer } from "../components/practice/PracticePlayer";
-import { findQuestion } from "../data/questions";
+import { findQuestion, textOf } from "../data/question-store";
 import { recordActivity } from "../progress/activity";
 import { loadDailyAttempts, pickDailyQuestion, saveDailyAttempt } from "../progress/daily";
 import { toIsoDay } from "../progress/dates";
@@ -14,7 +14,7 @@ export function DailyPage() {
   // Read once: answering today's question must not swap the screen mid-flow
   const [day] = useState(() => {
     const today = toIsoDay(new Date());
-    return { today, question: pickDailyQuestion(today), attempt: loadDailyAttempts()[today] };
+    return { today, question: textOf([pickDailyQuestion(today)])[0], attempt: loadDailyAttempts()[today] };
   });
   const exit = () => navigate("/app");
 

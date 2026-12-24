@@ -3,12 +3,12 @@ import { useNavigate } from "react-router";
 import { AlertTriangle, X } from "lucide-react";
 import { ResumeRunBanner } from "../home/ResumeRunBanner";
 import { ConfirmDialog } from "../exam/ConfirmDialog";
-import { getQuestionBank, moduleRunUrl } from "../../data/questions";
+import { getBankInfo, moduleRunUrl } from "../../data/questions";
 import type { ActiveRunState, CompletedRunRecord } from "../../storage/storage-schema";
 import { clearActiveRun, loadActiveRun, loadRunHistory, historyWasReset, acknowledgeHistoryReset } from "../../storage/storage-service";
 
 function getActiveModuleName(run: ActiveRunState): string {
-  return getQuestionBank(run.runType, run.moduleNumber, run.build).title;
+  return getBankInfo(run.runType, run.moduleNumber, run.build).title;
 }
 
 export interface RunStarter {

@@ -2,7 +2,7 @@ import { Link, Outlet, useLocation } from "react-router";
 import { PageTransition } from "./PageTransition";
 import { TopBar } from "./TopBar";
 import { PublicFooter } from "../layout/PublicFooter";
-import { findQuestion } from "../../data/questions";
+import { findQuestionInfo } from "../../data/questions";
 import { dueMistakeIds, loadMistakes } from "../../progress/mistakes";
 import { toIsoDay } from "../../progress/dates";
 import { useSync } from "../../sync/useSync";
@@ -12,7 +12,7 @@ export function AppShell() {
   const { pathname } = useLocation();
   const sync = useSync();
   // Ids that left the bank can never be reviewed, so they never count (same as the Mistakes page)
-  const dueCount = dueMistakeIds(loadMistakes(), toIsoDay(new Date())).filter((id) => findQuestion(id)).length;
+  const dueCount = dueMistakeIds(loadMistakes(), toIsoDay(new Date())).filter((id) => findQuestionInfo(id)).length;
 
   return (
     <div className="app theme-auto">

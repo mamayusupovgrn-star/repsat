@@ -1,6 +1,6 @@
 import { Link, useNavigate, useParams } from "react-router";
 import { ArrowLeft, FileQuestion } from "lucide-react";
-import { getQuestionBank, moduleRunUrl } from "../data/questions";
+import { moduleRunUrl, savedRunBank, withText } from "../data/questions";
 import { scoreCompletedRun } from "../engine/scoring-engine";
 import {
   findEarlierRuns,
@@ -63,7 +63,7 @@ export function SavedRunReviewPage() {
     );
   }
 
-  const bank = getQuestionBank(record.runType, record.moduleNumber, record.build);
+  const bank = withText(savedRunBank(record));
   const flaggedSet = new Set(record.flaggedQuestionIds ?? []);
   const reconstructedAttempts: Record<
     string,

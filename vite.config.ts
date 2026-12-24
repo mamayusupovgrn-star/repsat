@@ -5,6 +5,7 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { SITE_URL } from "./src/config/site";
 import { CATALOG_TOPICS } from "./src/data/catalog";
+import { questionParts } from "./vite-questions";
 
 /** Public pages worth a search result; the app screens and runs depend on what is saved in the browser */
 const INDEXED_PATHS = [
@@ -165,7 +166,7 @@ function prerenderHome(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), searchFiles(SITE_URL), serviceWorker(), prerenderHome()],
+  plugins: [react(), tailwindcss(), questionParts(), searchFiles(SITE_URL), serviceWorker(), prerenderHome()],
   test: {
     environment: "jsdom",
     globals: true,

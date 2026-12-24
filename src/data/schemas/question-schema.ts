@@ -73,6 +73,13 @@ export interface GridInQuestion extends BaseQuestion {
 
 export type Question = McqQuestion | GridInQuestion;
 
+type InfoFields = "id" | "section" | "domain" | "difficulty" | "type";
+
+/** What is known about every question without downloading its text: enough to pick, count and grade it */
+export type QuestionInfo =
+  | Pick<McqQuestion, InfoFields | "correctAnswer">
+  | Pick<GridInQuestion, InfoFields | "acceptedAnswers">;
+
 export interface QuestionBank {
   bankId: RunType;
   version: string;
@@ -80,3 +87,5 @@ export interface QuestionBank {
   defaultDurationSeconds: number | null;
   questions: Question[];
 }
+
+export type BankInfo = Omit<QuestionBank, "questions"> & { questions: QuestionInfo[] };

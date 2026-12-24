@@ -1,12 +1,12 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { PracticePlayer } from "../src/components/practice/PracticePlayer";
-import { POOL_TOPICS } from "../src/data/pool";
+import { FULL_TOPICS } from "./full-topics";
 import type { Question } from "../src/data/schemas/question-schema";
 
-const mathTopic = POOL_TOPICS.find((topic) => topic.section === "math")!;
+const mathTopic = FULL_TOPICS.find((topic) => topic.section === "math")!;
 const math = mathTopic.questions.filter((q) => q.type === "mcq" && !q.assets?.length).slice(0, 3);
-const paired = POOL_TOPICS.find((topic) => topic.slug === "cross-text-connections")!.questions.slice(0, 3);
+const paired = FULL_TOPICS.find((topic) => topic.slug === "cross-text-connections")!.questions.slice(0, 3);
 
 function practise(questions: Question[]) {
   render(<PracticePlayer title="Skill" questions={questions} finishLabel="See results" onExit={() => {}} onResult={() => {}} />);

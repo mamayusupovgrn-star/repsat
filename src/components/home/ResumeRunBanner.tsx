@@ -3,7 +3,7 @@ import {
   computeRemainingSeconds,
   formatSecondsMMSS,
 } from "../../engine/timer-engine";
-import { getQuestionBank } from "../../data/questions";
+import { getBankInfo } from "../../data/questions";
 import type { ActiveRunState } from "../../storage/storage-schema";
 
 export interface ResumeRunBannerProps {
@@ -13,7 +13,7 @@ export interface ResumeRunBannerProps {
 }
 
 function getModuleDisplayTitle(run: ActiveRunState): string {
-  return getQuestionBank(run.runType, run.moduleNumber, run.build).title;
+  return getBankInfo(run.runType, run.moduleNumber, run.build).title;
 }
 
 export function ResumeRunBanner({

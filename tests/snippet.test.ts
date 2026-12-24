@@ -1,10 +1,11 @@
 import { describe, expect, it } from "vitest";
 import { snippet } from "../src/components/practice/snippet";
+import { textOf } from "../src/data/question-store";
 import { getAllSectionQuestions } from "../src/data/questions";
-import { POOL_TOPICS } from "../src/data/pool";
+import { FULL_TOPICS } from "./full-topics";
 import type { Question } from "../src/data/schemas/question-schema";
 
-const ALL = [...getAllSectionQuestions("rw"), ...getAllSectionQuestions("math"), ...POOL_TOPICS.flatMap((topic) => topic.questions)];
+const ALL = [...textOf(getAllSectionQuestions("rw")), ...textOf(getAllSectionQuestions("math")), ...FULL_TOPICS.flatMap((topic) => topic.questions)];
 const short = (prompt: string) => snippet({ prompt } as Question);
 
 describe("the one-line preview of a question", () => {

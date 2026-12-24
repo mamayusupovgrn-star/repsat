@@ -1,7 +1,7 @@
 import { useState } from "react";
 import { Row } from "../app/Row";
-import { getQuestionBank, MODULE_NUMBERS, moduleRunUrl, type ModuleNumber } from "../../data/questions";
-import type { Question } from "../../data/schemas/question-schema";
+import { getBankInfo, MODULE_NUMBERS, moduleRunUrl, type ModuleNumber } from "../../data/questions";
+import type { QuestionInfo } from "../../data/schemas/question-schema";
 import type { CompletedRunRecord, TimingMode } from "../../storage/storage-schema";
 import { runScore } from "../../progress/score-history";
 import { Choice } from "./TestBuilder";
@@ -27,7 +27,7 @@ function scoreLine(runs: CompletedRunRecord[], runType: "rw" | "math", moduleNum
   return scores.length > 1 ? `Last ${scores[0]} · Best ${Math.max(...scores)}` : `Last ${scores[0]}`;
 }
 
-function difficultyLine(questions: Question[]): string {
+function difficultyLine(questions: QuestionInfo[]): string {
   const count = (level: string) => questions.filter((question) => question.difficulty === level).length;
   return `${count("easy")} easy · ${count("medium")} medium · ${count("hard")} hard`;
 }
@@ -79,7 +79,7 @@ export function ModulePicker({ onStartModule, runs }: ModulePickerProps) {
                         <span>
                           {section.questions} questions · {timing === "timed" ? `${section.minutes} min` : "untimed"}
                         </span>
-                        <span className="pr-mix">{difficultyLine(getQuestionBank(section.runType, num).questions)}</span>
+                        <span className="pr-mix">{difficultyLine(getBankInfo(section.runType, num).questions)}</span>
                       </>
                     }
                     side={scoreLine(runs, section.runType, num)}

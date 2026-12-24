@@ -1,5 +1,5 @@
-import { findQuestion } from "../data/questions";
-import type { Question } from "../data/schemas/question-schema";
+import { findQuestionInfo } from "../data/questions";
+import type { QuestionInfo } from "../data/schemas/question-schema";
 import { LEARNED_STORAGE_KEY, MISTAKES_STORAGE_KEY, type CompletedRunRecord } from "../storage/storage-schema";
 import { addDays, ISO_DAY } from "./dates";
 import { gradeRun } from "./stats";
@@ -69,11 +69,11 @@ function saveLearned(learned: Record<string, string>): void {
 }
 
 /** The mistakes answered right three times, newest first. One that was missed again is a mistake, not learned. */
-export function learnedMistakes(): Array<{ question: Question; learnedOn: string }> {
+export function learnedMistakes(): Array<{ question: QuestionInfo; learnedOn: string }> {
   const queue = loadMistakes();
   return Object.entries(loadLearned())
     .flatMap(([id, learnedOn]) => {
-      const question = queue[id] ? undefined : findQuestion(id);
+      const question = queue[id] ? undefined : findQuestionInfo(id);
       return question ? [{ question, learnedOn }] : [];
     })
     .sort((a, b) => b.learnedOn.localeCompare(a.learnedOn));
