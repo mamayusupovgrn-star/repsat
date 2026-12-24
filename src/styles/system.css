@@ -10,28 +10,15 @@
 
   /* ---------- Surfaces ---------- */
   .ui-glass,
-  .ui-paper,
-  .ui-paper-pane {
+  .ui-paper {
     background-color: var(--surface);
   }
 
-  .ui-paper-pane {
-    position: relative;
-  }
-
-  /* Bars above and below the test: glass, with one hairline */
-  .x-bar,
-  .ui-glass-chrome {
-    background-color: var(--surface);
-    color: var(--ink);
-  }
-
+  /* The bar of a floating panel */
   .x-bar {
     border-bottom: 1px solid var(--line);
-  }
-
-  .ui-glass-chrome {
-    border-top: 1px solid var(--line);
+    background-color: var(--surface);
+    color: var(--ink);
   }
 
   .x-title {
@@ -55,8 +42,7 @@
   /* ---------- Buttons ---------- */
   .ui-btn-primary,
   .ui-btn-secondary,
-  .ui-btn-active,
-  .x-chip {
+  .ui-btn-active {
     border-radius: 999px;
     cursor: pointer;
     transition:
@@ -67,49 +53,28 @@
   }
 
   .ui-btn-primary,
-  .ui-btn-active,
-  .x-chip-on {
+  .ui-btn-active {
     background-color: var(--brand);
     color: var(--on-brand);
   }
 
-  .ui-btn-secondary,
-  .x-chip,
-  .x-label {
+  .ui-btn-secondary {
     background-color: var(--surface-2);
     color: var(--ink);
   }
 
-  .x-label,
-  .x-timer-warn {
-    border-radius: 999px;
-  }
-
-  .x-timer-warn {
-    background-color: var(--color-warning-bg);
-    color: var(--color-warning-text);
-  }
-
-  .x-chip-on {
-    background-color: var(--brand);
-    color: var(--on-brand);
-  }
-
   .ui-btn-primary:hover:not(:disabled),
-  .ui-btn-active:hover:not(:disabled),
-  .x-chip-on:hover:not(:disabled) {
+  .ui-btn-active:hover:not(:disabled) {
     opacity: 0.86;
   }
 
-  .ui-btn-secondary:hover:not(:disabled),
-  .x-chip:not(.x-chip-on):hover:not(:disabled) {
+  .ui-btn-secondary:hover:not(:disabled) {
     background-color: var(--surface-3);
   }
 
   .ui-btn-primary:active:not(:disabled),
   .ui-btn-secondary:active:not(:disabled),
-  .ui-btn-active:active:not(:disabled),
-  .x-chip:active:not(:disabled) {
+  .ui-btn-active:active:not(:disabled) {
     transform: scale(0.965);
   }
 

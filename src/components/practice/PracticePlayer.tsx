@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowLeft, Bookmark, X } from "lucide-react";
+import { ArrowLeft, X } from "lucide-react";
 import type { Question, QuestionAsset } from "../../data/schemas/question-schema";
 import { addOrReplaceHighlight, deleteHighlight, updateHighlight, type HighlightRecord } from "../../engine/highlight-engine";
 import { gradeSingleQuestion } from "../../engine/scoring-engine";
@@ -8,7 +8,8 @@ import { GridInInput } from "../exam/GridInInput";
 import { MathText } from "../exam/MathText";
 import { McqOptions } from "../exam/McqOptions";
 import { PassagePane } from "../exam/PassagePane";
-import { useDivider } from "../exam/useDivider";
+import { QuestionStrip } from "../exam/QuestionStrip";
+import { SplitPane } from "../exam/SplitPane";
 import { Learned } from "./Learned";
 import { ReportQuestion } from "./ReportQuestion";
 import { TestFrame } from "./TestFrame";
@@ -140,7 +141,6 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
   const [highlighting, setHighlighting] = useState(true);
   const [zoomed, setZoomed] = useState<{ asset: QuestionAsset; from: HTMLElement | null } | null>(null);
   const pillRef = useRef<HTMLButtonElement>(null);
-  const { containerRef, leftPercent, dividerProps } = useDivider();
 
   const question = questions[index];
   const answer = answers[index];
@@ -310,97 +310,77 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
       <p className="sr-only" role="status">
         {result ? `${resultSentence(question, answer, result.correct)}${result.learned ? " Learned." : ""}` : ""}
       </p>
-      <div ref={containerRef} className="a-test-body" data-split={hasLeft} style={{ ["--left" as string]: `${leftPercent}%` }}>
-        {hasLeft && (
+      <SplitPane
+        id={question.id}
+        leftLabel={isMath ? "Figure" : "Passage"}
+        left={
+          hasLeft && (
+            <PassagePane
+              questionId={question.id}
+              passage={question.passage}
+              assets={question.assets}
+              enableHighlights={!isMath && highlighting}
+              highlights={highlights[index]}
+              onAddHighlight={(incoming) => mark(addOrReplaceHighlight(highlights[index], incoming))}
+              onUpdateHighlight={(id, patch) => mark(updateHighlight(highlights[index], id, patch))}
+              onDeleteHighlight={(id) => mark(deleteHighlight(highlights[index], id))}
+              onZoomAsset={(asset, from) => setZoomed({ asset, from: from ?? null })}
+            />
+          )
+        }
+        right={
           <>
-            <section key={`left-${question.id}`} className="a-test-pane" aria-label={isMath ? "Figure" : "Passage"} tabIndex={0}>
-              <PassagePane
+            <QuestionStrip
+              number={index + 1}
+              heading="h1"
+              marked={bookmarked[index]}
+              onToggleMark={() => setBookmarked(update(bookmarked, index, !bookmarked[index]))}
+              crossOut={question.type === "mcq" && !result ? { on: crossOutMode, onToggle: () => setCrossOutMode(!crossOutMode) } : undefined}
+            />
+
+            <div className="a-test-prompt font-reading">
+              <MathText text={question.prompt} />
+            </div>
+
+            {question.type === "mcq" ? (
+              <McqOptions
                 questionId={question.id}
-                passage={question.passage}
-                assets={question.assets}
-                enableHighlights={!isMath && highlighting}
-                highlights={highlights[index]}
-                onAddHighlight={(incoming) => mark(addOrReplaceHighlight(highlights[index], incoming))}
-                onUpdateHighlight={(id, patch) => mark(updateHighlight(highlights[index], id, patch))}
-                onDeleteHighlight={(id) => mark(deleteHighlight(highlights[index], id))}
-                onZoomAsset={(asset, from) => setZoomed({ asset, from: from ?? null })}
+                choices={question.choices}
+                selectedChoiceId={answer}
+                disabled={Boolean(result)}
+                crossOutMode={crossOutMode}
+                crossedOutChoices={crossedOut[index]}
+                onSelect={(choice) => setAnswers(update(answers, index, choice))}
+                onToggleCrossOut={(choice) => {
+                  const current = crossedOut[index];
+                  const nextList = current.includes(choice) ? current.filter((c) => c !== choice) : [...current, choice];
+                  setCrossedOut(update(crossedOut, index, nextList));
+                }}
+                reveal={result ? { correctId: question.correctAnswer } : undefined}
               />
-            </section>
-            <div {...dividerProps} className="a-test-divider">
-              <span aria-hidden="true" />
-            </div>
-          </>
-        )}
-        <section key={question.id} className="a-test-pane a-test-question" aria-labelledby="question-title" tabIndex={-1}>
-          <div className="a-test-strip">
-            <h1 id="question-title" className="a-num" aria-label={`Question ${index + 1}`}>
-              {index + 1}
-            </h1>
-            <button
-              type="button"
-              className="a-test-mark"
-              aria-pressed={bookmarked[index]}
-              onClick={() => setBookmarked(update(bookmarked, index, !bookmarked[index]))}
-            >
-              <Bookmark size={17} strokeWidth={2} aria-hidden="true" />
-              Mark for Review
-            </button>
-            {question.type === "mcq" && !result && (
-              <button
-                type="button"
-                className="a-test-abc"
-                aria-label="Cross out choices"
-                title="Cross out choices"
-                aria-pressed={crossOutMode}
-                onClick={() => setCrossOutMode(!crossOutMode)}
-              >
-                <s aria-hidden="true">ABC</s>
-              </button>
+            ) : (
+              <GridInInput
+                questionId={question.id}
+                value={answer}
+                disabled={Boolean(result)}
+                onChange={(value) => setAnswers(update(answers, index, value))}
+              />
             )}
-          </div>
 
-          <div className="a-test-prompt font-reading">
-            <MathText text={question.prompt} />
-          </div>
-
-          {question.type === "mcq" ? (
-            <McqOptions
-              questionId={question.id}
-              choices={question.choices}
-              selectedChoiceId={answer}
-              disabled={Boolean(result)}
-              crossOutMode={crossOutMode}
-              crossedOutChoices={crossedOut[index]}
-              onSelect={(choice) => setAnswers(update(answers, index, choice))}
-              onToggleCrossOut={(choice) => {
-                const current = crossedOut[index];
-                const nextList = current.includes(choice) ? current.filter((c) => c !== choice) : [...current, choice];
-                setCrossedOut(update(crossedOut, index, nextList));
-              }}
-              reveal={result ? { correctId: question.correctAnswer } : undefined}
-            />
-          ) : (
-            <GridInInput
-              questionId={question.id}
-              value={answer}
-              disabled={Boolean(result)}
-              onChange={(value) => setAnswers(update(answers, index, value))}
-            />
-          )}
-
-          {result && (
-            <div ref={resultRef} className="a-open">
-              <Feedback
-                question={question}
-                answer={answer}
-                correct={result.correct}
-                note={result.note}
-                learned={result.learned && <Learned count={1} total={result.learned} fresh={justLearned === index} />}
-              />
-            </div>
-          )}
-        </section>
-      </div>
+            {result && (
+              <div ref={resultRef} className="a-open">
+                <Feedback
+                  question={question}
+                  answer={answer}
+                  correct={result.correct}
+                  note={result.note}
+                  learned={result.learned && <Learned count={1} total={result.learned} fresh={justLearned === index} />}
+                />
+              </div>
+            )}
+          </>
+        }
+      />
       <GraphingCalculator
         isOpen={calculatorOpen && isMath}
         state={calculatorState}

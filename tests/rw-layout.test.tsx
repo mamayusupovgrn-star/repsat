@@ -48,10 +48,10 @@ describe("Stage 4 Question Rendering & SplitPane Layout", () => {
   it("resizes SplitPane via keyboard ArrowRight/ArrowLeft/Home/End and clamps between 30 and 70", () => {
     render(
       <SplitPane
+        id="q1"
         left={<div>Left Content</div>}
         right={<div>Right Content</div>}
         leftLabel="Passage"
-        rightLabel="Question"
       />,
     );
 
@@ -121,7 +121,7 @@ describe("Stage 4 Question Rendering & SplitPane Layout", () => {
         name: "Resize passage and question panes",
       }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Passage" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Passage" })).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Calculator" })).toBeNull();
 
     // Q2: R&W split-pane without Math toolbar buttons
@@ -164,7 +164,7 @@ describe("Stage 4 Question Rendering & SplitPane Layout", () => {
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
     expect(
-      screen.getByRole("button", { name: "Figure / Table" }),
+      screen.getByRole("region", { name: "Figure" }),
     ).toBeInTheDocument();
     expect(screen.getByRole("table")).toBeInTheDocument();
 

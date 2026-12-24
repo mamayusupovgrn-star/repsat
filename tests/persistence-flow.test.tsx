@@ -55,7 +55,7 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
       "true",
     );
     expect(
-      screen.getByRole("button", { name: "Marked for Review" }),
+      screen.getByRole("button", { name: "Mark for Review" }),
     ).toHaveAttribute("aria-pressed", "true");
   });
 

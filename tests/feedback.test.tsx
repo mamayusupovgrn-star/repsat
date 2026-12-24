@@ -2,7 +2,7 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import App from "../src/App";
-import { ExamFooter } from "../src/components/exam/ExamFooter";
+import { ReportQuestion } from "../src/components/practice/ReportQuestion";
 
 function renderRoute(path: string) {
   return render(
@@ -99,24 +99,8 @@ describe("links to the feedback form", () => {
   });
 
   it("from a test open in a new tab, so the test is not left, and name the question", () => {
-    const nothing = () => {};
-    render(
-      <ExamFooter
-        currentIndex={0}
-        totalQuestions={2}
-        isLocked={false}
-        navigatorOpen={false}
-        navigatorItems={[]}
-        onToggleNavigator={nothing}
-        onCloseNavigator={nothing}
-        onSelectQuestion={nothing}
-        onGoToCheckYourWork={nothing}
-        onBack={nothing}
-        onNext={nothing}
-        questionId="RW-0001"
-      />,
-    );
-    const link = screen.getByRole("link", { name: "Report an issue" });
+    render(<ReportQuestion questionId="RW-0001" />);
+    const link = screen.getByRole("link", { name: "Report a problem with this question" });
     expect(link).toHaveAttribute("href", "/feedback?question=RW-0001");
     expect(link).toHaveAttribute("target", "_blank");
   });

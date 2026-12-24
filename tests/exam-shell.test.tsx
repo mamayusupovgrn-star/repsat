@@ -31,18 +31,18 @@ describe("Stage 3 Exam Shell", () => {
     expect(
       screen.getByRole("heading", { level: 1, name: "Intro Tour" }),
     ).toBeInTheDocument();
-    expect(screen.getByText("Question 1 of 4 · Untimed")).toBeInTheDocument();
+    expect(screen.getByText("Untimed")).toBeInTheDocument();
     expect(screen.getByText("Information and Ideas")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Hide timer" })).toBeNull();
 
     // Q1 & Q2 are R&W (no Math toolbar buttons), Q3 & Q4 are Math
     expect(screen.queryByRole("button", { name: "Calculator" })).toBeNull();
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
-    expect(screen.getByText("Question 2 of 4 · Untimed")).toBeInTheDocument();
+    expect(screen.getByText("Untimed")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Calculator" })).toBeNull();
 
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
-    expect(screen.getByText("Question 3 of 4 · Untimed")).toBeInTheDocument();
+    expect(screen.getByText("Untimed")).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: "Calculator" }),
     ).toBeInTheDocument();
@@ -133,15 +133,15 @@ describe("Stage 3 Exam Shell", () => {
     );
   });
 
-  it("renders Math untimed mode with Untimed Practice label and Math toolbar buttons", () => {
+  it("renders Math untimed mode with an Untimed label and Math toolbar buttons", () => {
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     renderRoute("/run/math?mode=untimed");
 
     expect(
       screen.getByRole("heading", { level: 1, name: "Math Module" }),
     ).toBeInTheDocument();
-    expect(screen.getByText("Untimed Practice")).toBeInTheDocument();
-    expect(screen.getByText("Question 1 of 22")).toBeInTheDocument();
+    expect(screen.getByText("Untimed")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Question 1 of 22" })).toBeInTheDocument();
 
     const calcButton = screen.getByRole("button", { name: "Calculator" });
     const refButton = screen.getByRole("button", { name: "Reference Sheet" });

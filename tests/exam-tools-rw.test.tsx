@@ -82,7 +82,7 @@ describe("Stage 5 Exam Tools (Highlights, Cross-Out, Flag, Navigator, Intro Hint
     const flagBtn = screen.getByRole("button", { name: "Mark for Review" });
     fireEvent.click(flagBtn);
     expect(
-      screen.getByRole("button", { name: "Marked for Review" }),
+      screen.getByRole("button", { name: "Mark for Review" }),
     ).toHaveAttribute("aria-pressed", "true");
 
     // Open QuestionNavigator
@@ -150,7 +150,7 @@ describe("Stage 5 Exam Tools (Highlights, Cross-Out, Flag, Navigator, Intro Hint
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
     expect(
       screen.getByText(
-        "Select text in the passage to highlight it, or turn on Cross-Out Mode to eliminate answer choices.",
+        "Select text in the passage to highlight it, or press the crossed-out ABC to cross out answer choices.",
       ),
     ).toBeInTheDocument();
 

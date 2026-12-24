@@ -320,6 +320,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
   const [highlights, setHighlights] = useState<Record<string, HighlightRecord[]>>(
     boot.highlights,
   );
+  const [highlighting, setHighlighting] = useState(true);
   const [crossOutMode, setCrossOutMode] = useState(false);
   const [dismissedHints, setDismissedHints] = useState<string[]>(
     boot.dismissedHints,
@@ -1012,13 +1013,12 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
   );
 
   return (
-    <div className="flex min-h-svh flex-col ui-canvas">
+    <div className={view === "question" ? "a-test ui-canvas" : "flex min-h-svh flex-col ui-canvas"}>
       <p ref={announcementRef} role="status" data-testid="screen-announcement" className="sr-only" />
       <ExamHeader
         runType={runType}
         moduleTitle={bank.title}
         timingMode={timingMode}
-        currentQuestionNumber={currentQuestionNumber}
         totalQuestions={totalQuestions}
         durationSeconds={bank.defaultDurationSeconds}
         remainingSeconds={remainingSeconds}
@@ -1031,6 +1031,8 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
         onDismissFiveMinAlert={handleDismissFiveMinAlert}
         isExpired={isLocked}
         isLocked={isLocked}
+        highlighting={view === "question" && currentQuestion.section === "rw" ? highlighting : undefined}
+        onToggleHighlighting={() => setHighlighting(!highlighting)}
         showMathTools={showMathTools}
         calculatorOpen={calculatorOpen && showMathTools && !isLocked}
         referenceSheetOpen={referenceSheetOpen && showMathTools && !isLocked}
@@ -1104,38 +1106,29 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
             onRequestSubmit={handleRequestSubmit}
           />
         </main>
-      ) : isSplitLayout ? (
-        <main {...mainProps} className="flex w-full flex-1 flex-col bg-transparent">
+      ) : (
+        <main {...mainProps} className="a-test-main">
           <SplitPane
-            leftLabel={
-              currentQuestion.section === "rw" ? "Passage" : "Figure / Table"
-            }
-            rightLabel="Question"
+            id={currentQuestionId}
+            leftLabel={currentQuestion.section === "rw" ? "Passage" : "Figure"}
             left={
-              <PassagePane
-                questionId={currentQuestionId}
-                passage={currentQuestion.passage}
-                assets={currentQuestion.assets}
-                enableHighlights={currentQuestion.section === "rw"}
-                highlights={currentHighlights}
-                disabled={isLocked}
-                onAddHighlight={handleAddHighlight}
-                onUpdateHighlight={handleUpdateHighlight}
-                onDeleteHighlight={handleDeleteHighlight}
-                onZoomAsset={handleZoomAsset}
-              />
+              isSplitLayout && (
+                <PassagePane
+                  questionId={currentQuestionId}
+                  passage={currentQuestion.passage}
+                  assets={currentQuestion.assets}
+                  enableHighlights={currentQuestion.section === "rw" && highlighting}
+                  highlights={currentHighlights}
+                  disabled={isLocked}
+                  onAddHighlight={handleAddHighlight}
+                  onUpdateHighlight={handleUpdateHighlight}
+                  onDeleteHighlight={handleDeleteHighlight}
+                  onZoomAsset={handleZoomAsset}
+                />
+              )
             }
             right={questionPaneElement}
           />
-        </main>
-      ) : (
-        <main {...mainProps} className="mx-auto flex w-full max-w-[1040px] flex-1 flex-col justify-center gap-5 px-4 py-6 md:px-6 md:py-8">
-          <section
-            aria-label="Math question workspace"
-            className="mx-auto w-full max-w-[760px] rounded-2xl ui-paper p-5 md:p-7"
-          >
-            {questionPaneElement}
-          </section>
         </main>
       )}
 
@@ -1152,7 +1145,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
           onGoToCheckYourWork={handleGoToCheckYourWork}
           onBack={handleBack}
           onNext={handleNext}
-          questionId={currentQuestionId}
+          about={currentQuestion.domain}
         />
       )}
 

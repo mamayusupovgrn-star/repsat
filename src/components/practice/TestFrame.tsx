@@ -1,18 +1,9 @@
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
-import { BookOpen, Calculator, ChevronDown, ChevronUp, Highlighter, LogOut, X, type LucideIcon } from "lucide-react";
+import { BookOpen, Calculator, ChevronDown, ChevronUp, Clock, Highlighter, LogOut, X } from "lucide-react";
 import { QuestionNavigator, type QuestionNavigatorItem } from "../exam/QuestionNavigator";
+import { ToolButton } from "../exam/ToolButton";
 
 const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
-
-function Tool({ icon: Icon, label, ...button }: { icon: LucideIcon; label: string; "aria-pressed"?: boolean; "aria-label"?: string; onClick: () => void }) {
-  // The word under the icon is hidden on phones, so the button carries its own name
-  return (
-    <button type="button" className="a-test-tool" aria-label={label} title={label} {...button}>
-      <Icon size={20} strokeWidth={1.9} aria-hidden="true" />
-      <span>{label}</span>
-    </button>
-  );
-}
 
 export interface TestFrameProps {
   title: string;
@@ -102,7 +93,12 @@ export function TestFrame({
         </div>
 
         <div className="a-test-clock">
-          {!clockHidden && (
+          {clockHidden ? (
+            <span>
+              <Clock size={22} strokeWidth={2} aria-hidden="true" />
+              <span className="sr-only">Clock hidden</span>
+            </span>
+          ) : (
             <span className="a-num" role="timer" aria-label="Time on this question">
               {clock(seconds)}
             </span>
@@ -114,15 +110,15 @@ export function TestFrame({
 
         <div className="a-test-tools">
           {highlighting !== undefined && (
-            <Tool icon={Highlighter} label="Highlights" aria-pressed={highlighting} onClick={onToggleHighlighting} />
+            <ToolButton icon={Highlighter} word="Highlights" pressed={highlighting} onClick={onToggleHighlighting} />
           )}
           {section === "math" && (
             <>
-              <Tool icon={Calculator} label="Calculator" aria-pressed={calculatorOpen} onClick={onToggleCalculator} />
-              <Tool icon={BookOpen} label="Reference" aria-pressed={referenceOpen} onClick={onToggleReference} />
+              <ToolButton icon={Calculator} word="Calculator" pressed={calculatorOpen} onClick={onToggleCalculator} />
+              <ToolButton icon={BookOpen} word="Reference" pressed={referenceOpen} onClick={onToggleReference} />
             </>
           )}
-          <Tool icon={LogOut} label="Exit" aria-label="Exit practice" onClick={onExit} />
+          <ToolButton icon={LogOut} word="Exit" name="Exit practice" onClick={onExit} />
         </div>
 
         {directions && (

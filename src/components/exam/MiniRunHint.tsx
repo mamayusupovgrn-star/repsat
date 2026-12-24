@@ -16,7 +16,7 @@ const INTRO_HINTS: Record<string, string> = {
   "INTRO-01":
     "You can flag any question with Mark for Review and jump back to it from the bottom menu.",
   "INTRO-02":
-    "Select text in the passage to highlight it, or turn on Cross-Out Mode to eliminate answer choices.",
+    "Select text in the passage to highlight it, or press the crossed-out ABC to cross out answer choices.",
   "INTRO-03":
     `Try opening the ${CALCULATOR_NAME} or Reference Sheet from the top toolbar.`,
   "INTRO-04":
@@ -44,7 +44,7 @@ export function MiniRunHint({
   return (
     <aside
       aria-label="Guided tip"
-      className="mb-4 flex flex-wrap items-start justify-between gap-2 rounded-2xl bg-[var(--accent-soft)] px-[14px] py-[10px] text-[14px] font-normal leading-[1.5] text-[var(--ink)] ui-enter-modal"
+      className="mt-4 flex flex-wrap items-start justify-between gap-2 rounded-2xl bg-[var(--accent-soft)] px-[14px] py-[10px] text-[14px] font-normal leading-[1.5] text-[var(--ink)] ui-enter-modal"
     >
       <div className="flex min-w-0 flex-1 items-start gap-2">
         <Lightbulb

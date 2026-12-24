@@ -235,7 +235,7 @@ describe("where the test page's screens open", () => {
 
     // Each of the three took effect, and none of them is a new screen
     expect(screen.getAllByRole("radio")[1]).toHaveAttribute("aria-checked", "true");
-    expect(screen.getByRole("button", { name: "Marked for Review" })).toHaveAttribute("aria-pressed", "true");
+    expect(screen.getByRole("button", { name: "Mark for Review" })).toHaveAttribute("aria-pressed", "true");
     expect(screen.getByRole("region", { name: "Module directions" })).toBeInTheDocument();
     expect(scrollTo).not.toHaveBeenCalled();
   });
