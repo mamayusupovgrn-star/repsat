@@ -206,7 +206,7 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
       /1\s*\/\s*22\s*·\s*4\.5%/,
     );
 
-    // Click Review -> opens /review/:runId with full ModuleSummaryScreen + QuestionReviewModal
+    // Click Review -> opens /review/:runId with full ModuleSummaryScreen + its answer review
     fireEvent.click(screen.getByRole("link", { name: "Review" }));
     expect(
       screen.getByRole("heading", { level: 1, name: "Saved Test Review" }),
@@ -215,7 +215,7 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
       screen.getByRole("heading", { level: 2, name: "Practice test complete" }),
     ).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "Review Question 1" }));
+    fireEvent.click(screen.getByRole("button", { name: /^Question 1, / }));
     expect(
       screen.getByRole("dialog", { name: "Question 1 of 22" }),
     ).toBeInTheDocument();

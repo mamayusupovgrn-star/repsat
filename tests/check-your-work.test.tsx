@@ -89,7 +89,7 @@ describe("Stage 7 Check Your Work & Submission Flow", () => {
     expect(errorSpy).not.toHaveBeenCalled();
   });
 
-  it("switches the Hide timer button off once the module is submitted", () => {
+  it("takes the clock and the tools away once the module is submitted", () => {
     renderRun("/run/rw?mode=timed", "rw");
 
     const hide = screen.getByRole("button", { name: "Hide timer" });
@@ -106,9 +106,10 @@ describe("Stage 7 Check Your Work & Submission Flow", () => {
       ).getByRole("button", { name: "Submit Module" }),
     );
 
-    // The clock is frozen and the button no longer does anything, so it is switched off like Directions
-    expect(screen.getByRole("button", { name: "Directions" })).toBeDisabled();
-    expect(screen.getByRole("button", { name: "Hide timer" })).toBeDisabled();
+    // The test is over: a stopped clock and tools that do nothing have no place over the results
+    expect(screen.queryByRole("button", { name: "Directions" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Hide timer" })).toBeNull();
+    expect(screen.queryByRole("timer")).toBeNull();
   });
 
   it("shows unanswered-count confirmation on Submit Module, respects Keep Reviewing, and permanently locks upon confirming", () => {
@@ -153,7 +154,7 @@ describe("Stage 7 Check Your Work & Submission Flow", () => {
     expect(
       screen.getByText("Estimated SAT Reading and Writing score"),
     ).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Directions" })).toBeDisabled();
+    expect(screen.queryByRole("button", { name: "Directions" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Back" })).toBeNull();
     expect(screen.getByRole("link", { name: "Back to Home" })).toHaveAttribute(
       "href",

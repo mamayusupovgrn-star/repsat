@@ -186,6 +186,6 @@ describe("Stage 4 Question Rendering & SplitPane Layout", () => {
       screen.getByRole("heading", { level: 2, name: "Practice test complete" }),
     ).toBeInTheDocument();
     expect(screen.queryAllByRole("radio")).toHaveLength(0);
-    expect(screen.getByRole("button", { name: "Calculator" })).toBeDisabled();
+    expect(screen.queryByRole("button", { name: "Calculator" })).toBeNull();
   });
 });

@@ -1,32 +1,24 @@
-import { useMemo, useRef, useState } from "react";
+import { useState } from "react";
 import { Link } from "react-router";
 import {
   ArrowRight,
-  BookOpen,
-  CheckCircle2,
   Clock,
-  Flag,
   Home,
-  MinusCircle,
   RotateCcw,
   Share2,
-  XCircle,
 } from "lucide-react";
 import type { Question } from "../../data/schemas/question-schema";
-import type {
-  GradedQuestionResult,
-  RunSubmissionResult,
-} from "../../engine/scoring-engine";
+import type { RunSubmissionResult } from "../../engine/scoring-engine";
 import type {
   CompletedRunRecord,
   ToolUsageStats,
 } from "../../storage/storage-schema";
 import { estimateModuleScore } from "../../progress/sat-estimate";
-import { MathText } from "../exam/MathText";
 import { LegalDisclaimer } from "../layout/LegalDisclaimer";
 import { PracticeNext } from "./PracticeNext";
 import { ScoreHero } from "./ScoreHero";
-import { QuestionReviewModal } from "./QuestionReviewModal";
+import { AnswerMap } from "./AnswerMap";
+import { AnswerReview, missedIndexes, type ReviewView } from "./AnswerReview";
 import { SyncNudge } from "../sync/SyncNudge";
 
 export type { ToolUsageStats };
@@ -46,8 +38,6 @@ export interface ModuleSummaryScreenProps {
   /** Just finished, so the score makes its entrance; an old result is simply there */
   fresh?: boolean;
 }
-
-type ReviewFilter = "all" | "incorrect" | "unanswered" | "flagged";
 
 export function formatDurationReadable(totalSeconds: number): string {
   const clamped = Number.isFinite(totalSeconds)
@@ -92,31 +82,6 @@ export function describeChangeSinceLastRun(
   return parts.join(" · ");
 }
 
-function OutcomeBadge({ outcome }: { outcome: GradedQuestionResult["outcome"] }) {
-  if (outcome === "correct") {
-    return (
-      <span className="inline-flex items-center gap-1 rounded-full border border-[var(--color-success-text)] bg-[var(--color-success-bg)] px-2.5 py-1 text-[12px] font-bold text-[var(--color-success-text)]">
-        <CheckCircle2 size={14} strokeWidth={2} aria-hidden="true" />
-        <span>Correct</span>
-      </span>
-    );
-  }
-  if (outcome === "incorrect") {
-    return (
-      <span className="inline-flex items-center gap-1 rounded-full border border-[var(--color-error-text)] bg-[var(--color-error-bg)] px-2.5 py-1 text-[12px] font-bold text-[var(--color-error-text)]">
-        <XCircle size={14} strokeWidth={2} aria-hidden="true" />
-        <span>Incorrect</span>
-      </span>
-    );
-  }
-  return (
-    <span className="inline-flex items-center gap-1 rounded-full border border-[var(--color-border-control)] bg-[var(--color-bg-page)] px-2.5 py-1 text-[12px] font-bold text-[var(--color-text-secondary)]">
-      <MinusCircle size={14} strokeWidth={2} aria-hidden="true" />
-      <span>Unanswered</span>
-    </span>
-  );
-}
-
 export function ModuleSummaryScreen({
   result,
   questions,
@@ -150,44 +115,8 @@ export function ModuleSummaryScreen({
     });
     setShareState(ok ? "idle" : "failed");
   };
-  const [filter, setFilter] = useState<ReviewFilter>("all");
-  const [activeReviewIndex, setActiveReviewIndex] = useState<number | null>(
-    null,
-  );
-  const triggerElRef = useRef<HTMLElement | null>(null);
-
-  const filterCounts = useMemo(() => {
-    let incorrect = 0;
-    let unanswered = 0;
-    let flagged = 0;
-    for (const r of result.questionResults) {
-      if (r.outcome === "incorrect") incorrect += 1;
-      if (r.outcome === "unanswered") unanswered += 1;
-      if (r.flagged) flagged += 1;
-    }
-    return {
-      all: result.questionResults.length,
-      incorrect,
-      unanswered,
-      flagged,
-    };
-  }, [result.questionResults]);
-
-  const filteredResults = useMemo(() => {
-    return result.questionResults.filter((item) => {
-      if (filter === "incorrect") return item.outcome === "incorrect";
-      if (filter === "unanswered") return item.outcome === "unanswered";
-      if (filter === "flagged") return item.flagged;
-      return true;
-    });
-  }, [result.questionResults, filter]);
-
-  const filterTabs: Array<{ id: ReviewFilter; label: string; count: number }> = [
-    { id: "all", label: "All", count: filterCounts.all },
-    { id: "incorrect", label: "Incorrect", count: filterCounts.incorrect },
-    { id: "unanswered", label: "Unanswered", count: filterCounts.unanswered },
-    { id: "flagged", label: "Flagged", count: filterCounts.flagged },
-  ];
+  const [review, setReview] = useState<{ start: number; view: ReviewView; opener: HTMLElement } | null>(null);
+  const mistakes = missedIndexes(result.questionResults);
 
   const isRw = result.runType === "rw";
   const otherModulePath = isRw ? "/run/math?mode=timed" : "/run/rw?mode=timed";
@@ -269,14 +198,45 @@ export function ModuleSummaryScreen({
         </dl>
       </section>
 
+      {/* 2. Every answer on a map, and the way into the review */}
+      <section aria-labelledby="question-review-heading" className="ui-reveal ui-stagger-1">
+        <h3 id="question-review-heading" className="r-title">
+          Your answers
+        </h3>
+        <p className="r-soft">Tap a number to open that question.</p>
+        <AnswerMap
+          label="Your answers"
+          results={result.questionResults}
+          onSelect={(start, opener) => setReview({ start, view: "all", opener })}
+        />
+        <div className="v-start">
+          {mistakes.length > 0 && (
+            <button
+              type="button"
+              className="a-btn a-btn-primary"
+              onClick={(event) => setReview({ start: mistakes[0], view: "mistakes", opener: event.currentTarget })}
+            >
+              Review {mistakes.length} {mistakes.length === 1 ? "mistake" : "mistakes"}
+            </button>
+          )}
+          <button
+            type="button"
+            className="a-btn a-btn-ghost"
+            onClick={(event) => setReview({ start: 0, view: "all", opener: event.currentTarget })}
+          >
+            Review all
+          </button>
+        </div>
+      </section>
+
       <PracticeNext answers={result.questionResults.map(({ domain, outcome }) => ({ domain, correct: outcome === "correct" }))} />
 
       <SyncNudge />
 
-      {/* 2. Tools Used Card (Secondary, Non-Scored) */}
+      {/* 3. Tools used (secondary, not scored) */}
       <section
         aria-labelledby="tools-used-heading"
-        className="ui-reveal ui-stagger-1"
+        className="ui-reveal ui-stagger-2"
       >
         <div>
           <h3
@@ -319,113 +279,6 @@ export function ModuleSummaryScreen({
             )}
           </ul>
         </div>
-      </section>
-
-      {/* 3. Question Review Card */}
-      <section
-        aria-labelledby="question-review-heading"
-        className="ui-reveal ui-stagger-2"
-      >
-        <h3
-          id="question-review-heading"
-          className="r-title"
-        >
-          Question review
-        </h3>
-
-        <div
-          role="group"
-          aria-label="Filter questions by status"
-          className="mt-3 mb-4 flex flex-wrap gap-2"
-        >
-          {filterTabs.map((tab) => {
-            const isActive = filter === tab.id;
-            return (
-              <button
-                key={tab.id}
-                type="button"
-                aria-label={`${tab.label} (${tab.count})`}
-                aria-pressed={isActive}
-                onClick={() => setFilter(tab.id)}
-                className={`inline-flex min-h-[36px] cursor-pointer items-center gap-1 px-3.5 py-1.5 text-[14px] ${
-                  isActive ? "ui-btn-active font-bold" : "ui-btn-secondary font-medium"
-                }`}
-              >
-                <span>{tab.label}</span>{" "}
-                <span className="text-[12px] opacity-80">({tab.count})</span>
-              </button>
-            );
-          })}
-        </div>
-
-        {filteredResults.length === 0 ? (
-          <p className="r-item px-4 py-4 text-[14px] text-[var(--ink-soft)]">
-            No questions match this filter.
-          </p>
-        ) : (
-          <div>
-            {filteredResults.map((item) => {
-              const questionIndex = item.questionNumber - 1;
-              return (
-                <div
-                  key={item.questionId}
-                  className="r-item flex flex-wrap items-center justify-between gap-3 py-4"
-                >
-                  <div className="min-w-0 space-y-1">
-                    <div className="flex flex-wrap items-center gap-2">
-                      <span className="text-[15px] font-bold text-[var(--ink)]">
-                        Question {item.questionNumber}
-                      </span>
-                      <span className="text-[13px] font-normal text-[var(--ink-soft)]">
-                        {item.domain}
-                      </span>
-                    </div>
-
-                    <p className="text-[13px] text-[var(--ink-soft)]">
-                      <span>Your answer: </span>
-                      <strong className="text-[var(--ink)]">
-                        {item.submittedAnswer ?? "No answer submitted"}
-                      </strong>
-                      <span className="mx-1.5">·</span>
-                      <span>Correct answer: </span>
-                      <strong className="text-[var(--ink)]">
-                        <MathText text={item.correctAnswerDisplay} />
-                      </strong>
-                    </p>
-                  </div>
-
-                  <div className="flex flex-wrap items-center gap-2">
-                    {item.flagged && (
-                      <span className="inline-flex items-center gap-1 rounded-full border border-[var(--color-warning-text)] bg-[var(--color-warning-bg)] px-2.5 py-0.5 text-[12px] font-bold text-[var(--color-warning-text)]">
-                        <Flag size={12} strokeWidth={2} aria-hidden="true" />
-                        <span>Flagged</span>
-                      </span>
-                    )}
-
-                    <OutcomeBadge outcome={item.outcome} />
-
-                    <button
-                      type="button"
-                      aria-label={`Review Question ${item.questionNumber}`}
-                      onClick={(event) => {
-                        triggerElRef.current = event.currentTarget;
-                        setActiveReviewIndex(questionIndex);
-                      }}
-                      className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 ui-btn-secondary px-3 py-1.5 text-[13px] font-medium"
-                    >
-                      <BookOpen
-                        size={14}
-                        strokeWidth={2}
-                        aria-hidden="true"
-                      />
-                      <span>Review</span>
-                    </button>
-                  </div>
-                </div>
-              );
-            })}
-          </div>
-        )}
       </section>
 
       {/* 4. Action Row */}
@@ -488,16 +341,17 @@ export function ModuleSummaryScreen({
       {/* 5. Legal Notice */}
       <LegalDisclaimer variant="inline" />
 
-      <QuestionReviewModal
-        isOpen={activeReviewIndex !== null}
-        questions={questions}
-        questionResults={result.questionResults}
-        activeIndex={activeReviewIndex ?? 0}
-        unscoredMode={false}
-        returnFocusTo={triggerElRef.current}
-        onSelectIndex={(idx) => setActiveReviewIndex(idx)}
-        onClose={() => setActiveReviewIndex(null)}
-      />
+      {review && (
+        <AnswerReview
+          title={result.moduleTitle}
+          questions={questions}
+          results={result.questionResults}
+          start={review.start}
+          startView={review.view}
+          opener={review.opener}
+          onClose={() => setReview(null)}
+        />
+      )}
     </div>
   );
 }

@@ -1,0 +1,197 @@
+import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
+import { afterEach, describe, expect, it, vi } from "vitest";
+import { ModuleSummaryScreen } from "../src/components/summary/ModuleSummaryScreen";
+import { getQuestionBank } from "../src/data/questions";
+import { scoreCompletedRun } from "../src/engine/scoring-engine";
+import { toIsoDay } from "../src/progress/dates";
+import { addMistakes } from "../src/progress/mistakes";
+
+afterEach(() => {
+  cleanup();
+  localStorage.clear();
+});
+
+const WRONG_PICK = { A: "B", B: "A", C: "A", D: "A" } as const;
+
+/** A finished module: every answer right, except the wrong and the skipped question numbers */
+function show(runType: "rw" | "math", { wrong = [], skipped = [], flagged = [] }: Record<string, number[]> = {}) {
+  const bank = getQuestionBank(runType);
+  const attempts = Object.fromEntries(
+    bank.questions.map((q, i) => {
+      const right = q.type === "mcq" ? q.correctAnswer : (q.acceptedAnswers.exactRational ?? q.acceptedAnswers.acceptedDecimals[0]);
+      const miss = q.type === "mcq" ? WRONG_PICK[q.correctAnswer] : "9999";
+      const answer = skipped.includes(i + 1) ? null : wrong.includes(i + 1) ? miss : right;
+      return [q.id, { answer, flagged: flagged.includes(i + 1) }];
+    }),
+  );
+  const result = scoreCompletedRun({
+    bank,
+    timingMode: "untimed",
+    attempts,
+    startedAtEpochMs: 0,
+    submittedAtEpochMs: 60_000,
+    expiredByTimer: false,
+  });
+  render(
+    <MemoryRouter>
+      <ModuleSummaryScreen
+        result={result}
+        questions={bank.questions}
+        toolUsage={{ highlightsCreated: 0, crossOutsUsed: 0, questionsFlagged: 0, calculatorOpened: false, referenceSheetOpened: false, usedNavigation: false, gridInEntered: false }}
+        onOneMoreRun={() => {}}
+      />
+    </MemoryRouter>,
+  );
+  return bank.questions;
+}
+
+const press = (name: string | RegExp) => fireEvent.click(screen.getByRole("button", { name }));
+const review = (number: number, total = 27) => screen.getByRole("dialog", { name: `Question ${number} of ${total}` });
+
+describe("the map of answers on the results page", () => {
+  it("shows every question once, with how it went and what was marked", () => {
+    show("rw", { wrong: [2], skipped: [3], flagged: [1] });
+    const map = screen.getByRole("list", { name: "Your answers" });
+    expect(within(map).getAllByRole("button")).toHaveLength(27);
+    expect(within(map).getByRole("button", { name: "Question 1, Correct, Marked for review" })).toBeInTheDocument();
+    expect(within(map).getByRole("button", { name: "Question 2, Incorrect" })).toBeInTheDocument();
+    expect(within(map).getByRole("button", { name: "Question 3, Skipped" })).toBeInTheDocument();
+    expect(screen.getByText("Right 25")).toBeInTheDocument();
+    expect(screen.getByText("Wrong 1")).toBeInTheDocument();
+    expect(screen.getByText("Skipped 1")).toBeInTheDocument();
+  });
+
+  it("has no mistakes to go through after a perfect module", () => {
+    show("rw");
+    expect(screen.queryByRole("button", { name: /mistake/i })).toBeNull();
+    press("Review all");
+    expect(within(review(1)).queryByRole("group", { name: "Questions to review" })).toBeNull();
+  });
+});
+
+describe("looking through all the questions", () => {
+  it("opens the pressed question with both answers and the reason, and gives the focus back", () => {
+    const questions = show("rw", { wrong: [2] });
+    const tile = screen.getByRole("button", { name: "Question 2, Incorrect" });
+    fireEvent.click(tile);
+    const page = within(review(2));
+    expect(page.getByText("Incorrect")).toBeInTheDocument();
+    expect(page.getByText("Your answer")).toBeInTheDocument();
+    expect(page.getByText("Correct answer")).toBeInTheDocument();
+    expect(page.getAllByRole("radio")).toHaveLength(4);
+    expect(page.getByText(questions[1].explanation)).toBeInTheDocument();
+    expect(document.documentElement.style.overflow).toBe("hidden");
+
+    fireEvent.click(page.getByRole("button", { name: "Next" }));
+    fireEvent.click(within(review(3)).getByRole("button", { name: "Back" }));
+    fireEvent.click(within(review(2)).getByRole("button", { name: "Close" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(tile).toHaveFocus();
+    expect(document.documentElement.style.overflow).toBe("");
+  });
+
+  it("moves through the map in the bottom bar; Escape closes the map first, then the review", () => {
+    show("rw", { wrong: [2] });
+    press("Review all");
+    fireEvent.click(within(review(1)).getByRole("button", { name: "Question 1 of 27" }));
+    const map = within(review(1)).getByRole("list", { name: "Questions" });
+    fireEvent.click(within(map).getByRole("button", { name: "Question 9, Correct" }));
+    expect(within(review(9)).queryByRole("list", { name: "Questions" })).toBeNull();
+
+    fireEvent.click(within(review(9)).getByRole("button", { name: "Question 9 of 27" }));
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(within(review(9)).queryByRole("list", { name: "Questions" })).toBeNull();
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("zooms a figure; Escape closes the zoom and leaves the review open", () => {
+    show("math", { wrong: [5] });
+    press("Question 5, Incorrect");
+    const zoom = within(review(5, 22)).getByRole("button", { name: "Zoom diagram" });
+    fireEvent.click(zoom);
+    expect(screen.getAllByRole("dialog")).toHaveLength(2);
+    fireEvent.keyDown(document, { key: "Escape" });
+    expect(screen.getAllByRole("dialog")).toHaveLength(1);
+    expect(review(5, 22)).toBeInTheDocument();
+    expect(zoom).toHaveFocus();
+  });
+
+  it("ends with Done after the last question", () => {
+    show("rw");
+    press("Question 27, Correct");
+    expect(within(review(27)).queryByRole("button", { name: "Next" })).toBeNull();
+    press("Done");
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+});
+
+describe("going through the mistakes", () => {
+  it("shows only the missed ones, with the answer in words and the reason", () => {
+    const questions = show("rw", { wrong: [2, 9], skipped: [5] });
+    press("Review 3 mistakes");
+    const right = (n: number) => (questions[n - 1] as { correctAnswer: "A" | "B" | "C" | "D" }).correctAnswer;
+    expect(
+      within(review(2)).getByRole("heading", { name: `You chose ${WRONG_PICK[right(2)]}. The answer is ${right(2)}.` }),
+    ).toBeInTheDocument();
+    expect(within(review(2)).getByText(/Mistake 1 of 3/)).toBeInTheDocument();
+    expect(within(review(2)).getByText(questions[1].explanation)).toBeInTheDocument();
+    // The two answers that matter, and the rest on request: the reason often names them
+    expect(within(review(2)).getAllByRole("radio")).toHaveLength(2);
+    press("Show all choices");
+    expect(within(review(2)).getAllByRole("radio")).toHaveLength(4);
+
+    press("Next mistake");
+    expect(within(review(5)).getByRole("heading", { name: `You skipped this one. The answer is ${right(5)}.` })).toBeInTheDocument();
+    expect(within(review(5)).getAllByRole("radio")).toHaveLength(1);
+    press("Next mistake");
+    expect(review(9)).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Next mistake" })).toBeNull();
+  });
+
+  it("switches between all questions and mistakes without losing the place", () => {
+    show("rw", { wrong: [2, 9] });
+    press("Question 5, Correct");
+    const pages = within(review(5)).getByRole("group", { name: "Questions to review" });
+    fireEvent.click(within(pages).getByRole("button", { name: "Mistakes 2" }));
+    expect(review(9)).toBeInTheDocument();
+    fireEvent.click(within(pages).getByRole("button", { name: "All 27" }));
+    expect(within(review(9)).getAllByRole("radio")).toHaveLength(4);
+    press("Next");
+    // Nothing missed after question 10: back to the last mistake
+    fireEvent.click(within(pages).getByRole("button", { name: "Mistakes 2" }));
+    expect(review(9)).toBeInTheDocument();
+  });
+
+  it("ends with a way to practice them, while they are due", () => {
+    const questions = show("rw", { wrong: [2] });
+    addMistakes([questions[1].id], toIsoDay(new Date()));
+    press("Review 1 mistake");
+    press("Finish");
+    expect(screen.getByRole("heading", { name: "1 mistake reviewed" })).toHaveFocus();
+    expect(screen.getByRole("link", { name: "Practice mistakes" })).toHaveAttribute("href", "/mistakes/review?section=rw");
+    press("Back to results");
+    expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("offers no practice when none of them is due any more", () => {
+    show("rw", { wrong: [2] });
+    press("Review 1 mistake");
+    press("Finish");
+    expect(screen.queryByRole("link", { name: "Practice mistakes" })).toBeNull();
+  });
+
+  it("says what was typed for a math answer without choices", () => {
+    const errors = vi.spyOn(console, "error");
+    const questions = show("math", { wrong: [2] });
+    const typed = questions[1];
+    if (typed.type !== "grid-in") throw new Error("Math question 2 should be typed");
+    press("Review 1 mistake");
+    expect(within(review(2, 22)).getByRole("heading", { level: 2 })).toHaveTextContent(/^You entered 9999\. The answer is /);
+    fireEvent.click(screen.getByRole("button", { name: "All 22" }));
+    expect(within(review(2, 22)).getByText("9999")).toBeInTheDocument();
+    expect(errors).not.toHaveBeenCalled();
+    errors.mockRestore();
+  });
+});

@@ -4,7 +4,7 @@ import { MathText } from "./MathText";
 
 export interface McqOptionsProps {
   questionId: string;
-  choices: McqQuestion["choices"];
+  choices: Array<McqQuestion["choices"][number]>;
   selectedChoiceId: string | null;
   disabled: boolean;
   crossOutMode: boolean;

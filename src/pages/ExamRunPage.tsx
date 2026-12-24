@@ -1015,31 +1015,41 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
   return (
     <div className={view === "question" ? "a-test ui-canvas" : "flex min-h-svh flex-col ui-canvas"}>
       <p ref={announcementRef} role="status" data-testid="screen-announcement" className="sr-only" />
-      <ExamHeader
-        runType={runType}
-        moduleTitle={bank.title}
-        timingMode={timingMode}
-        totalQuestions={totalQuestions}
-        durationSeconds={bank.defaultDurationSeconds}
-        remainingSeconds={remainingSeconds}
-        timerHidden={timerHidden}
-        onToggleTimerHidden={handleToggleTimerHidden}
-        directionsOpen={directionsOpen}
-        onToggleDirections={handleToggleDirections}
-        onCloseDirections={handleCloseDirections}
-        fiveMinAlertVisible={fiveMinAlertVisible}
-        onDismissFiveMinAlert={handleDismissFiveMinAlert}
-        isExpired={isLocked}
-        isLocked={isLocked}
-        highlighting={view === "question" && currentQuestion.section === "rw" ? highlighting : undefined}
-        onToggleHighlighting={() => setHighlighting(!highlighting)}
-        showMathTools={showMathTools}
-        calculatorOpen={calculatorOpen && showMathTools && !isLocked}
-        referenceSheetOpen={referenceSheetOpen && showMathTools && !isLocked}
-        onToggleCalculator={handleToggleCalculator}
-        onToggleReferenceSheet={handleToggleReferenceSheet}
-        onRequestExit={handleRequestExit}
-      />
+      {view === "submitted" ? (
+        // The test is over, so its bar with the clock and the tools goes with it
+        <header className="a-player-top">
+          <button type="button" className="a-icon-btn" aria-label="Close results" onClick={handleRequestExit}>
+            <X size={20} strokeWidth={2} aria-hidden="true" />
+          </button>
+          <h1 className="a-player-title">{bank.title}</h1>
+        </header>
+      ) : (
+        <ExamHeader
+          runType={runType}
+          moduleTitle={bank.title}
+          timingMode={timingMode}
+          totalQuestions={totalQuestions}
+          durationSeconds={bank.defaultDurationSeconds}
+          remainingSeconds={remainingSeconds}
+          timerHidden={timerHidden}
+          onToggleTimerHidden={handleToggleTimerHidden}
+          directionsOpen={directionsOpen}
+          onToggleDirections={handleToggleDirections}
+          onCloseDirections={handleCloseDirections}
+          fiveMinAlertVisible={fiveMinAlertVisible}
+          onDismissFiveMinAlert={handleDismissFiveMinAlert}
+          isExpired={isLocked}
+          isLocked={isLocked}
+          highlighting={view === "question" && currentQuestion.section === "rw" ? highlighting : undefined}
+          onToggleHighlighting={() => setHighlighting(!highlighting)}
+          showMathTools={showMathTools}
+          calculatorOpen={calculatorOpen && showMathTools && !isLocked}
+          referenceSheetOpen={referenceSheetOpen && showMathTools && !isLocked}
+          onToggleCalculator={handleToggleCalculator}
+          onToggleReferenceSheet={handleToggleReferenceSheet}
+          onRequestExit={handleRequestExit}
+        />
+      )}
 
       {recoveryVisible && (
         <div

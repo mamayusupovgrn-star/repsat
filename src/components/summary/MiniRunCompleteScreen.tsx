@@ -1,4 +1,4 @@
-import { useId, useRef, useState } from "react";
+import { useId, useState } from "react";
 import { Link } from "react-router";
 import {
   ArrowRight,
@@ -11,7 +11,7 @@ import type { Question } from "../../data/schemas/question-schema";
 import type { RunSubmissionResult } from "../../engine/scoring-engine";
 import { LegalDisclaimer } from "../layout/LegalDisclaimer";
 import type { ToolUsageStats } from "../../storage/storage-schema";
-import { QuestionReviewModal } from "./QuestionReviewModal";
+import { AnswerReview } from "./AnswerReview";
 
 export interface MiniRunCompleteScreenProps {
   result: RunSubmissionResult;
@@ -26,10 +26,7 @@ export function MiniRunCompleteScreen({
 }: MiniRunCompleteScreenProps) {
   const answersPanelId = useId();
   const [answersExpanded, setAnswersExpanded] = useState(false);
-  const [activeReviewIndex, setActiveReviewIndex] = useState<number | null>(
-    null,
-  );
-  const triggerElRef = useRef<HTMLElement | null>(null);
+  const [review, setReview] = useState<{ start: number; opener: HTMLElement } | null>(null);
 
   const checklistItems = [
     {
@@ -163,8 +160,7 @@ export function MiniRunCompleteScreen({
                     type="button"
                     aria-label={`Review Question ${item.questionNumber}`}
                     onClick={(event) => {
-                      triggerElRef.current = event.currentTarget;
-                      setActiveReviewIndex(questionIndex);
+                      setReview({ start: questionIndex, opener: event.currentTarget });
                     }}
                     className="inline-flex min-h-[36px] cursor-pointer items-center gap-1.5 ui-btn-secondary px-3 py-1.5 text-[13px] font-medium"
                   >
@@ -208,16 +204,17 @@ export function MiniRunCompleteScreen({
       {/* 4. Legal Disclaimer */}
       <LegalDisclaimer variant="inline" />
 
-      <QuestionReviewModal
-        isOpen={activeReviewIndex !== null}
-        questions={questions}
-        questionResults={result.questionResults}
-        activeIndex={activeReviewIndex ?? 0}
-        unscoredMode={true}
-        returnFocusTo={triggerElRef.current}
-        onSelectIndex={(idx) => setActiveReviewIndex(idx)}
-        onClose={() => setActiveReviewIndex(null)}
-      />
+      {review && (
+        <AnswerReview
+          title={result.moduleTitle}
+          questions={questions}
+          results={result.questionResults}
+          start={review.start}
+          graded={false}
+          opener={review.opener}
+          onClose={() => setReview(null)}
+        />
+      )}
     </div>
   );
 }

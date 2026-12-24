@@ -32,14 +32,14 @@ function renderRun(initialEntry: string) {
   );
 }
 
-describe("Stage 8 Completion, Summary & QuestionReviewModal", () => {
+describe("Stage 8 Completion, Summary & answer review", () => {
   afterEach(() => {
     vi.useRealTimers();
     cleanup();
     vi.restoreAllMocks();
   });
 
-  it("renders ModuleSummaryScreen with score, pacing, secondary Tools used, filterable QuestionReviewModal, and One More Run reset", () => {
+  it("renders ModuleSummaryScreen with score, pacing, Tools used, the map of answers, its review, and Go again", () => {
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-11-27T09:00:00.000Z"));
@@ -101,53 +101,37 @@ describe("Stage 8 Completion, Summary & QuestionReviewModal", () => {
       screen.getByText(/Flagged questions:/i).parentElement,
     ).toHaveTextContent("Flagged questions: 1");
 
-    // 3. Question review filter tabs
-    const incorrectTab = screen.getByRole("button", { name: "Incorrect (1)" });
-    const unansweredTab = screen.getByRole("button", {
-      name: "Unanswered (25)",
-    });
-    const flaggedTab = screen.getByRole("button", { name: "Flagged (1)" });
-
-    fireEvent.click(incorrectTab);
-    expect(incorrectTab).toHaveAttribute("aria-pressed", "true");
+    // 3. The map of answers
+    const map = screen.getByRole("list", { name: "Your answers" });
+    expect(within(map).getAllByRole("button")).toHaveLength(27);
     expect(
-      screen.getByRole("button", { name: "Review Question 2" }),
+      within(map).getByRole("button", { name: "Question 1, Correct, Marked for review" }),
     ).toBeInTheDocument();
-    expect(
-      screen.queryByRole("button", { name: "Review Question 1" }),
-    ).toBeNull();
+    expect(within(map).getAllByRole("button", { name: /, Skipped$/ })).toHaveLength(25);
 
-    fireEvent.click(unansweredTab);
+    // The test is over: its bar with the stopped clock is gone, and closing goes home
+    expect(screen.queryByRole("button", { name: "Exit Test" })).toBeNull();
+    expect(screen.queryByRole("button", { name: "Directions" })).toBeNull();
     expect(
-      screen.getAllByRole("button", { name: /^Review Question/i }),
-    ).toHaveLength(25);
-
-    fireEvent.click(flaggedTab);
-    expect(
-      screen.getByRole("button", { name: "Review Question 1" }),
+      screen.getByRole("heading", { level: 1, name: "Reading & Writing Module" }),
     ).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Close results" })).toBeInTheDocument();
 
-    fireEvent.click(screen.getByRole("button", { name: "All (27)" }));
-
-    // 4. Open QuestionReviewModal on Question 2, navigate to Question 3, close via Escape & verify focus restoration
-    const reviewQ2Btn = screen.getByRole("button", {
-      name: "Review Question 2",
-    });
-    fireEvent.click(reviewQ2Btn);
+    // 4. Open Question 2, go on to Question 3, close with Escape, and the focus is back on the map
+    const question2 = within(map).getByRole("button", { name: "Question 2, Incorrect" });
+    fireEvent.click(question2);
 
     const reviewDialog = screen.getByRole("dialog", {
       name: "Question 2 of 27",
     });
     expect(reviewDialog).toHaveAttribute("aria-modal", "true");
-    expect(within(reviewDialog).getByText("Explanation")).toBeInTheDocument();
+    expect(within(reviewDialog).getByText("Why C is right")).toBeInTheDocument();
     expect(within(reviewDialog).getByText("Your answer")).toBeInTheDocument();
     expect(
       within(reviewDialog).getByText("Correct answer"),
     ).toBeInTheDocument();
 
-    fireEvent.click(
-      within(reviewDialog).getByRole("button", { name: "Next Question" }),
-    );
+    fireEvent.click(within(reviewDialog).getByRole("button", { name: "Next" }));
     expect(
       screen.getByRole("dialog", { name: "Question 3 of 27" }),
     ).toBeInTheDocument();
@@ -156,7 +140,7 @@ describe("Stage 8 Completion, Summary & QuestionReviewModal", () => {
     expect(
       screen.queryByRole("dialog", { name: "Question 3 of 27" }),
     ).toBeNull();
-    expect(document.activeElement).toBe(reviewQ2Btn);
+    expect(document.activeElement).toBe(question2);
 
     // 5. Clicking "Go again →" resets cleanly to Question 1 with cleared answers
     fireEvent.click(screen.getByRole("button", { name: /Go again/i }));
@@ -233,7 +217,10 @@ describe("Stage 8 Completion, Summary & QuestionReviewModal", () => {
     const modal = screen.getByRole("dialog", { name: "Question 4 of 4" });
     expect(within(modal).getByText("3/4")).toBeInTheDocument();
     expect(within(modal).getByText("3/4 (or 0.75)")).toBeInTheDocument();
-    expect(within(modal).getByText("Explanation")).toBeInTheDocument();
+    expect(within(modal).getByText("How to solve it")).toBeInTheDocument();
+    // The intro is not graded: no verdict, and no mistakes to switch to
+    expect(within(modal).queryByText("Correct")).toBeNull();
+    expect(within(modal).queryByRole("group", { name: "Questions to review" })).toBeNull();
     fireEvent.click(within(modal).getByRole("button", { name: "Close" }));
 
     expect(

@@ -108,7 +108,7 @@ describe("Stage 3 Exam Shell", () => {
     expect(
       screen.getByRole("heading", { level: 2, name: "Practice test complete" }),
     ).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Directions" })).toBeDisabled();
+    expect(screen.queryByRole("button", { name: "Directions" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Back" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Next" })).toBeNull();
     expect(errorSpy).not.toHaveBeenCalled();
