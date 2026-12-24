@@ -75,7 +75,7 @@ describe("Practice by topic", () => {
     const [first] = topic.questions;
     renderAt(`/practice/topic/${topic.slug}`);
 
-    expect(screen.getAllByRole("button", { name: /^Question \d/ })).toHaveLength(topic.questions.length);
+    expect(screen.getByRole("button", { name: `Question 1 of ${topic.questions.length}` })).toBeInTheDocument();
     answer(first, false);
     fireEvent.click(screen.getByRole("button", { name: "Check" }));
 
@@ -115,7 +115,7 @@ describe("Mistakes", () => {
     const [rw, rw2] = getQuestionBank("rw").questions;
     addMistakes([math.id, rw.id, rw2.id], today);
     renderAt("/mistakes/review?section=rw");
-    expect(screen.getAllByRole("button", { name: /^Question \d/ })).toHaveLength(2);
+    expect(screen.getByRole("button", { name: "Question 1 of 2" })).toBeInTheDocument();
     answer(rw, true);
     fireEvent.click(screen.getByRole("button", { name: "Check" }));
     expect(loadMistakes()[rw.id]).toMatchObject({ box: 2 });
@@ -203,12 +203,12 @@ describe("Mistakes", () => {
     addMistakes([first.id, second.id], today);
     renderAt("/mistakes/review");
 
-    expect(screen.getByRole("button", { name: /^Question 1/ })).toHaveAttribute("aria-current", "step");
+    expect(screen.getByRole("button", { name: "Question 1 of 2" })).toBeInTheDocument();
     answer(first, false);
     fireEvent.click(screen.getByRole("button", { name: /Next/ }));
 
     // Not checked: no verdict, and the queue waits for the end of the set
-    expect(screen.getByRole("button", { name: /^Question 2/ })).toHaveAttribute("aria-current", "step");
+    expect(screen.getByRole("button", { name: "Question 2 of 2" })).toBeInTheDocument();
     expect(screen.queryByText("Incorrect.")).not.toBeInTheDocument();
     expect(loadMistakes()[first.id]).toMatchObject({ box: 1, dueOn: today });
 

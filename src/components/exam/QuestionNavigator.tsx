@@ -6,6 +6,8 @@ export interface QuestionNavigatorItem {
   number: number;
   answered: boolean;
   flagged: boolean;
+  /** Practice only: how a checked answer turned out */
+  result?: "correct" | "incorrect";
 }
 
 export interface QuestionNavigatorProps {
@@ -17,6 +19,10 @@ export interface QuestionNavigatorProps {
   onGoToCheckYourWork: () => void;
   onClose: () => void;
   triggerRef: React.RefObject<HTMLButtonElement | null>;
+  title?: string;
+  doneLabel?: string;
+  /** Practice: the legend explains right and wrong answers too */
+  graded?: boolean;
 }
 
 export function QuestionNavigator({
@@ -28,6 +34,9 @@ export function QuestionNavigator({
   onGoToCheckYourWork,
   onClose,
   triggerRef,
+  title = "Question Navigator",
+  doneLabel = "Go to Check Your Work",
+  graded = false,
 }: QuestionNavigatorProps) {
   const headingId = useId();
   const popoverRef = useRef<HTMLDivElement>(null);
@@ -75,6 +84,9 @@ export function QuestionNavigator({
     return null;
   }
 
+  // A long practice set gets more columns, so most of it shows at once
+  const long = items.length > 30;
+
   return (
     <div
       id={id}
@@ -82,17 +94,17 @@ export function QuestionNavigator({
       role="dialog"
       aria-labelledby={headingId}
       style={{
-        width: 360,
+        width: long ? 448 : 360,
         maxWidth: "calc(100vw - 24px)",
       }}
-      className="fixed bottom-[72px] left-1/2 z-40 -translate-x-1/2 ui-glass-floating ui-enter-popover p-5"
+      className="fixed bottom-[72px] left-1/2 max-h-[calc(100svh-84px)] overflow-y-auto z-40 -translate-x-1/2 ui-glass-floating ui-enter-popover p-5"
     >
       <div className="flex items-center justify-between gap-2">
         <h2
           id={headingId}
           className="text-[16px] font-bold text-[var(--ink)]"
         >
-          Question Navigator
+          {title}
         </h2>
 
         <button
@@ -120,14 +132,30 @@ export function QuestionNavigator({
           <span>Current</span>
         </span>
         <span className="inline-flex items-center gap-1">
-          <Check
-            size={14}
-            strokeWidth={2}
-            className="text-[var(--color-brand-primary)]"
-            aria-hidden="true"
-          />
+          {graded ? (
+            <span className="h-3 w-3 rounded-[4px] bg-[var(--brand)]" aria-hidden="true" />
+          ) : (
+            <Check
+              size={14}
+              strokeWidth={2}
+              className="text-[var(--color-brand-primary)]"
+              aria-hidden="true"
+            />
+          )}
           <span>Answered</span>
         </span>
+        {graded && (
+          <span className="inline-flex items-center gap-1">
+            <Check size={14} strokeWidth={2} className="text-[var(--color-success-text)]" aria-hidden="true" />
+            <span>Correct</span>
+          </span>
+        )}
+        {graded && (
+          <span className="inline-flex items-center gap-1">
+            <X size={14} strokeWidth={2} className="text-[var(--color-error-text)]" aria-hidden="true" />
+            <span>Incorrect</span>
+          </span>
+        )}
         <span className="inline-flex items-center gap-1">
           <Circle
             size={14}
@@ -149,11 +177,11 @@ export function QuestionNavigator({
       </div>
 
       {/* Numbered Grid */}
-      <div className="mt-4 grid max-h-[240px] grid-cols-5 justify-items-center gap-2.5 overflow-y-auto p-1.5">
+      <div className={`mt-4 grid justify-items-center gap-2.5 overflow-y-auto p-1.5 ${long ? "max-h-[min(340px,42svh)] grid-cols-5 min-[480px]:grid-cols-7" : "max-h-[240px] grid-cols-5"}`}>
         {items.map((item, idx) => {
           const isCurrent = idx === currentIndex;
           const tileLabel = `Question ${item.number}, ${
-            item.answered ? "Answered" : "Unanswered"
+            item.result ? { correct: "Correct", incorrect: "Incorrect" }[item.result] : item.answered ? "Answered" : "Unanswered"
           }${isCurrent ? ", Current" : ""}${
             item.flagged ? ", Marked for review" : ""
           }`;
@@ -178,6 +206,7 @@ export function QuestionNavigator({
                     }
                   : undefined
               }
+              data-result={item.result}
               className={`relative flex h-[44px] w-[44px] cursor-pointer items-center justify-center rounded-2xl text-[14px] font-bold ${
                 item.answered
                   ? "ui-btn-primary"
@@ -186,13 +215,17 @@ export function QuestionNavigator({
             >
               <span>{item.number}</span>
 
-              {item.answered && (
-                <Check
-                  size={10}
-                  strokeWidth={2.5}
-                  className="absolute bottom-0.5 right-0.5"
-                  aria-hidden="true"
-                />
+              {item.result === "incorrect" ? (
+                <X size={10} strokeWidth={2.5} className="absolute bottom-0.5 right-0.5" aria-hidden="true" />
+              ) : (
+                (graded ? item.result : item.answered) && (
+                  <Check
+                    size={10}
+                    strokeWidth={2.5}
+                    className="absolute bottom-0.5 right-0.5"
+                    aria-hidden="true"
+                  />
+                )
               )}
 
               {item.flagged && (
@@ -217,7 +250,7 @@ export function QuestionNavigator({
           }}
           className="inline-flex min-h-[44px] w-full cursor-pointer items-center justify-center ui-btn-primary px-4 py-2 text-[14px] font-medium"
         >
-          Go to Check Your Work
+          {doneLabel}
         </button>
       </div>
     </div>

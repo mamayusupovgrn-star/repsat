@@ -85,6 +85,9 @@ function getCanonicalOffsetFromPoint(
   return paraStart + preRange.toString().length;
 }
 
+/** "Text 1" and "Text 2" on a line of their own name a pair of texts; CSS sets that first line apart */
+const isTitled = (paragraph: string) => /^Text [12]\n/.test(paragraph) || undefined;
+
 function getHighlightStyle(record: HighlightRecord): React.CSSProperties {
   const base: React.CSSProperties = {
     cursor: "pointer",
@@ -141,6 +144,7 @@ export function PassagePane({
 }: PassagePaneProps) {
   const passageTextRef = useRef<HTMLDivElement>(null);
   const [popover, setPopover] = useState<PopoverState | null>(null);
+  const byTouch = useRef(false);
 
   useEffect(() => {
     setPopover(null);
@@ -210,6 +214,33 @@ export function PassagePane({
     });
   };
 
+  // The latest version, for the listeners below that outlive a render
+  const readSelection = useRef(handlePassageMouseUp);
+  readSelection.current = handlePassageMouseUp;
+
+  // A finger selects with a long press and handles, and no mouseup follows: read the selection once it rests
+  useEffect(() => {
+    if (!enableHighlights) return;
+    let rest = 0;
+    const onSelectionChange = () => {
+      window.clearTimeout(rest);
+      if (byTouch.current) rest = window.setTimeout(() => readSelection.current(), 500);
+    };
+    document.addEventListener("selectionchange", onSelectionChange);
+    return () => {
+      window.clearTimeout(rest);
+      document.removeEventListener("selectionchange", onSelectionChange);
+    };
+  }, [enableHighlights]);
+
+  // A drag that began in the passage may end beside it
+  const handlePassageMouseDown = () => {
+    const onMouseUp = (event: MouseEvent) => {
+      if (!passageTextRef.current?.contains(event.target as Node)) readSelection.current();
+    };
+    window.addEventListener("mouseup", onMouseUp, { once: true });
+  };
+
   const openEditPopover = (
     record: HighlightRecord,
     targetEl: HTMLElement,
@@ -249,8 +280,12 @@ export function PassagePane({
         {enableHighlights && paragraphSegments.length > 0 && (
         <div
           ref={passageTextRef}
+          onTouchStart={() => {
+            byTouch.current = true;
+          }}
+          onMouseDown={handlePassageMouseDown}
           onMouseUp={handlePassageMouseUp}
-          className="space-y-4"
+          className="flex flex-col gap-5"
         >
           {paragraphSegments.map((segments, pIdx) => {
             const paraStart = segments[0]?.startOffset ?? 0;
@@ -258,6 +293,7 @@ export function PassagePane({
               <p
                 key={`${questionId}-p-${pIdx}`}
                 data-para-start={paraStart}
+                data-titled={isTitled(segments.map((seg) => seg.text).join(""))}
                 className="whitespace-pre-line font-reading text-[1.0625rem] font-normal leading-[1.7] text-[var(--color-text-primary)]"
               >
                 {segments.map((seg) => {
@@ -328,10 +364,11 @@ export function PassagePane({
       )}
 
       {!enableHighlights && plainParagraphs.length > 0 && (
-        <div className="space-y-4">
+        <div className="flex flex-col gap-5">
           {plainParagraphs.map((paragraph, idx) => (
             <p
               key={idx}
+              data-titled={isTitled(paragraph)}
               className="whitespace-pre-line font-reading text-[1.0625rem] font-normal leading-[1.7] text-[var(--color-text-primary)]"
             >
               <MathText text={paragraph} />

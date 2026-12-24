@@ -1,15 +1,20 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
-import { ArrowLeft, ArrowRight, Bookmark, Calculator, Clock, Strikethrough, X } from "lucide-react";
-import type { Question } from "../../data/schemas/question-schema";
+import { ArrowLeft, Bookmark, X } from "lucide-react";
+import type { Question, QuestionAsset } from "../../data/schemas/question-schema";
+import { addOrReplaceHighlight, deleteHighlight, updateHighlight, type HighlightRecord } from "../../engine/highlight-engine";
 import { gradeSingleQuestion } from "../../engine/scoring-engine";
+import { DiagramZoomModal } from "../exam/DiagramZoomModal";
 import { GridInInput } from "../exam/GridInInput";
 import { MathText } from "../exam/MathText";
 import { McqOptions } from "../exam/McqOptions";
 import { PassagePane } from "../exam/PassagePane";
+import { useDivider } from "../exam/useDivider";
 import { Learned } from "./Learned";
 import { ReportQuestion } from "./ReportQuestion";
+import { TestFrame } from "./TestFrame";
 import { INITIAL_CALCULATOR_STATE } from "../tools/calculator-state";
 import { GraphingCalculator } from "../tools/GraphingCalculator";
+import { ReferenceSheetModal } from "../tools/ReferenceSheetModal";
 import { SyncNudge } from "../sync/SyncNudge";
 import { snippet } from "./snippet";
 
@@ -17,19 +22,15 @@ type Choice = "A" | "B" | "C" | "D";
 
 export const DIFFICULTY = { easy: "Easy", medium: "Medium", hard: "Hard" } as const;
 
-/** Full-screen frame for practice: close button, title, optional centre content (the question boxes) */
+/** Full-screen frame for the screens around the questions: close button and title */
 export function PlayerFrame({
   title,
-  center,
   onExit,
   children,
-  footer,
 }: {
   title: string;
-  center?: ReactNode;
   onExit: () => void;
   children: ReactNode;
-  footer?: ReactNode;
 }) {
   return (
     <div className="app theme-auto a-player">
@@ -38,12 +39,10 @@ export function PlayerFrame({
           <X size={20} strokeWidth={2} aria-hidden="true" />
         </button>
         <p className="a-player-title">{title}</p>
-        {center}
       </header>
       <main id="main" className="a-player-main">
         {children}
       </main>
-      {footer && <div className="a-player-bar">{footer}</div>}
     </div>
   );
 }
@@ -113,8 +112,6 @@ interface Graded {
 
 const isAnswered = (answer: string | null | undefined) => Boolean(answer && answer.trim() !== "");
 
-const clock = (seconds: number) => `${Math.floor(seconds / 60)}:${String(seconds % 60).padStart(2, "0")}`;
-
 /**
  * Questions one at a time with Back, Check and Next. Check is optional: answers left
  * unchecked are graded when the set ends, and unanswered ones are skipped.
@@ -136,6 +133,14 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
   const [calculatorOpen, setCalculatorOpen] = useState(false);
   const [calculatorState, setCalculatorState] = useState(INITIAL_CALCULATOR_STATE);
   const graphRef = useRef<unknown>(null);
+  const [referenceOpen, setReferenceOpen] = useState(false);
+  // The panel opened or touched last lies on top
+  const [topPanel, setTopPanel] = useState<"calculator" | "reference">("calculator");
+  const [highlights, setHighlights] = useState<HighlightRecord[][]>(() => questions.map(() => []));
+  const [highlighting, setHighlighting] = useState(true);
+  const [zoomed, setZoomed] = useState<{ asset: QuestionAsset; from: HTMLElement | null } | null>(null);
+  const pillRef = useRef<HTMLButtonElement>(null);
+  const { containerRef, leftPercent, dividerProps } = useDivider();
 
   const question = questions[index];
   const answer = answers[index];
@@ -243,69 +248,60 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
   const hasLeft = Boolean(question.passage || question.assets?.length);
   const answered = isAnswered(answer);
 
-  const center = (
-    <>
-      {!single && (
-        <nav className="a-qnav" aria-label="Questions">
-          <ol>
-            {questions.map((q, i) => {
-              const g = graded[i];
-              const state = g ? (g.correct ? "correct" : "wrong") : isAnswered(answers[i]) ? "answered" : "empty";
-              const label = { correct: "correct", wrong: "incorrect", answered: "answered", empty: "not answered" }[state];
-              return (
-                <li key={q.id}>
-                  <button
-                    type="button"
-                    className="a-qnav-box a-num"
-                    data-state={state}
-                    data-bookmarked={bookmarked[i] || undefined}
-                    aria-current={i === index ? "step" : undefined}
-                    aria-label={`Question ${i + 1}, ${label}${bookmarked[i] ? ", bookmarked" : ""}`}
-                    onClick={() => goTo(i)}
-                  >
-                    {i + 1}
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
-        </nav>
-      )}
-      <span className="a-player-clock a-num" aria-label="Time on this question">
-        <Clock size={15} strokeWidth={2} aria-hidden="true" />
-        {clock(seconds[index])}
-      </span>
-    </>
-  );
+  const isMath = question.section === "math";
+  const mark = (list: HighlightRecord[]) => setHighlights(update(highlights, index, list));
 
   return (
-    <PlayerFrame
+    <TestFrame
       title={title}
-      center={center}
+      section={question.section}
+      single={single}
+      seconds={seconds[index]}
+      about={`${question.domain} · ${DIFFICULTY[question.difficulty]}`}
+      index={index}
+      items={questions.map((q, i) => ({
+        id: q.id,
+        number: i + 1,
+        answered: isAnswered(answers[i]),
+        flagged: bookmarked[i],
+        result: graded[i] && (graded[i].correct ? "correct" : "incorrect"),
+      }))}
+      finishLabel={finishLabel}
+      pillRef={pillRef}
+      calculatorOpen={calculatorOpen}
+      referenceOpen={referenceOpen}
+      highlighting={question.passage && !isMath ? highlighting : undefined}
+      onToggleHighlighting={() => setHighlighting(!highlighting)}
+      onToggleCalculator={() => {
+        setCalculatorOpen(!calculatorOpen);
+        setTopPanel("calculator");
+      }}
+      onToggleReference={() => {
+        setReferenceOpen(!referenceOpen);
+        setTopPanel("reference");
+      }}
+      onSelect={(at) => {
+        goTo(at);
+        pillRef.current?.focus();
+      }}
+      onFinish={finish}
       onExit={onExit}
-      footer={
+      actions={
         <>
-          {index > 0 && (
-            <button type="button" className="a-btn a-btn-ghost a-btn-back" onClick={() => goTo(index - 1)}>
-              <ArrowLeft size={18} strokeWidth={2} aria-hidden="true" />
-              <span>Back</span>
-            </button>
-          )}
-          <span className="a-player-bar-gap" />
           {!result && (
-            <button
-              type="button"
-              className={single ? "a-btn a-btn-primary" : "a-btn a-btn-ghost"}
-              onClick={check}
-              disabled={!answered}
-            >
+            <button type="button" className={single ? "a-test-btn a-test-btn-main" : "a-test-btn"} onClick={check} disabled={!answered}>
               Check
             </button>
           )}
+          {index > 0 && (
+            <button type="button" className="a-test-btn a-test-btn-main" onClick={() => goTo(index - 1)}>
+              <ArrowLeft size={18} aria-hidden="true" />
+              <span>Back</span>
+            </button>
+          )}
           {(!single || result) && (
-            <button type="button" className="a-btn a-btn-primary" onClick={next}>
-              <span>{single || isLast ? finishLabel : "Next"}</span>
-              <ArrowRight size={18} strokeWidth={2} aria-hidden="true" />
+            <button type="button" className="a-test-btn a-test-btn-main" onClick={next}>
+              {single || isLast ? finishLabel : "Next"}
             </button>
           )}
         </>
@@ -314,61 +310,56 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
       <p className="sr-only" role="status">
         {result ? `${resultSentence(question, answer, result.correct)}${result.learned ? " Learned." : ""}` : ""}
       </p>
-      <div key={question.id} className="a-player-body" data-split={hasLeft}>
+      <div ref={containerRef} className="a-test-body" data-split={hasLeft} style={{ ["--left" as string]: `${leftPercent}%` }}>
         {hasLeft && (
-          <section className="a-player-passage" aria-label={question.section === "rw" ? "Passage" : "Figure"}>
-            <PassagePane
-              questionId={question.id}
-              passage={question.passage}
-              assets={question.assets}
-              enableHighlights={false}
-              disabled={Boolean(result)}
-            />
-          </section>
+          <>
+            <section key={`left-${question.id}`} className="a-test-pane" aria-label={isMath ? "Figure" : "Passage"} tabIndex={0}>
+              <PassagePane
+                questionId={question.id}
+                passage={question.passage}
+                assets={question.assets}
+                enableHighlights={!isMath && highlighting}
+                highlights={highlights[index]}
+                onAddHighlight={(incoming) => mark(addOrReplaceHighlight(highlights[index], incoming))}
+                onUpdateHighlight={(id, patch) => mark(updateHighlight(highlights[index], id, patch))}
+                onDeleteHighlight={(id) => mark(deleteHighlight(highlights[index], id))}
+                onZoomAsset={(asset, from) => setZoomed({ asset, from: from ?? null })}
+              />
+            </section>
+            <div {...dividerProps} className="a-test-divider">
+              <span aria-hidden="true" />
+            </div>
+          </>
         )}
-        <section className="a-player-question" aria-labelledby="question-title">
-          <div className="a-q-head">
-            <h1 id="question-title" className="a-q-title">
-              Question {index + 1}
+        <section key={question.id} className="a-test-pane a-test-question" aria-labelledby="question-title" tabIndex={-1}>
+          <div className="a-test-strip">
+            <h1 id="question-title" className="a-num" aria-label={`Question ${index + 1}`}>
+              {index + 1}
             </h1>
-            <span className="a-q-topic">{question.domain}</span>
-            <span className="a-q-topic">{DIFFICULTY[question.difficulty]}</span>
-            <span className="a-q-tools">
-              {question.section === "math" && (
-                <button
-                  type="button"
-                  className="a-icon-btn"
-                  aria-label="Calculator"
-                  aria-pressed={calculatorOpen}
-                  onClick={() => setCalculatorOpen(!calculatorOpen)}
-                >
-                  <Calculator size={18} strokeWidth={2} aria-hidden="true" />
-                </button>
-              )}
+            <button
+              type="button"
+              className="a-test-mark"
+              aria-pressed={bookmarked[index]}
+              onClick={() => setBookmarked(update(bookmarked, index, !bookmarked[index]))}
+            >
+              <Bookmark size={17} strokeWidth={2} aria-hidden="true" />
+              Mark for Review
+            </button>
+            {question.type === "mcq" && !result && (
               <button
                 type="button"
-                className="a-icon-btn"
-                aria-label="Bookmark this question"
-                aria-pressed={bookmarked[index]}
-                onClick={() => setBookmarked(update(bookmarked, index, !bookmarked[index]))}
+                className="a-test-abc"
+                aria-label="Cross out choices"
+                title="Cross out choices"
+                aria-pressed={crossOutMode}
+                onClick={() => setCrossOutMode(!crossOutMode)}
               >
-                <Bookmark size={18} strokeWidth={2} aria-hidden="true" />
+                <s aria-hidden="true">ABC</s>
               </button>
-              {question.type === "mcq" && !result && (
-                <button
-                  type="button"
-                  className="a-icon-btn"
-                  aria-label="Cross out choices"
-                  aria-pressed={crossOutMode}
-                  onClick={() => setCrossOutMode(!crossOutMode)}
-                >
-                  <Strikethrough size={18} strokeWidth={2} aria-hidden="true" />
-                </button>
-              )}
-            </span>
+            )}
           </div>
 
-          <div className="a-q-prompt">
+          <div className="a-test-prompt font-reading">
             <MathText text={question.prompt} />
           </div>
 
@@ -411,12 +402,21 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
         </section>
       </div>
       <GraphingCalculator
-        isOpen={calculatorOpen && question.section === "math"}
+        isOpen={calculatorOpen && isMath}
         state={calculatorState}
         onStateChange={setCalculatorState}
         graph={graphRef}
         onClose={() => setCalculatorOpen(false)}
+        zIndex={topPanel === "calculator" ? 41 : 40}
+        onBringToFront={() => setTopPanel("calculator")}
       />
-    </PlayerFrame>
+      <ReferenceSheetModal
+        isOpen={referenceOpen && isMath}
+        onClose={() => setReferenceOpen(false)}
+        zIndex={topPanel === "reference" ? 41 : 40}
+        onBringToFront={() => setTopPanel("reference")}
+      />
+      <DiagramZoomModal asset={zoomed?.asset ?? null} returnFocusTo={zoomed?.from ?? null} onClose={() => setZoomed(null)} />
+    </TestFrame>
   );
 }

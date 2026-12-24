@@ -1,4 +1,5 @@
-import { type ReactNode, useEffect, useRef, useState } from "react";
+import { type ReactNode, useState } from "react";
+import { useDivider } from "./useDivider";
 
 export interface SplitPaneProps {
   left: ReactNode;
@@ -13,65 +14,8 @@ export function SplitPane({
   leftLabel,
   rightLabel,
 }: SplitPaneProps) {
-  const [leftPercent, setLeftPercent] = useState(50);
+  const { containerRef, leftPercent, isDragging, dividerProps } = useDivider();
   const [mobileTab, setMobileTab] = useState<"left" | "right">("left");
-  const [isDragging, setIsDragging] = useState(false);
-  const containerRef = useRef<HTMLDivElement>(null);
-
-  useEffect(() => {
-    if (!isDragging) return;
-
-    const handlePointerMove = (e: PointerEvent) => {
-      if (!containerRef.current) return;
-      const rect = containerRef.current.getBoundingClientRect();
-      if (rect.width <= 0) return;
-
-      const rawPercent = ((e.clientX - rect.left) / rect.width) * 100;
-      const minByWidth = (320 / rect.width) * 100;
-      const maxByWidth = 100 - ((320 + 12) / rect.width) * 100;
-      const minAllowed = Math.max(30, minByWidth);
-      const maxAllowed = Math.min(70, maxByWidth);
-
-      if (minAllowed >= maxAllowed) {
-        setLeftPercent(50);
-      } else {
-        const clamped = Math.round(
-          Math.min(maxAllowed, Math.max(minAllowed, rawPercent)),
-        );
-        setLeftPercent(clamped);
-      }
-    };
-
-    const stopDragging = () => {
-      setIsDragging(false);
-    };
-
-    window.addEventListener("pointermove", handlePointerMove);
-    window.addEventListener("pointerup", stopDragging);
-    window.addEventListener("pointercancel", stopDragging);
-
-    return () => {
-      window.removeEventListener("pointermove", handlePointerMove);
-      window.removeEventListener("pointerup", stopDragging);
-      window.removeEventListener("pointercancel", stopDragging);
-    };
-  }, [isDragging]);
-
-  const handleDividerKeyDown = (e: React.KeyboardEvent<HTMLDivElement>) => {
-    if (e.key === "ArrowLeft") {
-      e.preventDefault();
-      setLeftPercent((prev) => Math.max(30, prev - 5));
-    } else if (e.key === "ArrowRight") {
-      e.preventDefault();
-      setLeftPercent((prev) => Math.min(70, prev + 5));
-    } else if (e.key === "Home") {
-      e.preventDefault();
-      setLeftPercent(30);
-    } else if (e.key === "End") {
-      e.preventDefault();
-      setLeftPercent(70);
-    }
-  };
 
   return (
     <div className="flex w-full flex-1 flex-col overflow-x-hidden">
@@ -121,18 +65,7 @@ export function SplitPane({
 
         {/* Center Draggable Divider (>=768px) */}
         <div
-          role="separator"
-          aria-orientation="vertical"
-          aria-label="Resize passage and question panes"
-          aria-valuemin={30}
-          aria-valuemax={70}
-          aria-valuenow={leftPercent}
-          tabIndex={0}
-          onPointerDown={(e) => {
-            e.preventDefault();
-            setIsDragging(true);
-          }}
-          onKeyDown={handleDividerKeyDown}
+          {...dividerProps}
           className="group hidden w-[12px] shrink-0 cursor-col-resize items-center justify-center bg-transparent select-none md:flex"
         >
           <span

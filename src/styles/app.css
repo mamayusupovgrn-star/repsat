@@ -1785,24 +1785,7 @@ a.a-topic:hover {
   white-space: nowrap;
 }
 
-/* A long set scrolls sideways */
-.a-qnav {
-  flex: 1;
-  min-width: 0;
-  overflow-x: auto;
-  scrollbar-width: none;
-}
-
-.a-qnav ol {
-  display: flex;
-  width: max-content;
-  margin-inline: auto;
-  padding: 4px 16px;
-}
-
-.a-qnav-box,
 .a-summary-num {
-  position: relative;
   display: grid;
   flex-shrink: 0;
   place-items: center;
@@ -1813,55 +1796,14 @@ a.a-topic:hover {
   font-size: 13px;
 }
 
-.a-qnav-box {
-  cursor: pointer;
-  transition: background-color 0.25s, color 0.25s;
-}
-
-.a-qnav-box:hover,
-.a-qnav-box[data-state="answered"] {
-  background-color: var(--surface-2);
-  color: var(--ink);
-}
-
-.a-qnav-box[data-state="correct"],
 .a-summary-row[data-state="correct"] .a-summary-num {
   background-color: var(--color-success-bg);
   color: var(--color-success-text);
 }
 
-.a-qnav-box[data-state="wrong"],
 .a-summary-row[data-state="wrong"] .a-summary-num {
   background-color: var(--color-error-bg);
   color: var(--color-error-text);
-}
-
-.a-qnav-box[aria-current="step"] {
-  background-color: var(--brand);
-  color: var(--on-brand);
-  font-weight: 600;
-}
-
-.a-qnav-box[data-bookmarked]::after {
-  position: absolute;
-  top: 0;
-  right: 0;
-  width: 9px;
-  height: 9px;
-  border: 2px solid var(--ground);
-  border-radius: 50%;
-  background-color: var(--go);
-  content: "";
-}
-
-.a-player-clock {
-  display: inline-flex;
-  align-items: center;
-  gap: 6px;
-  margin-left: auto;
-  padding-right: 6px;
-  color: var(--ink-soft);
-  font-size: 15px;
 }
 
 .a-player-main {
@@ -1872,103 +1814,419 @@ a.a-topic:hover {
   outline: none;
 }
 
-.a-player-body {
+/* ---------- A practice question, laid out like the digital test ---------- */
+.a-test {
   display: grid;
-  grid-template-columns: minmax(0, 680px);
-  justify-content: center;
-  align-items: start;
-  gap: clamp(40px, 7vw, 104px);
-  animation: uiRise 0.6s var(--move) backwards;
+  grid-template-rows: auto minmax(0, 1fr) auto;
+  height: 100svh;
+  min-height: 0;
 }
 
-.a-player-body[data-split="true"] {
-  grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
-}
-
-.a-player-passage {
-  position: sticky;
-  top: 80px;
-  max-height: calc(100svh - 176px);
-  overflow: auto;
-}
-
-.a-player-passage .font-reading {
-  font-size: 18px;
-  line-height: 1.72;
-}
-
-.a-q-head {
-  display: flex;
-  flex-wrap: wrap;
+.a-test-top,
+.a-test-foot {
+  position: relative;
+  z-index: 20;
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
   align-items: center;
-  gap: 2px 14px;
-  margin-bottom: 20px;
-  color: var(--ink-soft);
-  font-size: 15px;
+  gap: 16px;
+  padding: 10px clamp(14px, 2.2vw, 32px);
+  background-color: var(--surface-2);
 }
 
-.a-q-title {
+.a-test-top {
+  min-height: 84px;
+  border-bottom: 2px dashed var(--line-strong);
+}
+
+.a-test-foot {
+  min-height: 72px;
+  border-top: 2px dashed var(--line-strong);
+}
+
+.a-test-name {
+  min-width: 0;
+}
+
+.a-test-name p {
+  overflow: hidden;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.012em;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.a-test-directions {
+  display: inline-flex;
+  align-items: center;
+  gap: 4px;
+  min-height: 32px;
   color: var(--ink);
+  font-size: 14px;
+  cursor: pointer;
+}
+
+.a-test-directions:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.a-test-clock {
+  display: grid;
+  justify-items: center;
+  gap: 5px;
+}
+
+.a-test-clock > span {
+  font-size: 22px;
+  font-weight: 600;
+  line-height: 1.1;
+}
+
+.a-test-clock button {
+  position: relative;
+  min-width: 58px;
+  padding: 2px 12px;
+  border: 1px solid var(--line-strong);
+  border-radius: 99px;
+  font-size: 13px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+/* A finger-sized target around the small button */
+.a-test-clock button::after {
+  position: absolute;
+  inset: -9px;
+  content: "";
+}
+
+.a-test-tools {
+  display: flex;
+  justify-content: flex-end;
+  gap: 4px;
+}
+
+.a-test-tool {
+  display: grid;
+  justify-items: center;
+  align-content: center;
+  gap: 5px;
+  min-width: 56px;
+  min-height: 52px;
+  padding: 4px 10px;
+  border-radius: 12px;
+  font-size: 12.5px;
+  cursor: pointer;
+  transition: background-color 0.25s;
+}
+
+.a-test-tool:hover,
+.a-test-clock button:hover {
+  background-color: var(--surface-3);
+}
+
+.a-test-tool[aria-pressed="true"] {
+  background-color: var(--surface-3);
+  box-shadow: inset 0 -3px var(--brand);
+}
+
+.a-test-sheet {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + 10px);
+  left: clamp(14px, 2.2vw, 32px);
+  display: grid;
+  gap: 10px;
+  width: min(520px, calc(100vw - 28px));
+  padding: 26px 64px 28px 28px;
+  border-radius: 20px;
+  background-color: var(--surface);
+  box-shadow: 0 0 0 1px var(--line), 0 24px 64px -20px rgba(12, 14, 17, 0.35);
+  font-size: 16px;
+  line-height: 1.55;
+  animation: uiFloat 0.4s var(--move) both;
+}
+
+.a-test-sheet .a-icon-btn {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+}
+
+.a-test-main {
+  min-height: 0;
+  outline: none;
+}
+
+.a-test-body {
+  display: grid;
+  height: 100%;
+}
+
+.a-test-body[data-split="true"] {
+  grid-template-columns: minmax(320px, var(--left)) 16px minmax(320px, 1fr);
+}
+
+.a-test-pane {
+  min-width: 0;
+  padding: 36px clamp(24px, 3.4vw, 56px) 56px;
+  overflow-y: auto;
+  outline-offset: -3px;
+  animation: uiFade 0.3s var(--move) backwards;
+}
+
+.a-test-pane > * {
+  max-width: 720px;
+  margin-inline: auto;
+}
+
+.a-test-question:focus {
+  outline: none;
+}
+
+.a-test-pane .font-reading {
+  font-size: 18px;
+  line-height: 1.68;
+}
+
+[data-titled]::first-line {
+  font-weight: 700;
+}
+
+.a-test-divider {
+  display: grid;
+  place-items: center;
+  border-inline: 1px solid var(--line);
+  background-color: var(--surface-2);
+  cursor: col-resize;
+  touch-action: none;
+}
+
+.a-test-divider span {
+  width: 4px;
+  height: 44px;
+  border-radius: 4px;
+  background-color: var(--line-strong);
+  transition: background-color 0.25s;
+}
+
+.a-test-divider:is(:hover, :focus-visible) span {
+  background-color: var(--brand);
+}
+
+/* The bar over the question: its number, the bookmark and crossing out */
+.a-test-strip {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  border-bottom: 2px dashed var(--line-strong);
+  background-color: var(--surface-2);
+}
+
+.a-test-strip h1 {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  min-width: 40px;
+  padding: 0 8px;
+  background-color: var(--ink);
+  color: var(--on-ink);
+  font-size: 17px;
+  font-weight: 650;
+}
+
+.a-test-mark {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  min-height: 40px;
+  padding: 0 8px;
   font-size: 15px;
+  cursor: pointer;
+}
+
+.a-test-mark:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.a-test-mark[aria-pressed="true"] {
   font-weight: 600;
 }
 
-.a-q-tools {
-  display: flex;
-  margin: 0 -12px 0 auto;
+.a-test-mark[aria-pressed="true"] svg {
+  fill: var(--go);
+  color: var(--go);
 }
 
-.a-q-tools .a-icon-btn[aria-pressed="true"] {
+.a-test-abc {
+  position: relative;
+  margin: 0 6px 0 auto;
+  padding: 3px 7px;
+  border: 1px solid var(--line-strong);
+  border-radius: 7px;
+  font-size: 13px;
+  font-weight: 650;
+  cursor: pointer;
+}
+
+.a-test-abc::after {
+  position: absolute;
+  inset: -8px;
+  content: "";
+}
+
+.a-test-abc[aria-pressed="true"] {
+  border-color: var(--brand);
   background-color: var(--brand);
   color: var(--on-brand);
 }
 
-.a-q-tools .a-icon-btn[aria-label^="Bookmark"][aria-pressed="true"] svg {
-  fill: currentColor;
+.a-test-prompt {
+  margin-top: 22px;
 }
 
-.a-q-prompt {
-  font-size: 19px;
-  font-weight: 500;
-  line-height: 1.5;
-  letter-spacing: -0.01em;
+/* Outlined choices, as on the test */
+.a-test :is(.ui-option-tile, .ui-option-selected, .ui-option-crossed) {
+  min-height: 56px;
+  border-width: 1px;
+  border-color: var(--line-strong);
+  border-radius: 12px;
+  background-color: var(--surface);
+}
+
+.a-test :is(.ui-option-tile, .ui-option-crossed) > span[aria-hidden]:first-child {
+  border-color: currentcolor;
+}
+
+.a-test .ui-option-selected {
+  border-color: var(--brand);
+  box-shadow: inset 0 0 0 1px var(--brand);
+}
+
+/* Once checked, right and wrong have their own edge */
+.a-test [data-reveal] .ui-option-selected {
+  box-shadow: none;
+}
+
+.a-test .ui-option-tile:hover:not(:disabled) {
+  background-color: var(--surface-2);
+}
+
+.a-test-about {
+  overflow: hidden;
+  color: var(--ink-soft);
+  font-size: 15px;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+
+.a-test-place {
+  grid-column: 2;
+}
+
+.a-test-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  min-height: 44px;
+  padding: 0 18px;
+  border-radius: 10px;
+  background-color: var(--ink);
+  color: var(--on-ink);
+  font-size: 15px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+}
+
+.a-test-actions {
+  display: flex;
+  grid-column: 3;
+  justify-content: flex-end;
+  gap: 10px;
+}
+
+.a-test-btn {
+  min-height: 44px;
+  padding: 0 24px;
+  border: 1px solid var(--line-strong);
+  border-radius: 99px;
+  font-size: 16px;
+  font-weight: 600;
+  white-space: nowrap;
+  cursor: pointer;
+  transition: opacity 0.25s, transform 0.4s var(--move);
+}
+
+.a-test-btn:active:not(:disabled) {
+  transform: scale(0.97);
+}
+
+.a-test-btn:disabled {
+  opacity: 0.45;
+  cursor: not-allowed;
+}
+
+.a-test-btn svg {
+  display: none;
+}
+
+.a-test-btn-main {
+  border-color: var(--brand);
+  background-color: var(--brand);
+  color: var(--on-brand);
+}
+
+/* In the question list: right and wrong, by color and by mark */
+.a-test [data-result="correct"] {
+  background-color: var(--color-success-bg);
+  color: var(--color-success-text);
+}
+
+.a-test [data-result="incorrect"] {
+  background-color: var(--color-error-bg);
+  color: var(--color-error-text);
 }
 
 /* After Check: the right choice and a wrong pick are marked, the rest step back */
-.a-player [data-reveal] > button:disabled {
+.a-test [data-reveal] > button:disabled {
   opacity: 1;
   cursor: default;
 }
 
 /* Once checked, the answer's own color shows instead of the choosing color */
-.a-player [data-reveal] > button::before {
+.a-test [data-reveal] > button::before {
   background-color: transparent;
 }
 
-.a-player [data-reveal="correct"] > button {
+.a-test [data-reveal="correct"] > button {
   border-color: var(--color-success-text);
   background-color: var(--color-success-bg);
 }
 
-.a-player [data-reveal="wrong"] > button {
+.a-test [data-reveal="wrong"] > button {
   border-color: var(--color-error-text);
   background-color: var(--color-error-bg);
 }
 
-.a-player [data-reveal="other"] > button:disabled {
+.a-test [data-reveal="other"] > button:disabled {
   opacity: 0.5;
 }
 
-.a-player :is([data-reveal="correct"], [data-reveal="wrong"]) > button > span:first-child {
+.a-test :is([data-reveal="correct"], [data-reveal="wrong"]) > button > span:first-child {
   border-color: currentColor;
   background-color: transparent;
 }
 
-.a-player [data-reveal="correct"] > button > :is(span:first-child, .a-choice-tag) {
+.a-test [data-reveal="correct"] > button > :is(span:first-child, .a-choice-tag) {
   color: var(--color-success-text);
 }
 
-.a-player [data-reveal="wrong"] > button > :is(span:first-child, .a-choice-tag) {
+.a-test [data-reveal="wrong"] > button > :is(span:first-child, .a-choice-tag) {
   color: var(--color-error-text);
 }
 
@@ -2055,26 +2313,6 @@ a.a-topic:hover {
   text-decoration: underline;
   text-decoration-color: var(--line-strong);
   text-underline-offset: 3px;
-}
-
-.a-player-bar {
-  position: fixed;
-  z-index: 20;
-  inset: auto 0 0;
-  display: flex;
-  align-items: center;
-  gap: 10px;
-  padding: 36px max(24px, calc((100% - 1120px) / 2)) calc(20px + env(safe-area-inset-bottom));
-  background: linear-gradient(to top, var(--ground) 62%, transparent);
-  pointer-events: none;
-}
-
-.a-player-bar > * {
-  pointer-events: auto;
-}
-
-.a-player-bar-gap {
-  flex: 1;
 }
 
 .a-summary,
@@ -2753,37 +2991,106 @@ a.a-topic:hover {
     text-overflow: ellipsis;
   }
 
-  .a-qnav {
-    flex-basis: 100%;
-    order: 1;
-    margin: -6px -12px 0;
-  }
-
-  .a-qnav-box {
-    width: 36px;
-    height: 36px;
-  }
-
   .a-player-main {
     padding-top: 24px;
   }
 
-  .a-player-body[data-split="true"] {
+  /* One page to scroll, with the bars held in place */
+  .a-test {
+    display: flex;
+    flex-direction: column;
+    height: auto;
+    min-height: 100svh;
+  }
+
+  .a-test-top,
+  .a-test-foot {
+    position: sticky;
+    gap: 10px;
+    padding: 8px 12px;
+  }
+
+  .a-test-top {
+    top: 0;
+    grid-template-columns: minmax(0, 1fr) auto auto;
+    min-height: 68px;
+  }
+
+  .a-test-foot {
+    bottom: 0;
+    grid-template-columns: auto 1fr;
+    min-height: 0;
+    padding-bottom: calc(8px + env(safe-area-inset-bottom));
+  }
+
+  .a-test-name p {
+    font-size: 15px;
+  }
+
+  .a-test-clock > span {
+    font-size: 18px;
+  }
+
+  .a-test-tools {
+    gap: 0;
+  }
+
+  .a-test-tool {
+    min-width: 44px;
+    min-height: 44px;
+    padding: 0;
+  }
+
+  .a-test-tool span,
+  .a-test-about,
+  .a-test-pill span,
+  .a-test-divider {
+    display: none;
+  }
+
+  .a-test-main {
+    flex: 1;
+  }
+
+  .a-test-body[data-split="true"] {
     grid-template-columns: minmax(0, 1fr);
-    gap: 36px;
+    height: auto;
   }
 
-  .a-player-passage {
-    position: static;
-    max-height: none;
+  .a-test-pane {
+    padding: 24px 20px 28px;
+    overflow: visible;
   }
 
-  .a-player-passage .font-reading {
+  .a-test-pane:has(~ .a-test-question) {
+    border-bottom: 1px solid var(--line);
+  }
+
+  .a-test-pane .font-reading {
     font-size: 17px;
   }
 
-  .a-player-bar .a-btn {
-    padding: 0 20px;
+  /* Checked answers scroll into view between the two bars */
+  .a-open {
+    scroll-margin: 84px 0 76px;
+  }
+
+  .a-test-place {
+    grid-column: 1;
+  }
+
+  .a-test-actions {
+    grid-column: 2;
+    gap: 6px;
+  }
+
+  .a-test-pill {
+    padding: 0 12px;
+  }
+
+  .a-test-btn {
+    padding: 0 13px;
+    font-size: 15px;
   }
 
   .a-choice-tag {
@@ -2795,8 +3102,70 @@ a.a-topic:hover {
   }
 }
 
-/* The smallest phones: four equal tabs still fit their words */
+/* A phone on its side: thinner bars leave room for the question */
+@media (min-width: 761px) and (max-height: 520px) {
+  .a-test-top,
+  .a-test-foot {
+    min-height: 0;
+    padding-block: 5px;
+  }
+
+  .a-test-clock {
+    grid-auto-flow: column;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .a-test-tool {
+    min-height: 44px;
+  }
+
+  .a-test-tool span {
+    display: none;
+  }
+
+  .a-test-pane {
+    padding-block: 16px 24px;
+  }
+}
+
+/* The smallest phones: every word and button still fits */
 @media (max-width: 360px) {
+  .a-test-foot {
+    gap: 6px;
+    padding-inline: 8px;
+  }
+
+  .a-test-pill {
+    padding: 0 9px;
+    font-size: 14px;
+  }
+
+  .a-test-pill svg {
+    display: none;
+  }
+
+  .a-test-actions {
+    gap: 4px;
+  }
+
+  .a-test-btn {
+    padding: 0 10px;
+    font-size: 14px;
+  }
+
+  .a-test-btn svg {
+    display: block;
+  }
+
+  .a-test-btn svg + span {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
   .pr-tabs .pr-option {
     padding-inline: 0;
     font-size: 14px;
