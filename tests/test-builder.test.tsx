@@ -82,7 +82,7 @@ describe("practice test picker", () => {
 
   it("lets you pick any test by number, and starts over when the kind of test changes", () => {
     renderAt("/practice#build");
-    pick("Medium tests: 0 of 21 finished", "Test 4");
+    pick("Medium tests: 0 of 22 finished", "Test 4");
     expect(startLink()).toHaveAttribute("href", "/run/rw?mode=timed&build=medium-short-4");
     expect(within(ticket()).getByText("Reading & Writing · Medium · Short 4")).toBeInTheDocument();
     pick("Difficulty", "Easy");

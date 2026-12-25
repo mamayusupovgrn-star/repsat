@@ -1204,6 +1204,216 @@
       "explanation": "Choice C is the best answer. The supporters base their conclusion on water. Sands confirms the savings in water but finds that the indoor farm releases far more carbon dioxide, so water alone does not settle the matter. Choice A is incorrect because the vertical farm did worse on carbon dioxide. Choice B is incorrect because Sands found that the indoor farm \"used far less water, as expected.\" Choice D is incorrect because Text 2 discusses only lettuce and compares it with no other crop."
     },
     {
+      "id": "RW-0864",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\nHundreds of rooftops in the city of Marlow now hold beehives. Their supporters say that bees everywhere are in trouble and that every new hive helps to save them.\n\nText 2\nThe bees that live in hives, entomologist Idowu Baptiste points out, are honeybees, which are farmed and in no danger of disappearing. The bees in real trouble are wild species, many of which nest alone in the ground. In her surveys, Baptiste has found fewer of these wild bees on flowers in neighborhoods with many hives.",
+      "prompt": "Based on the texts, how would Baptiste (Text 2) most likely respond to the supporters' claim in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "She would agree that the hives help wild bees but say that they should be placed on the ground."
+        },
+        {
+          "id": "B",
+          "text": "She would argue that the city has too few flowers to support bees of any kind."
+        },
+        {
+          "id": "C",
+          "text": "She would argue that honeybees are disappearing faster than the supporters realize."
+        },
+        {
+          "id": "D",
+          "text": "She would argue that the hives may harm the very bees that most need help."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Baptiste says that the bees in trouble are wild species, not honeybees, and that she finds fewer wild bees where there are many hives. The hives may therefore hurt the bees that need help. Choice A is incorrect because Baptiste doesn't say that hives help wild bees; she finds fewer of them near hives. Choice B is incorrect because Baptiste says nothing about the number of flowers in the city. Choice C is incorrect because Baptiste says that honeybees are \"in no danger of disappearing.\""
+    },
+    {
+      "id": "RW-0865",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\nHistorian Gustav Brandl read more than eight hundred wills written in the town of Harbury in the 1600s. They list beds, pots, coats, and cattle, but only nineteen of them mention a book. Brandl concludes that hardly anyone in Harbury owned one.\n\nText 2\nThe people who wrote wills in Harbury named the things that they thought worth naming, historian Cosima Field observes. Cheap items were usually swept together at the end as \"all my other goods.\" Field has also studied the records of a Harbury printer, who sold several hundred small, inexpensive books in the town each year.",
+      "prompt": "Based on the texts, how would Field (Text 2) most likely respond to Brandl's conclusion in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "She would argue that most people in Harbury were unable to read the books that they owned."
+        },
+        {
+          "id": "B",
+          "text": "She would argue that the wills may leave out books that people owned."
+        },
+        {
+          "id": "C",
+          "text": "She would argue that wills from other towns would lead to the same conclusion."
+        },
+        {
+          "id": "D",
+          "text": "She would argue that the printer's records are less trustworthy than the wills."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Field says that cheap items were usually not named in wills and that a printer sold hundreds of inexpensive books in Harbury each year. The absence of books from the wills doesn't show that people had none. Choice A is incorrect because Field says nothing about whether people could read. Choice C is incorrect because Field discusses only Harbury, and her evidence goes against Brandl's conclusion. Choice D is incorrect because Field uses the printer's records as evidence and doesn't question them."
+    },
+    {
+      "id": "RW-0866",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\nTeacher Elodie Park asks her students to leave their laptops at home. Someone who types can copy down nearly every word of a lecture without thinking about it, she says. Someone who writes by hand can't keep up and has to decide what matters, and those decisions are what make a lecture stick.\n\nText 2\nPsychologist Winston Achterberg taught a group of students to type short summaries of a lecture instead of copying it word for word. A week later, they remembered as much as students who had taken notes by hand. The pen has no special power, Achterberg concludes. What counts is choosing what to write down.",
+      "prompt": "Based on the texts, Park (Text 1) and Achterberg (Text 2) would most likely agree with which statement?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Students remember more when they leave their laptops at home."
+        },
+        {
+          "id": "B",
+          "text": "The most useful notes are those that record a lecture completely."
+        },
+        {
+          "id": "C",
+          "text": "Deciding what to write down helps students remember a lecture."
+        },
+        {
+          "id": "D",
+          "text": "Students can learn to type notes without copying every word."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Park says that the decisions students make while writing by hand \"are what make a lecture stick,\" and Achterberg says that \"what counts is choosing what to write down.\" Choice A is incorrect because this is Park's view, but Achterberg found that students who typed summaries remembered just as much. Choice B is incorrect because both Park and Achterberg think that choosing what to write matters more than recording everything. Choice D is incorrect because Achterberg showed this, but Park says that people who type copy down nearly every word."
+    },
+    {
+      "id": "RW-0867",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\nThe ruined theater at Velia now has a roof of steel and glass, and critic Paloma Reiss wishes that it did not. A ruin moves us, she writes, because we see it open to the sky, worn down by time. Under its shining new cover, the old stage looks like an object in a shop window.\n\nText 2\nBefore the roof was built at Velia, architect Dag Nilsen reports, rain was washing away the theater's wall paintings, and within ten years they would have been gone. Something had to cover them. As for its modern look, Nilsen defends it: no visitor will ever mistake the roof for part of the ancient building.",
+      "prompt": "Which choice best describes a difference in how Reiss (Text 1) and Nilsen (Text 2) view the glass roof?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Reiss considers it too expensive, whereas Nilsen considers its cost reasonable."
+        },
+        {
+          "id": "B",
+          "text": "Reiss thinks that it should imitate the ancient building, whereas Nilsen thinks that it should look modern."
+        },
+        {
+          "id": "C",
+          "text": "Reiss objects to its effect on the look of the ruin, whereas Nilsen sees it as a necessary protection."
+        },
+        {
+          "id": "D",
+          "text": "Reiss believes that it will damage the wall paintings, whereas Nilsen believes that it will preserve them."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Reiss complains that the roof makes the stage look \"like an object in a shop window.\" Nilsen says that the paintings would have been lost without it. Choice A is incorrect because neither text discusses the cost of the roof. Choice B is incorrect because Reiss wants no roof at all; she doesn't ask for one that looks ancient. Choice D is incorrect because Reiss doesn't mention the paintings or any damage to them."
+    },
+    {
+      "id": "RW-0868",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\nResearchers in the city of Tavira compared children who belong to chess clubs with children who do not. The chess players scored noticeably higher on a mathematics test. Learning chess, the researchers conclude, improves children's skill in mathematics.\n\nText 2\nPsychologist Ottoline Kerr divided four hundred children into two groups by drawing names from a hat. One group had chess lessons for a year, and the other had drama lessons. Their scores in mathematics rose by the same amount. Kerr also noticed that the children who asked to continue with chess were mostly those who had been good at mathematics from the start.",
+      "prompt": "Based on the texts, how would Kerr (Text 2) most likely respond to the researchers' conclusion in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "She would argue that drama lessons improve scores in mathematics more than chess lessons do."
+        },
+        {
+          "id": "B",
+          "text": "She would argue that chess improves scores only when children play for more than a year."
+        },
+        {
+          "id": "C",
+          "text": "She would argue that a test is a poor way to measure children's skill in mathematics."
+        },
+        {
+          "id": "D",
+          "text": "She would argue that children who are already good at mathematics may be the ones who join chess clubs."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Kerr found that chess lessons raised mathematics scores no more than drama lessons did and that children who were already good at mathematics were the ones who wanted to continue. This offers another reason for the difference in Text 1. Choice A is incorrect because Kerr found that the scores of the two groups \"rose by the same amount.\" Choice B is incorrect because Kerr's study lasted a year, and she makes no claim about longer periods. Choice C is incorrect because Kerr used scores in mathematics in her own study."
+    },
+    {
+      "id": "RW-0869",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\nFor a century, only a few scholars a year visited the archive at Vale House to read its merchants' letters. Since the letters were scanned and put online, thousands of people have read them. Archivist Rolf Castillo is delighted. The fragile originals, he says, can now be locked away for good, because everything a reader could want is on the screen.\n\nText 2\nHistorian Bryony Tasker is grateful for the Vale House scans, which let her students read letters that they could never have traveled to see. But she still asks for the paper itself. By holding a letter up to the light, she once found the papermaker's mark, which proved that the letter was written ten years later than its date claims. No scan shows such a mark.",
+      "prompt": "Based on the texts, Castillo (Text 1) and Tasker (Text 2) would most likely agree with which statement?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Some facts about the letters can be learned only from the originals."
+        },
+        {
+          "id": "B",
+          "text": "Scanning the letters has allowed more people to read them."
+        },
+        {
+          "id": "C",
+          "text": "Many of the letters were written later than their dates claim."
+        },
+        {
+          "id": "D",
+          "text": "Readers no longer have a good reason to handle the original letters."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Castillo says that thousands of people have read the letters since they were scanned, and Tasker says that the scans let her students read letters that they could never have traveled to see. Choice A is incorrect because this is Tasker's view; Castillo says that \"everything a reader could want is on the screen.\" Choice C is incorrect because Tasker describes only one such letter, and Castillo doesn't mention the dates of the letters. Choice D is incorrect because this is Castillo's view; Tasker still needs the originals for some of her work."
+    },
+    {
+      "id": "RW-0870",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\nIn the 1820s, composer Aurel Lindholm marked an exact speed on each of his piano pieces. Most pianists today find the speeds almost impossible to play. Some scholars think that they know why: the device that Lindholm used to measure them must have been broken.\n\nText 2\nPianist Noor Haddadi performs Lindholm's music on a piano built in 1823. Its keys are lighter than those of a modern piano, and they don't have to be pressed as far. Its notes also fade sooner, so quick passages stay clear. At the speeds that Lindholm marked, Haddadi says, the pieces feel perfectly natural.",
+      "prompt": "Based on the texts, how would Haddadi (Text 2) most likely respond to the scholars' explanation in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "She would argue that the speeds suit the instruments of Lindholm's own time."
+        },
+        {
+          "id": "B",
+          "text": "She would agree that the device was broken but say that its errors were small."
+        },
+        {
+          "id": "C",
+          "text": "She would argue that pianists in the 1820s were more skillful than pianists are today."
+        },
+        {
+          "id": "D",
+          "text": "She would argue that Lindholm didn't expect pianists to follow the speeds he marked."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Haddadi finds that the marked speeds \"feel perfectly natural\" on a piano built in 1823. This suggests that the marks are right for such instruments and that no device was broken. Choice B is incorrect because Haddadi gives a reason to think that the marked speeds were correct. Choice C is incorrect because Haddadi points to differences between pianos, not between pianists. Choice D is incorrect because Haddadi says that the pieces feel natural at the marked speeds, not that the marks were meant to be ignored."
+    },
+    {
       "id": "RW-0013",
       "section": "rw",
       "domain": "Craft and Structure",
