@@ -1233,6 +1233,64 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is correct. The sample was drawn from the whole company, so its result describes the whole company. Preferences may differ from one department to another, and only a few people from any one department are likely to be in the sample.\n\nChoice B is incorrect. These are plausible values for the whole company. They don't tell us about the manager's department.\n\nChoice C is incorrect. Random selection allows a conclusion about all the employees taken together, not about each department.\n\nChoice D is incorrect. A random sample of $500$ can represent the company well, as the margin of error of $4$ percentage points shows."
+    },
+    {
+      "id": "M-0964",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In a study, $1{,}000$ volunteers with colds were randomly assigned to two groups. For one week, the $800$ volunteers in one group drank an herbal tea every day, and the $200$ volunteers in the other group drank only water. By the end of the week, $400$ of the $1{,}000$ volunteers had recovered, and $80\\%$ of those who had recovered had been drinking the tea. Which conclusion is best supported by the study?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Volunteers who drank the tea were $4$ times as likely to recover as those who drank water."
+        },
+        {
+          "id": "B",
+          "text": "The tea caused about $80\\%$ of the volunteers who drank it to recover."
+        },
+        {
+          "id": "C",
+          "text": "The study gives no evidence that the tea helped the volunteers recover."
+        },
+        {
+          "id": "D",
+          "text": "Nothing can be concluded about the tea, because the two groups were not the same size."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Of the $400$ volunteers who recovered, $0.80(400) = 320$ had been drinking the tea and $80$ had been drinking water. So $\\frac{320}{800} = 40\\%$ of the tea group recovered and $\\frac{80}{200} = 40\\%$ of the water group recovered. The percents are equal, so there is no evidence that the tea helped.\n\nChoice A is incorrect. The number of volunteers who recovered was $4$ times as great in the tea group, but that group was also $4$ times as large.\n\nChoice B is incorrect. This confuses the percent of recovered volunteers who drank the tea, $80\\%$, with the percent of tea drinkers who recovered, $40\\%$.\n\nChoice D is incorrect. Groups of different sizes can be compared by percents. Here, $40\\%$ of each group recovered."
+    },
+    {
+      "id": "M-0965",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A researcher randomly assigned $120$ student volunteers to two groups. For six weeks, the students in Group 1 studied vocabulary with a new app for $40$ minutes a day, and the students in Group 2 studied it from printed lists for $20$ minutes a day. At the end, the mean improvement on a vocabulary test was much greater for Group 1 than for Group 2. Which conclusion about these volunteers is best supported by the study?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Using the app caused greater improvement than using printed lists did."
+        },
+        {
+          "id": "B",
+          "text": "Using the app for $40$ minutes a day caused greater improvement than using printed lists for $20$ minutes a day did."
+        },
+        {
+          "id": "C",
+          "text": "Using the app and studying for more time each caused part of the improvement."
+        },
+        {
+          "id": "D",
+          "text": "No conclusion about cause can be drawn, because the two groups differed in more than one way."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The students were randomly assigned, so the difference can be credited to what the two groups did. The groups differed in both the study method and the study time, so the study supports a conclusion only about the two together.\n\nChoice A is incorrect. Group 1 also studied for twice as long, so the study does not show that the app by itself made the difference.\n\nChoice C is incorrect. All of the difference might be due to the app or all of it to the extra time. The study can't separate them.\n\nChoice D is incorrect. Since the students were randomly assigned, the study does show that one combination of method and time caused greater improvement than the other."
     }
   ]
 }

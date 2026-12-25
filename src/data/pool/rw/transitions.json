@@ -3212,6 +3212,36 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is the best answer. The seeds need a rare combination of events in order to sprout. \"Even then\" shows that most of the seedlings die although these conditions have been met. Choice A is incorrect because the poor odds don't replace the fire and the rain; they are a further difficulty. Choice B is incorrect because the seedlings that die in their first summer have already sprouted, so the sentence describes what happens after the fire and the rain, not before. Choice D is incorrect because \"In that case\" would present the poor odds as what one would expect after the fire and the rain, but good conditions would be expected to improve the odds."
+    },
+    {
+      "id": "RW-1058",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "The inspectors found nothing in the bookkeeper's accounts to show that any money had been taken. ______ they found that the accounts had been kept so badly that, if any had been, there would have been nothing to show it.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In other words,"
+        },
+        {
+          "id": "B",
+          "text": "As a result,"
+        },
+        {
+          "id": "C",
+          "text": "Likewise,"
+        },
+        {
+          "id": "D",
+          "text": "Then again,"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The first sentence seems to clear the bookkeeper. The second takes back much of that comfort, since the accounts could not have shown a theft. \"Then again\" introduces a second thought like this. Choice A is incorrect because the second sentence does not restate the first. It gives a reason why the first proves little. Choice B is incorrect because the bad accounts are not a result of finding no sign of theft. Choice C is incorrect because the second sentence does not add a similar point. It weakens what the first seems to show."
     }
   ]
 }

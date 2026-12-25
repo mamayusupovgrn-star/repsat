@@ -1329,6 +1329,40 @@
         "displayAnswer": "10"
       },
       "explanation": "If the predicted value is $p$, then $30 = 1.2p$, so $p = 25$. The line predicts $1.5(10) + b = 15 + b$ for $x = 10$. So $15 + b = 25$ and $b = 10$."
+    },
+    {
+      "id": "M-0980",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: models and scatterplots",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A line of best fit for a scatterplot is used to predict $y$ from $x$. Two of the data points in the scatterplot are $(4, 60)$ and $(13, 60)$. The $y$-value of $(4, 60)$ is $25\\%$ greater than the $y$-value that the line predicts for $x = 4$. The $y$-value of $(13, 60)$ is $20\\%$ less than the $y$-value that the line predicts for $x = 13$. What $y$-value does the line predict for $x = 0$?",
+      "acceptedAnswers": {
+        "exactRational": "36",
+        "acceptedDecimals": [
+          "36"
+        ],
+        "displayAnswer": "36"
+      },
+      "explanation": "Let $u$ be the $y$-value that the line predicts for $x = 4$. Then $1.25u = 60$, so $u = 48$. Let $v$ be the $y$-value that the line predicts for $x = 13$. Then $0.80v = 60$, so $v = 75$. The line passes through $(4, 48)$ and $(13, 75)$, so its slope is $\\frac{75 - 48}{13 - 4} = 3$. For $x = 0$, the line predicts $48 - 3(4) = 36$."
+    },
+    {
+      "id": "M-0981",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: models and scatterplots",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The number of subscribers to a newsletter is modeled by $f(t) = a(b)^t$, where $a$ and $b$ are positive constants and $t$ is the number of months since the newsletter was started. According to the model, the number of subscribers increases by $120$ from $t = 1$ to $t = 2$ and by $180$ from $t = 2$ to $t = 3$. What is the value of $a$?",
+      "acceptedAnswers": {
+        "exactRational": "160",
+        "acceptedDecimals": [
+          "160"
+        ],
+        "displayAnswer": "160"
+      },
+      "explanation": "The increase from $t = 1$ to $t = 2$ is $ab^2 - ab = ab(b - 1) = 120$. The increase from $t = 2$ to $t = 3$ is $ab^3 - ab^2 = ab^2(b - 1) = 180$. Dividing the second equation by the first gives $b = \\frac{180}{120} = 1.5$. Then $a(1.5)(0.5) = 120$, so $0.75a = 120$ and $a = 160$. To check, the model gives $240$, $360$, and $540$ for $t = 1$, $2$, and $3$."
     }
   ]
 }

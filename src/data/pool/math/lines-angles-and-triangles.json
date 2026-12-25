@@ -1188,6 +1188,52 @@
       ],
       "correctAnswer": "D",
       "explanation": "Choice D is correct. With this information, the known angle is not between the two known sides. Two triangles can have two pairs of equal sides and an equal angle that is not between them without being congruent, so this is not enough.\n\nChoice A is incorrect. Angle $B$ lies between sides $\\overline{AB}$ and $\\overline{BC}$, so this would prove congruence by side-angle-side.\n\nChoice B is incorrect. Side $\\overline{AB}$ lies between angles $A$ and $B$, so this would prove congruence by angle-side-angle.\n\nChoice C is incorrect. With two pairs of congruent angles and one pair of equal sides, this would prove congruence by angle-angle-side."
+    },
+    {
+      "id": "M-0968",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In triangle $ABC$, point $D$ lies on $\\overline{AB}$ and point $E$ lies on $\\overline{AC}$ so that $\\overline{DE}$ is parallel to $\\overline{BC}$. The area of triangle $ADE$ is equal to the area of quadrilateral $DBCE$. If $AB = 12$, what is the length of $\\overline{AD}$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$6$"
+        },
+        {
+          "id": "B",
+          "text": "$8$"
+        },
+        {
+          "id": "C",
+          "text": "$6\\sqrt{3}$"
+        },
+        {
+          "id": "D",
+          "text": "$6\\sqrt{2}$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Since $\\overline{DE}$ is parallel to $\\overline{BC}$, triangle $ADE$ is similar to triangle $ABC$. The two regions have equal areas, so the area of triangle $ADE$ is $\\frac{1}{2}$ of the area of triangle $ABC$. The ratio of the areas is the square of the ratio of the sides, so $\\left(\\frac{AD}{12}\\right)^2 = \\frac{1}{2}$. Then $AD^2 = 72$, and $AD = 6\\sqrt{2}$.\n\nChoice A is incorrect. This uses $\\frac{1}{2}$ as the ratio of the sides. With $AD = 6$, the area of triangle $ADE$ would be only $\\frac{1}{4}$ of the area of triangle $ABC$.\n\nChoice B is incorrect. With $AD = 8$, the area of triangle $ADE$ would be $\\frac{4}{9}$ of the area of triangle $ABC$, not $\\frac{1}{2}$.\n\nChoice C is incorrect. With $AD = 6\\sqrt{3}$, the area of triangle $ADE$ would be $\\frac{3}{4}$ of the area of triangle $ABC$."
+    },
+    {
+      "id": "M-0969",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In regular pentagon $ABCDE$, diagonals $\\overline{AC}$ and $\\overline{BE}$ intersect at point $P$. What is the measure, in degrees, of angle $APE$?",
+      "acceptedAnswers": {
+        "exactRational": "72",
+        "acceptedDecimals": [
+          "72"
+        ],
+        "displayAnswer": "72"
+      },
+      "explanation": "Each interior angle of a regular pentagon measures $\\frac{(5 - 2)(180^\\circ)}{5} = 108^\\circ$. In triangle $ABC$, $AB = BC$ and angle $B$ measures $108^\\circ$, so angle $BAC$ measures $\\frac{180^\\circ - 108^\\circ}{2} = 36^\\circ$. In the same way, in triangle $ABE$, $AB = AE$, so angle $ABE$ measures $36^\\circ$. Angle $APE$ is an exterior angle of triangle $ABP$, so its measure is the sum of the measures of angles $PAB$ and $ABP$, which is $36^\\circ + 36^\\circ = 72^\\circ$."
     }
   ]
 }

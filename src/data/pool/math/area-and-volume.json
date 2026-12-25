@@ -1069,6 +1069,52 @@
         "displayAnswer": "180"
       },
       "explanation": "Let the edge lengths be $x$, $y$, and $z$, with $xy = 18$, $yz = 30$, and $xz = 60$. Multiplying the three equations gives $(xyz)^2 = 18 \\cdot 30 \\cdot 60 = 32{,}400$. So the volume is $xyz = \\sqrt{32{,}400} = 180$ cubic inches. (The edges are $6$, $3$, and $10$ inches long.)"
+    },
+    {
+      "id": "M-0960",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A tank in the shape of a rectangular prism has a base that is $30$ centimeters long and $20$ centimeters wide. The tank is $35$ centimeters tall and contains water to a depth of $10$ centimeters. A solid metal block in the shape of a rectangular prism, with a base that is $10$ centimeters by $10$ centimeters and a height of $24$ centimeters, is placed upright on the bottom of the tank. By how many centimeters does the depth of the water increase?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2$"
+        },
+        {
+          "id": "B",
+          "text": "$4$"
+        },
+        {
+          "id": "C",
+          "text": "$12$"
+        },
+        {
+          "id": "D",
+          "text": "$14$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The volume of the water is $30(20)(10) = 6{,}000$ cubic centimeters. The block takes up $100$ of the $600$ square centimeters at the bottom of the tank, so the water around it has a base area of $500$ square centimeters. The new depth is $\\frac{6{,}000}{500} = 12$ centimeters. This is less than the height of the block, so the top of the block is above the water, and the depth increases by $12 - 10 = 2$ centimeters.\n\nChoice B is incorrect. This divides the volume of the whole block, $2{,}400$ cubic centimeters, by $600$. The block is not completely under the water, so it does not push up that much water.\n\nChoice C is incorrect. This is the new depth of the water, not the increase.\n\nChoice D is incorrect. This is the depth that the water would have if the whole block were under the water."
+    },
+    {
+      "id": "M-0961",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A cube is placed inside a sphere so that all eight vertices of the cube lie on the sphere. The volume of the sphere is $36\\pi$ cubic inches. What is the surface area, in square inches, of the cube?",
+      "acceptedAnswers": {
+        "exactRational": "72",
+        "acceptedDecimals": [
+          "72"
+        ],
+        "displayAnswer": "72"
+      },
+      "explanation": "Let $r$ be the radius of the sphere. Then $\\frac{4}{3}\\pi r^3 = 36\\pi$, so $r^3 = 27$ and $r = 3$. The diagonal of the cube, from one vertex to the opposite vertex, is a diameter of the sphere, so its length is $6$. If the edge length of the cube is $s$, then $s^2 + s^2 + s^2 = 6^2$, so $3s^2 = 36$ and $s^2 = 12$. The surface area of the cube is $6s^2 = 72$ square inches."
     }
   ]
 }

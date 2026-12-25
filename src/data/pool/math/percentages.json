@@ -1057,6 +1057,52 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is correct. If the regular price is $r$ dollars, then $d = (0.85r)(1.08)$, so $r = \\frac{d}{(0.85)(1.08)}$. The discount is $15\\%$ of the regular price, which is $0.15r = \\frac{0.15d}{(0.85)(1.08)}$.\n\nChoice B is incorrect. This is the regular price, not the amount of the discount.\n\nChoice C is incorrect. The regular price is found by dividing $d$ by $(0.85)(1.08)$, not by multiplying.\n\nChoice D is incorrect. This takes $15\\%$ of the discounted price, $\\frac{d}{1.08}$, instead of $15\\%$ of the regular price."
+    },
+    {
+      "id": "M-0972",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The positive number $a$ is $p\\%$ greater than the number $b$, and $b$ is $q\\%$ less than $a$. If $p$ is $1.4$ times $q$, what is the value of $p$?",
+      "acceptedAnswers": {
+        "exactRational": "40",
+        "acceptedDecimals": [
+          "40"
+        ],
+        "displayAnswer": "40"
+      },
+      "explanation": "Since $a$ is $p\\%$ greater than $b$, $a - b = \\frac{p}{100}b$. Since $b$ is $q\\%$ less than $a$, $a - b = \\frac{q}{100}a$. So $pb = qa$, and $\\frac{p}{q} = \\frac{a}{b}$. Since $p$ is $1.4$ times $q$, $\\frac{a}{b} = 1.4$. This means that $a$ is $40\\%$ greater than $b$, so $p = 40$. To check, if $b = 100$ and $a = 140$, then $b$ is $\\frac{40}{140}$, or about $28.57\\%$, less than $a$, and $1.4(28.57) \\approx 40$."
+    },
+    {
+      "id": "M-0973",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A shop sells a certain lamp at a price for which its profit on each lamp is $40\\%$ of the selling price. The profit is the selling price minus what the lamp costs the shop. If the cost of the lamp to the shop increases by $25\\%$ and the selling price does not change, by what percent does the profit on each lamp decrease?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$15\\%$"
+        },
+        {
+          "id": "B",
+          "text": "$25\\%$"
+        },
+        {
+          "id": "C",
+          "text": "$37.5\\%$"
+        },
+        {
+          "id": "D",
+          "text": "$62.5\\%$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Suppose that the selling price is $\\$100$. Then the profit is $\\$40$ and the cost is $\\$60$. After an increase of $25\\%$, the cost is $1.25(60) = 75$ dollars, so the profit is $100 - 75 = 25$ dollars. The profit decreases by $\\frac{40 - 25}{40} = \\frac{15}{40} = 37.5\\%$.\n\nChoice A is incorrect. The profit decreases from $40\\%$ to $25\\%$ of the selling price. That is a decrease of $15\\%$ of the selling price, not of the profit.\n\nChoice B is incorrect. This is the percent by which the cost increases. The cost and the profit are different amounts, so they do not change by the same percent.\n\nChoice D is incorrect. The new profit is $62.5\\%$ of the old profit, so the decrease is $100\\% - 62.5\\% = 37.5\\%$."
     }
   ]
 }

@@ -1111,6 +1111,52 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is correct. In the sample, $\\frac{48}{240} = \\frac{1}{5}$ of the adults own a bicycle and ride it at least once a week. That suggests $\\frac{1}{5}(30{,}000) = 6{,}000$ such adults in the county. At a mean of $9$ miles each, they ride about $6{,}000 \\cdot 9 = 54{,}000$ miles per week.\n\nChoice B is incorrect. This uses all bicycle owners, $\\frac{72}{240}$ of the adults, instead of only those who ride at least once a week.\n\nChoice C is incorrect. This applies $\\frac{48}{72}$, the fraction of bicycle owners who ride weekly, to all the adults in the county.\n\nChoice D is incorrect. This multiplies $9$ miles by the number of all the adults in the county."
+    },
+    {
+      "id": "M-0966",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In an election with exactly two candidates, Lee and Moss, all $8{,}000$ voters in a town will vote, each for one of the two. In a poll of a random sample of the voters, $53\\%$ said that they will vote for Lee, with a margin of error of $4$ percentage points. Based on the poll and its margin of error, what is the greatest plausible number of votes by which Moss could win the election?",
+      "acceptedAnswers": {
+        "exactRational": "160",
+        "acceptedDecimals": [
+          "160"
+        ],
+        "displayAnswer": "160"
+      },
+      "explanation": "The percent of voters who will vote for Lee is plausibly between $49\\%$ and $57\\%$. Moss does best when Lee gets the least, $49\\%$. Then Moss gets $100\\% - 49\\% = 51\\%$. The difference is $2\\%$ of the $8{,}000$ votes, which is $0.02(8{,}000) = 160$ votes."
+    },
+    {
+      "id": "M-0967",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A delivery company timed random samples of its trips on two routes. On Route A, the mean time was $52$ minutes, with a margin of error of $3$ minutes. On Route B, the mean time was $48$ minutes, with a margin of error of $4$ minutes. Based on these results, which of the following is a plausible value for the number of minutes by which the mean time of all trips on Route B is greater than the mean time of all trips on Route A?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$1$"
+        },
+        {
+          "id": "B",
+          "text": "$4$"
+        },
+        {
+          "id": "C",
+          "text": "$7$"
+        },
+        {
+          "id": "D",
+          "text": "$11$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The mean time of all trips on Route A is plausibly between $49$ and $55$ minutes, and the mean time of all trips on Route B is plausibly between $44$ and $52$ minutes. The mean for Route B is greater than the mean for Route A by the most when Route B is at $52$ and Route A is at $49$, a difference of $3$ minutes. So $1$ is plausible, and any number greater than $3$ is not.\n\nChoice B is incorrect. In the samples, the mean time for Route A was $4$ minutes greater than the mean time for Route B, not the other way around.\n\nChoice C is incorrect. This is the sum of the two margins of error. The sample mean for Route B is $4$ minutes less than for Route A, so the greatest plausible difference in favor of Route B is $7 - 4 = 3$.\n\nChoice D is incorrect. This is the greatest plausible number of minutes by which the mean time for Route A is greater than the mean time for Route B."
     }
   ]
 }

@@ -4312,6 +4312,130 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is the best answer. If the mineral had become too scarce and expensive, the potters would probably have cut back too. That they did not suggests that the painters had some other reason. Choice B is incorrect because this fits the hypothesis, since wealthy families could have paid for an expensive color. Choice C is incorrect because this is what one would expect if blue had become hard to get, so it does not weaken the hypothesis. Choice D is incorrect because this supports the hypothesis, since painters kept using blue where the mineral could still be brought in."
+    },
+    {
+      "id": "RW-1055",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Fish bones are common in the older kitchen waste of the island of Kell, but there are none in the waste that its people threw away after about the year 1200. Many archaeologists suppose that the fish near the island had disappeared. Archaeologist Brigid Soyinka hypothesizes instead that the islanders had come to believe that it was wrong to eat fish.",
+      "prompt": "Which finding, if true, would most directly support Soyinka's hypothesis over the other explanation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Fish bones are common in the waste left on the island after 1200 by the crews of passing ships, who caught their food nearby."
+        },
+        {
+          "id": "B",
+          "text": "Small stone carvings of fish have been found in many of the island's graves from after 1200."
+        },
+        {
+          "id": "C",
+          "text": "Sheep bones are much more common in the waste that the islanders threw away after 1200 than in the older waste."
+        },
+        {
+          "id": "D",
+          "text": "The fish bones thrown away in the years just before 1200 come from smaller fish than the bones thrown away earlier."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. If visiting crews could still catch and eat fish there, the fish had not disappeared. The islanders must have had some other reason for not eating them, as Soyinka supposes. Choice B is incorrect because this suggests that fish had a special meaning, but the islanders might also have carved them because real fish had disappeared. It does not show that there were still fish to eat. Choice C is incorrect because the islanders would have needed other food whether the fish had disappeared or had been forbidden, so this fits both explanations. Choice D is incorrect because this suggests that the fish were becoming scarce, which supports the other explanation."
+    },
+    {
+      "id": "RW-1056",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "In 2005, a law in Vessland required cyclists to use lights after dark. In the next three years, the number of cyclists hurt in accidents after dark fell by 20 percent. The government credited the lights. Researcher Dana Whitcombe hypothesizes instead that many people gave up cycling because they did not like the new law and that there were simply fewer cyclists to be hurt.",
+      "prompt": "Which finding, if true, would most directly support Whitcombe's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Most of the cyclists who were hurt in accidents after dark in the three years after 2005 had been using lights."
+        },
+        {
+          "id": "B",
+          "text": "Many cyclists said in 2005 that they did not like having to buy lights and that the law was unnecessary."
+        },
+        {
+          "id": "C",
+          "text": "The number of cyclists hurt in accidents during the day also fell by about 20 percent in the same three years."
+        },
+        {
+          "id": "D",
+          "text": "The number of cyclists hurt in accidents after dark had already been falling slowly for several years before 2005."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Lights would not prevent accidents during the day. If many people had given up cycling, however, accidents would fall both by day and after dark, which is what this finding shows. Choice A is incorrect because if nearly all cyclists used lights after 2005, this is what one would expect however well the lights worked. It says nothing about how many people cycled. Choice B is incorrect because this shows that the law was not popular, but it does not show that anyone gave up cycling because of it. Choice D is incorrect because this gives a reason to doubt that the law caused all of the fall, but it does not suggest that the law led people to give up cycling."
+    },
+    {
+      "id": "RW-1057",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Between 2000 and 2010, the country of Astrava ran a campaign against smoking, and the share of its people who smoked fell. Health researcher Paulina Drăgan argues that the campaign worked almost entirely by keeping young people from starting to smoke, not by persuading people who already smoked to stop.",
+      "prompt": "Which choice best describes data from the table that support Drăgan's argument?",
+      "assets": [
+        {
+          "id": "RW-1057-T1",
+          "kind": "table",
+          "title": "Share of people in Astrava who smoked, by age",
+          "altText": "Ages 15 to 24: 30 percent in 2000 and 14 percent in 2010. Ages 25 to 34: 34 percent in 2000 and 30 percent in 2010. Ages 35 to 44: 33 percent in 2000 and 34 percent in 2010.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Share of people in Astrava who smoked, by age",
+            "headers": [
+              "Age",
+              "2000",
+              "2010"
+            ],
+            "rows": [
+              [
+                "15 to 24",
+                "30%",
+                "14%"
+              ],
+              [
+                "25 to 34",
+                "34%",
+                "30%"
+              ],
+              [
+                "35 to 44",
+                "33%",
+                "34%"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "In 2010, people ages 35 to 44 were more than twice as likely to smoke as people ages 15 to 24, although the two groups had been about equally likely to smoke in 2000."
+        },
+        {
+          "id": "B",
+          "text": "People ages 15 to 24 were far less likely to smoke in 2010 than in 2000, but those who were 15 to 24 in 2000 were just as likely to smoke ten years later, at 25 to 34."
+        },
+        {
+          "id": "C",
+          "text": "People ages 25 to 34 were less likely to smoke in 2010 than in 2000, while people ages 35 to 44 were slightly more likely to smoke in 2010 than in 2000."
+        },
+        {
+          "id": "D",
+          "text": "The share of people who smoked fell from 30 percent to 14 percent among those ages 15 to 24, a much larger drop than the one among those ages 25 to 34."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The share of smokers ages 15 to 24 fell from 30 to 14 percent, so fewer young people were starting. The people who were 15 to 24 in 2000 were 25 to 34 in 2010, and their share stayed at 30 percent, so few had stopped. Choice A is incorrect because this shows that the difference between age groups grew, but it does not show whether the older people who smoked had stopped. Choice C is incorrect because these figures compare different people. They do not show whether anyone who smoked in 2000 had stopped by 2010. Choice D is incorrect because this supports the point about young people, but the drop among those ages 25 to 34 makes it seem that some smokers did stop, which the argument denies."
     }
   ]
 }

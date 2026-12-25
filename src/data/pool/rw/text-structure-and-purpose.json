@@ -2972,6 +2972,66 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is the best answer. The colleagues saw the list only as an admission of a mistake. The last sentence shows that it helped other teams find the same mistake in their own work. Choice B is incorrect because the colleagues are puzzled by the decision to publish the list, not by the catalog, and the last sentence shows that the decision was useful. Choice C is incorrect because the text doesn't say that Drew hesitated; the sentence describes what her colleagues thought. Choice D is incorrect because the last sentence says that other teams had been studying the reflections \"without knowing it.\""
+    },
+    {
+      "id": "RW-1061",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Is the Vale Codex genuine? The paper is of the right age, and so is the ink. The handwriting matches that of other books from the same workshop. Scholar Oona Fairweather grants all of this. Nor, she says, has she found a single mistake on any of its four hundred pages. The workshop's scribes copied for ten hours a day in poor light, and they were paid by the page. Fairweather has read every other book that they are known to have made. She has stopped counting the errors.",
+      "prompt": "Which choice best describes the function of the fifth sentence (\"Nor . . . pages\") in the overall structure of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It introduces a feature of the codex that may sound like a merit but that turns out to be a reason to doubt it."
+        },
+        {
+          "id": "B",
+          "text": "It explains how Fairweather was able to match the codex with other books from the workshop."
+        },
+        {
+          "id": "C",
+          "text": "It shows that the scribes took greater care with the codex than they took with other books."
+        },
+        {
+          "id": "D",
+          "text": "It completes a list of the features that lead Fairweather to conclude that the codex is genuine."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The sentence seems to add to the list of points in the codex's favor. But every other book from the workshop is full of errors, so a perfect one is suspicious. Choice B is incorrect because the match was made by the handwriting. The lack of mistakes makes the codex unlike the other books. Choice C is incorrect because this is one possible reason for the lack of mistakes, but the text goes on to show how unlikely such care was in that workshop. Choice D is incorrect because the sentence is placed as if it completed the list, but the rest of the text shows that the lack of mistakes counts against the codex."
+    },
+    {
+      "id": "RW-1062",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Did the violinist Ilka Verhaegen practice so much because she was gifted, or did she become gifted because she practiced so much? Writers have argued both sides. Her first teacher, asked about it at the age of ninety, said that the family had lived in two rooms above a tavern and that the music school was the only quiet place the child knew. Some afternoons, the teacher said, one heard no violin at all.",
+      "prompt": "Which choice best describes the main purpose of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To settle an argument about Verhaegen by showing that she became gifted because she practiced so much"
+        },
+        {
+          "id": "B",
+          "text": "To explain why writers have not been able to agree about how much Verhaegen practiced as a child"
+        },
+        {
+          "id": "C",
+          "text": "To suggest that both sides of an argument about Verhaegen rest on a mistaken idea of why she spent so much time at the school"
+        },
+        {
+          "id": "D",
+          "text": "To show that Verhaegen became a great violinist in spite of the poor home in which she grew up"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Both sides suppose that Verhaegen went to the school in order to practice. The teacher's memory suggests that she went there for the quiet and that some of the time she did not play at all. Choice A is incorrect because the teacher's memory does not support this side. It suggests that some of the time was not spent practicing. Choice B is incorrect because the writers agree that she practiced a great deal. They disagree about whether her gift was the cause or the result. Choice D is incorrect because the family's home is mentioned to explain why she went to the school, not as something that she had to overcome."
     }
   ]
 }

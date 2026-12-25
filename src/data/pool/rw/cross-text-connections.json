@@ -2852,6 +2852,66 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is the best answer. Sommer found that the crows avoid grass, so they do choose hard surfaces. But they dropped just as many walnuts when no cars were present, which suggests that they rely on the pavement and not on cars. Choice A is incorrect because Sommer found that the crows dropped walnuts \"just as often\" with cars as without them, so they showed no preference for cars. Choice B is incorrect because Sommer's observations suggest that the crows don't make use of cars at all. Choice D is incorrect because Sommer observed that the crows \"almost never\" dropped a walnut on grass, so they do pay attention to the surface."
+    },
+    {
+      "id": "RW-1063",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nThe town of Orsk built its great wall in the 1340s, and historian Benedikt Rausch has no doubt why. Raiders burned part of the town in 1340. The next year, for the first time, the townspeople agreed to pay a tax for a wall. \"Fear,\" he writes, \"laid every stone.\"\n\nText 2\nThe council of Orsk had asked the townspeople to pay for a wall in 1331 and again in 1336, and both times they had refused. Historian Sunniva Karr has read the council's plans. They say almost nothing about raiders. They say a great deal about gates: there were to be three of them, and every cart that entered would have to stop at one and pay a toll.",
+      "prompt": "Based on the texts, how would Karr (Text 2) most likely respond to Rausch's claim about fear (Text 1)?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Fear of raiders had little to do with the wall, since the townspeople had refused to pay for one before 1340."
+        },
+        {
+          "id": "B",
+          "text": "Fear of raiders led the council to plan a wall long before the raid of 1340 took place."
+        },
+        {
+          "id": "C",
+          "text": "Fear of raiders may explain why the townspeople agreed to pay for the wall but not why the council wanted one."
+        },
+        {
+          "id": "D",
+          "text": "Fear of raiders was something that the council encouraged so that the townspeople would agree to pay for the wall."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The townspeople refused twice before the raid and agreed just after it, so fear may well have changed their minds. But the council had wanted the wall for years, and its plans are about collecting tolls. Choice A is incorrect because the refusals came before the raid. That the townspeople agreed the year after it suggests that fear did play a part. Choice B is incorrect because the council did plan a wall before 1340, but its plans say almost nothing about raiders. Choice D is incorrect because Text 2 shows that the council had another reason to want a wall, but nothing suggests that it tried to make people afraid."
+    },
+    {
+      "id": "RW-1064",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nIn 1900, about forty languages were spoken in the Mirral Basin. Today there are nine. Linguist Anouk Pereira blames the road that was finished in 1931, which brought in merchants who spoke Palo, now the main language of the basin. As evidence, she notes that the languages spoken in villages near the road disappeared first, while those spoken far from it lasted longest.\n\nText 2\nThe Mirral road follows the Mirral River, and for good reason. Merchants had been carrying goods along the river by boat for a hundred years, and the road was built to serve their trade. Geographer Idris Kapadia adds that these merchants had always done business in Palo and that the villages far from the road are, of course, the villages far from the river.",
+      "prompt": "Based on the texts, how would Kapadia (Text 2) most likely respond to the evidence that Pereira presents in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "By arguing that the languages might have disappeared in the same order if the road had never been built"
+        },
+        {
+          "id": "B",
+          "text": "By arguing that contact with merchants had little to do with the disappearance of the languages"
+        },
+        {
+          "id": "C",
+          "text": "By arguing that the villages far from the road lost their languages as quickly as the villages near it did"
+        },
+        {
+          "id": "D",
+          "text": "By arguing that most of the languages had already disappeared by the time the road was finished"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The villages near the road were also near the river, where merchants had long spoken Palo. So the pattern that Pereira describes could be due to the river trade and does not show that the road was the cause. Choice B is incorrect because Text 2 stresses that merchants had done business in Palo for a hundred years. This suggests that contact with them mattered, but not only after the road was built. Choice C is incorrect because Text 2 does not question the order in which the languages disappeared. It offers another reason for it. Choice D is incorrect because Text 2 says that the merchants came before the road, but it does not say when any language disappeared."
     }
   ]
 }

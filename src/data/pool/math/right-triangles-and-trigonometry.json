@@ -1072,6 +1072,64 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is correct. Perpendicular segments from $A$ and $B$ to $\\overline{DC}$ cut off two congruent right triangles, each with a base of $\\frac{22 - 10}{2} = 6$ and a hypotenuse of $10$. The height is $\\sqrt{10^2 - 6^2} = 8$. So $\\sin D = \\frac{8}{10} = \\frac{4}{5}$.\n\nChoice A is incorrect. This is $\\cos D$, which is $\\frac{6}{10}$.\n\nChoice B is incorrect. This is the ratio of the base of the right triangle to its height.\n\nChoice D is incorrect. This is $\\tan D$, which is $\\frac{8}{6}$."
+    },
+    {
+      "id": "M-0978",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In right triangle $ABC$, angle $C$ is the right angle, and $\\tan A = 9\\tan B$. What is the value of $\\tan A$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{1}{3}$"
+        },
+        {
+          "id": "B",
+          "text": "$3$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{9}{2}$"
+        },
+        {
+          "id": "D",
+          "text": "$9$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. In a right triangle, $\\tan A = \\frac{BC}{AC}$ and $\\tan B = \\frac{AC}{BC}$, so $\\tan B = \\frac{1}{\\tan A}$. Substituting this into $\\tan A = 9\\tan B$ gives $\\tan A = \\frac{9}{\\tan A}$, so $(\\tan A)^2 = 9$. Since angle $A$ is acute, $\\tan A$ is positive, and $\\tan A = 3$.\n\nChoice A is incorrect. This is the value of $\\tan B$, not $\\tan A$.\n\nChoice C is incorrect. This divides $9$ by $2$ instead of taking its square root.\n\nChoice D is incorrect. This would be correct if $\\tan B$ were equal to $1$, but then $\\tan A$ would also be $1$."
+    },
+    {
+      "id": "M-0979",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In equilateral triangle $ABC$, each side has a length of $12$. Point $D$ lies on $\\overline{BC}$ so that $BD = 4$. What is the length of $\\overline{AD}$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$4\\sqrt{7}$"
+        },
+        {
+          "id": "B",
+          "text": "$6\\sqrt{3}$"
+        },
+        {
+          "id": "C",
+          "text": "$8\\sqrt{2}$"
+        },
+        {
+          "id": "D",
+          "text": "$4\\sqrt{10}$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Let $M$ be the midpoint of $\\overline{BC}$. Then $BM = 6$, and $\\overline{AM}$ is perpendicular to $\\overline{BC}$. In the $30^\\circ$-$60^\\circ$-$90^\\circ$ triangle $ABM$, $AM = 6\\sqrt{3}$. Since $BD = 4$, $DM = 6 - 4 = 2$. In right triangle $AMD$, $AD^2 = (6\\sqrt{3})^2 + 2^2 = 108 + 4 = 112$, so $AD = \\sqrt{112} = 4\\sqrt{7}$.\n\nChoice B is incorrect. This is the height of the triangle, which is the length of $\\overline{AD}$ only if $D$ is the midpoint of $\\overline{BC}$.\n\nChoice C is incorrect. This is $\\sqrt{12^2 - 4^2}$, which treats angle $ADB$ as a right angle.\n\nChoice D is incorrect. This is $\\sqrt{12^2 + 4^2}$, which treats angle $B$ as a right angle."
     }
   ]
 }

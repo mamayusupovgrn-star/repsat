@@ -1382,6 +1382,40 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is correct. Replacing $1$ and $9$, which add up to $10$, with two $5$s, which also add up to $10$, keeps the sum and the mean the same. The mean of both sets is $5$. The two values farthest from the mean were replaced with values equal to the mean, so Q is less spread out.\n\nChoice A is incorrect. The mean stays the same, but two values were moved from the ends to the mean, so the spread is smaller.\n\nChoice B is incorrect. Replacing $1$ with $5$ adds $4$ to the sum, but replacing $9$ with $5$ takes $4$ away, so the mean does not change.\n\nChoice D is incorrect. Moving values toward the mean makes the standard deviation smaller, not greater."
+    },
+    {
+      "id": "M-0970",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "When the number $50$ is added to a data set of $n$ numbers, the mean of the data set increases by $4$. When the number $50$ is then added to the new data set, the mean increases by $3$ more. What is the value of $n$?",
+      "acceptedAnswers": {
+        "exactRational": "6",
+        "acceptedDecimals": [
+          "6"
+        ],
+        "displayAnswer": "6"
+      },
+      "explanation": "Let $m$ be the mean of the original data set, and let $d = 50 - m$. Adding one $50$ to the $n$ numbers raises the mean by $\\frac{d}{n + 1}$, so $\\frac{d}{n + 1} = 4$. Adding two $50$s raises the mean by $\\frac{2d}{n + 2}$, so $\\frac{2d}{n + 2} = 4 + 3 = 7$. The first equation gives $d = 4(n + 1)$. Then $8(n + 1) = 7(n + 2)$, so $n = 6$. To check, $d = 28$ and $m = 22$: the means are $22$, $\\frac{182}{7} = 26$, and $\\frac{232}{8} = 29$."
+    },
+    {
+      "id": "M-0971",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A data set consists of the numbers $4$, $9$, $10$, $15$, and $x$. The mean of the data set is equal to its median. How many different values of $x$ are possible?",
+      "acceptedAnswers": {
+        "exactRational": "3",
+        "acceptedDecimals": [
+          "3"
+        ],
+        "displayAnswer": "3"
+      },
+      "explanation": "The mean is $\\frac{38 + x}{5}$. The median depends on where $x$ falls. If $x \\le 9$, the median is $9$, so $38 + x = 45$ and $x = 7$, which is at most $9$. If $9 < x < 10$, the median is $x$, so $38 + x = 5x$ and $x = 9.5$, which is between $9$ and $10$. If $x \\ge 10$, the median is $10$, so $38 + x = 50$ and $x = 12$, which is at least $10$. So there are $3$ possible values of $x$: $7$, $9.5$, and $12$."
     }
   ]
 }

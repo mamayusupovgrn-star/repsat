@@ -3002,6 +3002,36 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is the best answer. It reports the difference in sick days and shows why the plants may not explain it: the same offices had also been given new air filters. Choice A is incorrect because it points to a weakness in the conclusion but does not report what Obiora found about sick days. Choice C is incorrect because it reports the finding but presents the conclusion as sound. Choice D is incorrect because it reports the finding and mentions the filters, but it never mentions Obiora's conclusion or suggests that anything is wrong with it."
+    },
+    {
+      "id": "RW-1059",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "While researching suspension bridges, a student has taken the following notes:\n\n• In 1955, engineer Carl Wolfram wrote that a suspension bridge must have a stiff deck in order to survive strong winds.\n• The Orme Bridge opened in 1958 and has a stiff deck.\n• The Orme Bridge was damaged in 1970 by winds of 120 kilometers per hour.\n• The Halden Bridge opened in 1961 and has a flexible deck.\n• The Halden Bridge has been through fourteen storms with winds of more than 140 kilometers per hour and has never been damaged.",
+      "prompt": "The student wants to use an example to show that Wolfram's claim was mistaken. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The Halden Bridge, which opened in 1961, has never been damaged, although it has been through fourteen storms with winds of more than 140 kilometers per hour."
+        },
+        {
+          "id": "B",
+          "text": "Wolfram wrote that a suspension bridge must have a stiff deck to survive strong winds, but the Halden Bridge, whose deck is flexible, has come through fourteen severe storms undamaged."
+        },
+        {
+          "id": "C",
+          "text": "The Orme Bridge has a stiff deck, as Wolfram recommended in 1955, while the Halden Bridge, which opened three years later, has a flexible one."
+        },
+        {
+          "id": "D",
+          "text": "Wolfram wrote that a suspension bridge must have a stiff deck to survive strong winds, but the Orme Bridge, whose deck is stiff, was damaged by winds of 120 kilometers per hour."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Wolfram claimed that a bridge without a stiff deck cannot survive strong winds. The Halden Bridge has no stiff deck and has survived them, so it shows that he was mistaken. Choice A is incorrect because this leaves out both Wolfram's claim and the bridge's flexible deck, so it does not show that anyone was mistaken. Choice C is incorrect because this contrasts the two decks but does not say how either bridge has done in strong winds. Choice D is incorrect because Wolfram claimed that a stiff deck is necessary, not that it is always enough. A bridge with a stiff deck that was damaged does not contradict him."
     }
   ]
 }

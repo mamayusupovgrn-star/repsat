@@ -1078,6 +1078,52 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is correct. A point on the rim of the smaller wheel moves $8 \\cdot \\frac{5\\pi}{4} = 10\\pi$ inches. The larger wheel's rim moves the same distance, so its angle is $\\frac{10\\pi}{20} = \\frac{\\pi}{2}$ radians, which is $90^\\circ$.\n\nChoice A is incorrect. This multiplies $225^\\circ$ by the square of $\\frac{8}{20}$.\n\nChoice C is incorrect. This is the angle through which the smaller wheel turns. The wheels do not turn through equal angles.\n\nChoice D is incorrect. This multiplies $225^\\circ$ by $\\frac{20}{8}$ instead of $\\frac{8}{20}$."
+    },
+    {
+      "id": "M-0962",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, the graph of $x^2 + y^2 - 10x - 24y + 153 = 0$ is a circle. What is the greatest possible distance between the origin and a point on this circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$9$"
+        },
+        {
+          "id": "B",
+          "text": "$13$"
+        },
+        {
+          "id": "C",
+          "text": "$17$"
+        },
+        {
+          "id": "D",
+          "text": "$29$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Completing the squares gives $(x - 5)^2 + (y - 12)^2 = 25 + 144 - 153 = 16$, so the center is $(5, 12)$ and the radius is $4$. The distance from the origin to the center is $\\sqrt{5^2 + 12^2} = 13$. The point on the circle farthest from the origin lies on the line through the origin and the center, on the far side of the center, so its distance from the origin is $13 + 4 = 17$.\n\nChoice A is incorrect. This is $13 - 4$, the least possible distance.\n\nChoice B is incorrect. This is the distance from the origin to the center of the circle.\n\nChoice D is incorrect. This adds $16$, the square of the radius, to $13$."
+    },
+    {
+      "id": "M-0963",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "Two circles, one with a radius of $9$ and one with a radius of $4$, lie on the same side of line $\\ell$ and touch each other at exactly one point. Neither circle is inside the other. Line $\\ell$ is tangent to the larger circle at point $A$ and to the smaller circle at point $B$. What is the length of $\\overline{AB}$?",
+      "acceptedAnswers": {
+        "exactRational": "12",
+        "acceptedDecimals": [
+          "12"
+        ],
+        "displayAnswer": "12"
+      },
+      "explanation": "Let $P$ be the center of the larger circle and $Q$ be the center of the smaller circle. The circles touch at one point, so $PQ = 9 + 4 = 13$. The radii $\\overline{PA}$ and $\\overline{QB}$ are perpendicular to line $\\ell$, with $PA = 9$ and $QB = 4$. Draw a segment from $Q$ parallel to line $\\ell$ that meets $\\overline{PA}$ at point $R$. Then $QR = AB$ and $PR = 9 - 4 = 5$. In right triangle $PRQ$, $QR^2 = 13^2 - 5^2 = 144$, so $AB = 12$."
     }
   ]
 }

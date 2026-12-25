@@ -1032,6 +1032,64 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is correct. With $d$ dollars, the driver can buy $\\frac{d}{c}$ liters of fuel. Each liter takes the car $\\frac{100}{f}$ kilometers, so the distance is $\\frac{d}{c} \\cdot \\frac{100}{f} = \\frac{100d}{cf}$ kilometers.\n\nChoice B is incorrect. This multiplies by $c$ and $f$. With costlier fuel or a car that uses more of it, the distance should be shorter.\n\nChoice C is incorrect. This multiplies by the cost per liter. Dividing $d$ by $c$ gives the number of liters.\n\nChoice D is incorrect. This multiplies the number of liters by $\\frac{f}{100}$, the liters used per kilometer, instead of dividing by it."
+    },
+    {
+      "id": "M-0976",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In cleaning solution A, the ratio of acid to water is $1$ to $3$ by volume. In cleaning solution B, the ratio of acid to water is $2$ to $3$ by volume. If equal volumes of the two solutions are combined, what is the ratio of acid to water in the combined solution?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$13$ to $27$"
+        },
+        {
+          "id": "B",
+          "text": "$1$ to $2$"
+        },
+        {
+          "id": "C",
+          "text": "$13$ to $20$"
+        },
+        {
+          "id": "D",
+          "text": "$13$ to $40$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. In solution A, $\\frac{1}{4}$ of the volume is acid, and in solution B, $\\frac{2}{5}$ is acid. In $20$ liters of each, there are $5$ liters and $8$ liters of acid, for a total of $13$ liters. The combined solution has a volume of $40$ liters, so it contains $40 - 13 = 27$ liters of water. The ratio is $13$ to $27$.\n\nChoice B is incorrect. This adds the parts of the two ratios, $1 + 2$ and $3 + 3$. The parts are not the same size in the two solutions, since A has $4$ parts and B has $5$.\n\nChoice C is incorrect. This is the sum of the fractions $\\frac{1}{4}$ and $\\frac{2}{5}$, not the ratio of acid to water.\n\nChoice D is incorrect. This is the ratio of acid to the whole combined solution, not to water."
+    },
+    {
+      "id": "M-0977",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A driver plans to travel $120$ kilometers and wants the average speed for the whole trip to be $60$ kilometers per hour. Because of traffic, the average speed for the first $60$ kilometers is only $40$ kilometers per hour. What must the average speed, in kilometers per hour, be for the last $60$ kilometers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$80$"
+        },
+        {
+          "id": "B",
+          "text": "$90$"
+        },
+        {
+          "id": "C",
+          "text": "$100$"
+        },
+        {
+          "id": "D",
+          "text": "$120$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. To average $60$ kilometers per hour for $120$ kilometers, the whole trip must take $\\frac{120}{60} = 2$ hours. The first $60$ kilometers take $\\frac{60}{40} = 1.5$ hours, so $0.5$ hour is left. The average speed for the last $60$ kilometers must be $\\frac{60}{0.5} = 120$ kilometers per hour.\n\nChoice A is incorrect. The average of $40$ and $80$ is $60$, but the driver spends more time at the slower speed. With this speed, the trip would take $1.5 + 0.75 = 2.25$ hours.\n\nChoice B is incorrect. With this speed, the trip would take $1.5 + \\frac{2}{3}$ hours, which is more than $2$ hours.\n\nChoice C is incorrect. With this speed, the trip would take $1.5 + 0.6 = 2.1$ hours, which is more than $2$ hours."
     }
   ]
 }
