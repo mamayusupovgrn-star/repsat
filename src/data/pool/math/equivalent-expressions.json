@@ -882,6 +882,260 @@
       "explanation": "Choice D is correct. Both terms have the factor $(x + 2)(x - 5)$. Factoring it out leaves $(x + 2) - (x - 5) = 7$, so the expression equals $7(x + 2)(x - 5)$.\n\nChoice A is incorrect. This finds $(x + 2) - (x - 5)$ as $2 - 5$. Subtracting $-5$ adds $5$, so the difference is $7$.\n\nChoice B is incorrect. This adds $x + 2$ and $x - 5$ instead of subtracting.\n\nChoice C is incorrect. Each term has only one factor of $x + 2$ and one factor of $x - 5$ in common with the other, so neither factor is squared."
     },
     {
+      "id": "M-0847",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Which expression is equivalent to $\\sqrt[4]{16x^8y^2}$, where $x > 0$ and $y > 0$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2x^4\\sqrt{y}$"
+        },
+        {
+          "id": "B",
+          "text": "$4x^2\\sqrt{y}$"
+        },
+        {
+          "id": "C",
+          "text": "$2x^2\\sqrt{y}$"
+        },
+        {
+          "id": "D",
+          "text": "$4x^4y$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The fourth root of $16$ is $2$. The fourth root of $x^8$ is $x^{\\frac{8}{4}} = x^2$, and the fourth root of $y^2$ is $y^{\\frac{2}{4}} = \\sqrt{y}$. The product is $2x^2\\sqrt{y}$.\n\nChoice A is incorrect. This subtracts $4$ from the exponent of $x$ instead of dividing it by $4$.\n\nChoice B is incorrect. This takes the square root of $16$ instead of the fourth root.\n\nChoice D is incorrect. This is the square root of $16x^8y^2$, not the fourth root."
+    },
+    {
+      "id": "M-0848",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "The equation $(x + 3)(x^2 - 3x + k) = x^3 + 27$, where $k$ is a constant, is true for all values of $x$. What is the value of $k$?",
+      "acceptedAnswers": {
+        "exactRational": "9",
+        "acceptedDecimals": [
+          "9"
+        ],
+        "displayAnswer": "9"
+      },
+      "explanation": "The constant term on the left is $3k$, and the constant term on the right is $27$. So $3k = 27$ and $k = 9$. As a check, the $x$ terms on the left are $kx - 9x$, which add up to $0$ when $k = 9$."
+    },
+    {
+      "id": "M-0849",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The surface area $S$ of a closed cylindrical can with radius $r$ and height $h$ is given by $S = 2\\pi r^2 + 2\\pi rh$. Which equation correctly expresses $h$ in terms of $S$ and $r$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$h = \\frac{S}{2\\pi r} - r$"
+        },
+        {
+          "id": "B",
+          "text": "$h = \\frac{S}{2\\pi r} - 2\\pi r^2$"
+        },
+        {
+          "id": "C",
+          "text": "$h = \\frac{S}{2\\pi r} + r$"
+        },
+        {
+          "id": "D",
+          "text": "$h = \\frac{S}{4\\pi r^3}$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Subtracting $2\\pi r^2$ from both sides gives $S - 2\\pi r^2 = 2\\pi rh$. Dividing both sides by $2\\pi r$ gives $h = \\frac{S - 2\\pi r^2}{2\\pi r} = \\frac{S}{2\\pi r} - r$.\n\nChoice B is incorrect. This divides $S$ by $2\\pi r$ but doesn't divide $2\\pi r^2$ by it.\n\nChoice C is incorrect. This adds $2\\pi r^2$ to $S$ instead of subtracting it.\n\nChoice D is incorrect. This divides $S$ by both $2\\pi r^2$ and $r$. The term $2\\pi r^2$ is added in the formula, so it must be subtracted, not divided out."
+    },
+    {
+      "id": "M-0850",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Which expression is equivalent to $\\frac{x + 1}{2x} + \\frac{x - 2}{3x}$, where $x > 0$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{2x - 1}{5x}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{2x - 1}{6x}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{5x + 7}{6x}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{5x - 1}{6x}$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. With the common denominator $6x$, the sum is $\\frac{3(x + 1) + 2(x - 2)}{6x} = \\frac{3x + 3 + 2x - 4}{6x} = \\frac{5x - 1}{6x}$.\n\nChoice A is incorrect. This adds the numerators and adds the denominators.\n\nChoice B is incorrect. This uses the common denominator $6x$ but doesn't multiply the numerators by $3$ and $2$.\n\nChoice C is incorrect. This adds $4$ instead of subtracting it in $2(x - 2)$."
+    },
+    {
+      "id": "M-0851",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "The expression $(3x + 2)^2 - (3x - 2)^2$ is equivalent to $kx$, where $k$ is a constant. What is the value of $k$?",
+      "acceptedAnswers": {
+        "exactRational": "24",
+        "acceptedDecimals": [
+          "24"
+        ],
+        "displayAnswer": "24"
+      },
+      "explanation": "Expanding gives $(9x^2 + 12x + 4) - (9x^2 - 12x + 4)$. The terms $9x^2$ and $4$ cancel, which leaves $12x + 12x = 24x$. So $k = 24$."
+    },
+    {
+      "id": "M-0852",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Which expression is equivalent to $(x + 1)^2 - 5(x + 1) + 6$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$(x - 2)(x - 3)$"
+        },
+        {
+          "id": "B",
+          "text": "$(x - 1)(x - 2)$"
+        },
+        {
+          "id": "C",
+          "text": "$(x + 3)(x + 4)$"
+        },
+        {
+          "id": "D",
+          "text": "$(x + 1)(x + 2)$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Let $u = x + 1$. Then $u^2 - 5u + 6 = (u - 2)(u - 3)$. Replacing $u$ with $x + 1$ gives $(x + 1 - 2)(x + 1 - 3) = (x - 1)(x - 2)$.\n\nChoice A is incorrect. This factors $x^2 - 5x + 6$, as if $x + 1$ were $x$.\n\nChoice C is incorrect. This adds $2$ and $3$ to $x + 1$ instead of subtracting them.\n\nChoice D is incorrect. This has the wrong signs. Its constant term is $2$, but its $x$ term is $3x$ instead of $-3x$."
+    },
+    {
+      "id": "M-0853",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The area of a rectangle is $6x^2 + 11x - 10$ square centimeters, and its width is $2x + 5$ centimeters, where $x > 1$. Which expression represents the perimeter of the rectangle, in centimeters?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$3x - 2$"
+        },
+        {
+          "id": "B",
+          "text": "$10x + 6$"
+        },
+        {
+          "id": "C",
+          "text": "$5x + 3$"
+        },
+        {
+          "id": "D",
+          "text": "$10x + 14$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Factoring the area gives $6x^2 + 11x - 10 = (2x + 5)(3x - 2)$, so the length is $3x - 2$ centimeters. The perimeter is $2(2x + 5) + 2(3x - 2) = 4x + 10 + 6x - 4 = 10x + 6$ centimeters.\n\nChoice A is incorrect. This is the length of the rectangle, not its perimeter.\n\nChoice C is incorrect. This is the sum of the length and the width, which is half of the perimeter.\n\nChoice D is incorrect. This uses $3x + 2$ as the length instead of $3x - 2$."
+    },
+    {
+      "id": "M-0854",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "For all $a > 0$, $\\sqrt[3]{a^k} \\cdot \\sqrt{a} = a^2$, where $k$ is a constant. What is the value of $k$?",
+      "acceptedAnswers": {
+        "exactRational": "9/2",
+        "acceptedDecimals": [
+          "4.5"
+        ],
+        "displayAnswer": "9/2 (or 4.5)"
+      },
+      "explanation": "In exponent form, the equation is $a^{\\frac{k}{3}} \\cdot a^{\\frac{1}{2}} = a^2$. Multiplying powers with the same base adds the exponents, so $\\frac{k}{3} + \\frac{1}{2} = 2$. Then $\\frac{k}{3} = \\frac{3}{2}$ and $k = \\frac{9}{2}$."
+    },
+    {
+      "id": "M-0855",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Which expression is equivalent to $\\frac{x^2 - 4x}{x^2 - 16} \\cdot \\frac{x + 4}{x^2}$, where $x > 4$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{1}{x + 4}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{x - 4}{x}$"
+        },
+        {
+          "id": "C",
+          "text": "$x$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{1}{x}$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Factoring gives $\\frac{x(x - 4)}{(x - 4)(x + 4)} \\cdot \\frac{x + 4}{x^2}$. The factors $x - 4$ and $x + 4$ cancel, which leaves $\\frac{x}{x^2} = \\frac{1}{x}$.\n\nChoice A is incorrect. This cancels $\\frac{x}{x^2}$ incorrectly and leaves a factor of $x + 4$ in the denominator.\n\nChoice B is incorrect. This doesn't cancel the factor $x - 4$ in the numerator with the one in the denominator.\n\nChoice C is incorrect. This is the reciprocal of the correct expression."
+    },
+    {
+      "id": "M-0856",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Which expression is equivalent to $\\frac{6^{n + 2}}{3^n}$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$36(2)^n$"
+        },
+        {
+          "id": "B",
+          "text": "$2^{n + 2}$"
+        },
+        {
+          "id": "C",
+          "text": "$12(2)^n$"
+        },
+        {
+          "id": "D",
+          "text": "$36(3)^n$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Since $6^{n + 2} = 6^2 \\cdot 6^n = 36 \\cdot 6^n$ and $\\frac{6^n}{3^n} = \\left(\\frac{6}{3}\\right)^n = 2^n$, the expression is equivalent to $36(2)^n$.\n\nChoice B is incorrect. This divides $6$ by $3$ and keeps the exponent $n + 2$, but the exponent of $3$ is $n$, not $n + 2$.\n\nChoice C is incorrect. This multiplies $6$ by $2$ instead of squaring $6$.\n\nChoice D is incorrect. This subtracts the bases, $6 - 3$, instead of dividing them."
+    },
+    {
       "id": "M-0111",
       "section": "math",
       "domain": "Advanced Math",
@@ -1682,6 +1936,115 @@
         "displayAnswer": "15"
       },
       "explanation": "Using the rules of exponents, the first equation gives $3a - b = 12$ and the second gives $a + b = 8$. Adding these equations gives $4a = 20$, so $a = 5$ and $b = 3$. So $ab = 15$."
+    },
+    {
+      "id": "M-0857",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The expression $x^2 + kx - 24$, where $k$ is a constant, can be written as $(x + a)(x + b)$, where $a$ and $b$ are integers. How many different values of $k$ are possible?",
+      "acceptedAnswers": {
+        "exactRational": "8",
+        "acceptedDecimals": [
+          "8"
+        ],
+        "displayAnswer": "8"
+      },
+      "explanation": "The product $ab$ must be $-24$, and $k = a + b$. The pairs of integers with a product of $-24$ are $1$ and $-24$, $2$ and $-12$, $3$ and $-8$, $4$ and $-6$, and the same pairs with the signs switched. Their sums are $-23$, $-10$, $-5$, $-2$, $23$, $10$, $5$, and $2$, which are $8$ different values."
+    },
+    {
+      "id": "M-0858",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "If $x^2 = 3x + 1$, then $x^3$ can be written in the form $ax + b$, where $a$ and $b$ are integers. What is the value of $a + b$?",
+      "acceptedAnswers": {
+        "exactRational": "13",
+        "acceptedDecimals": [
+          "13"
+        ],
+        "displayAnswer": "13"
+      },
+      "explanation": "Multiplying both sides of $x^2 = 3x + 1$ by $x$ gives $x^3 = 3x^2 + x$. Replacing $x^2$ with $3x + 1$ gives $x^3 = 3(3x + 1) + x = 10x + 3$. So $a = 10$, $b = 3$, and $a + b = 13$."
+    },
+    {
+      "id": "M-0859",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The equation $(3x + a)(x - 2a) = 3x^2 + bx - 50$, where $a$ and $b$ are constants and $a > 0$, is true for all values of $x$. What is the value of $b$?",
+      "acceptedAnswers": {
+        "exactRational": "-25",
+        "acceptedDecimals": [
+          "-25"
+        ],
+        "displayAnswer": "-25"
+      },
+      "explanation": "The constant terms must be equal, so $-2a^2 = -50$, which gives $a^2 = 25$ and, since $a > 0$, $a = 5$. The $x$ terms on the left are $-6ax + ax = -5ax$, so $b = -5a = -25$."
+    },
+    {
+      "id": "M-0860",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "Working alone, a new printer can print an order of posters in $x$ hours, and an old printer can print the same order in $x + 3$ hours. If both printers work on the order together at these rates, which expression represents the number of hours they need to print it?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{2x + 3}{x(x + 3)}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{2x + 3}{2}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{x(x + 3)}{2x + 3}$"
+        },
+        {
+          "id": "D",
+          "text": "$2x + 3$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. In one hour, the printers complete $\\frac{1}{x} + \\frac{1}{x + 3} = \\frac{(x + 3) + x}{x(x + 3)} = \\frac{2x + 3}{x(x + 3)}$ of the order. The time for the whole order is the reciprocal of this rate, $\\frac{x(x + 3)}{2x + 3}$ hours.\n\nChoice A is incorrect. This is the fraction of the order that the printers complete in one hour, not the time for the whole order.\n\nChoice B is incorrect. This is the average of the two times. Working together, the printers need less time than either printer alone.\n\nChoice D is incorrect. This is the sum of the two times."
+    },
+    {
+      "id": "M-0861",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "$$\\frac{1}{a} = \\frac{1}{b} - \\frac{1}{c}$$ In the given equation, $a$, $b$, and $c$ are positive and $a > b$. Which equation correctly expresses $c$ in terms of $a$ and $b$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$c = \\frac{ab}{b - a}$"
+        },
+        {
+          "id": "B",
+          "text": "$c = \\frac{a - b}{ab}$"
+        },
+        {
+          "id": "C",
+          "text": "$c = b - a$"
+        },
+        {
+          "id": "D",
+          "text": "$c = \\frac{ab}{a - b}$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Solving for $\\frac{1}{c}$ gives $\\frac{1}{c} = \\frac{1}{b} - \\frac{1}{a} = \\frac{a - b}{ab}$. Taking the reciprocal of both sides gives $c = \\frac{ab}{a - b}$.\n\nChoice A is incorrect. This has the wrong sign. Since $a > b$, it would make $c$ negative.\n\nChoice B is incorrect. This is $\\frac{1}{c}$, not $c$.\n\nChoice C is incorrect. This takes the reciprocal of each term separately, which doesn't give an equivalent equation."
     }
   ]
 }

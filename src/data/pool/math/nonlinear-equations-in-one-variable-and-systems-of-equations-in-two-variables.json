@@ -862,6 +862,212 @@
       "explanation": "Raising both sides to the power $\\frac{2}{3}$ gives $x - 4 = 27^{\\frac{2}{3}} = (\\sqrt[3]{27})^2 = 3^2 = 9$. So $x = 13$. Check: $9^{\\frac{3}{2}} = (\\sqrt{9})^3 = 27$."
     },
     {
+      "id": "M-0862",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "The solutions to the equation $x^2 - 6x = 41$ can be written as $3 \\pm k\\sqrt{2}$, where $k$ is a positive constant. What is the value of $k$?",
+      "acceptedAnswers": {
+        "exactRational": "5",
+        "acceptedDecimals": [
+          "5"
+        ],
+        "displayAnswer": "5"
+      },
+      "explanation": "Adding $9$ to both sides completes the square: $x^2 - 6x + 9 = 50$, or $(x - 3)^2 = 50$. So $x - 3 = \\pm\\sqrt{50} = \\pm 5\\sqrt{2}$, and the solutions are $3 \\pm 5\\sqrt{2}$. This means $k = 5$."
+    },
+    {
+      "id": "M-0863",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "What are all the real solutions to the equation $x^2(x - 4) = 9x - 36$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-3$ and $3$ only"
+        },
+        {
+          "id": "B",
+          "text": "$-3$, $3$, and $4$"
+        },
+        {
+          "id": "C",
+          "text": "$3$ and $4$ only"
+        },
+        {
+          "id": "D",
+          "text": "$0$ and $4$ only"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The right side is $9(x - 4)$, so the equation can be rewritten as $x^2(x - 4) - 9(x - 4) = 0$, or $(x^2 - 9)(x - 4) = 0$. So $x^2 = 9$ or $x = 4$, and the solutions are $-3$, $3$, and $4$.\n\nChoice A is incorrect. This divides both sides by $x - 4$, which loses the solution $x = 4$. When $x = 4$, both sides equal $0$.\n\nChoice C is incorrect. This leaves out the negative solution to $x^2 = 9$.\n\nChoice D is incorrect. These values make the left side equal to $0$, but when $x = 0$, the right side is $-36$."
+    },
+    {
+      "id": "M-0864",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "$$\\frac{x}{x + 4} = \\frac{3}{x + 2}$$ What is the positive solution to the given equation?",
+      "acceptedAnswers": {
+        "exactRational": "4",
+        "acceptedDecimals": [
+          "4"
+        ],
+        "displayAnswer": "4"
+      },
+      "explanation": "Multiplying both sides by $(x + 4)(x + 2)$ gives $x(x + 2) = 3(x + 4)$, or $x^2 + 2x = 3x + 12$. So $x^2 - x - 12 = 0$, which factors as $(x - 4)(x + 3) = 0$. The positive solution is $x = 4$."
+    },
+    {
+      "id": "M-0865",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "The sum of the squares of two consecutive positive odd integers is $290$. What is the greater of the two integers?",
+      "acceptedAnswers": {
+        "exactRational": "13",
+        "acceptedDecimals": [
+          "13"
+        ],
+        "displayAnswer": "13"
+      },
+      "explanation": "If the lesser integer is $n$, the greater is $n + 2$. Then $n^2 + (n + 2)^2 = 290$, which simplifies to $2n^2 + 4n - 286 = 0$, or $n^2 + 2n - 143 = 0$. This factors as $(n + 13)(n - 11) = 0$. Since $n$ is positive, $n = 11$ and the greater integer is $13$."
+    },
+    {
+      "id": "M-0866",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, the graphs of $y = x^2 - 5$ and $y = 2x + 3$ intersect at the points $(x_1, y_1)$ and $(x_2, y_2)$. What is the value of $y_1 + y_2$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2$"
+        },
+        {
+          "id": "B",
+          "text": "$10$"
+        },
+        {
+          "id": "C",
+          "text": "$11$"
+        },
+        {
+          "id": "D",
+          "text": "$12$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. At the points of intersection, $x^2 - 5 = 2x + 3$, or $x^2 - 2x - 8 = 0$. This factors as $(x - 4)(x + 2) = 0$, so the $x$-coordinates are $4$ and $-2$. The $y$-coordinates are $2(4) + 3 = 11$ and $2(-2) + 3 = -1$, and their sum is $10$.\n\nChoice A is incorrect. This is the sum of the $x$-coordinates, $4 + (-2)$.\n\nChoice C is incorrect. This is the $y$-coordinate of only one of the points, $(4, 11)$.\n\nChoice D is incorrect. This uses $1$ instead of $-1$ as the $y$-coordinate of the second point."
+    },
+    {
+      "id": "M-0867",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "What are the solutions to the equation $2x^2 + 8x + 3 = 0$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$x = -2 \\pm \\sqrt{10}$"
+        },
+        {
+          "id": "B",
+          "text": "$x = 2 \\pm \\frac{\\sqrt{10}}{2}$"
+        },
+        {
+          "id": "C",
+          "text": "$x = -2 \\pm \\frac{\\sqrt{10}}{2}$"
+        },
+        {
+          "id": "D",
+          "text": "$x = -2 \\pm \\frac{\\sqrt{22}}{2}$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. By the quadratic formula, $x = \\frac{-8 \\pm \\sqrt{8^2 - 4(2)(3)}}{2(2)} = \\frac{-8 \\pm \\sqrt{40}}{4}$. Since $\\sqrt{40} = 2\\sqrt{10}$, this simplifies to $x = -2 \\pm \\frac{\\sqrt{10}}{2}$.\n\nChoice A is incorrect. This divides $-8$ by $4$ but doesn't divide $2\\sqrt{10}$ by $4$ correctly.\n\nChoice B is incorrect. This uses $8$ instead of $-8$ in the quadratic formula.\n\nChoice D is incorrect. This adds $4(2)(3)$ under the square root instead of subtracting it."
+    },
+    {
+      "id": "M-0868",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "In the equation $2x^2 + kx - 12 = 0$, $k$ is a constant. One solution to the equation is $4$. What is the other solution?",
+      "acceptedAnswers": {
+        "exactRational": "-3/2",
+        "acceptedDecimals": [
+          "-1.5"
+        ],
+        "displayAnswer": "-3/2 (or -1.5)"
+      },
+      "explanation": "Replacing $x$ with $4$ gives $32 + 4k - 12 = 0$, so $k = -5$. The equation $2x^2 - 5x - 12 = 0$ factors as $(x - 4)(2x + 3) = 0$, so the other solution is $-\\frac{3}{2}$. As a check, the product of the solutions is $4\\left(-\\frac{3}{2}\\right) = -6$, which equals $\\frac{-12}{2}$."
+    },
+    {
+      "id": "M-0869",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "The base of a triangle is $4$ centimeters longer than its height. The area of the triangle is $48$ square centimeters. What is the height, in centimeters, of the triangle?",
+      "acceptedAnswers": {
+        "exactRational": "8",
+        "acceptedDecimals": [
+          "8"
+        ],
+        "displayAnswer": "8"
+      },
+      "explanation": "If the height is $h$ centimeters, the base is $h + 4$ centimeters, so $\\frac{1}{2}h(h + 4) = 48$. Then $h^2 + 4h - 96 = 0$, which factors as $(h + 12)(h - 8) = 0$. Since the height is positive, $h = 8$."
+    },
+    {
+      "id": "M-0870",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "In the equation $x(x + 10) = c$, $c$ is a constant. If the equation has exactly one real solution, what is the value of $c$?",
+      "acceptedAnswers": {
+        "exactRational": "-25",
+        "acceptedDecimals": [
+          "-25"
+        ],
+        "displayAnswer": "-25"
+      },
+      "explanation": "The equation can be rewritten as $x^2 + 10x - c = 0$. It has exactly one real solution when its discriminant is $0$: $10^2 - 4(1)(-c) = 0$, or $100 + 4c = 0$. So $c = -25$. As a check, $x^2 + 10x + 25 = (x + 5)^2$, so the only solution is $x = -5$."
+    },
+    {
+      "id": "M-0871",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "What is the positive solution to the equation $3^{x^2 - 4x} = 243$?",
+      "acceptedAnswers": {
+        "exactRational": "5",
+        "acceptedDecimals": [
+          "5"
+        ],
+        "displayAnswer": "5"
+      },
+      "explanation": "Since $243 = 3^5$, the exponents must be equal: $x^2 - 4x = 5$. So $x^2 - 4x - 5 = 0$, which factors as $(x - 5)(x + 1) = 0$. The positive solution is $x = 5$."
+    },
+    {
       "id": "M-0141",
       "section": "math",
       "domain": "Advanced Math",
@@ -1708,6 +1914,115 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is correct. Find when the height is exactly $35$ meters: $-5t^2 + 30t + 10 = 35$, or $t^2 - 6t + 5 = 0$. Factoring gives $(t - 1)(t - 5) = 0$, so $t = 1$ or $t = 5$. The graph of $h$ opens downward, so the height is at least $35$ meters between these times, which is $5 - 1 = 4$ seconds.\n\nChoice A is incorrect. This is the time, in seconds, when the firework is highest.\n\nChoice C is incorrect. This is when the firework falls back to $35$ meters. It was below $35$ meters for the first second.\n\nChoice D is incorrect. This is the sum of the two times, $1 + 5$, instead of the difference."
+    },
+    {
+      "id": "M-0872",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In the equation $2x^2 - 9x + k = 0$, $k$ is a constant. The equation has two real solutions, $p$ and $q$. If $\\frac{1}{p} + \\frac{1}{q} = 3$, what is the value of $k$?",
+      "acceptedAnswers": {
+        "exactRational": "3",
+        "acceptedDecimals": [
+          "3"
+        ],
+        "displayAnswer": "3"
+      },
+      "explanation": "For this equation, the sum of the solutions is $p + q = \\frac{9}{2}$ and their product is $pq = \\frac{k}{2}$. Adding the fractions gives $\\frac{1}{p} + \\frac{1}{q} = \\frac{p + q}{pq} = \\frac{9}{2} \\div \\frac{k}{2} = \\frac{9}{k}$. So $\\frac{9}{k} = 3$ and $k = 3$."
+    },
+    {
+      "id": "M-0873",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "$$y = x^2 + c$$ $$y = 4x$$ In the $xy$-plane, the graphs of the given equations, where $c$ is a constant, intersect at exactly two points. Which of the following describes all possible values of $c$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$c < 4$"
+        },
+        {
+          "id": "B",
+          "text": "$c > 4$"
+        },
+        {
+          "id": "C",
+          "text": "$c \\le 4$"
+        },
+        {
+          "id": "D",
+          "text": "$c < 16$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. At a point of intersection, $x^2 + c = 4x$, or $x^2 - 4x + c = 0$. This equation has exactly two real solutions when its discriminant is positive: $(-4)^2 - 4c > 0$. So $16 > 4c$ and $c < 4$.\n\nChoice B is incorrect. For these values of $c$, the discriminant is negative, so the graphs don't intersect.\n\nChoice C is incorrect. This includes $c = 4$, for which the graphs intersect at only one point, $(2, 8)$.\n\nChoice D is incorrect. This leaves out the factor of $4$ in $16 - 4c$. For example, when $c = 10$, the discriminant is $-24$, so the graphs don't intersect."
+    },
+    {
+      "id": "M-0874",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In the equation $x^2 - kx + 2k = 0$, $k$ is a nonzero constant. If the equation has exactly one real solution, what is that solution?",
+      "acceptedAnswers": {
+        "exactRational": "4",
+        "acceptedDecimals": [
+          "4"
+        ],
+        "displayAnswer": "4"
+      },
+      "explanation": "The equation has exactly one real solution when its discriminant is $0$: $(-k)^2 - 4(2k) = 0$, or $k(k - 8) = 0$. Since $k$ is not $0$, $k = 8$. The equation becomes $x^2 - 8x + 16 = 0$, or $(x - 4)^2 = 0$, so the solution is $x = 4$."
+    },
+    {
+      "id": "M-0875",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A sheet of cardboard is $20$ inches long and $14$ inches wide. A square of the same size is cut from each corner, and the sides are folded up to make a box without a lid. The area of the bottom of the box is $160$ square inches. What is the volume, in cubic inches, of the box?",
+      "acceptedAnswers": {
+        "exactRational": "320",
+        "acceptedDecimals": [
+          "320"
+        ],
+        "displayAnswer": "320"
+      },
+      "explanation": "If each square has sides of $x$ inches, the bottom of the box is $20 - 2x$ inches by $14 - 2x$ inches. So $(20 - 2x)(14 - 2x) = 160$, which simplifies to $x^2 - 17x + 30 = 0$, or $(x - 2)(x - 15) = 0$. The sheet is only $14$ inches wide, so $x = 2$. The height of the box is $2$ inches, and its volume is $160(2) = 320$ cubic inches."
+    },
+    {
+      "id": "M-0876",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the equation $\\sqrt{2x + k} = x - 3$, $k$ is a constant. One solution to the equation is $x = 8$. Squaring both sides gives a new equation with two solutions. Which of the following is a solution to the new equation but not to the original equation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-8$"
+        },
+        {
+          "id": "B",
+          "text": "$0$"
+        },
+        {
+          "id": "C",
+          "text": "$3$"
+        },
+        {
+          "id": "D",
+          "text": "$9$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Replacing $x$ with $8$ gives $\\sqrt{16 + k} = 5$, so $16 + k = 25$ and $k = 9$. Squaring both sides of $\\sqrt{2x + 9} = x - 3$ gives $2x + 9 = x^2 - 6x + 9$, or $x^2 - 8x = 0$. Its solutions are $8$ and $0$. When $x = 0$, the original equation becomes $\\sqrt{9} = -3$, which is false.\n\nChoice A is incorrect. This would be a solution if the new equation were $x^2 - 64 = 0$. The new equation is $x^2 - 8x = 0$.\n\nChoice C is incorrect. This makes the right side of the original equation $0$, but when $x = 3$, the new equation becomes $15 = 0$, which is false.\n\nChoice D is incorrect. This is the value of $k$, not a solution to the new equation."
     }
   ]
 }
