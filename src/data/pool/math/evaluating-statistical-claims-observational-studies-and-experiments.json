@@ -645,6 +645,93 @@
       "explanation": "Choice A is correct. Because the groups are different sizes, compare success rates, not counts. With the star chart, $\\frac{44}{80} = 55\\%$ of visitors found the cluster. With the phone app, $\\frac{34}{40} = 85\\%$ found it. So the app group had the higher success rate. The visitors were randomly assigned to a tool and the difference is statistically significant, so the difference can be attributed to the tool. However, the visitors were volunteers, not a random sample, so the conclusion applies only to visitors like those in the study.\n\nChoice B is incorrect. This comes from comparing the counts $44$ and $34$ instead of the rates. The star chart group was twice as large, so it had more successes even though its success rate was lower.\n\nChoice C is incorrect. The visitors were randomly assigned to the tools, so the study is an experiment, and a cause-and-effect conclusion is supported.\n\nChoice D is incorrect. The visitors were volunteers at one observatory, not a random sample of all stargazers, so the result can't be generalized to all stargazers."
     },
     {
+      "id": "M-0383",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A phone company has $90{,}000$ customers, $30{,}000$ of whom are on its Basic plan. In a random sample of $600$ Basic plan customers, $70\\%$ said they often run out of data before the end of the month. Which conclusion is best supported by the survey?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "About $70\\%$ of the company's $90{,}000$ customers often run out of data before the end of the month."
+        },
+        {
+          "id": "B",
+          "text": "The result applies only to the $600$ customers surveyed, because they make up just $2\\%$ of the Basic plan customers."
+        },
+        {
+          "id": "C",
+          "text": "Being on the Basic plan causes customers to run out of data more often than customers on the company's other plans."
+        },
+        {
+          "id": "D",
+          "text": "About $70\\%$ of the company's Basic plan customers often run out of data before the end of the month."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The $600$ customers were chosen at random from the company's Basic plan customers, so the sample result can be generalized to all Basic plan customers. That is, about $70\\%$ of the $30{,}000$ Basic plan customers often run out of data before the end of the month.\n\nChoice A is incorrect. Only Basic plan customers could be chosen for the sample. The other $60{,}000$ customers are on other plans and may use data very differently, so the result can't be generalized to all $90{,}000$ customers.\n\nChoice B is incorrect. A sample doesn't need to include a large share of the population. What matters is that it was chosen at random, and a random sample of $600$ is enough to estimate a percent for all Basic plan customers.\n\nChoice C is incorrect. The survey included no customers on other plans, so it can't compare plans at all. Also, customers chose their own plans rather than being randomly assigned, so a cause-and-effect conclusion isn't supported."
+    },
+    {
+      "id": "M-0386",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A library has $12{,}000$ cardholders, and $3{,}000$ of them visited its east branch last month. A random sample of $150$ of those $3{,}000$ cardholders was surveyed, and $48$ said they would attend evening workshops. Which statement is best supported by the survey?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "About $3{,}840$ of the library's $12{,}000$ cardholders would attend evening workshops."
+        },
+        {
+          "id": "B",
+          "text": "About $960$ of the $3{,}000$ cardholders who visited the east branch last month would attend evening workshops."
+        },
+        {
+          "id": "C",
+          "text": "About $960$ of the library's $12{,}000$ cardholders would attend evening workshops."
+        },
+        {
+          "id": "D",
+          "text": "About $32\\%$ of the adults who live in the library's town would attend evening workshops."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The sample was chosen at random from the $3{,}000$ cardholders who visited the east branch last month, so the results can be generalized to that group, and only that group. In the sample, $\\frac{48}{150} = 0.32$, or $32\\%$, said they would attend. Applying this to the whole group gives $0.32 \\cdot 3{,}000 = 960$ cardholders.\n\nChoice A is incorrect. This is $0.32 \\cdot 12{,}000 = 3{,}840$, which applies the sample's rate to all cardholders. The $9{,}000$ cardholders who didn't visit the east branch had no chance of being surveyed, and their interest could be quite different.\n\nChoice C is incorrect. The estimate of $960$ is for the east branch visitors only. Calling it the total for all $12{,}000$ cardholders assumes none of the other $9{,}000$ cardholders would attend, but the survey tells us nothing about them.\n\nChoice D is incorrect. Only east branch visitors were sampled. Many adults in the town aren't cardholders or didn't visit the east branch last month, so the result can't be generalized to all adults in the town."
+    },
+    {
+      "id": "M-0387",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A town's farmers market is open on Saturdays. To estimate the percent of the town's adults who would shop at a new Wednesday market, the manager surveyed the first $200$ adult shoppers at one Saturday market, and $62\\%$ said they would. Which statement about this estimate is most likely true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It probably overestimates the percent for all of the town's adults, because people already shopping at the market are likely more interested in a farmers market than other adults are."
+        },
+        {
+          "id": "B",
+          "text": "It is probably accurate, because $200$ adults is a large enough sample to represent the town's adults."
+        },
+        {
+          "id": "C",
+          "text": "It is probably accurate, because the shoppers were picked in the order they arrived rather than by the manager, so the sample is random."
+        },
+        {
+          "id": "D",
+          "text": "It can't be used to estimate anything, because the shoppers weren't randomly assigned to a Wednesday market or a Saturday market."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The manager surveyed a convenience sample: only adults who were already shopping at the farmers market could be chosen. These adults have shown they like farmers markets, so they are more likely than a typical adult in the town to say they would shop at a new one. Adults who never come to the market had no chance of being surveyed. So $62\\%$ is probably higher than the true percent for all of the town's adults.\n\nChoice B is incorrect. A larger sample doesn't fix a sample that was chosen in a biased way. Surveying more market shoppers would still leave out the adults who don't shop at the market.\n\nChoice C is incorrect. Taking the first $200$ shoppers to arrive isn't a random sample of the town's adults. Only people at the market that morning could be chosen, and everyone else in the town had no chance.\n\nChoice D is incorrect. Random assignment is needed to show cause and effect in an experiment. Estimating a percent calls for a random sample, not random assignment, so the problem with this survey is how the shoppers were selected."
+    },
+    {
       "id": "M-0381",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -703,33 +790,33 @@
       "explanation": "Choice D is correct. The $400$ people were chosen at random, but only the $160$ who chose to respond gave an answer. People who respond can differ from people who don't (for example, people with strong feelings about the fee may be more likely to reply), so the $75\\%$ among the responders may not hold for the whole group. What the data do pin down is a range. Of the $400$ people, $120$ are known to oppose the fee, $160 - 120 = 40$ are known not to, and $400 - 160 = 240$ gave no answer. If none of the $240$ oppose the fee, $120$ of the $400$ do, which is $\\frac{120}{400} = 30\\%$. If all $240$ oppose it, $120 + 240 = 360$ of the $400$ do, which is $\\frac{360}{400} = 90\\%$. So no matter what the nonresponders think, at least $30\\%$ and at most $90\\%$ of the $400$ people oppose the fee.\n\nChoice A is incorrect. Random selection makes the $400$ people a fair sample, but the $75\\%$ comes only from the $160$ who chose to respond. With $240$ of the $400$ not answering, the responders may differ from the rest, so the percent among the $400$ could be anywhere from $30\\%$ to $90\\%$, not necessarily about $75\\%$.\n\nChoice B is incorrect. This treats every person who didn't respond as not opposing the fee. The $240$ nonresponders might oppose it, so $30\\%$ is only the smallest possible percent among the $400$, not an estimate.\n\nChoice C is incorrect. This assumes the nonresponders oppose the fee no more often than the responders did. Nothing in the data says that. If all $240$ nonresponders oppose the fee, the percent among the $400$ is $90\\%$, which is greater than $75\\%$."
     },
     {
-      "id": "M-0383",
+      "id": "M-0931",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "Evaluating statistical claims: observational studies and experiments",
       "difficulty": "hard",
       "type": "mcq",
-      "prompt": "A phone company has $90{,}000$ customers, $30{,}000$ of whom are on its Basic plan. In a random sample of $600$ Basic plan customers, $70\\%$ said they often run out of data before the end of the month. Which conclusion is best supported by the survey?",
+      "prompt": "In a study, $200$ adults were randomly assigned to two groups of $100$. The adults in one group were offered a free gym membership for six months, and $40$ of them used it. The adults in the other group were not offered a membership. At the end of the study, the mean resting heart rate of the $40$ adults who used the membership was lower than that of the $100$ adults who were not offered one. Which of the following is the best evaluation of the claim that using the membership caused this difference?",
       "choices": [
         {
           "id": "A",
-          "text": "About $70\\%$ of the company's $90{,}000$ customers often run out of data before the end of the month."
+          "text": "The study supports the claim, because the $200$ adults were randomly assigned to the two groups."
         },
         {
           "id": "B",
-          "text": "The result applies only to the $600$ customers surveyed, because they make up just $2\\%$ of the Basic plan customers."
+          "text": "The study does not support the claim, because $40$ adults are too few to compare with $100$ adults."
         },
         {
           "id": "C",
-          "text": "Being on the Basic plan causes customers to run out of data more often than customers on the company's other plans."
+          "text": "The study does not support the claim, because the $40$ adults decided for themselves to use the membership and may have differed from the other adults to begin with."
         },
         {
           "id": "D",
-          "text": "About $70\\%$ of the company's Basic plan customers often run out of data before the end of the month."
+          "text": "The study supports the claim, but only for the $40$ adults who used the membership."
         }
       ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is correct. The $600$ customers were chosen at random from the company's Basic plan customers, so the sample result can be generalized to all Basic plan customers. That is, about $70\\%$ of the $30{,}000$ Basic plan customers often run out of data before the end of the month.\n\nChoice A is incorrect. Only Basic plan customers could be chosen for the sample. The other $60{,}000$ customers are on other plans and may use data very differently, so the result can't be generalized to all $90{,}000$ customers.\n\nChoice B is incorrect. A sample doesn't need to include a large share of the population. What matters is that it was chosen at random, and a random sample of $600$ is enough to estimate a percent for all Basic plan customers.\n\nChoice C is incorrect. The survey included no customers on other plans, so it can't compare plans at all. Also, customers chose their own plans rather than being randomly assigned, so a cause-and-effect conclusion isn't supported."
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The random assignment decided who was offered a membership, not who used it. The $40$ adults who chose to use it may already have been healthier or more active, so the lower heart rate can't be credited to the membership.\n\nChoice A is incorrect. The two groups of $100$ were formed at random, but the comparison uses only $40$ adults from one of them, and those $40$ were not chosen at random.\n\nChoice B is incorrect. Groups of different sizes can be compared by their means. The problem is how the $40$ adults came to be in the comparison, not how many there were.\n\nChoice D is incorrect. The comparison does not show a cause even for these $40$ adults, since their heart rates may have been lower before the study."
     },
     {
       "id": "M-0384",
@@ -829,62 +916,62 @@
       "explanation": "Choice A is correct. A cause-and-effect conclusion needs random assignment: chance, not a person, decides which subjects get the treatment. Then the two groups are alike, on average, in every way except the treatment. In Study 2, a computer randomly chose which seedlings got the new lamp, so differences such as size or health were spread about evenly between the groups, and the extra growth can be credited to the lamp. In Study 1, the gardener chose the seedlings and may have (even without meaning to) given the new lamp to seedlings that were already healthier, so Study 1 shows only an association. To extend a result beyond the subjects in a study, the subjects must be randomly selected from a larger population. The seedlings in Study 2 weren't randomly selected from any larger group, so the conclusion applies only to those seedlings.\n\nChoice B is incorrect. Getting the same result twice doesn't fix the problem in Study 1. Because the gardener chose which seedlings got the new lamp, Study 1 can show only an association, no matter what Study 2 found.\n\nChoice C is incorrect. This mixes up random selection with random assignment. Random selection is what lets you generalize to a larger population, but random assignment is what supports a cause-and-effect conclusion, and Study 2 used random assignment.\n\nChoice D is incorrect. Study 2 does support a cause-and-effect conclusion, but its seedlings weren't a random sample of all basil seedlings, so the conclusion can't be extended to all basil seedlings."
     },
     {
-      "id": "M-0386",
+      "id": "M-0932",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "Evaluating statistical claims: observational studies and experiments",
       "difficulty": "hard",
       "type": "mcq",
-      "prompt": "A library has $12{,}000$ cardholders, and $3{,}000$ of them visited its east branch last month. A random sample of $150$ of those $3{,}000$ cardholders was surveyed, and $48$ said they would attend evening workshops. Which statement is best supported by the survey?",
+      "prompt": "A hotel manager wanted to estimate the mean length of stay, in nights, of all the guests who stayed at the hotel last year. The manager selected $150$ guests at random from all the guests who were at the hotel on the night of June $10$ and found the total length of each guest's stay. Which statement about the mean of these $150$ lengths is most likely true?",
       "choices": [
         {
           "id": "A",
-          "text": "About $3{,}840$ of the library's $12{,}000$ cardholders would attend evening workshops."
+          "text": "It is an underestimate, because some of the guests had not yet finished their stay on that night."
         },
         {
           "id": "B",
-          "text": "About $960$ of the $3{,}000$ cardholders who visited the east branch last month would attend evening workshops."
+          "text": "It is an overestimate, because a guest with a longer stay was more likely to be at the hotel on that night."
         },
         {
           "id": "C",
-          "text": "About $960$ of the library's $12{,}000$ cardholders would attend evening workshops."
+          "text": "It is a good estimate, because the $150$ guests were selected at random."
         },
         {
           "id": "D",
-          "text": "About $32\\%$ of the adults who live in the library's town would attend evening workshops."
+          "text": "It is a good estimate, because $150$ guests are enough to represent all the guests of the year."
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Choice B is correct. The sample was chosen at random from the $3{,}000$ cardholders who visited the east branch last month, so the results can be generalized to that group, and only that group. In the sample, $\\frac{48}{150} = 0.32$, or $32\\%$, said they would attend. Applying this to the whole group gives $0.32 \\cdot 3{,}000 = 960$ cardholders.\n\nChoice A is incorrect. This is $0.32 \\cdot 12{,}000 = 3{,}840$, which applies the sample's rate to all cardholders. The $9{,}000$ cardholders who didn't visit the east branch had no chance of being surveyed, and their interest could be quite different.\n\nChoice C is incorrect. The estimate of $960$ is for the east branch visitors only. Calling it the total for all $12{,}000$ cardholders assumes none of the other $9{,}000$ cardholders would attend, but the survey tells us nothing about them.\n\nChoice D is incorrect. Only east branch visitors were sampled. Many adults in the town aren't cardholders or didn't visit the east branch last month, so the result can't be generalized to all adults in the town."
+      "explanation": "Choice B is correct. A guest who stays for $14$ nights is at the hotel on $14$ different nights, but a guest who stays for $1$ night is there on only one. So the guests at the hotel on any one night include a larger share of long stays than all the guests of the year do, and the mean is likely too high.\n\nChoice A is incorrect. The manager found the total length of each stay, so the nights after June $10$ were counted.\n\nChoice C is incorrect. The guests were selected at random only from those at the hotel on one night. That group does not represent all the guests of the year.\n\nChoice D is incorrect. A large sample does not fix a sample that is taken from the wrong group."
     },
     {
-      "id": "M-0387",
+      "id": "M-0933",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "Evaluating statistical claims: observational studies and experiments",
       "difficulty": "hard",
       "type": "mcq",
-      "prompt": "A town's farmers market is open on Saturdays. To estimate the percent of the town's adults who would shop at a new Wednesday market, the manager surveyed the first $200$ adult shoppers at one Saturday market, and $62\\%$ said they would. Which statement about this estimate is most likely true?",
+      "prompt": "A gym has $2{,}000$ members. In a random sample of $400$ of them, $80$ said that they take yoga classes, and $60$ of those $80$ also said that they sleep well. No other results were reported. Which conclusion is best supported by these results?",
       "choices": [
         {
           "id": "A",
-          "text": "It probably overestimates the percent for all of the town's adults, because people already shopping at the market are likely more interested in a farmers market than other adults are."
+          "text": "About $75\\%$ of the gym's members who sleep well would say that they take yoga classes."
         },
         {
           "id": "B",
-          "text": "It is probably accurate, because $200$ adults is a large enough sample to represent the town's adults."
+          "text": "Members who take yoga classes are more likely to say that they sleep well than members who do not."
         },
         {
           "id": "C",
-          "text": "It is probably accurate, because the shoppers were picked in the order they arrived rather than by the manager, so the sample is random."
+          "text": "About $1{,}500$ of the gym's members would say that they sleep well."
         },
         {
           "id": "D",
-          "text": "It can't be used to estimate anything, because the shoppers weren't randomly assigned to a Wednesday market or a Saturday market."
+          "text": "About $300$ of the gym's members would say that they take yoga classes and sleep well."
         }
       ],
-      "correctAnswer": "A",
-      "explanation": "Choice A is correct. The manager surveyed a convenience sample: only adults who were already shopping at the farmers market could be chosen. These adults have shown they like farmers markets, so they are more likely than a typical adult in the town to say they would shop at a new one. Adults who never come to the market had no chance of being surveyed. So $62\\%$ is probably higher than the true percent for all of the town's adults.\n\nChoice B is incorrect. A larger sample doesn't fix a sample that was chosen in a biased way. Surveying more market shoppers would still leave out the adults who don't shop at the market.\n\nChoice C is incorrect. Taking the first $200$ shoppers to arrive isn't a random sample of the town's adults. Only people at the market that morning could be chosen, and everyone else in the town had no chance.\n\nChoice D is incorrect. Random assignment is needed to show cause and effect in an experiment. Estimating a percent calls for a random sample, not random assignment, so the problem with this survey is how the shoppers were selected."
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. In the sample, $60$ of the $400$ members, or $15\\%$, take yoga classes and sleep well. The sample was selected at random from all the members, so about $15\\%$ of the $2{,}000$ members, or $300$, would say this.\n\nChoice A is incorrect. This reverses the percent. Of the members who take yoga classes, $75\\%$ sleep well. The number of members in the sample who sleep well was not reported.\n\nChoice B is incorrect. The results do not say how many of the other $320$ members in the sample sleep well, so the two groups can't be compared.\n\nChoice C is incorrect. This applies $75\\%$ to all $2{,}000$ members, but $75\\%$ is the percent only for members who take yoga classes."
     },
     {
       "id": "M-0388",

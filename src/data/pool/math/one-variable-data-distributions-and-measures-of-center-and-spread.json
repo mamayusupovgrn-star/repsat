@@ -780,6 +780,45 @@
       "explanation": "The box plot shows a minimum length of $6$ meters, a first quartile of $9$ meters, a median of $11$ meters, a third quartile of $14$ meters and a maximum length of $20$ meters. The range is the maximum minus the minimum: $20 - 6 = 14$ meters. The interquartile range is the third quartile minus the first quartile: $14 - 9 = 5$ meters. So the range is $14 - 5 = 9$ meters greater than the interquartile range."
     },
     {
+      "id": "M-0269",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The box plot summarizes the battery life, in hours, of $30$ phones of the same model. After a software update, the battery life of each of the phones increased by $20\\%$. What is the interquartile range, in hours, of the battery lives after the update?",
+      "assets": [
+        {
+          "id": "M-0269-SVG1",
+          "kind": "svg",
+          "title": "Battery Life of 30 Phones",
+          "altText": "A box plot titled Battery Life of 30 Phones above a horizontal axis labeled Battery life (hours), with tick marks every 3 hours from 6 to 27. The left whisker starts at 9, the box runs from 12 to 18 with a vertical line for the median at 15, and the right whisker ends at 24.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 440 210\" width=\"440\" height=\"210\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"440\" height=\"210\" fill=\"#FAFAFA\"/><text x=\"220\" y=\"28\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">Battery Life of 30 Phones</text><line x1=\"40\" y1=\"45\" x2=\"40\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"91.43\" y1=\"45\" x2=\"91.43\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"142.86\" y1=\"45\" x2=\"142.86\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"194.29\" y1=\"45\" x2=\"194.29\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"245.71\" y1=\"45\" x2=\"245.71\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"297.14\" y1=\"45\" x2=\"297.14\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"348.57\" y1=\"45\" x2=\"348.57\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"400\" y1=\"45\" x2=\"400\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"30\" y1=\"150\" x2=\"410\" y2=\"150\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"150\" x2=\"40\" y2=\"156\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"40\" y=\"171\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">6</text><line x1=\"91.43\" y1=\"150\" x2=\"91.43\" y2=\"156\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"91.43\" y=\"171\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">9</text><line x1=\"142.86\" y1=\"150\" x2=\"142.86\" y2=\"156\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"142.86\" y=\"171\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">12</text><line x1=\"194.29\" y1=\"150\" x2=\"194.29\" y2=\"156\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"194.29\" y=\"171\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">15</text><line x1=\"245.71\" y1=\"150\" x2=\"245.71\" y2=\"156\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"245.71\" y=\"171\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">18</text><line x1=\"297.14\" y1=\"150\" x2=\"297.14\" y2=\"156\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"297.14\" y=\"171\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">21</text><line x1=\"348.57\" y1=\"150\" x2=\"348.57\" y2=\"156\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"348.57\" y=\"171\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">24</text><line x1=\"400\" y1=\"150\" x2=\"400\" y2=\"156\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"400\" y=\"171\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">27</text><text x=\"220\" y=\"195\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#1B2264\" text-anchor=\"middle\">Battery life (hours)</text><line x1=\"91.43\" y1=\"95\" x2=\"142.86\" y2=\"95\" stroke=\"#324DC7\" stroke-width=\"2\"/><line x1=\"245.71\" y1=\"95\" x2=\"348.57\" y2=\"95\" stroke=\"#324DC7\" stroke-width=\"2\"/><line x1=\"91.43\" y1=\"83\" x2=\"91.43\" y2=\"107\" stroke=\"#324DC7\" stroke-width=\"2\"/><line x1=\"348.57\" y1=\"83\" x2=\"348.57\" y2=\"107\" stroke=\"#324DC7\" stroke-width=\"2\"/><rect x=\"142.86\" y=\"70\" width=\"102.86\" height=\"50\" fill=\"#E6EDF8\" stroke=\"#324DC7\" stroke-width=\"2\"/><line x1=\"194.29\" y1=\"70\" x2=\"194.29\" y2=\"120\" stroke=\"#324DC7\" stroke-width=\"2.5\"/></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$1.2$"
+        },
+        {
+          "id": "B",
+          "text": "$6$"
+        },
+        {
+          "id": "C",
+          "text": "$7.2$"
+        },
+        {
+          "id": "D",
+          "text": "$18$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. From the box plot, the first quartile is $12$ hours and the third quartile is $18$ hours, so the interquartile range (IQR) before the update is $18 - 12 = 6$ hours. Increasing every battery life by $20\\%$ multiplies every value by $1.2$. Multiplying every value by the same positive number keeps the values in the same order, so the new quartiles are $1.2(12) = 14.4$ hours and $1.2(18) = 21.6$ hours. The new IQR is $21.6 - 14.4 = 7.2$ hours, which is $1.2$ times the original IQR.\n\nChoice A is incorrect. This is the amount by which the IQR increases, $0.2(6) = 1.2$ hours, not the IQR after the update.\n\nChoice B is incorrect. This is the IQR before the update. The IQR would stay the same if the same number of hours were added to every battery life, but a $20\\%$ increase adds more hours to longer battery lives, which stretches the data.\n\nChoice D is incorrect. This is the range after the update, $1.2(24 - 9) = 18$ hours, not the interquartile range."
+    },
+    {
       "id": "M-0261",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -1088,43 +1127,21 @@
       "explanation": "Choice A is correct. The sum of the original $9$ numbers is $9m$, so the sum of the $11$ numbers is $9m + m + M = 10m + M$, and the new mean is $\\frac{10m + M}{11}$. Because $M < m$, $10m + M < 11m$, so the new mean is less than $m$. For the median: $M$ is the $5$th of the original $9$ numbers in order, so $5$ of the original numbers are less than or equal to $M$ and $5$ are greater than or equal to $M$. In the new data set, at least $6$ numbers are less than or equal to $M$ (those $5$ and the added $M$), so the $6$th number in order is at most $M$. Also, at least $7$ numbers are greater than or equal to $M$ (those $5$, the added $M$, and $m$), so at most $4$ numbers are less than $M$, and the $6$th number is at least $M$. The median of $11$ numbers is the $6$th number, so the new median is exactly $M$.\n\nChoice B is incorrect. Adding a value equal to the mean, $m$, by itself would keep the mean at $m$. But $M$ is also added, and because $M$ is less than $m$, it pulls the mean below $m$.\n\nChoice C is incorrect. The mean is less than $m$, but the median isn't greater than $M$. One added value, $M$, is at the middle and the other, $m$, is above it, so the middle value stays $M$.\n\nChoice D is incorrect. This assumes that adding $m$ leaves the mean unchanged and that adding a value greater than $M$ pushes the median up. But the added $M$ lowers the mean, and the median stays $M$."
     },
     {
-      "id": "M-0269",
+      "id": "M-0952",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "One-variable data: distributions and measures of center and spread",
       "difficulty": "hard",
-      "type": "mcq",
-      "prompt": "The box plot summarizes the battery life, in hours, of $30$ phones of the same model. After a software update, the battery life of each of the phones increased by $20\\%$. What is the interquartile range, in hours, of the battery lives after the update?",
-      "assets": [
-        {
-          "id": "M-0269-SVG1",
-          "kind": "svg",
-          "title": "Battery Life of 30 Phones",
-          "altText": "A box plot titled Battery Life of 30 Phones above a horizontal axis labeled Battery life (hours), with tick marks every 3 hours from 6 to 27. The left whisker starts at 9, the box runs from 12 to 18 with a vertical line for the median at 15, and the right whisker ends at 24.",
-          "zoomable": true,
-          "svgMarkup": "<svg viewBox=\"0 0 440 210\" width=\"440\" height=\"210\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"440\" height=\"210\" fill=\"#FAFAFA\"/><text x=\"220\" y=\"28\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">Battery Life of 30 Phones</text><line x1=\"40\" y1=\"45\" x2=\"40\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"91.43\" y1=\"45\" x2=\"91.43\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"142.86\" y1=\"45\" x2=\"142.86\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"194.29\" y1=\"45\" x2=\"194.29\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"245.71\" y1=\"45\" x2=\"245.71\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"297.14\" y1=\"45\" x2=\"297.14\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"348.57\" y1=\"45\" x2=\"348.57\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"400\" y1=\"45\" x2=\"400\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"30\" y1=\"150\" x2=\"410\" y2=\"150\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"40\" y1=\"150\" x2=\"40\" y2=\"156\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"40\" y=\"171\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">6</text><line x1=\"91.43\" y1=\"150\" x2=\"91.43\" y2=\"156\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"91.43\" y=\"171\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">9</text><line x1=\"142.86\" y1=\"150\" x2=\"142.86\" y2=\"156\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"142.86\" y=\"171\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">12</text><line x1=\"194.29\" y1=\"150\" x2=\"194.29\" y2=\"156\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"194.29\" y=\"171\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">15</text><line x1=\"245.71\" y1=\"150\" x2=\"245.71\" y2=\"156\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"245.71\" y=\"171\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">18</text><line x1=\"297.14\" y1=\"150\" x2=\"297.14\" y2=\"156\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"297.14\" y=\"171\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">21</text><line x1=\"348.57\" y1=\"150\" x2=\"348.57\" y2=\"156\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"348.57\" y=\"171\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">24</text><line x1=\"400\" y1=\"150\" x2=\"400\" y2=\"156\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"400\" y=\"171\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">27</text><text x=\"220\" y=\"195\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#1B2264\" text-anchor=\"middle\">Battery life (hours)</text><line x1=\"91.43\" y1=\"95\" x2=\"142.86\" y2=\"95\" stroke=\"#324DC7\" stroke-width=\"2\"/><line x1=\"245.71\" y1=\"95\" x2=\"348.57\" y2=\"95\" stroke=\"#324DC7\" stroke-width=\"2\"/><line x1=\"91.43\" y1=\"83\" x2=\"91.43\" y2=\"107\" stroke=\"#324DC7\" stroke-width=\"2\"/><line x1=\"348.57\" y1=\"83\" x2=\"348.57\" y2=\"107\" stroke=\"#324DC7\" stroke-width=\"2\"/><rect x=\"142.86\" y=\"70\" width=\"102.86\" height=\"50\" fill=\"#E6EDF8\" stroke=\"#324DC7\" stroke-width=\"2\"/><line x1=\"194.29\" y1=\"70\" x2=\"194.29\" y2=\"120\" stroke=\"#324DC7\" stroke-width=\"2.5\"/></svg>"
-        }
-      ],
-      "choices": [
-        {
-          "id": "A",
-          "text": "$1.2$"
-        },
-        {
-          "id": "B",
-          "text": "$6$"
-        },
-        {
-          "id": "C",
-          "text": "$7.2$"
-        },
-        {
-          "id": "D",
-          "text": "$18$"
-        }
-      ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is correct. From the box plot, the first quartile is $12$ hours and the third quartile is $18$ hours, so the interquartile range (IQR) before the update is $18 - 12 = 6$ hours. Increasing every battery life by $20\\%$ multiplies every value by $1.2$. Multiplying every value by the same positive number keeps the values in the same order, so the new quartiles are $1.2(12) = 14.4$ hours and $1.2(18) = 21.6$ hours. The new IQR is $21.6 - 14.4 = 7.2$ hours, which is $1.2$ times the original IQR.\n\nChoice A is incorrect. This is the amount by which the IQR increases, $0.2(6) = 1.2$ hours, not the IQR after the update.\n\nChoice B is incorrect. This is the IQR before the update. The IQR would stay the same if the same number of hours were added to every battery life, but a $20\\%$ increase adds more hours to longer battery lives, which stretches the data.\n\nChoice D is incorrect. This is the range after the update, $1.2(24 - 9) = 18$ hours, not the interquartile range."
+      "type": "grid-in",
+      "prompt": "A data set consists of $5$ different positive integers. The mean of the data set is $12$, and the median is $10$. What is the greatest possible value of the greatest integer in the data set?",
+      "acceptedAnswers": {
+        "exactRational": "36",
+        "acceptedDecimals": [
+          "36"
+        ],
+        "displayAnswer": "36"
+      },
+      "explanation": "The sum of the $5$ integers is $5(12) = 60$. The greatest integer is as great as possible when the other four are as small as possible. The median is $10$, so two of the integers are less than $10$, and the smallest possible different ones are $1$ and $2$. The fourth integer is greater than $10$, so its smallest possible value is $11$. The greatest integer is then $60 - (1 + 2 + 10 + 11) = 36$."
     },
     {
       "id": "M-0270",

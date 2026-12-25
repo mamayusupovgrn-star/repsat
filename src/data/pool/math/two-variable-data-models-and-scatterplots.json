@@ -770,6 +770,65 @@
       "explanation": "Choice D is correct. The differences between consecutive weeks are $48 - 32 = 16$, $72 - 48 = 24$, $108 - 72 = 36$ and $162 - 108 = 54$. They are not constant, so the relationship is not linear. The ratios are $\\frac{48}{32} = 1.5$, $\\frac{72}{48} = 1.5$, $\\frac{108}{72} = 1.5$ and $\\frac{162}{108} = 1.5$. Multiplying by the same factor each week makes the relationship exponential, and multiplying by $1.5$ is the same as increasing by $50\\%$.\n\nChoice A is incorrect. The increase of $16$ is only from week $1$ to week $2$. The later increases are $24$, $36$ and $54$, so the amount added each week is not constant.\n\nChoice B is incorrect. Increasing by the same percent each week means multiplying by the same factor, which makes the relationship exponential, not linear. A linear relationship adds the same amount each week.\n\nChoice C is incorrect. Each week's number is $150\\%$ of the week before, because the growth factor is $1.5$. That is an increase of $50\\%$, not $150\\%$. An increase of $150\\%$ would multiply the number by $2.5$."
     },
     {
+      "id": "M-0295",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: models and scatterplots",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The table shows the number of vehicles $y$, in thousands, registered for a toll road's electronic toll pass $t$ years after the pass was introduced. Which of the following equations is consistent with all of the values in the table?",
+      "assets": [
+        {
+          "id": "M-0295-T1",
+          "kind": "table",
+          "title": "Electronic Toll Pass Registrations",
+          "altText": "Table with two columns: years after the pass was introduced, t, and vehicles registered, y, in thousands. t = 1, y = 12; t = 3, y = 27; t = 4, y = 40.5.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Vehicles registered for the electronic toll pass",
+            "headers": [
+              "Years after introduction, t",
+              "Vehicles registered, y (thousands)"
+            ],
+            "rows": [
+              [
+                "1",
+                "12"
+              ],
+              [
+                "3",
+                "27"
+              ],
+              [
+                "4",
+                "40.5"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$y = 7.5t + 4.5$"
+        },
+        {
+          "id": "B",
+          "text": "$y = 13.5t - 13.5$"
+        },
+        {
+          "id": "C",
+          "text": "$y = 8(1.5)^{t}$"
+        },
+        {
+          "id": "D",
+          "text": "$y = 12(1.5)^{t}$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Check each row: when $t = 1$, $8(1.5)^{1} = 12$; when $t = 3$, $8(1.5)^{3} = 8(3.375) = 27$; and when $t = 4$, $8(1.5)^{4} = 8(5.0625) = 40.5$. All three values match. You can also build this model from the table: from $t = 3$ to $t = 4$, $y$ is multiplied by $\\frac{40.5}{27} = 1.5$, and from $t = 1$ to $t = 3$, it is multiplied by $\\frac{27}{12} = 2.25 = 1.5^{2}$, so $y$ is multiplied by $1.5$ each year. Going back one year from $t = 1$ gives the starting value $\\frac{12}{1.5} = 8$.\n\nChoice A is incorrect. This line fits the first two rows (a rate of $\\frac{27 - 12}{3 - 1} = 7.5$ per year), but at $t = 4$ it gives $7.5(4) + 4.5 = 34.5$, not $40.5$. A linear model needs the same rate between every pair of rows, and the rate from $t = 3$ to $t = 4$ is $13.5$.\n\nChoice B is incorrect. This line fits only the last two rows (a rate of $13.5$ per year), but at $t = 1$ it gives $13.5(1) - 13.5 = 0$, not $12$.\n\nChoice D is incorrect. This uses $12$, the value at $t = 1$, as the starting value. In $y = a(b)^{t}$, $a$ is the value when $t = 0$, so this equation gives $12(1.5) = 18$ at $t = 1$, not $12$."
+    },
+    {
       "id": "M-0291",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -916,38 +975,42 @@
       "explanation": "Choice C is correct. The line of best fit passes through the grid points $(20, 10)$ and $(60, 42)$. Its slope is $\\frac{42 - 10}{60 - 20} = \\frac{32}{40} = 0.8$. Substituting $(20, 10)$ into $y = 0.8x + b$ gives $10 = 16 + b$, so $b = -6$, and the equation is $y = 0.8x - 6$. Check with another grid point on the line: $0.8(40) - 6 = 26$, and the line does pass through $(40, 26)$.\n\nChoice A is incorrect. This comes from a sign error when solving for $b$: from $10 = 0.8(20) + b$, you get $b = 10 - 16 = -6$, not $10 + 16 = 26$.\n\nChoice B is incorrect. This uses $10$, the value where the line meets the vertical axis in the figure, as the $y$-intercept. But the horizontal axis starts at $x = 20$, so the vertical axis is drawn at $x = 20$, and $10$ is the value of $y$ when $x = 20$, not when $x = 0$.\n\nChoice D is incorrect. This uses the reciprocal of the slope, $\\frac{40}{32} = 1.25$, which is the change in $x$ divided by the change in $y$. This line passes through $(20, 10)$ but rises too steeply: at $x = 60$ it gives $y = 60$, not $42$."
     },
     {
-      "id": "M-0295",
+      "id": "M-0959",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "Two-variable data: models and scatterplots",
       "difficulty": "hard",
       "type": "mcq",
-      "prompt": "The table shows the number of vehicles $y$, in thousands, registered for a toll road's electronic toll pass $t$ years after the pass was introduced. Which of the following equations is consistent with all of the values in the table?",
+      "prompt": "The table shows the amount of sunshine $x$, in hours, and the energy $y$, in kilowatt-hours, that a set of solar panels produced on four days. A line of best fit for the data has the equation $y = 4x + b$, where $b$ is a constant. For these four values of $x$, the mean of the $y$-values predicted by the line is equal to the mean of the $y$-values in the table. What is the value of $b$?",
       "assets": [
         {
-          "id": "M-0295-T1",
+          "id": "M-0959-T1",
           "kind": "table",
-          "title": "Electronic Toll Pass Registrations",
-          "altText": "Table with two columns: years after the pass was introduced, t, and vehicles registered, y, in thousands. t = 1, y = 12; t = 3, y = 27; t = 4, y = 40.5.",
+          "title": "Sunshine and energy",
+          "altText": "Sunshine and energy on four days: 1 hour, 9 kilowatt-hours. 2 hours, 10 kilowatt-hours. 4 hours, 22 kilowatt-hours. 5 hours, 23 kilowatt-hours.",
           "zoomable": false,
           "tableData": {
-            "caption": "Vehicles registered for the electronic toll pass",
+            "caption": "Sunshine and energy on four days",
             "headers": [
-              "Years after introduction, t",
-              "Vehicles registered, y (thousands)"
+              "Sunshine (hours)",
+              "Energy (kilowatt-hours)"
             ],
             "rows": [
               [
                 "1",
-                "12"
+                "9"
               ],
               [
-                "3",
-                "27"
+                "2",
+                "10"
               ],
               [
                 "4",
-                "40.5"
+                "22"
+              ],
+              [
+                "5",
+                "23"
               ]
             ]
           }
@@ -956,23 +1019,23 @@
       "choices": [
         {
           "id": "A",
-          "text": "$y = 7.5t + 4.5$"
+          "text": "$3$"
         },
         {
           "id": "B",
-          "text": "$y = 13.5t - 13.5$"
+          "text": "$4$"
         },
         {
           "id": "C",
-          "text": "$y = 8(1.5)^{t}$"
+          "text": "$5$"
         },
         {
           "id": "D",
-          "text": "$y = 12(1.5)^{t}$"
+          "text": "$16$"
         }
       ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is correct. Check each row: when $t = 1$, $8(1.5)^{1} = 12$; when $t = 3$, $8(1.5)^{3} = 8(3.375) = 27$; and when $t = 4$, $8(1.5)^{4} = 8(5.0625) = 40.5$. All three values match. You can also build this model from the table: from $t = 3$ to $t = 4$, $y$ is multiplied by $\\frac{40.5}{27} = 1.5$, and from $t = 1$ to $t = 3$, it is multiplied by $\\frac{27}{12} = 2.25 = 1.5^{2}$, so $y$ is multiplied by $1.5$ each year. Going back one year from $t = 1$ gives the starting value $\\frac{12}{1.5} = 8$.\n\nChoice A is incorrect. This line fits the first two rows (a rate of $\\frac{27 - 12}{3 - 1} = 7.5$ per year), but at $t = 4$ it gives $7.5(4) + 4.5 = 34.5$, not $40.5$. A linear model needs the same rate between every pair of rows, and the rate from $t = 3$ to $t = 4$ is $13.5$.\n\nChoice B is incorrect. This line fits only the last two rows (a rate of $13.5$ per year), but at $t = 1$ it gives $13.5(1) - 13.5 = 0$, not $12$.\n\nChoice D is incorrect. This uses $12$, the value at $t = 1$, as the starting value. In $y = a(b)^{t}$, $a$ is the value when $t = 0$, so this equation gives $12(1.5) = 18$ at $t = 1$, not $12$."
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The mean of the $y$-values in the table is $\\frac{9 + 10 + 22 + 23}{4} = 16$. The predicted $y$-values are $4 + b$, $8 + b$, $16 + b$, and $20 + b$, and their mean is $12 + b$. So $12 + b = 16$, and $b = 4$.\n\nChoice A is incorrect. This makes the line pass through $(5, 23)$, but a line of best fit does not have to pass through any of the data points.\n\nChoice C is incorrect. This makes the line pass through $(1, 9)$, but a line of best fit does not have to pass through any of the data points.\n\nChoice D is incorrect. This is the mean of the $y$-values in the table, not the value of $b$."
     },
     {
       "id": "M-0296",

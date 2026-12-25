@@ -708,6 +708,127 @@
       "explanation": "The left side simplifies to $2x + 10$, and the right side simplifies to $2x + 8 + c$. The equation has infinitely many solutions only if the two sides are the same for every value of $x$, so $10 = 8 + c$ and $c = 2$."
     },
     {
+      "id": "M-0016",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Tank P contains $820$ liters of water and is being drained at a constant rate of $14$ liters per minute. At the same time, Tank Q, which contains $260$ liters of water, is being filled at a constant rate of $21$ liters per minute. How many liters of water will Tank P contain at the moment the two tanks contain equal amounts of water?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$16$"
+        },
+        {
+          "id": "B",
+          "text": "$560$"
+        },
+        {
+          "id": "C",
+          "text": "$596$"
+        },
+        {
+          "id": "D",
+          "text": "$1{,}940$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. After $t$ minutes, Tank P contains $820 - 14t$ liters and Tank Q contains $260 + 21t$ liters. Setting these equal gives $820 - 14t = 260 + 21t$, so $560 = 35t$ and $t = 16$. At that moment, Tank P contains $820 - 14(16) = 820 - 224 = 596$ liters (and Tank Q contains $260 + 21(16) = 596$ liters, which confirms the answer). Choice A is incorrect; this is the number of minutes, not the number of liters. Choice B is incorrect; this is the difference between the starting amounts. Choice D is incorrect; it results from treating both tanks as being filled, solving $820 + 14t = 260 + 21t$ to get $t = 80$, and finding $260 + 21(80)$."
+    },
+    {
+      "id": "M-0519",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "The mean of the four numbers $x$, $2x + 1$, $3x - 4$ and $18$ is $7$ more than $x$. What is the value of $x$?",
+      "acceptedAnswers": {
+        "exactRational": "13/2",
+        "acceptedDecimals": [
+          "6.5"
+        ],
+        "displayAnswer": "13/2 (or 6.5)"
+      },
+      "explanation": "The sum of the four numbers is $x + (2x + 1) + (3x - 4) + 18 = 6x + 15$, so their mean is $\\frac{6x + 15}{4}$. The mean is $7$ more than $x$: $\\frac{6x + 15}{4} = x + 7$. Multiply both sides by $4$: $6x + 15 = 4x + 28$. Subtract $4x$ and $15$ from both sides: $2x = 13$, so $x = \\frac{13}{2}$, or $6.5$. Check: the numbers are $6.5$, $14$, $15.5$ and $18$, whose sum is $54$ and mean is $13.5$, which is $7$ more than $6.5$."
+    },
+    {
+      "id": "M-0522",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "For a concert, each advance ticket costs $p$ dollars, and each ticket bought at the door costs $25\\%$ more than an advance ticket. The concert sold $450$ advance tickets and $150$ door tickets, for total ticket sales of $20{,}400$ dollars. What is the value of $p$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$27.75$"
+        },
+        {
+          "id": "B",
+          "text": "$32$"
+        },
+        {
+          "id": "C",
+          "text": "$34$"
+        },
+        {
+          "id": "D",
+          "text": "$40$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. A door ticket costs $25\\%$ more than $p$, which is $1.25p$ dollars. Total sales are $450p + 150(1.25p) = 20{,}400$. Since $150(1.25p) = 187.5p$, the equation becomes $637.5p = 20{,}400$, so $p = \\frac{20{,}400}{637.5} = 32$. Check: door tickets cost $40$ dollars, and $450(32) + 150(40) = 14{,}400 + 6{,}000 = 20{,}400$.\n\nChoice A is incorrect. This comes from treating $25\\%$ more as $25$ dollars more: $450p + 150(p + 25) = 20{,}400$ gives $600p = 16{,}650$.\n\nChoice C is incorrect. This is $\\frac{20{,}400}{600}$, the average price of all $600$ tickets, which ignores that door tickets cost more.\n\nChoice D is incorrect. This is the price of a door ticket, $1.25(32)$, not the price $p$ of an advance ticket."
+    },
+    {
+      "id": "M-0636",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The sum of three consecutive even integers is $6$ more than twice the greatest of the three integers. What is the least of the three integers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$6$"
+        },
+        {
+          "id": "B",
+          "text": "$8$"
+        },
+        {
+          "id": "C",
+          "text": "$10$"
+        },
+        {
+          "id": "D",
+          "text": "$12$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Let the integers be $n$, $n + 2$ and $n + 4$. Their sum is $3n + 6$, and $6$ more than twice the greatest is $2(n + 4) + 6 = 2n + 14$. Setting these equal gives $3n + 6 = 2n + 14$, so $n = 8$. Check: $8 + 10 + 12 = 30$, and $2(12) + 6 = 30$.\n\nChoice A is incorrect. The integers $6$, $8$ and $10$ add up to $24$, but $6$ more than twice $10$ is $26$.\n\nChoice C is incorrect. This is the middle integer, not the least.\n\nChoice D is incorrect. This is the greatest integer, not the least."
+    },
+    {
+      "id": "M-0804",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "When a number is decreased by $30\\%$ and $14$ is then added, the result is $5\\%$ greater than the original number. What is the original number?",
+      "acceptedAnswers": {
+        "exactRational": "40",
+        "acceptedDecimals": [
+          "40"
+        ],
+        "displayAnswer": "40"
+      },
+      "explanation": "If the number is $x$, decreasing it by $30\\%$ gives $0.7x$, and a result that is $5\\%$ greater than $x$ is $1.05x$. So $0.7x + 14 = 1.05x$, which gives $14 = 0.35x$ and $x = 40$."
+    },
+    {
       "id": "M-0013",
       "section": "math",
       "domain": "Algebra",
@@ -783,33 +904,33 @@
       "explanation": "Choice B is correct. Distributing and combining like terms on the left side gives $4ax + 10 = 6x + b$. A linear equation has no solution when the coefficients of $x$ on the two sides are equal but the constant terms are different. So $4a = 6$, which gives $a = \\frac{3}{2}$, and $b \\ne 10$. Choice A is incorrect; if $a = \\frac{3}{2}$ and $b = 10$, the two sides are identical and the equation has infinitely many solutions. Choice C is incorrect; if $a \\ne \\frac{3}{2}$, the coefficients of $x$ differ and the equation has exactly one solution. Choice D is incorrect; it results from setting $a$ equal to $6$ without accounting for the factor of $4$ multiplying $ax$."
     },
     {
-      "id": "M-0016",
+      "id": "M-0936",
       "section": "math",
       "domain": "Algebra",
       "skill": "Linear equations in one variable",
       "difficulty": "hard",
       "type": "mcq",
-      "prompt": "Tank P contains $820$ liters of water and is being drained at a constant rate of $14$ liters per minute. At the same time, Tank Q, which contains $260$ liters of water, is being filled at a constant rate of $21$ liters per minute. How many liters of water will Tank P contain at the moment the two tanks contain equal amounts of water?",
+      "prompt": "$$5(x - 2) = 3x + k$$ $$\\frac{x + k}{4} = x - 4$$ In the given equations, $k$ is a constant. The two equations have the same solution. What is that solution?",
       "choices": [
         {
           "id": "A",
-          "text": "$16$"
+          "text": "$2$"
         },
         {
           "id": "B",
-          "text": "$560$"
+          "text": "$4$"
         },
         {
           "id": "C",
-          "text": "$596$"
+          "text": "$6$"
         },
         {
           "id": "D",
-          "text": "$1{,}940$"
+          "text": "$10$"
         }
       ],
       "correctAnswer": "C",
-      "explanation": "Choice C is correct. After $t$ minutes, Tank P contains $820 - 14t$ liters and Tank Q contains $260 + 21t$ liters. Setting these equal gives $820 - 14t = 260 + 21t$, so $560 = 35t$ and $t = 16$. At that moment, Tank P contains $820 - 14(16) = 820 - 224 = 596$ liters (and Tank Q contains $260 + 21(16) = 596$ liters, which confirms the answer). Choice A is incorrect; this is the number of minutes, not the number of liters. Choice B is incorrect; this is the difference between the starting amounts. Choice D is incorrect; it results from treating both tanks as being filled, solving $820 + 14t = 260 + 21t$ to get $t = 80$, and finding $260 + 21(80)$."
+      "explanation": "Choice C is correct. The first equation gives $2x = k + 10$, so $k = 2x - 10$. Multiplying the second equation by $4$ gives $x + k = 4x - 16$, so $k = 3x - 16$. The same value of $x$ solves both equations, so $2x - 10 = 3x - 16$, and $x = 6$.\n\nChoice A is incorrect. This is the value of $k$, not the solution to the equations.\n\nChoice B is incorrect. If $x = 4$, the first equation gives $k = -2$, but the second equation gives $k = -4$.\n\nChoice D is incorrect. If $x = 10$, the first equation gives $k = 10$, but the second equation gives $k = 14$."
     },
     {
       "id": "M-0017",
@@ -870,21 +991,33 @@
       "explanation": "Choice D is correct. Multiplying every term by $3b$, the least common denominator, gives $3(x - a) = x + 2a + 3b$. Distributing gives $3x - 3a = x + 2a + 3b$. Subtracting $x$ from both sides and adding $3a$ to both sides gives $2x = 5a + 3b$, so $x = \\frac{5a + 3b}{2}$. Choice A is incorrect; it results from subtracting $3a$ from the right side instead of adding it. Choice B is incorrect; it results from not multiplying the constant $1$ by $3b$. Choice C is incorrect; it results from multiplying the constant $1$ by $b$ instead of $3b$."
     },
     {
-      "id": "M-0519",
+      "id": "M-0937",
       "section": "math",
       "domain": "Algebra",
       "skill": "Linear equations in one variable",
       "difficulty": "hard",
-      "type": "grid-in",
-      "prompt": "The mean of the four numbers $x$, $2x + 1$, $3x - 4$ and $18$ is $7$ more than $x$. What is the value of $x$?",
-      "acceptedAnswers": {
-        "exactRational": "13/2",
-        "acceptedDecimals": [
-          "6.5"
-        ],
-        "displayAnswer": "13/2 (or 6.5)"
-      },
-      "explanation": "The sum of the four numbers is $x + (2x + 1) + (3x - 4) + 18 = 6x + 15$, so their mean is $\\frac{6x + 15}{4}$. The mean is $7$ more than $x$: $\\frac{6x + 15}{4} = x + 7$. Multiply both sides by $4$: $6x + 15 = 4x + 28$. Subtract $4x$ and $15$ from both sides: $2x = 13$, so $x = \\frac{13}{2}$, or $6.5$. Check: the numbers are $6.5$, $14$, $15.5$ and $18$, whose sum is $54$ and mean is $13.5$, which is $7$ more than $6.5$."
+      "type": "mcq",
+      "prompt": "A train moves at a constant speed. It takes $40$ seconds to pass completely through a tunnel that is $900$ meters long, from the moment the front of the train enters the tunnel to the moment the back of the train leaves it. In the same way, it takes the train $25$ seconds to pass completely over a bridge that is $450$ meters long. What is the length, in meters, of the train?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$150$"
+        },
+        {
+          "id": "B",
+          "text": "$300$"
+        },
+        {
+          "id": "C",
+          "text": "$450$"
+        },
+        {
+          "id": "D",
+          "text": "$1{,}200$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Let $L$ be the length of the train. To pass completely through the tunnel, the train moves $900 + L$ meters, and to pass completely over the bridge, it moves $450 + L$ meters. The speed is the same, so $\\frac{900 + L}{40} = \\frac{450 + L}{25}$. Then $25(900 + L) = 40(450 + L)$, so $4{,}500 = 15L$ and $L = 300$.\n\nChoice A is incorrect. With this length, the speed would be $26.25$ meters per second in the tunnel but $24$ meters per second on the bridge.\n\nChoice C is incorrect. This is the difference between the lengths of the tunnel and the bridge, not the length of the train.\n\nChoice D is incorrect. This is the distance the train moves in $40$ seconds, which is the length of the tunnel plus the length of the train."
     },
     {
       "id": "M-0520",
@@ -945,33 +1078,21 @@
       "explanation": "Choice A is correct. Solve the equation for $x$ in terms of $c$. Distribute: $4x - 4c + 7 = x + 2c + 1$. Subtract $x$ from both sides and add $4c$ to both sides: $3x + 7 = 6c + 1$, so $3x = 6c - 6$ and $x = 2c - 2$. This shows that each time $c$ increases by $1$, the solution increases by $2$. The solution increased by $6$, so $c$ increased by $\\frac{6}{2} = 3$. Check with numbers: when $c = 5$, the solution is $x = 8$; when $c = 8$, the solution is $x = 14$, which is $6$ more.\n\nChoice B is incorrect. This assumes the solution and $c$ change by the same amount. It also comes from multiplying only the $x$ by $4$, writing $4x - c + 7$, which gives $x = c - 2$.\n\nChoice C is incorrect. This comes from multiplying by $2$ instead of dividing: since $x = 2c - 2$, the change in $c$ is half the change in $x$, not twice it.\n\nChoice D is incorrect. This is how much $6c$ increases. From $3x = 6c - 6$, increasing $x$ by $6$ increases $3x$ and $6c$ by $18$, but that still needs to be divided by $6$ to get the change in $c$."
     },
     {
-      "id": "M-0522",
+      "id": "M-0938",
       "section": "math",
       "domain": "Algebra",
       "skill": "Linear equations in one variable",
       "difficulty": "hard",
-      "type": "mcq",
-      "prompt": "For a concert, each advance ticket costs $p$ dollars, and each ticket bought at the door costs $25\\%$ more than an advance ticket. The concert sold $450$ advance tickets and $150$ door tickets, for total ticket sales of $20{,}400$ dollars. What is the value of $p$?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$27.75$"
-        },
-        {
-          "id": "B",
-          "text": "$32$"
-        },
-        {
-          "id": "C",
-          "text": "$34$"
-        },
-        {
-          "id": "D",
-          "text": "$40$"
-        }
-      ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is correct. A door ticket costs $25\\%$ more than $p$, which is $1.25p$ dollars. Total sales are $450p + 150(1.25p) = 20{,}400$. Since $150(1.25p) = 187.5p$, the equation becomes $637.5p = 20{,}400$, so $p = \\frac{20{,}400}{637.5} = 32$. Check: door tickets cost $40$ dollars, and $450(32) + 150(40) = 14{,}400 + 6{,}000 = 20{,}400$.\n\nChoice A is incorrect. This comes from treating $25\\%$ more as $25$ dollars more: $450p + 150(p + 25) = 20{,}400$ gives $600p = 16{,}650$.\n\nChoice C is incorrect. This is $\\frac{20{,}400}{600}$, the average price of all $600$ tickets, which ignores that door tickets cost more.\n\nChoice D is incorrect. This is the price of a door ticket, $1.25(32)$, not the price $p$ of an advance ticket."
+      "type": "grid-in",
+      "prompt": "$$k(2x - 3) = 8x + 5$$ In the given equation, $k$ is a positive integer. For how many values of $k$ is the solution to the equation negative?",
+      "acceptedAnswers": {
+        "exactRational": "3",
+        "acceptedDecimals": [
+          "3"
+        ],
+        "displayAnswer": "3"
+      },
+      "explanation": "Distributing gives $2kx - 3k = 8x + 5$, so $(2k - 8)x = 3k + 5$. Since $k$ is positive, $3k + 5$ is positive. So $x$ is negative only when $2k - 8$ is negative, which means that $k < 4$. When $k = 4$, the equation has no solution. The positive integers less than $4$ are $1$, $2$, and $3$, so there are $3$ values of $k$."
     },
     {
       "id": "M-0631",
@@ -1066,33 +1187,33 @@
       "explanation": "Choice D is correct. Multiplying both sides by $3a$ gives $3x - 6a = x$. Then $2x = 6a$, so $x = 3a$. Check: $\\frac{3a}{a} - 2 = 1$ and $\\frac{3a}{3a} = 1$.\n\nChoice A is incorrect. This multiplies only the fractions by $3a$ and turns the $2$ into $2a$: $3x - 2a = x$.\n\nChoice B is incorrect. This adds $x$ to $3x$ instead of subtracting it: $4x = 6a$.\n\nChoice C is incorrect. This is the value of $2x$, not of $x$."
     },
     {
-      "id": "M-0636",
+      "id": "M-0939",
       "section": "math",
       "domain": "Algebra",
       "skill": "Linear equations in one variable",
       "difficulty": "hard",
       "type": "mcq",
-      "prompt": "The sum of three consecutive even integers is $6$ more than twice the greatest of the three integers. What is the least of the three integers?",
+      "prompt": "Fresh plums are $80\\%$ water by mass. A farm dries them until only water has been removed and the dried plums are $15\\%$ water by mass. How many kilograms of fresh plums does the farm need to make $12$ kilograms of dried plums?",
       "choices": [
         {
           "id": "A",
-          "text": "$6$"
+          "text": "$34.3$"
         },
         {
           "id": "B",
-          "text": "$8$"
+          "text": "$51$"
         },
         {
           "id": "C",
-          "text": "$10$"
+          "text": "$60$"
         },
         {
           "id": "D",
-          "text": "$12$"
+          "text": "$64$"
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Choice B is correct. Let the integers be $n$, $n + 2$ and $n + 4$. Their sum is $3n + 6$, and $6$ more than twice the greatest is $2(n + 4) + 6 = 2n + 14$. Setting these equal gives $3n + 6 = 2n + 14$, so $n = 8$. Check: $8 + 10 + 12 = 30$, and $2(12) + 6 = 30$.\n\nChoice A is incorrect. The integers $6$, $8$ and $10$ add up to $24$, but $6$ more than twice $10$ is $26$.\n\nChoice C is incorrect. This is the middle integer, not the least.\n\nChoice D is incorrect. This is the greatest integer, not the least."
+      "explanation": "Choice B is correct. Drying removes only water, so the mass of everything else stays the same. In $12$ kilograms of dried plums, $85\\%$, or $10.2$ kilograms, is not water. In $x$ kilograms of fresh plums, $20\\%$ is not water, so $0.20x = 10.2$ and $x = 51$.\n\nChoice A is incorrect. This treats the loss of water as a loss of $65\\%$ of the mass by subtracting the two percents, but the percents are of different masses.\n\nChoice C is incorrect. This treats the $12$ kilograms of dried plums as if they had no water in them.\n\nChoice D is incorrect. This multiplies $12$ by $\\frac{80}{15}$, the ratio of the percents of water. The mass of the water changes, so it can't be used to connect the two amounts."
     },
     {
       "id": "M-0637",
@@ -1349,21 +1470,21 @@
       "explanation": "Choice A is correct. Multiplying both sides by $12$ gives $4(x + a) + 3(x + b) = 12x$, or $7x + 4a + 3b = 12x$. So $5x = 4a + 3b$ and $x = \\frac{4a + 3b}{5}$.\n\nChoice B is incorrect. This multiplies $a$ by $3$ and $b$ by $4$. Since $12 \\div 3 = 4$ and $12 \\div 4 = 3$, the multipliers should be the other way around.\n\nChoice C is incorrect. This divides by $7$, the number of $x$ terms on the left, and leaves out the $12x$ on the right.\n\nChoice D is incorrect. This doesn't multiply $a$ and $b$ by $4$ and $3$ when the fractions are cleared."
     },
     {
-      "id": "M-0804",
+      "id": "M-0940",
       "section": "math",
       "domain": "Algebra",
       "skill": "Linear equations in one variable",
       "difficulty": "hard",
       "type": "grid-in",
-      "prompt": "When a number is decreased by $30\\%$ and $14$ is then added, the result is $5\\%$ greater than the original number. What is the original number?",
+      "prompt": "The solution to the equation $ax + b = c$, where $a$, $b$, and $c$ are constants and $a \\neq 0$, is $x = 12$. What is the solution to the equation $a(4x + 2) + 3b = b + 2c$?",
       "acceptedAnswers": {
-        "exactRational": "40",
+        "exactRational": "11/2",
         "acceptedDecimals": [
-          "40"
+          "5.5"
         ],
-        "displayAnswer": "40"
+        "displayAnswer": "11/2 (or 5.5)"
       },
-      "explanation": "If the number is $x$, decreasing it by $30\\%$ gives $0.7x$, and a result that is $5\\%$ greater than $x$ is $1.05x$. So $0.7x + 14 = 1.05x$, which gives $14 = 0.35x$ and $x = 40$."
+      "explanation": "Since $x = 12$ is the solution to the first equation, $12a + b = c$, so $c - b = 12a$. Subtracting $3b$ from both sides of the second equation gives $a(4x + 2) = 2c - 2b = 2(c - b) = 24a$. Since $a \\neq 0$, dividing both sides by $a$ gives $4x + 2 = 24$, so $x = \\frac{22}{4} = \\frac{11}{2}$."
     }
   ]
 }

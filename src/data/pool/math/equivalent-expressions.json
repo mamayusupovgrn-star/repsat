@@ -1136,6 +1136,35 @@
       "explanation": "Choice A is correct. Since $6^{n + 2} = 6^2 \\cdot 6^n = 36 \\cdot 6^n$ and $\\frac{6^n}{3^n} = \\left(\\frac{6}{3}\\right)^n = 2^n$, the expression is equivalent to $36(2)^n$.\n\nChoice B is incorrect. This divides $6$ by $3$ and keeps the exponent $n + 2$, but the exponent of $3$ is $n$, not $n + 2$.\n\nChoice C is incorrect. This multiplies $6$ by $2$ instead of squaring $6$.\n\nChoice D is incorrect. This subtracts the bases, $6 - 3$, instead of dividing them."
     },
     {
+      "id": "M-0115",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Engineers on a bridge construction project model the height, in meters, of an arch above the water as $h(x) = -0.02x^2 + 1.6x + 4$, where $x$ is the horizontal distance, in meters, from one end of the arch. Which of the following is equivalent to $h(x)$ and displays the arch's maximum height as a constant or coefficient?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$h(x) = -0.02x(x - 80) + 4$"
+        },
+        {
+          "id": "B",
+          "text": "$h(x) = -0.02(x - 40)^2 + 36$"
+        },
+        {
+          "id": "C",
+          "text": "$h(x) = -0.02(x - 40)^2 + 4$"
+        },
+        {
+          "id": "D",
+          "text": "$h(x) = -0.02(x - 40)^2 - 28$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Write $h(x)$ in vertex form by completing the square. Factor $-0.02$ out of the first two terms: $h(x) = -0.02(x^2 - 80x) + 4$. Half of $-80$ is $-40$, and $(-40)^2 = 1{,}600$. Adding $1{,}600$ inside the parentheses changes the value of $h(x)$ by $-0.02(1{,}600) = -32$, so $32$ must also be added outside: $h(x) = -0.02(x^2 - 80x + 1{,}600) + 32 + 4 = -0.02(x - 40)^2 + 36$. Since $-0.02(x - 40)^2$ is never positive, the greatest value of $h(x)$ is $36$, reached when $x = 40$. This form displays the maximum height, $36$ meters, as its constant term.\n\nChoice A is incorrect. This form is equivalent to $h(x)$, because $-0.02x(x - 80) + 4 = -0.02x^2 + 1.6x + 4$. However, its constants show only that the arch is $4$ meters above the water when $x = 0$ and when $x = 80$. The maximum height, $36$ meters, doesn't appear in it.\n\nChoice C is incorrect. This completes the square inside the parentheses but doesn't make up for adding $1{,}600$ there, so $32$ is never added to the constant $4$. This form isn't equivalent to $h(x)$.\n\nChoice D is incorrect. This makes up for adding $1{,}600$ inside the parentheses with the wrong sign, subtracting $32$ from $4$ instead of adding it. This form isn't equivalent to $h(x)$."
+    },
+    {
       "id": "M-0111",
       "section": "math",
       "domain": "Advanced Math",
@@ -1240,33 +1269,21 @@
       "explanation": "There's no need to expand the whole product. Only the terms that produce $x^2$ and $x^3$ matter. The $x^2$ terms are $x^2 \\cdot (-1) = -x^2$, $(-3x)(kx) = -3kx^2$, and $2 \\cdot 2x^2 = 4x^2$, so the coefficient of $x^2$ is $-1 - 3k + 4 = 3 - 3k$. Setting $3 - 3k = -9$ gives $-3k = -12$, so $k = 4$. The $x^3$ terms are $x^2 \\cdot kx = kx^3$ and $(-3x)(2x^2) = -6x^3$, so the coefficient of $x^3$ is $k - 6 = 4 - 6 = -2$."
     },
     {
-      "id": "M-0115",
+      "id": "M-0930",
       "section": "math",
       "domain": "Advanced Math",
       "skill": "Equivalent expressions",
       "difficulty": "hard",
-      "type": "mcq",
-      "prompt": "Engineers on a bridge construction project model the height, in meters, of an arch above the water as $h(x) = -0.02x^2 + 1.6x + 4$, where $x$ is the horizontal distance, in meters, from one end of the arch. Which of the following is equivalent to $h(x)$ and displays the arch's maximum height as a constant or coefficient?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$h(x) = -0.02x(x - 80) + 4$"
-        },
-        {
-          "id": "B",
-          "text": "$h(x) = -0.02(x - 40)^2 + 36$"
-        },
-        {
-          "id": "C",
-          "text": "$h(x) = -0.02(x - 40)^2 + 4$"
-        },
-        {
-          "id": "D",
-          "text": "$h(x) = -0.02(x - 40)^2 - 28$"
-        }
-      ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is correct. Write $h(x)$ in vertex form by completing the square. Factor $-0.02$ out of the first two terms: $h(x) = -0.02(x^2 - 80x) + 4$. Half of $-80$ is $-40$, and $(-40)^2 = 1{,}600$. Adding $1{,}600$ inside the parentheses changes the value of $h(x)$ by $-0.02(1{,}600) = -32$, so $32$ must also be added outside: $h(x) = -0.02(x^2 - 80x + 1{,}600) + 32 + 4 = -0.02(x - 40)^2 + 36$. Since $-0.02(x - 40)^2$ is never positive, the greatest value of $h(x)$ is $36$, reached when $x = 40$. This form displays the maximum height, $36$ meters, as its constant term.\n\nChoice A is incorrect. This form is equivalent to $h(x)$, because $-0.02x(x - 80) + 4 = -0.02x^2 + 1.6x + 4$. However, its constants show only that the arch is $4$ meters above the water when $x = 0$ and when $x = 80$. The maximum height, $36$ meters, doesn't appear in it.\n\nChoice C is incorrect. This completes the square inside the parentheses but doesn't make up for adding $1{,}600$ there, so $32$ is never added to the constant $4$. This form isn't equivalent to $h(x)$.\n\nChoice D is incorrect. This makes up for adding $1{,}600$ inside the parentheses with the wrong sign, subtracting $32$ from $4$ instead of adding it. This form isn't equivalent to $h(x)$."
+      "type": "grid-in",
+      "prompt": "$$(x + 2)(x + k) + 9 = (x + c)^2$$ In the given equation, $k$ and $c$ are constants and $k > 0$. The equation is true for all values of $x$. What is the value of $k$?",
+      "acceptedAnswers": {
+        "exactRational": "8",
+        "acceptedDecimals": [
+          "8"
+        ],
+        "displayAnswer": "8"
+      },
+      "explanation": "The left side is $x^2 + (k + 2)x + 2k + 9$, and the right side is $x^2 + 2cx + c^2$. So $k + 2 = 2c$ and $2k + 9 = c^2$. The first equation gives $k = 2c - 2$. Substituting this into the second equation gives $4c + 5 = c^2$, or $c^2 - 4c - 5 = 0$, which factors as $(c - 5)(c + 1) = 0$. If $c = 5$, then $k = 8$. If $c = -1$, then $k = -4$. Since $k > 0$, $k = 8$."
     },
     {
       "id": "M-0116",

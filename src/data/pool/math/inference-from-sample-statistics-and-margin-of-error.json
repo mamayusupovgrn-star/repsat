@@ -607,6 +607,64 @@
       "explanation": "Choice D is correct. The plausible values for the mean decrease in ice thickness for all $500$ sections go from $2.6 - 0.4 = 2.2$ meters to $2.6 + 0.4 = 3.0$ meters. Every value in this range is greater than $2$ meters, so the mean decrease for all $500$ sections is likely greater than $2$ meters.\n\nChoice A is incorrect. The margin of error describes the mean decrease, not the decrease in each section. Some sections could have lost less than $2$ meters of ice even though the mean is likely greater than $2$ meters.\n\nChoice B is incorrect. This adds the margin of error to the sample mean but doesn't subtract it. The plausible values also include values below the sample mean, down to $2.2$ meters.\n\nChoice C is incorrect. The sections were selected only from this glacier, so the results can't be generalized to all glaciers in the region."
     },
     {
+      "id": "M-0358",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A community theater surveyed $120$ people selected at random from its mailing list of past ticket buyers, and $84$ said they would attend a summer musical. From this, the director estimated that $6{,}300$ of the town's $9{,}000$ adults would attend. Which statement about this estimate is most accurate?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The estimate is reasonable, because the people surveyed were selected at random."
+        },
+        {
+          "id": "B",
+          "text": "The estimate is likely too low, because people on the mailing list are more likely than other adults in the town to attend."
+        },
+        {
+          "id": "C",
+          "text": "The estimate would be reasonable if the director had surveyed $1{,}200$ people selected at random from the mailing list instead of $120$."
+        },
+        {
+          "id": "D",
+          "text": "The estimate is likely too high, because people on the mailing list are more likely than other adults in the town to attend."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. A sample supports an estimate about a population only if the sample was selected at random from that population. The estimate is about the town's $9{,}000$ adults, but the sample was selected only from the theater's mailing list of past ticket buyers. People who have bought tickets before are more likely than other adults in the town to attend a show, so the percent who would attend is likely higher in the sample, $\\frac{84}{120} = 70\\%$, than among all the town's adults. Applying $70\\%$ to all $9{,}000$ adults is therefore likely to give an estimate that is too high.\n\nChoice A is incorrect. The people were selected at random, but only from the mailing list. A random sample represents only the group it was drawn from, and the people on the mailing list don't represent all adults in the town.\n\nChoice B is incorrect. This gets the direction of the bias backward. Because people on the mailing list are more likely to attend, a sample drawn from them overstates attendance, so the estimate is likely too high, not too low.\n\nChoice C is incorrect. A larger sample from the same mailing list would make the estimate more precise for people on the mailing list, but it would still leave out adults who aren't on the list. A larger sample doesn't fix a sample that was drawn from the wrong group."
+    },
+    {
+      "id": "M-0751",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Two random samples were taken from the same town's adults in the same week. In the first, $52\\%$ favored building a new park, with a margin of error of $6$ percentage points. In the second, $58\\%$ favored it, with a margin of error of $3$ percentage points. Which of the following percents of the town's adults is plausible based on both samples?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$47\\%$"
+        },
+        {
+          "id": "B",
+          "text": "$54\\%$"
+        },
+        {
+          "id": "C",
+          "text": "$57\\%$"
+        },
+        {
+          "id": "D",
+          "text": "$60\\%$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The first sample makes values from $46\\%$ to $58\\%$ plausible, and the second makes values from $55\\%$ to $61\\%$ plausible. Only values from $55\\%$ to $58\\%$ are plausible based on both, and $57\\%$ is one of them.\n\nChoice A is incorrect. This is plausible based on the first sample but is below the second sample's range.\n\nChoice B is incorrect. This is plausible based on the first sample, but it is just below the second sample's range, which starts at $55\\%$.\n\nChoice D is incorrect. This is plausible based on the second sample, but it is above the first sample's range, which ends at $58\\%$."
+    },
+    {
       "id": "M-0351",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -830,33 +888,21 @@
       "explanation": "Choice B is correct. The plausible values for the mean reaction time of all adults in the city run from $252 - m$ to $252 + m$ milliseconds. For $245$ to be plausible, the range has to reach down to $245$, so $252 - m \\le 245$, which means $m \\ge 7$. For $262$ not to be plausible, the range has to stop below $262$, so $252 + m < 262$, which means $m < 10$. Of the choices, only $8$ is at least $7$ and less than $10$. With $m = 8$, the plausible values run from $244$ to $260$, which includes $245$ but not $262$.\n\nChoice A is incorrect. With $m = 5$, the plausible values run from $247$ to $257$. This range leaves out $262$, but it also leaves out $245$. This value comes from checking only the condition about $262$.\n\nChoice C is incorrect. With $m = 12$, the plausible values run from $240$ to $264$. This range includes $245$, but it also includes $262$. This value comes from checking only the condition about $245$.\n\nChoice D is incorrect. This treats $m$ as the width of the whole range, as if the plausible values ran from $252 - \\frac{m}{2}$ to $252 + \\frac{m}{2}$. The margin of error is the distance from the estimate to each end of the range, so $m = 16$ gives plausible values from $236$ to $268$, which includes $262$."
     },
     {
-      "id": "M-0358",
+      "id": "M-0934",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "Inference from sample statistics and margin of error",
       "difficulty": "hard",
-      "type": "mcq",
-      "prompt": "A community theater surveyed $120$ people selected at random from its mailing list of past ticket buyers, and $84$ said they would attend a summer musical. From this, the director estimated that $6{,}300$ of the town's $9{,}000$ adults would attend. Which statement about this estimate is most accurate?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "The estimate is reasonable, because the people surveyed were selected at random."
-        },
-        {
-          "id": "B",
-          "text": "The estimate is likely too low, because people on the mailing list are more likely than other adults in the town to attend."
-        },
-        {
-          "id": "C",
-          "text": "The estimate would be reasonable if the director had surveyed $1{,}200$ people selected at random from the mailing list instead of $120$."
-        },
-        {
-          "id": "D",
-          "text": "The estimate is likely too high, because people on the mailing list are more likely than other adults in the town to attend."
-        }
-      ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is correct. A sample supports an estimate about a population only if the sample was selected at random from that population. The estimate is about the town's $9{,}000$ adults, but the sample was selected only from the theater's mailing list of past ticket buyers. People who have bought tickets before are more likely than other adults in the town to attend a show, so the percent who would attend is likely higher in the sample, $\\frac{84}{120} = 70\\%$, than among all the town's adults. Applying $70\\%$ to all $9{,}000$ adults is therefore likely to give an estimate that is too high.\n\nChoice A is incorrect. The people were selected at random, but only from the mailing list. A random sample represents only the group it was drawn from, and the people on the mailing list don't represent all adults in the town.\n\nChoice B is incorrect. This gets the direction of the bias backward. Because people on the mailing list are more likely to attend, a sample drawn from them overstates attendance, so the estimate is likely too high, not too low.\n\nChoice C is incorrect. A larger sample from the same mailing list would make the estimate more precise for people on the mailing list, but it would still leave out adults who aren't on the list. A larger sample doesn't fix a sample that was drawn from the wrong group."
+      "type": "grid-in",
+      "prompt": "Two random samples were taken from the adults in a county. In the first sample of $200$ adults, $29\\%$ said that they had visited the county museum. In the second sample, $38\\%$ said that they had visited it. When the two samples are combined, $35\\%$ of the adults in them said that they had visited the museum. If no adult was in both samples, how many adults were in the second sample?",
+      "acceptedAnswers": {
+        "exactRational": "400",
+        "acceptedDecimals": [
+          "400"
+        ],
+        "displayAnswer": "400"
+      },
+      "explanation": "In the first sample, $0.29(200) = 58$ adults had visited the museum. Let $n$ be the number of adults in the second sample. Then $0.38n$ of them had visited it. In the combined sample, $58 + 0.38n = 0.35(200 + n)$, so $58 + 0.38n = 70 + 0.35n$. This gives $0.03n = 12$, so $n = 400$."
     },
     {
       "id": "M-0359",
@@ -951,33 +997,33 @@
       "explanation": "In the sample, $\\frac{15}{80}$ of the fish had tags. If the same fraction of all $N$ fish in the lake have tags, then $\\frac{120}{N} = \\frac{15}{80}$, so $N = 640$. In the sample, $\\frac{48}{80} = 0.6$ of the fish were perch, so the best estimate is $0.6(640) = 384$ perch."
     },
     {
-      "id": "M-0751",
+      "id": "M-0935",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "Inference from sample statistics and margin of error",
       "difficulty": "hard",
       "type": "mcq",
-      "prompt": "Two random samples were taken from the same town's adults in the same week. In the first, $52\\%$ favored building a new park, with a margin of error of $6$ percentage points. In the second, $58\\%$ favored it, with a margin of error of $3$ percentage points. Which of the following percents of the town's adults is plausible based on both samples?",
+      "prompt": "A town has $5{,}000$ households and $4{,}200$ registered cars, and every resident lives in exactly one household. In a random sample of the households, the mean number of residents per household was $2.4$, with a margin of error of $0.4$. Based on the estimate and the margin of error, which of the following is a plausible value for the mean number of registered cars per resident of the town?",
       "choices": [
         {
           "id": "A",
-          "text": "$47\\%$"
+          "text": "$0.24$"
         },
         {
           "id": "B",
-          "text": "$54\\%$"
+          "text": "$0.36$"
         },
         {
           "id": "C",
-          "text": "$57\\%$"
+          "text": "$0.45$"
         },
         {
           "id": "D",
-          "text": "$60\\%$"
+          "text": "$0.84$"
         }
       ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is correct. The first sample makes values from $46\\%$ to $58\\%$ plausible, and the second makes values from $55\\%$ to $61\\%$ plausible. Only values from $55\\%$ to $58\\%$ are plausible based on both, and $57\\%$ is one of them.\n\nChoice A is incorrect. This is plausible based on the first sample but is below the second sample's range.\n\nChoice B is incorrect. This is plausible based on the first sample, but it is just below the second sample's range, which starts at $55\\%$.\n\nChoice D is incorrect. This is plausible based on the second sample, but it is above the first sample's range, which ends at $58\\%$."
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The mean number of residents per household is plausibly between $2.0$ and $2.8$, so the town plausibly has between $5{,}000(2.0) = 10{,}000$ and $5{,}000(2.8) = 14{,}000$ residents. The number of cars per resident is then between $\\frac{4{,}200}{14{,}000} = 0.30$ and $\\frac{4{,}200}{10{,}000} = 0.42$. Only $0.36$ is in this interval.\n\nChoice A is incorrect. This would mean $\\frac{4{,}200}{0.24} = 17{,}500$ residents, or $3.5$ residents per household, which is above the interval.\n\nChoice C is incorrect. This would mean about $9{,}333$ residents, or about $1.87$ residents per household, which is below the interval.\n\nChoice D is incorrect. This is the number of registered cars per household, $\\frac{4{,}200}{5{,}000}$, not per resident."
     },
     {
       "id": "M-0752",
