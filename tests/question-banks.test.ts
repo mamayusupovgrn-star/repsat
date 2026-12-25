@@ -259,6 +259,15 @@ describe("Question Banks & Schema Validator", () => {
     expect(Math.max(...long)).toBeLessThan(1.3);
   });
 
+  it("doesn't give topic answers away by their length", () => {
+    const clearlyLongest = FULL_TOPICS.filter((topic) => topic.section === "rw").flatMap((topic) => topic.questions as Question[]).filter((q) => {
+      if (q.type !== "mcq" || Math.max(...q.choices.map((c) => c.text.length)) < 45) return false;
+      const right = q.choices.find((c) => c.id === q.correctAnswer)!.text.length;
+      return right > 1.15 * Math.max(...q.choices.filter((c) => c.id !== q.correctAnswer).map((c) => c.text.length));
+    });
+    expect(clearlyLongest.map((q) => q.id)).toEqual([]);
+  });
+
   it("keeps the questions that were replaced for past results only", () => {
     const used = new Set([miniRunBank, ...RW_BANKS.map(([, b]) => b), ...MATH_BANKS.map(([, b]) => b), ...FULL_TOPICS].flatMap((b) => b.questions.map((q) => q.id)));
     expect(retiredBank.questions).toHaveLength(15);

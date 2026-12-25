@@ -76,14 +76,14 @@ describe("practice test picker", () => {
     renderAt("/practice#build");
     pick("Difficulty", "Hard");
     expect(startLink()).toHaveAttribute("href", "/run/rw?mode=timed&build=hard-short-2");
-    const squares = screen.getByRole("radiogroup", { name: "Hard tests: 1 of 43 finished" });
+    const squares = screen.getByRole("radiogroup", { name: "Hard tests: 1 of 42 finished" });
     expect(within(squares).getByRole("radio", { name: "Test 1, finished" })).toHaveAttribute("aria-checked", "false");
     expect(within(squares).getByRole("radio", { name: "Test 2" })).toHaveAttribute("aria-checked", "true");
   });
 
   it("lets you pick any test by number, and starts over when the kind of test changes", () => {
     renderAt("/practice#build");
-    pick("Medium tests: 0 of 30 finished", "Test 4");
+    pick("Medium tests: 0 of 31 finished", "Test 4");
     expect(startLink()).toHaveAttribute("href", "/run/rw?mode=timed&build=medium-short-4");
     expect(within(ticket()).getByText("Reading & Writing · Medium · Short 4")).toBeInTheDocument();
     pick("Difficulty", "Easy");

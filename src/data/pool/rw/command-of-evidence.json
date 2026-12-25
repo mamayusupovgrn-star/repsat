@@ -54,7 +54,7 @@
       "choices": [
         {
           "id": "A",
-          "text": "Each block with rain gardens sent less than 3,500 liters of rainwater into storm drains, while each block without them sent more than 9,000 liters."
+          "text": "Each block with rain gardens sent less than 3,500 liters into storm drains, while each block without them sent over 9,000."
         },
         {
           "id": "B",
@@ -62,7 +62,7 @@
         },
         {
           "id": "C",
-          "text": "Block 1 and Block 2, which had no rain gardens, sent 9,400 and 9,100 liters of rainwater into storm drains, respectively."
+          "text": "Block 1 and Block 2, which had no rain gardens, sent 9,400 and 9,100 liters of rainwater into storm drains during the storm, respectively."
         },
         {
           "id": "D",
@@ -128,7 +128,7 @@
       "choices": [
         {
           "id": "A",
-          "text": "Lakeview, one of the 7:30 a.m. schools, had 410 students surveyed, more than either of the 8:30 a.m. schools, which had 290 and 350 students surveyed."
+          "text": "Lakeview, one of the two 7:30 a.m. schools, had 410 students surveyed, more than either of the 8:30 a.m. schools, which had 290 and 350 students surveyed."
         },
         {
           "id": "B",
@@ -140,7 +140,7 @@
         },
         {
           "id": "D",
-          "text": "students at Hillside, an 8:30 a.m. school, averaged less sleep per night than students at Lakeview, a 7:30 a.m. school, did."
+          "text": "students at Hillside, one of the two 8:30 a.m. schools, averaged less sleep per night than students at Lakeview, one of the two 7:30 a.m. schools."
         }
       ],
       "correctAnswer": "B",
@@ -197,11 +197,11 @@
       "choices": [
         {
           "id": "A",
-          "text": "Harbor Street had 40 vendors, more than any other market and four times as many as Westgate, which had 10."
+          "text": "Harbor Street had 40 vendors, more than any other market and four times as many as Westgate, which had the smallest number, 10."
         },
         {
           "id": "B",
-          "text": "Westgate, which had only 10 vendors, drew an average of 420 shoppers per market day, fewer than any of the other three markets."
+          "text": "Westgate, which had only 10 vendors, drew an average of 420 shoppers per market day, fewer than any of the other three markets did."
         },
         {
           "id": "C",
@@ -239,7 +239,7 @@
         },
         {
           "id": "D",
-          "text": "Several factories that built high-wheeled bicycles later began building safety bicycles."
+          "text": "Several factories that had once built only high-wheeled bicycles later began building safety bicycles as well."
         }
       ],
       "correctAnswer": "A",
@@ -261,7 +261,7 @@
         },
         {
           "id": "B",
-          "text": "Young dolphins took several months to develop their own signature whistles."
+          "text": "Young dolphins took several months of practice to develop signature whistles that were entirely their own."
         },
         {
           "id": "C",
@@ -269,7 +269,7 @@
         },
         {
           "id": "D",
-          "text": "Dolphins turned toward the speaker more often when it played a relative's whistle than when it played an unrelated dolphin's whistle."
+          "text": "Dolphins turned toward the speaker more often for a relative's whistle than for a stranger's."
         }
       ],
       "correctAnswer": "D",
@@ -334,7 +334,7 @@
         },
         {
           "id": "C",
-          "text": "Each time the number of reflective panels went up, the heating time went down, from 95 minutes with 1 panel to 35 minutes with 6 panels."
+          "text": "As the number of panels rose from 1 to 6, the heating time fell steadily from 95 minutes to 35 minutes."
         },
         {
           "id": "D",
@@ -360,11 +360,11 @@
         },
         {
           "id": "B",
-          "text": "Geckos clung to glass just as firmly when the tiny hairs on their toes were covered with a thin coating as when the hairs were uncovered."
+          "text": "Geckos clung to glass just as firmly when the tiny hairs on their toes were covered."
         },
         {
           "id": "C",
-          "text": "Some kinds of geckos have longer toe hairs than other kinds of geckos."
+          "text": "Some kinds of geckos have toe hairs that are much longer than those of other kinds of geckos."
         },
         {
           "id": "D",
@@ -386,7 +386,7 @@
       "choices": [
         {
           "id": "A",
-          "text": "Snow leopards used their tails to keep their balance while leaping between rocks."
+          "text": "Snow leopards used their long tails to keep their balance while they were leaping between rocks on steep slopes."
         },
         {
           "id": "B",
@@ -398,7 +398,7 @@
         },
         {
           "id": "D",
-          "text": "Snow leopards wrapped their tails around their bodies more often while resting on cold nights than while resting on warm days."
+          "text": "Snow leopards wrapped their tails around their bodies more often on cold nights than on warm days."
         }
       ],
       "correctAnswer": "D",
@@ -420,7 +420,7 @@
         },
         {
           "id": "B",
-          "text": "Children who were read to every day and children who were read to rarely could say about the same number of words."
+          "text": "Children who were read to every day and children who were read to rarely could say about the same number of words, on average."
         },
         {
           "id": "C",
@@ -489,7 +489,7 @@
         },
         {
           "id": "B",
-          "text": "1963 and 1965 each had more than 70 centimeters of rainfall, while 1962 and 1964 each had less than 50 centimeters."
+          "text": "the years 1963 and 1965 each had more than 70 centimeters of rainfall, while 1962 and 1964 each had less than 50 centimeters."
         },
         {
           "id": "C",
@@ -558,11 +558,11 @@
         },
         {
           "id": "B",
-          "text": "Both beds covered with mulch had soil moisture of at least 27%, while both beds without mulch had soil moisture of 14% or less."
+          "text": "Both beds with mulch had soil moisture of at least 27%, while both beds without it had 14% or less."
         },
         {
           "id": "C",
-          "text": "Bed 3, which was covered with mulch, had lower soil moisture than Bed 2, which had no mulch."
+          "text": "Bed 3, which was covered with wood-chip mulch, had lower soil moisture than Bed 2, which had no mulch."
         },
         {
           "id": "D",
@@ -630,11 +630,11 @@
         },
         {
           "id": "D",
-          "text": "dogs whose listings had three or more photos were adopted in an average of 15 days, compared with 24 days for dogs with one photo and 41 days for dogs with no photos."
+          "text": "dogs with three or more photos waited an average of 15 days, compared with 41 days for dogs with none."
         }
       ],
       "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. Bell concluded that more photos help dogs get adopted sooner, and D shows that the average wait got shorter as the number of photos went up: 41 days with no photos, 24 days with one photo, and 15 days with three or more. Choice A is incorrect because the number of dogs in each group says nothing about how long those dogs waited to be adopted. Choice B is incorrect because it gives the wait for only one group and doesn't compare it with the groups whose listings had photos. Choice C is incorrect because it misreads the table: dogs with one photo waited 24 days on average, which is shorter than the 41 days for dogs with no photos."
+      "explanation": "Choice D is the best answer. Bell concluded that more photos help dogs get adopted sooner, and D shows that dogs whose listings had three or more photos waited far less time, 15 days on average, than dogs whose listings had none, 41 days. Choice A is incorrect because the number of dogs in each group says nothing about how long those dogs waited to be adopted. Choice B is incorrect because it gives the wait for only one group and doesn't compare it with the groups whose listings had photos. Choice C is incorrect because it misreads the table: dogs with one photo waited 24 days on average, which is shorter than the 41 days for dogs with no photos."
     },
     {
       "id": "RW-0357",
@@ -648,7 +648,7 @@
       "choices": [
         {
           "id": "A",
-          "text": "When researchers played recorded rumbles through a hidden speaker, elephants called back and walked toward the speaker far more often for rumbles of their family members than for rumbles of unfamiliar elephants."
+          "text": "Elephants walked toward a hidden speaker far more often when it played their family members' rumbles than when it played unfamiliar elephants' rumbles."
         },
         {
           "id": "B",
@@ -678,7 +678,7 @@
       "choices": [
         {
           "id": "A",
-          "text": "Students who drew pictures remembered more of the words a week later than students who copied definitions did."
+          "text": "Students who drew pictures remembered more of the words a week later than students who copied the words' definitions did."
         },
         {
           "id": "B",
@@ -747,7 +747,7 @@
       "choices": [
         {
           "id": "A",
-          "text": "Wednesday was the warmest of the four days, at 31°C, but the kiosk sold 165 fruit bars that day, fewer than on Tuesday or Thursday."
+          "text": "Wednesday was the warmest day, but the kiosk sold fewer fruit bars that day than on Tuesday or Thursday."
         },
         {
           "id": "B",
@@ -781,15 +781,15 @@
         },
         {
           "id": "B",
-          "text": "Many of the workers who built the railroad line complained about their long hours."
+          "text": "Many of the workers who built the railroad line to Millbrook complained about their long hours and low pay."
         },
         {
           "id": "C",
-          "text": "Lists of goods kept by Millbrook's stores after the railroad arrived include many products, such as canned fish and factory-made shoes, that don't appear on the stores' earlier lists."
+          "text": "After the railroad arrived, the stores' lists of goods included many products that had not appeared before."
         },
         {
           "id": "D",
-          "text": "Millbrook's stores sold the same kinds of goods after the railroad arrived as they had sold before."
+          "text": "Millbrook's stores sold the same kinds of goods after the railroad arrived as they had sold in the years before."
         }
       ],
       "correctAnswer": "C",
@@ -939,7 +939,7 @@
         },
         {
           "id": "B",
-          "text": "At both branches, more children's books were checked out in July 2024, when the challenge was offered, than in July 2023, when it wasn't."
+          "text": "At both branches, more children's books were checked out in July 2024 than in July 2023."
         },
         {
           "id": "C",
@@ -975,11 +975,11 @@
       "choices": [
         {
           "id": "A",
-          "text": "The park averaged about 200 visitors a day in winter, fewer than in spring."
+          "text": "The park averaged about 200 visitors a day in winter, only about half as many as it averaged in spring."
         },
         {
           "id": "B",
-          "text": "The park averaged about 500 visitors a day in fall, more than in spring or winter."
+          "text": "The park averaged about 500 visitors a day in fall, more than it averaged in either spring or winter."
         },
         {
           "id": "C",
@@ -987,7 +987,7 @@
         },
         {
           "id": "D",
-          "text": "The park averaged about 900 visitors a day in summer but no more than about 500 a day in any other season."
+          "text": "The park averaged about 900 visitors a day in summer but 500 or fewer in every other season."
         }
       ],
       "correctAnswer": "D",
@@ -1023,7 +1023,7 @@
         },
         {
           "id": "C",
-          "text": "the seedlings in plain soil grew from about 5 centimeters in week 1 to about 40 centimeters in week 5."
+          "text": "the seedlings in plain soil grew from an average of about 5 centimeters in week 1 to an average of about 40 in week 5."
         },
         {
           "id": "D",
@@ -1084,7 +1084,7 @@
       "choices": [
         {
           "id": "A",
-          "text": "The Dart had a wingspan of 10 centimeters, while the Glider had a wingspan of 22 centimeters."
+          "text": "The Dart had the narrowest wingspan, 10 centimeters, while the Glider had the widest wingspan, 22 centimeters, more than twice as wide."
         },
         {
           "id": "B",
@@ -1092,11 +1092,11 @@
         },
         {
           "id": "C",
-          "text": "The two airplanes with wingspans of 12 centimeters or less flew an average of 13 meters or more, while the two with wingspans of 20 centimeters or more flew an average of less than 11 meters."
+          "text": "The two narrowest airplanes flew an average of at least 13 meters, while the two widest averaged less than 11 meters."
         },
         {
           "id": "D",
-          "text": "The Glider had the widest wingspan of the four airplanes and flew an average of 14.2 meters."
+          "text": "The Glider had the widest wingspan of the four airplanes, at 22 centimeters, and flew an average of 14.2 meters."
         }
       ],
       "correctAnswer": "C",
@@ -1157,11 +1157,11 @@
         },
         {
           "id": "B",
-          "text": "the museum had more than 20,000 visitors in each year without a fee but fewer than 13,000 in each year with one."
+          "text": "the museum had over 20,000 visitors in each year without a fee but under 13,000 in each year with one."
         },
         {
           "id": "C",
-          "text": "the museum had about the same number of visitors in 2016 as in 2015."
+          "text": "the museum had about the same number of visitors in 2016, when there was no fee, as in 2015, when the fee was $8."
         },
         {
           "id": "D",
@@ -1191,7 +1191,7 @@
         },
         {
           "id": "C",
-          "text": "When the same paper flyers were handed out in two parks, people dropped far fewer of them on the ground in the clean park than in the park full of litter."
+          "text": "People dropped far fewer paper flyers on the ground in a clean park than in a park full of litter."
         },
         {
           "id": "D",
@@ -1213,11 +1213,11 @@
       "choices": [
         {
           "id": "A",
-          "text": "“Ivo had practiced the piece every day since March, and he knew each note of it by heart.”"
+          "text": "“Ivo had practiced the piece every day since the first week of March, and he knew each note of it by heart.”"
         },
         {
           "id": "B",
-          "text": "“The hall had four hundred seats, and by seven o'clock Ivo could not find an empty one.”"
+          "text": "“The hall had more than four hundred seats, and by seven o'clock Ivo could not find a single empty one.”"
         },
         {
           "id": "C",
@@ -1225,11 +1225,41 @@
         },
         {
           "id": "D",
-          "text": "“‘I could play this in my sleep,’ Ivo said, and he put his hands in his pockets so that no one would see them shake.”"
+          "text": "“‘I could play this in my sleep,’ Ivo said, putting his hands in his pockets so no one would see them shake.”"
         }
       ],
       "correctAnswer": "D",
       "explanation": "Choice D is the best answer. Ivo's shaking hands show that he is nervous. He hides them in his pockets and speaks as if the piece were easy, so that no one will know. Choice A is incorrect because it shows that Ivo is well prepared, not that he is hiding his nerves. Choice B is incorrect because it describes the size of the audience but does not show how Ivo feels or what he hides. Choice C is incorrect because Ivo says openly that he is scared, so he is not trying to hide it."
+    },
+    {
+      "id": "RW-0369",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Before printing presses reached Europe, books there were copied by hand. Historian Nadia Petrov argues that at one medieval monastery, scribes did not each copy an entire book alone. Instead, she argues, several scribes worked on each book, with each scribe copying a different section.",
+      "prompt": "Which finding, if true, would most directly support Petrov's argument?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Many of the books copied at the monastery were decorated with thin sheets of gold and with brightly colored pictures."
+        },
+        {
+          "id": "B",
+          "text": "Some of the books copied at the monastery took several years to finish."
+        },
+        {
+          "id": "C",
+          "text": "Each book copied at the monastery is written in a single, consistent style of handwriting from beginning to end."
+        },
+        {
+          "id": "D",
+          "text": "Most of the books contain several distinct styles of handwriting, each appearing in a different section."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Petrov argues that several scribes worked on each book, each copying a different section. Different handwriting styles in different sections of a book suggest that different scribes copied them. Choice A is incorrect because how the books were decorated says nothing about how many scribes copied each one. Choice B is incorrect because a book could take years to finish whether it was copied by one scribe or by several. Choice C is incorrect because a single handwriting style throughout each book suggests that one scribe copied it, which weakens Petrov's argument."
     },
     {
       "id": "RW-0155",
@@ -1474,7 +1504,7 @@
         },
         {
           "id": "B",
-          "text": "Smoke-exposed wheat whose leaves were rinsed clean of particles each day produced much higher yields than smoke-exposed wheat whose leaves were not rinsed."
+          "text": "Smoke-exposed wheat whose leaves were rinsed clean of particles each day produced much higher yields than smoke-exposed wheat whose leaves were not rinsed at all."
         },
         {
           "id": "C",
@@ -1542,7 +1572,7 @@
         },
         {
           "id": "B",
-          "text": "at the start of the year, the no-lessons group's average score of 53 was higher than the piano group's 52 and the painting group's 51."
+          "text": "at the start of the year, the no-lessons group had an average score of 53, which was higher than the piano group's average of 52 and the painting group's 51."
         },
         {
           "id": "C",
@@ -1576,7 +1606,7 @@
         },
         {
           "id": "C",
-          "text": "Monarchs that began the migration later in the fall tended to have smaller fat reserves than monarchs that began earlier."
+          "text": "Monarchs that began the migration later in the fall tended to have smaller fat reserves than monarchs that began the migration earlier."
         },
         {
           "id": "D",
@@ -1676,7 +1706,7 @@
         },
         {
           "id": "B",
-          "text": "Cuttlefish showed blotchy patterns on backgrounds made of large squares and smooth patterns on backgrounds made of tiny squares, no matter what colors the squares were."
+          "text": "Cuttlefish showed blotchy patterns on large squares and smooth patterns on tiny squares, no matter what colors the squares were."
         },
         {
           "id": "C",
@@ -1810,11 +1840,11 @@
         },
         {
           "id": "B",
-          "text": "the sites with sea otters had much more kelp cover (68% and 61%) than the sites without sea otters (14% and 9%)."
+          "text": "the two sites with sea otters had much more of their seafloor covered by kelp (68% and 61%) than the two sites without sea otters did (14% and 9%)."
         },
         {
           "id": "C",
-          "text": "the sites with sea otters had only 2 to 3 sea urchins per square meter and more than 60% kelp cover, while the sites without sea otters had at least 19 sea urchins per square meter and no more than 14% kelp cover."
+          "text": "the sites with sea otters had at most 3 sea urchins per square meter and over 60% kelp cover, while the others had at least 19 urchins and under 15% cover."
         },
         {
           "id": "D",
@@ -1840,7 +1870,7 @@
         },
         {
           "id": "B",
-          "text": "When lights imitating other firefly species were also flashing nearby, females responded far more often to the flashes in unison than to the random flashes, but when no other species' lights were present, females responded about equally to both."
+          "text": "When lights imitating other species were also flashing, females responded far more to the flashes in unison, but otherwise they responded equally to both."
         },
         {
           "id": "C",
@@ -1908,7 +1938,7 @@
         },
         {
           "id": "C",
-          "text": "Sidewalks with street trees averaged 44°C, which is 8 degrees cooler than the 52°C average of sidewalks with no treatment."
+          "text": "Sidewalks with street trees averaged 44°C, which is 8 degrees cooler than the 52°C average of sidewalks that had no treatment."
         },
         {
           "id": "D",
@@ -1930,7 +1960,7 @@
       "choices": [
         {
           "id": "A",
-          "text": "Surveys of new bus riders found that most had previously walked or biked for the trips they now take by bus, and car traffic on the city's main roads stayed about the same after fares ended."
+          "text": "Most new bus riders had previously walked or biked for those trips, and car traffic in the city stayed about the same."
         },
         {
           "id": "B",
@@ -1998,15 +2028,15 @@
       "choices": [
         {
           "id": "A",
-          "text": "Visits rose from 14 per hour at 10% sugar to 38 per hour at 30% sugar, then fell to 22 per hour at 40% sugar and 12 per hour at 50% sugar."
+          "text": "Visits per hour rose from 14 to 38 as the sugar increased from 10% to 30%, then fell to 12 as it reached 50%."
         },
         {
           "id": "B",
-          "text": "Visits rose each time the sugar concentration increased, from 10% to 20% and from 20% to 30%."
+          "text": "Visits rose each time the sugar concentration increased, from 14 to 31 per hour and then from 31 to 38 per hour."
         },
         {
           "id": "C",
-          "text": "Feeders with 50% sugar received fewer visits per hour than feeders with 10% sugar did."
+          "text": "Feeders with 50% sugar, the strongest mixture, received fewer visits per hour than feeders with 10% sugar did."
         },
         {
           "id": "D",
@@ -2015,36 +2045,6 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is the best answer. Benali hypothesizes that hummingbirds like sweeter nectar up to a point and then visit less often. Choice A shows both parts of that pattern: visits climbed as sugar rose from 10% to 30% and then dropped as sugar rose to 40% and 50%. Choice B is incorrect because it shows only the rise in visits and leaves out the drop at higher concentrations, so it doesn't show that the preference stops at some point. Choice C is incorrect because comparing only the weakest and strongest mixtures (14 and 12 visits) doesn't show that visits first rose and then fell. Choice D is incorrect because it misreads the table: feeders with 40% sugar received 22 visits per hour, fewer than the 31 visits for feeders with 20% sugar."
-    },
-    {
-      "id": "RW-0369",
-      "section": "rw",
-      "domain": "Information and Ideas",
-      "skill": "Command of Evidence",
-      "difficulty": "medium",
-      "type": "mcq",
-      "passage": "Before printing presses reached Europe, books there were copied by hand. Historian Nadia Petrov argues that at one medieval monastery, scribes did not each copy an entire book alone. Instead, she argues, several scribes worked on each book, with each scribe copying a different section.",
-      "prompt": "Which finding, if true, would most directly support Petrov's argument?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Many of the books copied at the monastery were decorated with thin sheets of gold."
-        },
-        {
-          "id": "B",
-          "text": "Some of the books copied at the monastery took several years to finish."
-        },
-        {
-          "id": "C",
-          "text": "Each book copied at the monastery is written in a single, consistent style of handwriting from beginning to end."
-        },
-        {
-          "id": "D",
-          "text": "Most of the books copied at the monastery contain several distinct styles of handwriting, each appearing in a different section, and the same styles appear across many of the books."
-        }
-      ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. Petrov argues that several scribes worked on each book, each copying a different section. Different handwriting styles in different sections of a book suggest different scribes, and the same styles showing up in many books suggests the same scribes worked together repeatedly. Choice A is incorrect because how the books were decorated says nothing about how many scribes copied each one. Choice B is incorrect because a book could take years to finish whether it was copied by one scribe or by several. Choice C is incorrect because a single handwriting style throughout each book suggests that one scribe copied it, which weakens Petrov's argument."
     },
     {
       "id": "RW-0370",
@@ -2105,7 +2105,7 @@
         },
         {
           "id": "C",
-          "text": "on both gentle and steep slopes, fields planted with winter rye lost far less soil than bare fields did (1.1 compared with 4.2 metric tons per hectare, and 3.0 compared with 11.8)."
+          "text": "fields planted with winter rye lost about a quarter as much soil as bare fields did, on both gentle and steep slopes."
         },
         {
           "id": "D",
@@ -2135,7 +2135,7 @@
         },
         {
           "id": "C",
-          "text": "Students who listened to songs with lyrics answered fewer questions correctly than students who listened to instrumental versions of the same songs."
+          "text": "Students who listened to songs with lyrics answered noticeably fewer questions correctly than students who listened to instrumental versions of the same songs."
         },
         {
           "id": "D",
@@ -2157,7 +2157,7 @@
       "choices": [
         {
           "id": "A",
-          "text": "The boulders are made of the same type of rock as the bedrock directly beneath the plain."
+          "text": "The boulders are made of the same type of rock as the bedrock that lies directly beneath the surface of the plain on which they sit."
         },
         {
           "id": "B",
@@ -2165,7 +2165,7 @@
         },
         {
           "id": "C",
-          "text": "The boulders are made of a type of rock that matches bedrock found in mountains hundreds of kilometers to the north but not in any area closer to the plain."
+          "text": "The boulders match bedrock found hundreds of kilometers to the north but not bedrock found anywhere closer to the plain."
         },
         {
           "id": "D",
@@ -2209,7 +2209,7 @@
         },
         {
           "id": "D",
-          "text": "in July, Model A traveled about 300 kilometers on one charge, while Model B traveled about 260."
+          "text": "in July, Model A traveled about 300 kilometers on one charge, while Model B traveled only about 260."
         }
       ],
       "correctAnswer": "B",
@@ -2317,7 +2317,7 @@
       "choices": [
         {
           "id": "A",
-          "text": "one day after studying, the four-day group remembered about 35 words, while the one-day group remembered only about 10."
+          "text": "one day after studying, the four-day group remembered about 35 of the forty words, while the one-day group remembered only about 10."
         },
         {
           "id": "B",
@@ -2325,11 +2325,11 @@
         },
         {
           "id": "C",
-          "text": "one day after studying, both groups remembered about 35 words, but after four weeks the four-day group remembered about 25 and the one-day group only about 10."
+          "text": "one day after studying, both groups remembered about 35 words, but after four weeks, the four-day group remembered about 15 more than the other."
         },
         {
           "id": "D",
-          "text": "four weeks after studying, the four-day group remembered about 25 words, fewer than the 35 it remembered after one day."
+          "text": "four weeks after studying, the four-day group remembered about 25 words, fewer than the 35 words that it had remembered one day after studying."
         }
       ],
       "correctAnswer": "C",
@@ -2484,7 +2484,7 @@
         },
         {
           "id": "C",
-          "text": "Barnacles covered 58 percent of the surface of boats with no coating but only 9 percent of the surface of boats with coating C, which costs $14 per square meter."
+          "text": "Barnacles covered 58 percent of the surface of boats with no coating but only 9 percent of the surface of boats with coating C, which costs $14 for each square meter that it covers."
         },
         {
           "id": "D",
@@ -2514,11 +2514,11 @@
         },
         {
           "id": "C",
-          "text": "Volunteers who hummed while folding boxes found the task just as boring as other volunteers did, but the time that they took varied less from one box to the next."
+          "text": "Volunteers who hummed while folding boxes were just as bored as the others but worked at a more even pace."
         },
         {
           "id": "D",
-          "text": "Volunteers who hummed while folding boxes said that the hour had passed more quickly than other volunteers did."
+          "text": "Volunteers who hummed while folding boxes were more likely than other volunteers to say that the hour had passed quickly."
         }
       ],
       "correctAnswer": "C",
@@ -2536,7 +2536,7 @@
       "choices": [
         {
           "id": "A",
-          "text": "In more than half of the houses, tools and cooking pots were found in their usual places, as if the owners had expected to return."
+          "text": "In more than half of the houses, tools and cooking pots were found in their usual places, as if the owners had expected to return soon."
         },
         {
           "id": "B",
@@ -2614,7 +2614,7 @@
         },
         {
           "id": "B",
-          "text": "13% of Eastgate's households participated, a larger share than in any other district, even though both Southview and Northside had more participating households than Eastgate did."
+          "text": "13% of Eastgate's households participated, the largest share of any district, although Southview and Northside had more participating households."
         },
         {
           "id": "C",
@@ -2622,11 +2622,115 @@
         },
         {
           "id": "D",
-          "text": "Eastgate had more participating households than Westbrook did (1,560 compared with 1,200), even though Eastgate had fewer households in all."
+          "text": "Eastgate had more participating households than Westbrook did (1,560 compared with 1,200), even though Eastgate had fewer households in all than Westbrook did."
         }
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is the best answer. Ito's conclusion has two parts: Eastgate has the largest share of households participating, and Eastgate does not have the most participating households. Choice B supports both parts: Eastgate's 13% is higher than the 5%, 9%, and 6% in the other districts, yet Southview (2,700) and Northside (2,400) each had more participating households than Eastgate (1,560). Choice A is incorrect because it supports only the second part of the conclusion and says nothing about the share of Eastgate's households that joined. Choice C is incorrect because it gives only Eastgate's total number of households, not how many of them joined the program. Choice D is incorrect because it compares Eastgate with only one district, so it can't show that Eastgate's share was larger than every other district's, and it doesn't address the districts that had more participants than Eastgate."
+    },
+    {
+      "id": "RW-0375",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Supermarkets often add self-checkout machines to shorten the lines at their stores. Retail analyst Amaru Quispe claims that at two stores that recently added self-checkout machines, the machines cut customers' waiting times by more minutes during peak shopping hours, when lines are longest, than during off-peak hours.",
+      "prompt": "Which choice best describes data from the table that weaken Quispe's claim?",
+      "assets": [
+        {
+          "id": "RW-0375-T1",
+          "kind": "table",
+          "title": "Checkout Waiting Times Before and After Self-Checkout Machines Were Added",
+          "altText": "Table listing two stores, each at peak and off-peak hours, with the average number of minutes customers waited to begin checking out before and after self-checkout machines were added.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Average Wait to Begin Checking Out (minutes)",
+            "headers": [
+              "Store",
+              "Time of day",
+              "Before machines were added",
+              "After machines were added"
+            ],
+            "rows": [
+              [
+                "Store 1",
+                "Peak hours",
+                "14",
+                "9"
+              ],
+              [
+                "Store 1",
+                "Off-peak hours",
+                "8",
+                "2"
+              ],
+              [
+                "Store 2",
+                "Peak hours",
+                "16",
+                "12"
+              ],
+              [
+                "Store 2",
+                "Off-peak hours",
+                "9",
+                "2"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "At both stores, waiting times fell by more minutes during off-peak hours (6 and 7 minutes) than during peak hours (5 and 4 minutes)."
+        },
+        {
+          "id": "B",
+          "text": "At both stores, customers waited longer during peak hours than during off-peak hours, both before and after the machines were added."
+        },
+        {
+          "id": "C",
+          "text": "At Store 2, the average wait during peak hours, when lines are longest, fell from 16 minutes to 12 after the machines were added."
+        },
+        {
+          "id": "D",
+          "text": "Waiting times during peak hours fell by more minutes at Store 1 (5 minutes) than at Store 2 (4 minutes)."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Quispe claims that the machines cut more minutes from waits during peak hours than during off-peak hours. Choice A shows the opposite at both stores: off-peak waits fell by 6 minutes (8 to 2) and 7 minutes (9 to 2), while peak waits fell by only 5 minutes (14 to 9) and 4 minutes (16 to 12). Choice B is incorrect because it describes which time of day had longer waits, not how much the machines shortened the waits at each time of day. Choice C is incorrect because it gives the drop for peak hours at one store without comparing it with the drop for off-peak hours. Choice D is incorrect because it compares peak hours at the two stores with each other; it doesn't compare peak hours with off-peak hours, which is what Quispe's claim is about."
+    },
+    {
+      "id": "RW-0376",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Several species of duck-billed dinosaurs had large, hollow bony crests on top of their heads. Some researchers have suggested that the crests helped the animals give off excess body heat. Paleontologist Chen Jing hypothesizes instead that the crests served mainly as displays for attracting mates. Among living animals, body structures used for such displays typically develop only as an animal nears adulthood and becomes able to breed.",
+      "prompt": "Which finding, if true, would most directly support Chen's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The crests contained networks of channels for blood vessels, similar to those in structures that some living animals use to give off heat."
+        },
+        {
+          "id": "B",
+          "text": "In fossils of young individuals, the crests were already about as large, relative to the size of the skull, as in fossils of adults."
+        },
+        {
+          "id": "C",
+          "text": "Young individuals had small crests or none, and the crests grew rapidly only as the animals approached adulthood."
+        },
+        {
+          "id": "D",
+          "text": "Fossils of crested duck-billed dinosaurs have been found on several different continents."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The passage explains that display structures in living animals develop as an animal nears breeding age. Choice C shows that the crests followed this same pattern: they were small or missing in the young and grew quickly only near adulthood, rather than growing along with the body as a whole. Choice A is incorrect because blood vessel channels like those in heat-releasing structures would support the competing idea that the crests helped shed heat, not Chen's hypothesis. Choice B is incorrect because crests that were already full-sized in young animals don't fit the pattern of display structures described in the passage, so this would weaken Chen's hypothesis. Choice D is incorrect because where the fossils have been found says nothing about what the crests were used for."
     },
     {
       "id": "RW-0165",
@@ -3021,11 +3125,11 @@
       "choices": [
         {
           "id": "A",
-          "text": "In a laboratory study, locusts kept alone in cages with dry food remained solitary, while locusts kept in crowded cages with fresh, moist food became gregarious."
+          "text": "In a laboratory, locusts kept alone with dry food remained solitary, while crowded locusts with fresh, moist food became gregarious."
         },
         {
           "id": "B",
-          "text": "Gregarious locusts in a swarm were found to eat more vegetation per day than solitary locusts of the same size."
+          "text": "Gregarious locusts in a swarm were found to eat considerably more vegetation per day than solitary locusts of the same size did."
         },
         {
           "id": "C",
@@ -3150,11 +3254,11 @@
       "choices": [
         {
           "id": "A",
-          "text": "When clay from the riverbank is mixed with crushed seeds in a laboratory, it binds to most of the poisons in them and releases some of its salt."
+          "text": "When clay from the riverbank is mixed with crushed seeds in a laboratory, it binds to most of the poisons in them and also releases some of the salt that it contains."
         },
         {
           "id": "B",
-          "text": "The parrots eat the most clay in the months when their seeds are most poisonous, and they pass over a nearby bank whose clay is saltier but does not bind to the poisons."
+          "text": "The parrots eat the most clay when their seeds are most poisonous, and they avoid a nearby bank of saltier clay that does not bind to the poisons."
         },
         {
           "id": "C",
@@ -3180,7 +3284,7 @@
       "choices": [
         {
           "id": "A",
-          "text": "Pollen that was dampened in the chambers was much less likely to fertilize a flower than pollen that was kept dry."
+          "text": "Pollen that was dampened in the chambers for a single night was much less likely to fertilize a flower than pollen that was kept dry."
         },
         {
           "id": "B",
@@ -3197,110 +3301,6 @@
       ],
       "correctAnswer": "D",
       "explanation": "Choice D is the best answer. Castañeda hypothesizes that the flowers close mainly to keep dew off their pollen, while the competing idea is that they close to avoid cold. If flowers closed whenever it was cool, even with no dew, and stayed open on warm nights even when dew formed, then closing follows temperature rather than dew, which weakens her hypothesis. Choice A is incorrect because evidence that wet pollen works poorly supports the reasoning behind her hypothesis rather than weakening it. Choice B is incorrect because flowers closing whenever dew formed, regardless of temperature, is what her hypothesis predicts, so it supports her hypothesis. Choice C is incorrect because bees being active only by day explains why closing at night costs the flower little, but it doesn't help decide whether the flowers close because of dew or because of cold."
-    },
-    {
-      "id": "RW-0375",
-      "section": "rw",
-      "domain": "Information and Ideas",
-      "skill": "Command of Evidence",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "Supermarkets often add self-checkout machines to shorten the lines at their stores. Retail analyst Amaru Quispe claims that at two stores that recently added self-checkout machines, the machines cut customers' waiting times by more minutes during peak shopping hours, when lines are longest, than during off-peak hours.",
-      "prompt": "Which choice best describes data from the table that weaken Quispe's claim?",
-      "assets": [
-        {
-          "id": "RW-0375-T1",
-          "kind": "table",
-          "title": "Checkout Waiting Times Before and After Self-Checkout Machines Were Added",
-          "altText": "Table listing two stores, each at peak and off-peak hours, with the average number of minutes customers waited to begin checking out before and after self-checkout machines were added.",
-          "zoomable": false,
-          "tableData": {
-            "caption": "Average Wait to Begin Checking Out (minutes)",
-            "headers": [
-              "Store",
-              "Time of day",
-              "Before machines were added",
-              "After machines were added"
-            ],
-            "rows": [
-              [
-                "Store 1",
-                "Peak hours",
-                "14",
-                "9"
-              ],
-              [
-                "Store 1",
-                "Off-peak hours",
-                "8",
-                "2"
-              ],
-              [
-                "Store 2",
-                "Peak hours",
-                "16",
-                "12"
-              ],
-              [
-                "Store 2",
-                "Off-peak hours",
-                "9",
-                "2"
-              ]
-            ]
-          }
-        }
-      ],
-      "choices": [
-        {
-          "id": "A",
-          "text": "At both stores, waiting times fell by more minutes during off-peak hours (6 and 7 minutes) than during peak hours (5 and 4 minutes)."
-        },
-        {
-          "id": "B",
-          "text": "At both stores, customers waited longer during peak hours than during off-peak hours, both before and after the machines were added."
-        },
-        {
-          "id": "C",
-          "text": "At Store 2, the average wait during peak hours fell from 16 minutes to 12 minutes after the machines were added."
-        },
-        {
-          "id": "D",
-          "text": "Waiting times during peak hours fell by more minutes at Store 1 (5 minutes) than at Store 2 (4 minutes)."
-        }
-      ],
-      "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. Quispe claims that the machines cut more minutes from waits during peak hours than during off-peak hours. Choice A shows the opposite at both stores: off-peak waits fell by 6 minutes (8 to 2) and 7 minutes (9 to 2), while peak waits fell by only 5 minutes (14 to 9) and 4 minutes (16 to 12). Choice B is incorrect because it describes which time of day had longer waits, not how much the machines shortened the waits at each time of day. Choice C is incorrect because it gives the drop for peak hours at one store without comparing it with the drop for off-peak hours. Choice D is incorrect because it compares peak hours at the two stores with each other; it doesn't compare peak hours with off-peak hours, which is what Quispe's claim is about."
-    },
-    {
-      "id": "RW-0376",
-      "section": "rw",
-      "domain": "Information and Ideas",
-      "skill": "Command of Evidence",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "Several species of duck-billed dinosaurs had large, hollow bony crests on top of their heads. Some researchers have suggested that the crests helped the animals give off excess body heat. Paleontologist Chen Jing hypothesizes instead that the crests served mainly as displays for attracting mates. Among living animals, body structures used for such displays typically develop only as an animal nears adulthood and becomes able to breed.",
-      "prompt": "Which finding, if true, would most directly support Chen's hypothesis?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "The crests contained networks of channels for blood vessels, similar to those in structures that some living animals use to give off heat."
-        },
-        {
-          "id": "B",
-          "text": "In fossils of young individuals, the crests were already about as large, relative to the size of the skull, as in fossils of adults."
-        },
-        {
-          "id": "C",
-          "text": "Fossils of young individuals have small crests or none at all, and the crests grew rapidly only as individuals approached adulthood, even though body size increased steadily throughout growth."
-        },
-        {
-          "id": "D",
-          "text": "Fossils of crested duck-billed dinosaurs have been found on several different continents."
-        }
-      ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. The passage explains that display structures in living animals develop as an animal nears breeding age. Choice C shows that the crests followed this same pattern: they were small or missing in the young and grew quickly only near adulthood, rather than growing along with the body as a whole. Choice A is incorrect because blood vessel channels like those in heat-releasing structures would support the competing idea that the crests helped shed heat, not Chen's hypothesis. Choice B is incorrect because crests that were already full-sized in young animals don't fit the pattern of display structures described in the passage, so this would weaken Chen's hypothesis. Choice D is incorrect because where the fossils have been found says nothing about what the crests were used for."
     },
     {
       "id": "RW-0377",
@@ -3387,7 +3387,7 @@
         },
         {
           "id": "B",
-          "text": "Independent bookstores' sales rose in towns where a chain bookstore closed, whether or not the campaign ran there, but stayed about the same in towns where the campaign ran and no chain bookstore closed."
+          "text": "Independent bookstores' sales rose in towns where a chain store closed, with or without the campaign, but not in towns that had only the campaign."
         },
         {
           "id": "C",
@@ -3457,7 +3457,7 @@
         },
         {
           "id": "D",
-          "text": "one week after practice, the single-session group placed slightly more countries correctly than the daily group did (55 compared with 52), but four weeks after practice, the daily group placed far more correctly (44 compared with 31)."
+          "text": "one week after practice, the daily group placed slightly fewer countries correctly than the other group did, but four weeks after practice, it placed far more."
         }
       ],
       "correctAnswer": "D",
@@ -3483,7 +3483,7 @@
         },
         {
           "id": "C",
-          "text": "Wheat plants whose roots were coated with the normal strain developed less take-all than wheat plants whose roots were left untreated."
+          "text": "Wheat plants whose roots were coated with the normal strain developed much less take-all than wheat plants whose roots were left untreated did."
         },
         {
           "id": "D",
@@ -3589,15 +3589,15 @@
       "choices": [
         {
           "id": "A",
-          "text": "in the cages, where ants could reach the seeds, about 80 percent of the coated seeds were taken but only about 20 percent of the uncoated ones."
+          "text": "in the cages, where ants but not larger animals could reach the seeds, about 80 percent of the coated seeds were taken but only about 20 percent of the uncoated ones."
         },
         {
           "id": "B",
-          "text": "in the cages, where ants could reach the seeds, about 80 percent of the coated seeds were taken but only about 20 percent of the uncoated ones, while on the platforms no more than about 10 percent of either kind were taken."
+          "text": "in the cages, about 80 percent of the coated seeds but only about 20 percent of the uncoated ones were taken, while on the platforms, about 10 percent of each kind were."
         },
         {
           "id": "C",
-          "text": "on the platforms, which ants couldn't climb, about 80 percent of the coated seeds were taken but only about 20 percent of the uncoated ones."
+          "text": "on the platforms, which larger animals could reach but ants couldn't climb, about 80 percent of the coated seeds were taken but only about 20 percent of the uncoated ones."
         },
         {
           "id": "D",
@@ -3633,7 +3633,7 @@
         },
         {
           "id": "B",
-          "text": "in month 2, students in Program X averaged about 60 points, while those in Program Y averaged about 45."
+          "text": "in month 2, students in Program X had an average reading score of about 60, while those in Program Y had an average of about 45."
         },
         {
           "id": "C",
@@ -3641,7 +3641,7 @@
         },
         {
           "id": "D",
-          "text": "students in both programs averaged about 70 points in month 6, but by month 2 those in Program X had gained about 20 points and those in Program Y only about 5."
+          "text": "students in both programs averaged about 70 points in month 6, but those in Program X had gained far more points by month 2."
         }
       ],
       "correctAnswer": "D",
@@ -3669,7 +3669,7 @@
       "choices": [
         {
           "id": "A",
-          "text": "About 70 percent of visitors finished the short label on weekdays, but only about 35 percent finished the long label on weekends."
+          "text": "About 70 percent of visitors finished the short label on quiet weekdays, but only about 35 percent finished the long label on crowded weekends."
         },
         {
           "id": "B",
@@ -3681,7 +3681,7 @@
         },
         {
           "id": "D",
-          "text": "For both labels, the share of visitors who finished was about 30 percentage points lower on weekends, while on any given type of day the two labels differed by only about 5 points."
+          "text": "For both labels, the share of visitors who finished was about 30 points lower on weekends, while the two labels differed by only about 5."
         }
       ],
       "correctAnswer": "D",
@@ -3709,11 +3709,11 @@
       "choices": [
         {
           "id": "A",
-          "text": "The orchard's yield stayed at about 35 tons per hectare from 2006 to 2012 and then rose to about 50 tons per hectare by 2018."
+          "text": "The orchard's yield stayed at about 35 tons per hectare every year from 2006 to 2012 and then rose to about 50 tons per hectare by 2018."
         },
         {
           "id": "B",
-          "text": "The orchard's yield rose by about 5 tons per hectare every two years from 2006 to 2012 and continued to rise by about the same amount from 2012 to 2018."
+          "text": "The orchard's yield rose by about 5 tons per hectare every two years both before and after the new method was introduced in 2012."
         },
         {
           "id": "C",
@@ -3721,7 +3721,7 @@
         },
         {
           "id": "D",
-          "text": "The orchard's yield was about 50 tons per hectare in 2018, compared with about 35 tons per hectare in 2012."
+          "text": "The orchard's yield was about 50 tons per hectare in 2018, six years after the change, compared with about 35 tons per hectare in 2012."
         }
       ],
       "correctAnswer": "B",
@@ -3739,11 +3739,11 @@
       "choices": [
         {
           "id": "A",
-          "text": "\"Orsola was the first to laugh when the letter had been read, and she went on cutting the bread, long after there was more of it on the table than the family could eat in a week.\""
+          "text": "\"Orsola was the first to laugh, and she went on cutting the bread, long after there was more of it than the family could eat in a week.\""
         },
         {
           "id": "B",
-          "text": "\"Orsola wept as the letter was read, and her brothers, who had never seen her cry, stood about not knowing where to put their hands.\""
+          "text": "\"Orsola wept as the letter was read, and her brothers, who had never seen her cry, stood about the kitchen not knowing where to put their hands.\""
         },
         {
           "id": "C",
@@ -3799,7 +3799,7 @@
       "choices": [
         {
           "id": "A",
-          "text": "Grunts moved to a new reef left it at dusk, just as they had on their old one, and returned to it shortly before sunrise."
+          "text": "Grunts moved to a new reef left it at dusk each evening, just as they had on their old one, and returned to it shortly before sunrise."
         },
         {
           "id": "B",
@@ -3889,7 +3889,7 @@
       "choices": [
         {
           "id": "A",
-          "text": "Gulls dropped thin-shelled mussels from greater heights than usual after hidden weights had made them as heavy as thick-shelled ones."
+          "text": "Gulls dropped thin-shelled mussels from much greater heights than usual after hidden weights had made them as heavy as thick-shelled ones."
         },
         {
           "id": "B",
@@ -3901,7 +3901,7 @@
         },
         {
           "id": "D",
-          "text": "Gulls often had to drop thick-shelled mussels several times, even from great heights, before the shells broke."
+          "text": "Gulls often had to drop thick-shelled mussels several times, even from the greatest heights that they used, before the shells broke."
         }
       ],
       "correctAnswer": "B",
@@ -3919,15 +3919,15 @@
       "choices": [
         {
           "id": "A",
-          "text": "Springs in the hills stopped flowing earlier than usual in years when the rains had been especially light."
+          "text": "Springs in the hills stopped flowing in the dry season even earlier than usual in years when the rains had been especially light."
         },
         {
           "id": "B",
-          "text": "Springs below pines give less water in the dry season than they do in the wet season, when most of the year's rain falls."
+          "text": "Springs below pines give much less water in the dry season than they do in the wet season, when most of the year's rain falls on the hills."
         },
         {
           "id": "C",
-          "text": "Springs below pines and springs below oaks give equal amounts of water in the wet season, but in the dry season, those below pines give far less."
+          "text": "Springs below pines and springs below oaks give equal amounts of water except in the dry season, when those below pines give far less."
         },
         {
           "id": "D",
@@ -4048,7 +4048,7 @@
       "choices": [
         {
           "id": "A",
-          "text": "With 750 millimeters of rain, both varieties yielded at least as much as they did with any smaller amount."
+          "text": "With 750 millimeters of rain, both varieties yielded at least as much as they did with any of the smaller amounts of rain."
         },
         {
           "id": "B",
@@ -4333,7 +4333,7 @@
         },
         {
           "id": "B",
-          "text": "The number of collisions on Mill Road fell from 40 to 30, a larger drop than there was on any of the other three streets."
+          "text": "The number of collisions on Mill Road fell from 40 to 30, a larger drop than there was on any of the other three streets in the table."
         },
         {
           "id": "C",
@@ -4463,7 +4463,7 @@
       "choices": [
         {
           "id": "A",
-          "text": "People who read a story on a screen with a larger, clearer display remembered the order of its events better than people who read it on an ordinary screen."
+          "text": "People who read a story on a screen with a larger, clearer display remembered the order of its events better than people who read it on an ordinary screen did."
         },
         {
           "id": "B",
@@ -4471,11 +4471,11 @@
         },
         {
           "id": "C",
-          "text": "People who were handed a printed story one page at a time and gave back each page after reading it remembered the order of its events no better than people who read it on a screen."
+          "text": "People who read a printed story one loose page at a time, giving back each page, remembered the order of events no better than people who read it on a screen."
         },
         {
           "id": "D",
-          "text": "People who read a story in a printed book remembered the names of its characters no better than people who read it on a screen."
+          "text": "People who read a story in a printed book remembered the names of its characters and places no better than people who read it on a screen did."
         }
       ],
       "correctAnswer": "C",
@@ -4497,7 +4497,7 @@
         },
         {
           "id": "B",
-          "text": "The few Orvale painters who were still using a great deal of blue in 1700 worked mainly for the city's wealthiest families."
+          "text": "The few painters in the city of Orvale who were still using a great deal of blue in 1700 worked mainly for the city's wealthiest families."
         },
         {
           "id": "C",
@@ -4617,7 +4617,7 @@
       "choices": [
         {
           "id": "A",
-          "text": "In 2010, people ages 35 to 44 were more than twice as likely to smoke as people ages 15 to 24, although the two groups had been about equally likely to smoke in 2000."
+          "text": "In 2010, people ages 35 to 44 were more than twice as likely to smoke as people ages 15 to 24 were, although the two groups had been about equally likely to smoke in 2000."
         },
         {
           "id": "B",
