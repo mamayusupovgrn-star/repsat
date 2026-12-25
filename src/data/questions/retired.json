@@ -1,0 +1,605 @@
+{
+  "bankId": "retired",
+  "version": "1",
+  "title": "Replaced questions, kept for past results",
+  "defaultDurationSeconds": null,
+  "questions": [
+    {
+      "id": "RW1-03",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "City transportation consultants claimed that dedicating a curbside lane exclusively to buses along busy avenues always reduces average weekday transit trip times, regardless of how densely cross-street traffic signals are spaced along the route.",
+      "prompt": "Which finding from the table most directly weakens the transportation consultants' claim?",
+      "assets": [
+        {
+          "id": "RW1-03-T1",
+          "kind": "table",
+          "title": "Weekday Bus Trip Times Before and After Dedicated Curb Lanes",
+          "altText": "Table showing signal density and average weekday bus trip times before and after curb lane conversion across four corridors.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Average Weekday End-to-End Bus Trip Time across Four Corridors",
+            "headers": [
+              "Corridor",
+              "Signals per km",
+              "Before Curb Lane (min)",
+              "After Curb Lane (min)"
+            ],
+            "rows": [
+              [
+                "Pinehurst Avenue",
+                "2.5",
+                "28.4",
+                "22.1"
+              ],
+              [
+                "Mercer Street",
+                "4.0",
+                "31.0",
+                "26.5"
+              ],
+              [
+                "Fremont Pike",
+                "5.5",
+                "26.2",
+                "24.8"
+              ],
+              [
+                "Harbor Boulevard",
+                "9.0",
+                "24.1",
+                "25.8"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Pinehurst Avenue had the lowest signal density at 2.5 signals per kilometer."
+        },
+        {
+          "id": "B",
+          "text": "Mercer Street experienced a larger trip-time drop than Fremont Pike."
+        },
+        {
+          "id": "C",
+          "text": "Harbor Boulevard started with the shortest average trip time before conversion."
+        },
+        {
+          "id": "D",
+          "text": "Harbor Boulevard, which has 9.0 signals per kilometer, saw average trip times increase from 24.1 to 25.8 minutes after conversion."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D provides a direct counterexample to the absolute claim that dedicated curb lanes \"always\" cut trip times regardless of signal spacing: on high-signal Harbor Boulevard, average trip times actually rose. Choices A, B, and C cite true table details that do not contradict the consultants' claim."
+    },
+    {
+      "id": "RW1-12",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nArchitectural historians have long maintained that the towering polished marble colonnades lining Roman civic basilicas were engineered primarily to project political speeches clearly across crowded judicial halls.\n\nText 2\nUsing three-dimensional acoustic ray-tracing inside reconstructed basilica models, sound engineer Priya Nair found that reflective marble vaults produced reverberation times exceeding four seconds, severely blurring rapid spoken consonants while sustaining slow chanted vowels and horn fanfares cleanly.",
+      "prompt": "Which choice best describes the relationship between Text 1 and Text 2?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Text 2 confirms that basilica colonnades boosted rapid speech clarity more effectively than modern auditoriums."
+        },
+        {
+          "id": "B",
+          "text": "Text 2 presents acoustic modeling evidence that challenges Text 1's claim about the colonnades' suitability for spoken oratory."
+        },
+        {
+          "id": "C",
+          "text": "Text 2 demonstrates that Roman builders abandoned marble columns exclusively in favor of wooden ceilings."
+        },
+        {
+          "id": "D",
+          "text": "Text 2 shows that judicial trials in basilicas were silent ceremonies accompanied only by horn players."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B explains how Text 2 challenges Text 1: long four-second reverberation blurs consonants and hurts spoken comprehension, undercutting the claim that marble colonnades were ideal for projecting speeches. Choices A, C, and D contradict Text 2 or invent claims absent from both texts."
+    },
+    {
+      "id": "RW1-13",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Oceanographer Kenji Takahashi tracked coastal bull kelp forests for a decade using overhead satellite photography. Satellite sensors, however, register only floating canopy fronds and fail to detect dense juvenile kelp blades anchored deep beneath turbid surface layers. To capture full three-dimensional biomass without sending divers into heavy surf, Takahashi mounted multibeam echosounders beneath an autonomous kayak, mapping gas-filled bladders from seabed to surface across entire reefs.",
+      "prompt": "Which choice best states the function of the second sentence (\"Satellite sensors, however, ... turbid surface layers\") in the text as a whole?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It argues that coastal turbidity is caused primarily by autonomous kayak propulsion."
+        },
+        {
+          "id": "B",
+          "text": "It summarizes the numerical findings Takahashi gathered during ten years of diving surveys."
+        },
+        {
+          "id": "C",
+          "text": "It identifies a measurement blind spot in satellite photography that motivated the sonar approach described next."
+        },
+        {
+          "id": "D",
+          "text": "It dismisses kelp canopies as ecologically less important than barren seabed rock."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C explains the structural role of Sentence 2: it states why optical satellites missed underwater kelp layers, setting up the transition to echosounders in Sentence 3. Choices A, B, and D distort causal details or misrepresent the method."
+    },
+    {
+      "id": "RW1-18",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "After extending museum hours until 9:00 PM on Saturdays, a regional museum director argued that evening accessibility boosted total Saturday attendance uniformly across all four exhibition wings, because every wing benefits equally when guests stay later.",
+      "prompt": "Which comparison from the table reveals a flaw in the museum director's reasoning?",
+      "assets": [
+        {
+          "id": "RW1-18-T1",
+          "kind": "table",
+          "title": "Average Saturday Visitors by Museum Wing and Time Window",
+          "altText": "Table showing daytime (10 AM–5 PM) and evening (5 PM–9 PM) average Saturday visitors across four museum wings, with Ancient Coins closing at 5 PM.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Average Saturday Gallery Entries Across Four Exhibition Wings",
+            "headers": [
+              "Exhibition Wing",
+              "Daytime Entries (10 AM–5 PM)",
+              "Evening Entries (5 PM–9 PM)",
+              "Evening Schedule Note"
+            ],
+            "rows": [
+              [
+                "Astronomy Dome",
+                "310",
+                "245",
+                "Open until 9 PM"
+              ],
+              [
+                "Modern Sculpture",
+                "420",
+                "130",
+                "Open until 9 PM"
+              ],
+              [
+                "Natural History",
+                "560",
+                "95",
+                "Open until 9 PM"
+              ],
+              [
+                "Ancient Coins",
+                "190",
+                "0",
+                "Closes at 5 PM for vault security"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Natural History received more daytime entries than Astronomy Dome between 10 AM and 5 PM."
+        },
+        {
+          "id": "B",
+          "text": "Gains varied sharply among open wings—from 245 evening visitors in Astronomy Dome to 95 in Natural History—and Ancient Coins closed at 5 PM with zero evening entries."
+        },
+        {
+          "id": "C",
+          "text": "Modern Sculpture recorded exactly 420 visitors during Saturday daytime hours."
+        },
+        {
+          "id": "D",
+          "text": "Astronomy Dome remained open until 9 PM on extended Saturday schedules."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B exposes two clear flaws in the director's \"uniformly across all four wings\" claim: evening visitor gains differed widely across the three open wings, and the fourth wing (Ancient Coins) closed at 5 PM and gained zero evening visitors. Choices A, C, and D cite true rows without refuting uniform evening gains."
+    },
+    {
+      "id": "RW1-23",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Plant fossils rarely preserve fine detail, so paleobotanists were surprised by one recent find. Dr. Samuel Chen’s excavation documented three diagnostic traits in the fossilized Jurassic fern ______ deeply scalloped margins, clustered spore sacs, and fine branching veins.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "fronds"
+        },
+        {
+          "id": "B",
+          "text": "fronds;"
+        },
+        {
+          "id": "C",
+          "text": "fronds—and"
+        },
+        {
+          "id": "D",
+          "text": "fronds:"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "A colon following a complete independent clause introduces the specific three-item noun list explaining those \"three diagnostic traits.\" Choice A provides no separator, Choice B misuses a semicolon before a noun phrase lacking a verb, and Choice C introduces a faulty conjunction."
+    },
+    {
+      "id": "RW2-07",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nUrban planner Nadia Kowalski argues that widening arterial commuter highways relieves neighborhood congestion by giving delivery trucks and passenger cars extra lanes to merge smoothly. In a 2023 white paper, she projects that adding one lane along Metro Route 9 will cut peak-hour delays by eighteen percent over the following decade.\n\nText 2\nEconomist Mateo Alvarez analyzed twelve highway-widening projects across North America using mobile GPS pings collected five years before and after construction. Every corridor, he found, initially posted faster travel times, yet within thirty-six months induced commuter trips and longer suburban commutes filled all new capacity, returning peak speeds to their pre-expansion baseline.",
+      "prompt": "Based on the texts, how would Mateo Alvarez (Text 2) most likely respond to Nadia Kowalski's ten-year projection (Text 1)?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "He would caution that while Route 9 speeds may improve briefly after widening, induced driving demand is likely to erode those gains within a few years."
+        },
+        {
+          "id": "B",
+          "text": "He would agree that freight trucks rarely contribute to congestion along suburban highway corridors."
+        },
+        {
+          "id": "C",
+          "text": "He would contend that mobile GPS pings are unreliable for measuring traffic flow beyond three years."
+        },
+        {
+          "id": "D",
+          "text": "He would recommend narrowing Route 9 immediately because wider roads eliminate all public transit ridership."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A directly connects Alvarez's empirical pattern in Text 2—brief congestion relief followed within three years by induced trips refilling new lanes—to Kowalski's ten-year forecast. Choices B, C, and D invent claims absent from Text 2."
+    },
+    {
+      "id": "RW2-12",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Software engineers auditing a remote weather-sensor network hypothesized that lithium battery packs drain strictly in proportion to low overnight air temperatures: colder stations should lose charge percentage more rapidly than warmer stations over a thirty-day winter trial.",
+      "prompt": "Which finding from the table most directly weakens the engineers' hypothesis?",
+      "assets": [
+        {
+          "id": "RW2-12-T1",
+          "kind": "table",
+          "title": "Thirty-Day Battery Drain Across Four Weather Stations",
+          "altText": "Table listing station elevation, mean overnight temperature, daily radio upload frequency, and 30-day battery drain percentage for four stations.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Winter Trial Telemetry (30 Days)",
+            "headers": [
+              "Station",
+              "Mean Overnight Temp (°C)",
+              "Daily Radio Uploads",
+              "30-Day Battery Drain (%)"
+            ],
+            "rows": [
+              [
+                "Pine Crest",
+                "-18",
+                "12",
+                "29"
+              ],
+              [
+                "Glacier Basin",
+                "-22",
+                "12",
+                "31"
+              ],
+              [
+                "Timberline Ridge",
+                "-6",
+                "96",
+                "54"
+              ],
+              [
+                "Valley Meadow",
+                "1",
+                "12",
+                "18"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Glacier Basin, with a mean overnight temperature of -22 °C, lost slightly more charge than Pine Crest at -18 °C."
+        },
+        {
+          "id": "B",
+          "text": "Valley Meadow experienced the mildest overnight temperatures and the lowest battery drain at 18 percent."
+        },
+        {
+          "id": "C",
+          "text": "Timberline Ridge was noticeably warmer overnight (-6 °C) than both Glacier Basin (-22 °C) and Pine Crest (-18 °C), yet lost 54 percent of its battery charge—nearly double the drain of those colder stations."
+        },
+        {
+          "id": "D",
+          "text": "Three of the four weather stations uploaded telemetry packets exactly twelve times per day."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C offers a direct counterexample to the claim that drain tracks strictly with cold overnight temperatures: Timberline Ridge was far warmer than Pine Crest and Glacier Basin yet lost almost twice as much charge (likely due to frequent radio uploads). Choices A and B support rather than weaken the temperature hypothesis."
+    },
+    {
+      "id": "RW2-15",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Hydrologists mapping underground aquifers beneath central California noticed that winter snowmelt replenishes deep gravel beds steadily only along foothills where cobble floodplains remain unpaved and connected to meandering creeks. Where concrete drainage channels replaced natural gravel bars to speed peak storm runoff past towns, spring well measurements showed stagnant water tables even after heavy Sierra snowpacks. City engineers consequently realized that flood-control projects built solely for rapid downstream drainage often ______.",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "increase annual mountain snowfall across higher-elevation watersheds."
+        },
+        {
+          "id": "B",
+          "text": "prevent storm runoff from percolating into local underground water reserves."
+        },
+        {
+          "id": "C",
+          "text": "force urban residents to install residential wells inside paved basements."
+        },
+        {
+          "id": "D",
+          "text": "make concrete flood walls cheaper to maintain than earthen creek embankments."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B follows directly from the cause-and-effect chain: unpaved cobble floodplains allow snowmelt to seep down and recharge aquifers, whereas concrete channels whisk water past so rapidly that water tables fail to recover. Choices A, C, and D are unsupported."
+    },
+    {
+      "id": "RW3-07",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nMusicologist Samuel Lind maintains that strict rhythmic notation in printed classical scores leaves little room for interpretive flexibility without distorting a composer's design. He insists that musicians honoring historical authenticity must hold metronomic tempo steady across every variation unless explicit tempo markings state otherwise.\n\nText 2\nExamining early acoustic wax-cylinder recordings made by Romantic composers and their direct pupils between 1898 and 1912, pianist Elena Kovacs measured pronounced tempo fluctuations—subtle speeding and stretching of phrase peaks—even across measures marked with zero printed tempo changes. She argues that written scores served only as an outline supporting living elastic timing.",
+      "prompt": "Based on the texts, how would Elena Kovacs (Text 2) most likely respond to Samuel Lind's assertion in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "By citing early composer recordings demonstrating that elastic tempo variations occurred routinely even when scores omitted explicit tempo markings."
+        },
+        {
+          "id": "B",
+          "text": "By agreeing that wax cylinders degraded too quickly to preserve any reliable pitch or rhythmic detail."
+        },
+        {
+          "id": "C",
+          "text": "By arguing that modern digital metronomes were already widely used in European salons prior to 1900."
+        },
+        {
+          "id": "D",
+          "text": "By recommending that orchestras delete all printed dynamic markings from modern editions."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A directly links Kovacs's historical recording evidence—composers and pupils flexing tempo across unmarked bars—to refute Lind's claim that strict unvarying tempo is required whenever scores lack written markings."
+    },
+    {
+      "id": "RW3-08",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "In high-altitude Tibetan marshes, cushion-shaped moss plants form tight convex mounds rising just centimeters above frozen gravel. Microclimate probes placed inside those dense cushions recorded daytime leaf temperatures up to twelve degrees Celsius warmer than surrounding air. Paradoxically, neighboring tall grasses fared far worse during spring freezes: swaying loosely above the wind-sheltered boundary layer, thin grass blades lost warmth almost instantly after sunset, whereas compact cushions sheltered tender buds inside trapped pockets of solar heat.",
+      "prompt": "Which choice best states the function of the third sentence (\"Paradoxically... solar heat\") in the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It illustrates how cushion geometry outperforms taller foliage by contrasting rapid heat loss in exposed grasses with heat retention inside compact mounds."
+        },
+        {
+          "id": "B",
+          "text": "It warns that taller marsh grasses will soon displace moss mounds unless grazing livestock return."
+        },
+        {
+          "id": "C",
+          "text": "It challenges the calibration accuracy of microclimate temperature sensors placed below snowlines."
+        },
+        {
+          "id": "D",
+          "text": "It explains why Tibetan marshes receive less winter precipitation than lowland river deltas."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A explains the contrast presented in Sentence 3: even though taller grasses rise higher toward sunlight, they chill rapidly in wind, proving why compact ground-hugging cushions gain their thermal advantage."
+    },
+    {
+      "id": "RW3-12",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "A regional transit agency introduced flat $2 all-day bus passes across four bus routes in April, expecting route ridership to climb steeply wherever average ticket prices dropped most sharply compared with prior zone fares.",
+      "prompt": "Which finding from the table most directly challenges the agency's expectation?",
+      "assets": [
+        {
+          "id": "RW3-12-T1",
+          "kind": "table",
+          "title": "Ridership Change After $2 Flat Fare Rollout Across Four Bus Routes",
+          "altText": "Table showing prior average fare, peak headway in minutes, and ridership change percent across four routes.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Six-Month Post-Rollout Route Performance",
+            "headers": [
+              "Route",
+              "Prior Avg Fare ($)",
+              "Peak Headway (min)",
+              "Ridership Change (%)"
+            ],
+            "rows": [
+              [
+                "Route 4 Express",
+                "4.50",
+                "45",
+                "+3"
+              ],
+              [
+                "Route 11 Crosstown",
+                "2.40",
+                "8",
+                "+24"
+              ],
+              [
+                "Route 19 Harbor",
+                "3.20",
+                "15",
+                "+14"
+              ],
+              [
+                "Route 27 Loop",
+                "4.80",
+                "50",
+                "+2"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Route 19 Harbor lowered its average fare from $3.20 to $2.00 and gained 14 percent more riders."
+        },
+        {
+          "id": "B",
+          "text": "Route 4 Express and Route 27 Loop experienced the largest fare drops—from $4.50 and $4.80 down to $2.00—yet logged only tiny ridership gains (+3% and +2%), whereas Route 11 Crosstown saw the smallest price cut yet posted the biggest surge (+24%)."
+        },
+        {
+          "id": "C",
+          "text": "Peak wait times along Route 11 Crosstown remained brief at eight minutes throughout the trial period."
+        },
+        {
+          "id": "D",
+          "text": "All four bus routes experienced positive ridership growth within six months of April."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B directly shows the inverse of the agency's prediction: routes with the steepest fare discounts (Routes 4 and 27, likely constrained by slow 45–50 minute headways) barely grew, while high-frequency Route 11 surged +24% despite the smallest discount."
+    },
+    {
+      "id": "RW3-15",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Historians investigating seventeenth-century Dutch landscape paintings noticed an intriguing discrepancy: surviving inventory ledgers list hundreds of winter skating scenes priced affordably for bakers and shoemakers, yet modern chemical cross-sections show costly ultramarine blue pigment—ground from imported Afghan lapis lazuli—dusted lightly across distant ice skies. Studio records suggest workshop masters blended tiny fractions of precious lapis into cheaper smalt blue and delegated routine background washes to apprentices. Consequently, humble workshops could capture luminous atmospheric depth while ______.",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "keeping finished canvases priced within reach of ordinary townspeople."
+        },
+        {
+          "id": "B",
+          "text": "banning junior apprentices from grinding pigments inside guild studios."
+        },
+        {
+          "id": "C",
+          "text": "abandoning winter skating motifs in favor of miniature royal portraits."
+        },
+        {
+          "id": "D",
+          "text": "shipping finished paintings directly back to lapis mines in Central Asia."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A reconciles the paradox introduced in Sentence 1: diluting scarce lapis with inexpensive smalt and apprentice labor explains how painters achieved expensive optical effects while still keeping paintings affordable for tradespeople like bakers and shoemakers."
+    },
+    {
+      "id": "RW3-22",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Along northern Japan's steep cedar hillsides, forestry cooperative members still harvest snow-bent timber without heavy bulldozers; instead, wooden sledges guided down packed snow tracks haul felled logs cleanly, ______ delicate fern understories intact for the following spring.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "leave"
+        },
+        {
+          "id": "B",
+          "text": "leaving"
+        },
+        {
+          "id": "C",
+          "text": "left"
+        },
+        {
+          "id": "D",
+          "text": "and left"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B uses the present participial phrase \"leaving delicate fern understories intact\" following a comma to express the ongoing result of hauling logs on snow sledges. Choices A, C, and D create grammatical faults (comma splice/wrong tense)."
+    },
+    {
+      "id": "M1-06",
+      "section": "math",
+      "domain": "Advanced Math",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "If $\\frac{5}{y - 1} + \\frac{3}{y - 1} = \\frac{16}{5}$, where $y \\neq 1$, what is the value of $y$?",
+      "acceptedAnswers": {
+        "exactRational": "7/2",
+        "acceptedDecimals": [
+          "3.5"
+        ],
+        "displayAnswer": "7/2 (or 3.5)"
+      },
+      "explanation": "Combine the fractions on the left side: $\\frac{8}{y - 1} = \\frac{16}{5}$. Cross-multiplying gives $16(y - 1) = 40$, so $y - 1 = \\frac{40}{16} = \\frac{5}{2}$. Adding $1$ gives $y = \\frac{5}{2} + \\frac{2}{2} = \\frac{7}{2}$ (or $3.5$)."
+    },
+    {
+      "id": "M1-12",
+      "section": "math",
+      "domain": "Algebra",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the system of equations $kx - 12y = 20$ and $15x - 18y = 30$, $k$ is a constant. If the system has infinitely many solutions, what is the value of $k$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$8$"
+        },
+        {
+          "id": "B",
+          "text": "$10$"
+        },
+        {
+          "id": "C",
+          "text": "$12$"
+        },
+        {
+          "id": "D",
+          "text": "$18$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "A linear system has infinitely many solutions when both equations represent the same line. Multiply the second equation by $\\frac{2}{3}$ so its $y$-term and constant match the first: $10x - 12y = 20$. Comparing $kx - 12y = 20$ gives $k = 10$."
+    }
+  ]
+}

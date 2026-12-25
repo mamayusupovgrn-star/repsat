@@ -10,7 +10,7 @@
       "domain": "Craft and Structure",
       "difficulty": "easy",
       "type": "mcq",
-      "passage": "For years, the botanical illustrations of nineteenth-century naturalist Ellen Hutchins remained largely forgotten in provincial archives, overshadowed by collections published under the names of male correspondents. Only after curators compiled letters showing how closely taxonomists had relied on her copperplate drawings did museums begin to grant her work overdue ______.",
+      "passage": "For years, the botanical illustrations of nineteenth-century naturalist Ellen Hutchins remained largely forgotten in provincial archives, overshadowed by collections published under the names of male correspondents. Only after curators compiled letters showing how closely taxonomists had relied on her drawings did museums begin to grant her work overdue ______.",
       "prompt": "Which choice completes the text with the most logical and precise word?",
       "choices": [
         {
@@ -97,7 +97,7 @@
       "domain": "Craft and Structure",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "Although the stone aqueduct curving above Segovia has carried mountain spring water for nearly two millennia, Roman masonry engineers never glued its granite blocks with lime mortar. Instead, precisely dressed stones lock tightly together under their own weight—a feat of friction that skeptics might assume would prove ______, yet has weathered countless Iberian winters intact.",
+      "passage": "For many centuries, the Roman aqueduct in Segovia, Spain, carried water from the mountains into the city. Its builders used no mortar between the granite blocks, which are held in place only by their own weight. A visitor who learns this might expect the structure to be ______, yet it has stood for nearly two thousand years.",
       "prompt": "Which choice completes the text with the most logical and precise word?",
       "choices": [
         {
@@ -118,7 +118,7 @@
         }
       ],
       "correctAnswer": "D",
-      "explanation": "Choice D (\"precarious,\" meaning dangerously unstable or prone to collapse) fits why skeptics would doubt mortarless stonework, creating the contrast signaled by \"yet has weathered countless Iberian winters intact.\" Choices A, C, and B do not create this contrast in structural stability."
+      "explanation": "Choice D is the best answer. The word \"yet\" sets up a contrast between what a visitor might expect of blocks with no mortar and the fact that the aqueduct has stood for so long. The visitor would expect it to be \"precarious,\" or likely to fall. Choice A is incorrect because the lack of mortar does not suggest that the aqueduct is unnecessary. Choice B is incorrect because whether the structure was usual for its time has nothing to do with how long it has stood. Choice C is incorrect because the text does not discuss whether the aqueduct made money."
     },
     {
       "id": "RW2-05",
@@ -160,52 +160,52 @@
       "choices": [
         {
           "id": "A",
-          "text": "A researcher challenges a colleague's statistical method, then proposes a cheaper acoustic sensor."
+          "text": "It describes a common belief about Arctic seals and then explains why Zhou's recordings do not support it."
         },
         {
           "id": "B",
-          "text": "A scientist anticipates one underwater sound source, encounters an unexpected biological signal, and explains how that discovery aided wildlife mapping."
+          "text": "It tells what Zhou expected to hear, what Zhou heard instead, and how the discovery proved useful."
         },
         {
           "id": "C",
-          "text": "An expedition abandons sea-ice fieldwork because harsh weather interferes with hydrophone clarity."
+          "text": "It presents two sources of underwater noise and then shows how one of them interferes with the other."
         },
         {
           "id": "D",
-          "text": "A biologist traces a multi-decade decline in Arctic cod and connects it to warming ocean currents."
+          "text": "It explains why Zhou began a study, lists the problems that came up, and tells how they were solved."
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Choice B tracks the two-paragraph progression: Zhou expected shipping noise, unexpectedly recorded bearded seal courtship trills instead, and combined those signals with buoy tracks to locate breeding areas. Choices A, C, and D misrepresent the text's events."
+      "explanation": "Choice B is the best answer. Zhou expected to hear ships but heard seals instead, and the seals' calls then helped researchers find new breeding areas. Choice A is incorrect because the expectation in the text is about ship noise, not a common belief about seals. Choice C is incorrect because the text never says that one sound interferes with the other. Choice D is incorrect because hearing the seals was a surprise, not a problem that had to be solved."
     },
     {
-      "id": "RW2-07",
+      "id": "RW2-28",
       "section": "rw",
       "domain": "Craft and Structure",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Text 1\nUrban planner Nadia Kowalski argues that widening arterial commuter highways relieves neighborhood congestion by giving delivery trucks and passenger cars extra lanes to merge smoothly. In a 2023 white paper, she projects that adding one lane along Metro Route 9 will cut peak-hour delays by eighteen percent over the following decade.\n\nText 2\nEconomist Mateo Alvarez analyzed twelve highway-widening projects across North America using mobile GPS pings collected five years before and after construction. Every corridor, he found, initially posted faster travel times, yet within thirty-six months induced commuter trips and longer suburban commutes filled all new capacity, returning peak speeds to their pre-expansion baseline.",
-      "prompt": "Based on the texts, how would Mateo Alvarez (Text 2) most likely respond to Nadia Kowalski's ten-year projection (Text 1)?",
+      "passage": "Text 1\nIn 2019, the town of Tarn closed its main street to cars. Within two years, sales at the shops on the street had risen by 20 percent. City planner Ruth Adeyemi concludes that closing a street to cars is good for a town's businesses and urges other towns to follow Tarn's example.\n\nText 2\nTarn's tax records tell economist Paolo Vance a longer story. Shops on the main street did sell more after 2019. Shops on the two streets beside it, which are still open to cars, sold less, and the amount that they lost was close to the amount that the others had gained. The number of people who visited Tarn did not change.",
+      "prompt": "Based on the texts, how would Vance (Text 2) most likely respond to Adeyemi's conclusion (Text 1)?",
       "choices": [
         {
           "id": "A",
-          "text": "He would caution that while Route 9 speeds may improve briefly after widening, induced driving demand is likely to erode those gains within a few years."
+          "text": "Closing the street seems to have changed where people in Tarn shop but not how much they spend there."
         },
         {
           "id": "B",
-          "text": "He would agree that freight trucks rarely contribute to congestion along suburban highway corridors."
+          "text": "Closing the street seems to have helped the shops on the main street much less than Adeyemi supposes."
         },
         {
           "id": "C",
-          "text": "He would contend that mobile GPS pings are unreliable for measuring traffic flow beyond three years."
+          "text": "Closing the street seems to have drawn people to Tarn who would otherwise have shopped in other towns."
         },
         {
           "id": "D",
-          "text": "He would recommend narrowing Route 9 immediately because wider roads eliminate all public transit ridership."
+          "text": "Closing the street would have helped the whole town if the two streets beside it had been closed as well."
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Choice A directly connects Alvarez's empirical pattern in Text 2—brief congestion relief followed within three years by induced trips refilling new lanes—to Kowalski's ten-year forecast. Choices B, C, and D invent claims absent from Text 2."
+      "explanation": "Choice A is the best answer. The shops on the main street gained about as much as the shops on the nearby streets lost, so the businesses of Tarn as a whole sold about the same amount as before. Choice B is incorrect because Vance agrees that shops on the main street sold more. The question is what happened to the other shops. Choice C is incorrect because Text 2 says that the number of people who visited Tarn did not change. Choice D is incorrect because Text 2 gives no reason to think that closing more streets would have raised sales in the town as a whole."
     },
     {
       "id": "RW2-08",
@@ -218,23 +218,23 @@
       "choices": [
         {
           "id": "A",
-          "text": "It defines the biological constraint that explains why seasonal navigation could not depend on experienced adults teaching younger butterflies."
+          "text": "It explains why the butterflies could not learn the route from others that had already completed it."
         },
         {
           "id": "B",
-          "text": "It introduces an exception showing that Mediterranean populations remain year-round without breeding."
+          "text": "It presents an assumption about the butterflies that the experiment in flight simulators shows to be mistaken."
         },
         {
           "id": "C",
-          "text": "It criticizes laboratory simulators for cutting short the natural lifespan of migratory insects."
+          "text": "It gives a reason to doubt that the butterflies in the experiment behaved as wild butterflies do."
         },
         {
           "id": "D",
-          "text": "It summarizes why climate shifts along the Sahara have altered annual butterfly counts."
+          "text": "It explains why the researchers had to study captive butterflies instead of following wild ones."
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Choice A explains the logical bridge made by Sentence 2: because lifespans are only a few weeks, succeeding generations cannot follow experienced elders across the full journey, setting up Sentence 3's finding of genetic orientation. Choices B, C, and D misread the sentence's role."
+      "explanation": "Choice A is the best answer. Because no butterfly lives long enough to complete the circuit, there are no experienced butterflies to learn it from. This prepares for the conclusion that the sense of direction is inherited. Choice B is incorrect because the experiment does not contradict the sentence. The two point to the same conclusion. Choice C is incorrect because the text treats the behavior of the captive butterflies as evidence about migration in general. Choice D is incorrect because the text never says why captive butterflies were used."
     },
     {
       "id": "RW2-09",
@@ -247,23 +247,23 @@
       "choices": [
         {
           "id": "A",
-          "text": "Navigate back to underground nests using visual landmarks"
+          "text": "Attract other sweat bees to a flower that is rich in pollen"
         },
         {
           "id": "B",
-          "text": "Produce sweeter nectar reserves than domestic honeybee colonies"
+          "text": "Reach nectar that lies too deep inside the flower for honeybees"
         },
         {
           "id": "C",
-          "text": "Protect flower petals from freezing overnight temperatures"
+          "text": "Hold on to the anthers of flowers that have no place to land"
         },
         {
           "id": "D",
-          "text": "Shake loose tightly held pollen grains that ordinary landings cannot extract"
+          "text": "Release pollen that most visits to the flowers do not shake loose"
         }
       ],
       "correctAnswer": "D",
-      "explanation": "Choice D directly paraphrases the final sentence: thoracic vibrations shake out dry pollen grains sealed inside tubular pores that ordinary floral visits cannot release. Choices A, C, and B mention nesting, frost protection, and honey production not found in the passage."
+      "explanation": "Choice D is the best answer. The text says that the rapid shaking loosens pollen that standard visits fail to release. Choice A is incorrect because the text does not say that the shaking attracts other bees. Choice B is incorrect because buzz pollination releases pollen. The text does not say that it helps bees reach nectar. Choice C is incorrect because the bees grasp the anthers before they shake them. The shaking is not what allows them to hold on."
     },
     {
       "id": "RW2-10",
@@ -276,23 +276,23 @@
       "choices": [
         {
           "id": "A",
-          "text": "Hand-carved irregularities in Raku bowls served both thermal comfort and aesthetic contemplation during tea ceremonies."
+          "text": "The uneven shape of Raku bowls was meant both to make them comfortable to hold and to draw the attention of guests."
         },
         {
           "id": "B",
-          "text": "Sixteenth-century Kyoto potters lacked access to dependable wooden potter's wheels until European imports arrived."
+          "text": "Raku bowls were shaped by hand because fast potter's wheels left marks that tea masters did not like."
         },
         {
           "id": "C",
-          "text": "Dark-glazed ceramics retained heat poorly unless paired with metal tea trays."
+          "text": "Tea masters came to accept the uneven shape of Raku bowls because the bowls kept tea warm for a long time."
         },
         {
           "id": "D",
-          "text": "Modern museum collectors prefer wheel-thrown porcelain over hand-shaped clay vessels."
+          "text": "The potters who made Raku bowls cared more about how the bowls looked than about how they felt in the hand."
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Choice A integrates both paragraphs: hand-carving kept tea warm without burning fingers and created deliberate tactile asymmetries appreciated by tea masters. Choices B, C, and D contradict or go beyond the passage."
+      "explanation": "Choice A is the best answer. The first paragraph explains that the ridges and foot rings kept the bowls from burning a drinker's fingers, and the second explains that the uneven shape invited guests to notice warmth and texture. Choice B is incorrect because the text does not say that potter's wheels left marks. Choice C is incorrect because tea masters prized the uneven shape for itself. They did not merely put up with it. Choice D is incorrect because the way the bowls felt in the hand mattered a great deal."
     },
     {
       "id": "RW2-11",
@@ -310,7 +310,7 @@
           "altText": "Table comparing weekly irrigation in liters per square meter and pollinator visits per hour across four avenue medians planted with turf or native bunchgrass.",
           "zoomable": false,
           "tableData": {
-            "caption": "Mean Weekly Median Performance (July–August)",
+            "caption": "Weekly Water Use and Pollinator Visits (July–August)",
             "headers": [
               "Avenue Median",
               "Planting Cover",
@@ -349,71 +349,59 @@
       "choices": [
         {
           "id": "A",
-          "text": "Oakridge Way needed slightly more water per square meter than Linden Parkway, at 38.0 liters versus 35.5 liters."
+          "text": "The two medians with turf each needed more than 35 liters of water per square meter a week, while the two with bunchgrass needed about 10."
         },
         {
           "id": "B",
-          "text": "Cypress Boulevard and Alder Terrace required roughly 9 to 10 liters of weekly irrigation per square meter while drawing roughly four to five times as many hourly pollinator visits as the two turf medians."
+          "text": "The two medians with bunchgrass needed less than a third as much water as the two with turf and drew more than three times as many pollinators."
         },
         {
           "id": "C",
-          "text": "Pollinator visits on Linden Parkway averaged 5.1 per hour, exceeding Oakridge Way's 4.2 visits per hour."
+          "text": "The two medians with bunchgrass each drew about 20 pollinator visits per hour, while the two medians with turf each drew only about 5 per hour."
         },
         {
           "id": "D",
-          "text": "All four avenue medians received less than 40 liters of weekly irrigation per square meter during August."
+          "text": "The median on Alder Terrace drew the most pollinators of the four, while the median on Oakridge Way needed the most water per square meter."
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Choice B directly compares both metrics tied to the ecologists' conclusion: the bunchgrass medians used roughly a quarter as much irrigation (9.2 and 10.4 vs. 38.0 and 35.5 L/m²) while attracting ~20–22 pollinator visits per hour vs. 4–5 on turf. Choices A, C, and D fail to contrast turf and bunchgrass across both outcomes."
+      "explanation": "Choice B is the best answer. The ecologists concluded that bunchgrass saves water and still draws insects. This choice compares both: the medians with bunchgrass needed far less water than those with turf and drew far more pollinators. Choice A is incorrect because it covers only water. Choice C is incorrect because it covers only pollinators. Choice D is incorrect because it names the highest figures in the table without comparing bunchgrass with turf."
     },
     {
-      "id": "RW2-12",
+      "id": "RW2-29",
       "section": "rw",
       "domain": "Information and Ideas",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Software engineers auditing a remote weather-sensor network hypothesized that lithium battery packs drain strictly in proportion to low overnight air temperatures: colder stations should lose charge percentage more rapidly than warmer stations over a thirty-day winter trial.",
-      "prompt": "Which finding from the table most directly weakens the engineers' hypothesis?",
+      "passage": "Two companies, Aster and Borealis, run ferries from Port Lowen to the islands of North Skerry and South Skerry. In 2023, journalist Milo Anand looked at how many of their trips had arrived late and concluded that Borealis is better than Aster at keeping to its schedule.",
+      "prompt": "Which choice best describes data from the table that weaken Anand's conclusion?",
       "assets": [
         {
-          "id": "RW2-12-T1",
+          "id": "RW2-29-T1",
           "kind": "table",
-          "title": "Thirty-Day Battery Drain Across Four Weather Stations",
-          "altText": "Table listing station elevation, mean overnight temperature, daily radio upload frequency, and 30-day battery drain percentage for four stations.",
+          "title": "Share of ferry trips that arrived late in 2023",
+          "altText": "Aster: 5 percent late to North Skerry, 30 percent late to South Skerry, and 25 percent late overall. Borealis: 8 percent late to North Skerry, 35 percent late to South Skerry, and 13 percent late overall.",
           "zoomable": false,
           "tableData": {
-            "caption": "Winter Trial Telemetry (30 Days)",
+            "caption": "Share of ferry trips that arrived late in 2023",
             "headers": [
-              "Station",
-              "Mean Overnight Temp (°C)",
-              "Daily Radio Uploads",
-              "30-Day Battery Drain (%)"
+              "Company",
+              "To North Skerry",
+              "To South Skerry",
+              "All trips"
             ],
             "rows": [
               [
-                "Pine Crest",
-                "-18",
-                "12",
-                "29"
+                "Aster",
+                "5%",
+                "30%",
+                "25%"
               ],
               [
-                "Glacier Basin",
-                "-22",
-                "12",
-                "31"
-              ],
-              [
-                "Timberline Ridge",
-                "-6",
-                "96",
-                "54"
-              ],
-              [
-                "Valley Meadow",
-                "1",
-                "12",
-                "18"
+                "Borealis",
+                "8%",
+                "35%",
+                "13%"
               ]
             ]
           }
@@ -422,23 +410,23 @@
       "choices": [
         {
           "id": "A",
-          "text": "Glacier Basin, with a mean overnight temperature of -22 °C, lost slightly more charge than Pine Crest at -18 °C."
+          "text": "Both Aster and Borealis were late far more often on trips to South Skerry than on trips to North Skerry."
         },
         {
           "id": "B",
-          "text": "Valley Meadow experienced the mildest overnight temperatures and the lowest battery drain at 18 percent."
+          "text": "When the trips to both islands are counted together, Aster was late nearly twice as often as Borealis was."
         },
         {
           "id": "C",
-          "text": "Timberline Ridge was noticeably warmer overnight (-6 °C) than both Glacier Basin (-22 °C) and Pine Crest (-18 °C), yet lost 54 percent of its battery charge—nearly double the drain of those colder stations."
+          "text": "On trips to North Skerry and also on trips to South Skerry, Aster was late less often than Borealis was."
         },
         {
           "id": "D",
-          "text": "Three of the four weather stations uploaded telemetry packets exactly twelve times per day."
+          "text": "The difference between Aster and Borealis was larger on trips to South Skerry than on trips to North Skerry."
         }
       ],
       "correctAnswer": "C",
-      "explanation": "Choice C offers a direct counterexample to the claim that drain tracks strictly with cold overnight temperatures: Timberline Ridge was far warmer than Pine Crest and Glacier Basin yet lost almost twice as much charge (likely due to frequent radio uploads). Choices A and B support rather than weaken the temperature hypothesis."
+      "explanation": "Choice C is the best answer. On each route, a smaller share of Aster's trips than of Borealis's trips arrived late. Aster looks worse overall only because most of its trips must have been to South Skerry, where both companies are often late. Choice A is incorrect because it shows that one route is harder than the other, but it does not say which company does better. Choice B is incorrect because this is the comparison that led Anand to the conclusion, so it supports the conclusion. Choice D is incorrect because it does not say which of the two companies was late more often on either route."
     },
     {
       "id": "RW2-13",
@@ -446,28 +434,28 @@
       "domain": "Information and Ideas",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "Many historic concert halls lined stage walls with thin oak paneling, leading acoustic consultants to assume that timber's porous grain naturally boosted warm bass resonance. Yet when Dr. Tomas Novak measured sound decay inside two newly constructed rehearsal rooms—one clad in solid seasoned oak and the other in heavy painted plaster of identical wall thickness and room volume—cellists and microphone arrays detected virtually indistinguishable low-frequency reverberation curves whenever panel mounting bolts stayed rigidly anchored.",
-      "prompt": "Which statement, if true, would most directly support Dr. Novak's conclusion that mounting method rather than wood species drives bass warmth?",
+      "passage": "Musicians often say that low notes sound warmer in a concert hall with wood panels on its walls. Acoustician Tomas Novak doubts that the wood itself matters. What changes the sound of low notes, Novak argues, is the way the panels are attached: panels that are mounted loosely, with a space behind them, can move when low notes strike them, while panels that are fixed tightly to the wall cannot.",
+      "prompt": "Which finding, if true, would most directly support Novak's argument?",
       "choices": [
         {
           "id": "A",
-          "text": "Thin fiberglass panels installed loosely over hollow air cavities boost low-frequency decay just as much as oak panels installed the same way."
+          "text": "Loosely mounted plaster panels changed the sound of low notes as much as loosely mounted wood panels did."
         },
         {
           "id": "B",
-          "text": "Musicians consistently rated live cello recordings higher when stage lights used warm amber filters rather than cool white LEDs."
+          "text": "Tightly mounted wood panels changed the sound of high notes more than the sound of low notes."
         },
         {
           "id": "C",
-          "text": "Seasoned oak weighs substantially less per cubic meter than cast plaster of equal thickness."
+          "text": "Loosely mounted wood panels changed low notes more than loosely mounted plaster panels did."
         },
         {
           "id": "D",
-          "text": "Older municipal concert halls often host more orchestral performances per season than modern concrete theaters."
+          "text": "Musicians preferred halls with loosely mounted wood panels to halls with plaster walls."
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Choice A shows that when the mounting is the same, a non-wood panel produces the same bass boost as oak, so the mounting method, not the wood species, drives bass warmth. This matches the passage, where rigidly mounted oak behaved like plaster. Choices B, C, and D are irrelevant to structural acoustics."
+      "explanation": "Choice A is the best answer. If plaster panels have the same effect as wood panels when both are mounted loosely, then the mounting matters and the wood does not. Choice B is incorrect because Novak's argument is about low notes, and this finding does not compare wood with another material or loose panels with tight ones. Choice C is incorrect because it would weaken the argument by suggesting that the wood does matter. Choice D is incorrect because the halls differ in both material and mounting, so the preference can't show which of the two made the difference."
     },
     {
       "id": "RW2-14",
@@ -475,57 +463,57 @@
       "domain": "Information and Ideas",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "Biochemists breeding drought-tolerant sorghum notice that plants producing heavy white wax along their leaf sheaths reflect more midday sunlight and retain cooler internal leaf temperatures. However, heavy leaf wax does not automatically maximize grain harvests across every semi-arid farm. When morning coastal fog provides the only reliable summer moisture, slick waxy cuticles shed fine water droplets onto dusty soil before microscopic leaf pores can absorb surface condensation.",
-      "prompt": "Based on the text, what would likely happen if farmers planted heavily waxed sorghum along a fog-bound desert coastline receiving virtually no rainfall?",
+      "passage": "Biochemists breeding drought-tolerant sorghum notice that plants producing heavy white wax along their leaf sheaths reflect more midday sunlight and retain cooler internal leaf temperatures. However, heavy leaf wax does not automatically maximize grain harvests across every semi-arid farm. When morning fog provides the only reliable moisture in summer, slick, waxy leaves shed the fine droplets of water onto the soil before the leaves can absorb them.",
+      "prompt": "Based on the text, what would most likely happen to heavily waxed sorghum planted on a foggy coast that receives almost no rain?",
       "choices": [
         {
           "id": "A",
-          "text": "The crops would outproduce lightly waxed varieties by capturing extra fog droplets inside waxy layers."
+          "text": "It would capture more of the fog than other sorghum because water would collect on its wax."
         },
         {
           "id": "B",
-          "text": "Leaf temperatures would climb sharply above inland desert levels due to coastal humidity."
+          "text": "Its leaves would grow hotter at midday than those of sorghum with little wax."
         },
         {
           "id": "C",
-          "text": "The plants would fail to benefit fully from coastal fog moisture because their waxy coats cause fine droplets to roll off before absorption."
+          "text": "It would get little of the moisture in the fog because water would run off its leaves."
         },
         {
           "id": "D",
-          "text": "Sorghum stems would lose their white wax coating entirely within a single growing season."
+          "text": "It would lose its wax over time because it would have less need to reflect sunlight."
         }
       ],
       "correctAnswer": "C",
-      "explanation": "Choice C logically infers the trade-off described in the final sentence: where morning fog is the main water source, heavy wax causes droplets to run off onto dry soil instead of wetting leaf surfaces for uptake. Choices A, B, and D contradict the passage."
+      "explanation": "Choice C is the best answer. The text says that when fog is the only moisture, slick, waxy leaves shed the droplets onto the soil before the leaves can absorb them. Choice A is incorrect because the wax makes water slide off. It does not hold the water. Choice B is incorrect because the text says that heavily waxed plants reflect more sunlight and stay cooler. Choice D is incorrect because nothing in the text suggests that the plants would lose their wax."
     },
     {
-      "id": "RW2-15",
+      "id": "RW2-30",
       "section": "rw",
       "domain": "Information and Ideas",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Hydrologists mapping underground aquifers beneath central California noticed that winter snowmelt replenishes deep gravel beds steadily only along foothills where cobble floodplains remain unpaved and connected to meandering creeks. Where concrete drainage channels replaced natural gravel bars to speed peak storm runoff past towns, spring well measurements showed stagnant water tables even after heavy Sierra snowpacks. City engineers consequently realized that flood-control projects built solely for rapid downstream drainage often ______.",
+      "passage": "Judging by its rings, the tree that became the church door of Skarholt was cut down in 1195. The ship carved on the door, however, is of a type that historians believe was first built around 1250. Did the wood lie unused for half a century? Historian Liv Aune has examined the door's iron hinges. They were new when they were nailed to the door, and they are made of a kind of iron that local smiths stopped using by 1220. Two of the nails were driven straight through the finished carving. Together, these facts suggest that ______",
       "prompt": "Which choice most logically completes the text?",
       "choices": [
         {
           "id": "A",
-          "text": "increase annual mountain snowfall across higher-elevation watersheds."
+          "text": "the ship was carved on the door many years after the door had been hung."
         },
         {
           "id": "B",
-          "text": "prevent storm runoff from percolating into local underground water reserves."
+          "text": "ships of this type were being built earlier than historians have believed."
         },
         {
           "id": "C",
-          "text": "force urban residents to install residential wells inside paved basements."
+          "text": "the hinges were taken from an older door and used again at Skarholt."
         },
         {
           "id": "D",
-          "text": "make concrete flood walls cheaper to maintain than earthen creek embankments."
+          "text": "the door was made around 1250 from a tree that had been cut down long before."
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Choice B follows directly from the cause-and-effect chain: unpaved cobble floodplains allow snowmelt to seep down and recharge aquifers, whereas concrete channels whisk water past so rapidly that water tables fail to recover. Choices A, C, and D are unsupported."
+      "explanation": "Choice B is the best answer. The hinges were new, and their iron was not used after 1220, so they were nailed on by about 1220. The nails go through the carving, so the ship had already been carved by then. This type of ship must therefore have existed before 1220, not only from around 1250. Choice A is incorrect because the nails were driven through the finished carving, so the ship was carved before the hinges were attached. Choice C is incorrect because the text says that the hinges were new when they were nailed to this door. Choice D is incorrect because hinges that were attached by about 1220 show that the door had been made by then."
     },
     {
       "id": "RW2-16",
@@ -678,7 +666,7 @@
       "domain": "Standard English Conventions",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "Archival ledger books uncovered inside a former maritime customhouse in Antwerp ______ dozens of handwritten spice-cargo manifests dating back to the autumn of 1612. Historians are now using them to trace how pepper prices changed during the city's trading boom.",
+      "passage": "Archival ledger books uncovered inside a former maritime customhouse in Antwerp ______ dozens of handwritten spice-cargo manifests dating back to the autumn of 1612. Historians are now using them to trace how pepper prices changed in the early seventeenth century.",
       "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
       "choices": [
         {
@@ -736,28 +724,28 @@
       "domain": "Expression of Ideas",
       "difficulty": "easy",
       "type": "mcq",
-      "passage": "Honeyguide birds in East Africa lead human honey-hunters straight to wild bees' nests perched high inside hollow baobab trunks. Once collectors crack the hive with smoke and axes to gather golden comb, they leave chunks of nutritious beeswax behind on fallen logs; ______ the birds feast safely on wax without facing thousands of defensive stings alone.",
+      "passage": "In East Africa, birds called honeyguides lead people to wild bees' nests that are hidden high in trees. The people drive the bees away with smoke and take the honey. ______ they leave some of the wax behind for the birds, which like to eat it.",
       "prompt": "Which choice completes the text with the most logical transition?",
       "choices": [
         {
           "id": "A",
-          "text": "nonetheless,"
+          "text": "In other words,"
         },
         {
           "id": "B",
-          "text": "similarly,"
+          "text": "For instance,"
         },
         {
           "id": "C",
-          "text": "meanwhile,"
+          "text": "Until then,"
         },
         {
           "id": "D",
-          "text": "in turn,"
+          "text": "In return,"
         }
       ],
       "correctAnswer": "D",
-      "explanation": "Choice D (\"in turn,\") captures the reciprocal exchange between hunters receiving directions and birds receiving beeswax in return. Choices A (\"nonetheless\"), B (\"similarly\"), and C (\"meanwhile\") fail to convey mutual exchange."
+      "explanation": "Choice D is the best answer. The birds help the people find the honey, and the people give the birds something for their help. \"In return\" shows this exchange. Choice A is incorrect because leaving wax for the birds is a new action, not another way of saying that the people take the honey. Choice B is incorrect because leaving the wax is not an example of taking the honey. Choice C is incorrect because the people leave the wax after they open the nest, not before."
     },
     {
       "id": "RW2-24",
@@ -794,28 +782,28 @@
       "domain": "Expression of Ideas",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "While researching sustainable brick manufacturing, a student has taken the following notes:\n\n• Traditional fired clay bricks require coal- or gas-heated kilns reaching 1,000 °C for several days.\n• Bio-brick researchers at Cape Town compressed crushed marine shells, sand, and harmless Sporosarcina bacteria inside room-temperature molds.\n• Over six days, bacteria secreted natural calcium carbonate that cemented loose grains into solid blocks.\n• Compression tests showed bio-bricks reached strength comparable to standard limestone building blocks.\n• Production generated zero kiln combustion emissions.",
-      "prompt": "The student wants to explain the mechanism by which bio-bricks harden without kiln heat. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "passage": "While researching bricks, a student has taken the following notes:\n\n• Traditional clay bricks are fired in kilns at about 1,000 °C.\n• Researchers at the University of Cape Town have made bio-bricks in molds at room temperature.\n• The bio-bricks are made from sand, bacteria, and human urine.\n• The bacteria break down the urea in the urine, and calcium carbonate forms.\n• The calcium carbonate binds the grains of sand together.\n• The longer the bacteria are left to work, the stronger the brick becomes.",
+      "prompt": "The student wants to explain how bio-bricks harden without being fired in a kiln. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
       "choices": [
         {
           "id": "A",
-          "text": "Traditional fired clay bricks depend on multi-day heating at 1,000 °C, whereas Cape Town blocks avoid combustion emissions altogether."
+          "text": "Traditional clay bricks are fired in kilns at about 1,000 °C, but bio-bricks are made in molds at room temperature."
         },
         {
           "id": "B",
-          "text": "To harden Cape Town bio-bricks at room temperature, Sporosarcina bacteria secrete calcium carbonate over six days that naturally cements marine shell and sand particles together."
+          "text": "In bio-bricks, bacteria break down urea, which leads to the formation of a substance that binds the sand together."
         },
         {
           "id": "C",
-          "text": "Compression testing confirmed that marine-shell bio-bricks developed in Cape Town match standard limestone blocks in load-bearing strength."
+          "text": "Researchers at the University of Cape Town have made bio-bricks from only sand, bacteria, and human urine."
         },
         {
           "id": "D",
-          "text": "Marine shells and loose sand can be shaped inside room-temperature molds instead of traditional clay ovens."
+          "text": "Bio-bricks, which are made in molds rather than in kilns, become stronger if the bacteria are left to work longer."
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Choice B directly answers how bio-bricks harden without heat by naming the six-day bacterial secretion of calcium carbonate that binds grains inside room-temperature molds. Choices A, C, and D describe emissions, strength, or molding without explaining the hardening mechanism."
+      "explanation": "Choice B is the best answer. It explains what makes the bricks hard: as the bacteria break down urea, calcium carbonate forms and binds the sand. Choice A is incorrect because it says that bio-bricks need no kiln but not how they harden. Choice C is incorrect because it lists what the bricks are made from without explaining how these things form a hard brick. Choice D is incorrect because it says that time makes the bricks stronger but not what holds them together."
     },
     {
       "id": "RW2-26",
@@ -823,28 +811,28 @@
       "domain": "Expression of Ideas",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "While researching urban canopy programs, a student has taken the following notes:\n\n• Between 2016 and 2022, city foresters planted 14,000 shade trees across two heat-prone neighborhoods in Phoenix, Arizona.\n• Satellite thermal imagery showed street-level asphalt temperatures dropped by 3.4 °C along blocks shaded by mature mesquite trees.\n• Newly planted young saplings along barren avenues cut asphalt temperatures by less than 0.4 °C during their first three summers.\n• Researchers concluded that shading parks immediately requires pairing sapling plantings with shaded pedestrian shelters.",
+      "passage": "While researching urban canopy programs, a student has taken the following notes:\n\n• Between 2016 and 2022, city foresters planted 14,000 shade trees across two heat-prone neighborhoods in Phoenix, Arizona.\n• Satellite thermal imagery showed street-level asphalt temperatures dropped by 3.4 °C along blocks shaded by mature mesquite trees.\n• Newly planted saplings along barren avenues cut asphalt temperatures by less than 0.4 °C during their first three summers.\n• Researchers advise cities that plant saplings to build shaded shelters for pedestrians as well.",
       "prompt": "The student wants to contrast the immediate cooling effect of mature trees with that of newly planted saplings. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
       "choices": [
         {
           "id": "A",
-          "text": "Phoenix city foresters planted 14,000 shade trees between 2016 and 2022 and recommended adding shaded pedestrian shelters in heat-prone districts."
+          "text": "Foresters planted 14,000 shade trees in two hot neighborhoods in Phoenix, and researchers advised building shelters as well."
         },
         {
           "id": "B",
-          "text": "While mature mesquite canopies reduced street-level asphalt temperatures by 3.4 °C, young saplings cooled nearby pavement by less than 0.4 °C in their first three summers."
+          "text": "Asphalt was 3.4 °C cooler where mature mesquite trees shaded it but less than 0.4 °C cooler where saplings had been planted."
         },
         {
           "id": "C",
-          "text": "Satellite thermal scans help municipal researchers track summer asphalt temperatures across different neighborhoods in Phoenix."
+          "text": "Satellite images showed that shade from mature mesquite trees lowered the temperature of asphalt along some blocks by 3.4 °C."
         },
         {
           "id": "D",
-          "text": "Because young saplings cool streets gradually, 14,000 new mesquite trees were planted across two neighborhoods in Phoenix."
+          "text": "Because saplings do little to cool streets in their first summers, cities that plant them should also build shaded shelters."
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Choice B explicitly contrasts both cooling figures from the notes—3.4 °C under mature mesquites versus under 0.4 °C from newly planted saplings. Choices A, C, and D omit the direct comparison."
+      "explanation": "Choice B is the best answer. It gives the cooling effect of both mature trees (3.4 °C) and new saplings (less than 0.4 °C), so the contrast is clear. Choice A is incorrect because it does not mention how much any of the trees cooled the streets. Choice C is incorrect because it covers only mature trees. Choice D is incorrect because it covers only saplings."
     },
     {
       "id": "RW2-27",

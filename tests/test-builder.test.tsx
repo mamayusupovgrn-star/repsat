@@ -119,6 +119,17 @@ describe("practice test picker", () => {
     expect(bank.title).toBe("Reading & Writing · Hard · Short 1");
   });
 
+  it("reviews a finished module with the questions it had, also after some of them were replaced", () => {
+    const now = getBankInfo("rw", 1).questions.map((q) => q.id);
+    const had = now.map((id, i) => (["RW1-28", "RW1-29", "RW1-30", "RW1-31", "RW1-32"].includes(id) ? `RW1-${String(i + 1).padStart(2, "0")}` : id));
+    expect(had).not.toEqual(now);
+    saveBuiltRun("module", Object.fromEntries([...had].sort().map((id) => [id, "A"])));
+    const record = { ...getCompletedRunById("run-module")!, build: undefined, moduleNumber: 1 as const };
+    expect(savedRunBank(record).questions.map((q) => q.id)).toEqual(had);
+    // A module taken after the change shows the new questions
+    expect(savedRunBank({ ...record, submittedAnswers: Object.fromEntries(now.map((id) => [id, "A"])) }).questions.map((q) => q.id)).toEqual(now);
+  });
+
   it("runs a built test in the exam player, with directions that match its size", () => {
     renderAt("/run/rw?mode=timed&build=hard-short-1");
     expect(screen.getAllByText("Reading & Writing · Hard · Short 1").length).toBeGreaterThan(0);

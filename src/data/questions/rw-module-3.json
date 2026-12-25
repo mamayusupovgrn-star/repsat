@@ -10,7 +10,7 @@
       "domain": "Craft and Structure",
       "difficulty": "easy",
       "type": "mcq",
-      "passage": "Because the nineteenth-century printmaker Utagawa Hiroshige carved woodblocks depicting rainstorms and snowy bridges with delicate gradients of Prussian blue, Parisian painters eagerly collected his portfolios. Rather than mimicking flat medieval backgrounds, artists like Vincent van Gogh drew bold cropped horizons and diagonal downpours to ______ their own canvases with fresh movement.",
+      "passage": "In the nineteenth century, painters in Paris eagerly collected the woodblock prints of Utagawa Hiroshige, whose scenes of rainstorms and snowy bridges were unlike anything in European art. Artists such as Vincent van Gogh borrowed the bold angles and slanting rain of these prints to ______ their own canvases with a new sense of movement.",
       "prompt": "Which choice completes the text with the most logical and precise word?",
       "choices": [
         {
@@ -31,7 +31,7 @@
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Choice A (\"infuse,\" meaning fill or imbue) matches how painters adopted Hiroshige's compositional motifs to fill their paintings with dynamic movement. Choices B, C, and D make no sense in the context of artistic inspiration."
+      "explanation": "Choice A is the best answer. The painters borrowed features of the prints in order to fill, or \"infuse,\" their own work with movement. Choice B is incorrect because the painters wanted to bring movement into their canvases, not to hide the canvases. Choice C is incorrect because to pacify is to make calm, which does not fit with adding movement. Choice D is incorrect because to evict is to force someone out of a place, which makes no sense here."
     },
     {
       "id": "RW3-02",
@@ -44,11 +44,11 @@
       "choices": [
         {
           "id": "A",
-          "text": "guilty"
+          "text": "full"
         },
         {
           "id": "B",
-          "text": "fond"
+          "text": "typical"
         },
         {
           "id": "C",
@@ -60,7 +60,7 @@
         }
       ],
       "correctAnswer": "C",
-      "explanation": "Choice C (\"devoid,\" meaning completely lacking or free from) pairs naturally with \"of standing puddles\" because snow sublimates directly to vapor without melting into liquid water. Choices B, A, and D do not fit the scientific description."
+      "explanation": "Choice C is the best answer. The snow turns directly into vapor without melting, so there is almost no liquid water, and the valley floors are nearly \"devoid of,\" or without, puddles. Choice A is incorrect because snow that never melts would not fill the valleys with puddles. Choice B is incorrect because it makes no sense to say that valley floors are typical of puddles. Choice D is incorrect because the text explains why there are no puddles, not what the valley floors are able to do."
     },
     {
       "id": "RW3-03",
@@ -126,28 +126,28 @@
       "domain": "Craft and Structure",
       "difficulty": "easy",
       "type": "mcq",
-      "passage": "When farmers rotate shallow-rooted wheat fields with deep taproot alfalfa every third season, the alfalfa stems pierce dense clay hardpan layers buried two feet underground. After the crop is harvested, decaying roots leave vertical bio-channels that allow autumn rainwater to soak downward instead of washing topsoil off hillsides.",
+      "passage": "When farmers plant alfalfa every third season in fields where they usually grow wheat, the long roots of the alfalfa pierce layers of hard clay two feet underground. After the crop is harvested, decaying roots leave vertical bio-channels that allow autumn rainwater to soak downward instead of washing topsoil off hillsides.",
       "prompt": "Which choice best states the main purpose of the text?",
       "choices": [
         {
           "id": "A",
-          "text": "To criticize agricultural subsidies that encourage continuous wheat monoculture"
+          "text": "To explain why farmers no longer plant wheat in fields that have a layer of clay"
         },
         {
           "id": "B",
-          "text": "To explain how deep-rooted crop rotation improves soil water infiltration and limits erosion"
+          "text": "To explain how planting alfalfa helps fields to absorb rain and keep their topsoil"
         },
         {
           "id": "C",
-          "text": "To compare the nutritional yield per acre of winter wheat and dried alfalfa hay"
+          "text": "To compare the amounts of rain that wheat and alfalfa need during the autumn months"
         },
         {
           "id": "D",
-          "text": "To trace the historical origin of clay hardpan formations across river valleys"
+          "text": "To describe how a layer of hard clay forms beneath fields where wheat is grown"
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Choice B captures the passage's explanation of how rotating wheat with deep-rooted alfalfa creates soil channels that absorb rain and curb topsoil runoff. Choices A, C, and D mention subsidies, nutrition, or geologic history not present in the passage."
+      "explanation": "Choice B is the best answer. The text explains that alfalfa roots break through the clay and leave channels that let rain soak in instead of washing the topsoil away. Choice A is incorrect because the farmers still plant wheat. They plant alfalfa in between. Choice C is incorrect because the text does not say how much rain either crop needs. Choice D is incorrect because the text mentions the layer of clay but not how it formed."
     },
     {
       "id": "RW3-06",
@@ -155,86 +155,86 @@
       "domain": "Craft and Structure",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "For decades, paleobotanists debated why fossilized ginkgo leaves recovered from Cretaceous rocks near Arctic bays showed thick waxy cuticles nearly identical to those of sunlit subtropical trees. Some scholars suspected warm-weather species drifted north as detached driftwood.\n\nAnalyzing intact root beds beneath those leaf mats, Dr. Priya Narayanan established that whole ginkgo groves genuinely rooted at seventy-five degrees north latitude, using dense wax layers to conserve scarce moisture through months of continuous summer daylight.",
-      "prompt": "Which choice best describes the relationship between the first and second paragraphs?",
+      "passage": "For decades, paleobotanists debated why fossilized ginkgo leaves recovered from Cretaceous rocks near Arctic bays showed thick waxy cuticles nearly identical to those of sunlit subtropical trees. Some scholars suspected that the trees had grown in warmer places and that their leaves had drifted north by sea.\n\nAnalyzing intact root beds beneath those leaf mats, Dr. Priya Narayanan established that whole groves of ginkgo trees had actually grown at seventy-five degrees north latitude, using dense wax layers to conserve scarce moisture through months of continuous summer daylight.",
+      "prompt": "Which choice best describes the overall structure of the text?",
       "choices": [
         {
           "id": "A",
-          "text": "The first paragraph evaluates laboratory wax-extraction tools, and the second paragraph recommends a cheaper field test."
+          "text": "It presents a discovery about ancient trees and then explains why some scholars refuse to accept it."
         },
         {
           "id": "B",
-          "text": "The first paragraph details how Arctic currents formed petroleum deposits, and the second paragraph warns against drilling near ginkgo groves."
+          "text": "It describes two kinds of fossils found in the Arctic and then explains how each of them was formed."
         },
         {
           "id": "C",
-          "text": "The first paragraph summarizes Dr. Narayanan's personal expedition diary, and the second paragraph challenges the measurements in it."
+          "text": "It outlines two sides of a debate about ancient trees and then shows why neither of them can be proved."
         },
         {
           "id": "D",
-          "text": "The first paragraph introduces an existing paleobotanical debate and a competing explanation, and the second paragraph presents fossil root evidence settling how the trees thrived locally."
+          "text": "It introduces a puzzle about ancient trees and then describes the evidence that helped to solve it."
         }
       ],
       "correctAnswer": "D",
-      "explanation": "Choice D accurately describes the text structure: Paragraph 1 introduces the mystery over waxy Arctic ginkgo fossils and the driftwood hypothesis, and Paragraph 2 presents Dr. Narayanan's intact-root evidence proving local growth and explaining why wax was beneficial under continuous summer light."
+      "explanation": "Choice D is the best answer. The first paragraph introduces the puzzle of the thick, waxy leaves found in the Arctic, and the second describes the root beds that show that the trees grew there. Choice A is incorrect because the discovery comes at the end, and the text does not say that anyone refuses to accept it. Choice B is incorrect because the leaves and roots belong to the same trees, and the text does not explain how the fossils formed. Choice C is incorrect because Narayanan's evidence does settle where the trees grew."
     },
     {
-      "id": "RW3-07",
+      "id": "RW3-28",
       "section": "rw",
       "domain": "Craft and Structure",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Text 1\nMusicologist Samuel Lind maintains that strict rhythmic notation in printed classical scores leaves little room for interpretive flexibility without distorting a composer's design. He insists that musicians honoring historical authenticity must hold metronomic tempo steady across every variation unless explicit tempo markings state otherwise.\n\nText 2\nExamining early acoustic wax-cylinder recordings made by Romantic composers and their direct pupils between 1898 and 1912, pianist Elena Kovacs measured pronounced tempo fluctuations—subtle speeding and stretching of phrase peaks—even across measures marked with zero printed tempo changes. She argues that written scores served only as an outline supporting living elastic timing.",
-      "prompt": "Based on the texts, how would Elena Kovacs (Text 2) most likely respond to Samuel Lind's assertion in Text 1?",
+      "passage": "Text 1\nThe first five novels of Joon Pell are about 400 pages long. The last five are about 150. Critic Harriet Osei sees a writer who was running out of things to say. \"By 1935,\" Osei writes, \"the well was dry.\"\n\nText 2\nScholar Marc Iwu has read the first drafts of all ten of Pell's novels. Those of the last five, Iwu reports, are as long as those of the first five, and some are longer. Their margins are full of notes in Pell's own hand: \"Said already.\" \"Who needs this?\" \"Lovely. Out.\"",
+      "prompt": "Based on the texts, how would Iwu (Text 2) most likely explain the length of the novels that Osei discusses in Text 1?",
       "choices": [
         {
           "id": "A",
-          "text": "By citing early composer recordings demonstrating that elastic tempo variations occurred routinely even when scores omitted explicit tempo markings."
+          "text": "Pell still had as much to say but had become stricter about what to keep."
         },
         {
           "id": "B",
-          "text": "By agreeing that wax cylinders degraded too quickly to preserve any reliable pitch or rhythmic detail."
+          "text": "Pell had begun to plan each novel with care and so wrote less from the start."
         },
         {
           "id": "C",
-          "text": "By arguing that modern digital metronomes were already widely used in European salons prior to 1900."
+          "text": "Pell's editors had begun to remove much of what Pell wanted to say."
         },
         {
           "id": "D",
-          "text": "By recommending that orchestras delete all printed dynamic markings from modern editions."
+          "text": "Pell had come to believe that the early novels were not worth reading."
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Choice A directly links Kovacs's historical recording evidence—composers and pupils flexing tempo across unmarked bars—to refute Lind's claim that strict unvarying tempo is required whenever scores lack written markings."
+      "explanation": "Choice A is the best answer. The first drafts of the late novels were as long as those of the early ones, so Pell had not run out of things to say. The notes show Pell cutting them, even parts that were \"lovely.\" Choice B is incorrect because the first drafts of the late novels were not shorter than those of the early ones. Choice C is incorrect because the notes that call for cuts are in Pell's own hand, not an editor's. Choice D is incorrect because the notes are about the late novels. Nothing in Text 2 shows what Pell thought of the early ones."
     },
     {
-      "id": "RW3-08",
+      "id": "RW3-29",
       "section": "rw",
       "domain": "Craft and Structure",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "In high-altitude Tibetan marshes, cushion-shaped moss plants form tight convex mounds rising just centimeters above frozen gravel. Microclimate probes placed inside those dense cushions recorded daytime leaf temperatures up to twelve degrees Celsius warmer than surrounding air. Paradoxically, neighboring tall grasses fared far worse during spring freezes: swaying loosely above the wind-sheltered boundary layer, thin grass blades lost warmth almost instantly after sunset, whereas compact cushions sheltered tender buds inside trapped pockets of solar heat.",
-      "prompt": "Which choice best states the function of the third sentence (\"Paradoxically... solar heat\") in the text?",
+      "passage": "Every guidebook to Lorvane tells the story: on the night in 1702 when the old duke died, the great bell of the town rang by itself. The duke did die that night. Local historian Ewa Brandl, however, has found the bill for the bell, and it is dated 1711. Brandl still tells the story to visitors. People loved the duke, Brandl says, and a town will remember a sound that it wanted to hear.",
+      "prompt": "Which choice best describes the function of the second sentence (\"The duke . . . night\") in the text as a whole?",
       "choices": [
         {
           "id": "A",
-          "text": "It illustrates how cushion geometry outperforms taller foliage by contrasting rapid heat loss in exposed grasses with heat retention inside compact mounds."
+          "text": "It grants that one part of the story is true before the text shows that the rest cannot be."
         },
         {
           "id": "B",
-          "text": "It warns that taller marsh grasses will soon displace moss mounds unless grazing livestock return."
+          "text": "It gives the evidence that first led Brandl to doubt what the guidebooks say about the bell."
         },
         {
           "id": "C",
-          "text": "It challenges the calibration accuracy of microclimate temperature sensors placed below snowlines."
+          "text": "It explains why the people of Lorvane began to tell the story about the duke and the bell."
         },
         {
           "id": "D",
-          "text": "It explains why Tibetan marshes receive less winter precipitation than lowland river deltas."
+          "text": "It presents a fact that supports the guidebooks' claim that the bell rang by itself."
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Choice A explains the contrast presented in Sentence 3: even though taller grasses rise higher toward sunlight, they chill rapidly in wind, proving why compact ground-hugging cushions gain their thermal advantage."
+      "explanation": "Choice A is the best answer. The sentence confirms that the duke died on the night in question. The next sentence then shows that the bell was not there to ring: the bill for it is dated nine years later. Choice B is incorrect because the evidence against the story is the date on the bill, not the date of the duke's death. Choice C is incorrect because the reason for the story, the town's love for the duke, comes at the end of the text. Choice D is incorrect because the date of the duke's death does not show that any bell rang, and the text goes on to show that this one could not have."
     },
     {
       "id": "RW3-09",
@@ -243,27 +243,27 @@
       "difficulty": "easy",
       "type": "mcq",
       "passage": "Before modern weather satellites tracked Atlantic hurricanes from space, coastal island telegraph stations along the Lesser Antilles played a vital early-warning role. Whenever barometer needles dipped sharply alongside heavy northeast ground swells, local observers tapped coded alerts onto undersea cables—often giving mainland ports two days to lash harbor schooners before gale winds hit.",
-      "prompt": "According to the text, what warning signals prompted Antilles telegraph operators to transmit storm alerts?",
+      "prompt": "According to the text, what led observers on the islands to send storm alerts?",
       "choices": [
         {
           "id": "A",
-          "text": "Satellite cloud photographs relayed from naval cruisers"
+          "text": "Reports of high winds that were sent by cable from ports on the mainland"
         },
         {
           "id": "B",
-          "text": "Rapid drops in barometric air pressure paired with heavy northeast ocean swells"
+          "text": "A sharp drop in air pressure together with heavy swells from the northeast"
         },
         {
           "id": "C",
-          "text": "Sudden flock migrations of shorebirds flying southward at dusk"
+          "text": "Gale winds that were strong enough to damage the schooners in the harbor"
         },
         {
           "id": "D",
-          "text": "Rising harbor water temperatures along rocky piers"
+          "text": "Coded alerts from other island stations that the storm had already reached"
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Choice B directly reflects the second sentence: telegraph observers dispatched alerts whenever barometer readings fell sharply alongside heavy northeast swells. Choices A, C, and D do not appear in the text."
+      "explanation": "Choice B is the best answer. The observers sent alerts whenever the barometer dipped sharply and there were heavy swells from the northeast. Choice A is incorrect because the messages went from the islands to the mainland, not the other way. Choice C is incorrect because the alerts were sent before the gale winds arrived. Choice D is incorrect because the observers sent coded alerts themselves. The text does not say that they waited for alerts from other islands."
     },
     {
       "id": "RW3-10",
@@ -271,28 +271,28 @@
       "domain": "Information and Ideas",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "Public health planners surveying regional walkability noticed a recurring flaw in pedestrian master plans: districts boasting wide decorative sidewalks still saw scant foot traffic when shops sat far back behind multi-lane surface parking lots. By contrast, narrower shaded streets lined with ground-floor storefronts, visible storefront windows, and frequent crosswalks maintained triple the afternoon pedestrian counts even in comparable residential densities.",
+      "passage": "Planners who studied how much people walk noticed a flaw in many city plans. Districts with wide, decorative sidewalks still had few pedestrians when the shops stood far back behind large parking lots. By contrast, narrower streets with shade, frequent crosswalks, and shops right beside the sidewalk had three times as many pedestrians in the afternoon, even in districts with a similar number of residents.",
       "prompt": "Which choice best states the main idea of the text?",
       "choices": [
         {
           "id": "A",
-          "text": "Suburban surface parking lots increase afternoon foot traffic by drawing regional commuters."
+          "text": "People tend to walk more in districts that have many residents than in districts that have only a few."
         },
         {
           "id": "B",
-          "text": "Wider decorative sidewalks raise retail rents so steeply that small neighborhood grocers relocate."
+          "text": "People tend to walk more in districts with wide sidewalks as long as there is enough parking for visitors."
         },
         {
           "id": "C",
-          "text": "Active pedestrian life depends more on close building frontage, shade, and safe crossings than on sidewalk width alone."
+          "text": "Whether people walk in a district depends more on its shops, shade, and crosswalks than on how wide its sidewalks are."
         },
         {
           "id": "D",
-          "text": "Public health departments should ban residential zoning along historic narrow streets."
+          "text": "Whether people walk in a district depends mostly on how attractive its sidewalks and the windows of its shops look."
         }
       ],
       "correctAnswer": "C",
-      "explanation": "Choice C captures the central finding contrasting wide sidewalks fronted by large parking lots (low foot traffic) with shaded, storefront-lined streets with frequent crosswalks (triple the foot traffic)."
+      "explanation": "Choice C is the best answer. Wide sidewalks alone did not bring pedestrians, but narrower streets with nearby shops, shade, and crosswalks had three times as many. Choice A is incorrect because the districts that were compared had a similar number of residents. Choice B is incorrect because the districts with wide sidewalks and large parking lots had few pedestrians. Choice D is incorrect because decorative sidewalks did not bring pedestrians, and the text says nothing about how shop windows look."
     },
     {
       "id": "RW3-11",
@@ -349,71 +349,66 @@
       "choices": [
         {
           "id": "A",
-          "text": "Unfiltered Halogen, because it achieves the highest CRI score of 98."
+          "text": "The unfiltered halogen lamp"
         },
         {
           "id": "B",
-          "text": "Standard Warm LED, because its CRI score is 84 and its fade index is 1.1."
+          "text": "The standard warm LED"
         },
         {
           "id": "C",
-          "text": "Conservation Narrow-Band LED, because it achieves a CRI of 95 (above 90) alongside the lowest UV output at 2 µW/lumen."
+          "text": "The conservation narrow-band LED"
         },
         {
           "id": "D",
-          "text": "UV-Filtered Tungsten, because its UV output drops to 34 µW/lumen."
+          "text": "The UV-filtered tungsten lamp"
         }
       ],
       "correctAnswer": "C",
-      "explanation": "Choice C satisfies both criteria: CRI >= 90 (95) and the lowest UV output (2 µW/lumen, with a 0.9 fade index). Standard Warm LED falls below the 90 CRI threshold (84), while Halogen and Tungsten emit far more UV."
+      "explanation": "Choice C is the best answer. This lamp has a Color Rendering Index of 95, which is above 90, and the lowest ultraviolet output of the four. Choice A is incorrect because the halogen lamp has the highest index but also by far the highest ultraviolet output. Choice B is incorrect because the warm LED has a low ultraviolet output, but its index of 84 is below 90. Choice D is incorrect because the tungsten lamp has an index above 90, but its ultraviolet output is much higher than that of the narrow-band LED."
     },
     {
-      "id": "RW3-12",
+      "id": "RW3-30",
       "section": "rw",
       "domain": "Information and Ideas",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "A regional transit agency introduced flat $2 all-day bus passes across four bus routes in April, expecting route ridership to climb steeply wherever average ticket prices dropped most sharply compared with prior zone fares.",
-      "prompt": "Which finding from the table most directly challenges the agency's expectation?",
+      "passage": "Agronomist Lena Osterman studied wheat farms that used different amounts of fertilizer. The more fertilizer a farm used, the larger its harvest was. Even so, Osterman advises farmers not to use more than 40 kilograms per hectare, arguing that any fertilizer beyond that amount costs them more than it brings in.",
+      "prompt": "Which choice best describes data from the table that support Osterman's argument?",
       "assets": [
         {
-          "id": "RW3-12-T1",
+          "id": "RW3-30-T1",
           "kind": "table",
-          "title": "Ridership Change After $2 Flat Fare Rollout Across Four Bus Routes",
-          "altText": "Table showing prior average fare, peak headway in minutes, and ridership change percent across four routes.",
+          "title": "Fertilizer and earnings on wheat farms (euros per hectare)",
+          "altText": "No fertilizer: cost 0 and earnings 500. 20 kilograms: cost 60 and earnings 640. 40 kilograms: cost 120 and earnings 760. 60 kilograms: cost 180 and earnings 790.",
           "zoomable": false,
           "tableData": {
-            "caption": "Six-Month Post-Rollout Route Performance",
+            "caption": "Fertilizer and earnings on wheat farms (euros per hectare)",
             "headers": [
-              "Route",
-              "Prior Avg Fare ($)",
-              "Peak Headway (min)",
-              "Ridership Change (%)"
+              "Fertilizer used",
+              "Cost of fertilizer",
+              "Earnings from harvest"
             ],
             "rows": [
               [
-                "Route 4 Express",
-                "4.50",
-                "45",
-                "+3"
+                "None",
+                "0",
+                "500"
               ],
               [
-                "Route 11 Crosstown",
-                "2.40",
-                "8",
-                "+24"
+                "20 kilograms",
+                "60",
+                "640"
               ],
               [
-                "Route 19 Harbor",
-                "3.20",
-                "15",
-                "+14"
+                "40 kilograms",
+                "120",
+                "760"
               ],
               [
-                "Route 27 Loop",
-                "4.80",
-                "50",
-                "+2"
+                "60 kilograms",
+                "180",
+                "790"
               ]
             ]
           }
@@ -422,23 +417,23 @@
       "choices": [
         {
           "id": "A",
-          "text": "Route 19 Harbor lowered its average fare from $3.20 to $2.00 and gained 14 percent more riders."
+          "text": "Farms that used 60 kilograms of fertilizer earned 790 euros per hectare from their harvest, more than any of the other farms did."
         },
         {
           "id": "B",
-          "text": "Route 4 Express and Route 27 Loop experienced the largest fare drops—from $4.50 and $4.80 down to $2.00—yet logged only tiny ridership gains (+3% and +2%), whereas Route 11 Crosstown saw the smallest price cut yet posted the biggest surge (+24%)."
+          "text": "Farms that used 60 kilograms of fertilizer earned 30 euros more per hectare than farms that used 40 kilograms but spent 60 euros more on fertilizer."
         },
         {
           "id": "C",
-          "text": "Peak wait times along Route 11 Crosstown remained brief at eight minutes throughout the trial period."
+          "text": "Going from 20 to 40 kilograms of fertilizer raised earnings by 120 euros per hectare, while going from 40 to 60 kilograms raised them by only 30 euros."
         },
         {
           "id": "D",
-          "text": "All four bus routes experienced positive ridership growth within six months of April."
+          "text": "Farms that used 60 kilograms of fertilizer spent 180 euros per hectare on it, three times as much as farms that used 20 kilograms did."
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Choice B directly shows the inverse of the agency's prediction: routes with the steepest fare discounts (Routes 4 and 27, likely constrained by slow 45–50 minute headways) barely grew, while high-frequency Route 11 surged +24% despite the smallest discount."
+      "explanation": "Choice B is the best answer. Osterman argues that fertilizer beyond 40 kilograms costs more than it brings in. The last 20 kilograms brought in 30 euros more (790 instead of 760) but cost 60 euros more (180 instead of 120). Choice A is incorrect because it shows that these farms had the largest earnings, which might seem to be a reason to use more fertilizer. Choice C is incorrect because it shows that the last 20 kilograms brought in less than the 20 before them. Without the cost, it does not show that they brought in less than they cost. Choice D is incorrect because it gives the cost of the fertilizer but not what the fertilizer brought in."
     },
     {
       "id": "RW3-13",
@@ -447,27 +442,27 @@
       "difficulty": "medium",
       "type": "mcq",
       "passage": "Cognitive psychologist Dr. Kenji Sato contends that students retain procedural geometry proofs far better when they hand-sketch rough diagrams and explain missing steps aloud to themselves than when they highlight polished step-by-step solutions printed in textbook margins. Self-explanation, Sato argues, forces learners to notice gaps in their own mental chain of reasoning.",
-      "prompt": "Which finding from a classroom experiment, if true, would best support Dr. Sato's argument?",
+      "prompt": "Which finding from a classroom experiment, if true, would best support Sato's argument?",
       "choices": [
         {
           "id": "A",
-          "text": "Twelfth-grade students randomly assigned to sketch unlabeled triangles and narrate why each angle rule holds scored thirty percent higher on novel transfer problems a week later than peers who highlighted completed printed proofs."
+          "text": "Students who sketched a proof and explained it to themselves did better on new problems a week later than students who had highlighted a printed one."
         },
         {
           "id": "B",
-          "text": "Students given neon blue highlighters remembered printed chapter titles slightly better than students using yellow ink."
+          "text": "Students who highlighted a printed proof were more likely to say that they understood it than students who had sketched the proof were."
         },
         {
           "id": "C",
-          "text": "Surveyed teachers reported that printed geometry textbooks weigh less than digital tablet workbooks."
+          "text": "Students who sketched a proof and explained it to themselves spent more time on it than students who highlighted a printed one did."
         },
         {
           "id": "D",
-          "text": "Honors students who spent three extra hours memorizing theorem names solved routine drills slightly faster on Friday."
+          "text": "Students with high scores in geometry were more likely to sketch a proof than to highlight a printed one when they were given the choice."
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Choice A provides controlled experimental evidence comparing the exact two study methods in Sato's hypothesis (self-sketching + narrating reasoning vs. highlighting completed proofs) and showing superior transfer retention a week later."
+      "explanation": "Choice A is the best answer. It compares the two methods that Sato discusses and shows that students who sketched and explained a proof could still use what they had learned a week later. Choice B is incorrect because students may believe that they understand a proof when they do not. If anything, this finding is about confidence. Choice C is incorrect because more time spent on a proof does not show that students remembered it better. Choice D is incorrect because it shows which method strong students prefer, not which method works better."
     },
     {
       "id": "RW3-14",
@@ -480,52 +475,52 @@
       "choices": [
         {
           "id": "A",
-          "text": "Mainland forests produce too few fleshy fruits to support reptile digestion."
+          "text": "Fruit on the mainland is harder for lizards to digest than fruit on the islands is."
         },
         {
           "id": "B",
-          "text": "Large fruit-eating birds and mammals already dominate mainland fruit niches, leaving fierce competition for lizards."
+          "text": "Other animals on the mainland already eat much of the fruit that lizards might eat."
         },
         {
           "id": "C",
-          "text": "Mainland lizards lack jaw muscles strong enough to capture hard-shelled beetles."
+          "text": "Insects are so plentiful on the mainland that lizards there have no need to eat fruit."
         },
         {
           "id": "D",
-          "text": "Oceanic winds blow flowering seeds away from continental rainforests."
+          "text": "Lizards on the mainland spread fewer seeds, so fewer fruit plants grow near them."
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Choice B draws the clean inference: on islands, fewer large frugivorous birds/mammals leave fruit niches open, whereas mainland ecosystems have those competitors occupying fruit resources. Choices A, C, and D misstate or invent details."
+      "explanation": "Choice B is the best answer. The text says that lizards on islands can eat fruit because there are few large fruit-eating birds and mammals to compete with. This suggests that on the mainland, such animals eat the fruit instead. Choice A is incorrect because the text does not compare how easy the fruit is to digest. Choice C is incorrect because the text says that mainland lizards eat insects but not that insects are especially plentiful there. Choice D is incorrect because the text does not say that fruit plants are rare near mainland lizards."
     },
     {
-      "id": "RW3-15",
+      "id": "RW3-31",
       "section": "rw",
       "domain": "Information and Ideas",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Historians investigating seventeenth-century Dutch landscape paintings noticed an intriguing discrepancy: surviving inventory ledgers list hundreds of winter skating scenes priced affordably for bakers and shoemakers, yet modern chemical cross-sections show costly ultramarine blue pigment—ground from imported Afghan lapis lazuli—dusted lightly across distant ice skies. Studio records suggest workshop masters blended tiny fractions of precious lapis into cheaper smalt blue and delegated routine background washes to apprentices. Consequently, humble workshops could capture luminous atmospheric depth while ______.",
+      "passage": "Scribes in the city of Talin wrote numbers from left to right until the year 600, when a new law made them write numbers from right to left. One clay tax list from the city names Osmun, who died in 590, as the ruling king. The numbers on it run from right to left. Yet the clay itself comes from a pit that was flooded in 610 and never used again. Historian Reva Shah therefore thinks that the list is neither a record made during Osmun's rule nor a modern forgery but ______",
       "prompt": "Which choice most logically completes the text?",
       "choices": [
         {
           "id": "A",
-          "text": "keeping finished canvases priced within reach of ordinary townspeople."
+          "text": "a copy that was made no more than twenty years after Osmun's death."
         },
         {
           "id": "B",
-          "text": "banning junior apprentices from grinding pigments inside guild studios."
+          "text": "a copy that was made long after the clay pit had been flooded."
         },
         {
           "id": "C",
-          "text": "abandoning winter skating motifs in favor of miniature royal portraits."
+          "text": "an original that was made shortly before the new law was passed."
         },
         {
           "id": "D",
-          "text": "shipping finished paintings directly back to lapis mines in Central Asia."
+          "text": "a record of taxes that people paid to the king who ruled after Osmun."
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Choice A reconciles the paradox introduced in Sentence 1: diluting scarce lapis with inexpensive smalt and apprentice labor explains how painters achieved expensive optical effects while still keeping paintings affordable for tradespeople like bakers and shoemakers."
+      "explanation": "Choice A is the best answer. The numbers run from right to left, so the list was written after 600. The clay comes from a pit that could not be used after 610. The list was therefore written between 600 and 610, ten to twenty years after Osmun's death, even though it names Osmun as king. This suggests a later copy of an older list. Choice B is incorrect because no clay was taken from the pit after 610. Choice C is incorrect because before the law, scribes wrote numbers from left to right. Choice D is incorrect because the list names Osmun, not a later king, as the ruler."
     },
     {
       "id": "RW3-16",
@@ -533,7 +528,7 @@
       "domain": "Standard English Conventions",
       "difficulty": "easy",
       "type": "mcq",
-      "passage": "Self-taught engineer Emily Warren Roebling stepped in to manage daily structural inspections on the Brooklyn Bridge after her husband became bedridden in ______ steady leadership guided suspension cable installation until the span opened in 1883.",
+      "passage": "Self-taught engineer Emily Warren Roebling stepped in to manage daily structural inspections on the Brooklyn Bridge after her husband became bedridden in ______ her steady leadership kept the work going until the bridge opened in 1883.",
       "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
       "choices": [
         {
@@ -620,28 +615,28 @@
       "domain": "Standard English Conventions",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "Kiwi spend their days in burrows and forage only after dark, which makes them hard to film. Hoping to capture clear close-up photographs of shy nocturnal kiwi birds without startling them, ______ mounted silent infrared trail cameras beside mossy fern roots.",
+      "passage": "Most kiwi spend their days in burrows and look for food only after dark, which makes them hard to film. Hoping to capture clear close-up photographs of the shy birds without startling them, ______",
       "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
       "choices": [
         {
           "id": "A",
-          "text": "mossy New Zealand conservation trails"
+          "text": "silent infrared cameras were mounted near several burrows by two photographers."
         },
         {
           "id": "B",
-          "text": "two field photographers"
+          "text": "two photographers mounted silent infrared cameras near several burrows."
         },
         {
           "id": "C",
-          "text": "a battery of telephoto glass lenses"
+          "text": "several burrows had silent infrared cameras mounted near them by two photographers."
         },
         {
           "id": "D",
-          "text": "wildlife documentary budgets"
+          "text": "there were silent infrared cameras that two photographers mounted near several burrows."
         }
       ],
       "correctAnswer": "B",
-      "explanation": "The opening participial phrase \"Hoping to capture clear close-up photographs...\" logically describes human actors capable of \"hoping\"—specifically \"two field photographers\" (Choice B). Choices A, C, and D create absurd dangling modifiers."
+      "explanation": "Choice B is the best answer. The words before the comma describe someone who hopes to capture photographs, so the subject right after the comma must be the two photographers. Choice A is incorrect because it says that the cameras were hoping to capture photographs. Choice C is incorrect because it says that the burrows were hoping to capture photographs. Choice D is incorrect because the main clause begins with \"there were\" and \"cameras,\" so the words before the comma do not describe the photographers."
     },
     {
       "id": "RW3-20",
@@ -649,7 +644,7 @@
       "domain": "Standard English Conventions",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "Geologists mapping ancient shoreline terraces above Lake Bonneville noticed a curious ______ gravel ridges carved thousands of years ago sit nearly three hundred meters higher than modern valley highways.",
+      "passage": "Geologists who mapped the shoreline of Lake Bonneville, an ancient lake in what is now Utah, noticed a curious ______ gravel ridges that waves built up thousands of years ago now sit nearly three hundred meters above the valley floor.",
       "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
       "choices": [
         {
@@ -702,33 +697,33 @@
       "explanation": "An em-dash opens the nonessential parenthetical modifier after \"Photo 51,\" so a matching em-dash must close it after \"London\" before the main verb \"revealed\" (Choice C). Pairing a dash with a comma (B), nothing (A), or a semicolon (D) breaks standard pair punctuation."
     },
     {
-      "id": "RW3-22",
+      "id": "RW3-32",
       "section": "rw",
       "domain": "Standard English Conventions",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Along northern Japan's steep cedar hillsides, forestry cooperative members still harvest snow-bent timber without heavy bulldozers; instead, wooden sledges guided down packed snow tracks haul felled logs cleanly, ______ delicate fern understories intact for the following spring.",
+      "passage": "What first drew architect Noor Haddad to the ruined mills of the Ister valley ______ not their size but the way that their walls, which were built without mortar, lean against one another for support.",
       "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
       "choices": [
         {
           "id": "A",
-          "text": "leave"
+          "text": "were"
         },
         {
           "id": "B",
-          "text": "leaving"
+          "text": "was"
         },
         {
           "id": "C",
-          "text": "left"
+          "text": "have been"
         },
         {
           "id": "D",
-          "text": "and left"
+          "text": "are"
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Choice B uses the present participial phrase \"leaving delicate fern understories intact\" following a comma to express the ongoing result of hauling logs on snow sledges. Choices A, C, and D create grammatical faults (comma splice/wrong tense)."
+      "explanation": "Choice B is the best answer. The subject of the sentence is the whole clause \"What first drew architect Noor Haddad to the ruined mills of the Ister valley,\" which names one thing, so it takes the singular verb \"was.\" The plural noun \"mills\" is part of that clause and is not the subject. Choice A is incorrect because the plural verb \"were\" doesn't agree with the singular subject. Choice C is incorrect because the plural verb \"have been\" doesn't agree with the singular subject. Choice D is incorrect because the plural verb \"are\" doesn't agree with the singular subject."
     },
     {
       "id": "RW3-23",
@@ -794,28 +789,28 @@
       "domain": "Expression of Ideas",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "While researching early mechanical clocks, a student has taken the following notes:\n\n• Water clocks (clepsydras) used dripping vessels to track time in ancient Greece and Song-dynasty China.\n• In colder winter climates, frozen water frequently stalled clepsydra valves and ruined accuracy.\n• Around 1280, European cathedral craftsmen invented weight-driven verge-and-foliot escapements driven by descending iron weights.\n• Weight-driven gears ticked reliably inside unheated bell towers even during sub-zero winters.",
-      "prompt": "The student wants to explain why cathedral builders replaced water clocks with weight-driven escapements in cold regions. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "passage": "While researching early mechanical clocks, a student has taken the following notes:\n\n• Water clocks, which measured time by the dripping of water, were used in ancient Greece and in China.\n• In cold winters, the water in these clocks often froze, and the clocks stopped.\n• In the late 1200s, craftsmen in Europe began to build clocks that were powered by falling iron weights.\n• Weight-driven clocks were placed in the unheated bell towers of cathedrals.\n• They kept running even in freezing weather.",
+      "prompt": "The student wants to explain why weight-driven clocks replaced water clocks in places with cold winters. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
       "choices": [
         {
           "id": "A",
-          "text": "Clepsydras originated in ancient Greece and Song-dynasty China centuries before 1280."
+          "text": "Water clocks, which measured time by the dripping of water, were used in Greece and China before the late 1200s."
         },
         {
           "id": "B",
-          "text": "Ancient water clocks used dripping vessels to keep time before cathedral bell towers were widely built."
+          "text": "Weight-driven clocks were powered by falling iron weights, unlike water clocks, which depended on dripping water."
         },
         {
           "id": "C",
-          "text": "Weight-driven verge-and-foliot escapements relied on descending iron weights introduced around 1280."
+          "text": "Weight-driven clocks were first built in Europe in the late 1200s and were placed in the bell towers of cathedrals."
         },
         {
           "id": "D",
-          "text": "Because water inside clepsydras often froze and stalled valves during cold winters, thirteenth-century European craftsmen adopted weight-driven escapements that ran reliably in unheated bell towers."
+          "text": "Weight-driven clocks kept running in freezing weather, when the water in water clocks often froze and stopped them."
         }
       ],
       "correctAnswer": "D",
-      "explanation": "Choice D directly links the freezing problem of water clocks with the cold-weather reliability advantage of weight-driven escapements. Choices A, C, and B mention historical timing or hardware without explaining why freezing prompted the replacement."
+      "explanation": "Choice D is the best answer. It gives the reason for the change: in winter, water clocks froze and stopped, while weight-driven clocks kept running. Choice A is incorrect because it describes only water clocks and does not mention why they were replaced. Choice B is incorrect because it contrasts how the two kinds of clocks worked but does not say why this mattered in cold places. Choice C is incorrect because it says when and where weight-driven clocks were used, not why they replaced water clocks."
     },
     {
       "id": "RW3-26",
@@ -823,28 +818,28 @@
       "domain": "Expression of Ideas",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "While researching acoustic ecology, a student has taken the following notes:\n\n• Bioacousticians recorded snapping shrimp choruses across fifteen coral reef plots in Panama.\n• Healthy stony reefs pulsed with sharp crackling snaps reaching 185 decibels, creating an audible underwater beacon.\n• Degraded bleached reefs nearby registered over seventy percent quieter across the same summer survey.\n• Free-swimming larval reef fish swam directly toward speakers broadcasting healthy shrimp recordings rather than silent tanks.",
-      "prompt": "The student wants to emphasize how reef degradation disrupts young fish seeking settlement habitats. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "passage": "While researching sound in the ocean, a student has taken the following notes:\n\n• Biologists recorded the sounds of fifteen coral reefs in Panama.\n• Healthy reefs crackled loudly with the sounds of snapping shrimp.\n• Reefs that had been bleached were over seventy percent quieter.\n• Young fish use the sounds of a reef to find a place to settle.\n• Far fewer young fish settled on the bleached reefs than on the healthy ones.",
+      "prompt": "The student wants to explain how damage to reefs affects young fish. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
       "choices": [
         {
           "id": "A",
-          "text": "Snapping shrimp choruses on healthy Panamanian coral reefs generate crackling acoustic pulses measuring up to 185 decibels."
+          "text": "Biologists who recorded fifteen reefs in Panama found that healthy ones crackled loudly with the sounds of snapping shrimp."
         },
         {
           "id": "B",
-          "text": "Bioacousticians recorded underwater sound levels at fifteen Panamanian reef sites using submersible hydrophones."
+          "text": "Reefs that had been bleached were over seventy percent quieter than healthy reefs, which crackled with snapping shrimp."
         },
         {
           "id": "C",
-          "text": "Because larval fish navigate toward loud 185-decibel shrimp choruses, bleached reefs—more than seventy percent quieter—lose the acoustic beacons that guide settling fish home."
+          "text": "Young fish find reefs by their sounds, and far fewer of the fish settled on bleached reefs, which had grown much quieter."
         },
         {
           "id": "D",
-          "text": "In laboratory trials, free-swimming reef fish larvae preferred tanks with underwater speakers over silent containers."
+          "text": "Young fish use the sounds of a reef, such as the loud crackling of snapping shrimp, to help them find a place to settle."
         }
       ],
       "correctAnswer": "C",
-      "explanation": "Choice C connects both key facts from the notes to answer the goal: larval fish follow healthy shrimp sound beacons, so a 70%+ noise drop on degraded bleached reefs disrupts fish homing. Choices A, B, and D leave out either the degradation drop or its ecological impact on homing fish."
+      "explanation": "Choice C is the best answer. It explains the effect of the damage: bleached reefs are quieter, and fewer of the young fish, which find reefs by sound, settle on them. Choice A is incorrect because it describes only healthy reefs. Choice B is incorrect because it describes how damage changes the sound of a reef but does not mention young fish. Choice D is incorrect because it describes how young fish find reefs but does not mention damaged ones."
     },
     {
       "id": "RW3-27",
@@ -852,7 +847,7 @@
       "domain": "Expression of Ideas",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "Botanists cultivating commercial vanilla vines outside coastal Mexico struggled for decades because pollinating orchids by hand required opening delicate blooms during a brief morning window. In 1841, twelve-year-old enslaved apprentice Edmond Albius on Réunion Island discovered a swift thumb-and-bamboo-splinter method lifting the tiny membrane separating stamen from stigma. ______ island plantations were soon pollinating thousands of blossoms every sunrise, launching global vanilla harvests.",
+      "passage": "In the 1820s, French colonists brought vanilla vines to the island of Réunion, but the vines produced almost no pods because the insects that pollinate them in Mexico do not live there. In 1841, twelve-year-old Edmond Albius, who was enslaved on the island, found a quick way to pollinate the flowers by hand with a thin stick. ______ Réunion became, for a time, the largest supplier of vanilla in the world.",
       "prompt": "Which choice completes the text with the most logical transition?",
       "choices": [
         {
@@ -873,7 +868,7 @@
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Choice B (\"As a result,\") directly links Edmond Albius's swift hand-pollination technique to its outcome—plantations pollinating thousands of blooms per day and sparking global production. Choices A, C, and D signal contrast, illustration, or comparison rather than causation."
+      "explanation": "Choice B is the best answer. The quick new method allowed the vines to produce pods, which led to the growth of the island's vanilla trade. \"As a result\" shows this cause and effect. Choice A is incorrect because the island's success is what one would expect after the discovery, not a surprise. Choice C is incorrect because the growth of the trade is a consequence of the discovery, not an example of it. Choice D is incorrect because the text does not compare Réunion with another place."
     }
   ]
 }

@@ -135,12 +135,16 @@ export function savedRunBank(record: CompletedRunRecord): BankInfo {
   const practice = record.build?.startsWith("pt-") ? savedTestBank(record) : null;
   if (practice) return practice;
   const bank = getBankInfo(record.runType, record.moduleNumber, record.build);
-  if (!record.build) return bank;
-  // Some questions of a built test may have been swapped since: put back the ones that the run was taken with
+  // Some questions may have been swapped since: put back the ones that the run was taken with
   const swapped = Object.keys(record.submittedAnswers)
     .filter((id) => !bank.questions.some((q) => q.id === id))
     .flatMap((id) => findQuestionInfo(id) ?? []);
   if (swapped.length === 0) return bank;
+  if (!record.build) {
+    // The number in a replaced module question's id is its place in the module, e.g. RW1-03
+    const old = new Map(swapped.map((q) => [Number(q.id.split("-")[1]), q]));
+    return { ...bank, questions: bank.questions.map((q, i) => (q.id in record.submittedAnswers ? q : (old.get(i + 1) ?? q))) };
+  }
   const questions = bank.questions.map((q) => {
     if (q.id in record.submittedAnswers) return q;
     const topic = POOL_TOPICS.find((t) => t.questions.includes(q));

@@ -9,6 +9,7 @@ import rwModuleBank3 from "../src/data/questions/rw-module-3.json";
 import mathModuleBank1 from "../src/data/questions/math-module-1.json";
 import mathModuleBank2 from "../src/data/questions/math-module-2.json";
 import mathModuleBank3 from "../src/data/questions/math-module-3.json";
+import retiredBank from "../src/data/questions/retired.json";
 import { findQuestion, getQuestionBank } from "../src/data/questions";
 import { FULL_TOPICS } from "./full-topics";
 import { validateQuestionBank } from "../src/data/schemas/validate-bank";
@@ -239,6 +240,32 @@ describe("Question Banks & Schema Validator", () => {
       })
       .map((q) => q.id);
     expect(wrong).toEqual([]);
+  });
+
+  it("never ends a sentence twice where a choice fills the blank", () => {
+    const twice = [miniRunBank, ...RW_BANKS.map(([, b]) => b), ...FULL_TOPICS]
+      .flatMap((bank) => bank.questions as Question[])
+      .filter((q) => q.type === "mcq" && /_{3,}[.,;:]/.test(q.passage ?? "") && q.choices.some((c) => /[.,;:]$/.test(c.text)));
+    expect(twice.map((q) => q.id)).toEqual([]);
+  });
+
+  it.each(RW_BANKS)("doesn't give answers away by their length in %s", (_, bank) => {
+    const long = (bank.questions as Question[]).flatMap((q) => {
+      if (q.type !== "mcq" || Math.max(...q.choices.map((c) => c.text.length)) < 45) return [];
+      const right = q.choices.find((c) => c.id === q.correctAnswer)!.text.length;
+      return [right / Math.max(...q.choices.filter((c) => c.id !== q.correctAnswer).map((c) => c.text.length))];
+    });
+    expect(long.filter((ratio) => ratio > 1).length).toBeLessThanOrEqual(long.length / 2);
+    expect(Math.max(...long)).toBeLessThan(1.3);
+  });
+
+  it("keeps the questions that were replaced for past results only", () => {
+    const used = new Set([miniRunBank, ...RW_BANKS.map(([, b]) => b), ...MATH_BANKS.map(([, b]) => b), ...FULL_TOPICS].flatMap((b) => b.questions.map((q) => q.id)));
+    expect(retiredBank.questions).toHaveLength(15);
+    for (const { id } of retiredBank.questions) {
+      expect(used.has(id)).toBe(false);
+      expect(findQuestion(id)?.id).toBe(id);
+    }
   });
 
   it("runs every topic from easy to hard", () => {

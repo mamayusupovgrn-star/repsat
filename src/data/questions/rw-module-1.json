@@ -10,7 +10,7 @@
       "domain": "Craft and Structure",
       "difficulty": "easy",
       "type": "mcq",
-      "passage": "High in subalpine meadows, cold soil temperatures long checked the upward expansion of lowland willow shrubs onto windblown ridges. Only after several consecutive mild autumns warmed the upper soil layer did woody stems begin establishing durable seedlings above the historic treeline.",
+      "passage": "High in subalpine meadows, cold soil temperatures long checked the upward expansion of lowland willow shrubs onto windblown ridges. Only after several consecutive mild autumns warmed the upper soil layer did willow seedlings begin to take root above the historic treeline.",
       "prompt": "As used in the text, what does the word \"checked\" most nearly mean?",
       "choices": [
         {
@@ -39,57 +39,62 @@
       "domain": "Information and Ideas",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "Agronomists testing crushed glacial rock flour—fine silicate silt left behind by retreating glaciers—debated whether the mineral dust could match synthetic nitrogen fertilizer in northern barley fields. During a two-season trial across plots with contrasting soil textures, researchers compared grain harvests and mineral uptake under identical rainfall.\n\nAlthough the glacial flour worked slowly and required heavy spreading equipment, barley grown in acidic, sandy plots with rock flour achieved yields statistically indistinguishable from conventionally fertilized plots by the second harvest, whereas denser clay plots responded more strongly to standard nitrogen.",
+      "passage": "Agronomists testing crushed glacial rock flour—fine silicate silt left behind by retreating glaciers—debated whether the mineral dust could match synthetic nitrogen fertilizer in northern barley fields. During a two-season trial across plots with contrasting soil textures, researchers compared grain harvests and mineral uptake under identical rainfall.\n\nAlthough the glacial flour worked slowly and required heavy spreading equipment, barley grown in acidic, sandy plots with rock flour produced about the same yields as conventionally fertilized plots by the second harvest, whereas denser clay plots responded more strongly to standard nitrogen.",
       "prompt": "Which statement about the two-season barley trial is best supported by the text?",
       "choices": [
         {
           "id": "A",
-          "text": "Glacial rock flour outperformed conventional nitrogen fertilizer across every soil type during the first season."
+          "text": "The rock flour raised barley yields more than nitrogen fertilizer did, but only on acidic, sandy plots."
         },
         {
           "id": "B",
-          "text": "Standard nitrogen proved completely ineffective in acidic, sandy plots throughout both harvest years."
+          "text": "The nitrogen fertilizer worked well on clay plots but had almost no effect on acidic, sandy plots."
         },
         {
           "id": "C",
-          "text": "Glacial rock flour matched conventional yields in acidic, sandy soil by the second season, though it acted slowly and lagged on clay."
+          "text": "By the second harvest, the rock flour worked as well as nitrogen fertilizer on acidic, sandy plots but not on clay plots."
         },
         {
           "id": "D",
-          "text": "Clay soils blocked rainfall absorption in plots treated with standard nitrogen fertilizer."
+          "text": "The rock flour worked more slowly than nitrogen fertilizer, so its yields were lower on every plot in both seasons."
         }
       ],
       "correctAnswer": "C",
-      "explanation": "Choice C accurately synthesizes both parts of the passage: rock flour acted slowly, matched conventional yields in acidic sandy soil by season two, and was less effective than standard nitrogen on clay. Choices A and B overgeneralize against the second paragraph's limits, while D introduces an unstated claim about rainfall."
+      "explanation": "Choice C is the best answer. By the second harvest, yields on acidic, sandy plots with rock flour were about the same as those on plots with nitrogen fertilizer, while clay plots responded more strongly to nitrogen. Choice A is incorrect because on acidic, sandy plots, the rock flour matched the fertilizer. It did not do better. Choice B is incorrect because the text compares the two treatments on acidic, sandy plots but never says that the fertilizer failed there. Choice D is incorrect because the rock flour did work slowly, but it caught up on acidic, sandy plots by the second harvest."
     },
     {
-      "id": "RW1-03",
+      "id": "RW1-28",
       "section": "rw",
       "domain": "Information and Ideas",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "City transportation consultants claimed that dedicating a curbside lane exclusively to buses along busy avenues always reduces average weekday transit trip times, regardless of how densely cross-street traffic signals are spaced along the route.",
-      "prompt": "Which finding from the table most directly weakens the transportation consultants' claim?",
+      "passage": "Forester Ines Falk planted 1,000 oak seedlings on a hillside in 2015, half of them inside plastic tubes that keep deer away. Falk claims that the tubes helped the seedlings only during the first year. From then on, Falk argues, a seedling that was still alive was no more likely to survive with a tube than without one.",
+      "prompt": "Which choice best describes data from the table that support Falk's claim?",
       "assets": [
         {
-          "id": "RW1-03-T1",
+          "id": "RW1-28-T1",
           "kind": "table",
-          "title": "Weekday Bus Trip Times Before and After Dedicated Curb Lanes",
-          "altText": "Table showing signal density and average weekday bus trip times before and after curb lane conversion across four corridors.",
+          "title": "Share of oak seedlings still alive",
+          "altText": "With tubes: 80 percent alive after one year and 40 percent after five years. Without tubes: 50 percent alive after one year and 25 percent after five years.",
           "zoomable": false,
           "tableData": {
-            "caption": "Average Weekday End-to-End Bus Trip Time across Four Corridors",
+            "caption": "Share of oak seedlings still alive",
             "headers": [
-              "Corridor",
-              "Signals per km",
-              "Before Curb Lane (min)",
-              "After Curb Lane (min)"
+              "Seedlings",
+              "After one year",
+              "After five years"
             ],
             "rows": [
-              ["Pinehurst Avenue", "2.5", "28.4", "22.1"],
-              ["Mercer Street", "4.0", "31.0", "26.5"],
-              ["Fremont Pike", "5.5", "26.2", "24.8"],
-              ["Harbor Boulevard", "9.0", "24.1", "25.8"]
+              [
+                "With tubes",
+                "80%",
+                "40%"
+              ],
+              [
+                "Without tubes",
+                "50%",
+                "25%"
+              ]
             ]
           }
         }
@@ -97,23 +102,23 @@
       "choices": [
         {
           "id": "A",
-          "text": "Pinehurst Avenue had the lowest signal density at 2.5 signals per kilometer."
+          "text": "After five years, 40% of the seedlings with tubes were alive, while only 25% of the seedlings without tubes were."
         },
         {
           "id": "B",
-          "text": "Mercer Street experienced a larger trip-time drop than Fremont Pike."
+          "text": "The difference between the two groups was 30 percentage points after one year but only 15 percentage points after five years."
         },
         {
           "id": "C",
-          "text": "Harbor Boulevard started with the shortest average trip time before conversion."
+          "text": "Between the first year and the fifth, the share of seedlings alive fell by 40 percentage points with tubes but by only 25 without them."
         },
         {
           "id": "D",
-          "text": "Harbor Boulevard, which has 9.0 signals per kilometer, saw average trip times increase from 24.1 to 25.8 minutes after conversion."
+          "text": "In both groups, the share of seedlings that were alive after five years was half of the share that were alive after one year."
         }
       ],
       "correctAnswer": "D",
-      "explanation": "Choice D provides a direct counterexample to the absolute claim that dedicated curb lanes \"always\" cut trip times regardless of signal spacing: on high-signal Harbor Boulevard, average trip times actually rose. Choices A, B, and C cite true table details that do not contradict the consultants' claim."
+      "explanation": "Choice D is the best answer. Of the seedlings that were alive after one year, half were still alive after five years, both with tubes (40 out of 80) and without them (25 out of 50). So after the first year, the tubes made no difference to a living seedling's chance of surviving. Choice A is incorrect because it shows that more seedlings with tubes were alive in the end, but it does not show when the tubes helped. Choice B is incorrect because the difference shrinks as seedlings in both groups die. It does not compare the chances of the seedlings that were still alive. Choice C is incorrect because it makes the tubes look harmful after the first year, which is not what Falk claims. More seedlings with tubes died because more of them were still alive."
     },
     {
       "id": "RW1-04",
@@ -179,28 +184,28 @@
       "domain": "Expression of Ideas",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "While researching agricultural uses of biochar, a student took the following notes:\n\n- Biochar is charcoal produced by heating agricultural pruning waste in low-oxygen kilns.\n- Orchard trials show biochar-amended sandy soils hold 18% more moisture during summer dry spells.\n- Mobile kilns consume substantial diesel fuel to process wet orchard clippings cleanly.\n- Hauling bulky kilns and biochar bags up steep, unpaved hillside roads adds steep labor and fuel costs for isolated mountain growers.\n- Once mixed into soil, biochar locks stable carbon underground for more than a century.",
+      "passage": "While researching agricultural uses of biochar, a student took the following notes:\n\n- Biochar is charcoal produced by heating agricultural pruning waste in low-oxygen kilns.\n- Orchard trials show biochar-amended sandy soils hold 18% more moisture during summer dry spells.\n- Mobile kilns consume substantial diesel fuel to process wet orchard clippings cleanly.\n- Hauling bulky kilns and biochar bags up steep, unpaved hillside roads adds labor and fuel costs for isolated mountain growers.\n- Once mixed into soil, biochar locks stable carbon underground for more than a century.",
       "prompt": "The student wants to emphasize a practical barrier limiting adoption of biochar on remote hillside farms. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
       "choices": [
         {
           "id": "A",
-          "text": "Although biochar helps sandy soil retain water, the fuel needed to run mobile kilns and haul heavy bags up unpaved roads makes adoption costly for isolated hillside growers."
+          "text": "Using biochar can be costly for isolated mountain growers, who must haul kilns and bags of it up steep, unpaved roads."
         },
         {
           "id": "B",
-          "text": "Made by heating agricultural prunings in low-oxygen kilns, biochar locks stable carbon in orchard soil for over a hundred years."
+          "text": "Biochar, which is made by heating pruning waste in low-oxygen kilns, keeps carbon in the soil for more than a century."
         },
         {
           "id": "C",
-          "text": "Orchard growers can increase summer soil moisture retention by 18% by mixing kiln-produced charcoal into sandy ground."
+          "text": "Mixing biochar into sandy orchard soil, which can then hold 18% more moisture, helps growers during summer dry spells."
         },
         {
           "id": "D",
-          "text": "Agricultural waste left from orchard pruning can be transformed into persistent carbon compounds inside low-oxygen kilns."
+          "text": "Mobile kilns allow growers to turn wet orchard clippings into biochar cleanly, although the kilns use a lot of diesel fuel."
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Choice A directly addresses the prompt's focus on a practical adoption barrier for remote hillside farms—specifically kiln fuel demand and hauling expenses on unpaved roads. Choices B, C, and D summarize accurate facts from the notes (carbon storage, moisture gain, and production method) without highlighting the logistical obstacle."
+      "explanation": "Choice A is the best answer. It names a practical barrier, the cost of hauling kilns and bags up steep roads, and connects it with remote hillside farms. Choice B is incorrect because it describes how biochar is made and a benefit of using it, not a barrier. Choice C is incorrect because it describes another benefit of biochar. Choice D is incorrect because it mentions a cost of making biochar, but it says nothing about remote hillside farms."
     },
     {
       "id": "RW1-07",
@@ -208,12 +213,12 @@
       "domain": "Craft and Structure",
       "difficulty": "easy",
       "type": "mcq",
-      "passage": "For generations, wood-fired stoneware workshops swept chalky ash residue off kiln shelves and dumped it as useless waste. Recently, ceramicist Tomas Rivera demonstrated that the mineral-rich powder melts into translucent celadon greens at peak kiln heat, turning a once ______ byproduct into a coveted glazing ingredient.",
+      "passage": "For generations, workers at a small pottery in Oregon swept the ash out of their wood-fired kiln and threw it away. Then ceramicist Tomas Rivera mixed some of the ash into a glaze, as potters in East Asia have done for centuries, and the finished bowls came out a deep, glassy green. The once ______ ash is now the pottery's most prized ingredient.",
       "prompt": "Which choice completes the text with the most logical and precise word?",
       "choices": [
         {
           "id": "A",
-          "text": "spurned"
+          "text": "unwanted"
         },
         {
           "id": "B",
@@ -229,7 +234,7 @@
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Choice A (\"spurned,\" meaning rejected or discarded) matches the context of potters dumping the residue as \"useless waste\" before realizing its glazing value. Choices B, C, and D do not capture the contrast between earlier dismissal and current desirability."
+      "explanation": "Choice A is the best answer. The workers used to throw the ash away, so it was once \"unwanted,\" but now it is prized. Choice B is incorrect because the ash came from burning wood. It was not made up or manufactured. Choice C is incorrect because no one had to suppose that the ash existed. Choice D is incorrect because nothing in the text suggests that anyone copied the ash."
     },
     {
       "id": "RW1-08",
@@ -266,28 +271,28 @@
       "domain": "Craft and Structure",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "Text 1\nHistorian Hannah Lindqvist contends that iron nails and blades recovered from medieval Norse farmsteads in southern Greenland must have come overwhelmingly from European trade ships. Because timber was scarce across Greenland's treeless fjords, she reasons that local households lacked enough charcoal to smelt bog iron reliably.\n\nText 2\nExcavating two Greenlandic smithies, metallurgist Tariq Al-Mansoor documented slag heaps rich in titanium traces unique to local Greenlandic bog ore alongside subterranean charcoal pits built to carbonize dense dwarf-willow roots slowly without wasting fuel. He concludes that domestic smelting supplied a substantial share of everyday farm tools.",
-      "prompt": "Based on the texts, how would Tariq Al-Mansoor (Text 2) most likely respond to Hannah Lindqvist’s claim (Text 1)?",
+      "passage": "Text 1\nHistorian Hannah Lindqvist contends that iron nails and blades recovered from medieval Norse farmsteads in southern Greenland must have come overwhelmingly from European trade ships. Because timber was scarce across Greenland's treeless fjords, she reasons that local households lacked enough charcoal to smelt bog iron reliably.\n\nText 2\nMetallurgist Tariq Al-Mansoor has excavated two smithies in Greenland. The waste that smelting left there contains traces of titanium that are unique to local bog ore. Nearby are underground pits in which the smiths slowly turned willow roots into charcoal. Al-Mansoor concludes that domestic smelting supplied a substantial share of everyday farm tools.",
+      "prompt": "Based on the texts, how would Al-Mansoor (Text 2) most likely respond to Lindqvist's claim (Text 1)?",
       "choices": [
         {
           "id": "A",
-          "text": "By arguing that Greenlandic smiths imported bog iron ore from Europe rather than harvesting local deposits."
+          "text": "Smiths in Greenland probably worked with iron ore that had been brought from Europe rather than with local ore."
         },
         {
           "id": "B",
-          "text": "By agreeing that dwarf-willow charcoal could never sustain temperatures high enough to smelt iron."
+          "text": "Households in Greenland may have had enough charcoal, but they lacked the iron ore that smelting requires."
         },
         {
           "id": "C",
-          "text": "By pointing to local mineral signatures in slag and fuel-efficient willow-root charcoal pits as evidence of significant domestic iron smelting."
+          "text": "Households in Greenland were able to smelt local iron, since they had a source of charcoal other than timber."
         },
         {
           "id": "D",
-          "text": "By demonstrating that European traders discouraged Greenlandic settlements from maintaining backyard smithies."
+          "text": "Farms in Greenland needed so few iron tools that trade ships could easily supply almost all of them."
         }
       ],
       "correctAnswer": "C",
-      "explanation": "Choice C accurately states Al-Mansoor's empirical counterevidence in Text 2: local titanium traces in slag show domestic ore was smelted, and subterranean willow-root pits explain how smiths met fuel needs despite scarce timber. Choices A, B, and D distort or contradict Text 2."
+      "explanation": "Choice C is the best answer. Lindqvist reasons that households without timber could not have had enough charcoal to smelt iron. Al-Mansoor found pits in which charcoal was made from willow roots, along with waste from smelting local ore. Choice A is incorrect because the traces of titanium are unique to ore from Greenland. Choice B is incorrect because Text 2 shows that both charcoal and local ore were used. Choice D is incorrect because Al-Mansoor concludes that many everyday farm tools were made in Greenland."
     },
     {
       "id": "RW1-10",
@@ -295,28 +300,28 @@
       "domain": "Craft and Structure",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "Early wall-climbing robots fitted with rigid synthetic micro-suction pads lost grip almost immediately on dusty brickwork because loose grit held flat contact strips away from the stone. Studying how living geckos stay nimble on gritty bark, engineers fabricated angled silicone bristles backed by flexible hinges that roll clean during each step. In drop-wall endurance trials, the hinged arrays kept lifting force intact after hundreds of dusty cycles.",
+      "passage": "Early wall-climbing robots fitted with rigid suction pads lost their grip almost at once on dusty brick walls because loose grit kept the flat pads from touching the brick. After studying how geckos stay nimble on gritty bark, engineers made angled silicone bristles on flexible hinges that shake off dust with each step. In tests, robots with the hinged bristles kept their grip even after hundreds of steps on dusty walls.",
       "prompt": "Which choice best states the main purpose of the text?",
       "choices": [
         {
           "id": "A",
-          "text": "To identify a dust-fouling limitation of earlier synthetic adhesives and describe a hinged bristle design that overcomes it."
+          "text": "To explain how engineers solved a problem that early wall-climbing robots had on dusty surfaces"
         },
         {
           "id": "B",
-          "text": "To prove that wild geckos prefer climbing artificial masonry walls rather than natural forest bark."
+          "text": "To compare the ways in which geckos and robots keep dust from building up on their feet"
         },
         {
           "id": "C",
-          "text": "To argue that heavy industrial robots cannot operate outdoors without vacuum pumps."
+          "text": "To show that rigid suction pads work better on smooth walls than they do on walls made of brick"
         },
         {
           "id": "D",
-          "text": "To trace how silicone manufacturing replaced natural rubber across commercial construction tools."
+          "text": "To describe the tests that engineers use to find out how well wall-climbing robots grip dusty surfaces"
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Choice A captures the full narrative structure: it introduces why early rigid micro-suction pads failed on dusty brick and describes the bio-inspired hinged bristles that maintain grip. Choices B, C, and D introduce unsupported claims or miss the central engineering comparison."
+      "explanation": "Choice A is the best answer. The text describes a problem, that dust made early robots lose their grip, and then the hinged bristles that solved it. Choice B is incorrect because geckos are mentioned only as the source of the engineers' idea. Choice C is incorrect because the text says that the pads failed on dusty brick but never discusses smooth walls. Choice D is incorrect because the tests are mentioned only to show that the new design works."
     },
     {
       "id": "RW1-11",
@@ -324,7 +329,7 @@
       "domain": "Craft and Structure",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "On several eighteenth-century orchestral manuscripts, heavy black carbon smudges completely hid scratched-out violin passages underneath, leaving editors unable to tell what the composer originally drafted. By scanning the parchment with X-ray fluorescence to map trace copper in the earlier ink, conservation scientists made those buried melodic phrases clearly ______ once again.",
+      "passage": "On several eighteenth-century orchestral manuscripts, heavy black carbon smudges completely hid scratched-out violin passages underneath, leaving editors unable to tell what the composer originally drafted. By scanning the paper with X-ray fluorescence to map trace copper in the earlier ink, conservation scientists made those buried melodic phrases clearly ______ once again.",
       "prompt": "Which choice completes the text with the most logical and precise word?",
       "choices": [
         {
@@ -348,62 +353,62 @@
       "explanation": "Choice D (\"discernible,\" meaning visible or distinguishable) directly resolves the contrast with passages that were \"completely hid\" so editors could not read them. Choices A (\"superfluous\"), B (\"monotonous\"), and C (\"reversible\") do not fit the act of revealing hidden writing."
     },
     {
-      "id": "RW1-12",
+      "id": "RW1-29",
       "section": "rw",
       "domain": "Craft and Structure",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Text 1\nArchitectural historians have long maintained that the towering polished marble colonnades lining Roman civic basilicas were engineered primarily to project political speeches clearly across crowded judicial halls.\n\nText 2\nUsing three-dimensional acoustic ray-tracing inside reconstructed basilica models, sound engineer Priya Nair found that reflective marble vaults produced reverberation times exceeding four seconds, severely blurring rapid spoken consonants while sustaining slow chanted vowels and horn fanfares cleanly.",
-      "prompt": "Which choice best describes the relationship between Text 1 and Text 2?",
+      "passage": "Text 1\nThe ledger of the inn at Calder Pass has an entry for every guest. In most winters of the 1780s, there are about 400 entries. In the winter of 1791, there are more than 900. Historian Petra Lund concludes that far more travelers crossed the pass that winter than in any other.\n\nText 2\nThe innkeeper at Calder Pass, historian Tobias Renn points out, made one entry each night for every bed that was filled and never wrote down a name. A priest in the village below kept a diary. According to the diary, snow closed the pass eleven times in the winter of 1791, once for nine days.",
+      "prompt": "Based on the texts, how would Renn (Text 2) most likely respond to Lund's conclusion (Text 1)?",
       "choices": [
         {
           "id": "A",
-          "text": "Text 2 confirms that basilica colonnades boosted rapid speech clarity more effectively than modern auditoriums."
+          "text": "The ledger probably leaves out many of the travelers who crossed the pass that winter."
         },
         {
           "id": "B",
-          "text": "Text 2 presents acoustic modeling evidence that challenges Text 1's claim about the colonnades' suitability for spoken oratory."
+          "text": "The ledger may show that travelers were held up at the inn, not that there were more of them."
         },
         {
           "id": "C",
-          "text": "Text 2 demonstrates that Roman builders abandoned marble columns exclusively in favor of wooden ceilings."
+          "text": "The ledger shows that most travelers avoided the pass that winter because of the snow."
         },
         {
           "id": "D",
-          "text": "Text 2 shows that judicial trials in basilicas were silent ceremonies accompanied only by horn players."
+          "text": "The ledger was probably kept with more care that winter than in the winters before it."
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Choice B explains how Text 2 challenges Text 1: long four-second reverberation blurs consonants and hurts spoken comprehension, undercutting the claim that marble colonnades were ideal for projecting speeches. Choices A, C, and D contradict Text 2 or invent claims absent from both texts."
+      "explanation": "Choice B is the best answer. The innkeeper counted filled beds each night, so a traveler who was stuck at the inn for nine nights would appear nine times. Because snow closed the pass so often that winter, 900 entries may stand for no more travelers than usual. Choice A is incorrect because Renn gives a reason to think that the ledger counts some travelers more than once, not that it leaves travelers out. Choice C is incorrect because the inn was fuller than usual, so the ledger cannot show that travelers stayed away. Choice D is incorrect because Renn describes how the entries were made but does not suggest that this changed in 1791."
     },
     {
-      "id": "RW1-13",
+      "id": "RW1-30",
       "section": "rw",
       "domain": "Craft and Structure",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Oceanographer Kenji Takahashi tracked coastal bull kelp forests for a decade using overhead satellite photography. Satellite sensors, however, register only floating canopy fronds and fail to detect dense juvenile kelp blades anchored deep beneath turbid surface layers. To capture full three-dimensional biomass without sending divers into heavy surf, Takahashi mounted multibeam echosounders beneath an autonomous kayak, mapping gas-filled bladders from seabed to surface across entire reefs.",
-      "prompt": "Which choice best states the function of the second sentence (\"Satellite sensors, however, ... turbid surface layers\") in the text as a whole?",
+      "passage": "The beekeepers of Monte Serra say that their bees know them. Biologist Carla Nunes decided to test this. Bees that had lived beside the same keeper for months were calm when that keeper opened the hive, but they stung every stranger who tried it. Nunes then asked the strangers to put on the keeper's old jacket. The bees stayed calm. When the keeper came back in a new jacket, they attacked.",
+      "prompt": "Which choice best describes the function of the third sentence (\"Bees . . . tried it\") in the text as a whole?",
       "choices": [
         {
           "id": "A",
-          "text": "It argues that coastal turbidity is caused primarily by autonomous kayak propulsion."
+          "text": "It restates the beekeepers' belief in more exact terms so that Nunes can test it with strangers."
         },
         {
           "id": "B",
-          "text": "It summarizes the numerical findings Takahashi gathered during ten years of diving surveys."
+          "text": "It presents the result that leads Nunes to accept that the beekeepers' belief is correct."
         },
         {
           "id": "C",
-          "text": "It identifies a measurement blind spot in satellite photography that motivated the sonar approach described next."
+          "text": "It presents a result that seems to confirm the beekeepers' belief until later results suggest another cause."
         },
         {
           "id": "D",
-          "text": "It dismisses kelp canopies as ecologically less important than barren seabed rock."
+          "text": "It points out a mistake in the first test that Nunes corrects by asking strangers to wear a jacket."
         }
       ],
       "correctAnswer": "C",
-      "explanation": "Choice C explains the structural role of Sentence 2: it states why optical satellites missed underwater kelp layers, setting up the transition to echosounders in Sentence 3. Choices A, B, and D distort causal details or misrepresent the method."
+      "explanation": "Choice C is the best answer. That the bees sting only strangers makes it seem that they know their keeper. But then they accept strangers in the keeper's old jacket and attack the keeper in a new one, which suggests that they know the jacket, probably by its smell. Choice A is incorrect because the sentence reports what happened in a test, not what the beekeepers believe. Choice B is incorrect because Nunes goes on testing, and the later results count against the belief. Choice D is incorrect because nothing went wrong in the first test. The jacket is used to find out what the bees were responding to."
     },
     {
       "id": "RW1-14",
@@ -416,23 +421,23 @@
       "choices": [
         {
           "id": "A",
-          "text": "They prey on sea urchins and curb grazing pressure on living kelp stalks."
+          "text": "They keep urchins in their shelters, where the urchins do not eat living kelp."
         },
         {
           "id": "B",
-          "text": "They transplant young kelp holdfasts onto exposed boulders during low tide."
+          "text": "They eat the drifting scraps of seaweed that would otherwise damage the reefs."
         },
         {
           "id": "C",
-          "text": "They anchor floating seaweed scraps together to shield reefs from winter waves."
+          "text": "They carry drifting scraps of seaweed to the places where urchins take shelter."
         },
         {
           "id": "D",
-          "text": "They force purple urchins to migrate permanently into deep sandy trenches."
+          "text": "They clear dead stalks from the kelp so that new ones can grow in their place."
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Choice A directly matches the passage: by preying on sea urchins, sea otters keep urchins from swarming reefs and stripping living kelp stalks. Choices B, C, and D describe behaviors never mentioned in the text."
+      "explanation": "Choice A is the best answer. Where there are many otters, urchins stay in their shelters and eat drifting scraps instead of living kelp. Where the otters disappear, urchins come out and strip the kelp. Choice B is incorrect because it is the urchins, not the otters, that eat the scraps, and the text does not say that the scraps do any damage. Choice C is incorrect because the scraps drift to the urchins. The otters do not bring them. Choice D is incorrect because the text says nothing about otters removing dead kelp."
     },
     {
       "id": "RW1-15",
@@ -441,7 +446,7 @@
       "difficulty": "medium",
       "type": "mcq",
       "passage": "A dryland soil researcher hypothesized that winter cover crops increase spring root-zone soil moisture at 20 cm depth compared with bare fallow plots regardless of whether the field has coarse sandy soil or heavy clay loam.",
-      "prompt": "Which comparison from the table best supports the soil researcher's hypothesis?",
+      "prompt": "Which choice best describes data from the table that support the researcher's hypothesis?",
       "assets": [
         {
           "id": "RW1-15-T1",
@@ -458,10 +463,30 @@
               "Plot Replicates"
             ],
             "rows": [
-              ["Coarse sandy", "Bare fallow", "11.4", "12"],
-              ["Coarse sandy", "Winter cover crop", "16.8", "12"],
-              ["Clay loam", "Bare fallow", "22.1", "12"],
-              ["Clay loam", "Winter cover crop", "27.5", "12"]
+              [
+                "Coarse sandy",
+                "Bare fallow",
+                "11.4",
+                "12"
+              ],
+              [
+                "Coarse sandy",
+                "Winter cover crop",
+                "16.8",
+                "12"
+              ],
+              [
+                "Clay loam",
+                "Bare fallow",
+                "22.1",
+                "12"
+              ],
+              [
+                "Clay loam",
+                "Winter cover crop",
+                "27.5",
+                "12"
+              ]
             ]
           }
         }
@@ -469,23 +494,23 @@
       "choices": [
         {
           "id": "A",
-          "text": "Bare clay loam plots held 22.1% moisture, exceeding the 11.4% moisture measured in bare sandy plots."
+          "text": "Clay loam plots held more moisture than coarse sandy plots did, both with a winter cover crop and as bare fallow."
         },
         {
           "id": "B",
-          "text": "Winter cover crop plots recorded higher moisture than bare fallow plots in both coarse sandy soil (16.8% vs. 11.4%) and clay loam (27.5% vs. 22.1%)."
+          "text": "Plots with a winter cover crop held more moisture than bare fallow plots did, both in coarse sandy soil and in clay loam."
         },
         {
           "id": "C",
-          "text": "Every combination of soil texture and surface treatment contained 12 replicate plots."
+          "text": "In coarse sandy soil, plots with a winter cover crop held 16.8% moisture, while bare fallow plots held only 11.4% moisture."
         },
         {
           "id": "D",
-          "text": "Coarse sandy soil with a winter cover crop retained less moisture than bare fallow clay loam."
+          "text": "Clay loam plots with a winter cover crop held 27.5% moisture, which was the most of any of the four kinds of plots."
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Choice B directly compares treatment against control within each soil texture and confirms higher 20 cm moisture under winter cover crops across both sandy soil and clay loam. Choices A and D compare different soil types instead of isolating the cover-crop effect, and C merely notes sample size."
+      "explanation": "Choice B is the best answer. The researcher hypothesized that cover crops raise moisture in either kind of soil. In the table, plots with cover crops held more moisture than bare plots in sandy soil (16.8% and 11.4%) and in clay loam (27.5% and 22.1%). Choice A is incorrect because it compares the two soils, not plots with and without cover crops. Choice C is incorrect because it covers only sandy soil, while the hypothesis is about both soils. Choice D is incorrect because it gives a single figure, which can't show that the cover crop made a difference."
     },
     {
       "id": "RW1-16",
@@ -494,27 +519,27 @@
       "difficulty": "medium",
       "type": "mcq",
       "passage": "Economic historian Dr. David Kwak hypothesized that after maritime blockades disrupted North Sea shipping between 1652 and 1654, Delftware ceramic studios relied exclusively on overland German wagon caravans to replenish their cobalt blue pigment stocks.",
-      "prompt": "Which finding, if true, would most directly weaken Dr. David Kwak's hypothesis?",
+      "prompt": "Which finding, if true, would most directly weaken Kwak's hypothesis?",
       "choices": [
         {
           "id": "A",
-          "text": "Harbor customs ledgers from 1652–1654 document merchant ships regularly unloading barrels of cobalt oxide at Delft and Rotterdam quays."
+          "text": "Port records from 1652 to 1654 show that ships often unloaded barrels of cobalt pigment in Rotterdam and Delft."
         },
         {
           "id": "B",
-          "text": "Archival guild letters confirm that Delft potters prized bright cobalt blue over pale yellow tin glazes."
+          "text": "Letters from 1652 to 1654 show that Delft studios paid far more than usual for the cobalt pigment that they bought."
         },
         {
           "id": "C",
-          "text": "German tollhouse records show higher wagon fees on timber shipments moving west across the Rhine."
+          "text": "Tollhouse records from 1652 to 1654 show that far more German wagons than usual were traveling toward Delft."
         },
         {
           "id": "D",
-          "text": "Excavated kilns from 1660 contain broken ceramic plates fired with locally mined lead."
+          "text": "Port records from 1655 show that merchant ships brought large amounts of cobalt pigment to Delft during that year."
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Choice A directly undermines the \"exclusively overland\" hypothesis by showing documented sea imports of cobalt oxide arriving at ports during the exact 1652–1654 blockade period. Choices B, C, and D concern color preferences, unrelated timber tariffs, or later lead glazes."
+      "explanation": "Choice A is the best answer. Kwak hypothesized that the studios relied only on wagons after shipping was disrupted. If ships were still bringing cobalt pigment during those years, wagons were not the only source. Choice B is incorrect because higher prices are what one might expect if the usual supply had been cut off. Choice C is incorrect because more wagons on the road to Delft would support the hypothesis. Choice D is incorrect because it concerns a time after the disruption had ended."
     },
     {
       "id": "RW1-17",
@@ -522,57 +547,67 @@
       "domain": "Information and Ideas",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "Why two-thousand-year-old Roman harbor breakwaters survive constant saltwater pounding puzzled engineers until scanning electron microscopy revealed millimeter-scale pockets of unslaked quicklime scattered throughout the volcanic-ash mortar.\n\nWhenever hairline cracks form and let seawater seep inside, moisture reacts with those hot-mixed lime pockets to release calcium ions that rapidly precipitate as calcite crystals, sealing the fissure before salt reaches interior masonry.",
-      "prompt": "Based on the text, what can most reasonably be inferred about Roman marine mortar mixed without unreacted lime pockets?",
+      "passage": "Many concrete walls that the Romans built two thousand years ago are still standing. Engineers could not explain why until they examined the concrete under an electron microscope and found small pockets of quicklime scattered through it.\n\nWhen a hairline crack lets water in, the water reacts with the quicklime. The calcium that this releases quickly forms calcite crystals, which seal the crack before it can spread.",
+      "prompt": "Based on the text, what can most reasonably be inferred about concrete that was made without pockets of quicklime?",
       "choices": [
         {
           "id": "A",
-          "text": "It would require no volcanic ash to resist winter storm waves along Mediterranean coasts."
+          "text": "It would be less likely to develop hairline cracks in the first place."
         },
         {
           "id": "B",
-          "text": "It would harden instantaneously before builders could pour foundations underwater."
+          "text": "It would take longer to harden than concrete that contained them."
         },
         {
           "id": "C",
-          "text": "It would repel ocean water completely without ever developing microscopic surface cracks."
+          "text": "It would react with water more quickly than concrete that contained them."
         },
         {
           "id": "D",
-          "text": "It would have reduced capacity to self-seal early seawater fissures through calcite precipitation."
+          "text": "It would be less able to seal the hairline cracks that formed in it."
         }
       ],
       "correctAnswer": "D",
-      "explanation": "Choice D follows logically from the mechanism described in paragraph 2: since unreacted quicklime pockets react with seeping water to grow fissure-sealing calcite crystals, mortar lacking those lime pockets would be less able to self-seal early cracks. Choices A, B, and C contradict or go beyond the text."
+      "explanation": "Choice D is the best answer. The crystals that seal the cracks form when water reacts with the quicklime. Without quicklime, this would not happen, so the cracks would be more likely to stay open. Choice A is incorrect because the quicklime helps to seal cracks after they form. Nothing suggests that it causes them. Choice B is incorrect because the text does not say how long any concrete takes to harden. Choice C is incorrect because it is the quicklime that reacts with the water."
     },
     {
-      "id": "RW1-18",
+      "id": "RW1-31",
       "section": "rw",
       "domain": "Information and Ideas",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "After extending museum hours until 9:00 PM on Saturdays, a regional museum director argued that evening accessibility boosted total Saturday attendance uniformly across all four exhibition wings, because every wing benefits equally when guests stay later.",
-      "prompt": "Which comparison from the table reveals a flaw in the museum director's reasoning?",
+      "passage": "In May, the city of Arden opened a new library branch in the Riverside neighborhood. The mayor calls it a success because so many people use it. Council member Ada Krol is less impressed. Krol argues that most of the visits to the Riverside branch are ones that people would otherwise have made to another branch.",
+      "prompt": "Which choice best describes data from the table that support Krol's argument?",
       "assets": [
         {
-          "id": "RW1-18-T1",
+          "id": "RW1-31-T1",
           "kind": "table",
-          "title": "Average Saturday Visitors by Museum Wing and Time Window",
-          "altText": "Table showing daytime (10 AM–5 PM) and evening (5 PM–9 PM) average Saturday visitors across four museum wings, with Ancient Coins closing at 5 PM.",
+          "title": "Visits per month to library branches in Arden",
+          "altText": "Main Street: 9,000 visits a month before the Riverside branch opened and 6,000 after. Hill Road: 4,000 before and 4,000 after. Riverside: not open before and 5,000 after.",
           "zoomable": false,
           "tableData": {
-            "caption": "Average Saturday Gallery Entries Across Four Exhibition Wings",
+            "caption": "Visits per month to library branches in Arden",
             "headers": [
-              "Exhibition Wing",
-              "Daytime Entries (10 AM–5 PM)",
-              "Evening Entries (5 PM–9 PM)",
-              "Evening Schedule Note"
+              "Branch",
+              "Before Riverside opened",
+              "After Riverside opened"
             ],
             "rows": [
-              ["Astronomy Dome", "310", "245", "Open until 9 PM"],
-              ["Modern Sculpture", "420", "130", "Open until 9 PM"],
-              ["Natural History", "560", "95", "Open until 9 PM"],
-              ["Ancient Coins", "190", "0", "Closes at 5 PM for vault security"]
+              [
+                "Main Street",
+                "9,000",
+                "6,000"
+              ],
+              [
+                "Hill Road",
+                "4,000",
+                "4,000"
+              ],
+              [
+                "Riverside",
+                "—",
+                "5,000"
+              ]
             ]
           }
         }
@@ -580,23 +615,23 @@
       "choices": [
         {
           "id": "A",
-          "text": "Natural History received more daytime entries than Astronomy Dome between 10 AM and 5 PM."
+          "text": "Visits to the three branches together rose from 13,000 a month before the Riverside branch opened to 15,000 a month after it opened."
         },
         {
           "id": "B",
-          "text": "Gains varied sharply among open wings—from 245 evening visitors in Astronomy Dome to 95 in Natural History—and Ancient Coins closed at 5 PM with zero evening entries."
+          "text": "After the Riverside branch opened, visits to the Main Street branch fell by 3,000 a month, more than half of the 5,000 that Riverside received."
         },
         {
           "id": "C",
-          "text": "Modern Sculpture recorded exactly 420 visitors during Saturday daytime hours."
+          "text": "After it opened, the Riverside branch received 5,000 visits a month, more than the Hill Road branch but fewer than the Main Street branch."
         },
         {
           "id": "D",
-          "text": "Astronomy Dome remained open until 9 PM on extended Saturday schedules."
+          "text": "Visits to the Main Street branch fell from 9,000 to 6,000 a month after the Riverside branch opened, while visits to the Hill Road branch did not change."
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Choice B exposes two clear flaws in the director's \"uniformly across all four wings\" claim: evening visitor gains differed widely across the three open wings, and the fourth wing (Ancient Coins) closed at 5 PM and gained zero evening visitors. Choices A, C, and D cite true rows without refuting uniform evening gains."
+      "explanation": "Choice B is the best answer. Krol argues that most of the visits to Riverside were moved from another branch. The Main Street branch lost 3,000 visits a month when Riverside opened. That is 3,000 of Riverside's 5,000 visits, or more than half. Choice A is incorrect because the rise in the total shows that some of Riverside's visits were new, which does not help Krol. Choice C is incorrect because comparing the sizes of the branches does not show where Riverside's visits came from. Choice D is incorrect because it shows that some visits moved from Main Street, but without the number of visits to Riverside, it cannot show that most of Riverside's visits did."
     },
     {
       "id": "RW1-19",
@@ -633,7 +668,7 @@
       "domain": "Standard English Conventions",
       "difficulty": "easy",
       "type": "mcq",
-      "passage": "While sorting archival glass-plate negatives from a 1924 Himalayan survey, archivists spotted fragile emulsion cracks near the corners and ______ each frame inside humidity-controlled vaults before scanning.",
+      "passage": "While sorting archival glass-plate negatives from a 1924 Himalayan survey, archivists spotted small cracks near the corners and ______ each frame inside humidity-controlled vaults before scanning.",
       "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
       "choices": [
         {
@@ -662,7 +697,7 @@
       "domain": "Standard English Conventions",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "Botanical gardens preserve thousands of endangered alpine seeds in subzero cryogenic ______ wild mountain populations still depend on intact alpine bees to pollinate flowers naturally outdoors.",
+      "passage": "Botanical gardens keep the seeds of many endangered alpine plants frozen in underground ______ the plants that still grow wild in the mountains depend on bees to pollinate their flowers.",
       "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
       "choices": [
         {
@@ -691,57 +726,57 @@
       "domain": "Standard English Conventions",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "Winding steeply through mist-shrouded tea terraces for nearly twelve kilometers, ______ offer clear views across three river valleys below, a reward for anyone willing to make the long climb.",
+      "passage": "Winding steeply through hillside tea terraces for nearly twelve kilometers, ______ The climb is long, but many visitors say that it is worth the effort.",
       "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
       "choices": [
         {
           "id": "A",
-          "text": "the narrow cobblestone switchbacks"
+          "text": "the old cobblestone path offers clear views of three river valleys."
         },
         {
           "id": "B",
-          "text": "tired mountain hikers"
+          "text": "clear views of three river valleys are offered by the old cobblestone path."
         },
         {
           "id": "C",
-          "text": "panoramic morning photographs"
+          "text": "visitors to the old cobblestone path have clear views of three river valleys."
         },
         {
           "id": "D",
-          "text": "villagers carrying woven baskets"
+          "text": "there are clear views of three river valleys from the old cobblestone path."
         }
       ],
       "correctAnswer": "A",
-      "explanation": "The introductory participial modifier \"Winding steeply through mist-shrouded tea terraces for nearly twelve kilometers\" must modify a geographical path that actually winds for twelve kilometers—\"the narrow cobblestone switchbacks\" (Choice A). Placing hikers, photographs, or villagers immediately after the comma creates a misplaced modifier."
+      "explanation": "Choice A is the best answer. The words before the comma describe something that winds through the terraces for twelve kilometers, so the subject right after the comma must be the path. Choice B is incorrect because it says that the views wind through the terraces. Choice C is incorrect because it says that the visitors wind through the terraces for twelve kilometers, as a path does. Choice D is incorrect because the main clause begins with \"there are\" and \"views,\" so the words before the comma have nothing to describe."
     },
     {
-      "id": "RW1-23",
+      "id": "RW1-32",
       "section": "rw",
       "domain": "Standard English Conventions",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Plant fossils rarely preserve fine detail, so paleobotanists were surprised by one recent find. Dr. Samuel Chen’s excavation documented three diagnostic traits in the fossilized Jurassic fern ______ deeply scalloped margins, clustered spore sacs, and fine branching veins.",
+      "passage": "Only one of the four instruments that Ottoline Brandt built before 1820, a small viola with a lion's head carved where the scroll should ______ still be played. The other three, which spent decades in a damp cellar, are too badly warped to hold their strings.",
       "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
       "choices": [
         {
           "id": "A",
-          "text": "fronds"
+          "text": "be can"
         },
         {
           "id": "B",
-          "text": "fronds;"
+          "text": "be; can"
         },
         {
           "id": "C",
-          "text": "fronds—and"
+          "text": "be—can"
         },
         {
           "id": "D",
-          "text": "fronds:"
+          "text": "be, can"
         }
       ],
       "correctAnswer": "D",
-      "explanation": "A colon following a complete independent clause introduces the specific three-item noun list explaining those \"three diagnostic traits.\" Choice A provides no separator, Choice B misuses a semicolon before a noun phrase lacking a verb, and Choice C introduces a faulty conjunction."
+      "explanation": "Choice D is the best answer. The words from \"a small viola\" to \"should be\" are a supplementary description of the instrument. It is opened by the comma after \"1820,\" so it must be closed by a comma, which lets the subject, \"only one,\" connect with its verb, \"can still be played.\" Choice A is incorrect because the description is opened with a comma, so another comma is needed to close it. Choice B is incorrect because a semicolon can't come between a subject and its verb. Choice C is incorrect because a description that is opened with a comma can't be closed with a dash."
     },
     {
       "id": "RW1-24",
@@ -749,7 +784,7 @@
       "domain": "Expression of Ideas",
       "difficulty": "easy",
       "type": "mcq",
-      "passage": "Solar panels atop high-altitude weather stations often lose charging capacity whenever heavy frost clings to flat glass frames. Engineers tilted newer panels at 60 degrees and coated the glass with smooth fluoropolymer films that shed snow automatically. ______, those upgraded stations maintained steady winter telemetry without helicopter servicing.",
+      "passage": "Solar panels atop high-altitude weather stations often lose charging capacity whenever snow clings to their flat glass. Engineers tilted newer panels at 60 degrees and coated the glass with smooth fluoropolymer films that shed snow automatically. ______ those upgraded stations maintained steady winter telemetry without helicopter servicing.",
       "prompt": "Which choice completes the text with the most logical transition?",
       "choices": [
         {
@@ -778,7 +813,7 @@
       "domain": "Expression of Ideas",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "Conventional silver-gelatin photographs can gradually discolor if trace processing chemicals remain trapped inside the paper coating. ______, platinum-palladium prints embed chemically stable metallic particles directly within pure cotton fibers, preserving rich tonal gradations for centuries.",
+      "passage": "Conventional silver-gelatin photographs can gradually discolor if trace processing chemicals remain trapped inside the paper coating. ______ platinum-palladium prints embed chemically stable metallic particles directly within pure cotton fibers, preserving rich tonal gradations for centuries.",
       "prompt": "Which choice completes the text with the most logical transition?",
       "choices": [
         {
@@ -812,23 +847,23 @@
       "choices": [
         {
           "id": "A",
-          "text": "Engineered oyster-shell reefs absorb storm waves incrementally across porous ridges and accumulate new living oysters after storms."
+          "text": "Oyster-shell reefs absorb the force of waves little by little, and living oysters rebuild them after severe storms."
         },
         {
           "id": "B",
-          "text": "Concrete seawalls form rigid shoreline barriers capable of halting incoming coastal storm waves."
+          "text": "Concrete seawalls block storm waves rigidly, while oyster-shell reefs absorb the force of the waves across porous ridges."
         },
         {
           "id": "C",
-          "text": "Whereas concrete seawalls reflect wave energy and erode nearby marsh mudflats, porous oyster-shell reefs soften waves while providing sheltered nursery habitat for crabs and minnows."
+          "text": "Oyster-shell reefs create nursery habitat for crabs and minnows, while concrete seawalls scour the mudflats next to them."
         },
         {
           "id": "D",
-          "text": "Both concrete seawalls and oyster reefs are built along tidal marshes to stabilize shorelines during seasonal storm surges."
+          "text": "Both concrete seawalls and oyster-shell reefs protect shorelines along tidal marshes from the full force of storm waves."
         }
       ],
       "correctAnswer": "C",
-      "explanation": "Choice C directly contrasts the ecological impact of both shoreline options—mudflat scouring by concrete seawalls versus wave attenuation and nursery habitat under oyster reefs. Choices A and B mention only one method each, while D emphasizes similarity rather than contrast."
+      "explanation": "Choice C is the best answer. It contrasts what each option does to habitats: the reefs create habitat for young animals, while the seawalls wear away the mudflats beside them. Choice A is incorrect because it describes only the reefs. Choice B is incorrect because it contrasts how the two options deal with waves, not how they affect habitats. Choice D is incorrect because it describes a similarity between the two options."
     },
     {
       "id": "RW1-27",
@@ -836,7 +871,7 @@
       "domain": "Expression of Ideas",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "Orbital thermal-infrared satellites allow urban planners to map surface heat islands across an entire metropolitan area in a single cloudless pass. ______, spaceborne sensors record only unshaded rooftops and asphalt from directly overhead and must still be paired with street-level sensors to measure cooling under tree canopies.",
+      "passage": "Orbital thermal-infrared satellites allow urban planners to map surface heat islands across an entire metropolitan area in a single cloudless pass. ______ spaceborne sensors record only unshaded rooftops and asphalt from directly overhead and must still be paired with street-level sensors to measure cooling under tree canopies.",
       "prompt": "Which choice completes the text with the most logical transition?",
       "choices": [
         {

@@ -56,7 +56,7 @@
       "domain": "Advanced Math",
       "difficulty": "medium",
       "type": "mcq",
-      "prompt": "What are the solutions to the equation $$3(x - 4)^2 - 27 = 0?$$",
+      "prompt": "What are the solutions to the equation $3(x - 4)^2 - 27 = 0$?",
       "choices": [
         {
           "id": "A",
@@ -101,9 +101,24 @@
               "Total"
             ],
             "rows": [
-              ["Morning", "35", "25", "60"],
-              ["Afternoon", "64", "36", "100"],
-              ["Total", "99", "61", "160"]
+              [
+                "Morning",
+                "35",
+                "25",
+                "60"
+              ],
+              [
+                "Afternoon",
+                "64",
+                "36",
+                "100"
+              ],
+              [
+                "Total",
+                "99",
+                "61",
+                "160"
+              ]
             ]
           }
         }
@@ -143,7 +158,7 @@
           "title": "Right Triangle ABC",
           "altText": "Right triangle ABC with right angle at C (bottom-left), vertical side AC labeled 30, horizontal side BC labeled 16, and hypotenuse AB.",
           "zoomable": true,
-          "svgMarkup": "<svg viewBox=\"0 0 360 250\" width=\"360\" height=\"250\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"360\" height=\"250\" fill=\"#FAFAFA\"/><polygon points=\"70,35 70,195 280,195\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><polyline points=\"70,175 90,175 90,195\" fill=\"none\" stroke=\"#324DC7\" stroke-width=\"2\"/><text x=\"54\" y=\"32\" font-family=\"Roboto, sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#1B2264\">A</text><text x=\"288\" y=\"202\" font-family=\"Roboto, sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#1B2264\">B</text><text x=\"50\" y=\"205\" font-family=\"Roboto, sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#1B2264\">C</text><text x=\"32\" y=\"120\" font-family=\"Roboto, sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#202124\">30</text><text x=\"166\" y=\"222\" font-family=\"Roboto, sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#202124\">16</text><text x=\"348\" y=\"243\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12.5\" font-style=\"italic\" fill=\"#6F747C\">Note: Figure not drawn to scale.</text></svg>"
+          "svgMarkup": "<svg viewBox=\"0 0 360 250\" width=\"360\" height=\"250\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"360\" height=\"250\" fill=\"#FAFAFA\"/><polygon points=\"130,35 130,205 221,205\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><polyline points=\"130,187 148,187 148,205\" fill=\"none\" stroke=\"#324DC7\" stroke-width=\"2\"/><text x=\"113\" y=\"34\" font-family=\"Roboto, sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#1B2264\">A</text><text x=\"229\" y=\"212\" font-family=\"Roboto, sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#1B2264\">B</text><text x=\"110\" y=\"215\" font-family=\"Roboto, sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#1B2264\">C</text><text x=\"98\" y=\"125\" font-family=\"Roboto, sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#202124\">30</text><text x=\"167\" y=\"227\" font-family=\"Roboto, sans-serif\" font-size=\"15\" font-weight=\"700\" fill=\"#202124\">16</text></svg>"
         }
       ],
       "choices": [
@@ -168,20 +183,20 @@
       "explanation": "By the Pythagorean theorem, $AB = \\sqrt{30^2 + 16^2} = \\sqrt{900 + 256} = \\sqrt{1156} = 34$. Relative to angle $A$, the opposite side is $BC = 16$, so $\\sin A = \\frac{16}{34} = \\frac{8}{17}$. Because $A$ and $B$ are complementary acute angles, $\\cos B = \\sin A = \\frac{8}{17}$. Therefore, $\\sin A + \\cos B = \\frac{8}{17} + \\frac{8}{17} = \\frac{16}{17}$."
     },
     {
-      "id": "M1-06",
+      "id": "M1-23",
       "section": "math",
       "domain": "Advanced Math",
       "difficulty": "hard",
       "type": "grid-in",
-      "prompt": "If $\\frac{5}{y - 1} + \\frac{3}{y - 1} = \\frac{16}{5}$, where $y \\neq 1$, what is the value of $y$?",
+      "prompt": "In the equation $\\frac{x^2 - 10x + k}{x - 4} = 0$, $k$ is a constant. If the equation has exactly one real solution, what is the least possible value of $k$?",
       "acceptedAnswers": {
-        "exactRational": "7/2",
+        "exactRational": "24",
         "acceptedDecimals": [
-          "3.5"
+          "24"
         ],
-        "displayAnswer": "7/2 (or 3.5)"
+        "displayAnswer": "24"
       },
-      "explanation": "Combine the fractions on the left side: $\\frac{8}{y - 1} = \\frac{16}{5}$. Cross-multiplying gives $16(y - 1) = 40$, so $y - 1 = \\frac{40}{16} = \\frac{5}{2}$. Adding $1$ gives $y = \\frac{5}{2} + \\frac{2}{2} = \\frac{7}{2}$ (or $3.5$)."
+      "explanation": "The fraction equals $0$ when $x^2 - 10x + k = 0$ and $x \\neq 4$. There are two ways to have exactly one real solution. First, the quadratic can have only one solution: its discriminant is $100 - 4k = 0$, so $k = 25$ and $x = 5$. Second, the quadratic can have two solutions, one of which is $x = 4$ and is not allowed. Substituting $x = 4$ gives $16 - 40 + k = 0$, so $k = 24$. Then $x^2 - 10x + 24 = (x - 4)(x - 6)$, and the only solution to the equation is $x = 6$. The least possible value of $k$ is $24$."
     },
     {
       "id": "M1-07",
@@ -312,32 +327,32 @@
       "explanation": "Rewrite line $p$ as $6y = -3x + 24$, or $y = -\\frac{1}{2}x + 4$, so its slope is $-\\frac{1}{2}$. A perpendicular line has negative reciprocal slope $2$. Substituting $(1, -5)$ into $y = 2x + b$ gives $-5 = 2(1) + b$, so $b = -7$ and the $y$-intercept is $(0, -7)$."
     },
     {
-      "id": "M1-12",
+      "id": "M1-24",
       "section": "math",
       "domain": "Algebra",
       "difficulty": "hard",
       "type": "mcq",
-      "prompt": "In the system of equations $kx - 12y = 20$ and $15x - 18y = 30$, $k$ is a constant. If the system has infinitely many solutions, what is the value of $k$?",
+      "prompt": "$$3x + 4y = 2k$$ $$x - 2y = k$$ In the given system of equations, $k$ is a nonzero constant. If $(x, y)$ is the solution to the system, what is the value of $\\frac{x}{y}$?",
       "choices": [
         {
           "id": "A",
-          "text": "$8$"
+          "text": "$-10$"
         },
         {
           "id": "B",
-          "text": "$10$"
+          "text": "$-8$"
         },
         {
           "id": "C",
-          "text": "$12$"
+          "text": "$-\\frac{1}{8}$"
         },
         {
           "id": "D",
-          "text": "$18$"
+          "text": "$8$"
         }
       ],
       "correctAnswer": "B",
-      "explanation": "A linear system has infinitely many solutions when both equations represent the same line. Multiply the second equation by $\\frac{2}{3}$ so its $y$-term and constant match the first: $10x - 12y = 20$. Comparing $kx - 12y = 20$ gives $k = 10$."
+      "explanation": "Multiply the second equation by $2$ to get $2x - 4y = 2k$. Adding this to the first equation gives $5x = 4k$, so $x = \\frac{4k}{5}$. Substituting into $x - 2y = k$ gives $2y = \\frac{4k}{5} - k = -\\frac{k}{5}$, so $y = -\\frac{k}{10}$. Therefore, $\\frac{x}{y} = \\frac{4k}{5} \\div \\left(-\\frac{k}{10}\\right) = -8$. Choice C is the value of $\\frac{y}{x}$, and choice D leaves out the negative sign."
     },
     {
       "id": "M1-13",
@@ -381,7 +396,7 @@
           "title": "Parabola y = f(x) in the xy-Plane",
           "altText": "Coordinate plane showing a parabola opening upward through x-intercepts (0, 0) and (4, 0) with vertex marked at (2, -4).",
           "zoomable": true,
-          "svgMarkup": "<svg viewBox=\"0 0 360 250\" width=\"360\" height=\"250\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"360\" height=\"250\" fill=\"#FAFAFA\"/><g stroke=\"#C8CCD2\" stroke-width=\"1\"><line x1=\"40\" y1=\"50\" x2=\"320\" y2=\"50\"/><line x1=\"40\" y1=\"130\" x2=\"320\" y2=\"130\"/><line x1=\"40\" y1=\"170\" x2=\"320\" y2=\"170\"/><line x1=\"40\" y1=\"210\" x2=\"320\" y2=\"210\"/><line x1=\"140\" y1=\"30\" x2=\"140\" y2=\"230\"/><line x1=\"180\" y1=\"30\" x2=\"180\" y2=\"230\"/><line x1=\"220\" y1=\"30\" x2=\"220\" y2=\"230\"/><line x1=\"260\" y1=\"30\" x2=\"260\" y2=\"230\"/></g><line x1=\"40\" y1=\"90\" x2=\"320\" y2=\"90\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"100\" y1=\"25\" x2=\"100\" y2=\"235\" stroke=\"#1B2264\" stroke-width=\"2\"/><path d=\"M 76,32 Q 180,308 284,32\" fill=\"none\" stroke=\"#324DC7\" stroke-width=\"2.75\"/><circle cx=\"100\" cy=\"90\" r=\"4.5\" fill=\"#1B2264\"/><circle cx=\"180\" cy=\"170\" r=\"4.5\" fill=\"#1B2264\"/><circle cx=\"260\" cy=\"90\" r=\"4.5\" fill=\"#1B2264\"/><text x=\"325\" y=\"94\" font-family=\"Roboto, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#1B2264\">x</text><text x=\"96\" y=\"20\" font-family=\"Roboto, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#1B2264\">y</text><text x=\"186\" y=\"186\" font-family=\"Roboto, sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#202124\">(2, -4)</text><text x=\"266\" y=\"108\" font-family=\"Roboto, sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#202124\">(4, 0)</text></svg>"
+          "svgMarkup": "<svg viewBox=\"0 0 360 250\" width=\"360\" height=\"250\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"360\" height=\"250\" fill=\"#FAFAFA\"/><g stroke=\"#C8CCD2\" stroke-width=\"1\"><line x1=\"46\" y1=\"27\" x2=\"46\" y2=\"235\"/><line x1=\"72\" y1=\"27\" x2=\"72\" y2=\"235\"/><line x1=\"98\" y1=\"27\" x2=\"98\" y2=\"235\"/><line x1=\"150\" y1=\"27\" x2=\"150\" y2=\"235\"/><line x1=\"176\" y1=\"27\" x2=\"176\" y2=\"235\"/><line x1=\"202\" y1=\"27\" x2=\"202\" y2=\"235\"/><line x1=\"228\" y1=\"27\" x2=\"228\" y2=\"235\"/><line x1=\"254\" y1=\"27\" x2=\"254\" y2=\"235\"/><line x1=\"280\" y1=\"27\" x2=\"280\" y2=\"235\"/><line x1=\"306\" y1=\"27\" x2=\"306\" y2=\"235\"/><line x1=\"46\" y1=\"235\" x2=\"306\" y2=\"235\"/><line x1=\"46\" y1=\"209\" x2=\"306\" y2=\"209\"/><line x1=\"46\" y1=\"183\" x2=\"306\" y2=\"183\"/><line x1=\"46\" y1=\"157\" x2=\"306\" y2=\"157\"/><line x1=\"46\" y1=\"131\" x2=\"306\" y2=\"131\"/><line x1=\"46\" y1=\"79\" x2=\"306\" y2=\"79\"/><line x1=\"46\" y1=\"53\" x2=\"306\" y2=\"53\"/><line x1=\"46\" y1=\"27\" x2=\"306\" y2=\"27\"/></g><line x1=\"46\" y1=\"105\" x2=\"306\" y2=\"105\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"124\" y1=\"27\" x2=\"124\" y2=\"235\" stroke=\"#1B2264\" stroke-width=\"2\"/><path d=\"M 111.0,46.5 Q 176,371.5 241.0,46.5\" fill=\"none\" stroke=\"#324DC7\" stroke-width=\"2.75\"/><circle cx=\"124\" cy=\"105\" r=\"4.5\" fill=\"#1B2264\"/><circle cx=\"176\" cy=\"209\" r=\"4.5\" fill=\"#1B2264\"/><circle cx=\"228\" cy=\"105\" r=\"4.5\" fill=\"#1B2264\"/><text x=\"313\" y=\"109\" font-family=\"Roboto, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#1B2264\">x</text><text x=\"120\" y=\"20\" font-family=\"Roboto, sans-serif\" font-size=\"13\" font-weight=\"700\" fill=\"#1B2264\">y</text><text x=\"184\" y=\"227\" font-family=\"Roboto, sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#202124\">(2, -4)</text><text x=\"236\" y=\"123\" font-family=\"Roboto, sans-serif\" font-size=\"13\" font-weight=\"600\" fill=\"#202124\">(4, 0)</text></svg>"
         }
       ],
       "choices": [
@@ -427,7 +442,7 @@
         },
         {
           "id": "D",
-          "text": "Every $1$ year, the modeled population increases by $6\\%$."
+          "text": "Each year, the modeled population increases by $6\\%$."
         }
       ],
       "correctAnswer": "C",
@@ -530,11 +545,26 @@
               "Number of Students"
             ],
             "rows": [
-              ["6", "2"],
-              ["7", "4"],
-              ["8", "8"],
-              ["9", "7"],
-              ["10", "4"]
+              [
+                "6",
+                "2"
+              ],
+              [
+                "7",
+                "4"
+              ],
+              [
+                "8",
+                "8"
+              ],
+              [
+                "9",
+                "7"
+              ],
+              [
+                "10",
+                "4"
+              ]
             ]
           }
         }
