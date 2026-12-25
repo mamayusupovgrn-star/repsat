@@ -36,6 +36,16 @@ describe("tests built from the topic pool", () => {
     expect(buildTestCount("math", "short")).toBe(19);
   });
 
+  it("spreads every test across all skills, even when some skills have more questions than others", () => {
+    for (const level of ["easy", "medium", "hard"] as const) {
+      expect(buildTestCount("math", "short", level)).toBe(19);
+      for (let n = 1; n <= 19; n++) {
+        const { questions } = getQuestionBank("math", 1, `${level}-short-${n}`);
+        expect(new Set(questions.map((q) => topicOf(q.id))).size).toBe(10);
+      }
+    }
+  });
+
   it("falls back to the numbered set for an unknown or out-of-range id", () => {
     expect(getQuestionBank("rw", 2, "hard-module-99")).toBe(getQuestionBank("rw", 2));
     expect(getQuestionBank("rw", 1, "nonsense")).toBe(getQuestionBank("rw", 1));

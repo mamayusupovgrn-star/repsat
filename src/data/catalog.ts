@@ -4,15 +4,15 @@ import type { SectionType } from "./schemas/question-schema";
  * What the homepage says about the question bank, kept apart from the questions themselves
  * so the homepage downloads none of them. tests/catalog.test.ts fails if this drifts from the banks.
  */
-export const POOL_QUESTION_COUNT = 1140;
+export const POOL_QUESTION_COUNT = 1200;
 
 /** Topic questions plus the fixed R&W, Math and intro sets */
-export const TOTAL_QUESTION_COUNT = 1291;
+export const TOTAL_QUESTION_COUNT = 1351;
 
 export const CATALOG_TOPICS: { slug: string; skill: string; section: SectionType; count: number }[] = [
   { slug: "area-and-volume", skill: "Area and volume", section: "math", count: 30 },
   { slug: "circles", skill: "Circles", section: "math", count: 30 },
-  { slug: "equivalent-expressions", skill: "Equivalent expressions", section: "math", count: 30 },
+  { slug: "equivalent-expressions", skill: "Equivalent expressions", section: "math", count: 50 },
   { slug: "evaluating-statistical-claims-observational-studies-and-experiments", skill: "Evaluating statistical claims: observational studies and experiments", section: "math", count: 30 },
   { slug: "inference-from-sample-statistics-and-margin-of-error", skill: "Inference from sample statistics and margin of error", section: "math", count: 30 },
   { slug: "linear-equations-in-one-variable", skill: "Linear equations in one variable", section: "math", count: 30 },
@@ -20,8 +20,8 @@ export const CATALOG_TOPICS: { slug: string; skill: string; section: SectionType
   { slug: "linear-functions", skill: "Linear functions", section: "math", count: 30 },
   { slug: "linear-inequalities-in-one-or-two-variables", skill: "Linear inequalities in one or two variables", section: "math", count: 30 },
   { slug: "lines-angles-and-triangles", skill: "Lines, angles, and triangles", section: "math", count: 30 },
-  { slug: "nonlinear-equations-in-one-variable-and-systems-of-equations-in-two-variables", skill: "Nonlinear equations in one variable and systems of equations in two variables", section: "math", count: 30 },
-  { slug: "nonlinear-functions", skill: "Nonlinear functions", section: "math", count: 30 },
+  { slug: "nonlinear-equations-in-one-variable-and-systems-of-equations-in-two-variables", skill: "Nonlinear equations in one variable and systems of equations in two variables", section: "math", count: 50 },
+  { slug: "nonlinear-functions", skill: "Nonlinear functions", section: "math", count: 50 },
   { slug: "one-variable-data-distributions-and-measures-of-center-and-spread", skill: "One-variable data: distributions and measures of center and spread", section: "math", count: 30 },
   { slug: "percentages", skill: "Percentages", section: "math", count: 30 },
   { slug: "probability-and-conditional-probability", skill: "Probability and conditional probability", section: "math", count: 30 },

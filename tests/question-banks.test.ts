@@ -182,7 +182,15 @@ describe("Question Banks & Schema Validator", () => {
         expect(findQuestion(q.id)).toBe(q);
       }
     }
-    expect(seen.size).toBe(1140);
+    expect(seen.size).toBe(1200);
+  });
+
+  it("runs every topic from easy to hard", () => {
+    const levels = ["easy", "medium", "hard"];
+    const jumpsBack = FULL_TOPICS.filter(({ questions }) =>
+      questions.some((q, i) => i > 0 && levels.indexOf(q.difficulty) < levels.indexOf(questions[i - 1].difficulty)),
+    );
+    expect(jumpsBack.map((topic) => topic.skill)).toEqual([]);
   });
 
   it("accepts the full-width SAT decimal for a repeating negative grid-in answer", () => {

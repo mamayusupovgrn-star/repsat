@@ -270,6 +270,110 @@
       "explanation": "Distribute the $3$ and the negative sign: $3(x^2 + 2x - 1) = 3x^2 + 6x - 3$ and $-(x^2 - 4x) = -x^2 + 4x$. Combining like terms gives $3x^2 - x^2 + 6x + 4x - 3 = 2x^2 + 10x - 3$. Matching coefficients, $a = 2$, $b = 10$, and $c = -3$, so $a + b + c = 2 + 10 + (-3) = 9$.\n\nAs a check, substituting $x = 1$ makes the right side equal to $a + b + c$, and the left side is $3(1 + 2 - 1) - (1 - 4) = 6 + 3 = 9$."
     },
     {
+      "id": "M-0571",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Which expression is equivalent to $5x^3y - 15x^2y^2$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$5xy(x - 3y)$"
+        },
+        {
+          "id": "B",
+          "text": "$5x^2y(x - 15y)$"
+        },
+        {
+          "id": "C",
+          "text": "$5x^2y(x - 3y)$"
+        },
+        {
+          "id": "D",
+          "text": "$5x^2y(x - 3y^2)$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The greatest common factor of the two terms is $5x^2y$. Dividing each term by it gives $\\frac{5x^3y}{5x^2y} = x$ and $\\frac{15x^2y^2}{5x^2y} = 3y$, so $5x^3y - 15x^2y^2 = 5x^2y(x - 3y)$.\n\nChoice A is incorrect. This factors out $5xy$ but also drops an extra $x$ from each term. Distributing gives $5x^2y - 15xy^2$.\n\nChoice B is incorrect. This factors $5$ out of the first term but not out of the second. Distributing gives $5x^3y - 75x^2y^2$.\n\nChoice D is incorrect. This leaves an extra $y$ in the second term. Distributing gives $5x^3y - 15x^2y^3$."
+    },
+    {
+      "id": "M-0572",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Which expression is equivalent to $49x^2 - 16$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$(7x - 4)(7x + 4)$"
+        },
+        {
+          "id": "B",
+          "text": "$(7x - 4)^2$"
+        },
+        {
+          "id": "C",
+          "text": "$(7x - 8)(7x + 2)$"
+        },
+        {
+          "id": "D",
+          "text": "$(49x - 4)(x + 4)$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Since $49x^2 = (7x)^2$ and $16 = 4^2$, the expression is a difference of two squares, and $a^2 - b^2 = (a - b)(a + b)$. With $a = 7x$ and $b = 4$, this gives $(7x - 4)(7x + 4)$.\n\nChoice B is incorrect. Squaring $7x - 4$ gives $49x^2 - 56x + 16$, which has a middle term and ends in $+16$.\n\nChoice C is incorrect. The constants multiply to $-16$, but the middle terms, $14x$ and $-56x$, don't cancel. The product is $49x^2 - 42x - 16$.\n\nChoice D is incorrect. The first and last terms match, but the middle terms, $196x$ and $-4x$, don't cancel. The product is $49x^2 + 192x - 16$."
+    },
+    {
+      "id": "M-0573",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "The expression $(2x^3)^4$ is equivalent to $ax^{12}$, where $a$ is a constant. What is the value of $a$?",
+      "acceptedAnswers": {
+        "exactRational": "16",
+        "acceptedDecimals": [
+          "16"
+        ],
+        "displayAnswer": "16"
+      },
+      "explanation": "Raising a product to a power raises each factor to that power, so $(2x^3)^4 = 2^4 \\cdot (x^3)^4$. Since $2^4 = 16$ and $(x^3)^4 = x^{12}$, the expression equals $16x^{12}$, and $a = 16$. (A common mistake is to multiply $2$ by $4$ instead of raising $2$ to the fourth power.)"
+    },
+    {
+      "id": "M-0574",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A rectangular park is $3x + 2$ meters long and $x + 5$ meters wide. A square pond with sides $x$ meters long is inside the park. Which expression represents the area, in square meters, of the part of the park that is not covered by the pond?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2x^2 + 10$"
+        },
+        {
+          "id": "B",
+          "text": "$2x^2 + 17x + 7$"
+        },
+        {
+          "id": "C",
+          "text": "$4x^2 + 17x + 10$"
+        },
+        {
+          "id": "D",
+          "text": "$2x^2 + 17x + 10$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The area of the park is $(3x + 2)(x + 5) = 3x^2 + 15x + 2x + 10 = 3x^2 + 17x + 10$ square meters, and the area of the pond is $x^2$ square meters. Subtracting gives $3x^2 + 17x + 10 - x^2 = 2x^2 + 17x + 10$.\n\nChoice A is incorrect. This multiplies only the first terms and the last terms of $(3x + 2)(x + 5)$ and leaves out the middle terms $15x$ and $2x$.\n\nChoice B is incorrect. This adds the constants $2$ and $5$ instead of multiplying them.\n\nChoice C is incorrect. This adds the area of the pond instead of subtracting it."
+    },
+    {
       "id": "M-0101",
       "section": "math",
       "domain": "Advanced Math",
@@ -536,6 +640,156 @@
       "explanation": "Choice D is correct. The total charge is the $20$-dollar fee plus $35$ dollars for each of the $d$ days plus $0.25$ dollar for each of the $m$ miles, so $C = 20 + 35d + 0.25m$. Subtract $20$ and $35d$ from both sides to get $C - 35d - 20 = 0.25m$. Dividing both sides by $0.25$ is the same as multiplying them by $4$, so $m = 4(C - 35d - 20)$. Distributing the $4$ to every term gives $m = 4C - 140d - 80$.\n\nChoice A is incorrect. This results from dividing $C - 35d - 20$ by $4$ instead of by $0.25$. Dividing by $4$ is the same as multiplying by $0.25$, so it doesn't undo the multiplication by $0.25$.\n\nChoice B is incorrect. This results from multiplying only $C$ by $4$ and not distributing the $4$ to the $35d$ and $20$ terms.\n\nChoice C is incorrect. This results from distributing the $4$ to the $35d$ term but not to the $20$-dollar fee, which should become $80$."
     },
     {
+      "id": "M-0575",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Which expression is equivalent to $\\frac{x^2 - 9}{x^2 + x - 12}$ for $x > 3$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{-9}{x - 12}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{x + 3}{x + 4}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{x - 3}{x + 4}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{x + 3}{x - 4}$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Factoring gives $\\frac{(x - 3)(x + 3)}{(x - 3)(x + 4)}$. Because $x > 3$, the factor $x - 3$ is not $0$ and can be canceled, which leaves $\\frac{x + 3}{x + 4}$.\n\nChoice A is incorrect. This cancels the $x^2$ terms. Only factors of the whole numerator and denominator can be canceled, not single terms.\n\nChoice C is incorrect. This cancels $x + 3$ from the numerator, but $x + 3$ is not a factor of the denominator. The common factor is $x - 3$.\n\nChoice D is incorrect. This factors the denominator as $(x - 3)(x - 4)$, which equals $x^2 - 7x + 12$, not $x^2 + x - 12$."
+    },
+    {
+      "id": "M-0576",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Which expression is equivalent to $\\sqrt{72x^5}$ for $x > 0$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$6x^2\\sqrt{2x}$"
+        },
+        {
+          "id": "B",
+          "text": "$6x^4\\sqrt{2x}$"
+        },
+        {
+          "id": "C",
+          "text": "$36x^2\\sqrt{2x}$"
+        },
+        {
+          "id": "D",
+          "text": "$6x^2\\sqrt{2}$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Write the expression under the root as a perfect square times what is left: $72x^5 = 36x^4 \\cdot 2x$. Then $\\sqrt{72x^5} = \\sqrt{36x^4} \\cdot \\sqrt{2x} = 6x^2\\sqrt{2x}$.\n\nChoice B is incorrect. This moves $x^4$ outside the root without taking its square root. $\\sqrt{x^4} = x^2$, not $x^4$.\n\nChoice C is incorrect. This moves $36$ outside the root without taking its square root. $\\sqrt{36} = 6$.\n\nChoice D is incorrect. This loses one factor of $x$. $x^5 = x^4 \\cdot x$, so an $x$ must stay under the root."
+    },
+    {
+      "id": "M-0577",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "The expression $x^2 - 14x + 60$ can be written in the form $(x - h)^2 + k$, where $h$ and $k$ are constants. What is the value of $h + k$?",
+      "acceptedAnswers": {
+        "exactRational": "18",
+        "acceptedDecimals": [
+          "18"
+        ],
+        "displayAnswer": "18"
+      },
+      "explanation": "Complete the square. Half of $-14$ is $-7$, and $(x - 7)^2 = x^2 - 14x + 49$. Since $60 = 49 + 11$, $x^2 - 14x + 60 = (x - 7)^2 + 11$. So $h = 7$ and $k = 11$, and $h + k = 18$."
+    },
+    {
+      "id": "M-0578",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Which expression is equivalent to $x^3 - 5x^2 - 4x + 20$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$(x - 5)(x^2 + 4)$"
+        },
+        {
+          "id": "B",
+          "text": "$(x - 5)(x - 2)^2$"
+        },
+        {
+          "id": "C",
+          "text": "$(x + 5)(x - 2)(x + 2)$"
+        },
+        {
+          "id": "D",
+          "text": "$(x - 5)(x - 2)(x + 2)$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Group the terms: $x^3 - 5x^2 - 4x + 20 = x^2(x - 5) - 4(x - 5)$. Both groups contain $x - 5$, so this equals $(x - 5)(x^2 - 4)$. The second factor is a difference of two squares, so the expression equals $(x - 5)(x - 2)(x + 2)$.\n\nChoice A is incorrect. This makes a sign error in the second group. $(x - 5)(x^2 + 4) = x^3 - 5x^2 + 4x - 20$.\n\nChoice B is incorrect. This factors $x^2 - 4$ as $(x - 2)^2$, but $(x - 2)^2 = x^2 - 4x + 4$.\n\nChoice C is incorrect. This uses $x + 5$ instead of $x - 5$. The product is $x^3 + 5x^2 - 4x - 20$."
+    },
+    {
+      "id": "M-0579",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The kinetic energy $E$, in joules, of a cart with mass $m$ kilograms moving at $v$ meters per second is given by $E = \\frac{1}{2}mv^2$, where $m > 0$ and $v > 0$. Which equation correctly expresses $v$ in terms of $E$ and $m$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$v = \\frac{2E}{m}$"
+        },
+        {
+          "id": "B",
+          "text": "$v = \\sqrt{\\frac{E}{2m}}$"
+        },
+        {
+          "id": "C",
+          "text": "$v = \\sqrt{\\frac{2E}{m}}$"
+        },
+        {
+          "id": "D",
+          "text": "$v = \\frac{\\sqrt{2E}}{m}$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Multiplying both sides of $E = \\frac{1}{2}mv^2$ by $2$ gives $2E = mv^2$, and dividing by $m$ gives $\\frac{2E}{m} = v^2$. Because $v > 0$, taking the positive square root gives $v = \\sqrt{\\frac{2E}{m}}$.\n\nChoice A is incorrect. This is $v^2$, not $v$. The last step, taking the square root, is missing.\n\nChoice B is incorrect. This divides $E$ by $2$ instead of multiplying it by $2$ when undoing the factor $\\frac{1}{2}$.\n\nChoice D is incorrect. This takes the square root of $2E$ but not of $m$. The root applies to the whole fraction."
+    },
+    {
+      "id": "M-0580",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "If $a - b = 5$ and $ab = 6$, what is the value of $a^2 + b^2$?",
+      "acceptedAnswers": {
+        "exactRational": "37",
+        "acceptedDecimals": [
+          "37"
+        ],
+        "displayAnswer": "37"
+      },
+      "explanation": "Squaring $a - b$ gives $(a - b)^2 = a^2 - 2ab + b^2$. So $a^2 + b^2 = (a - b)^2 + 2ab = 5^2 + 2(6) = 25 + 12 = 37$. (Check: $a = 6$ and $b = 1$ satisfy both equations, and $6^2 + 1^2 = 37$.)"
+    },
+    {
       "id": "M-0111",
       "section": "math",
       "domain": "Advanced Math",
@@ -789,6 +1043,260 @@
         "displayAnswer": "5"
       },
       "explanation": "Rewrite each part with rational exponents. Since $\\sqrt[3]{x^k} = x^{\\frac{k}{3}}$ and $x\\sqrt{x} = x^1 \\cdot x^{\\frac{1}{2}} = x^{\\frac{3}{2}}$, the left side is $\\frac{x^{\\frac{k}{3}}}{x^{\\frac{3}{2}}} = x^{\\frac{k}{3} - \\frac{3}{2}}$. The right side is $\\sqrt[6]{x} = x^{\\frac{1}{6}}$. For the two sides to be equal for all $x > 0$, the exponents must be equal: $\\frac{k}{3} - \\frac{3}{2} = \\frac{1}{6}$. Adding $\\frac{3}{2}$, or $\\frac{9}{6}$, to both sides gives $\\frac{k}{3} = \\frac{10}{6} = \\frac{5}{3}$, so $k = 5$."
+    },
+    {
+      "id": "M-0581",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "Which expression is equivalent to $\\frac{\\frac{1}{x} - \\frac{1}{y}}{x - y}$, where $x$ and $y$ are positive and $x \\neq y$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-\\frac{1}{xy}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{1}{xy}$"
+        },
+        {
+          "id": "C",
+          "text": "$-\\frac{1}{(x - y)^2}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{x - y}{xy}$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Combine the fractions in the numerator: $\\frac{1}{x} - \\frac{1}{y} = \\frac{y - x}{xy}$. Dividing by $x - y$ gives $\\frac{y - x}{xy(x - y)}$. Since $y - x = -(x - y)$, the common factor cancels and leaves $-\\frac{1}{xy}$.\n\nChoice B is incorrect. This cancels $y - x$ with $x - y$ as if they were equal. They are opposites, so their quotient is $-1$.\n\nChoice C is incorrect. This treats $\\frac{1}{x} - \\frac{1}{y}$ as $\\frac{-1}{x - y}$. Fractions can't be subtracted by subtracting their denominators.\n\nChoice D is incorrect. This is the opposite of the numerator, $\\frac{y - x}{xy}$. It was never divided by $x - y$."
+    },
+    {
+      "id": "M-0582",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "If $x - \\frac{1}{x} = 6$, what is the value of $x^2 + \\frac{1}{x^2}$?",
+      "acceptedAnswers": {
+        "exactRational": "38",
+        "acceptedDecimals": [
+          "38"
+        ],
+        "displayAnswer": "38"
+      },
+      "explanation": "Square both sides: $\\left(x - \\frac{1}{x}\\right)^2 = 36$. Expanding the left side gives $x^2 - 2 \\cdot x \\cdot \\frac{1}{x} + \\frac{1}{x^2} = x^2 - 2 + \\frac{1}{x^2}$. So $x^2 - 2 + \\frac{1}{x^2} = 36$, and $x^2 + \\frac{1}{x^2} = 38$. There is no need to find $x$ itself."
+    },
+    {
+      "id": "M-0583",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "Which expression is equivalent to $\\frac{9^{x + 1} - 9^x}{3^x}$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$3^{2 - x}$"
+        },
+        {
+          "id": "B",
+          "text": "$9 \\cdot 3^x$"
+        },
+        {
+          "id": "C",
+          "text": "$8 \\cdot 3^{3x}$"
+        },
+        {
+          "id": "D",
+          "text": "$8 \\cdot 3^x$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Since $9^{x + 1} = 9 \\cdot 9^x$, the numerator is $9 \\cdot 9^x - 9^x = 8 \\cdot 9^x$. Since $9^x = 3^{2x}$, dividing by $3^x$ gives $8 \\cdot 3^{2x - x} = 8 \\cdot 3^x$.\n\nChoice A is incorrect. This subtracts the exponents in the numerator, $9^{(x + 1) - x} = 9$, and then divides by $3^x$. Exponents are subtracted when powers are divided, not when they are subtracted.\n\nChoice B is incorrect. This drops the term $-9^x$. It is equivalent to $\\frac{9^{x + 1}}{3^x}$.\n\nChoice C is incorrect. This adds the exponents of $3^{2x}$ and $3^x$ instead of subtracting them."
+    },
+    {
+      "id": "M-0584",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The expression $2x^3 + ax^2 + bx - 12$, where $a$ and $b$ are constants, has both $x - 2$ and $x + 3$ as factors. What is the value of $a + b$?",
+      "acceptedAnswers": {
+        "exactRational": "-6",
+        "acceptedDecimals": [
+          "-6"
+        ],
+        "displayAnswer": "-6"
+      },
+      "explanation": "The product $(x - 2)(x + 3) = x^2 + x - 6$ must also be a factor. The remaining factor is linear, so it has the form $mx + n$. Comparing the $x^3$ terms gives $m = 2$, and comparing the constant terms gives $-6n = -12$, so $n = 2$. Then $(x^2 + x - 6)(2x + 2) = 2x^3 + 2x^2 + 2x^2 + 2x - 12x - 12 = 2x^3 + 4x^2 - 10x - 12$. So $a = 4$ and $b = -10$, and $a + b = -6$."
+    },
+    {
+      "id": "M-0585",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "Which expression is equivalent to $\\frac{6}{\\sqrt{x + 9} - 3}$ for $x > 0$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{6}{\\sqrt{x}}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{6\\sqrt{x + 9} + 18}{x}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{6\\sqrt{x + 9} - 18}{x}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{6\\sqrt{x + 9} + 18}{x + 6}$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Multiply the numerator and the denominator by $\\sqrt{x + 9} + 3$. The denominator becomes $(\\sqrt{x + 9})^2 - 3^2 = x + 9 - 9 = x$. The numerator becomes $6(\\sqrt{x + 9} + 3) = 6\\sqrt{x + 9} + 18$. So the expression equals $\\frac{6\\sqrt{x + 9} + 18}{x}$.\n\nChoice A is incorrect. This treats $\\sqrt{x + 9}$ as $\\sqrt{x} + 3$. The square root of a sum is not the sum of the square roots.\n\nChoice C is incorrect. This multiplies the numerator by $\\sqrt{x + 9} - 3$ but the denominator by $\\sqrt{x + 9} + 3$. Both must be multiplied by the same expression.\n\nChoice D is incorrect. This subtracts $3$ instead of $3^2 = 9$ when multiplying out the denominator."
+    },
+    {
+      "id": "M-0586",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "Which expression is equivalent to $x^2 - y^2 + 10y - 25$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$(x - y - 5)(x + y - 5)$"
+        },
+        {
+          "id": "B",
+          "text": "$(x - y - 5)(x + y + 5)$"
+        },
+        {
+          "id": "C",
+          "text": "$(x - y + 5)(x + y - 5)$"
+        },
+        {
+          "id": "D",
+          "text": "$(x - y + 5)(x + y + 5)$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The last three terms are the opposite of a perfect square: $-y^2 + 10y - 25 = -(y^2 - 10y + 25) = -(y - 5)^2$. So the expression is $x^2 - (y - 5)^2$, a difference of two squares, which factors as $(x - (y - 5))(x + (y - 5)) = (x - y + 5)(x + y - 5)$.\n\nChoice A is incorrect. This is $(x - 5)^2 - y^2$, which has a term $-10x$ and no term $10y$.\n\nChoice B is incorrect. This is $x^2 - (y + 5)^2 = x^2 - y^2 - 10y - 25$, which has $-10y$ instead of $+10y$.\n\nChoice D is incorrect. This is $(x + 5)^2 - y^2$, which has a term $10x$ and ends in $+25$."
+    },
+    {
+      "id": "M-0587",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The equation $(2x + a)(x + b) = 2x^2 + kx + 15$ is true for all values of $x$, where $a$, $b$ and $k$ are constants. If $a$ and $b$ are positive integers, what is the greatest possible value of $k$?",
+      "acceptedAnswers": {
+        "exactRational": "31",
+        "acceptedDecimals": [
+          "31"
+        ],
+        "displayAnswer": "31"
+      },
+      "explanation": "Expanding the left side gives $2x^2 + (a + 2b)x + ab$, so $ab = 15$ and $k = a + 2b$. The pairs of positive integers with a product of $15$ are $1$ and $15$, and $3$ and $5$, in either order. Because $b$ is doubled, $k$ is greatest when $b$ is as large as possible: $a = 1$ and $b = 15$ give $k = 1 + 2(15) = 31$. The other pairs give less: $a = 3$, $b = 5$ gives $13$; $a = 5$, $b = 3$ gives $11$; and $a = 15$, $b = 1$ gives $17$."
+    },
+    {
+      "id": "M-0588",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "Which of the following is a factor of $6x^2(x - 4) - 7x(x - 4) - 20(x - 4)$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$x + 4$"
+        },
+        {
+          "id": "B",
+          "text": "$2x - 5$"
+        },
+        {
+          "id": "C",
+          "text": "$2x + 5$"
+        },
+        {
+          "id": "D",
+          "text": "$3x - 4$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Every term contains $x - 4$, so the expression equals $(x - 4)(6x^2 - 7x - 20)$. To factor $6x^2 - 7x - 20$, look for two numbers with a product of $6(-20) = -120$ and a sum of $-7$: they are $8$ and $-15$. Then $6x^2 + 8x - 15x - 20 = 2x(3x + 4) - 5(3x + 4) = (2x - 5)(3x + 4)$. So $2x - 5$ is a factor.\n\nChoice A is incorrect. The common factor is $x - 4$, not $x + 4$. When $x = -4$, the expression equals $-832$, not $0$.\n\nChoice C is incorrect. This has the wrong sign. $(2x + 5)(3x - 4) = 6x^2 + 7x - 20$, which has $+7x$ instead of $-7x$.\n\nChoice D is incorrect. This has the wrong sign. The factor is $3x + 4$; using $3x - 4$ with $2x + 5$ gives $+7x$ in the middle instead of $-7x$."
+    },
+    {
+      "id": "M-0589",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "If $x$ is a positive number, $x^a = 3$ and $x^b = 4$, what is the value of $x^{2a - \\frac{b}{2}}$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$3$"
+        },
+        {
+          "id": "B",
+          "text": "$4$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{9}{2}$"
+        },
+        {
+          "id": "D",
+          "text": "$7$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Subtracting exponents means dividing powers, so $x^{2a - \\frac{b}{2}} = \\frac{x^{2a}}{x^{\\frac{b}{2}}}$. The numerator is $(x^a)^2 = 3^2 = 9$, and the denominator is $(x^b)^{\\frac{1}{2}} = \\sqrt{4} = 2$. The value is $\\frac{9}{2}$.\n\nChoice A is incorrect. This computes $x^{2a}$ as $2 \\cdot 3 = 6$. Doubling the exponent squares the power, so $x^{2a} = 3^2 = 9$.\n\nChoice B is incorrect. This puts $3$ and $4$ in place of the exponents $a$ and $b$: $2(3) - \\frac{4}{2} = 4$. But $3$ and $4$ are the values of $x^a$ and $x^b$, not of $a$ and $b$.\n\nChoice D is incorrect. This subtracts the powers, $9 - 2$, instead of dividing them."
+    },
+    {
+      "id": "M-0590",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "For $0 < x < 3$, which of the following is equivalent to $\\sqrt{x^2 + 6x + 9} + \\sqrt{x^2 - 6x + 9}$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$6$"
+        },
+        {
+          "id": "B",
+          "text": "$2x$"
+        },
+        {
+          "id": "C",
+          "text": "$2x + 6$"
+        },
+        {
+          "id": "D",
+          "text": "$\\sqrt{2x^2 + 18}$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Both expressions under the roots are perfect squares: $x^2 + 6x + 9 = (x + 3)^2$ and $x^2 - 6x + 9 = (x - 3)^2$. A square root is never negative. For $0 < x < 3$, $x + 3$ is positive, so the first root is $x + 3$, but $x - 3$ is negative, so the second root is its opposite, $3 - x$. The sum is $(x + 3) + (3 - x) = 6$.\n\nChoice B is incorrect. This takes the second root to be $x - 3$, which is negative for $0 < x < 3$. A square root can't be negative. For example, when $x = 1$ the sum is $\\sqrt{16} + \\sqrt{4} = 6$, not $2$.\n\nChoice C is incorrect. This takes both roots to be $x + 3$, but the second one comes from $(x - 3)^2$.\n\nChoice D is incorrect. This adds the expressions under the two roots. The sum of two square roots is not the square root of the sum."
     }
   ]
 }

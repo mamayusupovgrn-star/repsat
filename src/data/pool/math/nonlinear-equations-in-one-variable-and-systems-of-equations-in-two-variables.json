@@ -269,6 +269,110 @@
       "explanation": "Set $h = 11$: $-16t^2 + 24t + 3 = 11$. Subtract $11$ from both sides: $-16t^2 + 24t - 8 = 0$. Divide every term by $-8$: $2t^2 - 3t + 1 = 0$. Factor: $(2t - 1)(t - 1) = 0$, so $t = \\frac{1}{2}$ or $t = 1$. The ball is at a height of $11$ feet once on the way up and once on the way down, so it first reaches $11$ feet at the smaller time, $\\frac{1}{2}$ second (or $0.5$ second)."
     },
     {
+      "id": "M-0591",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "What are all the solutions to the equation $(x + 5)(x - 9) = 0$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-9$ and $-5$"
+        },
+        {
+          "id": "B",
+          "text": "$-9$ and $5$"
+        },
+        {
+          "id": "C",
+          "text": "$-5$ and $9$"
+        },
+        {
+          "id": "D",
+          "text": "$5$ and $9$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. A product is $0$ only when at least one factor is $0$. If $x + 5 = 0$, then $x = -5$. If $x - 9 = 0$, then $x = 9$.\n\nChoice A is incorrect. This gives $-9$ the wrong sign. When $x = -9$, $(x + 5)(x - 9) = (-4)(-18) = 72$.\n\nChoice B is incorrect. These are the opposites of the solutions. They come from reading the numbers in the factors without solving each equation.\n\nChoice D is incorrect. This gives $5$ the wrong sign. When $x = 5$, $(x + 5)(x - 9) = (10)(-4) = -40$."
+    },
+    {
+      "id": "M-0592",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "What is the positive solution to the equation $3x^2 = 108$?",
+      "acceptedAnswers": {
+        "exactRational": "6",
+        "acceptedDecimals": [
+          "6"
+        ],
+        "displayAnswer": "6"
+      },
+      "explanation": "Dividing both sides by $3$ gives $x^2 = 36$. The numbers whose square is $36$ are $6$ and $-6$, so the positive solution is $6$."
+    },
+    {
+      "id": "M-0593",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "$$y = x^2 + 1$$ $$y = 10$$ If $(x, y)$ is a solution to the given system of equations and $x < 0$, what is the value of $x$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-9$"
+        },
+        {
+          "id": "B",
+          "text": "$-4.5$"
+        },
+        {
+          "id": "C",
+          "text": "$-\\sqrt{11}$"
+        },
+        {
+          "id": "D",
+          "text": "$-3$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Substituting $10$ for $y$ in the first equation gives $10 = x^2 + 1$, so $x^2 = 9$ and $x = 3$ or $x = -3$. Because $x < 0$, $x = -3$.\n\nChoice A is incorrect. This is the opposite of $x^2$. The last step is to take the square root of $9$, not to change its sign.\n\nChoice B is incorrect. This divides $9$ by $2$ instead of taking its square root.\n\nChoice C is incorrect. This adds $1$ to both sides instead of subtracting it, which gives $x^2 = 11$."
+    },
+    {
+      "id": "M-0594",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "What is the solution to the equation $\\sqrt{x - 4} = 5$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$9$"
+        },
+        {
+          "id": "B",
+          "text": "$14$"
+        },
+        {
+          "id": "C",
+          "text": "$21$"
+        },
+        {
+          "id": "D",
+          "text": "$29$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Squaring both sides gives $x - 4 = 25$, and adding $4$ to both sides gives $x = 29$. Check: $\\sqrt{29 - 4} = \\sqrt{25} = 5$.\n\nChoice A is incorrect. This adds $4$ to $5$ without first squaring both sides. When $x = 9$, the left side is $\\sqrt{5}$.\n\nChoice B is incorrect. This doubles $5$ instead of squaring it, then adds $4$.\n\nChoice C is incorrect. This subtracts $4$ from $25$ instead of adding it."
+    },
+    {
       "id": "M-0131",
       "section": "math",
       "domain": "Advanced Math",
@@ -533,6 +637,156 @@
       "explanation": "Choice A is correct. To use factoring, one side of the equation must be $0$. Distributing gives $2x^2 + 7x = 15$, so $2x^2 + 7x - 15 = 0$. To factor, look for two numbers whose product is $2(-15) = -30$ and whose sum is $7$. These are $10$ and $-3$, so $2x^2 + 10x - 3x - 15 = 0$, which groups as $2x(x + 5) - 3(x + 5) = 0$, or $(2x - 3)(x + 5) = 0$. So $2x - 3 = 0$ or $x + 5 = 0$, which gives $x = \\frac{3}{2}$ or $x = -5$. The positive solution is $\\frac{3}{2}$. Check: $\\frac{3}{2}\\left(2 \\cdot \\frac{3}{2} + 7\\right) = \\frac{3}{2}(10) = 15$.\n\nChoice B is incorrect. This comes from solving $2x - 3 = 0$ as $x = 3$, forgetting to divide by $2$.\n\nChoice C is incorrect. This comes from setting $2x + 7 = 15$. A product can be split into factor equations only when it equals $0$, so the equation must first be rearranged to have $0$ on one side.\n\nChoice D is incorrect. This comes from a sign error with the factor $x + 5$. Setting $x + 5 = 0$ gives $x = -5$, not $x = 5$."
     },
     {
+      "id": "M-0595",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "How many distinct real solutions does the equation $2x^2 - 5x + 7 = 0$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Zero"
+        },
+        {
+          "id": "B",
+          "text": "Exactly one"
+        },
+        {
+          "id": "C",
+          "text": "Exactly two"
+        },
+        {
+          "id": "D",
+          "text": "Infinitely many"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. For an equation in the form $ax^2 + bx + c = 0$, the discriminant $b^2 - 4ac$ tells the number of real solutions. Here it is $(-5)^2 - 4(2)(7) = 25 - 56 = -31$. Because the discriminant is negative, there are no real solutions.\n\nChoice B is incorrect. A quadratic equation has exactly one distinct real solution only when the discriminant is $0$. Here it is $-31$.\n\nChoice C is incorrect. A quadratic equation has two distinct real solutions only when the discriminant is positive. This could come from using $-7$ instead of $7$, which gives $25 + 56 = 81$.\n\nChoice D is incorrect. A quadratic equation can't have more than two solutions."
+    },
+    {
+      "id": "M-0596",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "If $\\frac{x + 12}{x} = \\frac{x}{6}$ and $x > 0$, what is the value of $x$?",
+      "acceptedAnswers": {
+        "exactRational": "12",
+        "acceptedDecimals": [
+          "12"
+        ],
+        "displayAnswer": "12"
+      },
+      "explanation": "Multiplying both sides by $6x$ gives $6(x + 12) = x^2$, or $x^2 - 6x - 72 = 0$. Factoring gives $(x - 12)(x + 6) = 0$, so $x = 12$ or $x = -6$. Because $x > 0$, $x = 12$. (Check: $\\frac{12 + 12}{12} = 2$ and $\\frac{12}{6} = 2$.)"
+    },
+    {
+      "id": "M-0597",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "$$y = x^2 - 4x + 1$$ $$y = 2x - 7$$ Which ordered pair $(x, y)$ is a solution to the given system of equations?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$(-4, -15)$"
+        },
+        {
+          "id": "B",
+          "text": "$(1, -2)$"
+        },
+        {
+          "id": "C",
+          "text": "$(2, 3)$"
+        },
+        {
+          "id": "D",
+          "text": "$(4, 1)$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Setting the two expressions for $y$ equal gives $x^2 - 4x + 1 = 2x - 7$, or $x^2 - 6x + 8 = 0$. Factoring gives $(x - 2)(x - 4) = 0$, so $x = 2$ or $x = 4$. When $x = 4$, $y = 2(4) - 7 = 1$, so $(4, 1)$ is a solution. (The other solution is $(2, -3)$.)\n\nChoice A is incorrect. This point is on the line, because $2(-4) - 7 = -15$, but it isn't on the parabola: $(-4)^2 - 4(-4) + 1 = 33$.\n\nChoice B is incorrect. This point is on the parabola, because $1^2 - 4(1) + 1 = -2$, but it isn't on the line: $2(1) - 7 = -5$.\n\nChoice C is incorrect. The value $x = 2$ does lead to a solution, but $y = 2(2) - 7 = -3$, not $3$."
+    },
+    {
+      "id": "M-0598",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "What is the product of the solutions to the equation $3x^2 - 7x - 18 = 0$?",
+      "acceptedAnswers": {
+        "exactRational": "-6",
+        "acceptedDecimals": [
+          "-6"
+        ],
+        "displayAnswer": "-6"
+      },
+      "explanation": "For an equation in the form $ax^2 + bx + c = 0$, the product of the solutions is $\\frac{c}{a}$. Here that is $\\frac{-18}{3} = -6$. This works because dividing by $3$ gives $x^2 - \\frac{7}{3}x - 6 = 0$, and if the solutions are $r$ and $s$, the left side equals $(x - r)(x - s)$, whose constant term is $rs$."
+    },
+    {
+      "id": "M-0599",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A painting is $10$ inches long and $8$ inches wide. A frame of the same width on all four sides is added around it. The painting and the frame together cover an area of $168$ square inches. What is the width, in inches, of the frame?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$1$"
+        },
+        {
+          "id": "B",
+          "text": "$2$"
+        },
+        {
+          "id": "C",
+          "text": "$4$"
+        },
+        {
+          "id": "D",
+          "text": "$11$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. If the frame is $x$ inches wide, the framed painting is $10 + 2x$ inches long and $8 + 2x$ inches wide. So $(10 + 2x)(8 + 2x) = 168$, which gives $4x^2 + 36x + 80 = 168$, or $x^2 + 9x - 22 = 0$. Factoring gives $(x - 2)(x + 11) = 0$. A width can't be negative, so $x = 2$. Check: $14 \\cdot 12 = 168$.\n\nChoice A is incorrect. With a frame $1$ inch wide, the total area is $12 \\cdot 10 = 120$ square inches, which is less than $168$.\n\nChoice C is incorrect. This is the total amount the frame adds to the length, $2$ inches on each of two sides, not the width of the frame.\n\nChoice D is incorrect. This drops the negative sign from the solution $x = -11$, which isn't possible for a width."
+    },
+    {
+      "id": "M-0600",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "What are all the solutions to the equation $\\frac{x^2}{x - 5} = \\frac{25}{x - 5}$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-5$"
+        },
+        {
+          "id": "B",
+          "text": "$5$"
+        },
+        {
+          "id": "C",
+          "text": "$-5$ and $5$"
+        },
+        {
+          "id": "D",
+          "text": "There are no solutions."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. For $x \\neq 5$, multiplying both sides by $x - 5$ gives $x^2 = 25$, so $x = 5$ or $x = -5$. But $x = 5$ makes both denominators $0$, so it isn't a solution. The value $x = -5$ works, because both sides equal $\\frac{25}{-10}$. The only solution is $-5$.\n\nChoice B is incorrect. When $x = 5$, both denominators are $0$, so neither side is defined.\n\nChoice C is incorrect. Both values satisfy $x^2 = 25$, but $x = 5$ makes the denominators in the original equation $0$.\n\nChoice D is incorrect. The value $x = -5$ makes both sides equal to $\\frac{25}{-10}$, so it is a solution."
+    },
+    {
       "id": "M-0141",
       "section": "math",
       "domain": "Advanced Math",
@@ -795,6 +1049,258 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is correct. Rewrite both sides as powers of $2$. On the left, raising a power to a power multiplies the exponents, so $(2^{x})^{x} = 2^{x^2}$. On the right, $8 = 2^3$ and $4^{x} = (2^2)^{x} = 2^{2x}$, and multiplying powers with the same base adds the exponents, so $8 \\cdot 4^{x} = 2^{3} \\cdot 2^{2x} = 2^{2x + 3}$. Two powers of $2$ are equal only when their exponents are equal, so $x^2 = 2x + 3$. Rearranging gives $x^2 - 2x - 3 = 0$, which factors as $(x - 3)(x + 1) = 0$. The solutions are $x = 3$ and $x = -1$, so the positive solution is $3$. Check: $(2^3)^3 = 8^3 = 512$ and $8 \\cdot 4^3 = 8 \\cdot 64 = 512$.\n\nChoice A is incorrect. This results from factoring $x^2 - 2x - 3$ incorrectly as $(x + 3)(x - 1)$.\n\nChoice C is incorrect. This results from multiplying the bases and treating $8 \\cdot 4^{x}$ as $32^{x}$, or $2^{5x}$, which leads to $x^2 = 5x$ and $x = 5$.\n\nChoice D is incorrect. This results from multiplying the exponents when multiplying $2^{3}$ by $2^{2x}$, which gives $2^{6x}$ instead of $2^{2x + 3}$ and leads to $x^2 = 6x$ and $x = 6$."
+    },
+    {
+      "id": "M-0601",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In the $xy$-plane, the graph of $y = 2x^2 - 2x + 11$ intersects the graph of $y = 6x + k$, where $k$ is a constant, at exactly one point. What is the value of $k$?",
+      "acceptedAnswers": {
+        "exactRational": "3",
+        "acceptedDecimals": [
+          "3"
+        ],
+        "displayAnswer": "3"
+      },
+      "explanation": "At a point of intersection, $2x^2 - 2x + 11 = 6x + k$, or $2x^2 - 8x + (11 - k) = 0$. The graphs meet at exactly one point when this equation has exactly one solution, which happens when its discriminant is $0$: $(-8)^2 - 4(2)(11 - k) = 0$. So $64 - 88 + 8k = 0$, which gives $8k = 24$ and $k = 3$. (Check: with $k = 3$, the equation is $2x^2 - 8x + 8 = 2(x - 2)^2 = 0$, and the only solution is $x = 2$.)"
+    },
+    {
+      "id": "M-0602",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the equation $(k - 1)x^2 + 6x + (k + 7) = 0$, $k$ is a constant and $k > 1$. If the equation has exactly one real solution, what is the value of $k$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2$"
+        },
+        {
+          "id": "B",
+          "text": "$4$"
+        },
+        {
+          "id": "C",
+          "text": "$8$"
+        },
+        {
+          "id": "D",
+          "text": "$16$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Because $k > 1$, the equation is quadratic, and it has exactly one real solution when its discriminant is $0$: $6^2 - 4(k - 1)(k + 7) = 0$. Dividing by $4$ gives $9 - (k^2 + 6k - 7) = 0$, or $k^2 + 6k - 16 = 0$. Factoring gives $(k - 2)(k + 8) = 0$, so $k = 2$ or $k = -8$. Because $k > 1$, $k = 2$. Check: the equation becomes $x^2 + 6x + 9 = (x + 3)^2 = 0$.\n\nChoice B is incorrect. This drops the term $6k$ from $k^2 + 6k - 16 = 0$, which leaves $k^2 = 16$.\n\nChoice C is incorrect. This has the wrong sign. The other solution to $k^2 + 6k - 16 = 0$ is $-8$, which isn't greater than $1$.\n\nChoice D is incorrect. This is the opposite of the constant term in $k^2 + 6k - 16 = 0$, not a solution to it."
+    },
+    {
+      "id": "M-0603",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "What is the sum of all positive solutions to the equation $(x^2 - 5)^2 - 3(x^2 - 5) - 4 = 0$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$3$"
+        },
+        {
+          "id": "B",
+          "text": "$5$"
+        },
+        {
+          "id": "C",
+          "text": "$6$"
+        },
+        {
+          "id": "D",
+          "text": "$13$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Let $u = x^2 - 5$. The equation becomes $u^2 - 3u - 4 = 0$, or $(u - 4)(u + 1) = 0$, so $u = 4$ or $u = -1$. If $x^2 - 5 = 4$, then $x^2 = 9$ and the positive solution is $3$. If $x^2 - 5 = -1$, then $x^2 = 4$ and the positive solution is $2$. The sum is $3 + 2 = 5$.\n\nChoice A is incorrect. This is the sum of the two values of $x^2 - 5$, which are $4$ and $-1$, not the sum of values of $x$.\n\nChoice C is incorrect. This is the product of the positive solutions, $3 \\cdot 2$, not their sum.\n\nChoice D is incorrect. This is the sum of the two values of $x^2$, $9 + 4$. The square roots, $3$ and $2$, still have to be taken."
+    },
+    {
+      "id": "M-0604",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "What is the solution to the equation $\\sqrt{x + 7} - \\sqrt{x} = 1$?",
+      "acceptedAnswers": {
+        "exactRational": "9",
+        "acceptedDecimals": [
+          "9"
+        ],
+        "displayAnswer": "9"
+      },
+      "explanation": "Add $\\sqrt{x}$ to both sides to get $\\sqrt{x + 7} = 1 + \\sqrt{x}$. Squaring both sides gives $x + 7 = 1 + 2\\sqrt{x} + x$. The $x$ terms cancel, which leaves $6 = 2\\sqrt{x}$, so $\\sqrt{x} = 3$ and $x = 9$. Check: $\\sqrt{16} - \\sqrt{9} = 4 - 3 = 1$."
+    },
+    {
+      "id": "M-0605",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, the graphs of $x^2 + y^2 = 25$ and $y = x + 1$ intersect at two points. What is the distance between these two points?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\sqrt{2}$"
+        },
+        {
+          "id": "B",
+          "text": "$7$"
+        },
+        {
+          "id": "C",
+          "text": "$7\\sqrt{2}$"
+        },
+        {
+          "id": "D",
+          "text": "$14$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Substituting $x + 1$ for $y$ gives $x^2 + (x + 1)^2 = 25$, or $2x^2 + 2x - 24 = 0$. Dividing by $2$ gives $x^2 + x - 12 = 0$, so $(x - 3)(x + 4) = 0$ and $x = 3$ or $x = -4$. The points are $(3, 4)$ and $(-4, -3)$. The distance between them is $\\sqrt{(3 - (-4))^2 + (4 - (-3))^2} = \\sqrt{49 + 49} = 7\\sqrt{2}$.\n\nChoice A is incorrect. This drops the negative signs and uses the points $(3, 4)$ and $(4, 3)$.\n\nChoice B is incorrect. This is the difference between the $x$-coordinates only, $3 - (-4)$. The $y$-coordinates also differ by $7$.\n\nChoice D is incorrect. This adds the differences between the coordinates, $7 + 7$, instead of using the distance formula."
+    },
+    {
+      "id": "M-0606",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the equation $x^2 + kx + 16 = 0$, $k$ is an integer. For how many values of $k$ does the equation have no real solutions?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$7$"
+        },
+        {
+          "id": "B",
+          "text": "$8$"
+        },
+        {
+          "id": "C",
+          "text": "$15$"
+        },
+        {
+          "id": "D",
+          "text": "$17$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The equation has no real solutions when its discriminant is negative: $k^2 - 4(1)(16) < 0$, or $k^2 < 64$. So $k$ is between $-8$ and $8$, not including either one. The integers from $-7$ to $7$ are $7$ negative values, $0$ and $7$ positive values, for a total of $15$.\n\nChoice A is incorrect. This counts only the positive values, $1$ to $7$. The value $0$ and the values from $-7$ to $-1$ also work.\n\nChoice B is incorrect. This counts only the values from $0$ to $7$. The negative values from $-7$ to $-1$ also work.\n\nChoice D is incorrect. This also counts $-8$ and $8$. For those values the discriminant is $0$, so the equation has exactly one real solution."
+    },
+    {
+      "id": "M-0607",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A boat travels $24$ miles up a river, against the current, and then $24$ miles back down the river, with the current. The current flows at $2$ miles per hour, and the whole trip takes $5$ hours. If the boat's speed in still water is the same for the whole trip, what is that speed, in miles per hour?",
+      "acceptedAnswers": {
+        "exactRational": "10",
+        "acceptedDecimals": [
+          "10"
+        ],
+        "displayAnswer": "10"
+      },
+      "explanation": "Let $v$ be the boat's speed in still water. It travels at $v - 2$ miles per hour against the current and $v + 2$ miles per hour with it. Time is distance divided by speed, so $\\frac{24}{v - 2} + \\frac{24}{v + 2} = 5$. Multiplying both sides by $(v - 2)(v + 2)$ gives $24(v + 2) + 24(v - 2) = 5(v^2 - 4)$, or $48v = 5v^2 - 20$. So $5v^2 - 48v - 20 = 0$, which factors as $(5v + 2)(v - 10) = 0$. A speed can't be negative, so $v = 10$. Check: $\\frac{24}{8} + \\frac{24}{12} = 3 + 2 = 5$."
+    },
+    {
+      "id": "M-0608",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The graph of $y = f(x)$ is shown, where $f$ is a cubic function. If the equation $f(x) = k$, where $k$ is a constant, has exactly three distinct real solutions, which of the following could be the value of $k$?",
+      "assets": [
+        {
+          "id": "M-0608-SVG1",
+          "kind": "svg",
+          "title": "Graph of y = f(x)",
+          "altText": "A cubic curve graphed in the xy-plane. The x-axis runs from -4 to 4 and the y-axis runs from -4 to 6, with grid lines and labels every 1 unit. From left to right, the curve rises to a high turning point at the labeled dot (-1, 3), falls through (0, 1) to a low turning point at the dot (1, -1), and then rises again.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 340 326\" width=\"340\" height=\"326\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"340\" height=\"326\" fill=\"#FAFAFA\"/><g stroke=\"#C8CCD2\" stroke-width=\"1\"><line x1=\"46\" y1=\"28\" x2=\"46\" y2=\"292\"/><line x1=\"78.5\" y1=\"28\" x2=\"78.5\" y2=\"292\"/><line x1=\"111\" y1=\"28\" x2=\"111\" y2=\"292\"/><line x1=\"143.5\" y1=\"28\" x2=\"143.5\" y2=\"292\"/><line x1=\"176\" y1=\"28\" x2=\"176\" y2=\"292\"/><line x1=\"208.5\" y1=\"28\" x2=\"208.5\" y2=\"292\"/><line x1=\"241\" y1=\"28\" x2=\"241\" y2=\"292\"/><line x1=\"273.5\" y1=\"28\" x2=\"273.5\" y2=\"292\"/><line x1=\"306\" y1=\"28\" x2=\"306\" y2=\"292\"/><line x1=\"46\" y1=\"292\" x2=\"306\" y2=\"292\"/><line x1=\"46\" y1=\"265.6\" x2=\"306\" y2=\"265.6\"/><line x1=\"46\" y1=\"239.2\" x2=\"306\" y2=\"239.2\"/><line x1=\"46\" y1=\"212.8\" x2=\"306\" y2=\"212.8\"/><line x1=\"46\" y1=\"186.4\" x2=\"306\" y2=\"186.4\"/><line x1=\"46\" y1=\"160\" x2=\"306\" y2=\"160\"/><line x1=\"46\" y1=\"133.6\" x2=\"306\" y2=\"133.6\"/><line x1=\"46\" y1=\"107.2\" x2=\"306\" y2=\"107.2\"/><line x1=\"46\" y1=\"80.8\" x2=\"306\" y2=\"80.8\"/><line x1=\"46\" y1=\"54.4\" x2=\"306\" y2=\"54.4\"/><line x1=\"46\" y1=\"28\" x2=\"306\" y2=\"28\"/></g><line x1=\"40\" y1=\"186.4\" x2=\"314\" y2=\"186.4\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"176\" y1=\"298\" x2=\"176\" y2=\"20\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><polygon points=\"320,186.4 312,182.4 312,190.4\" fill=\"#1B2264\"/><polygon points=\"176,14 172,22 180,22\" fill=\"#1B2264\"/><text x=\"320\" y=\"177.4\" font-family=\"Roboto, sans-serif\" font-size=\"14\" font-style=\"italic\" fill=\"#1B2264\">x</text><text x=\"185\" y=\"20\" font-family=\"Roboto, sans-serif\" font-size=\"14\" font-style=\"italic\" fill=\"#1B2264\">y</text><polyline points=\"102.04,290.85 103.78,273.71 105.51,257.57 107.24,242.41 108.98,228.2 110.71,214.92 112.44,202.55 114.18,191.06 115.91,180.42 117.64,170.62 119.38,161.63 121.11,153.42 122.84,145.97 124.58,139.26 126.31,133.26 128.04,127.95 129.78,123.31 131.51,119.3 133.24,115.92 134.98,113.12 136.71,110.9 138.44,109.22 140.18,108.06 141.91,107.39 143.64,107.2 145.38,107.46 147.11,108.14 148.84,109.22 150.58,110.68 152.31,112.5 154.04,114.64 155.78,117.08 157.51,119.8 159.24,122.79 160.98,126 162.71,129.42 164.44,133.03 166.18,136.79 167.91,140.7 169.64,144.71 171.38,148.81 173.11,152.98 174.84,157.19 176.58,161.41 178.31,165.62 180.04,169.81 181.78,173.93 183.51,177.98 185.24,181.92 186.98,185.73 188.71,189.4 190.44,192.88 192.18,196.17 193.91,199.23 195.64,202.04 197.38,204.58 199.11,206.83 200.84,208.75 202.58,210.33 204.31,211.54 206.04,212.36 207.78,212.76 209.51,212.72 211.24,212.22 212.98,211.23 214.71,209.72 216.44,207.68 218.18,205.08 219.91,201.89 221.64,198.1 223.38,193.67 225.11,188.59 226.84,182.82 228.58,176.35 230.31,169.15 232.04,161.2 233.78,152.47 235.51,142.94 237.24,132.58 238.98,121.38 240.71,109.3 242.44,96.32 244.18,82.43 245.91,67.59 247.64,51.78 249.38,34.97 249.96,29.15\" fill=\"none\" stroke=\"#324DC7\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><circle cx=\"143.5\" cy=\"107.2\" r=\"4\" fill=\"#324DC7\"/><circle cx=\"208.5\" cy=\"212.8\" r=\"4\" fill=\"#324DC7\"/><text x=\"46\" y=\"201.4\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">−4</text><text x=\"78.5\" y=\"201.4\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">−3</text><text x=\"111\" y=\"201.4\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">−2</text><text x=\"143.5\" y=\"201.4\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">−1</text><text x=\"208.5\" y=\"201.4\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">1</text><text x=\"241\" y=\"201.4\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">2</text><text x=\"273.5\" y=\"201.4\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">3</text><text x=\"306\" y=\"201.4\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">4</text><text x=\"169\" y=\"296\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">−4</text><text x=\"169\" y=\"269.6\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">−3</text><text x=\"169\" y=\"243.2\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">−2</text><text x=\"169\" y=\"216.8\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">−1</text><text x=\"169\" y=\"164\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">1</text><text x=\"169\" y=\"137.6\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">2</text><text x=\"169\" y=\"111.2\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">3</text><text x=\"169\" y=\"84.8\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">4</text><text x=\"169\" y=\"58.4\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">5</text><text x=\"169\" y=\"32\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">6</text><text x=\"169\" y=\"201.4\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">0</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-2$"
+        },
+        {
+          "id": "B",
+          "text": "$-1$"
+        },
+        {
+          "id": "C",
+          "text": "$2$"
+        },
+        {
+          "id": "D",
+          "text": "$4$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The solutions to $f(x) = k$ are the $x$-coordinates of the points where the horizontal line $y = k$ meets the graph. The line meets the graph three times only when it is between the turning points $(-1, 3)$ and $(1, -1)$, so $-1 < k < 3$. Of the choices, only $2$ is in that range.\n\nChoice A is incorrect. The horizontal line $y = -2$ is below the low turning point at $(1, -1)$, so it crosses the graph only once.\n\nChoice B is incorrect. The horizontal line $y = -1$ touches the graph at the turning point $(1, -1)$ and crosses it at one other point, so there are exactly two distinct solutions.\n\nChoice D is incorrect. The horizontal line $y = 4$ is above the high turning point at $(-1, 3)$, so it crosses the graph only once."
+    },
+    {
+      "id": "M-0609",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the equation $\\frac{2}{x - 1} - \\frac{1}{x + 2} = \\frac{k}{(x - 1)(x + 2)}$, $k$ is a constant. If the equation has no solution, which of the following could be the value of $k$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$1$"
+        },
+        {
+          "id": "B",
+          "text": "$5$"
+        },
+        {
+          "id": "C",
+          "text": "$6$"
+        },
+        {
+          "id": "D",
+          "text": "$8$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Multiplying both sides by $(x - 1)(x + 2)$ gives $2(x + 2) - (x - 1) = k$, or $x + 5 = k$, so $x = k - 5$. The equation has no solution only if this value makes a denominator $0$, which happens when $x = 1$ or $x = -2$. If $x = 1$, then $k = 6$. (If $x = -2$, then $k = 3$, which is not a choice.)\n\nChoice A is incorrect. When $k = 1$, $x = 1 - 5 = -4$. This doesn't make any denominator $0$, so it is a solution.\n\nChoice B is incorrect. When $k = 5$, $x = 5 - 5 = 0$. This doesn't make any denominator $0$, so it is a solution.\n\nChoice D is incorrect. When $k = 8$, $x = 8 - 5 = 3$. This doesn't make any denominator $0$, so it is a solution."
+    },
+    {
+      "id": "M-0610",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "$$xy = 24$$ $$x^2 + y^2 = 73$$ If $(x, y)$ is a solution to the given system of equations and $x > y > 0$, what is the value of $x - y$?",
+      "acceptedAnswers": {
+        "exactRational": "5",
+        "acceptedDecimals": [
+          "5"
+        ],
+        "displayAnswer": "5"
+      },
+      "explanation": "Since $(x - y)^2 = x^2 - 2xy + y^2$, the two given equations are enough: $(x - y)^2 = 73 - 2(24) = 25$. Because $x > y$, $x - y$ is positive, so $x - y = 5$. (Check: $x = 8$ and $y = 3$ satisfy both equations.)"
     }
   ]
 }

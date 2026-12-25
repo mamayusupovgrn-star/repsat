@@ -25,7 +25,7 @@ const levelsOf = (ids: string[]) =>
   }, {});
 
 function rightAnswer(q: QuestionInfo): string {
-  return q.type === "mcq" ? q.correctAnswer : q.acceptedAnswers.displayAnswer;
+  return q.type === "mcq" ? q.correctAnswer : (q.acceptedAnswers.exactRational ?? q.acceptedAnswers.acceptedDecimals[0]);
 }
 
 describe("practice test modules", () => {

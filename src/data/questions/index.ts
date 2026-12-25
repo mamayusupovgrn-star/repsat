@@ -52,13 +52,16 @@ export const TEST_SIZES: Record<SectionType, Record<TestLength, { questions: num
 
 const SECTION_NAMES: Record<SectionType, string> = { rw: "Reading & Writing", math: "Math" };
 
-/** One difficulty's pool questions, taken round-robin across topics so every test spreads across skills */
+/**
+ * One difficulty's pool questions, taken round-robin across topics so every test spreads across skills.
+ * It stops at the topic with the fewest: the extra questions of the others would make tests of one skill.
+ */
 function levelQuestions(section: SectionType, level: DifficultyLevel): QuestionInfo[] {
   const perTopic = POOL_TOPICS.filter((t) => t.section === section).map((t) =>
     t.questions.filter((q) => q.difficulty === level),
   );
-  const longest = Math.max(0, ...perTopic.map((qs) => qs.length));
-  return Array.from({ length: longest }, (_, i) => perTopic.flatMap((qs) => qs[i] ?? [])).flat();
+  const rounds = Math.min(...perTopic.map((qs) => qs.length));
+  return Array.from({ length: rounds }, (_, i) => perTopic.map((qs) => qs[i])).flat();
 }
 
 /** How many tests of this length one difficulty can fill (the levels are the same size) */
