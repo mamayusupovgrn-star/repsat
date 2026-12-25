@@ -270,6 +270,52 @@
       "explanation": "Subtract $9$ from both sides to get $-2x < -8$. Divide both sides by $-2$ and reverse the inequality sign, because you are dividing by a negative number: $x > 4$. The value $4$ itself does not work, since $-2(4) + 9 = 1$, which is not less than $1$. The least integer greater than $4$ is $5$. Check: $-2(5) + 9 = -1$, and $-1 < 1$."
     },
     {
+      "id": "M-1026",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A pottery class must have at least $12$ students and can have at most $30$ students. Which inequality represents all possible values of $n$, the number of students in the class?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$12 < n < 30$"
+        },
+        {
+          "id": "B",
+          "text": "$n \\le 12$"
+        },
+        {
+          "id": "C",
+          "text": "$n \\ge 30$"
+        },
+        {
+          "id": "D",
+          "text": "$12 \\le n \\le 30$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. At least $12$ students means $n \\ge 12$, and at most $30$ students means $n \\le 30$. Together, these are $12 \\le n \\le 30$.\n\nChoice A is incorrect. This leaves out $12$ and $30$, which are both allowed.\n\nChoice B is incorrect. This gives the numbers of students that are $12$ or less, but $12$ is the least number allowed.\n\nChoice C is incorrect. This gives the numbers of students that are $30$ or more, but $30$ is the greatest number allowed."
+    },
+    {
+      "id": "M-1027",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "Each shelf in a library can hold at most $24$ books. What is the least number of shelves needed to hold $200$ books?",
+      "acceptedAnswers": {
+        "exactRational": "9",
+        "acceptedDecimals": [
+          "9"
+        ],
+        "displayAnswer": "9"
+      },
+      "explanation": "With $s$ shelves, the library can hold at most $24s$ books, so $24s \\ge 200$. Dividing both sides by $24$ gives $s \\ge 8.33\\ldots$. The number of shelves must be a whole number, so the least number of shelves is $9$."
+    },
+    {
       "id": "M-0061",
       "section": "math",
       "domain": "Algebra",

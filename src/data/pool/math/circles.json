@@ -298,6 +298,64 @@
       "explanation": "Choice D is correct. A line tangent to a circle is perpendicular to the radius drawn to the point of tangency, so angle $OTP$ is a right angle. That makes triangle $OTP$ a right triangle with hypotenuse $\\overline{OP}$. By the Pythagorean theorem, $OP^2 = OT^2 + PT^2 = 8^2 + 15^2 = 64 + 225 = 289$, so $OP = \\sqrt{289} = 17$.\n\nChoice A is incorrect. This is $\\sqrt{8 + 15}$, which adds the side lengths without squaring them first.\n\nChoice B is incorrect. This is $15 - 8$, the difference of the two given lengths. The sides of a right triangle are related by the Pythagorean theorem, not by subtraction.\n\nChoice C is incorrect. This is $\\sqrt{15^2 - 8^2}$, which treats $\\overline{OP}$ as a leg of the right triangle instead of the hypotenuse."
     },
     {
+      "id": "M-0986",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The area of a circle is $49\\pi$ square feet. What is the circumference, in feet, of the circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$7\\pi$"
+        },
+        {
+          "id": "B",
+          "text": "$14\\pi$"
+        },
+        {
+          "id": "C",
+          "text": "$28\\pi$"
+        },
+        {
+          "id": "D",
+          "text": "$98\\pi$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The area of a circle with radius $r$ is $\\pi r^2$, so $r^2 = 49$ and $r = 7$. The circumference is $2\\pi r = 14\\pi$ feet.\n\nChoice A is incorrect. This is $\\pi r$. The circumference is $2\\pi r$.\n\nChoice C is incorrect. This is $4\\pi r$, twice the circumference.\n\nChoice D is incorrect. This doubles the area instead of finding the circumference from the radius."
+    },
+    {
+      "id": "M-0987",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In a circle with a radius of $8$, a sector has a central angle of $90^\\circ$. What is the area of the sector?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$4\\pi$"
+        },
+        {
+          "id": "B",
+          "text": "$16\\pi$"
+        },
+        {
+          "id": "C",
+          "text": "$32\\pi$"
+        },
+        {
+          "id": "D",
+          "text": "$64\\pi$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The area of the whole circle is $\\pi(8)^2 = 64\\pi$. A central angle of $90^\\circ$ is $\\frac{90}{360} = \\frac{1}{4}$ of the circle, so the area of the sector is $\\frac{1}{4}(64\\pi) = 16\\pi$.\n\nChoice A is incorrect. This is the length of the arc of the sector, $\\frac{1}{4}(16\\pi)$, not its area.\n\nChoice C is incorrect. This is the area of half of the circle.\n\nChoice D is incorrect. This is the area of the whole circle."
+    },
+    {
       "id": "M-0491",
       "section": "math",
       "domain": "Geometry and Trigonometry",
@@ -614,6 +672,64 @@
         "displayAnswer": "150"
       },
       "explanation": "An arc is the same fraction of the circumference as its central angle is of $360^\\circ$. The circumference of the circle is $2\\pi(12) = 24\\pi$, so minor arc $AB$ is $\\frac{10\\pi}{24\\pi} = \\frac{5}{12}$ of the circle. Therefore angle $AOB$ measures $\\frac{5}{12} \\cdot 360^\\circ = 150^\\circ$.\n\nYou can also work in radians: the central angle is $\\frac{\\text{arc length}}{\\text{radius}} = \\frac{10\\pi}{12} = \\frac{5\\pi}{6}$ radians, and $\\frac{5\\pi}{6} \\cdot \\frac{180^\\circ}{\\pi} = 150^\\circ$."
+    },
+    {
+      "id": "M-0988",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, the points $(-2, 3)$ and $(6, 9)$ are the endpoints of a diameter of a circle. Which equation represents the circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$(x + 2)^2 + (y + 6)^2 = 25$"
+        },
+        {
+          "id": "B",
+          "text": "$(x - 2)^2 + (y - 6)^2 = 25$"
+        },
+        {
+          "id": "C",
+          "text": "$(x - 2)^2 + (y - 6)^2 = 100$"
+        },
+        {
+          "id": "D",
+          "text": "$(x - 4)^2 + (y - 3)^2 = 25$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The center is the midpoint of the diameter, $\\left(\\frac{-2 + 6}{2}, \\frac{3 + 9}{2}\\right) = (2, 6)$. The length of the diameter is $\\sqrt{8^2 + 6^2} = 10$, so the radius is $5$. The equation is $(x - 2)^2 + (y - 6)^2 = 25$.\n\nChoice A is incorrect. This circle has its center at $(-2, -6)$.\n\nChoice C is incorrect. This uses the length of the diameter, $10$, as the radius.\n\nChoice D is incorrect. This uses half of the difference of the coordinates, $(4, 3)$, as the center instead of half of their sum."
+    },
+    {
+      "id": "M-0989",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In a circle, an arc with a central angle of $120^\\circ$ has a length of $6\\pi$. What is the area of the circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$18\\pi$"
+        },
+        {
+          "id": "B",
+          "text": "$27\\pi$"
+        },
+        {
+          "id": "C",
+          "text": "$81\\pi$"
+        },
+        {
+          "id": "D",
+          "text": "$324\\pi$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The arc is $\\frac{120}{360} = \\frac{1}{3}$ of the circumference, so the circumference is $3(6\\pi) = 18\\pi$. Then $2\\pi r = 18\\pi$, so $r = 9$. The area of the circle is $\\pi(9)^2 = 81\\pi$.\n\nChoice A is incorrect. This is the circumference of the circle, not its area.\n\nChoice B is incorrect. This is the area of the sector with a central angle of $120^\\circ$, not of the whole circle.\n\nChoice D is incorrect. This uses the diameter, $18$, as the radius."
     },
     {
       "id": "M-0501",

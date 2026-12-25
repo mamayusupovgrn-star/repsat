@@ -298,6 +298,62 @@
       "explanation": "Choice C is correct. In a right triangle, the cosine of an acute angle is the length of the adjacent leg divided by the length of the hypotenuse. Angle $C$ is the right angle, so the hypotenuse is $AB = 20$, and the leg adjacent to angle $A$ is $AC$. So $\\frac{AC}{20} = \\frac{4}{5}$. Multiplying both sides by $20$ gives $AC = \\frac{4}{5} \\cdot 20 = 16$.\n\nChoice A is incorrect. This uses the numerator of $\\frac{4}{5}$ as the side length. The ratio $\\frac{4}{5}$ compares $AC$ with $AB$, and $AB$ is $20$, not $5$, so $AC$ isn't $4$.\n\nChoice B is incorrect. This is the length of $BC$. It comes from mixing up the two legs: treating $BC$ as the leg adjacent to angle $A$ gives $BC = 16$, and then $AC = \\sqrt{20^2 - 16^2} = 12$.\n\nChoice D is incorrect. This comes from setting up the ratio upside down, $\\frac{20}{AC} = \\frac{4}{5}$, which divides $20$ by $\\frac{4}{5}$ instead of multiplying. A leg can't be longer than the hypotenuse."
     },
     {
+      "id": "M-1013",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In the right triangle shown, what is the value of $\\sin A$?",
+      "assets": [
+        {
+          "id": "M-1013-SVG1",
+          "kind": "svg",
+          "title": "Right triangle ABC",
+          "altText": "Triangle ABC with a right angle at C. A is at the bottom left, C is at the bottom right and B is directly above C. Side AC is labeled 15, side BC is labeled 8 and side AB is labeled 17.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 310 225\" width=\"310\" height=\"225\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"310\" height=\"225\" fill=\"#FAFAFA\"/><polygon points=\"40,190 265,190 265,70\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polyline points=\"254,190 254,179 265,179\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"26\" y=\"196\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"282\" y=\"200\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"278\" y=\"64\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"152\" y=\"211\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">15</text><text x=\"283\" y=\"135\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">8</text><text x=\"142\" y=\"122\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">17</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{8}{17}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{8}{15}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{15}{17}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{17}{8}$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The sine of an acute angle in a right triangle is the length of the side opposite the angle divided by the length of the hypotenuse. The side opposite angle $A$ has a length of $8$, and the hypotenuse has a length of $17$, so $\\sin A = \\frac{8}{17}$.\n\nChoice B is incorrect. This is $\\tan A$, the opposite side divided by the adjacent side.\n\nChoice C is incorrect. This is $\\cos A$, the adjacent side divided by the hypotenuse.\n\nChoice D is incorrect. This divides the hypotenuse by the opposite side. The sine of an angle can't be greater than $1$."
+    },
+    {
+      "id": "M-1014",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "A rectangular screen is $12$ inches long and $9$ inches wide. What is the length, in inches, of a diagonal of the screen?",
+      "acceptedAnswers": {
+        "exactRational": "15",
+        "acceptedDecimals": [
+          "15"
+        ],
+        "displayAnswer": "15"
+      },
+      "explanation": "A diagonal of the rectangle is the hypotenuse of a right triangle with legs of lengths $12$ and $9$. Its length is $\\sqrt{12^2 + 9^2} = \\sqrt{225} = 15$ inches."
+    },
+    {
       "id": "M-0461",
       "section": "math",
       "domain": "Geometry and Trigonometry",
@@ -593,6 +649,52 @@
         "displayAnswer": "7/24 (or .2916, .2917, 0.291, 0.292)"
       },
       "explanation": "Because angle $C$ is the right angle, $\\overline{AB}$ is the hypotenuse. By the Pythagorean theorem, $AC^2 + BC^2 = AB^2$, so $AC^2 = 25^2 - 7^2 = 625 - 49 = 576$ and $AC = 24$. The tangent of angle $A$ is the length of the side opposite angle $A$ divided by the length of the side adjacent to angle $A$: $\\tan A = \\frac{BC}{AC} = \\frac{7}{24}$. Its decimal form is $0.2916...$, so $.2916$, $.2917$, $0.291$ and $0.292$ are also accepted."
+    },
+    {
+      "id": "M-1015",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The perimeter of an equilateral triangle is $24$ centimeters. What is the area, in square centimeters, of the triangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$16\\sqrt{3}$"
+        },
+        {
+          "id": "B",
+          "text": "$32$"
+        },
+        {
+          "id": "C",
+          "text": "$32\\sqrt{3}$"
+        },
+        {
+          "id": "D",
+          "text": "$144\\sqrt{3}$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Each side has a length of $\\frac{24}{3} = 8$ centimeters. The height divides the triangle into two $30^\\circ$-$60^\\circ$-$90^\\circ$ triangles, each with a hypotenuse of $8$ and a shorter leg of $4$, so the height is $4\\sqrt{3}$. The area is $\\frac{1}{2}(8)(4\\sqrt{3}) = 16\\sqrt{3}$ square centimeters.\n\nChoice B is incorrect. This is $\\frac{1}{2}(8)(8)$. It uses the length of a side as the height.\n\nChoice C is incorrect. This is $8(4\\sqrt{3})$. It leaves out the $\\frac{1}{2}$ in the formula for the area.\n\nChoice D is incorrect. This uses the perimeter, $24$, as the length of a side."
+    },
+    {
+      "id": "M-1016",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "In right triangle $ABC$, angle $C$ is the right angle, $\\cos A = \\frac{3}{5}$, and $BC = 24$. What is the length of $\\overline{AB}$?",
+      "acceptedAnswers": {
+        "exactRational": "30",
+        "acceptedDecimals": [
+          "30"
+        ],
+        "displayAnswer": "30"
+      },
+      "explanation": "Since $\\cos A = \\frac{AC}{AB} = \\frac{3}{5}$, let $AC = 3k$ and $AB = 5k$. By the Pythagorean theorem, $BC = \\sqrt{(5k)^2 - (3k)^2} = 4k$. So $4k = 24$ and $k = 6$, and $AB = 5(6) = 30$."
     },
     {
       "id": "M-0471",

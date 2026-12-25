@@ -294,6 +294,64 @@
       "explanation": "Choice A is correct. To estimate a percent for all of the company's customers, the sample should be selected at random from that population. Choosing $100$ customers at random from a list of all customers gives every customer the same chance of being selected, so the sample is likely to represent all the customers.\n\nChoice B is incorrect. This is a convenience sample. Customers who visit the website on a Monday may differ from other customers, so they may not represent all the customers.\n\nChoice C is incorrect. Customers who choose to reply are volunteers, and they may care more about recyclable boxes than other customers do. A self-selected sample may not represent all the customers.\n\nChoice D is incorrect. This sample is random, but it's drawn from the wrong population. Many city residents aren't customers, and many customers may live in other places."
     },
     {
+      "id": "M-0990",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A researcher selected $40$ players at random from all the basketball players at a college and found the mean number of hours that they slept per night. What is the largest group to which the results of this study can be generalized?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The $40$ players in the sample only"
+        },
+        {
+          "id": "B",
+          "text": "All the students at the college"
+        },
+        {
+          "id": "C",
+          "text": "All college basketball players in the country"
+        },
+        {
+          "id": "D",
+          "text": "All the basketball players at the college"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The players in the sample were selected at random from all the basketball players at the college, so the results can be generalized to that group.\n\nChoice A is incorrect. Since the sample was selected at random, its results can be generalized to the whole group from which it was selected.\n\nChoice B is incorrect. The sample included only basketball players, who may sleep more or less than other students do.\n\nChoice C is incorrect. The sample included only players at one college, and players at other colleges may be different."
+    },
+    {
+      "id": "M-0991",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A researcher asked $200$ adults how much tea they usually drink and then measured their heart rates. The adults who drank more tea had lower heart rates, on average. The researcher wants to find out whether drinking tea causes a lower heart rate. Which of the following would be the best next step?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Randomly assigning some adults to drink tea and others not to, and then comparing their heart rates"
+        },
+        {
+          "id": "B",
+          "text": "Asking another $200$ adults the same question and then measuring their heart rates"
+        },
+        {
+          "id": "C",
+          "text": "Measuring the heart rates of only the adults who said that they drink tea"
+        },
+        {
+          "id": "D",
+          "text": "Letting some adults choose to drink tea and others choose not to, and then comparing their heart rates"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. With random assignment, the two groups are likely to be alike in other ways, so a difference in their heart rates could be credited to the tea.\n\nChoice B is incorrect. This would repeat the first study. It could show again that the two are related, but not that one causes the other.\n\nChoice C is incorrect. This would leave no adults who do not drink tea for comparison.\n\nChoice D is incorrect. The adults who choose tea may differ in other ways from those who do not, so a difference in heart rates might not be caused by the tea."
+    },
+    {
       "id": "M-0371",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",

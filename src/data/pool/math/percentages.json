@@ -314,6 +314,52 @@
       "explanation": "Choice D is correct. The table shows $200$ boxes in Room A, and $120$ of them contain cables. So the percent is $\\frac{120}{200} = 0.60$, or $60\\%$.\n\nChoice A is incorrect. This is $\\frac{120}{800}$, the percent of all the boxes in the warehouse that are cable boxes in Room A.\n\nChoice B is incorrect. This is $\\frac{200}{800}$, the percent of all the boxes in the warehouse that are in Room A.\n\nChoice C is incorrect. This is $\\frac{120}{300}$, the percent of all the cable boxes that are in Room A."
     },
     {
+      "id": "M-1001",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "$30$ is $40\\%$ of what number?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$12$"
+        },
+        {
+          "id": "B",
+          "text": "$42$"
+        },
+        {
+          "id": "C",
+          "text": "$70$"
+        },
+        {
+          "id": "D",
+          "text": "$75$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Let $x$ be the number. Then $0.40x = 30$, so $x = \\frac{30}{0.40} = 75$.\n\nChoice A is incorrect. This is $40\\%$ of $30$.\n\nChoice B is incorrect. This is $30$ increased by $40\\%$ of $30$.\n\nChoice C is incorrect. This adds $40$ to $30$."
+    },
+    {
+      "id": "M-1002",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "The bill for a meal at a restaurant is $\\$45$. A customer adds a tip that is $20\\%$ of the bill. What is the total amount, in dollars, that the customer pays?",
+      "acceptedAnswers": {
+        "exactRational": "54",
+        "acceptedDecimals": [
+          "54"
+        ],
+        "displayAnswer": "54"
+      },
+      "explanation": "The tip is $0.20(45) = 9$ dollars, so the total amount is $45 + 9 = 54$ dollars."
+    },
+    {
       "id": "M-0221",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -612,6 +658,52 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is correct. A $6\\%$ decrease leaves $100\\% - 6\\% = 94\\%$ of the original amount, so in October the mill wove $0.94w$ meters of fabric. The total for the two months is $w + 0.94w = 1.94w$ meters.\n\nChoice A is incorrect. This is $6\\%$ of $w$, the amount by which October's output fell short of September's, not an amount of fabric the mill wove.\n\nChoice B is incorrect. This is the fabric woven in October only. It leaves out the $w$ meters woven in September.\n\nChoice D is incorrect. This is $w + 1.06w$, which treats the $6\\%$ change as an increase instead of a decrease."
+    },
+    {
+      "id": "M-1003",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "At a school, $55\\%$ of the students are girls and $45\\%$ are boys. If $20\\%$ of the girls and $30\\%$ of the boys play a musical instrument, what percent of all the students at the school play a musical instrument?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$24.5\\%$"
+        },
+        {
+          "id": "B",
+          "text": "$25\\%$"
+        },
+        {
+          "id": "C",
+          "text": "$25.5\\%$"
+        },
+        {
+          "id": "D",
+          "text": "$50\\%$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Suppose that the school has $100$ students, $55$ girls and $45$ boys. Then $0.20(55) = 11$ of the girls and $0.30(45) = 13.5$ of the boys, on average, play an instrument. That is $11 + 13.5 = 24.5$ out of every $100$ students, or $24.5\\%$.\n\nChoice B is incorrect. This is the average of $20\\%$ and $30\\%$, which would be correct only if there were as many girls as boys.\n\nChoice C is incorrect. This uses $20\\%$ for the boys and $30\\%$ for the girls.\n\nChoice D is incorrect. This adds $20\\%$ and $30\\%$, which are percents of two different groups."
+    },
+    {
+      "id": "M-1004",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "The price of a coat was reduced by $20\\%$. A customer then used a coupon for $\\$10$ off the reduced price and paid $\\$62$ for the coat. What was the price, in dollars, of the coat before it was reduced?",
+      "acceptedAnswers": {
+        "exactRational": "90",
+        "acceptedDecimals": [
+          "90"
+        ],
+        "displayAnswer": "90"
+      },
+      "explanation": "Let $p$ be the price, in dollars, before the reduction. The reduced price is $0.80p$, and with the coupon the customer paid $0.80p - 10 = 62$. Then $0.80p = 72$, so $p = 90$."
     },
     {
       "id": "M-0231",

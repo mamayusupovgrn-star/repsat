@@ -366,6 +366,52 @@
       "explanation": "Choice D is correct. The original $8$ values have a sum of $53$, so the original mean is $\\frac{53}{8} = 6.625$ minutes. Without $26$, the sum is $27$ and there are $7$ values, so the new mean is $\\frac{27}{7} \\approx 3.86$ minutes. The mean decreases. The original median is the mean of the $4$th and $5$th values, $\\frac{4 + 4}{2} = 4$. The new list, $2$, $3$, $3$, $4$, $4$, $5$, $6$, has $7$ values, so its median is the $4$th value, $4$. The median stays the same.\n\nChoice A is incorrect. Removing a value doesn't always change the median. Here the middle of the data is still $4$ after $26$ is removed.\n\nChoice B is incorrect. This switches the two measures. The mean is the measure that is pulled strongly by a very large value like $26$.\n\nChoice C is incorrect. Removing a value that is much greater than the others makes the mean smaller, not larger."
     },
     {
+      "id": "M-0998",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The numbers of books that six students read last summer are $12$, $7$, $15$, $9$, $20$, and $10$. What is the median of these numbers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$10$"
+        },
+        {
+          "id": "B",
+          "text": "$11$"
+        },
+        {
+          "id": "C",
+          "text": "$12$"
+        },
+        {
+          "id": "D",
+          "text": "$13$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. In order, the numbers are $7$, $9$, $10$, $12$, $15$, and $20$. There are six numbers, so the median is the mean of the two in the middle, $10$ and $12$, which is $11$.\n\nChoice A is incorrect. This is only one of the two middle numbers. With an even count of numbers, the median is the mean of the two in the middle.\n\nChoice C is incorrect. This is the mean of $15$ and $9$, the two middle numbers in the list before it is put in order.\n\nChoice D is incorrect. This is $20 - 7$, the range of the numbers."
+    },
+    {
+      "id": "M-0999",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "The low temperatures, in degrees Celsius, in a town on five days were $-3$, $5$, $2$, $8$, and $-1$. What is the range, in degrees Celsius, of these temperatures?",
+      "acceptedAnswers": {
+        "exactRational": "11",
+        "acceptedDecimals": [
+          "11"
+        ],
+        "displayAnswer": "11"
+      },
+      "explanation": "The range is the difference between the greatest and the least values. The greatest is $8$ and the least is $-3$, so the range is $8 - (-3) = 11$ degrees Celsius."
+    },
+    {
       "id": "M-0251",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -817,6 +863,23 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is correct. From the box plot, the first quartile is $12$ hours and the third quartile is $18$ hours, so the interquartile range (IQR) before the update is $18 - 12 = 6$ hours. Increasing every battery life by $20\\%$ multiplies every value by $1.2$. Multiplying every value by the same positive number keeps the values in the same order, so the new quartiles are $1.2(12) = 14.4$ hours and $1.2(18) = 21.6$ hours. The new IQR is $21.6 - 14.4 = 7.2$ hours, which is $1.2$ times the original IQR.\n\nChoice A is incorrect. This is the amount by which the IQR increases, $0.2(6) = 1.2$ hours, not the IQR after the update.\n\nChoice B is incorrect. This is the IQR before the update. The IQR would stay the same if the same number of hours were added to every battery life, but a $20\\%$ increase adds more hours to longer battery lives, which stretches the data.\n\nChoice D is incorrect. This is the range after the update, $1.2(24 - 9) = 18$ hours, not the interquartile range."
+    },
+    {
+      "id": "M-1000",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "The mean of $8$ numbers was calculated to be $15$. Later, it was found that one of the numbers, $21$, had been entered by mistake as $29$. What is the correct mean of the $8$ numbers?",
+      "acceptedAnswers": {
+        "exactRational": "14",
+        "acceptedDecimals": [
+          "14"
+        ],
+        "displayAnswer": "14"
+      },
+      "explanation": "The sum that was used is $8(15) = 120$. The number entered was $29 - 21 = 8$ too great, so the correct sum is $120 - 8 = 112$. The correct mean is $\\frac{112}{8} = 14$."
     },
     {
       "id": "M-0261",

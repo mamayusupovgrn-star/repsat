@@ -308,6 +308,52 @@
       "explanation": "The three angles of a triangle add up to $180^\\circ$, and angle $S$ is a right angle, so it measures $90^\\circ$. That leaves $180 - 90 - 38 = 52$, so angle $T$ measures $52^\\circ$."
     },
     {
+      "id": "M-0994",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "In quadrilateral $ABCD$, the measures of angles $A$, $B$, and $C$ are $85^\\circ$, $95^\\circ$, and $110^\\circ$, respectively. What is the measure, in degrees, of angle $D$?",
+      "acceptedAnswers": {
+        "exactRational": "70",
+        "acceptedDecimals": [
+          "70"
+        ],
+        "displayAnswer": "70"
+      },
+      "explanation": "The sum of the measures of the angles of a quadrilateral is $360^\\circ$. So the measure of angle $D$ is $360 - 85 - 95 - 110 = 70$ degrees."
+    },
+    {
+      "id": "M-0995",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The sides of a triangle have lengths $5$, $7$, and $9$. In a similar triangle, the longest side has a length of $27$. What is the length of the shortest side of the similar triangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$15$"
+        },
+        {
+          "id": "B",
+          "text": "$21$"
+        },
+        {
+          "id": "C",
+          "text": "$23$"
+        },
+        {
+          "id": "D",
+          "text": "$45$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The longest sides correspond, so each side of the similar triangle is $\\frac{27}{9} = 3$ times as long as the corresponding side of the first triangle. The shortest side has a length of $3(5) = 15$.\n\nChoice B is incorrect. This is $3(7)$, the length of the third side of the similar triangle.\n\nChoice C is incorrect. This adds $18$, the difference between $27$ and $9$, to $5$. The sides of similar triangles have equal ratios, not equal differences.\n\nChoice D is incorrect. This is $5(9)$. It multiplies two sides of the first triangle."
+    },
+    {
       "id": "M-0431",
       "section": "math",
       "domain": "Geometry and Trigonometry",
@@ -704,6 +750,62 @@
         "displayAnswer": "15"
       },
       "explanation": "The base, stop A and stop B are the vertices of a triangle. By the triangle inequality, each side of a triangle is shorter than the sum of the other two sides and longer than their difference. So the return leg, $d$ kilometers, satisfies $5 - 3 < d < 5 + 3$, or $2 < d < 8$. The greatest whole number less than $8$ is $7$, so the longest possible return leg is $7$ kilometers. The greatest possible total length of the route is $3 + 5 + 7 = 15$ kilometers."
+    },
+    {
+      "id": "M-0996",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In the figure, $AB = AC$, and side $\\overline{BC}$ of triangle $ABC$ is extended to point $D$. What is the measure of angle $A$?",
+      "assets": [
+        {
+          "id": "M-0996-SVG1",
+          "kind": "svg",
+          "title": "Isosceles triangle ABC with side BC extended to D",
+          "altText": "Triangle ABC with A at the top, B at the bottom left and C at the bottom right. Sides AB and AC are equal in length. Side BC is extended to the right to point D. Angle B is labeled (3x + 2) degrees, and angle ACD is labeled (7x minus 2) degrees. The figure is not drawn to scale.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 330 250\" width=\"330\" height=\"250\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"330\" height=\"250\" fill=\"#FAFAFA\"/><polygon points=\"125,40 50,190 200,190\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"200\" y1=\"190\" x2=\"300\" y2=\"190\" stroke=\"#1B2264\" stroke-width=\"2\"/><text x=\"125\" y=\"30\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"38\" y=\"196\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"200\" y=\"210\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"314\" y=\"195\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">D</text><text x=\"104\" y=\"182\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">(3x + 2)°</text><text x=\"239\" y=\"180\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">(7x − 2)°</text><text x=\"165\" y=\"238\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">Note: Figure not drawn to scale.</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$18^\\circ$"
+        },
+        {
+          "id": "B",
+          "text": "$56^\\circ$"
+        },
+        {
+          "id": "C",
+          "text": "$68^\\circ$"
+        },
+        {
+          "id": "D",
+          "text": "$124^\\circ$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Since $AB = AC$, angles $B$ and $ACB$ have equal measures. Angles $ACB$ and $ACD$ form a straight line, so $(3x + 2) + (7x - 2) = 180$. Then $10x = 180$ and $x = 18$. The measures of angles $B$ and $ACB$ are each $3(18) + 2 = 56$ degrees, so the measure of angle $A$ is $180^\\circ - 56^\\circ - 56^\\circ = 68^\\circ$.\n\nChoice A is incorrect. This is the value of $x$, not the measure of an angle.\n\nChoice B is incorrect. This is the measure of angle $B$ and of angle $ACB$, not of angle $A$.\n\nChoice D is incorrect. This is the measure of angle $ACD$."
+    },
+    {
+      "id": "M-0997",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "Each interior angle of a regular polygon measures $156^\\circ$. How many sides does the polygon have?",
+      "acceptedAnswers": {
+        "exactRational": "15",
+        "acceptedDecimals": [
+          "15"
+        ],
+        "displayAnswer": "15"
+      },
+      "explanation": "Each exterior angle of the polygon measures $180^\\circ - 156^\\circ = 24^\\circ$. The measures of the exterior angles add up to $360^\\circ$, so the polygon has $\\frac{360}{24} = 15$ sides."
     },
     {
       "id": "M-0441",

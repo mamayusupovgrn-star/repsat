@@ -300,6 +300,52 @@
       "explanation": "Choice C is correct. In $25$ minutes, $40 \\cdot 25 = 1{,}000$ liters of water drain out. The tank started with $2{,}400$ liters, so $2{,}400 - 1{,}000 = 1{,}400$ liters are left.\n\nChoice A is incorrect. This is $\\frac{2{,}400}{40}$, the number of minutes it takes the full tank to drain completely, not the amount of water left after $25$ minutes.\n\nChoice B is incorrect. This is the amount of water that drains out in $25$ minutes, not the amount left in the tank.\n\nChoice D is incorrect. This adds the $1{,}000$ liters to the starting amount instead of subtracting them."
     },
     {
+      "id": "M-1009",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A printer prints $18$ pages in $45$ seconds. At this rate, how many pages does it print in $5$ minutes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2$"
+        },
+        {
+          "id": "B",
+          "text": "$24$"
+        },
+        {
+          "id": "C",
+          "text": "$90$"
+        },
+        {
+          "id": "D",
+          "text": "$120$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Five minutes is $5(60) = 300$ seconds. The printer prints $\\frac{18}{45} = 0.4$ page per second, so in $300$ seconds it prints $0.4(300) = 120$ pages.\n\nChoice A is incorrect. This is $0.4(5)$. It uses $5$ seconds instead of $5$ minutes.\n\nChoice B is incorrect. This is $0.4(60)$, the number of pages in $1$ minute.\n\nChoice C is incorrect. This is $18(5)$, which would be correct if the printer took a full minute to print $18$ pages."
+    },
+    {
+      "id": "M-1010",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "A package weighs $3.5$ pounds. Given that $1$ pound is equal to $16$ ounces, how many ounces does the package weigh?",
+      "acceptedAnswers": {
+        "exactRational": "56",
+        "acceptedDecimals": [
+          "56"
+        ],
+        "displayAnswer": "56"
+      },
+      "explanation": "Each pound is $16$ ounces, so $3.5$ pounds is $3.5(16) = 56$ ounces."
+    },
+    {
       "id": "M-0191",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -582,6 +628,52 @@
       ],
       "correctAnswer": "D",
       "explanation": "Choice D is correct. In the ratio $4$ to $7$, the build team has $7 - 4 = 3$ more parts than the programming team. These $3$ parts equal $9$ members, so each part is $\\frac{9}{3} = 3$ members. The programming team has $4 \\cdot 3 = 12$ members and the build team has $7 \\cdot 3 = 21$ members, so the club has $12 + 21 = 33$ members.\n\nChoice A is incorrect. This is $4 + 7 = 11$, the total number of parts in the ratio, not the number of members.\n\nChoice B is incorrect. This is the number of members on the programming team only.\n\nChoice C is incorrect. This is the number of members on the build team only."
+    },
+    {
+      "id": "M-1011",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A $40$-liter mixture contains syrup and water in a ratio of $1$ to $4$. How many liters of water must be added so that the ratio of syrup to water is $1$ to $7$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$3$"
+        },
+        {
+          "id": "B",
+          "text": "$24$"
+        },
+        {
+          "id": "C",
+          "text": "$30$"
+        },
+        {
+          "id": "D",
+          "text": "$56$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The mixture has $1 + 4 = 5$ equal parts, each of $\\frac{40}{5} = 8$ liters, so it contains $8$ liters of syrup and $32$ liters of water. For a ratio of $1$ to $7$, there must be $7(8) = 56$ liters of water. So $56 - 32 = 24$ liters must be added.\n\nChoice A is incorrect. This is $7 - 4$, the increase in the number of parts. Each part is $8$ liters.\n\nChoice C is incorrect. This treats $\\frac{1}{4}$ of the mixture, $10$ liters, as syrup and adds $3$ more parts of $10$ liters.\n\nChoice D is incorrect. This is the total amount of water needed, not the amount to be added."
+    },
+    {
+      "id": "M-1012",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "In a bread recipe, the ratio of cups of flour to cups of milk is $5$ to $2$, and the ratio of cups of milk to cups of oats is $3$ to $4$. If a baker uses $45$ cups of flour, how many cups of oats should the baker use?",
+      "acceptedAnswers": {
+        "exactRational": "24",
+        "acceptedDecimals": [
+          "24"
+        ],
+        "displayAnswer": "24"
+      },
+      "explanation": "The ratio of flour to milk is $5$ to $2$, so with $45 = 9(5)$ cups of flour the baker uses $9(2) = 18$ cups of milk. The ratio of milk to oats is $3$ to $4$, so with $18 = 6(3)$ cups of milk the baker uses $6(4) = 24$ cups of oats."
     },
     {
       "id": "M-0201",

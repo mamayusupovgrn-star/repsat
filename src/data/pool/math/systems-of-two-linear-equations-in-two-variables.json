@@ -280,6 +280,52 @@
       "explanation": "The $y$-terms are $3y$ and $-3y$, so adding the two equations eliminates $y$: $(4x + 2x) + (3y - 3y) = 26 + 4$, which gives $6x = 30$, so $x = 5$. Substituting $5$ for $x$ in the first equation gives $4(5) + 3y = 26$, or $20 + 3y = 26$. So $3y = 6$ and $y = 2$. Check in the second equation: $2(5) - 3(2) = 10 - 6 = 4$."
     },
     {
+      "id": "M-1028",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "$$2x + y = 13$$ $$x - y = 2$$ What is the solution $(x, y)$ to the given system of equations?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$(5, 3)$"
+        },
+        {
+          "id": "B",
+          "text": "$(3, 5)$"
+        },
+        {
+          "id": "C",
+          "text": "$(4, 5)$"
+        },
+        {
+          "id": "D",
+          "text": "$(6, 4)$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Adding the two equations gives $3x = 15$, so $x = 5$. Substituting $5$ for $x$ in $x - y = 2$ gives $5 - y = 2$, so $y = 3$.\n\nChoice B is incorrect. This reverses the values of $x$ and $y$. It does not satisfy the second equation, since $3 - 5 = -2$.\n\nChoice C is incorrect. This satisfies the first equation but not the second, since $4 - 5 = -1$.\n\nChoice D is incorrect. This satisfies the second equation but not the first, since $2(6) + 4 = 16$."
+    },
+    {
+      "id": "M-1029",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "$$y = 3x - 5$$ $$y = x + 3$$ The solution to the given system of equations is $(4, k)$. What is the value of $k$?",
+      "acceptedAnswers": {
+        "exactRational": "7",
+        "acceptedDecimals": [
+          "7"
+        ],
+        "displayAnswer": "7"
+      },
+      "explanation": "The point $(4, k)$ satisfies both equations. Substituting $4$ for $x$ in the second equation gives $k = 4 + 3 = 7$. The first equation gives the same value: $3(4) - 5 = 7$."
+    },
+    {
       "id": "M-0079",
       "section": "math",
       "domain": "Algebra",

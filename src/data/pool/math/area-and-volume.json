@@ -298,6 +298,52 @@
       "explanation": "Choice A is correct. The volume of a cone is $V = \\frac{1}{3}\\pi r^2 h$. The diameter of the base is $6$ centimeters, so the radius is $r = \\frac{6}{2} = 3$ centimeters. Then $V = \\frac{1}{3}\\pi(3)^2(10) = \\frac{1}{3}\\pi(90) = 30\\pi$ cubic centimeters.\n\nChoice B is incorrect. This is $\\pi(3)^2(10)$, the volume of a cylinder with the same radius and height. The volume of a cone includes a factor of $\\frac{1}{3}$.\n\nChoice C is incorrect. This is $\\frac{1}{3}\\pi(10)^2(3)$, which switches the radius and the height.\n\nChoice D is incorrect. This is $\\frac{1}{3}\\pi(6)^2(10)$, which uses the diameter, $6$, as the radius. The radius is half the diameter."
     },
     {
+      "id": "M-0982",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "The area of a triangle is $36$ square inches, and its base is $9$ inches long. What is the height, in inches, of the triangle?",
+      "acceptedAnswers": {
+        "exactRational": "8",
+        "acceptedDecimals": [
+          "8"
+        ],
+        "displayAnswer": "8"
+      },
+      "explanation": "The area of a triangle is $\\frac{1}{2}bh$, where $b$ is the length of the base and $h$ is the height. So $\\frac{1}{2}(9)h = 36$, or $4.5h = 36$, and $h = 8$."
+    },
+    {
+      "id": "M-0983",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A sphere has a diameter of $12$ centimeters. What is the volume, in cubic centimeters, of the sphere?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$144\\pi$"
+        },
+        {
+          "id": "B",
+          "text": "$288\\pi$"
+        },
+        {
+          "id": "C",
+          "text": "$864\\pi$"
+        },
+        {
+          "id": "D",
+          "text": "$2{,}304\\pi$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The radius is half of the diameter, so it is $6$ centimeters. The volume of the sphere is $\\frac{4}{3}\\pi(6)^3 = \\frac{4}{3}\\pi(216) = 288\\pi$ cubic centimeters.\n\nChoice A is incorrect. This is $4\\pi(6)^2$, the surface area of the sphere, not its volume.\n\nChoice C is incorrect. This is $4\\pi(6)^3$. It leaves out the division by $3$.\n\nChoice D is incorrect. This uses the diameter, $12$, as the radius."
+    },
+    {
       "id": "M-0401",
       "section": "math",
       "domain": "Geometry and Trigonometry",
@@ -602,6 +648,52 @@
         "displayAnswer": "48"
       },
       "explanation": "All three dimensions must be in the same unit. Since $1$ meter is $100$ centimeters, a thickness of $20$ centimeters is $\\frac{20}{100} = 0.2$ meter. The section is a rectangular prism, so its volume is $30 \\cdot 8 \\cdot 0.2 = 48$ cubic meters."
+    },
+    {
+      "id": "M-0984",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A quilt has a plain center that is a rectangle $20$ inches long and $14$ inches wide. A striped border that is $2$ inches wide goes around all four sides of the center. What is the area, in square inches, of the striped border?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$72$"
+        },
+        {
+          "id": "B",
+          "text": "$136$"
+        },
+        {
+          "id": "C",
+          "text": "$152$"
+        },
+        {
+          "id": "D",
+          "text": "$432$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The border adds $2$ inches on each side, so the center and the border together form a rectangle that is $20 + 4 = 24$ inches long and $14 + 4 = 18$ inches wide. Its area is $24(18) = 432$ square inches. The area of the center is $20(14) = 280$ square inches, so the area of the border is $432 - 280 = 152$ square inches.\n\nChoice A is incorrect. This adds only $2$ inches, not $4$, to each dimension: $22(16) - 280 = 72$. The border is on both sides of the center.\n\nChoice B is incorrect. This is $2$ times the perimeter of the center, $2(68)$. It leaves out the four corners of the border.\n\nChoice D is incorrect. This is the area of the center and the border together."
+    },
+    {
+      "id": "M-0985",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A right circular cylinder with a radius of $4$ inches and a height of $9$ inches is full of water. All of the water is poured into an empty right circular cylinder with a radius of $6$ inches, and none of it spills. What is the depth, in inches, of the water in the second cylinder?",
+      "acceptedAnswers": {
+        "exactRational": "4",
+        "acceptedDecimals": [
+          "4"
+        ],
+        "displayAnswer": "4"
+      },
+      "explanation": "The volume of the water is $\\pi(4)^2(9) = 144\\pi$ cubic inches. In the second cylinder, water with a depth of $d$ inches has a volume of $\\pi(6)^2d = 36\\pi d$ cubic inches. So $36\\pi d = 144\\pi$, and $d = 4$."
     },
     {
       "id": "M-0411",

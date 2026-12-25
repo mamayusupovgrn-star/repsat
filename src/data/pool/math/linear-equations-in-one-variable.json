@@ -270,6 +270,52 @@
       "explanation": "Choice B is correct. Distribute the $5$ to get $5x + 10 = 2x + 31$. Subtract $2x$ from both sides: $3x + 10 = 31$. Subtract $10$ from both sides: $3x = 21$. Divide by $3$: $x = 7$. Check: $5(7 + 2) = 45$ and $2(7) + 31 = 45$.\n\nChoice A is incorrect. This comes from adding $2x$ to the left side instead of subtracting it, which gives $7x + 10 = 31$, so $7x = 21$ and $x = 3$.\n\nChoice C is incorrect. This comes from multiplying only the $x$ by $5$, which gives $5x + 2 = 2x + 31$, so $3x = 29$.\n\nChoice D is incorrect. This comes from adding $10$ to $31$ instead of subtracting it, which gives $3x = 41$."
     },
     {
+      "id": "M-1020",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "The number that is $7$ less than twice $x$ is $19$. What is the value of $x$?",
+      "acceptedAnswers": {
+        "exactRational": "13",
+        "acceptedDecimals": [
+          "13"
+        ],
+        "displayAnswer": "13"
+      },
+      "explanation": "Twice $x$ is $2x$, and $7$ less than that is $2x - 7$. So $2x - 7 = 19$. Adding $7$ to both sides gives $2x = 26$, and dividing both sides by $2$ gives $x = 13$."
+    },
+    {
+      "id": "M-1021",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Mia has $\\$45$ and saves $\\$20$ each week. The equation $45 + 20w = 205$ can be used to find the number of weeks, $w$, that it will take her to reach a goal. The solution to the equation is $w = 8$. What is the best interpretation of this solution?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Mia will save $\\$8$ each week."
+        },
+        {
+          "id": "B",
+          "text": "Mia will have $\\$8$ after $205$ weeks."
+        },
+        {
+          "id": "C",
+          "text": "Mia will have $\\$205$ after $8$ weeks."
+        },
+        {
+          "id": "D",
+          "text": "Mia will save $\\$205$ more than the $\\$45$ that she has."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The expression $45 + 20w$ is the amount of money, in dollars, that Mia has after $w$ weeks. When $w = 8$, this amount is $45 + 160 = 205$ dollars.\n\nChoice A is incorrect. Mia saves $\\$20$ each week. The number $8$ is a number of weeks.\n\nChoice B is incorrect. This reverses the two numbers. The amount of money is $\\$205$, and the number of weeks is $8$.\n\nChoice D is incorrect. The $\\$205$ includes the $\\$45$ that Mia has. She will save $\\$160$ more."
+    },
+    {
       "id": "M-0007",
       "section": "math",
       "domain": "Algebra",

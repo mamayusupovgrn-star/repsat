@@ -299,6 +299,52 @@
       "explanation": "Choice B is correct. A margin of error tells how far the true mean could plausibly be from the estimate in either direction. So the plausible values go from $21 - 2 = 19$ to $21 + 2 = 23$ megawatt-hours.\n\nChoice A is incorrect. This range only subtracts the margin of error from the estimate. Values above the estimate, up to $21 + 2 = 23$, are also plausible.\n\nChoice C is incorrect. This range treats $2$ as the total width of the range, going only $1$ below and $1$ above the estimate. The margin of error is the distance from the estimate to each end of the range.\n\nChoice D is incorrect. This range only adds the margin of error to the estimate. Values below the estimate, down to $21 - 2 = 19$, are also plausible."
     },
     {
+      "id": "M-0992",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "In a survey of a random sample of voters in a city, $62\\%$ said that they support a new park. The margin of error for this result is $5$ percentage points. Based on the survey, if $p\\%$ is the greatest plausible percent of all voters in the city who support the new park, what is the value of $p$?",
+      "acceptedAnswers": {
+        "exactRational": "67",
+        "acceptedDecimals": [
+          "67"
+        ],
+        "displayAnswer": "67"
+      },
+      "explanation": "The percent of all voters who support the park is plausibly within $5$ percentage points of $62\\%$, so it is between $57\\%$ and $67\\%$. The greatest plausible value is $67\\%$, so $p = 67$."
+    },
+    {
+      "id": "M-0993",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "To estimate the number of words in a $400$-page book, an editor counted the words on $25$ pages that were selected at random. The mean number of words on these pages was $320$. Which of the following is the best estimate of the total number of words in the book?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$8{,}000$"
+        },
+        {
+          "id": "B",
+          "text": "$10{,}000$"
+        },
+        {
+          "id": "C",
+          "text": "$12{,}800$"
+        },
+        {
+          "id": "D",
+          "text": "$128{,}000$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The sample suggests that the mean number of words per page for the whole book is about $320$. With $400$ pages, the book has about $400(320) = 128{,}000$ words.\n\nChoice A is incorrect. This is $25(320)$, the number of words on the pages in the sample.\n\nChoice B is incorrect. This is $25(400)$. It multiplies the number of pages in the sample by the number of pages in the book.\n\nChoice C is incorrect. This is one-tenth of the product of $400$ and $320$."
+    },
+    {
       "id": "M-0341",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",

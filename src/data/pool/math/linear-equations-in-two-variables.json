@@ -270,6 +270,52 @@
       "explanation": "Choice D is correct. Solve the equation for $y$. Subtract $12x$ from both sides: $-3y = -12x + 6$. Divide every term by $-3$: $y = 4x - 2$.\n\nChoice A is incorrect. This comes from dividing the right side by $3$ instead of $-3$, so both signs on the right side end up wrong.\n\nChoice B is incorrect. This divides $-12x$ by $-3$ correctly but forgets that dividing $6$ by $-3$ gives $-2$, not $2$.\n\nChoice C is incorrect. This comes from dividing both sides by $-1$ instead of $-3$, giving $3y = 12x - 6$, and then dropping the $3$ in front of $y$."
     },
     {
+      "id": "M-1022",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "What is the $y$-intercept of the graph of $3x + 4y = 24$ in the $xy$-plane?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$(0, 4)$"
+        },
+        {
+          "id": "B",
+          "text": "$(0, 6)$"
+        },
+        {
+          "id": "C",
+          "text": "$(0, 8)$"
+        },
+        {
+          "id": "D",
+          "text": "$(0, 24)$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The graph crosses the $y$-axis where $x = 0$. Substituting $0$ for $x$ gives $4y = 24$, so $y = 6$, and the $y$-intercept is $(0, 6)$.\n\nChoice A is incorrect. This uses the coefficient of $y$ as the $y$-coordinate.\n\nChoice C is incorrect. The number $8$ is the $x$-coordinate of the $x$-intercept, $(8, 0)$.\n\nChoice D is incorrect. This uses the constant, $24$, without dividing by the coefficient of $y$."
+    },
+    {
+      "id": "M-1023",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "In the $xy$-plane, line $k$ is the graph of $y = 5x - 2$. Line $j$ is parallel to line $k$ and passes through the point $(0, 9)$. What is the slope of line $j$?",
+      "acceptedAnswers": {
+        "exactRational": "5",
+        "acceptedDecimals": [
+          "5"
+        ],
+        "displayAnswer": "5"
+      },
+      "explanation": "The equation $y = 5x - 2$ is in the form $y = mx + b$, where $m$ is the slope, so the slope of line $k$ is $5$. Parallel lines have the same slope, so the slope of line $j$ is $5$."
+    },
+    {
       "id": "M-0025",
       "section": "math",
       "domain": "Algebra",
