@@ -970,7 +970,7 @@
       "skill": "Rhetorical Synthesis",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "While researching music and memory, a student has taken the following notes:\n\n• Psychologist Leilani Kahale wanted to know whether background music affects how well students remember word lists.\n• She asked 90 students to study a list of 30 words.\n• One-third of the students studied in silence, one-third with instrumental music and one-third with music that had lyrics.\n• Ten minutes later, each student wrote down as many of the words as they could remember.\n• Students who studied with music that had lyrics remembered the fewest words.",
+      "passage": "While researching music and memory, a student has taken the following notes:\n\n• Psychologist Leilani Kahale wanted to know whether background music affects how well students remember word lists.\n• She asked 90 students to study a list of 30 words.\n• One-third of the students studied in silence, one-third with instrumental music, and one-third with music that had lyrics.\n• Ten minutes later, each student wrote down as many of the words as they could remember.\n• Students who studied with music that had lyrics remembered the fewest words.",
       "prompt": "The student wants to describe how Kahale carried out her study. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
       "choices": [
         {
@@ -979,7 +979,7 @@
         },
         {
           "id": "B",
-          "text": "Psychologist Leilani Kahale had 90 students study a list of 30 words in silence, with instrumental music or with music that had lyrics, then asked them to write down as many of the words as they could remember ten minutes later."
+          "text": "Psychologist Leilani Kahale had 90 students study a list of 30 words in silence, with instrumental music, or with music that had lyrics, then asked them to write down as many of the words as they could remember ten minutes later."
         },
         {
           "id": "C",
@@ -1292,6 +1292,126 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is the best answer. It emphasizes the two things on which the groups agree: the water has become dirtier, and it should be tested yearly. Choice A is incorrect because it says that both groups have views about the dam but not that they agree on anything. Choice B is incorrect because it describes the views of only one group. Choice D is incorrect because it emphasizes what the groups disagree about."
+    },
+    {
+      "id": "RW-0909",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "While researching bees in cities and on farms, a student has taken the following notes:\n\n• Ecologist Dimitra Paulsen studied bees in the gardens of the city of Lorne and on the farmland around it.\n• Researchers had expected farmland to have more species of bees because it has more open land.\n• Paulsen found 62 species in the city's gardens.\n• She found 35 species on the farmland.\n• The gardens contain many kinds of flowers, which bloom at different times of the year.\n• The farmland is planted mostly with two crops.",
+      "prompt": "The student wants to present Paulsen's finding and explain why it was surprising. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Paulsen found more species of bees in the gardens of Lorne than on the farmland around it, probably because the gardens contain many kinds of flowers that bloom at different times."
+        },
+        {
+          "id": "B",
+          "text": "In a surprising study, Paulsen counted the species of bees in the gardens of Lorne, where many kinds of flowers grow, and on the farmland around it, which is planted mostly with two crops."
+        },
+        {
+          "id": "C",
+          "text": "Researchers had expected the farmland around Lorne, which has more open land, to have more species of bees than the city's gardens, and Paulsen's study put this expectation to the test."
+        },
+        {
+          "id": "D",
+          "text": "Although farmland has more open land and had been expected to have more species of bees, Paulsen found 62 species in the gardens of Lorne and only 35 on the farmland around it."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. It reports what Paulsen found and shows why this was surprising: researchers had expected the opposite because farmland has more open land. Choice A is incorrect because it presents the finding and offers a reason for it but does not say why anyone would be surprised by it. Choice B is incorrect because it calls the study surprising but gives neither the finding nor the reason that it was a surprise. Choice C is incorrect because it explains what had been expected but never says what Paulsen found."
+    },
+    {
+      "id": "RW-0910",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "While researching the houses of the Halvern region, a student has taken the following notes:\n\n• In the snowy uplands of Halvern, houses have steep roofs.\n• Snow slides off a steep roof before it can pile up.\n• On the windy coast of Halvern, houses have low roofs.\n• Strong winds pass over a low roof more easily.\n• On the dry plain of Halvern, houses have flat roofs.\n• Families on the plain use their roofs to dry fruit.",
+      "prompt": "The student wants to make a generalization about roofs in Halvern and support it with an example. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Roofs in Halvern tend to suit the local weather: in the snowy uplands, for instance, houses have steep roofs, which snow slides off before it can pile up."
+        },
+        {
+          "id": "B",
+          "text": "On the dry plain of Halvern, houses have flat roofs, which families use for drying fruit."
+        },
+        {
+          "id": "C",
+          "text": "In the uplands of Halvern, where snow is common, houses have steep roofs, whereas on the windy coast, they have low ones."
+        },
+        {
+          "id": "D",
+          "text": "The shapes of the roofs in Halvern vary from one part of the region to another, and each of them is well suited to the weather there."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. It makes a generalization, that roofs suit the local weather, and supports it with the example of the steep roofs in the uplands. Choice B is incorrect because it gives one detail about the plain and makes no generalization about the region. Choice C is incorrect because it contrasts two kinds of roofs without making a generalization about roofs in the region. Choice D is incorrect because it makes a generalization but gives no example to support it."
+    },
+    {
+      "id": "RW-0911",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "While researching a map of the Ember Caves, a student has taken the following notes:\n\n• Mira Dossantos (1898–1971) was a geologist and cave explorer.\n• She is best known for crossing the Sable Glacier alone in 1927.\n• In 1934, she completed a map of the Ember Caves.\n• The map took her five years to make.\n• It was the first to show how the caves' three main chambers are connected.",
+      "prompt": "The student wants to introduce the map to an audience already familiar with Mira Dossantos. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Dossantos, who is best known for crossing the Sable Glacier alone, was also an explorer of caves, including the Ember Caves."
+        },
+        {
+          "id": "B",
+          "text": "Completed in 1934 after five years of work, Dossantos's map of the Ember Caves was the first to show how the caves' three main chambers are connected."
+        },
+        {
+          "id": "C",
+          "text": "The three main chambers of the Ember Caves are connected, as a geologist and cave explorer showed in 1934 after five years of work."
+        },
+        {
+          "id": "D",
+          "text": "Mira Dossantos, a geologist and cave explorer who lived from 1898 to 1971, completed a map of the Ember Caves in 1934."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. It gives the key facts about the map and doesn't stop to explain who Dossantos was, which the audience already knows. Choice A is incorrect because it does not mention the map. Choice C is incorrect because it neither names Dossantos nor mentions that she made a map. Choice D is incorrect because it spends most of its words explaining who Dossantos was, which this audience already knows, and says little about the map."
+    },
+    {
+      "id": "RW-0912",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "While researching the painter Nalani Reyes-Falk, a student has taken the following notes:\n\n• Nalani Reyes-Falk painted murals in the 1980s.\n• Her mural Harbor Morning (1984) is 12 meters wide and shows more than 200 people.\n• In 1995, she moved to a remote island.\n• Her painting Low Tide (1998) is 30 centimeters wide and shows a single boat.\n• Critics have praised both her early work and her later work.",
+      "prompt": "The student wants to describe a change in Reyes-Falk's work and suggest a reason for it. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Reyes-Falk, who painted Harbor Morning in 1984, moved to a remote island in 1995 and painted Low Tide there three years later."
+        },
+        {
+          "id": "B",
+          "text": "Reyes-Falk's Harbor Morning is 12 meters wide and shows more than 200 people, whereas her later painting Low Tide is only 30 centimeters wide and shows a single boat."
+        },
+        {
+          "id": "C",
+          "text": "After she moved to a remote island in 1995, Reyes-Falk turned from enormous, crowded scenes such as Harbor Morning to small, spare ones such as Low Tide."
+        },
+        {
+          "id": "D",
+          "text": "Critics have praised both the enormous murals that Reyes-Falk painted in the 1980s and the much smaller works that she painted in the 1990s."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. It describes how her work changed, from large and crowded to small and spare, and suggests that her move to a remote island was the reason. Choice A is incorrect because it mentions the move but does not say how her work changed. Choice B is incorrect because it describes the change in her work but does not suggest a reason for it. Choice D is incorrect because it touches on the change in the size of her works but gives the critics' opinion instead of a reason for the change."
     },
     {
       "id": "RW-0225",

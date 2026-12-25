@@ -3959,6 +3959,170 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is the best answer. If the cameras had made the difference, collisions should have fallen more on the streets that had them. The drop was the same without cameras, which suggests that something else caused it. Choice A is incorrect because Mill Road also had the most collisions before the cameras, so this does not show that the cameras failed to make it safer. Choice B is incorrect because this seems to favor the cameras, since Mill Road has one. Choice D is incorrect because this compares two streets in each year and does not show whether the cameras made a difference."
+    },
+    {
+      "id": "RW-0901",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Gardeners often assume that seedlings that receive more water will grow faster. Agronomist Bettina Soriano raised four groups of bean seedlings and varied both how often each group was watered and how much water it received in a week. She concluded that how often seedlings are watered matters more to their growth than how much water they receive.",
+      "prompt": "Which choice best describes data from the table that support Soriano's conclusion?",
+      "assets": [
+        {
+          "id": "RW-0901-T1",
+          "kind": "table",
+          "title": "Growth of Bean Seedlings in Four Weeks",
+          "altText": "Table of four groups of bean seedlings. Group A: watered 1 time per week, 6 liters per week, grew 9 centimeters. Group B: 1 time, 12 liters, 11 centimeters. Group C: 3 times, 6 liters, 21 centimeters. Group D: 3 times, 3 liters, 17 centimeters.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Growth of Bean Seedlings in Four Weeks",
+            "headers": [
+              "Group",
+              "Waterings per week",
+              "Liters per week",
+              "Growth (cm)"
+            ],
+            "rows": [
+              [
+                "A",
+                "1",
+                "6",
+                "9"
+              ],
+              [
+                "B",
+                "1",
+                "12",
+                "11"
+              ],
+              [
+                "C",
+                "3",
+                "6",
+                "21"
+              ],
+              [
+                "D",
+                "3",
+                "3",
+                "17"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "The seedlings in group C received twice as much water each week as those in group D and were watered just as often, and they grew 4 centimeters more."
+        },
+        {
+          "id": "B",
+          "text": "The seedlings in group B received more water each week than those in any other group, and they grew more than the seedlings in group A did."
+        },
+        {
+          "id": "C",
+          "text": "The seedlings in all four groups grew by at least 9 centimeters, although no group was watered more than three times a week."
+        },
+        {
+          "id": "D",
+          "text": "The seedlings in group D received half as much water each week as those in group A but were watered three times as often, and they grew almost twice as much."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Group D had less water than group A but was watered more often, and it grew more. So the frequency of watering outweighed the amount, as Soriano concluded. Choice A is incorrect because these two groups were watered equally often, so the comparison shows an effect of the amount of water, not of how often it was given. Choice B is incorrect because groups A and B were watered equally often, so this comparison suggests only that the amount of water makes a difference. Choice C is incorrect because this describes all of the groups together and does not compare the effect of frequency with the effect of amount."
+    },
+    {
+      "id": "RW-0902",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "The Weir is a novel by Ottoline Frayne. The narrator, who works as a maid, suggests that her employer, Mrs. Quennell, is generous mainly because she wants other people to notice her generosity: ______",
+      "prompt": "Which quotation from The Weir most effectively illustrates the claim?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "\"Mrs. Quennell never had a coin for the man at the gate unless the vicar's carriage was coming up the lane, and then she had two.\""
+        },
+        {
+          "id": "B",
+          "text": "\"Mrs. Quennell kept a list of everyone she had ever helped, and on Sunday evenings she read it over to see who had not yet paid her back.\""
+        },
+        {
+          "id": "C",
+          "text": "\"Mrs. Quennell sent coal to every cottage in the lane that winter, and when they came to thank her, she had me say that she was out.\""
+        },
+        {
+          "id": "D",
+          "text": "\"Mrs. Quennell liked it to be known that she had dined with a duke, and in one week I heard her tell the story to three different callers.\""
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Mrs. Quennell gives only when the vicar is there to see her, and gives more then, which suggests that she wants her generosity to be noticed. Choice B is incorrect because this suggests that she expects something in return, not that she wants others to see her being generous. Choice C is incorrect because this shows generosity that Mrs. Quennell avoids being thanked for, which goes against the claim. Choice D is incorrect because this shows a wish to impress people, but by whom she has dined with and not by generosity."
+    },
+    {
+      "id": "RW-0903",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "People who read a story in a printed book tend to remember the order of its events better than people who read it on a screen. One common explanation is that screens tire the eyes. Psychologist Ondrej Valcourt hypothesizes instead that a printed book helps because readers can feel in their hands how much of the story lies behind them and how much is still to come.",
+      "prompt": "Which finding, if true, would most directly support Valcourt's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "People who read a story on a screen with a larger, clearer display remembered the order of its events better than people who read it on an ordinary screen."
+        },
+        {
+          "id": "B",
+          "text": "People who read a story in a printed book turned back to earlier pages more often than people who read it on a screen did."
+        },
+        {
+          "id": "C",
+          "text": "People who were handed a printed story one page at a time and gave back each page after reading it remembered the order of its events no better than people who read it on a screen."
+        },
+        {
+          "id": "D",
+          "text": "People who read a story in a printed book remembered the names of its characters no better than people who read it on a screen."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. These readers had print but could not feel how far they had come. That they lost the advantage of print suggests that the advantage comes from what readers feel in their hands, as Valcourt proposes. Choice A is incorrect because this fits the explanation that screens tire the eyes, which is the one that Valcourt wants to replace. Choice B is incorrect because this suggests another possible reason for the advantage of print, rereading, and says nothing about what readers feel in their hands. Choice D is incorrect because this shows a limit to the advantage of print but does not explain why print helps readers remember the order of events."
+    },
+    {
+      "id": "RW-0904",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Until about 1650, painters in the city of Orvale used a great deal of blue, which they made from an imported mineral. By 1700, their paintings contained very little of it. War had closed several trade routes in the meantime, and art historian Celeste Marchetti hypothesizes that the painters gave up blue because the mineral had become too scarce and expensive.",
+      "prompt": "Which finding, if true, would most directly weaken Marchetti's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Orvale's potters, who bought the same mineral from the same merchants, were using as much of it in 1700 as they had in 1650."
+        },
+        {
+          "id": "B",
+          "text": "The few Orvale painters who were still using a great deal of blue in 1700 worked mainly for the city's wealthiest families."
+        },
+        {
+          "id": "C",
+          "text": "Painters in Orvale began using more red and brown in the 1660s, soon after the first of the trade routes was closed."
+        },
+        {
+          "id": "D",
+          "text": "In cities whose trade routes had stayed open during the war, painters were using as much blue in 1700 as they had in 1650."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. If the mineral had become too scarce and expensive, the potters would probably have cut back too. That they did not suggests that the painters had some other reason. Choice B is incorrect because this fits the hypothesis, since wealthy families could have paid for an expensive color. Choice C is incorrect because this is what one would expect if blue had become hard to get, so it does not weaken the hypothesis. Choice D is incorrect because this supports the hypothesis, since painters kept using blue where the mineral could still be brought in."
     }
   ]
 }

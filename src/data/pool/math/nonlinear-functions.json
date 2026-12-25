@@ -2232,6 +2232,174 @@
         "displayAnswer": "26"
       },
       "explanation": "The ball is at the same height when $t = 1$ and $t = 3$, so it reaches its maximum height halfway between these times, when $t = 2$. So $h(t) = -5(t - 2)^2 + k$, where $k$ is the maximum height. Since $h(1) = 21$, $-5(1 - 2)^2 + k = 21$, so $k = 26$."
+    },
+    {
+      "id": "M-0924",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The function $f$ is defined by $f(x) = 6(9)^x$. The function $g$ is defined by $g(x) = f\\left(\\frac{x}{2} + 1\\right)$. Which of the following defines $g(x)$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$g(x) = 54(9)^x$"
+        },
+        {
+          "id": "B",
+          "text": "$g(x) = 7(3)^x$"
+        },
+        {
+          "id": "C",
+          "text": "$g(x) = 54\\left(\\frac{9}{2}\\right)^x$"
+        },
+        {
+          "id": "D",
+          "text": "$g(x) = 54(3)^x$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Replacing $x$ with $\\frac{x}{2} + 1$ gives $g(x) = 6(9)^{\\frac{x}{2} + 1} = 6 \\cdot 9 \\cdot 9^{\\frac{x}{2}}$. Since $9^{\\frac{x}{2}} = (\\sqrt{9})^x = 3^x$, $g(x) = 54(3)^x$.\n\nChoice A is incorrect. This accounts for the $1$ in the exponent but not for dividing $x$ by $2$.\n\nChoice B is incorrect. This adds $1$ to $6$, but adding $1$ to the exponent multiplies the expression by $9$.\n\nChoice C is incorrect. This divides $9$ by $2$, but dividing the exponent by $2$ takes the square root of $9$."
+    },
+    {
+      "id": "M-0925",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "For the quadratic function $f$, $f(x) = f(6 - x)$ for all values of $x$. The minimum value of $f(x)$ is $-6$, and $f(1) = 2$. What is the value of $f(-1)$?",
+      "acceptedAnswers": {
+        "exactRational": "26",
+        "acceptedDecimals": [
+          "26"
+        ],
+        "displayAnswer": "26"
+      },
+      "explanation": "Since $f(x) = f(6 - x)$, inputs that add up to $6$ have equal outputs, so the graph is symmetric about $x = 3$. The minimum is at $x = 3$, and $f(x) = a(x - 3)^2 - 6$ for some constant $a$. Since $f(1) = 2$, $4a - 6 = 2$ and $a = 2$. So $f(-1) = 2(-4)^2 - 6 = 26$."
+    },
+    {
+      "id": "M-0926",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The function $f$ is defined by $f(x) = x^2 + k$, where $k$ is a positive constant. If $f(f(0)) = 6$, what is the value of $f(3)$?",
+      "acceptedAnswers": {
+        "exactRational": "11",
+        "acceptedDecimals": [
+          "11"
+        ],
+        "displayAnswer": "11"
+      },
+      "explanation": "Since $f(0) = k$, $f(f(0)) = f(k) = k^2 + k$. So $k^2 + k = 6$, or $(k + 3)(k - 2) = 0$. Since $k$ is positive, $k = 2$. Then $f(3) = 3^2 + 2 = 11$."
+    },
+    {
+      "id": "M-0927",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The table shows three values of $x$ and their corresponding values of $f(x)$, where $f(x) = a(b)^x + c$ and $a$, $b$, and $c$ are constants with $b > 0$. What is the value of $f(3)$?",
+      "assets": [
+        {
+          "id": "M-0927-T1",
+          "kind": "table",
+          "title": "Values of f(x)",
+          "altText": "Table with columns x and f(x). When x is 0, f(x) is 7. When x is 1, f(x) is 11. When x is 2, f(x) is 23.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Values of $x$ and $f(x)$",
+            "headers": [
+              "$x$",
+              "$f(x)$"
+            ],
+            "rows": [
+              [
+                "$0$",
+                "$7$"
+              ],
+              [
+                "$1$",
+                "$11$"
+              ],
+              [
+                "$2$",
+                "$23$"
+              ]
+            ]
+          }
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "59",
+        "acceptedDecimals": [
+          "59"
+        ],
+        "displayAnswer": "59"
+      },
+      "explanation": "From the table, $f(1) - f(0) = ab - a = a(b - 1) = 4$ and $f(2) - f(1) = ab^2 - ab = ab(b - 1) = 12$. Dividing the second equation by the first gives $b = 3$. The next difference, $f(3) - f(2)$, is $3$ times as great as $12$, or $36$. So $f(3) = 23 + 36 = 59$."
+    },
+    {
+      "id": "M-0928",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "When the polynomial $p(x)$ is divided by $x - 4$, the remainder is $-6$. The function $g$ is defined by $g(x) = p(x + 1) + 2x$. In the $xy$-plane, which of the following points must lie on the graph of $y = g(x)$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$(3, 0)$"
+        },
+        {
+          "id": "B",
+          "text": "$(3, -6)$"
+        },
+        {
+          "id": "C",
+          "text": "$(4, 2)$"
+        },
+        {
+          "id": "D",
+          "text": "$(5, 4)$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. By the remainder theorem, $p(4) = -6$. The input of $p$ in $p(x + 1)$ is $4$ when $x = 3$. So $g(3) = p(4) + 2(3) = -6 + 6 = 0$, and the point $(3, 0)$ is on the graph.\n\nChoice B is incorrect. This uses $p(4) = -6$ but leaves out the term $2x$.\n\nChoice C is incorrect. This uses $x = 4$, but $g(4) = p(5) + 8$, and the value of $p(5)$ isn't known.\n\nChoice D is incorrect. This uses $x = 5$, but the input of $p$ would then be $6$, not $4$."
+    },
+    {
+      "id": "M-0929",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The function $f$ is defined by $f(x) = ax^2 + bx + c$, where $a$, $b$, and $c$ are constants. In the $xy$-plane, the graph of $y = f(x)$ is a parabola that opens downward and crosses the $x$-axis at two points, both with positive $x$-coordinates. Which of the following must be true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$a + c > 0$"
+        },
+        {
+          "id": "B",
+          "text": "$bc > 0$"
+        },
+        {
+          "id": "C",
+          "text": "$abc > 0$"
+        },
+        {
+          "id": "D",
+          "text": "$b < c$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The parabola opens downward, so $a < 0$. It crosses the $x$-axis only at positive values of $x$, so it is below the $x$-axis when $x = 0$, and $c < 0$. The $x$-coordinate of the vertex, $-\\frac{b}{2a}$, is between the two $x$-intercepts, so it is positive. Since $a < 0$, $b > 0$. The product of two negative numbers and a positive number is positive, so $abc > 0$.\n\nChoice A is incorrect. Both $a$ and $c$ are negative, so their sum is negative.\n\nChoice B is incorrect. Since $b$ is positive and $c$ is negative, their product is negative.\n\nChoice D is incorrect. Since $b$ is positive and $c$ is negative, $b$ is greater than $c$."
     }
   ]
 }

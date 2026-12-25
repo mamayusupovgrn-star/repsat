@@ -2023,6 +2023,156 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is correct. Replacing $x$ with $8$ gives $\\sqrt{16 + k} = 5$, so $16 + k = 25$ and $k = 9$. Squaring both sides of $\\sqrt{2x + 9} = x - 3$ gives $2x + 9 = x^2 - 6x + 9$, or $x^2 - 8x = 0$. Its solutions are $8$ and $0$. When $x = 0$, the original equation becomes $\\sqrt{9} = -3$, which is false.\n\nChoice A is incorrect. This would be a solution if the new equation were $x^2 - 64 = 0$. The new equation is $x^2 - 8x = 0$.\n\nChoice C is incorrect. This makes the right side of the original equation $0$, but when $x = 3$, the new equation becomes $15 = 0$, which is false.\n\nChoice D is incorrect. This is the value of $k$, not a solution to the new equation."
+    },
+    {
+      "id": "M-0918",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "What is the product of all solutions to the equation $|x - 3| = x^2 - 9$?",
+      "acceptedAnswers": {
+        "exactRational": "-12",
+        "acceptedDecimals": [
+          "-12"
+        ],
+        "displayAnswer": "-12"
+      },
+      "explanation": "If $x \\geq 3$, the equation is $x - 3 = (x - 3)(x + 3)$, so $x = 3$ or $x + 3 = 1$. The second gives $x = -2$, which isn't at least $3$, so only $x = 3$ works. If $x < 3$, the equation is $-(x - 3) = (x - 3)(x + 3)$, so $x + 3 = -1$ and $x = -4$. Checking, $|-4 - 3| = 7$ and $(-4)^2 - 9 = 7$. The solutions are $3$ and $-4$, and their product is $-12$."
+    },
+    {
+      "id": "M-0919",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "$$y = x^2 + kx + 13$$ $$y = 2x + 4$$ In the given system of equations, $k$ is a constant. Which of the following describes all values of $k$ for which the system has no real solutions?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-6 < k < 6$"
+        },
+        {
+          "id": "B",
+          "text": "$-4 < k < 8$"
+        },
+        {
+          "id": "C",
+          "text": "$-8 < k < 4$"
+        },
+        {
+          "id": "D",
+          "text": "$k < -4$ or $k > 8$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Setting the expressions for $y$ equal gives $x^2 + (k - 2)x + 9 = 0$. This equation has no real solutions when its discriminant is negative: $(k - 2)^2 - 36 < 0$. So $k - 2$ is between $-6$ and $6$, which means that $-4 < k < 8$.\n\nChoice A is incorrect. This leaves out the term $2x$ and uses the discriminant $k^2 - 36$.\n\nChoice C is incorrect. This adds $2x$ instead of subtracting it, which gives $(k + 2)^2 - 36 < 0$.\n\nChoice D is incorrect. These are the values of $k$ for which the discriminant is positive, so the system has two real solutions."
+    },
+    {
+      "id": "M-0920",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The longest side of a right triangle is $9$ centimeters longer than the shortest side and $2$ centimeters longer than the third side. What is the perimeter, in centimeters, of the triangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$17$"
+        },
+        {
+          "id": "B",
+          "text": "$23$"
+        },
+        {
+          "id": "C",
+          "text": "$40$"
+        },
+        {
+          "id": "D",
+          "text": "$60$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. If the longest side is $c$ centimeters long, the other sides are $c - 9$ and $c - 2$ centimeters long. By the Pythagorean theorem, $(c - 9)^2 + (c - 2)^2 = c^2$, which simplifies to $c^2 - 22c + 85 = 0$, or $(c - 5)(c - 17) = 0$. If $c = 5$, the shortest side would have a negative length, so $c = 17$. The sides are $8$, $15$, and $17$ centimeters long, and the perimeter is $40$ centimeters.\n\nChoice A is incorrect. This is the length of the longest side, not the perimeter.\n\nChoice B is incorrect. This is the sum of the lengths of the two shorter sides.\n\nChoice D is incorrect. This is the area of the triangle in square centimeters, not its perimeter."
+    },
+    {
+      "id": "M-0921",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In the equation $(x^2 - 6x)^2 = k$, $k$ is a constant. If the equation has exactly three distinct real solutions, what is the value of $k$?",
+      "acceptedAnswers": {
+        "exactRational": "81",
+        "acceptedDecimals": [
+          "81"
+        ],
+        "displayAnswer": "81"
+      },
+      "explanation": "For $k > 0$, the equation means that $x^2 - 6x = \\sqrt{k}$ or $x^2 - 6x = -\\sqrt{k}$. Since $x^2 - 6x = (x - 3)^2 - 9$, its least value is $-9$. The equation $x^2 - 6x = \\sqrt{k}$ always has two solutions, so $x^2 - 6x = -\\sqrt{k}$ must have exactly one. That happens when $-\\sqrt{k} = -9$, so $k = 81$."
+    },
+    {
+      "id": "M-0922",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "What are all the solutions to the equation $\\frac{x + 1}{x - 2} - 1 = \\frac{12}{x^2 - 4}$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2$ only"
+        },
+        {
+          "id": "B",
+          "text": "There are no solutions."
+        },
+        {
+          "id": "C",
+          "text": "$-2$ only"
+        },
+        {
+          "id": "D",
+          "text": "$-6$ only"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The left side is $\\frac{x + 1 - (x - 2)}{x - 2} = \\frac{3}{x - 2}$. Multiplying both sides by $(x - 2)(x + 2)$ gives $3(x + 2) = 12$, so $x = 2$. But the denominators $x - 2$ and $x^2 - 4$ are $0$ when $x = 2$, so $2$ is not a solution.\n\nChoice A is incorrect. This is the result of solving $3(x + 2) = 12$, but it makes the denominators of the original equation equal to $0$.\n\nChoice C is incorrect. This also makes the denominator $x^2 - 4$ equal to $0$.\n\nChoice D is incorrect. This comes from writing the left side as $\\frac{-3}{x - 2}$, but subtracting $-2$ from $1$ gives $3$, not $-3$."
+    },
+    {
+      "id": "M-0923",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The solutions to the equation $2x^2 - 7x + 4 = 0$ are $r$ and $s$. What is the value of $(r + 1)(s + 1)$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-\\frac{1}{2}$"
+        },
+        {
+          "id": "B",
+          "text": "$3$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{13}{2}$"
+        },
+        {
+          "id": "D",
+          "text": "$12$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The sum of the solutions is $r + s = \\frac{7}{2}$, and their product is $rs = \\frac{4}{2} = 2$. So $(r + 1)(s + 1) = rs + (r + s) + 1 = 2 + \\frac{7}{2} + 1 = \\frac{13}{2}$.\n\nChoice A is incorrect. This uses $-\\frac{7}{2}$ as the sum of the solutions.\n\nChoice B is incorrect. This is $rs + 1$. It leaves out the terms $r$ and $s$.\n\nChoice D is incorrect. This uses $7$ and $4$ as the sum and the product without dividing them by $2$."
     }
   ]
 }

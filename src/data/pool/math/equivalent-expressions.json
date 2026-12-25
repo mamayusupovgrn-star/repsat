@@ -2045,6 +2045,144 @@
       ],
       "correctAnswer": "D",
       "explanation": "Choice D is correct. Solving for $\\frac{1}{c}$ gives $\\frac{1}{c} = \\frac{1}{b} - \\frac{1}{a} = \\frac{a - b}{ab}$. Taking the reciprocal of both sides gives $c = \\frac{ab}{a - b}$.\n\nChoice A is incorrect. This has the wrong sign. Since $a > b$, it would make $c$ negative.\n\nChoice B is incorrect. This is $\\frac{1}{c}$, not $c$.\n\nChoice C is incorrect. This takes the reciprocal of each term separately, which doesn't give an equivalent equation."
+    },
+    {
+      "id": "M-0912",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "Which expression is equivalent to $\\frac{x^4 - 16}{x^3 - 2x^2 + 4x - 8}$, where $x > 2$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$x - 2$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{x + 2}{x - 2}$"
+        },
+        {
+          "id": "C",
+          "text": "$x + 2$"
+        },
+        {
+          "id": "D",
+          "text": "$x^2 + 4$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The numerator is a difference of squares: $x^4 - 16 = (x^2 + 4)(x^2 - 4) = (x^2 + 4)(x + 2)(x - 2)$. Grouping the terms of the denominator gives $x^2(x - 2) + 4(x - 2) = (x^2 + 4)(x - 2)$. Canceling $x^2 + 4$ and $x - 2$ leaves $x + 2$.\n\nChoice A is incorrect. This cancels $x + 2$ instead of $x - 2$. The denominator has a factor of $x - 2$, not $x + 2$.\n\nChoice B is incorrect. This cancels $x^2 + 4$ but leaves out the factor $x - 2$ of the numerator.\n\nChoice D is incorrect. This is a factor of both the numerator and the denominator, so it cancels."
+    },
+    {
+      "id": "M-0913",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The product $(x^2 + ax + b)(x^2 - 3x + 2)$, where $a$ and $b$ are constants, is written as a polynomial in standard form. The polynomial has no $x^3$ term and no $x$ term. What is the coefficient of $x^2$ in the polynomial?",
+      "acceptedAnswers": {
+        "exactRational": "-5",
+        "acceptedDecimals": [
+          "-5"
+        ],
+        "displayAnswer": "-5"
+      },
+      "explanation": "The $x^3$ terms are $-3x^3$ and $ax^3$, so $a - 3 = 0$ and $a = 3$. The $x$ terms are $2ax$ and $-3bx$, so $2a - 3b = 0$, which gives $6 - 3b = 0$ and $b = 2$. The $x^2$ terms are $2x^2$, $-3ax^2$, and $bx^2$, so the coefficient of $x^2$ is $2 - 9 + 2 = -5$."
+    },
+    {
+      "id": "M-0914",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "$$T = 2\\pi\\sqrt{\\frac{m}{k + c}}$$ The given equation relates the time $T$ that a block takes to bounce up and down once on two springs to the mass $m$ of the block and the stiffnesses $k$ and $c$ of the springs. Which equation correctly expresses $c$ in terms of $T$, $m$, and $k$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$c = \\frac{4\\pi^2 m}{T^2} - k$"
+        },
+        {
+          "id": "B",
+          "text": "$c = \\frac{2\\pi m}{T^2} - k$"
+        },
+        {
+          "id": "C",
+          "text": "$c = \\frac{4\\pi^2 m - k}{T^2}$"
+        },
+        {
+          "id": "D",
+          "text": "$c = \\frac{T^2}{4\\pi^2 m} - k$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Squaring both sides gives $T^2 = \\frac{4\\pi^2 m}{k + c}$. Multiplying both sides by $k + c$ and dividing both sides by $T^2$ gives $k + c = \\frac{4\\pi^2 m}{T^2}$. Subtracting $k$ from both sides gives $c = \\frac{4\\pi^2 m}{T^2} - k$.\n\nChoice B is incorrect. This squares $T$ and the square root but not $2\\pi$.\n\nChoice C is incorrect. This subtracts $k$ before dividing by $T^2$. The product is $T^2(k + c)$, so $k$ is subtracted after dividing by $T^2$.\n\nChoice D is incorrect. This uses the reciprocal of $k + c$ in place of $k + c$."
+    },
+    {
+      "id": "M-0915",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The equation $(x - a)^2 + (x - b)^2 = 2(x - 6)^2 + 32$, where $a$ and $b$ are constants and $a < b$, is true for all values of $x$. What is the value of $b$?",
+      "acceptedAnswers": {
+        "exactRational": "10",
+        "acceptedDecimals": [
+          "10"
+        ],
+        "displayAnswer": "10"
+      },
+      "explanation": "The left side is $2x^2 - 2(a + b)x + a^2 + b^2$, and the right side is $2x^2 - 24x + 104$. So $a + b = 12$ and $a^2 + b^2 = 104$. Replacing $a$ with $12 - b$ gives $(12 - b)^2 + b^2 = 104$, or $2b^2 - 24b + 40 = 0$. This factors as $2(b - 2)(b - 10) = 0$, so the two constants are $2$ and $10$. Since $a < b$, $b = 10$."
+    },
+    {
+      "id": "M-0916",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A box in the shape of a rectangular prism has a volume of $x^3 + 9x^2 + 26x + 24$ cubic inches. Its height is $x + 2$ inches, and its length is $x + 3$ inches. Which expression represents the total area, in square inches, of the six faces of the box?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$3x^2 + 18x + 26$"
+        },
+        {
+          "id": "B",
+          "text": "$4x^2 + 22x + 28$"
+        },
+        {
+          "id": "C",
+          "text": "$x^2 + 7x + 12$"
+        },
+        {
+          "id": "D",
+          "text": "$6x^2 + 36x + 52$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The volume is $(x + 2)(x + 3)(x + 4)$, so the width is $x + 4$ inches. The three different faces have areas of $(x + 2)(x + 3) = x^2 + 5x + 6$, $(x + 2)(x + 4) = x^2 + 6x + 8$, and $(x + 3)(x + 4) = x^2 + 7x + 12$. Their sum is $3x^2 + 18x + 26$. Each face appears twice, so the total area is $6x^2 + 36x + 52$ square inches.\n\nChoice A is incorrect. This counts each of the three different faces once, but the box has two of each.\n\nChoice B is incorrect. This is the total area of the four sides. It leaves out the top and the bottom.\n\nChoice C is incorrect. This is the area of the bottom of the box only."
+    },
+    {
+      "id": "M-0917",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "If $\\frac{4^{3x}}{8^y} = 512$, what is the value of $2x - y$?",
+      "acceptedAnswers": {
+        "exactRational": "3",
+        "acceptedDecimals": [
+          "3"
+        ],
+        "displayAnswer": "3"
+      },
+      "explanation": "Written as powers of $2$, $4^{3x} = 2^{6x}$, $8^y = 2^{3y}$, and $512 = 2^9$. So $2^{6x - 3y} = 2^9$, which means that $6x - 3y = 9$. Dividing both sides by $3$ gives $2x - y = 3$."
     }
   ]
 }
