@@ -626,6 +626,52 @@
       "explanation": "Choice B is correct. The slope is the change in $y$ divided by the change in $x$. Here the change in $x$ is $(c + 15) - c = 15$, so $\\frac{e - d}{15} = \\frac{2}{5}$ and $e - d = 6$.\n\nChoice A is incorrect. This is the change in $y$ when $x$ increases by $5$, not by $15$.\n\nChoice C is incorrect. This is the change in $x$, not the change in $y$.\n\nChoice D is incorrect. This divides $15$ by the slope instead of multiplying."
     },
     {
+      "id": "M-0815",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "In the $xy$-plane, the points $(-2, r)$, $(3, s)$, and $(13, t)$ lie on the same line, where $r$, $s$, and $t$ are constants. If $s - r = 9$, what is the value of $t - s$?",
+      "acceptedAnswers": {
+        "exactRational": "18",
+        "acceptedDecimals": [
+          "18"
+        ],
+        "displayAnswer": "18"
+      },
+      "explanation": "The slope between any two points on a line is the same. From the first point to the second, $x$ increases by $5$ and $y$ increases by $9$, so the slope is $\\frac{9}{5}$. From the second point to the third, $x$ increases by $10$, so $y$ increases by $\\frac{9}{5}(10) = 18$."
+    },
+    {
+      "id": "M-0816",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, the graph of $y = -3x + 7$ is translated $4$ units to the left and $2$ units up. What is the $y$-coordinate of the $y$-intercept of the resulting line?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-7$"
+        },
+        {
+          "id": "B",
+          "text": "$-3$"
+        },
+        {
+          "id": "C",
+          "text": "$9$"
+        },
+        {
+          "id": "D",
+          "text": "$21$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Translating the line $4$ units to the left replaces $x$ with $x + 4$, and translating it $2$ units up adds $2$. The new equation is $y = -3(x + 4) + 7 + 2 = -3x - 3$, so the $y$-coordinate of the $y$-intercept is $-3$.\n\nChoice A is incorrect. This translates the line $2$ units down instead of up.\n\nChoice C is incorrect. This applies the translation $2$ units up but not the translation $4$ units to the left.\n\nChoice D is incorrect. This translates the line $4$ units to the right instead of to the left."
+    },
+    {
       "id": "M-0031",
       "section": "math",
       "domain": "Algebra",
@@ -1105,6 +1151,200 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is correct. The slope of line $m$ is $\\frac{b - 0}{0 - a} = -\\frac{b}{a}$. The slope of line $n$ is $-\\frac{b/2}{2a} = -\\frac{b}{4a}$, which is $\\frac{1}{4}$ of $-\\frac{b}{a}$.\n\nChoice B is incorrect. This accounts for only one of the two changes. Halving the $y$-intercept halves the slope, and doubling the $x$-intercept halves it again.\n\nChoice C is incorrect. This treats the two changes as canceling out, but both of them make the line less steep.\n\nChoice D is incorrect. This is how many times the slope of line $n$ the slope of line $m$ is."
+    },
+    {
+      "id": "M-0807",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, the graph of $3x - 4y = 24$ is reflected across the $x$-axis. Which of the following is an equation of the resulting line?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-3x - 4y = 24$"
+        },
+        {
+          "id": "B",
+          "text": "$3x - 4y = -24$"
+        },
+        {
+          "id": "C",
+          "text": "$4x + 3y = 24$"
+        },
+        {
+          "id": "D",
+          "text": "$3x + 4y = 24$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Reflecting across the $x$-axis changes each point $(x, y)$ to $(x, -y)$, so $y$ is replaced with $-y$: $3x - 4(-y) = 24$, or $3x + 4y = 24$. As a check, the $x$-intercept stays at $(8, 0)$, and the $y$-intercept moves from $(0, -6)$ to $(0, 6)$.\n\nChoice A is incorrect. This replaces $x$ with $-x$, which reflects the line across the $y$-axis.\n\nChoice B is incorrect. This is parallel to the original line. It changes the sign of the constant instead of the sign of $y$.\n\nChoice C is incorrect. This line has an $x$-intercept of $(6, 0)$, but a reflection across the $x$-axis keeps the $x$-intercept at $(8, 0)$."
+    },
+    {
+      "id": "M-0808",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In the $xy$-plane, the lines with equations $y = 2x + 6$ and $y = -x + 6$ and the $x$-axis form a triangle. What is the area, in square units, of the triangle?",
+      "acceptedAnswers": {
+        "exactRational": "27",
+        "acceptedDecimals": [
+          "27"
+        ],
+        "displayAnswer": "27"
+      },
+      "explanation": "Both lines cross the $y$-axis at $(0, 6)$, so this point is one vertex. The first line crosses the $x$-axis where $2x + 6 = 0$, at $(-3, 0)$, and the second crosses it at $(6, 0)$. The base of the triangle is $6 - (-3) = 9$ units and its height is $6$ units, so its area is $\\frac{1}{2}(9)(6) = 27$."
+    },
+    {
+      "id": "M-0809",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, line $\\ell$ passes through the origin and the point $(8, 4)$. Line $m$ is perpendicular to line $\\ell$ and intersects it at $(8, 4)$. What is the area, in square units, of the triangle formed by line $m$ and the two axes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$16$"
+        },
+        {
+          "id": "B",
+          "text": "$50$"
+        },
+        {
+          "id": "C",
+          "text": "$100$"
+        },
+        {
+          "id": "D",
+          "text": "$200$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Line $\\ell$ has a slope of $\\frac{4}{8} = \\frac{1}{2}$, so line $m$ has a slope of $-2$. An equation of line $m$ is $y - 4 = -2(x - 8)$, or $y = -2x + 20$. Its intercepts are $(0, 20)$ and $(10, 0)$, so the area is $\\frac{1}{2}(10)(20) = 100$.\n\nChoice A is incorrect. This is $\\frac{1}{2}(8)(4)$, the area of the triangle formed by line $\\ell$, the $x$-axis, and a vertical line through $(8, 4)$.\n\nChoice B is incorrect. This divides by $2$ twice.\n\nChoice D is incorrect. This is the product of the two intercepts and leaves out the factor $\\frac{1}{2}$."
+    },
+    {
+      "id": "M-0810",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A bakery uses $x$ kilograms of white flour and $y$ kilograms of rye flour each week, where $4x + 7y = 980$. If the amount of white flour that the bakery uses increases by $21$ kilograms per week, how must the amount of rye flour change so that the equation remains true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It must decrease by $21$ kilograms per week."
+        },
+        {
+          "id": "B",
+          "text": "It must decrease by $12$ kilograms per week."
+        },
+        {
+          "id": "C",
+          "text": "It must decrease by $36.75$ kilograms per week."
+        },
+        {
+          "id": "D",
+          "text": "It must increase by $12$ kilograms per week."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. When $x$ increases by $21$, the term $4x$ increases by $4(21) = 84$. For the sum to stay at $980$, the term $7y$ must decrease by $84$, so $y$ must decrease by $\\frac{84}{7} = 12$.\n\nChoice A is incorrect. The two amounts have different coefficients, so equal changes don't balance each other.\n\nChoice C is incorrect. This multiplies $21$ by $\\frac{7}{4}$ instead of by $\\frac{4}{7}$.\n\nChoice D is incorrect. The change has the right size but the wrong direction. If both amounts increased, the sum would be greater than $980$."
+    },
+    {
+      "id": "M-0811",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In the $xy$-plane, a line passes through the points $(3, 5)$ and $(9, 1)$. If the point $(p, q)$ is also on this line, what is the value of $2p + 3q$?",
+      "acceptedAnswers": {
+        "exactRational": "21",
+        "acceptedDecimals": [
+          "21"
+        ],
+        "displayAnswer": "21"
+      },
+      "explanation": "The slope of the line is $\\frac{1 - 5}{9 - 3} = -\\frac{2}{3}$. So $y - 5 = -\\frac{2}{3}(x - 3)$. Multiplying by $3$ gives $3y - 15 = -2x + 6$, or $2x + 3y = 21$. Every point on the line satisfies this equation, so $2p + 3q = 21$."
+    },
+    {
+      "id": "M-0812",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, the graphs of $kx + 2y = 5$ and $(k - 5)x + 3y = 7$, where $k$ is a constant, are perpendicular lines. Which of the following could be the value of $k$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-1$"
+        },
+        {
+          "id": "B",
+          "text": "$3$"
+        },
+        {
+          "id": "C",
+          "text": "$5$"
+        },
+        {
+          "id": "D",
+          "text": "$6$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The slopes of the lines are $-\\frac{k}{2}$ and $-\\frac{k - 5}{3}$. The lines are perpendicular when the product of the slopes is $-1$, so $\\frac{k(k - 5)}{6} = -1$. This gives $k^2 - 5k + 6 = 0$, or $(k - 2)(k - 3) = 0$, so $k$ is $2$ or $3$.\n\nChoice A is incorrect. With $k = -1$, the product of the slopes is $\\frac{(-1)(-6)}{6} = 1$, not $-1$.\n\nChoice C is incorrect. With $k = 5$, the second line is horizontal, but the first line isn't vertical.\n\nChoice D is incorrect. With $k = 6$, the product of the slopes is $\\frac{(6)(1)}{6} = 1$, not $-1$."
+    },
+    {
+      "id": "M-0813",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A line is shown in the $xy$-plane. A rectangle is drawn with one corner at the origin, two of its sides on the axes, and the corner opposite the origin on the part of the line in the first quadrant. The side of the rectangle on the $x$-axis is $3$ times as long as the side on the $y$-axis. What is the area, in square units, of the rectangle?",
+      "assets": [
+        {
+          "id": "M-0813-SVG1",
+          "kind": "svg",
+          "title": "Graph of a line",
+          "altText": "A graph of a line in the xy-plane. The x-axis runs from -2 to 8 and the y-axis runs from -2 to 8, both with labels every 1 unit. The line falls from left to right and passes through the dots (0, 4) and (3, 3).",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 340 326\" width=\"340\" height=\"326\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"340\" height=\"326\" fill=\"#FAFAFA\"/><g stroke=\"#C8CCD2\" stroke-width=\"1\"><line x1=\"46\" y1=\"28\" x2=\"46\" y2=\"292\"/><line x1=\"72\" y1=\"28\" x2=\"72\" y2=\"292\"/><line x1=\"98\" y1=\"28\" x2=\"98\" y2=\"292\"/><line x1=\"124\" y1=\"28\" x2=\"124\" y2=\"292\"/><line x1=\"150\" y1=\"28\" x2=\"150\" y2=\"292\"/><line x1=\"176\" y1=\"28\" x2=\"176\" y2=\"292\"/><line x1=\"202\" y1=\"28\" x2=\"202\" y2=\"292\"/><line x1=\"228\" y1=\"28\" x2=\"228\" y2=\"292\"/><line x1=\"254\" y1=\"28\" x2=\"254\" y2=\"292\"/><line x1=\"280\" y1=\"28\" x2=\"280\" y2=\"292\"/><line x1=\"306\" y1=\"28\" x2=\"306\" y2=\"292\"/><line x1=\"46\" y1=\"292\" x2=\"306\" y2=\"292\"/><line x1=\"46\" y1=\"265.6\" x2=\"306\" y2=\"265.6\"/><line x1=\"46\" y1=\"239.2\" x2=\"306\" y2=\"239.2\"/><line x1=\"46\" y1=\"212.8\" x2=\"306\" y2=\"212.8\"/><line x1=\"46\" y1=\"186.4\" x2=\"306\" y2=\"186.4\"/><line x1=\"46\" y1=\"160\" x2=\"306\" y2=\"160\"/><line x1=\"46\" y1=\"133.6\" x2=\"306\" y2=\"133.6\"/><line x1=\"46\" y1=\"107.2\" x2=\"306\" y2=\"107.2\"/><line x1=\"46\" y1=\"80.8\" x2=\"306\" y2=\"80.8\"/><line x1=\"46\" y1=\"54.4\" x2=\"306\" y2=\"54.4\"/><line x1=\"46\" y1=\"28\" x2=\"306\" y2=\"28\"/></g><line x1=\"40\" y1=\"239.2\" x2=\"314\" y2=\"239.2\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"98\" y1=\"298\" x2=\"98\" y2=\"20\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><polygon points=\"320,239.2 312,235.2 312,243.2\" fill=\"#1B2264\"/><polygon points=\"98,14 94,22 102,22\" fill=\"#1B2264\"/><text x=\"320\" y=\"230.2\" font-family=\"Roboto, sans-serif\" font-size=\"14\" font-style=\"italic\" fill=\"#1B2264\">x</text><text x=\"107\" y=\"20\" font-family=\"Roboto, sans-serif\" font-size=\"14\" font-style=\"italic\" fill=\"#1B2264\">y</text><polyline points=\"46,116 47.73,116.59 49.47,117.17 51.2,117.76 52.93,118.35 54.67,118.93 56.4,119.52 58.13,120.11 59.87,120.69 61.6,121.28 63.33,121.87 65.07,122.45 66.8,123.04 68.53,123.63 70.27,124.21 72,124.8 73.73,125.39 75.47,125.97 77.2,126.56 78.93,127.15 80.67,127.73 82.4,128.32 84.13,128.91 85.87,129.49 87.6,130.08 89.33,130.67 91.07,131.25 92.8,131.84 94.53,132.43 96.27,133.01 98,133.6 99.73,134.19 101.47,134.77 103.2,135.36 104.93,135.95 106.67,136.53 108.4,137.12 110.13,137.71 111.87,138.29 113.6,138.88 115.33,139.47 117.07,140.05 118.8,140.64 120.53,141.23 122.27,141.81 124,142.4 125.73,142.99 127.47,143.57 129.2,144.16 130.93,144.75 132.67,145.33 134.4,145.92 136.13,146.51 137.87,147.09 139.6,147.68 141.33,148.27 143.07,148.85 144.8,149.44 146.53,150.03 148.27,150.61 150,151.2 151.73,151.79 153.47,152.37 155.2,152.96 156.93,153.55 158.67,154.13 160.4,154.72 162.13,155.31 163.87,155.89 165.6,156.48 167.33,157.07 169.07,157.65 170.8,158.24 172.53,158.83 174.27,159.41 176,160 177.73,160.59 179.47,161.17 181.2,161.76 182.93,162.35 184.67,162.93 186.4,163.52 188.13,164.11 189.87,164.69 191.6,165.28 193.33,165.87 195.07,166.45 196.8,167.04 198.53,167.63 200.27,168.21 202,168.8 203.73,169.39 205.47,169.97 207.2,170.56 208.93,171.15 210.67,171.73 212.4,172.32 214.13,172.91 215.87,173.49 217.6,174.08 219.33,174.67 221.07,175.25 222.8,175.84 224.53,176.43 226.27,177.01 228,177.6 229.73,178.19 231.47,178.77 233.2,179.36 234.93,179.95 236.67,180.53 238.4,181.12 240.13,181.71 241.87,182.29 243.6,182.88 245.33,183.47 247.07,184.05 248.8,184.64 250.53,185.23 252.27,185.81 254,186.4 255.73,186.99 257.47,187.57 259.2,188.16 260.93,188.75 262.67,189.33 264.4,189.92 266.13,190.51 267.87,191.09 269.6,191.68 271.33,192.27 273.07,192.85 274.8,193.44 276.53,194.03 278.27,194.61 280,195.2 281.73,195.79 283.47,196.37 285.2,196.96 286.93,197.55 288.67,198.13 290.4,198.72 292.13,199.31 293.87,199.89 295.6,200.48 297.33,201.07 299.07,201.65 300.8,202.24 302.53,202.83 304.27,203.41 306,204 306,204\" fill=\"none\" stroke=\"#324DC7\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><circle cx=\"98\" cy=\"133.6\" r=\"4\" fill=\"#324DC7\"/><circle cx=\"176\" cy=\"160\" r=\"4\" fill=\"#324DC7\"/><text x=\"46\" y=\"254.2\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">−2</text><text x=\"72\" y=\"254.2\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">−1</text><text x=\"124\" y=\"254.2\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">1</text><text x=\"150\" y=\"254.2\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">2</text><text x=\"176\" y=\"254.2\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">3</text><text x=\"202\" y=\"254.2\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">4</text><text x=\"228\" y=\"254.2\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">5</text><text x=\"254\" y=\"254.2\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">6</text><text x=\"280\" y=\"254.2\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">7</text><text x=\"306\" y=\"254.2\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">8</text><text x=\"91\" y=\"296\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">−2</text><text x=\"91\" y=\"269.6\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">−1</text><text x=\"91\" y=\"216.8\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">1</text><text x=\"91\" y=\"190.4\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">2</text><text x=\"91\" y=\"164\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">3</text><text x=\"91\" y=\"137.6\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">4</text><text x=\"91\" y=\"111.2\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">5</text><text x=\"91\" y=\"84.8\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">6</text><text x=\"91\" y=\"58.4\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">7</text><text x=\"91\" y=\"32\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">8</text><text x=\"91\" y=\"254.2\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">0</text></svg>"
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "12",
+        "acceptedDecimals": [
+          "12"
+        ],
+        "displayAnswer": "12"
+      },
+      "explanation": "The line passes through $(0, 4)$ and $(3, 3)$, so its slope is $-\\frac{1}{3}$ and its equation is $y = -\\frac{1}{3}x + 4$. If the side on the $y$-axis has length $h$, the side on the $x$-axis has length $3h$, and the corner opposite the origin is $(3h, h)$. This point is on the line, so $h = -\\frac{1}{3}(3h) + 4$, which gives $2h = 4$ and $h = 2$. The rectangle is $6$ units by $2$ units, so its area is $12$."
+    },
+    {
+      "id": "M-0814",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In the $xy$-plane, a line has a slope of $-\\frac{3}{4}$. The $x$-coordinate of its $x$-intercept is $5$ greater than the $y$-coordinate of its $y$-intercept. What is the $y$-coordinate of its $y$-intercept?",
+      "acceptedAnswers": {
+        "exactRational": "15",
+        "acceptedDecimals": [
+          "15"
+        ],
+        "displayAnswer": "15"
+      },
+      "explanation": "If the $y$-intercept is $(0, b)$, the line has the equation $y = -\\frac{3}{4}x + b$. At the $x$-intercept, $0 = -\\frac{3}{4}x + b$, so $x = \\frac{4}{3}b$. Then $\\frac{4}{3}b = b + 5$, which gives $\\frac{1}{3}b = 5$ and $b = 15$."
     }
   ]
 }

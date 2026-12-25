@@ -592,6 +592,52 @@
       "explanation": "Choice D is correct. Shop B costs less when $12 + 0.04n < 0.07n$. Subtracting $0.04n$ gives $12 < 0.03n$, so $n > 400$.\n\nChoice A is incorrect. This reverses the inequality. For fewer than $400$ pages, the fee of $\\$12$ makes Shop B cost more.\n\nChoice B is incorrect. This ignores Shop A's price and solves $0.04n > 12$. At $350$ pages, Shop B charges $\\$26$ and Shop A charges $\\$24.50$.\n\nChoice C is incorrect. For fewer than $300$ pages, Shop A costs less. For example, $100$ pages cost $\\$7$ at Shop A and $\\$16$ at Shop B."
     },
     {
+      "id": "M-0835",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A basketball team has won $18$ of its first $30$ games. The team will play $20$ more games this season. What is the least number of these $20$ games the team must win so that it wins at least $70\\%$ of all its games this season?",
+      "acceptedAnswers": {
+        "exactRational": "17",
+        "acceptedDecimals": [
+          "17"
+        ],
+        "displayAnswer": "17"
+      },
+      "explanation": "The team will play $30 + 20 = 50$ games, and $70\\%$ of $50$ is $35$. If the team wins $w$ of the remaining games, then $18 + w \\ge 35$, so $w \\ge 17$."
+    },
+    {
+      "id": "M-0836",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A parking garage charges $\\$2.00$ for the first hour and $\\$1.50$ for each additional hour. What is the greatest whole number of hours that a driver can park in the garage for no more than $\\$11.00$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$5$"
+        },
+        {
+          "id": "B",
+          "text": "$6$"
+        },
+        {
+          "id": "C",
+          "text": "$7$"
+        },
+        {
+          "id": "D",
+          "text": "$8$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Parking for $h$ hours costs $2 + 1.5(h - 1)$ dollars. If the cost is no more than $\\$11$, then $1.5(h - 1) \\le 9$, so $h - 1 \\le 6$ and $h \\le 7$.\n\nChoice A is incorrect. This divides $11$ by $2$ and rounds down, as if every hour cost $\\$2.00$.\n\nChoice B is incorrect. This is the number of additional hours after the first hour.\n\nChoice D is incorrect. Parking for $8$ hours costs $2 + 1.5(7) = 12.5$ dollars, which is more than $\\$11.00$."
+    },
+    {
       "id": "M-0067",
       "section": "math",
       "domain": "Algebra",
@@ -1052,6 +1098,190 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is correct. Rearranging gives $(k - 2)x \\ge 12$. The solution has the opposite inequality sign, $x \\le -3$, so $k - 2$ is negative, and $\\frac{12}{k - 2} = -3$. Then $k - 2 = -4$ and $k = -2$. Check: $-2x - 4 \\ge 2x + 8$ gives $-4x \\ge 12$, so $x \\le -3$.\n\nChoice A is incorrect. This is the value of $k - 2$, not of $k$.\n\nChoice C is incorrect. This makes the inequality $-4 \\ge 8$, which has no solutions.\n\nChoice D is incorrect. This makes a sign error, $k - 2 = 4$. The solution would then be $x \\ge 3$."
+    },
+    {
+      "id": "M-0827",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "$$x \\ge 2$$ $$y \\ge 1$$ $$x + y \\le 9$$ In the $xy$-plane, the graph of all the solutions to the given system of inequalities is a triangle and its interior. What is the area, in square units, of the triangle?",
+      "acceptedAnswers": {
+        "exactRational": "18",
+        "acceptedDecimals": [
+          "18"
+        ],
+        "displayAnswer": "18"
+      },
+      "explanation": "The boundary lines $x = 2$ and $y = 1$ meet at $(2, 1)$. The line $x + y = 9$ meets $x = 2$ at $(2, 7)$ and meets $y = 1$ at $(8, 1)$. The triangle has a right angle at $(2, 1)$ and two legs of length $6$, so its area is $\\frac{1}{2}(6)(6) = 18$."
+    },
+    {
+      "id": "M-0828",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "If $2 \\le x \\le 7$ and $-3 \\le y \\le 4$, what is the greatest possible value of $3x - 2y$?",
+      "acceptedAnswers": {
+        "exactRational": "27",
+        "acceptedDecimals": [
+          "27"
+        ],
+        "displayAnswer": "27"
+      },
+      "explanation": "The expression $3x - 2y$ is greatest when $3x$ is as great as possible and $2y$ is as small as possible. This happens when $x = 7$ and $y = -3$, so the greatest value is $3(7) - 2(-3) = 21 + 6 = 27$."
+    },
+    {
+      "id": "M-0829",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A teacher will spend no more than $\\$150$ on binders that cost $\\$5$ each and notebooks that cost $\\$2$ each. The teacher must buy at least $4$ times as many notebooks as binders. What is the greatest number of binders the teacher can buy?",
+      "acceptedAnswers": {
+        "exactRational": "11",
+        "acceptedDecimals": [
+          "11"
+        ],
+        "displayAnswer": "11"
+      },
+      "explanation": "If the teacher buys $b$ binders, the number of notebooks must be at least $4b$. The cost is then at least $5b + 2(4b) = 13b$ dollars. So $13b \\le 150$, which gives $b \\le 11.5\\ldots$. The greatest whole number of binders is $11$: with $44$ notebooks, the cost is $\\$55 + \\$88 = \\$143$."
+    },
+    {
+      "id": "M-0830",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the inequality $a(x - 2) > 5a$, $a$ is a negative constant. Which of the following describes all solutions to the inequality?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$x < 7$"
+        },
+        {
+          "id": "B",
+          "text": "$x > 7$"
+        },
+        {
+          "id": "C",
+          "text": "$x < 3$"
+        },
+        {
+          "id": "D",
+          "text": "$x < 7a$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Dividing both sides by $a$ reverses the inequality sign because $a$ is negative, so $x - 2 < 5$. Adding $2$ to both sides gives $x < 7$.\n\nChoice B is incorrect. This doesn't reverse the inequality sign when both sides are divided by the negative number $a$.\n\nChoice C is incorrect. This subtracts $2$ from $5$ instead of adding it.\n\nChoice D is incorrect. This leaves the factor $a$ on the right side after dividing by it on the left."
+    },
+    {
+      "id": "M-0831",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "$$x > 3$$ $$2x + k < 10$$ In the given system of inequalities, $k$ is a constant. If the system has no solution, which of the following describes all possible values of $k$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$k > 4$"
+        },
+        {
+          "id": "B",
+          "text": "$k \\le 4$"
+        },
+        {
+          "id": "C",
+          "text": "$k \\ge 4$"
+        },
+        {
+          "id": "D",
+          "text": "$k < 4$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Solving the second inequality for $x$ gives $x < \\frac{10 - k}{2}$. No value of $x$ is both greater than $3$ and less than $\\frac{10 - k}{2}$ when $\\frac{10 - k}{2} \\le 3$. This gives $10 - k \\le 6$, so $k \\ge 4$. When $k = 4$, the inequalities are $x > 3$ and $x < 3$, which have no common solution, so $4$ is included.\n\nChoice A is incorrect. This leaves out $k = 4$. With $k = 4$, the system becomes $x > 3$ and $x < 3$, which has no solution.\n\nChoice B is incorrect. This reverses the inequality sign. For example, with $k = 0$, the system becomes $x > 3$ and $x < 5$, which has solutions.\n\nChoice D is incorrect. These are the values of $k$ for which the system does have solutions."
+    },
+    {
+      "id": "M-0832",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the inequality $3x - 2 \\le k$, $k$ is a constant. The greatest integer that is a solution to the inequality is $5$. Which of the following could be the value of $k$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$12$"
+        },
+        {
+          "id": "B",
+          "text": "$15$"
+        },
+        {
+          "id": "C",
+          "text": "$16$"
+        },
+        {
+          "id": "D",
+          "text": "$17$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Because $5$ is a solution, $3(5) - 2 \\le k$, so $k \\ge 13$. Because $6$ is not a solution, $3(6) - 2 > k$, so $k < 16$. Of the choices, only $15$ is at least $13$ and less than $16$.\n\nChoice A is incorrect. With $k = 12$, the integer $5$ is not a solution, because $3(5) - 2 = 13$ is greater than $12$.\n\nChoice C is incorrect. With $k = 16$, the integer $6$ is also a solution, because $3(6) - 2 = 16$.\n\nChoice D is incorrect. With $k = 17$, the integer $6$ is also a solution. This value comes from computing $3(5) + 2$."
+    },
+    {
+      "id": "M-0833",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A tank contains $20$ liters of a cleaning solution that is $24\\%$ bleach by volume. Water will be added so that the solution is no more than $15\\%$ bleach by volume. What is the least number of liters of water that must be added?",
+      "acceptedAnswers": {
+        "exactRational": "12",
+        "acceptedDecimals": [
+          "12"
+        ],
+        "displayAnswer": "12"
+      },
+      "explanation": "The tank contains $0.24(20) = 4.8$ liters of bleach. If $w$ liters of water are added, the volume is $20 + w$ liters, so $4.8 \\le 0.15(20 + w)$. This gives $4.8 \\le 3 + 0.15w$, or $1.8 \\le 0.15w$, so $w \\ge 12$."
+    },
+    {
+      "id": "M-0834",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "$$y > x + 4$$ $$y < -2x - 2$$ In the $xy$-plane, which quadrants contain solutions to the given system of inequalities?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Quadrant II only"
+        },
+        {
+          "id": "B",
+          "text": "Quadrants I and II only"
+        },
+        {
+          "id": "C",
+          "text": "Quadrants II, III, and IV only"
+        },
+        {
+          "id": "D",
+          "text": "Quadrants II and III only"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The two boundary lines cross where $x + 4 = -2x - 2$, at $(-2, 2)$. A solution must have $x + 4 < -2x - 2$, so $x < -2$. That rules out Quadrants I and IV. To the left of $x = -2$, there are solutions above the $x$-axis, such as $(-4, 1)$, and below it, such as $(-10, -5)$.\n\nChoice A is incorrect. There are also solutions in Quadrant III. For example, $(-10, -5)$ satisfies both inequalities, since $-5 > -6$ and $-5 < 18$.\n\nChoice B is incorrect. Every solution has $x < -2$, so there are no solutions in Quadrant I.\n\nChoice C is incorrect. Every solution has $x < -2$, so there are no solutions in Quadrant IV."
     }
   ]
 }
