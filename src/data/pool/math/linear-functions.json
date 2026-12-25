@@ -750,6 +750,110 @@
       "explanation": "Choice D is correct. By definition, $g(2) = f(-2) + 4$. The graph passes through the point $(-2, 3)$, so $f(-2) = 3$ and $g(2) = 3 + 4 = 7$.\n\nChoice A is incorrect. This subtracts $4$ from $f(-2)$ instead of adding it.\n\nChoice B is incorrect. This is $f(-2)$, before $4$ is added.\n\nChoice C is incorrect. This uses $f(2) = 1$ instead of $f(-2)$."
     },
     {
+      "id": "M-0900",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "For the linear function $f$, $f(0) = 7$, and the value of $f(x)$ decreases by $3$ each time the value of $x$ increases by $2$. What is the value of $f(10)$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-23$"
+        },
+        {
+          "id": "B",
+          "text": "$-8$"
+        },
+        {
+          "id": "C",
+          "text": "$4$"
+        },
+        {
+          "id": "D",
+          "text": "$22$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. From $x = 0$ to $x = 10$, the value of $x$ increases by $2$ a total of $5$ times. So $f(x)$ decreases by $3(5) = 15$, and $f(10) = 7 - 15 = -8$.\n\nChoice A is incorrect. This comes from decreasing the value by $3$ each time $x$ increases by $1$ instead of by $2$.\n\nChoice C is incorrect. This is the value of $f(2)$, not of $f(10)$.\n\nChoice D is incorrect. This comes from increasing the value by $15$ instead of decreasing it."
+    },
+    {
+      "id": "M-0901",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "While a phone is charging, its battery level increases at a constant rate. The battery level is $34\\%$ after $15$ minutes of charging and $62\\%$ after $35$ minutes of charging. After how many minutes of charging is the battery level $97\\%$?",
+      "acceptedAnswers": {
+        "exactRational": "60",
+        "acceptedDecimals": [
+          "60"
+        ],
+        "displayAnswer": "60"
+      },
+      "explanation": "In the $20$ minutes from $15$ to $35$ minutes, the battery level increases by $62 - 34 = 28$ percentage points, or $\\frac{28}{20} = 1.4$ percentage points per minute. To go from $62\\%$ to $97\\%$, it must increase by $35$ more percentage points, which takes $\\frac{35}{1.4} = 25$ minutes. So the battery level is $97\\%$ after $35 + 25 = 60$ minutes."
+    },
+    {
+      "id": "M-0902",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The function $f$ is defined by $f(x) = 4x + k$, where $k$ is a constant, and the function $g$ is defined by $g(x) = 2f(x) - 3$. If $g(3) = 31$, what is the value of $k$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$5$"
+        },
+        {
+          "id": "B",
+          "text": "$10$"
+        },
+        {
+          "id": "C",
+          "text": "$17$"
+        },
+        {
+          "id": "D",
+          "text": "$22$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Since $g(3) = 31$, $2f(3) - 3 = 31$, so $2f(3) = 34$ and $f(3) = 17$. Then $4(3) + k = 17$, so $k = 5$.\n\nChoice B is incorrect. This is the value of $2k$, not the value of $k$.\n\nChoice C is incorrect. This is the value of $f(3)$, not the value of $k$.\n\nChoice D is incorrect. This comes from leaving out the $2$ in $2f(x) - 3$, which gives $12 + k - 3 = 31$."
+    },
+    {
+      "id": "M-0903",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Identical chairs can be stacked. The height of a stack is a linear function of the number of chairs in it. A stack of $5$ chairs is $104$ centimeters tall, and a stack of $12$ chairs is $146$ centimeters tall. What is the height, in centimeters, of a single chair?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$6$"
+        },
+        {
+          "id": "B",
+          "text": "$20.8$"
+        },
+        {
+          "id": "C",
+          "text": "$74$"
+        },
+        {
+          "id": "D",
+          "text": "$80$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Adding $12 - 5 = 7$ chairs adds $146 - 104 = 42$ centimeters, so each added chair adds $6$ centimeters. A single chair has $4$ fewer chairs on it than a stack of $5$, so its height is $104 - 4(6) = 80$ centimeters.\n\nChoice A is incorrect. This is the height that each added chair adds to the stack, not the height of a single chair.\n\nChoice B is incorrect. This is $104 \\div 5$, but the height of a stack is not proportional to the number of chairs.\n\nChoice C is incorrect. This comes from subtracting $6$ centimeters $5$ times instead of $4$ times, which gives the value of the function for $0$ chairs."
+    },
+    {
       "id": "M-0049",
       "section": "math",
       "domain": "Algebra",

@@ -670,6 +670,110 @@
       "explanation": "Choice C is correct. Solving the first equation for $y$ gives $6y = 4x - 10$, or $y = \\frac{2}{3}x - \\frac{5}{3}$. This is the same as the second equation, so every point on the line is a solution.\n\nChoice A is incorrect. This would be true if the lines had different slopes, but both have a slope of $\\frac{2}{3}$.\n\nChoice B is incorrect. Two different lines can't intersect at exactly two points, and these two equations describe the same line.\n\nChoice D is incorrect. This would be true if the lines were parallel and had different $y$-intercepts, but both have a $y$-intercept of $\\left(0, -\\frac{5}{3}\\right)$."
     },
     {
+      "id": "M-0908",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "At a theater, $2$ adult tickets and $3$ child tickets cost a total of $\\$61$. At the same prices, $3$ adult tickets and $2$ child tickets cost a total of $\\$69$. What is the total cost of $1$ adult ticket and $1$ child ticket?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\$8$"
+        },
+        {
+          "id": "B",
+          "text": "$\\$17$"
+        },
+        {
+          "id": "C",
+          "text": "$\\$26$"
+        },
+        {
+          "id": "D",
+          "text": "$\\$65$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Let the prices be $a$ and $c$ dollars, so $2a + 3c = 61$ and $3a + 2c = 69$. Adding the equations gives $5a + 5c = 130$, so $a + c = 26$.\n\nChoice A is incorrect. This is the difference between the two prices, $a - c$, which comes from subtracting the equations.\n\nChoice B is incorrect. This is the price of $1$ adult ticket.\n\nChoice D is incorrect. This is half of $\\$130$, but $\\$130$ is the cost of $5$ tickets of each kind, not $2$."
+    },
+    {
+      "id": "M-0909",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "$$y = 3x - 5$$ $$y = ax - 2$$ In the given system of equations, $a$ is a constant. In the $xy$-plane, the graphs of the equations intersect at the point $(3, t)$, where $t$ is a constant. What is the value of $a$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{2}{3}$"
+        },
+        {
+          "id": "B",
+          "text": "$2$"
+        },
+        {
+          "id": "C",
+          "text": "$4$"
+        },
+        {
+          "id": "D",
+          "text": "$6$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The point $(3, t)$ is on the graph of $y = 3x - 5$, so $t = 3(3) - 5 = 4$. It is also on the graph of $y = ax - 2$, so $4 = 3a - 2$. Then $3a = 6$ and $a = 2$.\n\nChoice A is incorrect. This comes from subtracting $2$ from $4$ instead of adding it, which gives $3a = 2$.\n\nChoice C is incorrect. This is the value of $t$, not the value of $a$.\n\nChoice D is incorrect. This is the value of $3a$, not the value of $a$."
+    },
+    {
+      "id": "M-0910",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "On a quiz with $25$ questions, each correct answer adds $4$ points to a student's score, and each incorrect answer takes away $1$ point. Rosa answered every question and had a score of $70$ points. How many questions did she answer correctly?",
+      "acceptedAnswers": {
+        "exactRational": "19",
+        "acceptedDecimals": [
+          "19"
+        ],
+        "displayAnswer": "19"
+      },
+      "explanation": "Let $c$ be the number of correct answers and $w$ the number of incorrect answers. Then $c + w = 25$ and $4c - w = 70$. Adding the equations gives $5c = 95$, so $c = 19$."
+    },
+    {
+      "id": "M-0911",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "$$\\frac{x}{2} = y + 1$$ $$x + 3y = 17$$ If $(x, y)$ is the solution to the given system of equations, what is the value of $xy$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$3$"
+        },
+        {
+          "id": "B",
+          "text": "$8$"
+        },
+        {
+          "id": "C",
+          "text": "$11$"
+        },
+        {
+          "id": "D",
+          "text": "$24$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Multiplying the first equation by $2$ gives $x = 2y + 2$. Replacing $x$ in the second equation gives $2y + 2 + 3y = 17$, so $5y = 15$ and $y = 3$. Then $x = 2(3) + 2 = 8$, and $xy = 8(3) = 24$.\n\nChoice A is incorrect. This is the value of $y$, not the value of $xy$.\n\nChoice B is incorrect. This is the value of $x$, not the value of $xy$.\n\nChoice C is incorrect. This is the value of $x + y$, not the value of $xy$."
+    },
+    {
       "id": "M-0085",
       "section": "math",
       "domain": "Algebra",

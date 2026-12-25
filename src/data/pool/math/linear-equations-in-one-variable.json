@@ -616,6 +616,98 @@
       "explanation": "Choice D is correct. If the old price is $p$ dollars, the new price is $p + 3$ dollars. The two totals are equal, so $45p = 40(p + 3)$. Then $5p = 120$ and $p = 24$, so the new price is $\\$27$.\n\nChoice A is incorrect. This multiplies the $5$ fewer tickets by the $\\$3$ increase. It isn't a ticket price.\n\nChoice B is incorrect. This subtracts the $\\$3$ increase from the old price instead of adding it.\n\nChoice C is incorrect. This is the old price of a ticket."
     },
     {
+      "id": "M-0892",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "Of the students in a drama club, $\\frac{3}{5}$ ride a bus to rehearsal. Half of the other students walk, and the remaining $7$ students come by car. How many students are in the drama club?",
+      "acceptedAnswers": {
+        "exactRational": "35",
+        "acceptedDecimals": [
+          "35"
+        ],
+        "displayAnswer": "35"
+      },
+      "explanation": "The students who don't ride a bus make up $1 - \\frac{3}{5} = \\frac{2}{5}$ of the club. Half of them walk, so the students who come by car make up the other half, or $\\frac{1}{5}$ of the club. If there are $n$ students, then $\\frac{1}{5}n = 7$, so $n = 35$."
+    },
+    {
+      "id": "M-0893",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The sum of a number and $40\\%$ of the number is $12$ less than twice the number. What is the number?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$7.5$"
+        },
+        {
+          "id": "B",
+          "text": "$20$"
+        },
+        {
+          "id": "C",
+          "text": "$28$"
+        },
+        {
+          "id": "D",
+          "text": "$40$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. If the number is $n$, then $n + 0.4n = 2n - 12$, or $1.4n = 2n - 12$. So $0.6n = 12$ and $n = 20$.\n\nChoice A is incorrect. This comes from leaving out the number itself and solving $0.4n = 2n - 12$.\n\nChoice C is incorrect. This is the sum of the number and $40\\%$ of the number, not the number.\n\nChoice D is incorrect. This is twice the number, not the number."
+    },
+    {
+      "id": "M-0894",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A ribbon that is $90$ centimeters long is cut into three pieces. The second piece is twice as long as the first, and the third piece is $10$ centimeters shorter than the second. What is the length, in centimeters, of the third piece?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$20$"
+        },
+        {
+          "id": "B",
+          "text": "$22$"
+        },
+        {
+          "id": "C",
+          "text": "$30$"
+        },
+        {
+          "id": "D",
+          "text": "$40$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. If the first piece is $x$ centimeters long, the second is $2x$ and the third is $2x - 10$. Then $x + 2x + (2x - 10) = 90$, so $5x = 100$ and $x = 20$. The third piece is $2(20) - 10 = 30$ centimeters long.\n\nChoice A is incorrect. This is the length of the first piece.\n\nChoice B is incorrect. This comes from subtracting $10$ from $90$ instead of adding it, which gives $5x = 80$ and $x = 16$, and then finding $2(16) - 10$.\n\nChoice D is incorrect. This is the length of the second piece."
+    },
+    {
+      "id": "M-0895",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "$$5(x + 2) - 3x = 2(x + 4) + c$$ In the given equation, $c$ is a constant. If the equation has infinitely many solutions, what is the value of $c$?",
+      "acceptedAnswers": {
+        "exactRational": "2",
+        "acceptedDecimals": [
+          "2"
+        ],
+        "displayAnswer": "2"
+      },
+      "explanation": "The left side simplifies to $2x + 10$, and the right side simplifies to $2x + 8 + c$. The equation has infinitely many solutions only if the two sides are the same for every value of $x$, so $10 = 8 + c$ and $c = 2$."
+    },
+    {
       "id": "M-0013",
       "section": "math",
       "domain": "Algebra",
