@@ -572,23 +572,6 @@
       "explanation": "Choice B is correct. Check how $n$ changes from one year to the next. The differences are $320 - 256 = 64$, $400 - 320 = 80$ and $500 - 400 = 100$. They are not equal, so the relationship is not linear. The ratios are $\\frac{320}{256} = 1.25$, $\\frac{400}{320} = 1.25$ and $\\frac{500}{400} = 1.25$, so $n$ is multiplied by $1.25$ each year. That is exponential growth with a growth factor of $1.25$. The initial value is the number of colonies when $t = 0$, which is $256$. So $n = 256(1.25)^t$. Check: $256(1.25)^3 = 256(1.953125) = 500$, which matches the table.\n\nChoice A is incorrect. This linear equation uses the first year's increase of $64$ as the increase for every year. It gives $n = 384$ when $t = 2$, but the table shows $400$, because the yearly increase keeps getting larger.\n\nChoice C is incorrect. This uses the yearly percent increase, $25\\%$, written as $0.25$, as the base. A base of $0.25$ would make $n$ shrink each year. Growth of $25\\%$ per year means multiplying by $1 + 0.25 = 1.25$.\n\nChoice D is incorrect. This uses the number of colonies after $1$ year, $320$, as the initial value. This equation gives $n = 320$ when $t = 0$, but the table shows $256$ colonies when $t = 0$."
     },
     {
-      "id": "M-0165",
-      "section": "math",
-      "domain": "Advanced Math",
-      "skill": "Nonlinear functions",
-      "difficulty": "medium",
-      "type": "grid-in",
-      "prompt": "The number of members of a city's bike-share program is modeled by $M(t) = 2400(1.21)^t$, where $t$ is the number of years since the program began. If the number of members increases by $p\\%$ every $6$ months according to the model, what is the value of $p$?",
-      "acceptedAnswers": {
-        "exactRational": "10",
-        "acceptedDecimals": [
-          "10"
-        ],
-        "displayAnswer": "10"
-      },
-      "explanation": "Six months is half of a year, so two $6$-month periods make up one year. Over one year, the number of members is multiplied by $1.21$. If $r$ is the factor for each $6$-month period, then $r \\cdot r = 1.21$, so $r^2 = 1.21$ and $r = \\sqrt{1.21} = 1.1$. You can also see this by rewriting the model: $M(t) = 2400(1.21)^t = 2400\\left((1.1)^2\\right)^t = 2400(1.1)^{2t}$, where $2t$ is the number of $6$-month periods. Multiplying by $1.1$ is an increase of $0.1$, or $10\\%$, so $p = 10$. Note that halving the yearly $21\\%$ to get $10.5\\%$ does not work, because the growth compounds: $(1.105)^2 = 1.221025$, not $1.21$."
-    },
-    {
       "id": "M-0166",
       "section": "math",
       "domain": "Advanced Math",
@@ -941,23 +924,6 @@
         "displayAnswer": "5"
       },
       "explanation": "The graph of a quadratic function is symmetric. Since $f(-2) = f(10)$, the line of symmetry is halfway between $-2$ and $10$, at $x = \\frac{-2 + 10}{2} = 4$. The number $3$ is $1$ unit to the left of $4$, so the other input with the same output is $1$ unit to the right, at $a = 5$."
-    },
-    {
-      "id": "M-0721",
-      "section": "math",
-      "domain": "Advanced Math",
-      "skill": "Nonlinear functions",
-      "difficulty": "medium",
-      "type": "grid-in",
-      "prompt": "For all values of $x$, the function $f$ satisfies $f(2x) = 4x^2 - 6x + 5$. What is the value of $f(6)$?",
-      "acceptedAnswers": {
-        "exactRational": "23",
-        "acceptedDecimals": [
-          "23"
-        ],
-        "displayAnswer": "23"
-      },
-      "explanation": "To use the rule, the input $2x$ must equal $6$, so $x = 3$. Then $f(6) = 4(3)^2 - 6(3) + 5 = 36 - 18 + 5 = 23$."
     },
     {
       "id": "M-0730",
@@ -2468,6 +2434,40 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is correct. The parabola opens downward, so $a < 0$. It crosses the $x$-axis only at positive values of $x$, so it is below the $x$-axis when $x = 0$, and $c < 0$. The $x$-coordinate of the vertex, $-\\frac{b}{2a}$, is between the two $x$-intercepts, so it is positive. Since $a < 0$, $b > 0$. The product of two negative numbers and a positive number is positive, so $abc > 0$.\n\nChoice A is incorrect. Both $a$ and $c$ are negative, so their sum is negative.\n\nChoice B is incorrect. Since $b$ is positive and $c$ is negative, their product is negative.\n\nChoice D is incorrect. Since $b$ is positive and $c$ is negative, $b$ is greater than $c$."
+    },
+    {
+      "id": "M-0165",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The number of members of a city's bike-share program is modeled by $M(t) = 2400(1.21)^t$, where $t$ is the number of years since the program began. If the number of members increases by $p\\%$ every $6$ months according to the model, what is the value of $p$?",
+      "acceptedAnswers": {
+        "exactRational": "10",
+        "acceptedDecimals": [
+          "10"
+        ],
+        "displayAnswer": "10"
+      },
+      "explanation": "Six months is half of a year, so two $6$-month periods make up one year. Over one year, the number of members is multiplied by $1.21$. If $r$ is the factor for each $6$-month period, then $r \\cdot r = 1.21$, so $r^2 = 1.21$ and $r = \\sqrt{1.21} = 1.1$. You can also see this by rewriting the model: $M(t) = 2400(1.21)^t = 2400\\left((1.1)^2\\right)^t = 2400(1.1)^{2t}$, where $2t$ is the number of $6$-month periods. Multiplying by $1.1$ is an increase of $0.1$, or $10\\%$, so $p = 10$. Note that halving the yearly $21\\%$ to get $10.5\\%$ does not work, because the growth compounds: $(1.105)^2 = 1.221025$, not $1.21$."
+    },
+    {
+      "id": "M-0721",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "For all values of $x$, the function $f$ satisfies $f(2x) = 4x^2 - 6x + 5$. What is the value of $f(6)$?",
+      "acceptedAnswers": {
+        "exactRational": "23",
+        "acceptedDecimals": [
+          "23"
+        ],
+        "displayAnswer": "23"
+      },
+      "explanation": "To use the rule, the input $2x$ must equal $6$, so $x = 3$. Then $f(6) = 4(3)^2 - 6(3) + 5 = 36 - 18 + 5 = 23$."
     }
   ]
 }

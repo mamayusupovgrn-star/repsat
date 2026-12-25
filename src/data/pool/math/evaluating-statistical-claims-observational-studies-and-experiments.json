@@ -356,7 +356,7 @@
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "Evaluating statistical claims: observational studies and experiments",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "type": "mcq",
       "prompt": "An engineer wants to know whether printing at a slower speed causes 3D-printed brackets to be stronger. She has $60$ print jobs for brackets of the same design and material, all to be printed on one printer. Which study design would best answer her question?",
       "choices": [
@@ -385,7 +385,7 @@
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "Evaluating statistical claims: observational studies and experiments",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "type": "mcq",
       "prompt": "A hot-air balloon company wanted to estimate the percent of adults in its town who would like to take a balloon ride. At a balloon festival, an employee surveyed $150$ adults who stopped by the company's booth, and $62\\%$ said yes. Which change would most likely give a better estimate?",
       "choices": [
@@ -414,7 +414,7 @@
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "Evaluating statistical claims: observational studies and experiments",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "type": "mcq",
       "prompt": "For $90$ days, scientists at a volcano monitoring station recorded the number of small earthquakes and the amount of sulfur dioxide gas released each day. On days with more earthquakes, more gas tended to be released. Which statement about this study is best supported?",
       "choices": [
@@ -788,6 +788,64 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is correct. The manager surveyed a convenience sample: only adults who were already shopping at the farmers market could be chosen. These adults have shown they like farmers markets, so they are more likely than a typical adult in the town to say they would shop at a new one. Adults who never come to the market had no chance of being surveyed. So $62\\%$ is probably higher than the true percent for all of the town's adults.\n\nChoice B is incorrect. A larger sample doesn't fix a sample that was chosen in a biased way. Surveying more market shoppers would still leave out the adults who don't shop at the market.\n\nChoice C is incorrect. Taking the first $200$ shoppers to arrive isn't a random sample of the town's adults. Only people at the market that morning could be chosen, and everyone else in the town had no chance.\n\nChoice D is incorrect. Random assignment is needed to show cause and effect in an experiment. Estimating a percent calls for a random sample, not random assignment, so the problem with this survey is how the shoppers were selected."
+    },
+    {
+      "id": "M-1034",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A running club has $900$ members. A researcher selected $90$ members at random from those who ran in the club's spring race. Half of these $90$ members were assigned at random to train in a new shoe, and the other half trained in the club's usual shoe. After $6$ weeks, the running times of the new-shoe group had improved significantly more, on average. Which conclusion is best supported by the study?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Training in the new shoe likely causes greater improvement than training in the usual shoe for the members who ran in the spring race."
+        },
+        {
+          "id": "B",
+          "text": "Training in the new shoe likely causes greater improvement than training in the usual shoe for all $900$ members of the club."
+        },
+        {
+          "id": "C",
+          "text": "Training in the new shoe is associated with greater improvement for the members who ran in the spring race, but no conclusion about cause can be drawn."
+        },
+        {
+          "id": "D",
+          "text": "Training in the new shoe is associated with greater improvement for all $900$ members of the club, but no conclusion about cause can be drawn."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The members were assigned at random to the two shoes, so the significant difference can be attributed to the shoes. The participants were selected at random only from the members who ran in the spring race, so the conclusion applies to that group.\n\nChoice B is incorrect. The participants were not selected from all $900$ members. Members who ran in the race may differ from the other members, so the result cannot be applied to the whole club.\n\nChoice C is incorrect. The members were assigned at random to the two shoes, so a conclusion about cause can be drawn.\n\nChoice D is incorrect. The random assignment allows a conclusion about cause, and the result applies only to the members who ran in the race, not to all $900$ members."
+    },
+    {
+      "id": "M-1035",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A teacher had the students in her morning class review with a new app and the students in her afternoon class review with a worksheet. On the next test, the mean score of the morning class was significantly higher than that of the afternoon class. The teacher claims that the app caused the higher scores. Which statement best describes her claim?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It is supported, because the difference between the mean scores is significant."
+        },
+        {
+          "id": "B",
+          "text": "It is supported, because one class used the app and the other class did not."
+        },
+        {
+          "id": "C",
+          "text": "It is not supported, because the students were not selected at random from all the students in the school."
+        },
+        {
+          "id": "D",
+          "text": "It is not supported, because the students were not assigned at random to the app or the worksheet."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The classes were already formed before the study, so they may have differed in ways that affect scores, such as how well the students knew the material. Without random assignment, one of those differences could explain the higher scores.\n\nChoice A is incorrect. A significant difference is unlikely to be due to chance alone, but it could come from some other difference between the two classes.\n\nChoice B is incorrect. Having a comparison group is not enough. The two classes may have differed in other ways that affect scores.\n\nChoice C is incorrect. Selecting students at random from the school would affect which students the result can be applied to. It would not show whether the app caused the difference between these two classes."
     },
     {
       "id": "M-0381",

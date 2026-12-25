@@ -326,6 +326,35 @@
       "explanation": "The point $(4, k)$ satisfies both equations. Substituting $4$ for $x$ in the second equation gives $k = 4 + 3 = 7$. The first equation gives the same value: $3(4) - 5 = 7$."
     },
     {
+      "id": "M-0084",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A car rental company offers two plans. Plan A costs $\\$20$ plus $\\$0.50$ per mile driven. Plan B costs $\\$35$ plus $\\$0.25$ per mile driven. For how many miles driven will the two plans cost the same amount?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$30$"
+        },
+        {
+          "id": "B",
+          "text": "$50$"
+        },
+        {
+          "id": "C",
+          "text": "$60$"
+        },
+        {
+          "id": "D",
+          "text": "$220$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Let $c$ be the cost and $m$ the number of miles. Plan A gives $c = 20 + 0.50m$ and Plan B gives $c = 35 + 0.25m$. Setting these equal: $20 + 0.50m = 35 + 0.25m$, so $0.25m = 15$ and $m = 60$. Choice A is incorrect and may result from dividing $15$ by $0.50$. Choice B is incorrect; $\\$50$ is the cost of each plan at $60$ miles, not the number of miles. Choice D is incorrect and may result from adding the fixed fees, $55$, and dividing by $0.25$."
+    },
+    {
       "id": "M-0079",
       "section": "math",
       "domain": "Algebra",
@@ -445,35 +474,6 @@
         "displayAnswer": "7"
       },
       "explanation": "Substitute $x - 3$ for $y$ in the first equation: $2x + 5(x - 3) = 34$. This gives $7x - 15 = 34$, so $7x = 49$ and $x = 7$. (Then $y = 4$, and $2(7) + 5(4) = 34$.)"
-    },
-    {
-      "id": "M-0084",
-      "section": "math",
-      "domain": "Algebra",
-      "skill": "Systems of two linear equations in two variables",
-      "difficulty": "medium",
-      "type": "mcq",
-      "prompt": "A car rental company offers two plans. Plan A costs $\\$20$ plus $\\$0.50$ per mile driven. Plan B costs $\\$35$ plus $\\$0.25$ per mile driven. For how many miles driven will the two plans cost the same amount?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$30$"
-        },
-        {
-          "id": "B",
-          "text": "$50$"
-        },
-        {
-          "id": "C",
-          "text": "$60$"
-        },
-        {
-          "id": "D",
-          "text": "$220$"
-        }
-      ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is correct. Let $c$ be the cost and $m$ the number of miles. Plan A gives $c = 20 + 0.50m$ and Plan B gives $c = 35 + 0.25m$. Setting these equal: $20 + 0.50m = 35 + 0.25m$, so $0.25m = 15$ and $m = 60$. Choice A is incorrect and may result from dividing $15$ by $0.50$. Choice B is incorrect; $\\$50$ is the cost of each plan at $60$ miles, not the number of miles. Choice D is incorrect and may result from adding the fixed fees, $55$, and dividing by $0.25$."
     },
     {
       "id": "M-0563",

@@ -526,23 +526,6 @@
       "explanation": "Choice C is correct. Each centimeter on the map represents $\\frac{40}{1.5} = \\frac{80}{3}$ meters. The actual length of the block is $6 \\cdot \\frac{80}{3} = 160$ meters, and the actual width is $4.5 \\cdot \\frac{80}{3} = 120$ meters. So the actual area is $160 \\cdot 120 = 19{,}200$ square meters.\n\nChoice A is incorrect. This is $2(160 + 120) = 560$, the actual perimeter of the block in meters, not its area.\n\nChoice B is incorrect. This multiplies the map area, $6 \\cdot 4.5 = 27$ square centimeters, by the scale factor $\\frac{80}{3}$ only once. Because area uses two dimensions, the map area must be multiplied by $\\left(\\frac{80}{3}\\right)^2$.\n\nChoice D is incorrect. This uses $1$ centimeter for $40$ meters instead of $1.5$ centimeters for $40$ meters, giving $240 \\cdot 180 = 43{,}200$."
     },
     {
-      "id": "M-0197",
-      "section": "math",
-      "domain": "Problem-Solving and Data Analysis",
-      "skill": "Ratios, rates, proportional relationships, and units",
-      "difficulty": "medium",
-      "type": "grid-in",
-      "prompt": "A ferry travels $15$ miles from a mainland dock to an island at an average speed of $30$ miles per hour. It returns along the same route at an average speed of $20$ miles per hour. What is the ferry's average speed for the round trip, in miles per hour?",
-      "acceptedAnswers": {
-        "exactRational": "24",
-        "acceptedDecimals": [
-          "24"
-        ],
-        "displayAnswer": "24"
-      },
-      "explanation": "Average speed is total distance divided by total time. The trip to the island takes $\\frac{15}{30} = 0.5$ hour, and the return trip takes $\\frac{15}{20} = 0.75$ hour. The ferry travels $15 + 15 = 30$ miles in $0.5 + 0.75 = 1.25$ hours, so its average speed is $\\frac{30}{1.25} = 24$ miles per hour. This is less than $25$, the average of the two speeds, because the ferry spends more time traveling at the slower speed."
-    },
-    {
       "id": "M-0198",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -674,6 +657,23 @@
         "displayAnswer": "24"
       },
       "explanation": "The ratio of flour to milk is $5$ to $2$, so with $45 = 9(5)$ cups of flour the baker uses $9(2) = 18$ cups of milk. The ratio of milk to oats is $3$ to $4$, so with $18 = 6(3)$ cups of milk the baker uses $6(4) = 24$ cups of oats."
+    },
+    {
+      "id": "M-1037",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "Working at constant rates, pump A moves $90$ gallons of water in $6$ minutes, and pump B moves $100$ gallons of water in $8$ minutes. If both pumps work at the same time to fill an empty tank that holds $440$ gallons, how many minutes will it take to fill the tank?",
+      "acceptedAnswers": {
+        "exactRational": "16",
+        "acceptedDecimals": [
+          "16"
+        ],
+        "displayAnswer": "16"
+      },
+      "explanation": "Pump A moves $\\frac{90}{6} = 15$ gallons per minute, and pump B moves $\\frac{100}{8} = 12.5$ gallons per minute. Together they move $15 + 12.5 = 27.5$ gallons per minute, so filling the tank takes $\\frac{440}{27.5} = 16$ minutes."
     },
     {
       "id": "M-0201",
@@ -1182,6 +1182,23 @@
       ],
       "correctAnswer": "D",
       "explanation": "Choice D is correct. To average $60$ kilometers per hour for $120$ kilometers, the whole trip must take $\\frac{120}{60} = 2$ hours. The first $60$ kilometers take $\\frac{60}{40} = 1.5$ hours, so $0.5$ hour is left. The average speed for the last $60$ kilometers must be $\\frac{60}{0.5} = 120$ kilometers per hour.\n\nChoice A is incorrect. The average of $40$ and $80$ is $60$, but the driver spends more time at the slower speed. With this speed, the trip would take $1.5 + 0.75 = 2.25$ hours.\n\nChoice B is incorrect. With this speed, the trip would take $1.5 + \\frac{2}{3}$ hours, which is more than $2$ hours.\n\nChoice C is incorrect. With this speed, the trip would take $1.5 + 0.6 = 2.1$ hours, which is more than $2$ hours."
+    },
+    {
+      "id": "M-0197",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A ferry travels $15$ miles from a mainland dock to an island at an average speed of $30$ miles per hour. It returns along the same route at an average speed of $20$ miles per hour. What is the ferry's average speed for the round trip, in miles per hour?",
+      "acceptedAnswers": {
+        "exactRational": "24",
+        "acceptedDecimals": [
+          "24"
+        ],
+        "displayAnswer": "24"
+      },
+      "explanation": "Average speed is total distance divided by total time. The trip to the island takes $\\frac{15}{30} = 0.5$ hour, and the return trip takes $\\frac{15}{20} = 0.75$ hour. The ferry travels $15 + 15 = 30$ miles in $0.5 + 0.75 = 1.25$ hours, so its average speed is $\\frac{30}{1.25} = 24$ miles per hour. This is less than $25$, the average of the two speeds, because the ferry spends more time traveling at the slower speed."
     }
   ]
 }

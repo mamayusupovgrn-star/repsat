@@ -451,64 +451,6 @@
       "explanation": "Choice D is correct. The shaded region is the larger circle with the smaller circle removed. The larger circle has area $\\pi(6)^2 = 36\\pi$ square inches. The smaller circle has radius $\\frac{4}{2} = 2$ inches, so its area is $\\pi(2)^2 = 4\\pi$ square inches. The area of the shaded region is $36\\pi - 4\\pi = 32\\pi$ square inches.\n\nChoice A is incorrect. This is $12\\pi - 4\\pi$, the difference of the two circumferences, not the two areas.\n\nChoice B is incorrect. This is $\\pi(6 - 2)^2$, which subtracts the radii before squaring. Each circle's area must be found first, and then the areas are subtracted.\n\nChoice C is incorrect. This is $36\\pi - 16\\pi$, which uses the diameter of the smaller circle, $4$ inches, as its radius."
     },
     {
-      "id": "M-0404",
-      "section": "math",
-      "domain": "Geometry and Trigonometry",
-      "skill": "Area and volume",
-      "difficulty": "medium",
-      "type": "mcq",
-      "prompt": "Right circular cylinders P and Q are similar. The total surface area of cylinder Q is $9$ times the total surface area of cylinder P. The volume of cylinder P is $40$ cubic centimeters. What is the volume, in cubic centimeters, of cylinder Q?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$120$"
-        },
-        {
-          "id": "B",
-          "text": "$360$"
-        },
-        {
-          "id": "C",
-          "text": "$1{,}080$"
-        },
-        {
-          "id": "D",
-          "text": "$3{,}240$"
-        }
-      ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is correct. When every length of a solid is multiplied by a scale factor $k$, its surface area is multiplied by $k^2$ and its volume is multiplied by $k^3$. Here $k^2 = 9$, so $k = 3$. The volume of cylinder Q is $3^3 = 27$ times the volume of cylinder P, which is $27 \\cdot 40 = 1{,}080$ cubic centimeters.\n\nChoice A is incorrect. This multiplies the volume by the length scale factor, $3$, instead of by $3^3 = 27$.\n\nChoice B is incorrect. This multiplies the volume by $9$, the surface area ratio. Volume grows faster than surface area when lengths are scaled up.\n\nChoice D is incorrect. This multiplies the volume by $9^2 = 81$, squaring the surface area ratio instead of cubing the length scale factor."
-    },
-    {
-      "id": "M-0405",
-      "section": "math",
-      "domain": "Geometry and Trigonometry",
-      "skill": "Area and volume",
-      "difficulty": "medium",
-      "type": "mcq",
-      "prompt": "The radius of a sphere is increased by $50\\%$. By what percent does the volume of the sphere increase?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$50\\%$"
-        },
-        {
-          "id": "B",
-          "text": "$125\\%$"
-        },
-        {
-          "id": "C",
-          "text": "$237.5\\%$"
-        },
-        {
-          "id": "D",
-          "text": "$337.5\\%$"
-        }
-      ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is correct. Increasing the radius by $50\\%$ multiplies it by $1.5$. The volume of a sphere is $V = \\frac{4}{3}\\pi r^3$, so the new volume is $\\frac{4}{3}\\pi(1.5r)^3 = 1.5^3 \\cdot \\frac{4}{3}\\pi r^3 = 3.375 \\cdot \\frac{4}{3}\\pi r^3$. The new volume is $3.375$ times the original volume, which is an increase of $3.375 - 1 = 2.375$, or $237.5\\%$.\n\nChoice A is incorrect. This assumes the volume increases by the same percent as the radius. Volume depends on the cube of the radius, so it grows much faster.\n\nChoice B is incorrect. This uses $1.5^2 = 2.25$, an increase of $125\\%$. That is how an area changes when lengths are multiplied by $1.5$, not how a volume changes.\n\nChoice D is incorrect. The new volume is $337.5\\%$ of the original volume, but the increase is $337.5\\% - 100\\% = 237.5\\%$."
-    },
-    {
       "id": "M-0406",
       "section": "math",
       "domain": "Geometry and Trigonometry",
@@ -694,6 +636,52 @@
         "displayAnswer": "4"
       },
       "explanation": "The volume of the water is $\\pi(4)^2(9) = 144\\pi$ cubic inches. In the second cylinder, water with a depth of $d$ inches has a volume of $\\pi(6)^2d = 36\\pi d$ cubic inches. So $36\\pi d = 144\\pi$, and $d = 4$."
+    },
+    {
+      "id": "M-1030",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The total surface area of a cube is $294$ square inches. What is the volume, in cubic inches, of the cube?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$42$"
+        },
+        {
+          "id": "B",
+          "text": "$49$"
+        },
+        {
+          "id": "C",
+          "text": "$196$"
+        },
+        {
+          "id": "D",
+          "text": "$343$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. A cube has $6$ equal square faces, so the area of each face is $\\frac{294}{6} = 49$ square inches. The length of each edge is $\\sqrt{49} = 7$ inches, and the volume is $7^3 = 343$ cubic inches.\n\nChoice A is incorrect. This is $6(7)$, the number of faces times the length of an edge, not the volume.\n\nChoice B is incorrect. This is the area, in square inches, of one face of the cube, not the volume of the cube.\n\nChoice C is incorrect. This is the combined area, in square inches, of four faces of the cube, not its volume."
+    },
+    {
+      "id": "M-1031",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "The length of a rectangular playground is twice its width. The perimeter of the playground is $84$ meters. What is the area, in square meters, of the playground?",
+      "acceptedAnswers": {
+        "exactRational": "392",
+        "acceptedDecimals": [
+          "392"
+        ],
+        "displayAnswer": "392"
+      },
+      "explanation": "Let $w$ be the width, in meters. Then the length is $2w$, and the perimeter is $2(w + 2w) = 6w$. Since $6w = 84$, the width is $14$ meters and the length is $28$ meters. The area is $14(28) = 392$ square meters."
     },
     {
       "id": "M-0411",
@@ -1207,6 +1195,64 @@
         "displayAnswer": "72"
       },
       "explanation": "Let $r$ be the radius of the sphere. Then $\\frac{4}{3}\\pi r^3 = 36\\pi$, so $r^3 = 27$ and $r = 3$. The diagonal of the cube, from one vertex to the opposite vertex, is a diameter of the sphere, so its length is $6$. If the edge length of the cube is $s$, then $s^2 + s^2 + s^2 = 6^2$, so $3s^2 = 36$ and $s^2 = 12$. The surface area of the cube is $6s^2 = 72$ square inches."
+    },
+    {
+      "id": "M-0404",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "Right circular cylinders P and Q are similar. The total surface area of cylinder Q is $9$ times the total surface area of cylinder P. The volume of cylinder P is $40$ cubic centimeters. What is the volume, in cubic centimeters, of cylinder Q?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$120$"
+        },
+        {
+          "id": "B",
+          "text": "$360$"
+        },
+        {
+          "id": "C",
+          "text": "$1{,}080$"
+        },
+        {
+          "id": "D",
+          "text": "$3{,}240$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. When every length of a solid is multiplied by a scale factor $k$, its surface area is multiplied by $k^2$ and its volume is multiplied by $k^3$. Here $k^2 = 9$, so $k = 3$. The volume of cylinder Q is $3^3 = 27$ times the volume of cylinder P, which is $27 \\cdot 40 = 1{,}080$ cubic centimeters.\n\nChoice A is incorrect. This multiplies the volume by the length scale factor, $3$, instead of by $3^3 = 27$.\n\nChoice B is incorrect. This multiplies the volume by $9$, the surface area ratio. Volume grows faster than surface area when lengths are scaled up.\n\nChoice D is incorrect. This multiplies the volume by $9^2 = 81$, squaring the surface area ratio instead of cubing the length scale factor."
+    },
+    {
+      "id": "M-0405",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The radius of a sphere is increased by $50\\%$. By what percent does the volume of the sphere increase?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$50\\%$"
+        },
+        {
+          "id": "B",
+          "text": "$125\\%$"
+        },
+        {
+          "id": "C",
+          "text": "$237.5\\%$"
+        },
+        {
+          "id": "D",
+          "text": "$337.5\\%$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Increasing the radius by $50\\%$ multiplies it by $1.5$. The volume of a sphere is $V = \\frac{4}{3}\\pi r^3$, so the new volume is $\\frac{4}{3}\\pi(1.5r)^3 = 1.5^3 \\cdot \\frac{4}{3}\\pi r^3 = 3.375 \\cdot \\frac{4}{3}\\pi r^3$. The new volume is $3.375$ times the original volume, which is an increase of $3.375 - 1 = 2.375$, or $237.5\\%$.\n\nChoice A is incorrect. This assumes the volume increases by the same percent as the radius. Volume depends on the cube of the radius, so it grows much faster.\n\nChoice B is incorrect. This uses $1.5^2 = 2.25$, an increase of $125\\%$. That is how an area changes when lengths are multiplied by $1.5$, not how a volume changes.\n\nChoice D is incorrect. The new volume is $337.5\\%$ of the original volume, but the increase is $337.5\\% - 100\\% = 237.5\\%$."
     }
   ]
 }

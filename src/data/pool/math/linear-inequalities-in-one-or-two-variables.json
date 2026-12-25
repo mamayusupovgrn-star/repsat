@@ -316,6 +316,35 @@
       "explanation": "With $s$ shelves, the library can hold at most $24s$ books, so $24s \\ge 200$. Dividing both sides by $24$ gives $s \\ge 8.33\\ldots$. The number of shelves must be a whole number, so the least number of shelves is $9$."
     },
     {
+      "id": "M-0064",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A bakery limits its daily ingredient spending for pretzels and muffins using the inequality $0.75p + 1.20m \\le 90$, where $p$ is the number of pretzels and $m$ is the number of muffins baked each day. Which of the following is the best interpretation of $1.20$ in this context?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The total amount, in dollars, the bakery spends on muffin ingredients each day"
+        },
+        {
+          "id": "B",
+          "text": "The cost, in dollars, of the ingredients for each muffin"
+        },
+        {
+          "id": "C",
+          "text": "The maximum number of muffins the bakery can bake each day"
+        },
+        {
+          "id": "D",
+          "text": "The cost, in dollars, of the ingredients for each pretzel"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "In $0.75p + 1.20m$, the term $1.20m$ is the cost of the ingredients for $m$ muffins, so $1.20$ is the ingredient cost, in dollars, of each muffin. Choice B is correct. Choice A is incorrect; the total daily muffin cost is $1.20m$, not $1.20$. Choice C is incorrect; $1.20$ is multiplied by $m$, so it is a cost per muffin, not a number of muffins. Choice D is incorrect; the cost per pretzel is $0.75$."
+    },
+    {
       "id": "M-0061",
       "section": "math",
       "domain": "Algebra",
@@ -389,35 +418,6 @@
         "displayAnswer": "28"
       },
       "explanation": "With $b$ boxes the total weight is $180 + 65b$, which must be at most $2{,}000$: $180 + 65b \\le 2{,}000$. Subtracting $180$ gives $65b \\le 1{,}820$, so $b \\le 28$. The greatest number of boxes is $28$."
-    },
-    {
-      "id": "M-0064",
-      "section": "math",
-      "domain": "Algebra",
-      "skill": "Linear inequalities in one or two variables",
-      "difficulty": "medium",
-      "type": "mcq",
-      "prompt": "A bakery limits its daily ingredient spending for pretzels and muffins using the inequality $0.75p + 1.20m \\le 90$, where $p$ is the number of pretzels and $m$ is the number of muffins baked each day. Which of the following is the best interpretation of $1.20$ in this context?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "The total amount, in dollars, the bakery spends on muffin ingredients each day"
-        },
-        {
-          "id": "B",
-          "text": "The cost, in dollars, of the ingredients for each muffin"
-        },
-        {
-          "id": "C",
-          "text": "The maximum number of muffins the bakery can bake each day"
-        },
-        {
-          "id": "D",
-          "text": "The cost, in dollars, of the ingredients for each pretzel"
-        }
-      ],
-      "correctAnswer": "B",
-      "explanation": "In $0.75p + 1.20m$, the term $1.20m$ is the cost of the ingredients for $m$ muffins, so $1.20$ is the ingredient cost, in dollars, of each muffin. Choice B is correct. Choice A is incorrect; the total daily muffin cost is $1.20m$, not $1.20$. Choice C is incorrect; $1.20$ is multiplied by $m$, so it is a cost per muffin, not a number of muffins. Choice D is incorrect; the cost per pretzel is $0.75$."
     },
     {
       "id": "M-0065",

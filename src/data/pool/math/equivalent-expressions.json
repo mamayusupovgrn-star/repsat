@@ -374,23 +374,6 @@
       "explanation": "Choice D is correct. The area of the park is $(3x + 2)(x + 5) = 3x^2 + 15x + 2x + 10 = 3x^2 + 17x + 10$ square meters, and the area of the pond is $x^2$ square meters. Subtracting gives $3x^2 + 17x + 10 - x^2 = 2x^2 + 17x + 10$.\n\nChoice A is incorrect. This multiplies only the first terms and the last terms of $(3x + 2)(x + 5)$ and leaves out the middle terms $15x$ and $2x$.\n\nChoice B is incorrect. This adds the constants $2$ and $5$ instead of multiplying them.\n\nChoice C is incorrect. This adds the area of the pond instead of subtracting it."
     },
     {
-      "id": "M-0101",
-      "section": "math",
-      "domain": "Advanced Math",
-      "skill": "Equivalent expressions",
-      "difficulty": "medium",
-      "type": "grid-in",
-      "prompt": "The expression $\\frac{6x^2 + 5x - 1}{2x + 3}$ can be rewritten as $ax + b + \\frac{k}{2x + 3}$, where $a$, $b$, and $k$ are constants and $x \\neq -\\frac{3}{2}$. What is the value of $k$?",
-      "acceptedAnswers": {
-        "exactRational": "5",
-        "acceptedDecimals": [
-          "5"
-        ],
-        "displayAnswer": "5"
-      },
-      "explanation": "Divide $6x^2 + 5x - 1$ by $2x + 3$. Since $6x^2 \\div 2x = 3x$, the first term of the quotient is $3x$, and $3x(2x + 3) = 6x^2 + 9x$. Subtracting leaves $(6x^2 + 5x - 1) - (6x^2 + 9x) = -4x - 1$. Since $-4x \\div 2x = -2$, the next term of the quotient is $-2$, and $-2(2x + 3) = -4x - 6$. Subtracting leaves $(-4x - 1) - (-4x - 6) = 5$. So $\\frac{6x^2 + 5x - 1}{2x + 3} = 3x - 2 + \\frac{5}{2x + 3}$, which means $a = 3$, $b = -2$, and $k = 5$."
-    },
-    {
       "id": "M-0102",
       "section": "math",
       "domain": "Advanced Math",
@@ -2200,6 +2183,23 @@
         "displayAnswer": "3"
       },
       "explanation": "Written as powers of $2$, $4^{3x} = 2^{6x}$, $8^y = 2^{3y}$, and $512 = 2^9$. So $2^{6x - 3y} = 2^9$, which means that $6x - 3y = 9$. Dividing both sides by $3$ gives $2x - y = 3$."
+    },
+    {
+      "id": "M-0101",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The expression $\\frac{6x^2 + 5x - 1}{2x + 3}$ can be rewritten as $ax + b + \\frac{k}{2x + 3}$, where $a$, $b$, and $k$ are constants and $x \\neq -\\frac{3}{2}$. What is the value of $k$?",
+      "acceptedAnswers": {
+        "exactRational": "5",
+        "acceptedDecimals": [
+          "5"
+        ],
+        "displayAnswer": "5"
+      },
+      "explanation": "Divide $6x^2 + 5x - 1$ by $2x + 3$. Since $6x^2 \\div 2x = 3x$, the first term of the quotient is $3x$, and $3x(2x + 3) = 6x^2 + 9x$. Subtracting leaves $(6x^2 + 5x - 1) - (6x^2 + 9x) = -4x - 1$. Since $-4x \\div 2x = -2$, the next term of the quotient is $-2$, and $-2(2x + 3) = -4x - 6$. Subtracting leaves $(-4x - 1) - (-4x - 6) = 5$. So $\\frac{6x^2 + 5x - 1}{2x + 3} = 3x - 2 + \\frac{5}{2x + 3}$, which means $a = 3$, $b = -2$, and $k = 5$."
     }
   ]
 }

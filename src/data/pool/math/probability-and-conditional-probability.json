@@ -432,6 +432,35 @@
       "explanation": "Each of the $250$ tickets is equally likely to be chosen, and $10$ of them are Omar's. The probability is $\\frac{10}{250} = \\frac{1}{25}$, or $0.04$."
     },
     {
+      "id": "M-0312",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In a random sample of $90$ customers on a phone company's basic data plan, $18$ went over their monthly data limit last month. The basic plan has $2{,}400$ customers. Based on the sample, how many of the basic-plan customers would be expected to go over their data limit in a month?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$432$"
+        },
+        {
+          "id": "B",
+          "text": "$480$"
+        },
+        {
+          "id": "C",
+          "text": "$600$"
+        },
+        {
+          "id": "D",
+          "text": "$1{,}920$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. In the sample, $\\frac{18}{90} = \\frac{1}{5}$ of the customers went over their data limit. Applying this proportion to all $2{,}400$ customers gives $\\frac{1}{5} \\cdot 2{,}400 = 480$ customers expected to go over the limit in a month.\n\nChoice A is incorrect. This is $18\\%$ of $2{,}400$. The $18$ is a number of customers out of $90$, not a percent.\n\nChoice C is incorrect. This uses $\\frac{18}{72} = \\frac{1}{4}$, the ratio of customers who went over the limit to customers who did not, instead of the fraction of all $90$ sampled customers who went over.\n\nChoice D is incorrect. This is $\\frac{4}{5} \\cdot 2{,}400$, the expected number of customers who stay within their data limit."
+    },
+    {
       "id": "M-0311",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -459,35 +488,6 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is correct. First find how many homes got $400$-watt panels: $60 - 21 - 27 = 12$. The home is chosen only from the homes that did not get $300$-watt panels, so the total to divide by is $60 - 21 = 39$ homes, not all $60$. Of these $39$ homes, $12$ got $400$-watt panels, so the probability is $\\frac{12}{39} = \\frac{4}{13}$.\n\nChoice B is incorrect. This is $\\frac{12}{27}$, which divides the $400$-watt homes by the $350$-watt homes instead of by all $39$ homes that did not get $300$-watt panels.\n\nChoice C is incorrect. This is $\\frac{39}{60}$, the probability that a home did not get $300$-watt panels. It finds the size of the group but never finds the $400$-watt share of it.\n\nChoice D is incorrect. This is $\\frac{27}{39}$, the probability that a home that did not get $300$-watt panels got $350$-watt panels, not $400$-watt panels."
-    },
-    {
-      "id": "M-0312",
-      "section": "math",
-      "domain": "Problem-Solving and Data Analysis",
-      "skill": "Probability and conditional probability",
-      "difficulty": "medium",
-      "type": "mcq",
-      "prompt": "In a random sample of $90$ customers on a phone company's basic data plan, $18$ went over their monthly data limit last month. The basic plan has $2{,}400$ customers. Based on the sample, how many of the basic-plan customers would be expected to go over their data limit in a month?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$432$"
-        },
-        {
-          "id": "B",
-          "text": "$480$"
-        },
-        {
-          "id": "C",
-          "text": "$600$"
-        },
-        {
-          "id": "D",
-          "text": "$1{,}920$"
-        }
-      ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is correct. In the sample, $\\frac{18}{90} = \\frac{1}{5}$ of the customers went over their data limit. Applying this proportion to all $2{,}400$ customers gives $\\frac{1}{5} \\cdot 2{,}400 = 480$ customers expected to go over the limit in a month.\n\nChoice A is incorrect. This is $18\\%$ of $2{,}400$. The $18$ is a number of customers out of $90$, not a percent.\n\nChoice C is incorrect. This uses $\\frac{18}{72} = \\frac{1}{4}$, the ratio of customers who went over the limit to customers who did not, instead of the fraction of all $90$ sampled customers who went over.\n\nChoice D is incorrect. This is $\\frac{4}{5} \\cdot 2{,}400$, the expected number of customers who stay within their data limit."
     },
     {
       "id": "M-0313",
@@ -875,6 +875,35 @@
         "displayAnswer": "40"
       },
       "explanation": "Let $n$ be the number of marbles in the bag. Then $\\frac{3}{5}n$ are red and $\\frac{2}{5}n$ are blue. There are $8$ more red marbles, so $\\frac{3}{5}n - \\frac{2}{5}n = \\frac{1}{5}n = 8$, and $n = 40$."
+    },
+    {
+      "id": "M-1036",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A school band has $60$ members. Of these members, $24$ play a brass instrument, and the rest play a woodwind instrument. Of the brass players, $\\frac{1}{4}$ are seniors, and of the woodwind players, $\\frac{1}{6}$ are seniors. If a member of the band is selected at random, what is the probability that the member is a senior?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{1}{10}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{1}{5}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{5}{24}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{5}{12}$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. There are $\\frac{1}{4}(24) = 6$ seniors who play brass. There are $60 - 24 = 36$ woodwind players, and $\\frac{1}{6}(36) = 6$ of them are seniors. The band has $6 + 6 = 12$ seniors, so the probability is $\\frac{12}{60} = \\frac{1}{5}$.\n\nChoice A is incorrect. This counts only the $6$ seniors in one of the two groups.\n\nChoice C is incorrect. This is the average of $\\frac{1}{4}$ and $\\frac{1}{6}$. The two groups have different sizes, so the fractions can't be averaged this way.\n\nChoice D is incorrect. This is the sum of $\\frac{1}{4}$ and $\\frac{1}{6}$, which are fractions of two different groups."
     },
     {
       "id": "M-0321",

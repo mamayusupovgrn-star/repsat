@@ -4,16 +4,16 @@ import type { SectionType } from "./schemas/question-schema";
  * What the homepage says about the question bank, kept apart from the questions themselves
  * so the homepage downloads none of them. tests/catalog.test.ts fails if this drifts from the banks.
  */
-export const POOL_QUESTION_COUNT = 2146;
+export const POOL_QUESTION_COUNT = 2154;
 
 /** Topic questions plus the fixed R&W, Math and intro sets */
-export const TOTAL_QUESTION_COUNT = 2297;
+export const TOTAL_QUESTION_COUNT = 2305;
 
 export const CATALOG_TOPICS: { slug: string; skill: string; section: SectionType; count: number }[] = [
-  { slug: "area-and-volume", skill: "Area and volume", section: "math", count: 42 },
-  { slug: "circles", skill: "Circles", section: "math", count: 42 },
+  { slug: "area-and-volume", skill: "Area and volume", section: "math", count: 44 },
+  { slug: "circles", skill: "Circles", section: "math", count: 44 },
   { slug: "equivalent-expressions", skill: "Equivalent expressions", section: "math", count: 89 },
-  { slug: "evaluating-statistical-claims-observational-studies-and-experiments", skill: "Evaluating statistical claims: observational studies and experiments", section: "math", count: 43 },
+  { slug: "evaluating-statistical-claims-observational-studies-and-experiments", skill: "Evaluating statistical claims: observational studies and experiments", section: "math", count: 45 },
   { slug: "inference-from-sample-statistics-and-margin-of-error", skill: "Inference from sample statistics and margin of error", section: "math", count: 42 },
   { slug: "linear-equations-in-one-variable", skill: "Linear equations in one variable", section: "math", count: 61 },
   { slug: "linear-equations-in-two-variables", skill: "Linear equations in two variables", section: "math", count: 56 },
@@ -24,8 +24,8 @@ export const CATALOG_TOPICS: { slug: string; skill: string; section: SectionType
   { slug: "nonlinear-functions", skill: "Nonlinear functions", section: "math", count: 89 },
   { slug: "one-variable-data-distributions-and-measures-of-center-and-spread", skill: "One-variable data: distributions and measures of center and spread", section: "math", count: 42 },
   { slug: "percentages", skill: "Percentages", section: "math", count: 42 },
-  { slug: "probability-and-conditional-probability", skill: "Probability and conditional probability", section: "math", count: 42 },
-  { slug: "ratios-rates-proportional-relationships-and-units", skill: "Ratios, rates, proportional relationships, and units", section: "math", count: 42 },
+  { slug: "probability-and-conditional-probability", skill: "Probability and conditional probability", section: "math", count: 43 },
+  { slug: "ratios-rates-proportional-relationships-and-units", skill: "Ratios, rates, proportional relationships, and units", section: "math", count: 43 },
   { slug: "right-triangles-and-trigonometry", skill: "Right triangles and trigonometry", section: "math", count: 42 },
   { slug: "systems-of-two-linear-equations-in-two-variables", skill: "Systems of two linear equations in two variables", section: "math", count: 62 },
   { slug: "two-variable-data-models-and-scatterplots", skill: "Two-variable data: models and scatterplots", section: "math", count: 42 },

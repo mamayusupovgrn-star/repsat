@@ -320,7 +320,7 @@
       "section": "math",
       "domain": "Algebra",
       "skill": "Linear equations in two variables",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "type": "grid-in",
       "prompt": "A school club spent exactly $240$ dollars on notebooks and binders. Each notebook cost $4$ dollars and each binder cost $6$ dollars. If the club bought $20$ binders, how many notebooks did the club buy?",
       "acceptedAnswers": {
@@ -337,7 +337,7 @@
       "section": "math",
       "domain": "Algebra",
       "skill": "Linear equations in two variables",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "type": "mcq",
       "prompt": "The table shows several values of $x$ and their corresponding values of $y$. There is a linear relationship between $x$ and $y$. Which equation represents this relationship?",
       "choices": [
@@ -396,28 +396,11 @@
       ]
     },
     {
-      "id": "M-0027",
-      "section": "math",
-      "domain": "Algebra",
-      "skill": "Linear equations in two variables",
-      "difficulty": "medium",
-      "type": "grid-in",
-      "prompt": "Line $p$ in the $xy$-plane is parallel to the line with equation $6x - 9y = 5$ and passes through the point $(3, 1)$. If the $y$-intercept of line $p$ is $(0, b)$, what is the value of $b$?",
-      "acceptedAnswers": {
-        "exactRational": "-1",
-        "acceptedDecimals": [
-          "-1"
-        ],
-        "displayAnswer": "-1"
-      },
-      "explanation": "Solving $6x - 9y = 5$ for $y$ gives $y = \\frac{2}{3}x - \\frac{5}{9}$, so its slope is $\\frac{2}{3}$. Parallel lines have equal slopes, so line $p$ is $y = \\frac{2}{3}x + b$. Substituting $(3, 1)$ gives $1 = \\frac{2}{3}(3) + b = 2 + b$, so $b = -1$."
-    },
-    {
       "id": "M-0028",
       "section": "math",
       "domain": "Algebra",
       "skill": "Linear equations in two variables",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "type": "mcq",
       "prompt": "Marisol will spend her entire $60$-dollar café gift card on $x$ muffins and $y$ smoothies, as represented by $2.5x + 6y = 60$. The graph of this equation in the $xy$-plane has $y$-intercept $(0, 10)$. What is the best interpretation of this $y$-intercept?",
       "choices": [
@@ -440,6 +423,23 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is correct. The $y$-intercept $(0, 10)$ means $x = 0$ and $y = 10$: when Marisol buys $0$ muffins, she can buy $10$ smoothies, since $6(10) = 60$. Choice A is incorrect because it describes the $x$-intercept, $(24, 0)$. Choice C is incorrect because, although each smoothie does cost $6$ dollars, that is the coefficient of $y$, not the meaning of the $y$-intercept. Choice D is incorrect because it reverses the coordinates; $10$ muffins cost $25$ dollars, which leaves $35$ dollars for smoothies."
+    },
+    {
+      "id": "M-0027",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "Line $p$ in the $xy$-plane is parallel to the line with equation $6x - 9y = 5$ and passes through the point $(3, 1)$. If the $y$-intercept of line $p$ is $(0, b)$, what is the value of $b$?",
+      "acceptedAnswers": {
+        "exactRational": "-1",
+        "acceptedDecimals": [
+          "-1"
+        ],
+        "displayAnswer": "-1"
+      },
+      "explanation": "Solving $6x - 9y = 5$ for $y$ gives $y = \\frac{2}{3}x - \\frac{5}{9}$, so its slope is $\\frac{2}{3}$. Parallel lines have equal slopes, so line $p$ is $y = \\frac{2}{3}x + b$. Substituting $(3, 1)$ gives $1 = \\frac{2}{3}(3) + b = 2 + b$, so $b = -1$."
     },
     {
       "id": "M-0029",

@@ -453,35 +453,6 @@
       "explanation": "Choice B is correct. The circumference of a circle is $2\\pi r$. Since $2\\pi r = 20\\pi$, the radius of the plot is $r = 10$ meters. The area of the plot is $\\pi r^2 = \\pi(10)^2 = 100\\pi$ square meters. At $0.02$ kilogram per square meter, the fertilizer needed is $100\\pi \\cdot 0.02 = 2\\pi$ kilograms, or about $6.3$ kilograms.\n\nChoice A is incorrect. This is $20\\pi \\cdot 0.02$, which multiplies the rate by the circumference instead of by the area.\n\nChoice C is incorrect. This uses $20$, the diameter, as the radius. That gives an area of $\\pi(20)^2 = 400\\pi$ square meters and $400\\pi \\cdot 0.02 = 8\\pi$ kilograms.\n\nChoice D is incorrect. This is the area of the plot in square meters. It still needs to be multiplied by the rate of $0.02$ kilogram per square meter."
     },
     {
-      "id": "M-0494",
-      "section": "math",
-      "domain": "Geometry and Trigonometry",
-      "skill": "Circles",
-      "difficulty": "medium",
-      "type": "mcq",
-      "prompt": "A garden bed is shaped like a sector of a circle with a central angle of $1.2$ radians and an area of $60$ square meters. Edging will be placed along the entire boundary of the bed. What is the total length, in meters, of the edging?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$12$"
-        },
-        {
-          "id": "B",
-          "text": "$22$"
-        },
-        {
-          "id": "C",
-          "text": "$16\\sqrt{2}$"
-        },
-        {
-          "id": "D",
-          "text": "$32$"
-        }
-      ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is correct. The area of a sector with radius $r$ and a central angle of $\\theta$ radians is $\\frac{1}{2}r^2\\theta$. So $\\frac{1}{2}r^2(1.2) = 60$, which simplifies to $0.6r^2 = 60$, so $r^2 = 100$. Since a radius is positive, $r = 10$ meters. The curved side of the bed is an arc with length $r\\theta = 10(1.2) = 12$ meters. The boundary of a sector is made of two radii and the arc, so the total length of the edging is $10 + 10 + 12 = 32$ meters.\n\nChoice A is incorrect. This is only the length of the curved side. The boundary also includes the two straight sides, and each one is a radius of $10$ meters.\n\nChoice B is incorrect. This adds the arc length and only one radius: $12 + 10 = 22$. A sector has two straight sides, so both radii must be included.\n\nChoice C is incorrect. This leaves out the $\\frac{1}{2}$ in the sector area formula. That gives $1.2r^2 = 60$, so $r^2 = 50$ and $r = 5\\sqrt{2}$, and the boundary would then be $2(5\\sqrt{2}) + 1.2(5\\sqrt{2}) = 16\\sqrt{2}$."
-    },
-    {
       "id": "M-0495",
       "section": "math",
       "domain": "Geometry and Trigonometry",
@@ -603,33 +574,6 @@
       "explanation": "Choice D is correct. The total number of students surveyed is $86 + 40 + 70 + 44 = 240$. Pasta was chosen by $40$ of them, which is $\\frac{40}{240} = \\frac{1}{6}$ of the responses. So the pasta sector has a central angle of $\\frac{1}{6} \\cdot 360^\\circ = 60^\\circ$ and takes up $\\frac{1}{6}$ of the circle's area. The whole circle has area $\\pi(6)^2 = 36\\pi$ square centimeters, so the pasta sector has area $\\frac{1}{6} \\cdot 36\\pi = 6\\pi$ square centimeters.\n\nChoice A is incorrect. This is $\\frac{1}{6} \\cdot \\pi \\cdot 6$, which uses the radius instead of the square of the radius in the area formula.\n\nChoice B is incorrect. This is $\\frac{1}{6}$ of the circumference, $12\\pi$, which is the length of the pasta sector's arc, not its area.\n\nChoice C is incorrect. This treats the $40$ students as a central angle of $40^\\circ$, giving $\\frac{40}{360} \\cdot 36\\pi = 4\\pi$. The central angle comes from the fraction of all students who chose pasta."
     },
     {
-      "id": "M-0498",
-      "section": "math",
-      "domain": "Geometry and Trigonometry",
-      "skill": "Circles",
-      "difficulty": "medium",
-      "type": "grid-in",
-      "prompt": "In the figure, line $PT$ is tangent to the circle with center $O$ at point $T$. Point $Q$ lies on the circle and on segment $OP$. If $PT = 12$ and $PQ = 8$, what is the radius of the circle?",
-      "assets": [
-        {
-          "id": "M-0498-SVG1",
-          "kind": "svg",
-          "title": "Tangent line and radius",
-          "altText": "A circle with center O. Point P is outside the circle to the right. Segment PT touches the circle at point T, and a right angle mark at T shows that radius OT is perpendicular to PT. Segment OP passes through point Q on the circle, with Q between O and P. Segment PT is labeled 12 and segment PQ is labeled 8.",
-          "zoomable": true,
-          "svgMarkup": "<svg viewBox=\"0 0 440 260\" width=\"440\" height=\"260\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"440\" height=\"260\" fill=\"#FAFAFA\"/><circle cx=\"110\" cy=\"160\" r=\"70\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"90.8\" y1=\"76.2\" x2=\"292\" y2=\"160\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"110\" y1=\"160\" x2=\"136.9\" y2=\"95.4\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"110\" y1=\"160\" x2=\"292\" y2=\"160\" stroke=\"#1B2264\" stroke-width=\"2\"/><polyline points=\"133.1,104.6 142.3,108.5 146.2,99.2\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"219.8\" y=\"119.7\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">12</text><text x=\"236\" y=\"180.9\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">8</text><circle cx=\"110\" cy=\"160\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"136.9\" cy=\"95.4\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"180\" cy=\"160\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"292\" cy=\"160\" r=\"3\" fill=\"#1B2264\"/><text x=\"106\" y=\"181.2\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"end\">O</text><text x=\"143.1\" y=\"85.9\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\">T</text><text x=\"186\" y=\"181.2\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"start\">Q</text><text x=\"302\" y=\"165.2\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"start\">P</text></svg>"
-        }
-      ],
-      "acceptedAnswers": {
-        "exactRational": "5",
-        "acceptedDecimals": [
-          "5"
-        ],
-        "displayAnswer": "5"
-      },
-      "explanation": "A tangent line is perpendicular to the radius drawn to the point of tangency, so angle $OTP$ is a right angle and triangle $OTP$ is a right triangle with hypotenuse $OP$. Let $r$ be the radius. Then $OT = r$, and since $OQ$ is also a radius, $OP = OQ + QP = r + 8$.\n\nBy the Pythagorean theorem, $r^2 + 12^2 = (r + 8)^2$. Expanding the right side gives $r^2 + 144 = r^2 + 16r + 64$. Subtracting $r^2$ and $64$ from both sides gives $80 = 16r$, so $r = 5$.\n\nCheck: $OP = 5 + 8 = 13$, and $5^2 + 12^2 = 25 + 144 = 169 = 13^2$."
-    },
-    {
       "id": "M-0499",
       "section": "math",
       "domain": "Geometry and Trigonometry",
@@ -730,6 +674,52 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is correct. The arc is $\\frac{120}{360} = \\frac{1}{3}$ of the circumference, so the circumference is $3(6\\pi) = 18\\pi$. Then $2\\pi r = 18\\pi$, so $r = 9$. The area of the circle is $\\pi(9)^2 = 81\\pi$.\n\nChoice A is incorrect. This is the circumference of the circle, not its area.\n\nChoice B is incorrect. This is the area of the sector with a central angle of $120^\\circ$, not of the whole circle.\n\nChoice D is incorrect. This uses the diameter, $18$, as the radius."
+    },
+    {
+      "id": "M-1032",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, a circle has its center at $(-2, 5)$ and touches the $x$-axis at exactly one point. Which equation represents the circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$(x - 2)^2 + (y + 5)^2 = 25$"
+        },
+        {
+          "id": "B",
+          "text": "$(x + 2)^2 + (y - 5)^2 = 5$"
+        },
+        {
+          "id": "C",
+          "text": "$(x + 2)^2 + (y - 5)^2 = 25$"
+        },
+        {
+          "id": "D",
+          "text": "$(x + 2)^2 + (y - 5)^2 = 4$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. A circle with center $(h, k)$ and radius $r$ has the equation $(x - h)^2 + (y - k)^2 = r^2$. The circle touches the $x$-axis at exactly one point, so its radius is the distance from the center $(-2, 5)$ to the $x$-axis, which is $5$. The equation is $(x + 2)^2 + (y - 5)^2 = 25$.\n\nChoice A is incorrect. This circle has its center at $(2, -5)$, not at $(-2, 5)$.\n\nChoice B is incorrect. The right side of the equation must be the square of the radius, $5^2$, not the radius itself.\n\nChoice D is incorrect. This circle has a radius of $2$, so it touches the $y$-axis, not the $x$-axis, at exactly one point."
+    },
+    {
+      "id": "M-1033",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "Points $A$, $B$, and $C$ lie on a circle, and $\\overline{AB}$ is a diameter of the circle. If $AC = 10$ and $BC = 24$, what is the radius of the circle?",
+      "acceptedAnswers": {
+        "exactRational": "13",
+        "acceptedDecimals": [
+          "13"
+        ],
+        "displayAnswer": "13"
+      },
+      "explanation": "An angle inscribed in a circle that cuts off a diameter is a right angle, so angle $ACB$ measures $90^\\circ$ and $\\overline{AB}$ is the hypotenuse of right triangle $ABC$. Then $AB = \\sqrt{10^2 + 24^2} = \\sqrt{676} = 26$. Since $\\overline{AB}$ is a diameter, the radius is $\\frac{26}{2} = 13$."
     },
     {
       "id": "M-0501",
@@ -1240,6 +1230,62 @@
         "displayAnswer": "12"
       },
       "explanation": "Let $P$ be the center of the larger circle and $Q$ be the center of the smaller circle. The circles touch at one point, so $PQ = 9 + 4 = 13$. The radii $\\overline{PA}$ and $\\overline{QB}$ are perpendicular to line $\\ell$, with $PA = 9$ and $QB = 4$. Draw a segment from $Q$ parallel to line $\\ell$ that meets $\\overline{PA}$ at point $R$. Then $QR = AB$ and $PR = 9 - 4 = 5$. In right triangle $PRQ$, $QR^2 = 13^2 - 5^2 = 144$, so $AB = 12$."
+    },
+    {
+      "id": "M-0494",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A garden bed is shaped like a sector of a circle with a central angle of $1.2$ radians and an area of $60$ square meters. Edging will be placed along the entire boundary of the bed. What is the total length, in meters, of the edging?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$12$"
+        },
+        {
+          "id": "B",
+          "text": "$22$"
+        },
+        {
+          "id": "C",
+          "text": "$16\\sqrt{2}$"
+        },
+        {
+          "id": "D",
+          "text": "$32$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The area of a sector with radius $r$ and a central angle of $\\theta$ radians is $\\frac{1}{2}r^2\\theta$. So $\\frac{1}{2}r^2(1.2) = 60$, which simplifies to $0.6r^2 = 60$, so $r^2 = 100$. Since a radius is positive, $r = 10$ meters. The curved side of the bed is an arc with length $r\\theta = 10(1.2) = 12$ meters. The boundary of a sector is made of two radii and the arc, so the total length of the edging is $10 + 10 + 12 = 32$ meters.\n\nChoice A is incorrect. This is only the length of the curved side. The boundary also includes the two straight sides, and each one is a radius of $10$ meters.\n\nChoice B is incorrect. This adds the arc length and only one radius: $12 + 10 = 22$. A sector has two straight sides, so both radii must be included.\n\nChoice C is incorrect. This leaves out the $\\frac{1}{2}$ in the sector area formula. That gives $1.2r^2 = 60$, so $r^2 = 50$ and $r = 5\\sqrt{2}$, and the boundary would then be $2(5\\sqrt{2}) + 1.2(5\\sqrt{2}) = 16\\sqrt{2}$."
+    },
+    {
+      "id": "M-0498",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In the figure, line $PT$ is tangent to the circle with center $O$ at point $T$. Point $Q$ lies on the circle and on segment $OP$. If $PT = 12$ and $PQ = 8$, what is the radius of the circle?",
+      "assets": [
+        {
+          "id": "M-0498-SVG1",
+          "kind": "svg",
+          "title": "Tangent line and radius",
+          "altText": "A circle with center O. Point P is outside the circle to the right. Segment PT touches the circle at point T, and a right angle mark at T shows that radius OT is perpendicular to PT. Segment OP passes through point Q on the circle, with Q between O and P. Segment PT is labeled 12 and segment PQ is labeled 8.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 440 260\" width=\"440\" height=\"260\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"440\" height=\"260\" fill=\"#FAFAFA\"/><circle cx=\"110\" cy=\"160\" r=\"70\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"90.8\" y1=\"76.2\" x2=\"292\" y2=\"160\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"110\" y1=\"160\" x2=\"136.9\" y2=\"95.4\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"110\" y1=\"160\" x2=\"292\" y2=\"160\" stroke=\"#1B2264\" stroke-width=\"2\"/><polyline points=\"133.1,104.6 142.3,108.5 146.2,99.2\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"219.8\" y=\"119.7\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">12</text><text x=\"236\" y=\"180.9\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">8</text><circle cx=\"110\" cy=\"160\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"136.9\" cy=\"95.4\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"180\" cy=\"160\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"292\" cy=\"160\" r=\"3\" fill=\"#1B2264\"/><text x=\"106\" y=\"181.2\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"end\">O</text><text x=\"143.1\" y=\"85.9\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\">T</text><text x=\"186\" y=\"181.2\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"start\">Q</text><text x=\"302\" y=\"165.2\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"start\">P</text></svg>"
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "5",
+        "acceptedDecimals": [
+          "5"
+        ],
+        "displayAnswer": "5"
+      },
+      "explanation": "A tangent line is perpendicular to the radius drawn to the point of tangency, so angle $OTP$ is a right angle and triangle $OTP$ is a right triangle with hypotenuse $OP$. Let $r$ be the radius. Then $OT = r$, and since $OQ$ is also a radius, $OP = OQ + QP = r + 8$.\n\nBy the Pythagorean theorem, $r^2 + 12^2 = (r + 8)^2$. Expanding the right side gives $r^2 + 144 = r^2 + 16r + 64$. Subtracting $r^2$ and $64$ from both sides gives $80 = 16r$, so $r = 5$.\n\nCheck: $OP = 5 + 8 = 13$, and $5^2 + 12^2 = 25 + 144 = 169 = 13^2$."
     }
   ]
 }
