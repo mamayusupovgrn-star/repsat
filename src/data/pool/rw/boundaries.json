@@ -4,36 +4,6 @@
   "domain": "Standard English Conventions",
   "questions": [
     {
-      "id": "RW-0055",
-      "section": "rw",
-      "domain": "Standard English Conventions",
-      "skill": "Boundaries",
-      "difficulty": "easy",
-      "type": "mcq",
-      "passage": "Most comets are too faint to see without a telescope. Comet Hale-Bopp, however, stayed visible to the naked eye for about 18 ______ record that gave skywatchers around the world plenty of chances to see it.",
-      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "months. A"
-        },
-        {
-          "id": "B",
-          "text": "months; a"
-        },
-        {
-          "id": "C",
-          "text": "months, a"
-        },
-        {
-          "id": "D",
-          "text": "months a"
-        }
-      ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. The phrase \"a record that gave skywatchers around the world plenty of chances to see it\" comments on the main clause about the comet's 18 months of visibility. It has no main verb of its own, so it can't stand as a sentence, and a comma correctly attaches it to the main clause. Choice A is incorrect because the period turns \"A record that gave skywatchers...\" into a sentence fragment. Choice B is incorrect because a semicolon must join two independent clauses, and the phrase after it isn't one. Choice D is incorrect because, with no punctuation at all, the main clause and the phrase that comments on it run together."
-    },
-    {
       "id": "RW-0056",
       "section": "rw",
       "domain": "Standard English Conventions",
@@ -62,36 +32,6 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is the best answer. In this sentence, \"converting\" is the verb and \"the old recordings\" is its object. No punctuation should come between a verb and its object. Choice B is incorrect because a colon must follow a complete independent clause, and it should never cut a verb off from its object. Choice C is incorrect because the comma separates the verb from its object. Choice D is incorrect because a semicolon must join two independent clauses, and here it splits the verb from its object."
-    },
-    {
-      "id": "RW-0057",
-      "section": "rw",
-      "domain": "Standard English Conventions",
-      "skill": "Boundaries",
-      "difficulty": "easy",
-      "type": "mcq",
-      "passage": "Painted bike lanes show cyclists where to ride, but cars can easily drift into them. Protected bike lanes are separated from traffic by curbs or ______ many riders feel safer using them.",
-      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "posts, therefore,"
-        },
-        {
-          "id": "B",
-          "text": "posts; therefore,"
-        },
-        {
-          "id": "C",
-          "text": "posts therefore,"
-        },
-        {
-          "id": "D",
-          "text": "posts, therefore;"
-        }
-      ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. \"Protected bike lanes are separated from traffic by curbs or posts\" and \"many riders feel safer using them\" are both independent clauses. When a conjunctive adverb like \"therefore\" comes between two independent clauses, it needs a semicolon before it and a comma after it. Choice A is incorrect because a comma before \"therefore\" creates a comma splice; unlike \"and\" or \"so,\" \"therefore\" can't join two clauses with just a comma. Choice C is incorrect because there is no punctuation before \"therefore,\" so the two independent clauses run together. Choice D is incorrect because the semicolon comes after \"therefore\" instead of before it, leaving only a comma between the two independent clauses."
     },
     {
       "id": "RW-0058",
@@ -182,96 +122,6 @@
       ],
       "correctAnswer": "D",
       "explanation": "Choice D is the best answer. \"When regular radio broadcasts began in the early 1920s\" is an introductory dependent clause, and a comma correctly separates it from the main clause that follows, \"listeners across the United States could hear live music and news reports.\" Choice A is incorrect because a semicolon must join two independent clauses, and the \"When\" clause can't stand on its own. Choice B is incorrect because the period turns the \"When\" clause into a sentence fragment. Choice C is incorrect because a colon must follow a complete independent clause, not a dependent clause."
-    },
-    {
-      "id": "RW-0061",
-      "section": "rw",
-      "domain": "Standard English Conventions",
-      "skill": "Boundaries",
-      "difficulty": "easy",
-      "type": "mcq",
-      "passage": "A glaze is a thin, glassy coating that forms when a powdered mixture melts onto pottery in a hot kiln. The ceramic ______ a small amount of cobalt oxide to her glaze mixture to give her bowls a deep blue color.",
-      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "artist, Chinwe Okafor, adds"
-        },
-        {
-          "id": "B",
-          "text": "artist Chinwe Okafor adds"
-        },
-        {
-          "id": "C",
-          "text": "artist, Chinwe Okafor adds"
-        },
-        {
-          "id": "D",
-          "text": "artist Chinwe Okafor, adds"
-        }
-      ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. The name \"Chinwe Okafor\" is essential because it tells us which ceramic artist the text means. A descriptor that comes right before a name, like \"the ceramic artist,\" isn't separated from the name by commas, and no punctuation belongs between the subject and its verb, \"adds.\" Choice A is incorrect because the pair of commas treats the essential name as extra information that could be removed. Choice C is incorrect because the single comma wrongly separates the descriptor \"the ceramic artist\" from the name. Choice D is incorrect because the comma wrongly separates the subject, \"The ceramic artist Chinwe Okafor,\" from its verb, \"adds.\""
-    },
-    {
-      "id": "RW-0062",
-      "section": "rw",
-      "domain": "Standard English Conventions",
-      "skill": "Boundaries",
-      "difficulty": "easy",
-      "type": "mcq",
-      "passage": "A sourdough starter is a mix of flour and water that is home to wild yeasts and lactic acid bacteria. Microbiologist Tomás Ibarra compared starters from three cities: Lima, ______ and Osaka, Japan.",
-      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Peru, Ghent, Belgium,"
-        },
-        {
-          "id": "B",
-          "text": "Peru; Ghent, Belgium,"
-        },
-        {
-          "id": "C",
-          "text": "Peru, Ghent; Belgium;"
-        },
-        {
-          "id": "D",
-          "text": "Peru; Ghent, Belgium;"
-        }
-      ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. Each item in this list is a city and its country, so each item already contains a comma, as in \"Lima, Peru.\" When list items contain commas, semicolons separate the items, so a semicolon belongs after \"Peru\" and after \"Belgium.\" Choice A is incorrect because using only commas makes it hard to tell where one item ends and the next begins. Choice B is incorrect because it uses a semicolon after the first item but a comma after the second; all the items must be separated the same way. Choice C is incorrect because it puts a semicolon between \"Ghent\" and \"Belgium,\" splitting one item in half."
-    },
-    {
-      "id": "RW-0063",
-      "section": "rw",
-      "domain": "Standard English Conventions",
-      "skill": "Boundaries",
-      "difficulty": "easy",
-      "type": "mcq",
-      "passage": "Mangrove trees grow along warm coastlines where salt water meets the land. Their tangled roots, which arch above the mud and reach into the shallow ______ young fish a safe place to hide from larger predators.",
-      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "water, give"
-        },
-        {
-          "id": "B",
-          "text": "water give"
-        },
-        {
-          "id": "C",
-          "text": "water—give"
-        },
-        {
-          "id": "D",
-          "text": "water; give"
-        }
-      ],
-      "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. The clause \"which arch above the mud and reach into the shallow water\" is extra information about the roots, so it must be set off by a pair of commas. The comma before \"which\" opens it, and the comma after \"water\" closes it before the verb \"give.\" Choice B is incorrect because it leaves out the closing comma, so the extra information isn't fully set off. Choice C is incorrect because it closes with a dash after opening with a comma; the marks around extra information must match. Choice D is incorrect because a semicolon can't separate the subject, \"Their tangled roots,\" from its verb, \"give.\""
     },
     {
       "id": "RW-0064",
@@ -394,66 +244,6 @@
       "explanation": "Choice C is the best answer. \"Every morning, she makes just four kinds of bagels\" is a complete independent clause, and what follows it is a list naming those four kinds. A colon correctly introduces a list that follows an independent clause. Choice A is incorrect because a semicolon must join two independent clauses, and the list after it isn't one. Choice B is incorrect because a colon can't come right after \"such as\"; the words before a colon must form a complete independent clause, and \"such as\" leads directly into its examples without any punctuation. Choice D is incorrect because the period turns \"Plain, sesame, cinnamon raisin, and rye\" into a sentence fragment."
     },
     {
-      "id": "RW-0304",
-      "section": "rw",
-      "domain": "Standard English Conventions",
-      "skill": "Boundaries",
-      "difficulty": "easy",
-      "type": "mcq",
-      "passage": "Cast-iron pans heat up slowly, but once they are hot, they hold that heat for a long time. Aluminum pans, by contrast, warm up and cool down ______ cooks often choose them for sauces that need rapid changes in temperature.",
-      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "quickly, as a result,"
-        },
-        {
-          "id": "B",
-          "text": "quickly as a result,"
-        },
-        {
-          "id": "C",
-          "text": "quickly, as a result;"
-        },
-        {
-          "id": "D",
-          "text": "quickly; as a result,"
-        }
-      ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. \"Aluminum pans, by contrast, warm up and cool down quickly\" and \"cooks often choose them for sauces that need rapid changes in temperature\" are both independent clauses. A semicolon correctly joins them, and the transitional phrase \"as a result,\" which begins the second clause, is followed by a comma. Choice A is incorrect because it joins two independent clauses with only commas, creating a comma splice; a transitional phrase like \"as a result\" can't join clauses on its own. Choice B is incorrect because it leaves no punctuation between the two independent clauses, creating a run-on sentence. Choice C is incorrect because it puts the semicolon after \"as a result,\" attaching the phrase to the first clause; the phrase signals that the cooks' choice follows from how the pans behave, so it belongs at the start of the second clause."
-    },
-    {
-      "id": "RW-0305",
-      "section": "rw",
-      "domain": "Standard English Conventions",
-      "skill": "Boundaries",
-      "difficulty": "easy",
-      "type": "mcq",
-      "passage": "Few scientists outside central Africa had heard of the okapi before the early 1900s. This shy animal, a forest-dwelling relative of the ______ striped legs that help it blend into the dappled shadows of the rainforest.",
-      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "giraffe, has"
-        },
-        {
-          "id": "B",
-          "text": "giraffe has"
-        },
-        {
-          "id": "C",
-          "text": "giraffe; has"
-        },
-        {
-          "id": "D",
-          "text": "giraffe—has"
-        }
-      ],
-      "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. The phrase \"a forest-dwelling relative of the giraffe\" is a nonessential appositive that renames \"this shy animal.\" Because it opens with a comma, it must close with a comma before the verb \"has.\" Choice B is incorrect because it leaves the appositive unclosed, running it into the verb. Choice C is incorrect because a semicolon must join two independent clauses, and here it would separate the subject from its verb. Choice D is incorrect because it closes with a dash a phrase that opened with a comma; a nonessential element must begin and end with the same punctuation mark."
-    },
-    {
       "id": "RW-0306",
       "section": "rw",
       "domain": "Standard English Conventions",
@@ -482,66 +272,6 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is the best answer. \"Trained as a sculptor before she ever studied architecture\" is an introductory phrase that describes Amara Nwosu-Lind. A comma correctly separates this phrase from the main clause that follows it. Choice A is incorrect because a semicolon must join two independent clauses, and the introductory phrase isn't one. Choice C is incorrect because the period turns the introductory phrase into a sentence fragment. Choice D is incorrect because a colon must follow a complete independent clause, and the introductory phrase isn't one."
-    },
-    {
-      "id": "RW-0307",
-      "section": "rw",
-      "domain": "Standard English Conventions",
-      "skill": "Boundaries",
-      "difficulty": "easy",
-      "type": "mcq",
-      "passage": "Many spiders catch insects in large, sticky webs. The bolas spider, however, spins no web at ______ swings a single silk line tipped with a sticky ball at passing moths, much like a person twirling a lasso.",
-      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "all, it"
-        },
-        {
-          "id": "B",
-          "text": "all it"
-        },
-        {
-          "id": "C",
-          "text": "all; it"
-        },
-        {
-          "id": "D",
-          "text": "all; and, it"
-        }
-      ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. \"The bolas spider, however, spins no web at all\" and \"it swings a single silk line tipped with a sticky ball at passing moths\" are both independent clauses. A semicolon correctly joins two independent clauses. Choice A is incorrect because it joins two independent clauses with only a comma, creating a comma splice. Choice B is incorrect because it joins two independent clauses with no punctuation, creating a run-on sentence. Choice D is incorrect because the comma after \"and\" separates the conjunction from the clause it introduces, and a semicolon that already joins the clauses doesn't also need \"and.\""
-    },
-    {
-      "id": "RW-0308",
-      "section": "rw",
-      "domain": "Standard English Conventions",
-      "skill": "Boundaries",
-      "difficulty": "easy",
-      "type": "mcq",
-      "passage": "Mars is home to one of the tallest known volcanoes in the solar system. This giant volcano—Olympus ______ about two and a half times as high as Mount Everest, and its base is roughly the size of the state of Arizona.",
-      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Mons, stands"
-        },
-        {
-          "id": "B",
-          "text": "Mons stands"
-        },
-        {
-          "id": "C",
-          "text": "Mons; stands"
-        },
-        {
-          "id": "D",
-          "text": "Mons—stands"
-        }
-      ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. The name \"Olympus Mons\" is a nonessential appositive that renames \"this giant volcano.\" Because it opens with a dash, it must close with a dash before the verb \"stands.\" Choice A is incorrect because it closes with a comma an element that opened with a dash; the same mark must be used on both sides. Choice B is incorrect because it leaves the dash interruption unclosed. Choice C is incorrect because a semicolon must join two independent clauses, and here it would separate the subject from its verb."
     },
     {
       "id": "RW-0309",
@@ -754,6 +484,276 @@
       "explanation": "Choice B is the best answer. The words from \"Although\" to \"vegetable\" can't stand alone, so a comma correctly separates them from the main part of the sentence, which begins with \"it.\" Choice A is incorrect because the period makes the words that begin with \"Although\" stand alone, and they are not a complete sentence. Choice C is incorrect because a semicolon must come after a complete sentence, and the words that begin with \"Although\" are not one. Choice D is incorrect because a comma is needed to separate the words that begin with \"Although\" from the main part of the sentence."
     },
     {
+      "id": "RW-1118",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Soap bubbles look colorful because light bounces off the thin film of soapy water around ______ a bubble is about to pop, the film becomes so thin that the colors fade away.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "them. When"
+        },
+        {
+          "id": "B",
+          "text": "them, when"
+        },
+        {
+          "id": "C",
+          "text": "them when"
+        },
+        {
+          "id": "D",
+          "text": "them and when,"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The first sentence ends with \"them,\" and a new sentence begins with \"When.\" A period correctly separates the two. Choice B is incorrect because a comma alone can't join two complete sentences. Choice C is incorrect because two complete sentences can't be joined without any punctuation. Choice D is incorrect because no comma belongs between \"when\" and \"a bubble,\" and a comma is needed before \"and.\""
+    },
+    {
+      "id": "RW-1119",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Why do some people sneeze when they look at the ______ have studied this question for years, and they now think that the habit runs in families.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "sun. Scientists"
+        },
+        {
+          "id": "B",
+          "text": "sun scientists"
+        },
+        {
+          "id": "C",
+          "text": "sun? Scientists"
+        },
+        {
+          "id": "D",
+          "text": "sun, scientists"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The first sentence begins with \"Why do\" and asks a question, so it ends with a question mark. The next sentence then begins with \"Scientists.\" Choice A is incorrect because the first sentence asks a question, so it can't end with a period. Choice B is incorrect because the question and the sentence that follows it need end punctuation between them. Choice D is incorrect because a comma can't join a question to the separate sentence that follows it."
+    },
+    {
+      "id": "RW-1120",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "The carrot soup at Dobosz's Café is famous, but it is very simple to make. The cooks use only carrots, onions, ______ water.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "ginger; and"
+        },
+        {
+          "id": "B",
+          "text": "ginger and,"
+        },
+        {
+          "id": "C",
+          "text": "ginger. And"
+        },
+        {
+          "id": "D",
+          "text": "ginger, and"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The words \"carrots,\" \"onions,\" \"ginger,\" and \"water\" form a simple list, so a comma separates \"ginger\" from the last item, just as commas separate the other items. Choice A is incorrect because the other items in this simple list are separated by commas, not semicolons. Choice B is incorrect because no comma belongs between \"and\" and the last item in the list. Choice C is incorrect because a period would break the list into two pieces, and \"And water\" is not a complete sentence."
+    },
+    {
+      "id": "RW-1121",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Because the road over Tarn Pass is covered with deep snow all ______ stays closed from November to May. Drivers who need to cross the mountains must take a longer road to the south.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "winter. It"
+        },
+        {
+          "id": "B",
+          "text": "winter, it"
+        },
+        {
+          "id": "C",
+          "text": "winter it"
+        },
+        {
+          "id": "D",
+          "text": "winter; it"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The words from \"Because\" to \"winter\" can't stand alone, so a comma separates them from the main part of the sentence, which begins with \"it.\" Choice A is incorrect because the period makes the words that begin with \"Because\" stand alone, and they are not a complete sentence. Choice C is incorrect because a comma is needed to separate the words that begin with \"Because\" from the main part of the sentence. Choice D is incorrect because a semicolon must come after a complete sentence, and the words that begin with \"Because\" are not one."
+    },
+    {
+      "id": "RW-1122",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "The clock on the town hall in Lindmoor stopped working last ______ the town hired a clockmaker to repair it. She found that a family of mice had made a nest inside.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "winter so,"
+        },
+        {
+          "id": "B",
+          "text": "winter"
+        },
+        {
+          "id": "C",
+          "text": "winter, so"
+        },
+        {
+          "id": "D",
+          "text": "winter,"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The words before and after the blank could each stand alone as a sentence. A comma and the joining word \"so\" correctly connect them. Choice A is incorrect because the comma belongs before \"so,\" not after it. Choice B is incorrect because two complete sentences can't be joined without any punctuation or joining word. Choice D is incorrect because a comma alone can't join two complete sentences."
+    },
+    {
+      "id": "RW-1123",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Before astronauts leave the space station to work outside, they put ______ white suits. Each suit holds the air that an astronaut needs to breathe.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "on heavy"
+        },
+        {
+          "id": "B",
+          "text": "on. Heavy"
+        },
+        {
+          "id": "C",
+          "text": "on: heavy"
+        },
+        {
+          "id": "D",
+          "text": "on, heavy"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The words \"put on heavy white suits\" form one simple unit, a verb and the thing that it acts on, so no punctuation belongs inside it. Choice B is incorrect because the period would leave two pieces that can't stand alone as sentences. Choice C is incorrect because a colon must come after a complete sentence, and \"they put on\" is not complete without \"heavy white suits.\" Choice D is incorrect because no comma belongs between the verb \"put on\" and the suits that the astronauts put on."
+    },
+    {
+      "id": "RW-1124",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "A baby kangaroo is only about as big as a bean when it is ______ spends the next several months in its mother's pouch, where it drinks milk and grows.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "born and, it"
+        },
+        {
+          "id": "B",
+          "text": "born, it"
+        },
+        {
+          "id": "C",
+          "text": "born it"
+        },
+        {
+          "id": "D",
+          "text": "born. It"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The first sentence ends with \"born,\" and a new sentence begins with \"It.\" A period correctly separates the two. Choice A is incorrect because the comma belongs before \"and,\" not after it. Choice B is incorrect because a comma alone can't join two complete sentences. Choice C is incorrect because two complete sentences can't be joined without any punctuation."
+    },
+    {
+      "id": "RW-1125",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Workers dug the tunnel under Mount Ferrel in only three ______ trains could not use it right away. The tracks did not arrive until two years later.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "years"
+        },
+        {
+          "id": "B",
+          "text": "years, but"
+        },
+        {
+          "id": "C",
+          "text": "years,"
+        },
+        {
+          "id": "D",
+          "text": "years but,"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The words before and after the blank could each stand alone as a sentence. A comma and the joining word \"but\" correctly connect them. Choice A is incorrect because two complete sentences can't be joined without any punctuation or joining word. Choice C is incorrect because a comma alone can't join two complete sentences. Choice D is incorrect because the comma belongs before \"but,\" not after it."
+    },
+    {
+      "id": "RW-1126",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "When the ferry gets close to Sorrel ______ rings a loud bell. Passengers hear it and begin to gather their bags and walk down to the lower deck.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Island. The captain"
+        },
+        {
+          "id": "B",
+          "text": "Island the captain"
+        },
+        {
+          "id": "C",
+          "text": "Island; the captain"
+        },
+        {
+          "id": "D",
+          "text": "Island, the captain"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The words from \"When\" to \"Island\" can't stand alone, so a comma separates them from the main part of the sentence, which begins with \"the captain.\" Choice A is incorrect because the period makes the words that begin with \"When\" stand alone, and they are not a complete sentence. Choice B is incorrect because a comma is needed to separate the words that begin with \"When\" from the main part of the sentence. Choice C is incorrect because a semicolon must come after a complete sentence, and the words that begin with \"When\" are not one."
+    },
+    {
       "id": "RW-0065",
       "section": "rw",
       "domain": "Standard English Conventions",
@@ -790,7 +790,7 @@
       "skill": "Boundaries",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "Marine biologist Tomás Ferreira-Lind gave common octopuses clear jars with live crabs sealed inside. By the fifth session, most of the octopuses that had already opened a jar in an earlier ______ the lids in under a minute, suggesting that the animals remembered which twisting and pulling motions had worked before.",
+      "passage": "Marine biologist Tomás Ferreira-Lind gave common octopuses clear jars with live crabs sealed inside. On the fifth day of testing, most of the octopuses that had already opened a jar in an earlier ______ the lids in under a minute, suggesting that the animals remembered which twisting and pulling motions had worked before.",
       "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
       "choices": [
         {
@@ -2072,6 +2072,276 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is the best answer. The comma and the relative pronoun \"which\" correctly attach the dependent clause \"many of which had never been described by science\" to the noun it describes, \"beetles.\" Choice B is incorrect because a semicolon can't join a dependent clause beginning with \"many of which\" to an independent clause. Choice C is incorrect because \"many of them had never been described by science\" is an independent clause, and a comma alone can't join it to the one before it. Choice D is incorrect because \"many had never been described by science\" is an independent clause, and a comma alone can't join it to the one before it."
+    },
+    {
+      "id": "RW-0055",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Most comets are too faint to see without a telescope. Comet Hale-Bopp, however, stayed visible to the naked eye for about 18 ______ record that gave skywatchers around the world plenty of chances to see it.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "months. A"
+        },
+        {
+          "id": "B",
+          "text": "months; a"
+        },
+        {
+          "id": "C",
+          "text": "months, a"
+        },
+        {
+          "id": "D",
+          "text": "months a"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The phrase \"a record that gave skywatchers around the world plenty of chances to see it\" comments on the main clause about the comet's 18 months of visibility. It has no main verb of its own, so it can't stand as a sentence, and a comma correctly attaches it to the main clause. Choice A is incorrect because the period turns \"A record that gave skywatchers...\" into a sentence fragment. Choice B is incorrect because a semicolon must join two independent clauses, and the phrase after it isn't one. Choice D is incorrect because, with no punctuation at all, the main clause and the phrase that comments on it run together."
+    },
+    {
+      "id": "RW-0057",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Painted bike lanes show cyclists where to ride, but cars can easily drift into them. Protected bike lanes are separated from traffic by curbs or ______ many riders feel safer using them.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "posts, therefore,"
+        },
+        {
+          "id": "B",
+          "text": "posts; therefore,"
+        },
+        {
+          "id": "C",
+          "text": "posts therefore,"
+        },
+        {
+          "id": "D",
+          "text": "posts, therefore;"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. \"Protected bike lanes are separated from traffic by curbs or posts\" and \"many riders feel safer using them\" are both independent clauses. When a conjunctive adverb like \"therefore\" comes between two independent clauses, it needs a semicolon before it and a comma after it. Choice A is incorrect because a comma before \"therefore\" creates a comma splice; unlike \"and\" or \"so,\" \"therefore\" can't join two clauses with just a comma. Choice C is incorrect because there is no punctuation before \"therefore,\" so the two independent clauses run together. Choice D is incorrect because the semicolon comes after \"therefore\" instead of before it, leaving only a comma between the two independent clauses."
+    },
+    {
+      "id": "RW-0061",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "A glaze is a thin, glassy coating that forms when a powdered mixture melts onto pottery in a hot kiln. Ceramic ______ a small amount of cobalt oxide to her glaze mixture to give her bowls a deep blue color.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "artist, Chinwe Okafor, adds"
+        },
+        {
+          "id": "B",
+          "text": "artist Chinwe Okafor adds"
+        },
+        {
+          "id": "C",
+          "text": "artist, Chinwe Okafor adds"
+        },
+        {
+          "id": "D",
+          "text": "artist Chinwe Okafor, adds"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The words \"ceramic artist\" come directly before the name and work as a title, so no comma separates them from \"Chinwe Okafor.\" No punctuation belongs between the subject and its verb, \"adds,\" either. Choice A is incorrect because the pair of commas treats the name as extra information that could be removed, but \"Ceramic artist adds\" can't stand without the name. Choice C is incorrect because the comma wrongly separates the title from the name. Choice D is incorrect because the comma wrongly separates the subject, \"Ceramic artist Chinwe Okafor,\" from its verb, \"adds.\""
+    },
+    {
+      "id": "RW-0062",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "A sourdough starter is a mix of flour and water that is home to wild yeasts and lactic acid bacteria. Microbiologist Tomás Ibarra compared starters from three cities: Lima, ______ and Osaka, Japan.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Peru, Ghent, Belgium,"
+        },
+        {
+          "id": "B",
+          "text": "Peru; Ghent, Belgium,"
+        },
+        {
+          "id": "C",
+          "text": "Peru, Ghent; Belgium;"
+        },
+        {
+          "id": "D",
+          "text": "Peru; Ghent, Belgium;"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Each item in this list is a city and its country, so each item already contains a comma, as in \"Lima, Peru.\" When list items contain commas, semicolons separate the items, so a semicolon belongs after \"Peru\" and after \"Belgium.\" Choice A is incorrect because using only commas makes it hard to tell where one item ends and the next begins. Choice B is incorrect because it uses a semicolon after the first item but a comma after the second; all the items must be separated the same way. Choice C is incorrect because it puts a semicolon between \"Ghent\" and \"Belgium,\" splitting one item in half."
+    },
+    {
+      "id": "RW-0063",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Mangrove trees grow along warm coastlines where salt water meets the land. Their tangled roots, which arch above the mud and reach into the shallow ______ young fish a safe place to hide from larger predators.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "water, give"
+        },
+        {
+          "id": "B",
+          "text": "water give"
+        },
+        {
+          "id": "C",
+          "text": "water—give"
+        },
+        {
+          "id": "D",
+          "text": "water; give"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The clause \"which arch above the mud and reach into the shallow water\" is extra information about the roots, so it must be set off by a pair of commas. The comma before \"which\" opens it, and the comma after \"water\" closes it before the verb \"give.\" Choice B is incorrect because it leaves out the closing comma, so the extra information isn't fully set off. Choice C is incorrect because it closes with a dash after opening with a comma; the marks around extra information must match. Choice D is incorrect because a semicolon can't separate the subject, \"Their tangled roots,\" from its verb, \"give.\""
+    },
+    {
+      "id": "RW-0304",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Cast-iron pans heat up slowly, but once they are hot, they hold that heat for a long time. Aluminum pans, by contrast, warm up and cool down ______ cooks often choose them for sauces that need rapid changes in temperature.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "quickly, as a result,"
+        },
+        {
+          "id": "B",
+          "text": "quickly as a result,"
+        },
+        {
+          "id": "C",
+          "text": "quickly, as a result;"
+        },
+        {
+          "id": "D",
+          "text": "quickly; as a result,"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. \"Aluminum pans, by contrast, warm up and cool down quickly\" and \"cooks often choose them for sauces that need rapid changes in temperature\" are both independent clauses. A semicolon correctly joins them, and the transitional phrase \"as a result,\" which begins the second clause, is followed by a comma. Choice A is incorrect because it joins two independent clauses with only commas, creating a comma splice; a transitional phrase like \"as a result\" can't join clauses on its own. Choice B is incorrect because it leaves no punctuation between the two independent clauses, creating a run-on sentence. Choice C is incorrect because it puts the semicolon after \"as a result,\" attaching the phrase to the first clause; the phrase signals that the cooks' choice follows from how the pans behave, so it belongs at the start of the second clause."
+    },
+    {
+      "id": "RW-0305",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Few scientists outside central Africa had heard of the okapi before the early 1900s. This shy animal, a forest-dwelling relative of the ______ striped legs that help it blend into the dappled shadows of the rainforest.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "giraffe, has"
+        },
+        {
+          "id": "B",
+          "text": "giraffe has"
+        },
+        {
+          "id": "C",
+          "text": "giraffe; has"
+        },
+        {
+          "id": "D",
+          "text": "giraffe—has"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The phrase \"a forest-dwelling relative of the giraffe\" is a nonessential appositive that renames \"this shy animal.\" Because it opens with a comma, it must close with a comma before the verb \"has.\" Choice B is incorrect because it leaves the appositive unclosed, running it into the verb. Choice C is incorrect because a semicolon must join two independent clauses, and here it would separate the subject from its verb. Choice D is incorrect because it closes with a dash a phrase that opened with a comma; a nonessential element must begin and end with the same punctuation mark."
+    },
+    {
+      "id": "RW-0307",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Many spiders catch insects in large, sticky webs. The bolas spider, however, spins no web at ______ swings a single silk line tipped with a sticky ball at passing moths, much like a person twirling a lasso.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "all, it"
+        },
+        {
+          "id": "B",
+          "text": "all it"
+        },
+        {
+          "id": "C",
+          "text": "all; it"
+        },
+        {
+          "id": "D",
+          "text": "all; and, it"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. \"The bolas spider, however, spins no web at all\" and \"it swings a single silk line tipped with a sticky ball at passing moths\" are both independent clauses. A semicolon correctly joins two independent clauses. Choice A is incorrect because it joins two independent clauses with only a comma, creating a comma splice. Choice B is incorrect because it joins two independent clauses with no punctuation, creating a run-on sentence. Choice D is incorrect because the comma after \"and\" separates the conjunction from the clause it introduces, and a semicolon that already joins the clauses doesn't also need \"and.\""
+    },
+    {
+      "id": "RW-0308",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Mars is home to one of the tallest known volcanoes in the solar system. This giant volcano—Olympus ______ about two and a half times as high as Mount Everest, and its base is roughly the size of the state of Arizona.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Mons, stands"
+        },
+        {
+          "id": "B",
+          "text": "Mons stands"
+        },
+        {
+          "id": "C",
+          "text": "Mons; stands"
+        },
+        {
+          "id": "D",
+          "text": "Mons—stands"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The name \"Olympus Mons\" is a nonessential appositive that renames \"this giant volcano.\" Because it opens with a dash, it must close with a dash before the verb \"stands.\" Choice A is incorrect because it closes with a comma an element that opened with a dash; the same mark must be used on both sides. Choice B is incorrect because it leaves the dash interruption unclosed. Choice C is incorrect because a semicolon must join two independent clauses, and here it would separate the subject from its verb."
     },
     {
       "id": "RW-1000",

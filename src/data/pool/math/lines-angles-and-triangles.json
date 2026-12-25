@@ -60,33 +60,6 @@
       "explanation": "The interior angles of a polygon with $n$ sides add up to $(n - 2) \\cdot 180^\\circ$. A hexagon has $6$ sides, so its interior angles add up to $(6 - 2) \\cdot 180 = 720$ degrees. In a regular hexagon all $6$ interior angles are equal, so each one measures $\\frac{720}{6} = 120$ degrees."
     },
     {
-      "id": "M-0423",
-      "section": "math",
-      "domain": "Geometry and Trigonometry",
-      "skill": "Lines, angles, and triangles",
-      "difficulty": "easy",
-      "type": "grid-in",
-      "prompt": "In the figure, point $D$ lies on $\\overline{AB}$, point $E$ lies on $\\overline{AC}$, and $\\overline{DE}$ is parallel to $\\overline{BC}$. If $AD = 3$, $DB = 6$, and $DE = 4$, what is the length of $\\overline{BC}$?",
-      "assets": [
-        {
-          "id": "M-0423-SVG1",
-          "kind": "svg",
-          "title": "Triangle ABC with segment DE parallel to BC",
-          "altText": "Triangle ABC with A at the top, B at the bottom left and C at the bottom right. Point D is on side AB and point E is on side AC, and segment DE is drawn parallel to side BC. Segment AD is labeled 3, segment DB is labeled 6, and segment DE is labeled 4. Side BC is not labeled.",
-          "zoomable": true,
-          "svgMarkup": "<svg viewBox=\"0 0 360 290\" width=\"360\" height=\"290\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"360\" height=\"290\" fill=\"#FAFAFA\"/><polygon points=\"143.0,80.2 50.0,255.0 314.0,255.0\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"112.0\" y1=\"138.5\" x2=\"200.0\" y2=\"138.5\" stroke=\"#1B2264\" stroke-width=\"2\"/><text x=\"121.5\" y=\"101.6\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">3</text><text x=\"67.0\" y=\"201.6\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">6</text><text x=\"156.0\" y=\"132.4\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">4</text><text x=\"139.9\" y=\"71.4\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"37.4\" y=\"266.1\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"327.0\" y=\"265.1\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"98.0\" y=\"143.4\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">D</text><text x=\"214.0\" y=\"143.4\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">E</text></svg>"
-        }
-      ],
-      "acceptedAnswers": {
-        "exactRational": "12",
-        "acceptedDecimals": [
-          "12"
-        ],
-        "displayAnswer": "12"
-      },
-      "explanation": "Because $\\overline{DE}$ is parallel to $\\overline{BC}$, angle $ADE$ and angle $ABC$ are corresponding angles, so they are equal. The two triangles also share angle $A$, so triangle $ADE$ is similar to triangle $ABC$, and their corresponding sides are proportional. Side $\\overline{AB}$ is the whole side: $AB = AD + DB = 3 + 6 = 9$. Then $\\frac{BC}{DE} = \\frac{AB}{AD}$, so $\\frac{BC}{4} = \\frac{9}{3} = 3$, and $BC = 4 \\cdot 3 = 12$."
-    },
-    {
       "id": "M-0424",
       "section": "math",
       "domain": "Geometry and Trigonometry",
@@ -352,6 +325,35 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is correct. The longest sides correspond, so each side of the similar triangle is $\\frac{27}{9} = 3$ times as long as the corresponding side of the first triangle. The shortest side has a length of $3(5) = 15$.\n\nChoice B is incorrect. This is $3(7)$, the length of the third side of the similar triangle.\n\nChoice C is incorrect. This adds $18$, the difference between $27$ and $9$, to $5$. The sides of similar triangles have equal ratios, not equal differences.\n\nChoice D is incorrect. This is $5(9)$. It multiplies two sides of the first triangle."
+    },
+    {
+      "id": "M-1042",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In triangle $DEF$, the measure of angle $D$ is $48^\\circ$ and the measure of angle $E$ is $67^\\circ$. What is the measure of angle $F$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$19^\\circ$"
+        },
+        {
+          "id": "B",
+          "text": "$65^\\circ$"
+        },
+        {
+          "id": "C",
+          "text": "$115^\\circ$"
+        },
+        {
+          "id": "D",
+          "text": "$245^\\circ$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The measures of the three angles of a triangle add up to $180^\\circ$. The measure of angle $F$ is $180^\\circ - 48^\\circ - 67^\\circ = 65^\\circ$.\n\nChoice A is incorrect. This is the difference between the measures of angles $E$ and $D$.\n\nChoice C is incorrect. This is the sum of the measures of angles $D$ and $E$.\n\nChoice D is incorrect. This is the result of subtracting the two measures from $360^\\circ$ instead of from $180^\\circ$."
     },
     {
       "id": "M-0431",
@@ -806,6 +808,33 @@
         "displayAnswer": "15"
       },
       "explanation": "Each exterior angle of the polygon measures $180^\\circ - 156^\\circ = 24^\\circ$. The measures of the exterior angles add up to $360^\\circ$, so the polygon has $\\frac{360}{24} = 15$ sides."
+    },
+    {
+      "id": "M-0423",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "In the figure, point $D$ lies on $\\overline{AB}$, point $E$ lies on $\\overline{AC}$, and $\\overline{DE}$ is parallel to $\\overline{BC}$. If $AD = 3$, $DB = 6$, and $DE = 4$, what is the length of $\\overline{BC}$?",
+      "assets": [
+        {
+          "id": "M-0423-SVG1",
+          "kind": "svg",
+          "title": "Triangle ABC with segment DE parallel to BC",
+          "altText": "Triangle ABC with A at the top, B at the bottom left and C at the bottom right. Point D is on side AB and point E is on side AC, and segment DE is drawn parallel to side BC. Segment AD is labeled 3, segment DB is labeled 6, and segment DE is labeled 4. Side BC is not labeled.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 360 290\" width=\"360\" height=\"290\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"360\" height=\"290\" fill=\"#FAFAFA\"/><polygon points=\"143.0,80.2 50.0,255.0 314.0,255.0\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"112.0\" y1=\"138.5\" x2=\"200.0\" y2=\"138.5\" stroke=\"#1B2264\" stroke-width=\"2\"/><text x=\"121.5\" y=\"101.6\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">3</text><text x=\"67.0\" y=\"201.6\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">6</text><text x=\"156.0\" y=\"132.4\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">4</text><text x=\"139.9\" y=\"71.4\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"37.4\" y=\"266.1\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"327.0\" y=\"265.1\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"98.0\" y=\"143.4\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">D</text><text x=\"214.0\" y=\"143.4\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">E</text></svg>"
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "12",
+        "acceptedDecimals": [
+          "12"
+        ],
+        "displayAnswer": "12"
+      },
+      "explanation": "Because $\\overline{DE}$ is parallel to $\\overline{BC}$, angle $ADE$ and angle $ABC$ are corresponding angles, so they are equal. The two triangles also share angle $A$, so triangle $ADE$ is similar to triangle $ABC$, and their corresponding sides are proportional. Side $\\overline{AB}$ is the whole side: $AB = AD + DB = 3 + 6 = 9$. Then $\\frac{BC}{DE} = \\frac{AB}{AD}$, so $\\frac{BC}{4} = \\frac{9}{3} = 3$, and $BC = 4 \\cdot 3 = 12$."
     },
     {
       "id": "M-0441",

@@ -244,36 +244,6 @@
       "explanation": "Choice C is the best answer. The first sentence says the snowflakes share a basic shape, with six sides or six arms, and the second sentence says their designs are all different. These ideas contrast, so \"However\" fits. Choice A is incorrect because snowflakes having different designs is not an example of them sharing the same six-sided shape. Choice B is incorrect because the six-sided shape does not cause the designs to differ; the text says the differences come from temperature and moisture. Choice D is incorrect because the second sentence describes how the snowflakes differ, which is not similar to how they are alike."
     },
     {
-      "id": "RW-0243",
-      "section": "rw",
-      "domain": "Expression of Ideas",
-      "skill": "Transitions",
-      "difficulty": "easy",
-      "type": "mcq",
-      "passage": "Chess reached Europe only after a long journey across Asia and North Africa. ______ the game traveled from India to Persia, spread from there through the Arab world, and finally arrived in Spain and Italy about a thousand years ago.",
-      "prompt": "Which choice completes the text with the most logical transition?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Specifically,"
-        },
-        {
-          "id": "B",
-          "text": "However,"
-        },
-        {
-          "id": "C",
-          "text": "Similarly,"
-        },
-        {
-          "id": "D",
-          "text": "Afterward,"
-        }
-      ],
-      "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. The first sentence says chess reached Europe after a long journey, and the second sentence spells out that journey step by step: from India to Persia, through the Arab world, and into Spain and Italy. Because the second sentence gives the details of the first, \"Specifically\" fits. Choice B is incorrect because the route in the second sentence does not contrast with the long journey; it is that journey. Choice C is incorrect because the second sentence describes the same journey, not a separate one that is similar to it. Choice D is incorrect because the steps in the second sentence did not happen after the journey; they make up the journey itself."
-    },
-    {
       "id": "RW-0244",
       "section": "rw",
       "domain": "Expression of Ideas",
@@ -544,36 +514,6 @@
       "explanation": "Choice D is the best answer. The first sentence explains that hummingbirds hover in front of flowers, and the second sentence describes a moth that does the same thing. \"Similarly\" signals that the second idea is like the first. Choice A is incorrect because the moth's behavior matches the hummingbird's rather than differing from it. Choice B is incorrect because the hawk-moth is an insect, so it cannot be an example of a hummingbird. Choice C is incorrect because the moth does not hover because hummingbirds do; the two animals simply share a similar behavior."
     },
     {
-      "id": "RW-0525",
-      "section": "rw",
-      "domain": "Expression of Ideas",
-      "skill": "Transitions",
-      "difficulty": "easy",
-      "type": "mcq",
-      "passage": "Marisol Okafor's bookstore in the town of Pell River is one of the smallest shops on Main Street, with room for only a few shelves and two chairs. ______ it hosts a reading by a local author every week, and the events often draw crowds that spill out onto the sidewalk.",
-      "prompt": "Which choice completes the text with the most logical transition?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Therefore,"
-        },
-        {
-          "id": "B",
-          "text": "For example,"
-        },
-        {
-          "id": "C",
-          "text": "Even so,"
-        },
-        {
-          "id": "D",
-          "text": "Similarly,"
-        }
-      ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. The first sentence stresses how small the bookstore is, which would make it seem a poor place for events. The second sentence says it hosts popular weekly readings anyway. \"Even so\" signals that something happens despite what was just said. Choice A is incorrect because a small store would not cause big events; the events happen in spite of the small space. Choice B is incorrect because the readings are not an example of the store being small. Choice D is incorrect because hosting crowded events is not similar to having little room; it is surprising given the store's size."
-    },
-    {
       "id": "RW-1080",
       "section": "rw",
       "domain": "Expression of Ideas",
@@ -752,6 +692,66 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is the best answer. The first sentence gives a mistaken belief, and the second gives the truth. \"In fact\" introduces a correction. Choice B is incorrect because the second sentence corrects the first. It does not describe something like it. Choice C is incorrect because growing under the ground is not an example of growing on trees. Choice D is incorrect because the way that peanuts grow is not caused by what people think."
+    },
+    {
+      "id": "RW-1134",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Birds sometimes build their nests in surprising places. ______ a pair of robins in the town of Skelby once raised four chicks inside an old boot that was hanging beside a kitchen door.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "For example,"
+        },
+        {
+          "id": "B",
+          "text": "However,"
+        },
+        {
+          "id": "C",
+          "text": "Finally,"
+        },
+        {
+          "id": "D",
+          "text": "As a result,"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The first sentence says that birds sometimes choose surprising places, and the robins in the boot are one case of this. \"For example\" introduces the case. Choice B is incorrect because the robins' nest supports the first sentence instead of contrasting with it. Choice C is incorrect because this sentence is not the last in a series of steps or points. Choice D is incorrect because the robins did not choose the boot because other birds build nests in surprising places."
+    },
+    {
+      "id": "RW-1135",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "A storm knocked down the power lines near Hollin Bay on Friday afternoon. ______ the town's theater had no lights, and the actors had to cancel that evening's play.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In contrast,"
+        },
+        {
+          "id": "B",
+          "text": "For example,"
+        },
+        {
+          "id": "C",
+          "text": "As a result,"
+        },
+        {
+          "id": "D",
+          "text": "Likewise,"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The theater lost its lights because the storm knocked down the power lines. \"As a result\" shows that one event caused the other. Choice A is incorrect because the theater's loss of light does not contrast with the fallen power lines. Choice B is incorrect because the dark theater is an effect of the storm, not an example of a storm that knocked down power lines. Choice D is incorrect because this sentence describes what the storm caused, not a second event that is similar to the first."
     },
     {
       "id": "RW-0245",
@@ -1982,6 +1982,66 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is the best answer. Work on the cathedral at Averne was interrupted and its arches changed in style, while the one at Loss was built quickly and in a single style. \"By contrast\" signals this difference. Choice A is incorrect because the last sentence is about a different cathedral; it does not give a detail about Averne. Choice C is incorrect because the delay at Averne did not cause the cathedral at Loss to be finished quickly. Choice D is incorrect because although the cathedrals had similar beginnings, the last sentence describes how the history of Loss differed from that of Averne."
+    },
+    {
+      "id": "RW-0243",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Chess reached Europe only after a long journey across Asia and North Africa. ______ the game traveled from India to Persia, spread from there through the Arab world, and finally arrived in Spain and Italy about a thousand years ago.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Specifically,"
+        },
+        {
+          "id": "B",
+          "text": "However,"
+        },
+        {
+          "id": "C",
+          "text": "Similarly,"
+        },
+        {
+          "id": "D",
+          "text": "Afterward,"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The first sentence says chess reached Europe after a long journey, and the second sentence spells out that journey step by step: from India to Persia, through the Arab world, and into Spain and Italy. Because the second sentence gives the details of the first, \"Specifically\" fits. Choice B is incorrect because the route in the second sentence does not contrast with the long journey; it is that journey. Choice C is incorrect because the second sentence describes the same journey, not a separate one that is similar to it. Choice D is incorrect because the steps in the second sentence did not happen after the journey; they make up the journey itself."
+    },
+    {
+      "id": "RW-0525",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Marisol Okafor's bookstore in the town of Pell River is one of the smallest shops on Main Street, with room for only a few shelves and two chairs. ______ it hosts a reading by a local author every week, and the events often draw crowds that spill out onto the sidewalk.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Therefore,"
+        },
+        {
+          "id": "B",
+          "text": "For example,"
+        },
+        {
+          "id": "C",
+          "text": "Even so,"
+        },
+        {
+          "id": "D",
+          "text": "Similarly,"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The first sentence stresses how small the bookstore is, which would make it seem a poor place for events. The second sentence says it hosts popular weekly readings anyway. \"Even so\" signals that something happens despite what was just said. Choice A is incorrect because a small store would not cause big events; the events happen in spite of the small space. Choice B is incorrect because the readings are not an example of the store being small. Choice D is incorrect because hosting crowded events is not similar to having little room; it is surprising given the store's size."
     },
     {
       "id": "RW-0255",

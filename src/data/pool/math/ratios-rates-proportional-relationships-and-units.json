@@ -126,35 +126,6 @@
       "explanation": "The garden uses $3$ bags for every $40$ square feet. Since $\\frac{280}{40} = 7$, an area of $280$ square feet is $7$ times as large as $40$ square feet, so it needs $7 \\cdot 3 = 21$ bags of compost. You can also solve the proportion $\\frac{3}{40} = \\frac{b}{280}$, which gives $b = \\frac{3 \\cdot 280}{40} = 21$."
     },
     {
-      "id": "M-0185",
-      "section": "math",
-      "domain": "Problem-Solving and Data Analysis",
-      "skill": "Ratios, rates, proportional relationships, and units",
-      "difficulty": "easy",
-      "type": "mcq",
-      "prompt": "During a bridge construction project, a crew measures a section of the bridge deck and finds that its area is $90$ square yards. Given that $1$ yard is equal to $3$ feet, what is the area of this section, in square feet?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$10$"
-        },
-        {
-          "id": "B",
-          "text": "$30$"
-        },
-        {
-          "id": "C",
-          "text": "$270$"
-        },
-        {
-          "id": "D",
-          "text": "$810$"
-        }
-      ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is correct. Since $1$ yard is $3$ feet, $1$ square yard is a square that measures $3$ feet by $3$ feet, which is $3 \\cdot 3 = 9$ square feet. So $90$ square yards is $90 \\cdot 9 = 810$ square feet.\n\nChoice A is incorrect. This is $\\frac{90}{9}$, which divides instead of multiplying and so converts in the wrong direction.\n\nChoice B is incorrect. This is $\\frac{90}{3}$, which converts in the wrong direction and also uses the factor for length instead of the factor for area.\n\nChoice C is incorrect. This is $90 \\cdot 3$, which uses $3$, the factor for converting length, instead of $9$, the factor for converting area."
-    },
-    {
       "id": "M-0186",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -344,6 +315,35 @@
         "displayAnswer": "56"
       },
       "explanation": "Each pound is $16$ ounces, so $3.5$ pounds is $3.5(16) = 56$ ounces."
+    },
+    {
+      "id": "M-1043",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A shop sells $6$ notebooks for a total of $15$ dollars. Each notebook has the same price. What is the total price, in dollars, of $10$ notebooks?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$4$"
+        },
+        {
+          "id": "B",
+          "text": "$19$"
+        },
+        {
+          "id": "C",
+          "text": "$25$"
+        },
+        {
+          "id": "D",
+          "text": "$150$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Each notebook costs $\\frac{15}{6} = 2.50$ dollars, so $10$ notebooks cost $10(2.50) = 25$ dollars.\n\nChoice A is incorrect. This is the number of notebooks that $10$ dollars would buy, not the price of $10$ notebooks.\n\nChoice B is incorrect. This adds $4$ dollars for the $4$ extra notebooks, but each notebook costs $2.50$ dollars, not $1$ dollar.\n\nChoice D is incorrect. This would be the total price if each notebook cost $15$ dollars, but $15$ dollars is the price of $6$ notebooks."
     },
     {
       "id": "M-0191",
@@ -674,6 +674,35 @@
         "displayAnswer": "16"
       },
       "explanation": "Pump A moves $\\frac{90}{6} = 15$ gallons per minute, and pump B moves $\\frac{100}{8} = 12.5$ gallons per minute. Together they move $15 + 12.5 = 27.5$ gallons per minute, so filling the tank takes $\\frac{440}{27.5} = 16$ minutes."
+    },
+    {
+      "id": "M-0185",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "During a bridge construction project, a crew measures a section of the bridge deck and finds that its area is $90$ square yards. Given that $1$ yard is equal to $3$ feet, what is the area of this section, in square feet?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$10$"
+        },
+        {
+          "id": "B",
+          "text": "$30$"
+        },
+        {
+          "id": "C",
+          "text": "$270$"
+        },
+        {
+          "id": "D",
+          "text": "$810$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Since $1$ yard is $3$ feet, $1$ square yard is a square that measures $3$ feet by $3$ feet, which is $3 \\cdot 3 = 9$ square feet. So $90$ square yards is $90 \\cdot 9 = 810$ square feet.\n\nChoice A is incorrect. This is $\\frac{90}{9}$, which divides instead of multiplying and so converts in the wrong direction.\n\nChoice B is incorrect. This is $\\frac{90}{3}$, which converts in the wrong direction and also uses the factor for length instead of the factor for area.\n\nChoice C is incorrect. This is $90 \\cdot 3$, which uses $3$, the factor for converting length, instead of $9$, the factor for converting area."
     },
     {
       "id": "M-0201",

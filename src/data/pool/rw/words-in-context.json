@@ -154,36 +154,6 @@
       "explanation": "Choice A is the best answer. The text says eyesight does not replace echolocation but instead gives bats \"additional information,\" so eyesight adds to, or \"supplements,\" echolocation. Choice B is incorrect because the text describes the two senses working together, not one blocking the other. Choice C is incorrect because eyesight provides different information rather than copying echolocation. Choice D is incorrect because a sense that adds information to echolocation is not disregarding it."
     },
     {
-      "id": "RW-0042",
-      "section": "rw",
-      "domain": "Craft and Structure",
-      "skill": "Words in Context",
-      "difficulty": "easy",
-      "type": "mcq",
-      "passage": "Historians trying to reconstruct the course of the Kessel River before it was dammed in 1902 have found the region's surviving survey maps frustratingly ______. Some maps give the river's length as about 40 miles and others as nearly 60, and no two place its source in the same spot.",
-      "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "obsolete"
-        },
-        {
-          "id": "B",
-          "text": "inconsistent"
-        },
-        {
-          "id": "C",
-          "text": "detailed"
-        },
-        {
-          "id": "D",
-          "text": "scarce"
-        }
-      ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. The second sentence explains the historians' frustration: the maps disagree about the river's length and its source. Maps that contradict one another are \"inconsistent.\" Choice A is incorrect because the historians want the maps precisely because they show the river before the dam; their problem is disagreement, not that the maps are outdated. Choice C is incorrect because detail would not frustrate the historians, and the text emphasizes conflicts, not level of detail. Choice D is incorrect because the text refers to several maps (\"some,\" \"others,\" \"no two\"), so the problem is not a lack of maps."
-    },
-    {
       "id": "RW-0289",
       "section": "rw",
       "domain": "Craft and Structure",
@@ -1712,6 +1682,36 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is the best answer. The gauge recorded water only now and then, with long gaps and no pattern, and Adeyemi warns that no month is reliably safe. Something that happens at irregular times is sporadic. Choice A is incorrect because Adeyemi expected the flow to follow the summer storms, but the record shows water in every season and at no regular time. Choice B is incorrect because the text describes when water appears, not how slowly it rises. Choice D is incorrect because water on only eleven days in four years is very little, not a large amount."
+    },
+    {
+      "id": "RW-0042",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Historians trying to reconstruct the course of the Kessel River before it was dammed in 1902 have found the region's surviving survey maps frustratingly ______. Some maps give the river's length as about 40 miles and others as nearly 60, and no two place its source in the same spot.",
+      "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "obsolete"
+        },
+        {
+          "id": "B",
+          "text": "inconsistent"
+        },
+        {
+          "id": "C",
+          "text": "detailed"
+        },
+        {
+          "id": "D",
+          "text": "scarce"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The second sentence explains the historians' frustration: the maps disagree about the river's length and its source. Maps that contradict one another are \"inconsistent.\" Choice A is incorrect because the historians want the maps precisely because they show the river before the dam; their problem is disagreement, not that the maps are outdated. Choice C is incorrect because detail would not frustrate the historians, and the text emphasizes conflicts, not level of detail. Choice D is incorrect because the text refers to several maps (\"some,\" \"others,\" \"no two\"), so the problem is not a lack of maps."
     },
     {
       "id": "RW-0049",

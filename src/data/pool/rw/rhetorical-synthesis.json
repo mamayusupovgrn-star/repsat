@@ -214,36 +214,6 @@
       "explanation": "Choice A is the best answer. It gives the reason from the notes: thick adobe walls absorb the sun's heat slowly, which keeps the rooms inside cool during the day. Choice B is incorrect because it explains what adobe is made of and how the bricks are made, not why the buildings stay cool. Choice C is incorrect because it tells what adobe buildings are made of and where they are common, but not why they stay cool in those hot places. Choice D is incorrect because it mentions the thick walls but never says that they absorb heat slowly, so it doesn't explain how those walls keep the rooms cool."
     },
     {
-      "id": "RW-0212",
-      "section": "rw",
-      "domain": "Expression of Ideas",
-      "skill": "Rhetorical Synthesis",
-      "difficulty": "easy",
-      "type": "mcq",
-      "passage": "While researching a jazz pianist and her first album, a student has taken the following notes:\n\n• Folasade Oyelaran is a jazz pianist who grew up in Lagos, Nigeria.\n• She began playing the piano at age six.\n• Her first album, Blue Lanterns, came out in 2021.\n• The album has eight songs.\n• Each song on Blue Lanterns is named after a street in Lagos.",
-      "prompt": "The student wants to introduce Blue Lanterns to an audience unfamiliar with Folasade Oyelaran. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Folasade Oyelaran, a jazz pianist who grew up in Lagos, Nigeria, began playing the piano when she was only six years old."
-        },
-        {
-          "id": "B",
-          "text": "Released in 2021, the album Blue Lanterns has eight songs, each of them named after a street in the city of Lagos, Nigeria."
-        },
-        {
-          "id": "C",
-          "text": "Each of the eight songs on Oyelaran's 2021 album Blue Lanterns is named after a street in Lagos, the city where she grew up."
-        },
-        {
-          "id": "D",
-          "text": "Blue Lanterns is the first album by Folasade Oyelaran, a jazz pianist who grew up in Lagos, Nigeria; it came out in 2021."
-        }
-      ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. It names the album, says it is the first album by Folasade Oyelaran, and explains who she is, a jazz pianist who grew up in Lagos, Nigeria, before giving the year it came out. That is what an audience that has never heard of her would need. Choice A is incorrect because it introduces Oyelaran herself but never mentions Blue Lanterns. Choice B is incorrect because it gives the album's year and describes its songs but never says who made it. Choice C is incorrect because it uses Oyelaran's last name without explaining that she is a jazz pianist or that Blue Lanterns is her first album, which an unfamiliar audience would not know."
-    },
-    {
       "id": "RW-0213",
       "section": "rw",
       "domain": "Expression of Ideas",
@@ -1832,6 +1802,36 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is the best answer. It states Brandt's claim and answers it with a quotation showing that Oduya painted the lake in response to a government plan. Choice A is incorrect because it uses a fitting quotation but does not mention Brandt's claim, so it does not challenge it. Choice B is incorrect because it challenges Brandt's claim but does not use a quotation from Oduya. Choice D is incorrect because the quotation it uses seems to support Brandt's claim rather than challenge it."
+    },
+    {
+      "id": "RW-0212",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "While researching a jazz pianist and her first album, a student has taken the following notes:\n\n• Folasade Oyelaran is a jazz pianist who grew up in Lagos, Nigeria.\n• She began playing the piano at age six.\n• Her first album, Blue Lanterns, came out in 2021.\n• The album has eight songs.\n• Each song on Blue Lanterns is named after a street in Lagos.",
+      "prompt": "The student wants to introduce Blue Lanterns to an audience unfamiliar with Folasade Oyelaran. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Folasade Oyelaran, a jazz pianist who grew up in Lagos, Nigeria, began playing the piano when she was only six years old."
+        },
+        {
+          "id": "B",
+          "text": "Released in 2021, the album Blue Lanterns has eight songs, each of them named after a street in the city of Lagos, Nigeria."
+        },
+        {
+          "id": "C",
+          "text": "Each of the eight songs on Oyelaran's 2021 album Blue Lanterns is named after a street in Lagos, the city where she grew up."
+        },
+        {
+          "id": "D",
+          "text": "Blue Lanterns is the first album by Folasade Oyelaran, a jazz pianist who grew up in Lagos, Nigeria; it came out in 2021."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. It names the album, says it is the first album by Folasade Oyelaran, and explains who she is, a jazz pianist who grew up in Lagos, Nigeria, before giving the year it came out. That is what an audience that has never heard of her would need. Choice A is incorrect because it introduces Oyelaran herself but never mentions Blue Lanterns. Choice B is incorrect because it gives the album's year and describes its songs but never says who made it. Choice C is incorrect because it uses Oyelaran's last name without explaining that she is a jazz pianist or that Blue Lanterns is her first album, which an unfamiliar audience would not know."
     },
     {
       "id": "RW-0990",

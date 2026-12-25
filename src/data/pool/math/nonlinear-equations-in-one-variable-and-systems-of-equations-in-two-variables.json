@@ -234,41 +234,6 @@
       "explanation": "Multiply both sides by $x$ to clear the fraction: $12 = x^2 + x$. Rewrite this as $x^2 + x - 12 = 0$ and factor: $(x + 4)(x - 3) = 0$. So $x = -4$ or $x = 3$. Since $x > 0$, $x = 3$. Check: $\\frac{12}{3} = 4$ and $3 + 1 = 4$."
     },
     {
-      "id": "M-0129",
-      "section": "math",
-      "domain": "Advanced Math",
-      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
-      "difficulty": "easy",
-      "type": "grid-in",
-      "prompt": "In the equation $x^2 - 8x + c = 0$, $c$ is a constant. If the equation has exactly one real solution, what is the value of $c$?",
-      "acceptedAnswers": {
-        "exactRational": "16",
-        "acceptedDecimals": [
-          "16"
-        ],
-        "displayAnswer": "16"
-      },
-      "explanation": "A quadratic equation $ax^2 + bx + c = 0$ has exactly one real solution when its discriminant, $b^2 - 4ac$, equals $0$. Here $a = 1$ and $b = -8$, so the discriminant is $(-8)^2 - 4(1)(c) = 64 - 4c$. Setting $64 - 4c = 0$ gives $4c = 64$, so $c = 16$. Check: $x^2 - 8x + 16 = (x - 4)^2$, which equals $0$ only when $x = 4$."
-    },
-    {
-      "id": "M-0130",
-      "section": "math",
-      "domain": "Advanced Math",
-      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
-      "difficulty": "easy",
-      "type": "grid-in",
-      "prompt": "A robotics club's robot launches a ball. The ball's height $h$, in feet, $t$ seconds after launch is modeled by $h = -16t^2 + 24t + 3$. According to the model, how many seconds after launch does the ball first reach a height of $11$ feet?",
-      "acceptedAnswers": {
-        "exactRational": "1/2",
-        "acceptedDecimals": [
-          ".5",
-          "0.5"
-        ],
-        "displayAnswer": "1/2 (or .5, 0.5)"
-      },
-      "explanation": "Set $h = 11$: $-16t^2 + 24t + 3 = 11$. Subtract $11$ from both sides: $-16t^2 + 24t - 8 = 0$. Divide every term by $-8$: $2t^2 - 3t + 1 = 0$. Factor: $(2t - 1)(t - 1) = 0$, so $t = \\frac{1}{2}$ or $t = 1$. The ball is at a height of $11$ feet once on the way up and once on the way down, so it first reaches $11$ feet at the smaller time, $\\frac{1}{2}$ second (or $0.5$ second)."
-    },
-    {
       "id": "M-0591",
       "section": "math",
       "domain": "Advanced Math",
@@ -1245,6 +1210,41 @@
         "displayAnswer": "10"
       },
       "explanation": "Group the terms: $x^2(x - 5) - 4(x - 5) = 0$, so $(x^2 - 4)(x - 5) = 0$, or $(x - 2)(x + 2)(x - 5) = 0$. The solutions are $2$, $-2$ and $5$. The positive solutions are $2$ and $5$, and their product is $10$."
+    },
+    {
+      "id": "M-0129",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "In the equation $x^2 - 8x + c = 0$, $c$ is a constant. If the equation has exactly one real solution, what is the value of $c$?",
+      "acceptedAnswers": {
+        "exactRational": "16",
+        "acceptedDecimals": [
+          "16"
+        ],
+        "displayAnswer": "16"
+      },
+      "explanation": "A quadratic equation $ax^2 + bx + c = 0$ has exactly one real solution when its discriminant, $b^2 - 4ac$, equals $0$. Here $a = 1$ and $b = -8$, so the discriminant is $(-8)^2 - 4(1)(c) = 64 - 4c$. Setting $64 - 4c = 0$ gives $4c = 64$, so $c = 16$. Check: $x^2 - 8x + 16 = (x - 4)^2$, which equals $0$ only when $x = 4$."
+    },
+    {
+      "id": "M-0130",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A robotics club's robot launches a ball. The ball's height $h$, in feet, $t$ seconds after launch is modeled by $h = -16t^2 + 24t + 3$. According to the model, how many seconds after launch does the ball first reach a height of $11$ feet?",
+      "acceptedAnswers": {
+        "exactRational": "1/2",
+        "acceptedDecimals": [
+          ".5",
+          "0.5"
+        ],
+        "displayAnswer": "1/2 (or .5, 0.5)"
+      },
+      "explanation": "Set $h = 11$: $-16t^2 + 24t + 3 = 11$. Subtract $11$ from both sides: $-16t^2 + 24t - 8 = 0$. Divide every term by $-8$: $2t^2 - 3t + 1 = 0$. Factor: $(2t - 1)(t - 1) = 0$, so $t = \\frac{1}{2}$ or $t = 1$. The ball is at a height of $11$ feet once on the way up and once on the way down, so it first reaches $11$ feet at the smaller time, $\\frac{1}{2}$ second (or $0.5$ second)."
     },
     {
       "id": "M-0141",

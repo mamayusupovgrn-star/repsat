@@ -62,64 +62,6 @@
       "explanation": "Choice D is correct. The sample was made up of volunteers: each driver decided whether to take the survey. Drivers who feel strongly about the system, especially those who dislike it, may be more likely to respond than other drivers. A self-selected sample like this may not represent all drivers who use the garage, so $70\\%$ may not be a good estimate for that population.\n\nChoice A is incorrect. A sample of $210$ drivers can be large enough to give a useful estimate. The problem is how the drivers were chosen, not how many there were.\n\nChoice B is incorrect. Random assignment matters when a study tries to show cause and effect. This survey only estimates the percent of drivers who dislike the system, so random selection, not random assignment, is what matters.\n\nChoice C is incorrect. The population of interest is drivers who use the garage. Drivers who never use the garage aren't part of that population, so including them would make the results less useful, not more."
     },
     {
-      "id": "M-0363",
-      "section": "math",
-      "domain": "Problem-Solving and Data Analysis",
-      "skill": "Evaluating statistical claims: observational studies and experiments",
-      "difficulty": "easy",
-      "type": "mcq",
-      "prompt": "A dairy farm has $120$ cows. The farmer randomly assigned $60$ of the cows to eat a new feed and the other $60$ to eat the usual feed. After $8$ weeks, the cows eating the new feed produced significantly more milk, on average. Which conclusion is best supported by this study?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "The new feed causes an increase in milk production for the cows on this farm."
-        },
-        {
-          "id": "B",
-          "text": "The new feed causes an increase in milk production for all dairy cows."
-        },
-        {
-          "id": "C",
-          "text": "The new feed is associated with more milk production, but it cannot be concluded that the feed causes the increase."
-        },
-        {
-          "id": "D",
-          "text": "Cows that produce more milk are more likely to be given the new feed."
-        }
-      ],
-      "correctAnswer": "A",
-      "explanation": "Choice A is correct. The farmer used random assignment to decide which cows ate the new feed. Random assignment makes the two groups alike, on average, in every other way, such as age and health. So the significant difference in milk production can be attributed to the feed, and a cause-and-effect conclusion is supported. The study used the farm's own $120$ cows, not a random sample of cows from other farms, so the conclusion applies to the cows on this farm.\n\nChoice B is incorrect. The cows were not randomly selected from all dairy cows, so the result can't be generalized beyond the cows on this farm.\n\nChoice C is incorrect. This would be the right conclusion for an observational study. Because the cows were randomly assigned to the two feeds, a cause-and-effect conclusion is supported.\n\nChoice D is incorrect. This reverses cause and effect. The cows didn't get the new feed because of how much milk they produced; which feed each cow got was decided at random."
-    },
-    {
-      "id": "M-0364",
-      "section": "math",
-      "domain": "Problem-Solving and Data Analysis",
-      "skill": "Evaluating statistical claims: observational studies and experiments",
-      "difficulty": "easy",
-      "type": "mcq",
-      "prompt": "A textile mill selected $100$ spools of cotton yarn at random from its stock of cotton yarn. It randomly assigned $50$ spools to be treated with a new coating and left the other $50$ untreated. The coated yarn broke significantly less often, on average. Which is the most appropriate conclusion?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "The coating causes the mill's cotton yarn to break less often, on average."
-        },
-        {
-          "id": "B",
-          "text": "The coating is associated with less breakage of the mill's cotton yarn, but it cannot be concluded that the coating is the cause."
-        },
-        {
-          "id": "C",
-          "text": "The coating causes all types of yarn to break less often, on average."
-        },
-        {
-          "id": "D",
-          "text": "The coating prevents the mill's cotton yarn from ever breaking."
-        }
-      ],
-      "correctAnswer": "A",
-      "explanation": "Choice A is correct. The spools were randomly assigned to be coated or not, so this is an experiment, and the significant difference in breakage can be attributed to the coating. The spools were also selected at random from the mill's stock of cotton yarn, so the conclusion can be generalized to the mill's cotton yarn. The words \"on average\" match what the study measured.\n\nChoice B is incorrect. This would be the right conclusion for an observational study. Because the spools were randomly assigned to the two groups, a cause-and-effect conclusion is supported.\n\nChoice C is incorrect. Only cotton yarn from this mill was tested, so the conclusion can't be generalized to other types of yarn, such as wool or nylon.\n\nChoice D is incorrect. The study found that the coated yarn broke less often on average, not that it never broke. This conclusion overstates the result."
-    },
-    {
       "id": "M-0365",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -846,6 +788,64 @@
       ],
       "correctAnswer": "D",
       "explanation": "Choice D is correct. The classes were already formed before the study, so they may have differed in ways that affect scores, such as how well the students knew the material. Without random assignment, one of those differences could explain the higher scores.\n\nChoice A is incorrect. A significant difference is unlikely to be due to chance alone, but it could come from some other difference between the two classes.\n\nChoice B is incorrect. Having a comparison group is not enough. The two classes may have differed in other ways that affect scores.\n\nChoice C is incorrect. Selecting students at random from the school would affect which students the result can be applied to. It would not show whether the app caused the difference between these two classes."
+    },
+    {
+      "id": "M-0363",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A dairy farm has $120$ cows. The farmer randomly assigned $60$ of the cows to eat a new feed and the other $60$ to eat the usual feed. After $8$ weeks, the cows eating the new feed produced significantly more milk, on average. Which conclusion is best supported by this study?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The new feed causes an increase in milk production for the cows on this farm."
+        },
+        {
+          "id": "B",
+          "text": "The new feed causes an increase in milk production for all dairy cows."
+        },
+        {
+          "id": "C",
+          "text": "The new feed is associated with more milk production, but it cannot be concluded that the feed causes the increase."
+        },
+        {
+          "id": "D",
+          "text": "Cows that produce more milk are more likely to be given the new feed."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The farmer used random assignment to decide which cows ate the new feed. Random assignment makes the two groups alike, on average, in every other way, such as age and health. So the significant difference in milk production can be attributed to the feed, and a cause-and-effect conclusion is supported. The study used the farm's own $120$ cows, not a random sample of cows from other farms, so the conclusion applies to the cows on this farm.\n\nChoice B is incorrect. The cows were not randomly selected from all dairy cows, so the result can't be generalized beyond the cows on this farm.\n\nChoice C is incorrect. This would be the right conclusion for an observational study. Because the cows were randomly assigned to the two feeds, a cause-and-effect conclusion is supported.\n\nChoice D is incorrect. This reverses cause and effect. The cows didn't get the new feed because of how much milk they produced; which feed each cow got was decided at random."
+    },
+    {
+      "id": "M-0364",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A textile mill selected $100$ spools of cotton yarn at random from its stock of cotton yarn. It randomly assigned $50$ spools to be treated with a new coating and left the other $50$ untreated. The coated yarn broke significantly less often, on average. Which is the most appropriate conclusion?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The coating causes the mill's cotton yarn to break less often, on average."
+        },
+        {
+          "id": "B",
+          "text": "The coating is associated with less breakage of the mill's cotton yarn, but it cannot be concluded that the coating is the cause."
+        },
+        {
+          "id": "C",
+          "text": "The coating causes all types of yarn to break less often, on average."
+        },
+        {
+          "id": "D",
+          "text": "The coating prevents the mill's cotton yarn from ever breaking."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The spools were randomly assigned to be coated or not, so this is an experiment, and the significant difference in breakage can be attributed to the coating. The spools were also selected at random from the mill's stock of cotton yarn, so the conclusion can be generalized to the mill's cotton yarn. The words \"on average\" match what the study measured.\n\nChoice B is incorrect. This would be the right conclusion for an observational study. Because the spools were randomly assigned to the two groups, a cause-and-effect conclusion is supported.\n\nChoice C is incorrect. Only cotton yarn from this mill was tested, so the conclusion can't be generalized to other types of yarn, such as wool or nylon.\n\nChoice D is incorrect. The study found that the coated yarn broke less often on average, not that it never broke. This conclusion overstates the result."
     },
     {
       "id": "M-0381",

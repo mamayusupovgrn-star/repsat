@@ -253,23 +253,6 @@
       "explanation": "Choice C is correct. Multiply each term of the first binomial by each term of the second: $2x \\cdot x = 2x^2$, $2x \\cdot (-4) = -8x$, $3 \\cdot x = 3x$, and $3 \\cdot (-4) = -12$. Combining the like terms $-8x$ and $3x$ gives $-5x$, so the product is $2x^2 - 5x - 12$.\n\nChoice A is incorrect. This multiplies only the first terms and the last terms and leaves out the middle terms, $-8x$ and $3x$.\n\nChoice B is incorrect. This treats $3 \\cdot x$ as $-3x$, so the middle terms become $-8x - 3x = -11x$.\n\nChoice D is incorrect. This is the product $(2x - 3)(x + 4)$: the signs of the two constant terms were switched."
     },
     {
-      "id": "M-0100",
-      "section": "math",
-      "domain": "Advanced Math",
-      "skill": "Equivalent expressions",
-      "difficulty": "easy",
-      "type": "grid-in",
-      "prompt": "If $3(x^2 + 2x - 1) - (x^2 - 4x) = ax^2 + bx + c$ for all values of $x$, where $a$, $b$, and $c$ are constants, what is the value of $a + b + c$?",
-      "acceptedAnswers": {
-        "exactRational": "9",
-        "acceptedDecimals": [
-          "9"
-        ],
-        "displayAnswer": "9"
-      },
-      "explanation": "Distribute the $3$ and the negative sign: $3(x^2 + 2x - 1) = 3x^2 + 6x - 3$ and $-(x^2 - 4x) = -x^2 + 4x$. Combining like terms gives $3x^2 - x^2 + 6x + 4x - 3 = 2x^2 + 10x - 3$. Matching coefficients, $a = 2$, $b = 10$, and $c = -3$, so $a + b + c = 2 + 10 + (-3) = 9$.\n\nAs a check, substituting $x = 1$ makes the right side equal to $a + b + c$, and the left side is $3(1 + 2 - 1) - (1 - 4) = 6 + 3 = 9$."
-    },
-    {
       "id": "M-0571",
       "section": "math",
       "domain": "Advanced Math",
@@ -1146,6 +1129,23 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is correct. Write $h(x)$ in vertex form by completing the square. Factor $-0.02$ out of the first two terms: $h(x) = -0.02(x^2 - 80x) + 4$. Half of $-80$ is $-40$, and $(-40)^2 = 1{,}600$. Adding $1{,}600$ inside the parentheses changes the value of $h(x)$ by $-0.02(1{,}600) = -32$, so $32$ must also be added outside: $h(x) = -0.02(x^2 - 80x + 1{,}600) + 32 + 4 = -0.02(x - 40)^2 + 36$. Since $-0.02(x - 40)^2$ is never positive, the greatest value of $h(x)$ is $36$, reached when $x = 40$. This form displays the maximum height, $36$ meters, as its constant term.\n\nChoice A is incorrect. This form is equivalent to $h(x)$, because $-0.02x(x - 80) + 4 = -0.02x^2 + 1.6x + 4$. However, its constants show only that the arch is $4$ meters above the water when $x = 0$ and when $x = 80$. The maximum height, $36$ meters, doesn't appear in it.\n\nChoice C is incorrect. This completes the square inside the parentheses but doesn't make up for adding $1{,}600$ there, so $32$ is never added to the constant $4$. This form isn't equivalent to $h(x)$.\n\nChoice D is incorrect. This makes up for adding $1{,}600$ inside the parentheses with the wrong sign, subtracting $32$ from $4$ instead of adding it. This form isn't equivalent to $h(x)$."
+    },
+    {
+      "id": "M-0100",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "If $3(x^2 + 2x - 1) - (x^2 - 4x) = ax^2 + bx + c$ for all values of $x$, where $a$, $b$, and $c$ are constants, what is the value of $a + b + c$?",
+      "acceptedAnswers": {
+        "exactRational": "9",
+        "acceptedDecimals": [
+          "9"
+        ],
+        "displayAnswer": "9"
+      },
+      "explanation": "Distribute the $3$ and the negative sign: $3(x^2 + 2x - 1) = 3x^2 + 6x - 3$ and $-(x^2 - 4x) = -x^2 + 4x$. Combining like terms gives $3x^2 - x^2 + 6x + 4x - 3 = 2x^2 + 10x - 3$. Matching coefficients, $a = 2$, $b = 10$, and $c = -3$, so $a + b + c = 2 + 10 + (-3) = 9$.\n\nAs a check, substituting $x = 1$ makes the right side equal to $a + b + c$, and the left side is $3(1 + 2 - 1) - (1 - 4) = 6 + 3 = 9$."
     },
     {
       "id": "M-0111",

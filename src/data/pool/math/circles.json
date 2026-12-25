@@ -4,33 +4,6 @@
   "domain": "Geometry and Trigonometry",
   "questions": [
     {
-      "id": "M-0481",
-      "section": "math",
-      "domain": "Geometry and Trigonometry",
-      "skill": "Circles",
-      "difficulty": "easy",
-      "type": "grid-in",
-      "prompt": "In the figure, points $A$, $B$ and $C$ lie on the circle with center $O$, and the measure of angle $AOB$ is $110^\\circ$. What is the measure, in degrees, of angle $ACB$?",
-      "assets": [
-        {
-          "id": "M-0481-SVG1",
-          "kind": "svg",
-          "title": "Central angle and inscribed angle",
-          "altText": "A circle with center O. Points A and B are on the lower part of the circle, and point C is at the top of the circle, on the major arc AB. Radii OA and OB are drawn, and angle AOB is labeled 110 degrees. Chords CA and CB are drawn, forming angle ACB, which is marked with an arc but has no label.",
-          "zoomable": true,
-          "svgMarkup": "<svg viewBox=\"0 0 400 290\" width=\"400\" height=\"290\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"400\" height=\"290\" fill=\"#FAFAFA\"/><circle cx=\"200\" cy=\"148\" r=\"110\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"200\" y1=\"148\" x2=\"109.89\" y2=\"211.09\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"200\" y1=\"148\" x2=\"290.11\" y2=\"211.09\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"200\" y1=\"38\" x2=\"109.89\" y2=\"211.09\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"200\" y1=\"38\" x2=\"290.11\" y2=\"211.09\" stroke=\"#1B2264\" stroke-width=\"2\"/><path d=\"M 181.98 160.62 A 22 22 0 0 0 218.02 160.62\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><path d=\"M 187.99 61.06 A 26 26 0 0 0 212.01 61.06\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"200\" y=\"190\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">110°</text><circle cx=\"200\" cy=\"148\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"109.89\" cy=\"211.09\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"290.11\" cy=\"211.09\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"200\" cy=\"38\" r=\"3\" fill=\"#1B2264\"/><text x=\"200\" y=\"138\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">O</text><text x=\"96.79\" y=\"228.27\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"303.21\" y=\"228.27\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"200\" y=\"28\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text></svg>"
-        }
-      ],
-      "acceptedAnswers": {
-        "exactRational": "55",
-        "acceptedDecimals": [
-          "55"
-        ],
-        "displayAnswer": "55"
-      },
-      "explanation": "Angle $AOB$ is a central angle and angle $ACB$ is an inscribed angle, and both intercept the same arc, minor arc $AB$. The measure of an inscribed angle is half the measure of the central angle that intercepts the same arc. So the measure of angle $ACB$ is $\\frac{110^\\circ}{2} = 55^\\circ$."
-    },
-    {
       "id": "M-0482",
       "section": "math",
       "domain": "Geometry and Trigonometry",
@@ -89,35 +62,6 @@
       "explanation": "Choice A is correct. A circle with center $(h, k)$ and radius $r$ has the equation $(x - h)^2 + (y - k)^2 = r^2$. Writing $x + 4$ as $x - (-4)$ shows that $h = -4$, and $y - 1$ shows that $k = 1$. Also $r^2 = 36$, so $r = 6$. The center is $(-4, 1)$ and the radius is $6$.\n\nChoice B is incorrect. This has the correct center but uses $36$, which is $r^2$, as the radius instead of taking its square root.\n\nChoice C is incorrect. This has the correct radius but uses the signs shown in the equation for the center. The standard form subtracts $h$ and $k$, so the center's coordinates have the opposite signs.\n\nChoice D is incorrect. This uses the signs shown in the equation for the center and also uses $36$, which is $r^2$, as the radius."
     },
     {
-      "id": "M-0484",
-      "section": "math",
-      "domain": "Geometry and Trigonometry",
-      "skill": "Circles",
-      "difficulty": "easy",
-      "type": "mcq",
-      "prompt": "A sprinkler in an apple orchard sprays water up to $12$ meters away and turns back and forth through an angle of $\\frac{\\pi}{3}$ radians, watering a region shaped like a sector of a circle. What is the area, in square meters, of this region?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$4\\pi$"
-        },
-        {
-          "id": "B",
-          "text": "$24\\pi$"
-        },
-        {
-          "id": "C",
-          "text": "$48\\pi$"
-        },
-        {
-          "id": "D",
-          "text": "$144\\pi$"
-        }
-      ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is correct. The region is a sector with radius $12$ meters and central angle $\\frac{\\pi}{3}$ radians. A full circle is $2\\pi$ radians, so the sector is $\\frac{\\pi/3}{2\\pi} = \\frac{1}{6}$ of the circle. The area of the whole circle is $\\pi(12)^2 = 144\\pi$ square meters, so the area of the sector is $\\frac{1}{6}(144\\pi) = 24\\pi$ square meters, or about $75$ square meters. The formula $A = \\frac{1}{2}r^2\\theta$ gives the same result: $\\frac{1}{2}(144)\\left(\\frac{\\pi}{3}\\right) = 24\\pi$.\n\nChoice A is incorrect. This is $12 \\cdot \\frac{\\pi}{3}$, the length of the sector's arc in meters, not the area of the sector.\n\nChoice C is incorrect. This is $12^2 \\cdot \\frac{\\pi}{3}$, which leaves out the factor of $\\frac{1}{2}$ in the formula $A = \\frac{1}{2}r^2\\theta$.\n\nChoice D is incorrect. This is the area of the whole circle with radius $12$ meters, not the area of the sector."
-    },
-    {
       "id": "M-0485",
       "section": "math",
       "domain": "Geometry and Trigonometry",
@@ -133,33 +77,6 @@
         "displayAnswer": "9"
       },
       "explanation": "The radius is the distance from the center to any point on the circle. The center $(4, -2)$ and the point $(4, 7)$ have the same $x$-coordinate, so they lie on the same vertical line, and the distance between them is the difference of their $y$-coordinates: $7 - (-2) = 7 + 2 = 9$. So the radius of the circle is $9$. (Be careful with the negative sign: $7 - 2 = 5$ is not the distance.)"
-    },
-    {
-      "id": "M-0486",
-      "section": "math",
-      "domain": "Geometry and Trigonometry",
-      "skill": "Circles",
-      "difficulty": "easy",
-      "type": "grid-in",
-      "prompt": "In the figure, $O$ is the center of the circle, $\\overline{OM}$ is perpendicular to chord $\\overline{AB}$ at point $M$, $OA = 10$ and $OM = 6$. What is the length of chord $\\overline{AB}$?",
-      "assets": [
-        {
-          "id": "M-0486-SVG1",
-          "kind": "svg",
-          "title": "Chord and perpendicular segment from the center",
-          "altText": "A circle with center O. Chord AB is drawn below the center. Segment OM goes from O to point M on chord AB and is marked perpendicular to AB with a right angle symbol. Segment OA is labeled 10, and segment OM is labeled 6.",
-          "zoomable": true,
-          "svgMarkup": "<svg viewBox=\"0 0 400 260\" width=\"400\" height=\"260\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"400\" height=\"260\" fill=\"#FAFAFA\"/><circle cx=\"200\" cy=\"128\" r=\"110\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"200\" y1=\"128\" x2=\"112\" y2=\"194\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"200\" y1=\"128\" x2=\"200\" y2=\"194\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"112\" y1=\"194\" x2=\"288\" y2=\"194\" stroke=\"#1B2264\" stroke-width=\"2\"/><polyline points=\"200,184 210,184 210,194\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><circle cx=\"200\" cy=\"128\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"112\" cy=\"194\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"288\" cy=\"194\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"200\" cy=\"194\" r=\"3\" fill=\"#1B2264\"/><text x=\"200\" y=\"118\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">O</text><text x=\"104\" y=\"199\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"end\">A</text><text x=\"296\" y=\"199\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"start\">B</text><text x=\"200\" y=\"214\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">M</text><text x=\"148\" y=\"155\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"end\">10</text><text x=\"192\" y=\"166\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"end\">6</text></svg>"
-        }
-      ],
-      "acceptedAnswers": {
-        "exactRational": "16",
-        "acceptedDecimals": [
-          "16"
-        ],
-        "displayAnswer": "16"
-      },
-      "explanation": "Triangle $OMA$ is a right triangle with hypotenuse $OA = 10$ and leg $OM = 6$. By the Pythagorean theorem, $AM^2 + 6^2 = 10^2$, so $AM^2 = 100 - 36 = 64$ and $AM = 8$. A segment from the center of a circle that is perpendicular to a chord bisects the chord, so $M$ is the midpoint of $\\overline{AB}$. Therefore $AB = 2(8) = 16$."
     },
     {
       "id": "M-0487",
@@ -189,35 +106,6 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is correct. In one full rotation without slipping, the bicycle moves forward a distance equal to the circumference of the wheel. The circumference of a circle with diameter $d$ is $\\pi d$, so the bicycle moves $\\pi(70) = 70\\pi$ centimeters, or about $220$ centimeters.\n\nChoice B is incorrect. This is $2\\pi(70)$, which uses the formula $2\\pi r$ with the diameter in place of the radius.\n\nChoice C is incorrect. This is $\\pi(35)^2$, the area of the wheel in square centimeters, not the distance around it.\n\nChoice D is incorrect. This is $\\pi(70)^2$, which squares the diameter as if finding an area instead of finding the circumference."
-    },
-    {
-      "id": "M-0488",
-      "section": "math",
-      "domain": "Geometry and Trigonometry",
-      "skill": "Circles",
-      "difficulty": "easy",
-      "type": "mcq",
-      "prompt": "In the $xy$-plane, a circle has the equation $(x - 2)^2 + (y + 1)^2 = 25$. Which of the following points lies inside the circle?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$(-4, 3)$"
-        },
-        {
-          "id": "B",
-          "text": "$(-1, 3)$"
-        },
-        {
-          "id": "C",
-          "text": "$(4, 2)$"
-        },
-        {
-          "id": "D",
-          "text": "$(6, 3)$"
-        }
-      ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is correct. The circle has center $(2, -1)$ and radius $5$. A point $(x, y)$ is inside the circle when its distance from the center is less than $5$, which means $(x - 2)^2 + (y + 1)^2 < 25$. For $(4, 2)$: $(4 - 2)^2 + (2 + 1)^2 = 4 + 9 = 13$. Since $13 < 25$, the point $(4, 2)$ is inside the circle.\n\nChoice A is incorrect. For $(-4, 3)$: $(-4 - 2)^2 + (3 + 1)^2 = 36 + 16 = 52$, which is greater than $25$, so this point is outside the circle. It would be inside a circle centered at $(-2, 1)$, the center you get by reading the signs in the equation as the coordinates.\n\nChoice B is incorrect. For $(-1, 3)$: $(-1 - 2)^2 + (3 + 1)^2 = 9 + 16 = 25$, so this point is on the circle, not inside it.\n\nChoice D is incorrect. For $(6, 3)$: $(6 - 2)^2 + (3 + 1)^2 = 16 + 16 = 32$, which is greater than $25$, so this point is outside the circle. Each coordinate is within $5$ of the center's coordinate, but the distance from the center is $\\sqrt{32}$, which is more than $5$."
     },
     {
       "id": "M-0489",
@@ -354,6 +242,110 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is correct. The area of the whole circle is $\\pi(8)^2 = 64\\pi$. A central angle of $90^\\circ$ is $\\frac{90}{360} = \\frac{1}{4}$ of the circle, so the area of the sector is $\\frac{1}{4}(64\\pi) = 16\\pi$.\n\nChoice A is incorrect. This is the length of the arc of the sector, $\\frac{1}{4}(16\\pi)$, not its area.\n\nChoice C is incorrect. This is the area of half of the circle.\n\nChoice D is incorrect. This is the area of the whole circle."
+    },
+    {
+      "id": "M-1038",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A circle has a diameter of $18$ centimeters. What is the area, in square centimeters, of the circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$9\\pi$"
+        },
+        {
+          "id": "B",
+          "text": "$18\\pi$"
+        },
+        {
+          "id": "C",
+          "text": "$81\\pi$"
+        },
+        {
+          "id": "D",
+          "text": "$324\\pi$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The radius is half of the diameter, so it is $\\frac{18}{2} = 9$ centimeters. The area is $\\pi(9)^2 = 81\\pi$ square centimeters.\n\nChoice A is incorrect. This is the radius multiplied by $\\pi$. The radius must be squared.\n\nChoice B is incorrect. This is the circumference, in centimeters, of the circle, not its area.\n\nChoice D is incorrect. This uses the diameter, $18$, in place of the radius, $9$."
+    },
+    {
+      "id": "M-1039",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, a circle has its center at $(3, 2)$ and a radius of $4$. Which equation represents the circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$(x + 3)^2 + (y + 2)^2 = 4$"
+        },
+        {
+          "id": "B",
+          "text": "$(x + 3)^2 + (y + 2)^2 = 16$"
+        },
+        {
+          "id": "C",
+          "text": "$(x - 3)^2 + (y - 2)^2 = 4$"
+        },
+        {
+          "id": "D",
+          "text": "$(x - 3)^2 + (y - 2)^2 = 16$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. A circle with center $(h, k)$ and radius $r$ has the equation $(x - h)^2 + (y - k)^2 = r^2$. Here $h = 3$, $k = 2$, and $r = 4$, so the equation is $(x - 3)^2 + (y - 2)^2 = 16$.\n\nChoice A is incorrect. This circle has its center at $(-3, -2)$ and a radius of $2$.\n\nChoice B is incorrect. This circle has a radius of $4$, but its center is at $(-3, -2)$, not at $(3, 2)$.\n\nChoice C is incorrect. The right side of the equation must be the square of the radius, $4^2$, not the radius itself."
+    },
+    {
+      "id": "M-1040",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "The circumference of a circle is $24\\pi$ feet. What is the radius, in feet, of the circle?",
+      "acceptedAnswers": {
+        "exactRational": "12",
+        "acceptedDecimals": [
+          "12"
+        ],
+        "displayAnswer": "12"
+      },
+      "explanation": "The circumference of a circle with radius $r$ is $2\\pi r$. Since $2\\pi r = 24\\pi$, dividing both sides by $2\\pi$ gives $r = 12$. The radius is $12$ feet."
+    },
+    {
+      "id": "M-1041",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "What is the measure, in degrees, of an angle that measures $\\frac{\\pi}{3}$ radians?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$30^\\circ$"
+        },
+        {
+          "id": "B",
+          "text": "$60^\\circ$"
+        },
+        {
+          "id": "C",
+          "text": "$90^\\circ$"
+        },
+        {
+          "id": "D",
+          "text": "$120^\\circ$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. An angle of $\\pi$ radians measures $180^\\circ$, so an angle of $\\frac{\\pi}{3}$ radians measures $\\frac{180^\\circ}{3} = 60^\\circ$.\n\nChoice A is incorrect. This is the measure, in degrees, of an angle that measures $\\frac{\\pi}{6}$ radians.\n\nChoice C is incorrect. This is the measure, in degrees, of an angle that measures $\\frac{\\pi}{2}$ radians.\n\nChoice D is incorrect. This is the measure, in degrees, of an angle that measures $\\frac{2\\pi}{3}$ radians."
     },
     {
       "id": "M-0491",
@@ -720,6 +712,118 @@
         "displayAnswer": "13"
       },
       "explanation": "An angle inscribed in a circle that cuts off a diameter is a right angle, so angle $ACB$ measures $90^\\circ$ and $\\overline{AB}$ is the hypotenuse of right triangle $ABC$. Then $AB = \\sqrt{10^2 + 24^2} = \\sqrt{676} = 26$. Since $\\overline{AB}$ is a diameter, the radius is $\\frac{26}{2} = 13$."
+    },
+    {
+      "id": "M-0481",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "In the figure, points $A$, $B$ and $C$ lie on the circle with center $O$, and the measure of angle $AOB$ is $110^\\circ$. What is the measure, in degrees, of angle $ACB$?",
+      "assets": [
+        {
+          "id": "M-0481-SVG1",
+          "kind": "svg",
+          "title": "Central angle and inscribed angle",
+          "altText": "A circle with center O. Points A and B are on the lower part of the circle, and point C is at the top of the circle, on the major arc AB. Radii OA and OB are drawn, and angle AOB is labeled 110 degrees. Chords CA and CB are drawn, forming angle ACB, which is marked with an arc but has no label.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 400 290\" width=\"400\" height=\"290\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"400\" height=\"290\" fill=\"#FAFAFA\"/><circle cx=\"200\" cy=\"148\" r=\"110\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"200\" y1=\"148\" x2=\"109.89\" y2=\"211.09\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"200\" y1=\"148\" x2=\"290.11\" y2=\"211.09\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"200\" y1=\"38\" x2=\"109.89\" y2=\"211.09\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"200\" y1=\"38\" x2=\"290.11\" y2=\"211.09\" stroke=\"#1B2264\" stroke-width=\"2\"/><path d=\"M 181.98 160.62 A 22 22 0 0 0 218.02 160.62\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><path d=\"M 187.99 61.06 A 26 26 0 0 0 212.01 61.06\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"200\" y=\"190\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">110°</text><circle cx=\"200\" cy=\"148\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"109.89\" cy=\"211.09\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"290.11\" cy=\"211.09\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"200\" cy=\"38\" r=\"3\" fill=\"#1B2264\"/><text x=\"200\" y=\"138\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">O</text><text x=\"96.79\" y=\"228.27\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"303.21\" y=\"228.27\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"200\" y=\"28\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text></svg>"
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "55",
+        "acceptedDecimals": [
+          "55"
+        ],
+        "displayAnswer": "55"
+      },
+      "explanation": "Angle $AOB$ is a central angle and angle $ACB$ is an inscribed angle, and both intercept the same arc, minor arc $AB$. The measure of an inscribed angle is half the measure of the central angle that intercepts the same arc. So the measure of angle $ACB$ is $\\frac{110^\\circ}{2} = 55^\\circ$."
+    },
+    {
+      "id": "M-0484",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A sprinkler in an apple orchard sprays water up to $12$ meters away and turns back and forth through an angle of $\\frac{\\pi}{3}$ radians, watering a region shaped like a sector of a circle. What is the area, in square meters, of this region?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$4\\pi$"
+        },
+        {
+          "id": "B",
+          "text": "$24\\pi$"
+        },
+        {
+          "id": "C",
+          "text": "$48\\pi$"
+        },
+        {
+          "id": "D",
+          "text": "$144\\pi$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The region is a sector with radius $12$ meters and central angle $\\frac{\\pi}{3}$ radians. A full circle is $2\\pi$ radians, so the sector is $\\frac{\\pi/3}{2\\pi} = \\frac{1}{6}$ of the circle. The area of the whole circle is $\\pi(12)^2 = 144\\pi$ square meters, so the area of the sector is $\\frac{1}{6}(144\\pi) = 24\\pi$ square meters, or about $75$ square meters. The formula $A = \\frac{1}{2}r^2\\theta$ gives the same result: $\\frac{1}{2}(144)\\left(\\frac{\\pi}{3}\\right) = 24\\pi$.\n\nChoice A is incorrect. This is $12 \\cdot \\frac{\\pi}{3}$, the length of the sector's arc in meters, not the area of the sector.\n\nChoice C is incorrect. This is $12^2 \\cdot \\frac{\\pi}{3}$, which leaves out the factor of $\\frac{1}{2}$ in the formula $A = \\frac{1}{2}r^2\\theta$.\n\nChoice D is incorrect. This is the area of the whole circle with radius $12$ meters, not the area of the sector."
+    },
+    {
+      "id": "M-0486",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "In the figure, $O$ is the center of the circle, $\\overline{OM}$ is perpendicular to chord $\\overline{AB}$ at point $M$, $OA = 10$ and $OM = 6$. What is the length of chord $\\overline{AB}$?",
+      "assets": [
+        {
+          "id": "M-0486-SVG1",
+          "kind": "svg",
+          "title": "Chord and perpendicular segment from the center",
+          "altText": "A circle with center O. Chord AB is drawn below the center. Segment OM goes from O to point M on chord AB and is marked perpendicular to AB with a right angle symbol. Segment OA is labeled 10, and segment OM is labeled 6.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 400 260\" width=\"400\" height=\"260\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"400\" height=\"260\" fill=\"#FAFAFA\"/><circle cx=\"200\" cy=\"128\" r=\"110\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"200\" y1=\"128\" x2=\"112\" y2=\"194\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"200\" y1=\"128\" x2=\"200\" y2=\"194\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"112\" y1=\"194\" x2=\"288\" y2=\"194\" stroke=\"#1B2264\" stroke-width=\"2\"/><polyline points=\"200,184 210,184 210,194\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><circle cx=\"200\" cy=\"128\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"112\" cy=\"194\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"288\" cy=\"194\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"200\" cy=\"194\" r=\"3\" fill=\"#1B2264\"/><text x=\"200\" y=\"118\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">O</text><text x=\"104\" y=\"199\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"end\">A</text><text x=\"296\" y=\"199\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"start\">B</text><text x=\"200\" y=\"214\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">M</text><text x=\"148\" y=\"155\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"end\">10</text><text x=\"192\" y=\"166\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"end\">6</text></svg>"
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "16",
+        "acceptedDecimals": [
+          "16"
+        ],
+        "displayAnswer": "16"
+      },
+      "explanation": "Triangle $OMA$ is a right triangle with hypotenuse $OA = 10$ and leg $OM = 6$. By the Pythagorean theorem, $AM^2 + 6^2 = 10^2$, so $AM^2 = 100 - 36 = 64$ and $AM = 8$. A segment from the center of a circle that is perpendicular to a chord bisects the chord, so $M$ is the midpoint of $\\overline{AB}$. Therefore $AB = 2(8) = 16$."
+    },
+    {
+      "id": "M-0488",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, a circle has the equation $(x - 2)^2 + (y + 1)^2 = 25$. Which of the following points lies inside the circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$(-4, 3)$"
+        },
+        {
+          "id": "B",
+          "text": "$(-1, 3)$"
+        },
+        {
+          "id": "C",
+          "text": "$(4, 2)$"
+        },
+        {
+          "id": "D",
+          "text": "$(6, 3)$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The circle has center $(2, -1)$ and radius $5$. A point $(x, y)$ is inside the circle when its distance from the center is less than $5$, which means $(x - 2)^2 + (y + 1)^2 < 25$. For $(4, 2)$: $(4 - 2)^2 + (2 + 1)^2 = 4 + 9 = 13$. Since $13 < 25$, the point $(4, 2)$ is inside the circle.\n\nChoice A is incorrect. For $(-4, 3)$: $(-4 - 2)^2 + (3 + 1)^2 = 36 + 16 = 52$, which is greater than $25$, so this point is outside the circle. It would be inside a circle centered at $(-2, 1)$, the center you get by reading the signs in the equation as the coordinates.\n\nChoice B is incorrect. For $(-1, 3)$: $(-1 - 2)^2 + (3 + 1)^2 = 9 + 16 = 25$, so this point is on the circle, not inside it.\n\nChoice D is incorrect. For $(6, 3)$: $(6 - 2)^2 + (3 + 1)^2 = 16 + 16 = 32$, which is greater than $25$, so this point is outside the circle. Each coordinate is within $5$ of the center's coordinate, but the distance from the center is $\\sqrt{32}$, which is more than $5$."
     },
     {
       "id": "M-0501",

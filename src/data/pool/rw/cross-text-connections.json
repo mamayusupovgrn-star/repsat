@@ -34,36 +34,6 @@
       "explanation": "Choice B is the best answer. Text 1 says planners assume trees are \"the most effective way\" to cool neighborhoods. Ferrante found that white-roof blocks cooled \"by about as much as\" tree-lined blocks, so she would question whether trees are clearly the most effective option. Choice A is incorrect because, although the tree-lined blocks did cool, Ferrante uses that result to show that roofs matched trees, not that trees are best. Choice C is incorrect because Ferrante never says trees warm the air; the tree-lined blocks cooled. Choice D is incorrect because Text 2 says the coatings \"cost far less to apply.\""
     },
     {
-      "id": "RW-0002",
-      "section": "rw",
-      "domain": "Craft and Structure",
-      "skill": "Cross-Text Connections",
-      "difficulty": "easy",
-      "type": "mcq",
-      "passage": "Text 1\nBiologists have often described the honeybee waggle dance, a looping run that tells nestmates where food can be found, as a pure instinct. In this view, a bee performs the dance correctly the first time it tries, without any practice or example.\n\nText 2\nResearcher Hana Okafor raised young honeybees in hives where they never saw older bees dance. When these bees began foraging, their dances still pointed nestmates in roughly the right direction toward food, but they signaled the distance to the food incorrectly far more often than bees raised normally. Okafor concludes that watching experienced dancers helps young bees refine the dance.",
-      "prompt": "Based on the texts, the biologists in Text 1 and Hana Okafor in Text 2 would most likely agree with which statement?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Honeybees learn the waggle dance by watching older bees perform it."
-        },
-        {
-          "id": "B",
-          "text": "Young honeybees begin foraging only after they have watched other bees dance."
-        },
-        {
-          "id": "C",
-          "text": "Bees raised apart from dancing bees signal the distance to food accurately."
-        },
-        {
-          "id": "D",
-          "text": "The waggle dance gives other bees information about the location of food sources."
-        }
-      ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. Text 1 describes the dance as a run \"that tells nestmates where food can be found,\" and Okafor's study measures how well dances signal the direction and distance to food. Both accept that the dance conveys where food is. Choice A is incorrect because Text 1 says the dance needs no practice or example, and Okafor says only that watching refines a dance that isolated bees could already perform. Choice B is incorrect because Okafor's isolated bees foraged without ever seeing a dance. Choice C is incorrect because Okafor found that isolated bees signaled distance incorrectly far more often."
-    },
-    {
       "id": "RW-0003",
       "section": "rw",
       "domain": "Craft and Structure",
@@ -122,36 +92,6 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is the best answer. Text 1's ecologists blame fishing boats, but Matos's camera footage and trapping results lead her to argue that \"rats, rather than fishing, are chiefly responsible.\" Choice A is incorrect because it restates Text 1's explanation, which Matos rejects. Choice B is incorrect because Matos says nothing about fish numbers. Choice D is incorrect because nothing in Text 2 suggests the cameras harmed the birds; she treats the footage as evidence."
-    },
-    {
-      "id": "RW-0005",
-      "section": "rw",
-      "domain": "Craft and Structure",
-      "skill": "Cross-Text Connections",
-      "difficulty": "easy",
-      "type": "mcq",
-      "passage": "Text 1\nWhen Britain introduced a uniform penny postage rate in 1840, the number of letters sent through the mail rose dramatically. Historian Margaret Hale argues that merchants and banks drove most of this growth, since they could now send invoices, receipts, and notices to customers cheaply and often.\n\nText 2\nHistorian Daniel Osei examined thousands of surviving letters from the 1840s and found that a large share were written by servants, miners, and factory workers to relatives living in distant towns. Osei contends that cheap postage changed the private lives of working families as much as it changed the way businesses operated.",
-      "prompt": "Based on the texts, Margaret Hale (Text 1) and Daniel Osei (Text 2) would most likely agree with which statement?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Working families wrote more of the letters sent after 1840 than businesses did."
-        },
-        {
-          "id": "B",
-          "text": "The 1840 postage rate caused the number of letters sent in Britain to rise."
-        },
-        {
-          "id": "C",
-          "text": "Merchants and banks gained more from the 1840 postage rate than working families did."
-        },
-        {
-          "id": "D",
-          "text": "Few letters written by working people in 1840s Britain have survived."
-        }
-      ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. Text 1 states that letters \"rose dramatically\" after the penny rate, and Hale explains the growth by pointing to businesses. Osei argues that cheap postage changed how working families communicated. Both accept that the rate increased letter writing; they differ about who drove the increase. Choice A is incorrect because Osei says only that \"a large share\" came from workers, and Hale credits businesses with most of the growth. Choice C is incorrect because this is Hale's view, which Osei disputes. Choice D is incorrect because Osei examined \"thousands of surviving letters\" written largely by working people."
     },
     {
       "id": "RW-0006",
@@ -465,23 +405,23 @@
       "choices": [
         {
           "id": "A",
-          "text": "She would accept it, since the renters she surveyed lived in five different cities."
+          "text": "Park-Salazar would accept it, since the renters in the survey lived in five different cities."
         },
         {
           "id": "B",
-          "text": "She would accept it, since most renters she surveyed wanted more floor space overall."
+          "text": "Park-Salazar would accept it, since most renters in the survey wanted more floor space overall."
         },
         {
           "id": "C",
-          "text": "She would reject it, since the renters she surveyed did not want a living room at all."
+          "text": "Park-Salazar would reject it, since the renters in the survey did not want a living room at all."
         },
         {
           "id": "D",
-          "text": "She would challenge it, since most renters she surveyed preferred a separate room to a larger living room."
+          "text": "Park-Salazar would challenge it, since most renters in the survey preferred a separate room to a larger living room."
         }
       ],
       "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. The developers assume renters want \"a large living room\" most of all. When Park-Salazar asked renters to choose, \"most renters chose the separate room\" over a larger living room, and she suggests developers \"may be giving renters the wrong kind of space.\" Choice A is incorrect because the number of cities in the survey says nothing about whether renters prefer large living rooms. Choice B is incorrect because the survey asked renters to choose between two kinds of space, not whether they wanted more space overall. Choice C is incorrect because the renters chose between a larger and a smaller living room; nothing suggests they wanted no living room at all."
+      "explanation": "Choice D is the best answer. The developers assume renters want \"a large living room\" most of all. When Park-Salazar asked renters to choose, \"most renters chose the separate room\" over a larger living room, and the architect suggests that developers \"may be giving renters the wrong kind of space.\" Choice A is incorrect because the number of cities in the survey says nothing about whether renters prefer large living rooms. Choice B is incorrect because the survey asked renters to choose between two kinds of space, not whether they wanted more space overall. Choice C is incorrect because the renters chose between a larger and a smaller living room; nothing suggests they wanted no living room at all."
     },
     {
       "id": "RW-0388",
@@ -782,6 +722,36 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is the best answer. Brennan-Sato found that quizzed students \"remembered more\" a month later than students who reread their notes, and Ilunga \"agrees that quizzing helps students remember what they learn.\" Choice B is incorrect because Ilunga recommends that quizzes \"carry no weight in final grades,\" and Brennan-Sato says nothing about grading. Choice C is incorrect because Brennan-Sato found that quizzing helped students remember more than rereading did. Choice D is incorrect because Ilunga found that anxious students remembered less when quizzes were graded."
+    },
+    {
+      "id": "RW-1136",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Text 1\nMany people believe that goldfish have almost no memory. According to a popular story, a goldfish that swims around its bowl has already forgotten, after only a few seconds, everything that it just saw.\n\nText 2\nBiologist Femke Adair rang a small bell every time she fed the goldfish in her laboratory. After three weeks, the fish swam to the top of the tank whenever they heard the bell. Adair then put the bell away for a month. When she rang it again, the fish swam to the top at once.",
+      "prompt": "Based on the texts, how would Adair (Text 2) most likely respond to what many people believe in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "She would disagree with it, since the goldfish in her laboratory ate more food than other fish do."
+        },
+        {
+          "id": "B",
+          "text": "She would disagree with it, since the goldfish in her laboratory still remembered the bell after a month."
+        },
+        {
+          "id": "C",
+          "text": "She would agree with it, since the goldfish in her laboratory never learned what the bell meant."
+        },
+        {
+          "id": "D",
+          "text": "She would agree with it, since the goldfish in her laboratory forgot about the bell after a month."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. People believe that a goldfish forgets things after a few seconds. In Adair's laboratory, however, the fish came to the top \"at once\" when they heard a bell that they had not heard for a month. Choice A is incorrect because the text does not compare how much the goldfish ate with how much other fish eat. Choice C is incorrect because after three weeks, the fish swam to the top whenever they heard the bell, so they had learned what it meant. Choice D is incorrect because the fish swam to the top at once when they heard the bell again, so they had not forgotten it."
     },
     {
       "id": "RW-0007",
@@ -1772,6 +1742,66 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is the best answer. Hargrove says that the outline \"shows exactly\" how the story was going to end. Finch found that Loring never kept to the ending in an outline, so she doubts that this one shows what Loring would have written. Choice B is incorrect because Hargrove uses the outline to write chapters, and Finch doesn't say that it should have been kept private. Choice C is incorrect because Finch says nothing about how detailed the outline is; her point is that Loring didn't follow her outlines. Choice D is incorrect because neither Hargrove nor Finch compares the quality of the endings."
+    },
+    {
+      "id": "RW-0002",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\nBiologists have often described the honeybee waggle dance, a looping run that tells nestmates where food can be found, as a pure instinct. In this view, a bee performs the dance correctly the first time it tries, without any practice or example.\n\nText 2\nResearcher Hana Okafor raised young honeybees in hives where they never saw older bees dance. When these bees began foraging, their dances still pointed nestmates in roughly the right direction toward food, but they signaled the distance to the food incorrectly far more often than bees raised normally. Okafor concludes that watching experienced dancers helps young bees refine the dance.",
+      "prompt": "Based on the texts, the biologists in Text 1 and Hana Okafor in Text 2 would most likely agree with which statement?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Honeybees learn the waggle dance by watching older bees perform it."
+        },
+        {
+          "id": "B",
+          "text": "Young honeybees begin foraging only after they have watched other bees dance."
+        },
+        {
+          "id": "C",
+          "text": "Bees raised apart from dancing bees signal the distance to food accurately."
+        },
+        {
+          "id": "D",
+          "text": "The waggle dance gives other bees information about the location of food sources."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Text 1 describes the dance as a run \"that tells nestmates where food can be found,\" and Okafor's study measures how well dances signal the direction and distance to food. Both accept that the dance conveys where food is. Choice A is incorrect because Text 1 says the dance needs no practice or example, and Okafor says only that watching refines a dance that isolated bees could already perform. Choice B is incorrect because Okafor's isolated bees foraged without ever seeing a dance. Choice C is incorrect because Okafor found that isolated bees signaled distance incorrectly far more often."
+    },
+    {
+      "id": "RW-0005",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\nWhen Britain introduced a uniform penny postage rate in 1840, the number of letters sent through the mail rose dramatically. Historian Margaret Hale argues that merchants and banks drove most of this growth, since they could now send invoices, receipts, and notices to customers cheaply and often.\n\nText 2\nHistorian Daniel Osei examined thousands of surviving letters from the 1840s and found that a large share were written by servants, miners, and factory workers to relatives living in distant towns. Osei contends that cheap postage changed the private lives of working families as much as it changed the way businesses operated.",
+      "prompt": "Based on the texts, Margaret Hale (Text 1) and Daniel Osei (Text 2) would most likely agree with which statement?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Working families wrote more of the letters sent after 1840 than businesses did."
+        },
+        {
+          "id": "B",
+          "text": "The 1840 postage rate caused the number of letters sent in Britain to rise."
+        },
+        {
+          "id": "C",
+          "text": "Merchants and banks gained more from the 1840 postage rate than working families did."
+        },
+        {
+          "id": "D",
+          "text": "Few letters written by working people in 1840s Britain have survived."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Text 1 states that letters \"rose dramatically\" after the penny rate, and Hale explains the growth by pointing to businesses. Osei argues that cheap postage changed how working families communicated. Both accept that the rate increased letter writing; they differ about who drove the increase. Choice A is incorrect because Osei says only that \"a large share\" came from workers, and Hale credits businesses with most of the growth. Choice C is incorrect because this is Hale's view, which Osei disputes. Choice D is incorrect because Osei examined \"thousands of surviving letters\" written largely by working people."
     },
     {
       "id": "RW-0013",
