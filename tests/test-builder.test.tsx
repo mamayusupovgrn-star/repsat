@@ -75,14 +75,14 @@ describe("practice test picker", () => {
     renderAt("/practice#build");
     pick("Difficulty", "Hard");
     expect(startLink()).toHaveAttribute("href", "/run/rw?mode=timed&build=hard-short-2");
-    const squares = screen.getByRole("radiogroup", { name: "Hard tests: 1 of 19 finished" });
+    const squares = screen.getByRole("radiogroup", { name: "Hard tests: 1 of 31 finished" });
     expect(within(squares).getByRole("radio", { name: "Test 1, finished" })).toHaveAttribute("aria-checked", "false");
     expect(within(squares).getByRole("radio", { name: "Test 2" })).toHaveAttribute("aria-checked", "true");
   });
 
   it("lets you pick any test by number, and starts over when the kind of test changes", () => {
     renderAt("/practice#build");
-    pick("Medium tests: 0 of 19 finished", "Test 4");
+    pick("Medium tests: 0 of 21 finished", "Test 4");
     expect(startLink()).toHaveAttribute("href", "/run/rw?mode=timed&build=medium-short-4");
     expect(within(ticket()).getByText("Reading & Writing · Medium · Short 4")).toBeInTheDocument();
     pick("Difficulty", "Easy");
@@ -104,7 +104,7 @@ describe("practice test picker", () => {
     expect(screen.getAllByText("7 easy · 11 medium · 4 hard").length).toBeGreaterThan(0);
     cleanup();
     renderAt("/practice");
-    expect(screen.getAllByText("57 questions").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("74 questions").length).toBeGreaterThan(0);
   });
 
   it("runs a built test in the exam player, with directions that match its size", () => {

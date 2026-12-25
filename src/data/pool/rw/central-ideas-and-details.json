@@ -1144,6 +1144,156 @@
       "explanation": "Choice A is the best answer. Ventresca found that the extra visitors mostly came from the same well-off neighborhoods as before, and interviews suggested that feeling unwelcome, not cost, kept other residents away. He concludes that dropping fees cannot by itself bring in new audiences. Choice B is incorrect because the text says attendance rose by about a third. Choice C is incorrect because the text says most of the increase came from people in well-off neighborhoods. Choice D is incorrect because Ventresca calls dropping fees helpful and never recommends bringing them back."
     },
     {
+      "id": "RW-0733",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Leafcutter ants carry pieces of leaves back to their nests along narrow trails, yet many of the ants on a trail carry nothing at all. Biologist Kofi Brandvold wondered what these ants were doing. He found that they walked just ahead of the ants with leaves, dragging twigs and pebbles out of the way. When Brandvold removed the ants without leaves from one trail, the others still found their way home, but they took about a third longer, setting down their leaves again and again to push obstacles aside.",
+      "prompt": "Based on the text, what is true about the leaf-carrying ants after Brandvold removed the other ants from the trail?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They left their leaves behind so that they could travel at their usual speed."
+        },
+        {
+          "id": "B",
+          "text": "They reached the nest more slowly because they had to clear the trail themselves."
+        },
+        {
+          "id": "C",
+          "text": "They had trouble finding the nest without other ants to follow."
+        },
+        {
+          "id": "D",
+          "text": "They switched to a different trail that had fewer obstacles on it."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The text says that these ants took about a third longer because they kept setting down their leaves to push obstacles aside, a task that the other ants had been doing. Choice A is incorrect because they set their leaves down only to move obstacles, and they traveled more slowly than usual. Choice C is incorrect because the text says that they still found their way home. Choice D is incorrect because the text does not mention another trail; the ants moved the obstacles out of their way."
+    },
+    {
+      "id": "RW-0735",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Salt dissolves, so ancient salt works can be hard to recognize. At Marrow Creek, archaeologist Dmitri Zelenko identified one by its pottery: thousands of coarse clay vessels, all of one shape, all smashed, and heaped beside thick beds of ash. Salty water from the creek had been boiled in the vessels until a hard cake of salt filled each one. The cake stuck so firmly to the clay that the only way to get it out was to break the vessel. The nearby village, by contrast, has yielded hardly any coarse pottery, though pieces of fine bowls are common there.",
+      "prompt": "According to the text, why were so many broken vessels left at Marrow Creek?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The vessels were too coarse to be of any use once the creek had run dry."
+        },
+        {
+          "id": "B",
+          "text": "The salt that formed in the vessels could not be removed in any other way."
+        },
+        {
+          "id": "C",
+          "text": "The people of the nearby village preferred to use fine bowls for storing salt."
+        },
+        {
+          "id": "D",
+          "text": "The vessels cracked in the heat of the fires that were used to boil the water."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The text explains that the salt stuck so firmly to the clay that \"the only way to get it out was to break the vessel.\" Choice A is incorrect because the text does not say that the creek ran dry or that the vessels were thrown away for being coarse. Choice C is incorrect because the text says that fine bowls were common in the village but does not connect them with salt or with the broken vessels. Choice D is incorrect because the ash shows that there were fires, but the text says that people broke the vessels to remove the salt."
+    },
+    {
+      "id": "RW-0744",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "In the village of Tarn, every household once baked its bread on the same day in a single shared oven. To tell the loaves apart, each family pressed a carved wooden stamp into its dough. Folklorist Enzo Marchetti has collected sixty of these stamps. A few show initials, but most show a tool, an animal, or a flower connected with the family's work. When the households got ovens of their own in the 1950s, the stamps were no longer needed. Families kept them all the same, and some still press them into the loaves that they bake for weddings.",
+      "prompt": "Which choice best states the main idea of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Objects that were made for a practical purpose in Tarn have come to matter to families for other reasons."
+        },
+        {
+          "id": "B",
+          "text": "The people of Tarn returned to sharing an oven because they missed the custom of baking together."
+        },
+        {
+          "id": "C",
+          "text": "Bread stamps became more finely carved in Tarn after households got ovens of their own."
+        },
+        {
+          "id": "D",
+          "text": "Most of the bread stamps used in Tarn show something connected with a family's work."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The stamps were first used to tell loaves apart. Families kept them after that need had passed, and some use them at weddings, which shows that the stamps have come to have a personal meaning. Choice B is incorrect because the text does not say that the households went back to sharing an oven. Choice C is incorrect because the text does not say that the carving of the stamps changed. Choice D is incorrect because this is a detail about how the stamps look, not the main point about how their role has changed."
+    },
+    {
+      "id": "RW-0745",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Each winter, trucks cross Lake Ansel on a road made of ice. Drivers are told to go no faster than twenty-five kilometers per hour, even where the ice is more than a meter thick. The rule surprises many of them, since ice of that thickness can easily bear the weight of a loaded truck. But as a truck moves, it presses the ice down slightly and pushes a wave through the water beneath. The faster the truck goes, the larger the wave becomes, and near the shore, where the water is shallow, a large wave can crack the ice from below.",
+      "prompt": "According to the text, why are drivers on Lake Ansel told to drive slowly?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A fast truck is harder to stop on ice than it is on an ordinary road."
+        },
+        {
+          "id": "B",
+          "text": "A loaded truck is too heavy for the ice to bear at some points on the road."
+        },
+        {
+          "id": "C",
+          "text": "A truck's wheels wear the ice down more quickly at high speeds."
+        },
+        {
+          "id": "D",
+          "text": "A fast truck can set off a wave strong enough to break the ice."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The text explains that a moving truck pushes a wave through the water under the ice, that the wave grows with speed, and that a large one can crack the ice near the shore. Choice A is incorrect because this may be true, but the text does not mention stopping. Choice B is incorrect because the text says that the ice can easily bear the weight of a loaded truck. Choice C is incorrect because the text says that the truck presses the ice down slightly and makes a wave, not that its wheels wear the ice away."
+    },
+    {
+      "id": "RW-0747",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Burrowing owls scatter bits of animal dung around the entrances to their underground nests. For years, the usual explanation was that the smell of the dung hid the smell of the eggs from badgers and other hunters. To test this idea, a team of biologists cleared the dung from around some nests and left it in place around others. Hunters raided the two groups of nests at about the same rate. But the owls whose dung had been left in place ate about ten times as many dung beetles as the other owls did.",
+      "prompt": "Based on the text, what did the biologists' test suggest about the dung?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It hides the smell of the eggs from some hunters but not from others."
+        },
+        {
+          "id": "B",
+          "text": "It attracts beetles that keep badgers and other hunters away from the nests."
+        },
+        {
+          "id": "C",
+          "text": "It is most useful to owls that nest in places where beetles are hard to find."
+        },
+        {
+          "id": "D",
+          "text": "It brings food to the owls but does little to protect their eggs."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Nests with and without dung were raided at about the same rate, so the dung did not protect the eggs, but owls with dung ate many more dung beetles. Choice A is incorrect because the text does not compare different kinds of hunters, and it says that the two groups of nests were raided at about the same rate. Choice B is incorrect because hunters raided nests with dung about as often as nests without it. Choice C is incorrect because the text does not compare places with many beetles to places with few."
+    },
+    {
       "id": "RW-0135",
       "section": "rw",
       "domain": "Information and Ideas",
@@ -1712,6 +1862,366 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is the best answer. Achterberg found that many recipes were copied with no sign they were tried and concludes that the books are collections of possibilities, with only the annotated recipes serving as safe evidence of what was cooked. Choice A is incorrect because she says the annotated recipes can still be used as evidence, so she does not reject the books entirely. Choice C is incorrect because her point is that unmarked recipes give no evidence either way; a lack of signs that a recipe was tried doesn't show it was rarely cooked. Choice D is incorrect because \"too sweet\" is a single example of a note, and the text never compares how many sweet and savory recipes were annotated."
+    },
+    {
+      "id": "RW-0731",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Because printed almanacs sold widely among farming households in the 1600s, scholars have often supposed that farmers of the period planned their work by the stars. Historian Tobias Renner has examined the margins of 212 almanacs that once belonged to such households. The pages with tables of the planets are nearly always clean, while the calendar pages are crowded with notes on debts, calves, and days worked by hired hands. Renner grants that a page without marks may have been read and that some farmers surely studied the tables. But he contends that what made an almanac worth buying again each year was less what was printed in it than the dated space that it left blank.",
+      "prompt": "Which choice best states the main idea of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Renner contends that almanacs sold less widely among farming households than scholars have supposed."
+        },
+        {
+          "id": "B",
+          "text": "Renner contends that farming households did not read the tables of the planets in the almanacs that they bought."
+        },
+        {
+          "id": "C",
+          "text": "Renner contends that farming households prized almanacs mainly as places to keep records rather than as guides to the stars."
+        },
+        {
+          "id": "D",
+          "text": "Renner contends that farmers of the 1600s used almanacs to plan the work of their hired hands."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Renner found notes on household business crowded onto the calendar pages, and he contends that people bought almanacs each year less for what was printed in them than for the \"dated space\" in which they could write. Choice A is incorrect because Renner questions why households bought almanacs, not how many of them did. Choice B is incorrect because Renner grants that unmarked pages may have been read and that some farmers surely studied the tables. Choice D is incorrect because the notes record days that hired hands worked, and this is only one of several kinds of notes, not Renner's main point."
+    },
+    {
+      "id": "RW-0732",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "The following text is from a short story. Ines has just taken charge of a small museum.\n\nInes had been told that people came for the meteorite, and for a week she dusted it twice a day. But she noticed that they gave it hardly a glance. They went to the case in the corner, where someone, long ago, had laid out the contents of a farm boy's pockets: a knife, a length of string, a button, a stone with a hole in it. Old men bent over the glass and named the things aloud. On the eighth day, she moved the lamp.",
+      "prompt": "Which choice best states the main idea of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Ines comes to see that a humble display is what truly draws people to the museum."
+        },
+        {
+          "id": "B",
+          "text": "Ines decides that the meteorite should be taken off display because visitors find it dull."
+        },
+        {
+          "id": "C",
+          "text": "Ines is puzzled that visitors can name the objects that a farm boy once carried."
+        },
+        {
+          "id": "D",
+          "text": "Ines grows weary of caring for an object that must be dusted twice a day."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Ines is told that visitors come for the meteorite, but she watches them pass it by for the case of a farm boy's belongings. Moving the lamp on the eighth day shows that she has understood which display matters to them. Choice B is incorrect because Ines moves only a lamp; nothing in the text suggests that she plans to remove the meteorite. Choice C is incorrect because the text gives no sign that she is puzzled, and the visitors' naming of the objects shows only how much they care about them. Choice D is incorrect because the text never says that the dusting tires her; it is mentioned to show how important she first thought the meteorite was."
+    },
+    {
+      "id": "RW-0734",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Translators who write film subtitles are often criticized for leaving things out. They have little choice, since a line that takes three seconds to speak must also be read in three seconds. Linguist Amara Solheim compared the subtitles of thirty films with complete translations and found that most of what had been cut, such as greetings, names, and repeated words, was already clear from the picture. She also found that viewers who read the shortened subtitles remembered the films' plots better than viewers who were given complete ones, many of whom complained that they had hardly had time to look at the actors.",
+      "prompt": "Which choice best states the main idea of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Solheim's research shows that critics are wrong to say that subtitles leave out part of what is spoken."
+        },
+        {
+          "id": "B",
+          "text": "Solheim found that viewers who read complete subtitles paid less attention to the actors than other viewers did."
+        },
+        {
+          "id": "C",
+          "text": "Solheim recommends that subtitles include only words whose meaning is not clear from the picture."
+        },
+        {
+          "id": "D",
+          "text": "Solheim's research suggests that shortening subtitles can help viewers rather than cheat them."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Solheim found that most of what subtitles leave out is clear from the picture and that viewers remembered the plots better with shortened subtitles, so the omissions that critics complain of can work in viewers' favor. Choice A is incorrect because the text agrees that subtitles leave things out; what it questions is whether this is a fault. Choice B is incorrect because this is a detail about one group's complaint, not the main point about the effect of shortening subtitles. Choice C is incorrect because the text reports what is usually cut but says nothing of a rule that Solheim would like translators to follow."
+    },
+    {
+      "id": "RW-0736",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "A glacier does not respond all at once when the climate warms. Its front may hold steady, or even advance, for years while the ice upstream grows thinner, and the larger the glacier, the longer the delay. Glaciologist Maren Oduya therefore objects when visitors to the Tolvar Range take comfort in its largest glacier, whose front has not moved since 1990, though the small glaciers around it have shrunk by half. The front of the great glacier, she says, is still reporting on the climate of an earlier time. To learn how the glacier is faring now, she measures not where it ends but how thick it is.",
+      "prompt": "Based on the text, what does Oduya believe about the front of the largest glacier in the Tolvar Range?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It has held steady since 1990 because the ice upstream has grown thick enough to replace what melts."
+        },
+        {
+          "id": "B",
+          "text": "It has stayed where it is because large glaciers are harmed less by warming than small ones are."
+        },
+        {
+          "id": "C",
+          "text": "It will start to move back only after the small glaciers around it have disappeared."
+        },
+        {
+          "id": "D",
+          "text": "Its position reveals little about how the glacier has been affected by the climate of recent years."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Oduya says that the front \"is still reporting on the climate of an earlier time\" and measures the glacier's thickness instead to learn how it is faring now. Choice A is incorrect because the text says that a front may hold steady while the ice upstream grows thinner, not thicker. Choice B is incorrect because the text says that large glaciers respond later than small ones, not that they are harmed less. Choice C is incorrect because the text does not link the movement of the large glacier's front to the disappearance of the small glaciers."
+    },
+    {
+      "id": "RW-0737",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "The following text is from a poem in which a woman recalls her childhood.\n\nMy father wound the kitchen clock on Sundays,\neight turns, no more, and set it by the train.\nThe train stopped running when I was eleven.\nHe set it, after that, by birds, by rain,\nby when the neighbor's cows came to the gate,\nand we were never, that I know of, late.",
+      "prompt": "Which choice best states the main idea of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The speaker recalls that her father went on keeping good time after he lost what he had set the clock by."
+        },
+        {
+          "id": "B",
+          "text": "The speaker recalls that her family's days grew less orderly once the train had stopped running."
+        },
+        {
+          "id": "C",
+          "text": "The speaker recalls that her father cared more about the kitchen clock than about the loss of the train."
+        },
+        {
+          "id": "D",
+          "text": "The speaker recalls how her father taught her to tell the time by watching animals and the weather."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The father sets the clock by the train until it stops running, then by birds, rain, and cows. The last line, \"we were never, that I know of, late,\" shows that he managed just as well. Choice B is incorrect because the last line says that the family was never late, so their days stayed orderly. Choice C is incorrect because the poem does not say how he felt about losing the train; it tells what he did afterward. Choice D is incorrect because the father sets the clock in this way himself; the poem does not say that he taught the speaker to do so."
+    },
+    {
+      "id": "RW-0738",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Marine biologist Joaquin Adeleke asked three generations of fishers in the village of Punta Serra how many groupers they had caught on a good day in their first years of fishing. The oldest remembered about twenty-five; their children, ten; their grandchildren, three. Each group said that fishing had become somewhat worse since they started. No group, however, described the sea as ruined, though a drop from twenty-five fish to fewer than three would seem to call for the word. Adeleke observes that people judge a loss by the abundance they themselves first knew.",
+      "prompt": "Based on the text, why did no generation of fishers describe the sea as ruined?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each generation was still able to catch as many groupers on a good day as they had when they began."
+        },
+        {
+          "id": "B",
+          "text": "The older fishers had never told the younger ones how many groupers they used to catch."
+        },
+        {
+          "id": "C",
+          "text": "Each generation compared the sea only with what it had been like when they began to fish."
+        },
+        {
+          "id": "D",
+          "text": "The fishers believed that the groupers would return if they were left alone for a time."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Adeleke says that people judge a loss by \"the abundance they themselves first knew.\" Each generation had seen only part of the decline, so to each it seemed modest. Choice A is incorrect because each group said that fishing had become worse since they started. Choice B is incorrect because the text does not say what the generations told one another, and even the oldest fishers did not call the sea ruined. Choice D is incorrect because the text says nothing about what the fishers expected to happen in the future."
+    },
+    {
+      "id": "RW-0739",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "The following text is from a short story. Piet, once a celebrated violinist, is visiting his hometown.\n\nThe hall had been painted. That was the first thing people told him, and Piet agreed that it looked very well. No one asked him to play. On the train he had prepared three ways of declining, the last of them rather graceful, and toward the end of the evening he found himself standing beside the piano, where a person might easily be noticed. \"You must be tired,\" the mayor said kindly, and someone went to fetch his coat.",
+      "prompt": "Which choice best states the main idea of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Piet is tired from his journey and is grateful to be given a reason to leave the hall early."
+        },
+        {
+          "id": "B",
+          "text": "Piet is troubled to find that the hall no longer looks as it did when he performed there."
+        },
+        {
+          "id": "C",
+          "text": "Piet is relieved that no one asks him to perform, since he had made up his mind to refuse."
+        },
+        {
+          "id": "D",
+          "text": "Piet has looked forward to being asked to perform and is let down when no one does so."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Piet has prepared graceful ways of saying no and stands where he \"might easily be noticed,\" which shows that he wants to be asked. Instead, the mayor supposes that he is tired, and he is sent home. Choice A is incorrect because it is the mayor who supposes that Piet is tired, and nothing shows that Piet wants to leave. Choice B is incorrect because Piet agrees that the painted hall looks very well, and nothing more is made of the change. Choice C is incorrect because if he were relieved, he would have no reason to stand beside the piano, \"where a person might easily be noticed.\""
+    },
+    {
+      "id": "RW-0740",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Astronomers can detect a planet when it passes in front of its star and dims the star's light slightly. The method works best for planets that circle very close to their stars, since these pass in front more often and are more likely to be lined up with our view. Astronomer Leila Varga warns that a catalog made in this way therefore shows which planets are easy to find, not which are common. In one catalog, seven of every nine planets orbit closer to their stars than Mercury does to the Sun. After correcting for this bias, Varga estimates that only about one star in ten has such a planet.",
+      "prompt": "Based on the text, what does Varga believe about planets that orbit very close to their stars?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They circle most stars but are seldom lined up with our view."
+        },
+        {
+          "id": "B",
+          "text": "They are the most common kind of planet, since they make up most of the planets in the catalog."
+        },
+        {
+          "id": "C",
+          "text": "They make up a larger share of the planets in the catalog than of the planets that exist."
+        },
+        {
+          "id": "D",
+          "text": "They dim the light of their stars less than planets that orbit farther away do."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Varga says that the method makes close planets easier to find, so they are common in the catalog, and she estimates that few stars actually have one. Choice A is incorrect because the text says that close planets are more likely to be lined up with our view and that only about one star in ten has one. Choice B is incorrect because Varga warns against drawing exactly this conclusion from the catalog. Choice D is incorrect because the text does not compare how much different planets dim their stars; it says that close planets pass in front more often."
+    },
+    {
+      "id": "RW-0741",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "When critics call the late quartets of the composer Livia Sandoz simple, they mean it as a complaint. Her admirers usually answer by pointing to hidden intricacies: a melody that returns backward, a rhythm that slips by one beat every nine measures. Musicologist Hector Amadi, who has studied Sandoz's drafts, does not dispute these discoveries, but he thinks that the admirers give away too much. To defend the quartets in this way is to agree that a quartet must be intricate to be good. In her drafts, he notes, Sandoz crossed out one elaborate passage after another and kept the plain ones.",
+      "prompt": "Which choice best states the main idea of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Amadi believes that Sandoz's admirers have imagined the intricacies that they claim to hear in her late quartets."
+        },
+        {
+          "id": "B",
+          "text": "Amadi believes that the plainness of Sandoz's late quartets is a strength that needs no excuse."
+        },
+        {
+          "id": "C",
+          "text": "Amadi believes that hidden intricacies are what make Sandoz's late quartets better than her critics suppose."
+        },
+        {
+          "id": "D",
+          "text": "Amadi believes that Sandoz made her late quartets plainer in order to answer the complaints of critics."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Amadi objects that admirers who point to hidden intricacies accept the critics' idea that a quartet must be intricate to be good. He notes that Sandoz chose plain passages on purpose, which suggests that he sees the plainness itself as a merit. Choice A is incorrect because the text says that Amadi \"does not dispute these discoveries.\" Choice C is incorrect because this is the argument of the admirers, which Amadi thinks \"give[s] away too much.\" Choice D is incorrect because the critics complain that the quartets are simple, and the text does not say that Sandoz was responding to anyone."
+    },
+    {
+      "id": "RW-0742",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "The following text is from a short story.\n\nMr. Dunmore did not dislike the new tenant upstairs. He told his sister so each Thursday, before he read to her from the list: a chair dragged at eleven, singing on Tuesday, boots. \"You might simply ask her to stop,\" said his sister. Mr. Dunmore looked alarmed. The rooms above him had been empty for two years, and in all that time he had had nothing to read to anyone on Thursdays. \"I shouldn't like to trouble her,\" he said.",
+      "prompt": "Based on the text, why does Mr. Dunmore most likely choose not to speak to the tenant?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The noises give him something to talk about with his sister."
+        },
+        {
+          "id": "B",
+          "text": "He believes that a good neighbor should put up with a little noise."
+        },
+        {
+          "id": "C",
+          "text": "He wants to write down more of the noises before he complains."
+        },
+        {
+          "id": "D",
+          "text": "He thinks that his sister would consider it unkind of him."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The thought of the noises' stopping alarms Mr. Dunmore, and the text explains why: while the rooms were empty, \"he had had nothing to read to anyone on Thursdays.\" The list has become a welcome part of his visits with his sister. Choice B is incorrect because he does say that he would not like to trouble her, but he complains of the noises every week, and what alarms him is the thought that they might stop. Choice C is incorrect because he looks alarmed at the idea of asking her to stop, which suggests that he does not intend to complain at all. Choice D is incorrect because it is his sister who suggests that he ask the tenant to stop."
+    },
+    {
+      "id": "RW-0743",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "When lace-making machines came to the town of Dreve in the 1830s, the price of lace fell by two-thirds, and most of the town's lace makers gave up the trade. Those who remained, historian Odile Renaud notes, were not the ones who worked most cheaply. They were the ones whose patterns had small irregularities that no machine of the time could imitate, and they sold their work to buyers who wanted proof that it had been made by hand. Renaud argues that the machines did not simply destroy the craft; they changed what people prized in it.",
+      "prompt": "Which choice best states the main idea of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Renaud argues that lace-making machines had little effect on how many people made lace by hand."
+        },
+        {
+          "id": "B",
+          "text": "Renaud argues that buyers learned to overlook the irregularities in lace that was made by hand."
+        },
+        {
+          "id": "C",
+          "text": "Renaud argues that machines led buyers to value qualities that only handmade lace had at the time."
+        },
+        {
+          "id": "D",
+          "text": "Renaud argues that the lace makers of Dreve survived by selling their work for less than machine-made lace."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Renaud points out that the lace makers who stayed in business sold patterns with irregularities that machines could not imitate, to buyers who wanted proof of handwork. In her view, the machines \"changed what people prized\" in lace. Choice A is incorrect because the text says that most of the town's lace makers gave up the trade. Choice B is incorrect because the buyers did not overlook the irregularities; they wanted them as proof that the lace was handmade. Choice D is incorrect because the text says that the lace makers who remained \"were not the ones who worked most cheaply.\""
+    },
+    {
+      "id": "RW-0746",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Officials in the coastal town of Ruan had twice ordered residents to leave because of storms that never arrived, and they feared that few people would obey a third order. In fact, more people left the third time than the first. Sociologist Saskia Obuya interviewed residents to learn why. Many said that the earlier trips had shown them which road to take, where to stay, and what to pack. Those who had stayed home all three times seldom mentioned the false alarms; most said that they did not know where they would go. Officials who hold back a warning for fear of being wrong, Obuya suggests, may be worrying about the wrong thing.",
+      "prompt": "Which choice best states the main idea of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Obuya's interviews suggest that officials should order residents to leave now and then for practice, even when no storm is expected."
+        },
+        {
+          "id": "B",
+          "text": "Obuya's interviews suggest that false alarms may do less to discourage people from leaving than officials fear."
+        },
+        {
+          "id": "C",
+          "text": "Obuya's interviews suggest that most residents of Ruan did not know where to go when they were ordered to leave."
+        },
+        {
+          "id": "D",
+          "text": "Obuya's interviews suggest that people who left for the earlier storms were better able to judge the danger of the third."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. More people left for the third storm than for the first, and those who stayed home seldom gave the false alarms as a reason. This supports Obuya's view that officials worry too much about being wrong. Choice A is incorrect because Obuya's point is that officials should not hold back real warnings for fear of being wrong; she does not propose practice orders. Choice C is incorrect because this was true of those who had stayed home all three times, not of most residents. Choice D is incorrect because the earlier trips taught residents how to leave, not how to judge which storms were dangerous."
     }
   ]
 }

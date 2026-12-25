@@ -64,7 +64,7 @@ function levelQuestions(section: SectionType, level: DifficultyLevel): QuestionI
   return Array.from({ length: rounds }, (_, i) => perTopic.map((qs) => qs[i])).flat();
 }
 
-/** How many tests of this length one difficulty can fill (the levels are the same size) */
+/** How many tests of this length one difficulty can fill */
 export function buildTestCount(section: SectionType, length: TestLength, level: DifficultyLevel = "easy"): number {
   return Math.floor(levelQuestions(section, level).length / TEST_SIZES[section][length].questions);
 }

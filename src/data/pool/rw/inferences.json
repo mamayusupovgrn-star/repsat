@@ -1144,6 +1144,96 @@
       "explanation": "Choice D is the best answer. The boulders match granite 200 kilometers to the north, and Whitehorse ruled out rivers, wind, and people as ways they could have arrived. The remaining explanation in the text is the ice sheets, which moved south across the region, picked up rock, and dropped it when they melted. Choice A is incorrect because the boulders are granite that matches outcrops to the north, not the limestone beneath the fields. Choice B is incorrect because Whitehorse found no trace of any river, past or present, running from the outcrops to the fields. Choice C is incorrect because the text says the boulders are far too large to have been moved by people."
     },
     {
+      "id": "RW-0750",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "At a wind farm on the Dessen coast, the turbines along the western edge need repairs about twice as often as the others. The wind there usually blows from the west, so engineers assumed that the western turbines were being worn out by stronger gusts. Then engineer Ravindra Castellanos looked at the records. The western turbines had been put up five years before the rest, and when he compared turbines of the same age, he found that those in the west had been repaired no more often than the others. His comparison suggests that the western turbines need more repairs mainly because ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "they were repaired poorly in their first five years."
+        },
+        {
+          "id": "B",
+          "text": "they are older than the other turbines."
+        },
+        {
+          "id": "C",
+          "text": "they turn faster than the other turbines do."
+        },
+        {
+          "id": "D",
+          "text": "they are the first to be struck by the wind from the sea."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. When Castellanos compared turbines of the same age, the difference in repairs disappeared. So the difference in age, not the position of the turbines, explains why the western ones need more repairs. Choice A is incorrect because the text says nothing about the quality of the repairs. Choice C is incorrect because the text does not compare how fast the turbines turn. Choice D is incorrect because turbines of the same age needed repairs equally often wherever they stood, so position does not explain the difference."
+    },
+    {
+      "id": "RW-0757",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Psychologist Greta Ilunga asked volunteers to rate how well they understood the way a zipper works. Most gave themselves high marks. She then asked them to write out, step by step, what happens when a zipper closes, and to rate their understanding again. This time, the marks were much lower. When other volunteers rated how well they knew the plot of a favorite film and then wrote it out, their marks hardly changed. Ilunga concludes that people often take their familiarity with an everyday object for an understanding of it, a mistake that they discover only when they ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "compare the object with one that they know less well."
+        },
+        {
+          "id": "B",
+          "text": "use the object more often than they normally would."
+        },
+        {
+          "id": "C",
+          "text": "try to explain how the object works."
+        },
+        {
+          "id": "D",
+          "text": "see how others have rated their own understanding."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The volunteers' ratings fell after they tried to write out how a zipper works. The attempt to explain showed them that they understood less than they had thought. Choice A is incorrect because the volunteers did not compare the zipper with another object. Choice B is incorrect because the text does not describe the volunteers using zippers; what changed their ratings was writing an explanation. Choice D is incorrect because nothing in the text says that the volunteers saw one another's ratings."
+    },
+    {
+      "id": "RW-0762",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Wood burns, yet a thick wooden beam can hold up a roof in a fire longer than many people expect. As its surface burns, it turns to charcoal, which keeps heat from reaching the wood inside. The charcoal deepens slowly, at a rate that engineers can predict, and the wood beneath it stays nearly as strong as before. A thin board has no such protection, since the fire soon reaches its center. Therefore, engineers who want a wooden beam to hold its load through an hour of fire may ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "scrape the charcoal from the beam as soon as it forms."
+        },
+        {
+          "id": "B",
+          "text": "build the beam from several thin boards placed some distance apart."
+        },
+        {
+          "id": "C",
+          "text": "make the beam thicker than its load alone would require."
+        },
+        {
+          "id": "D",
+          "text": "choose a kind of wood that does not turn to charcoal when it burns."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The outer part of a beam turns to charcoal at a predictable rate while the inside stays strong. Extra thickness allows for the wood that would be lost in an hour and leaves enough to hold the load. Choice A is incorrect because the charcoal protects the wood inside, so removing it would do harm. Choice B is incorrect because the text says that fire soon reaches the center of a thin board. Choice D is incorrect because the charcoal is what protects the beam, so engineers would not want to avoid it."
+    },
+    {
       "id": "RW-0195",
       "section": "rw",
       "domain": "Information and Ideas",
@@ -1789,6 +1879,426 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is the best answer. Ndlovu's findings separate the boat from the singer's age and from the song's age. Elders in fiberglass boats sing old songs fast, and young paddlers in wooden canoes sing new songs slowly. In each case, the tempo matches the boat's stroke rate, quick for fiberglass and slow for wooden canoes, regardless of who is singing or when the song was written. Choice A is incorrect because elders and young people sing at the same fast tempo in fiberglass boats, and young people sing slowly in wooden canoes, so age is not the deciding factor. Choice C is incorrect because it reverses the text: songs composed after the switch are faster. Choice D is incorrect because the text never mentions recordings as a way of learning songs, and it describes tempos speeding up, not slowing down."
+    },
+    {
+      "id": "RW-0748",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Between 600 and 800, cooking pots made at the settlement of Lusk Point became steadily thinner. One explanation is that the potters were running short of clay. Another is that they were trying to save firewood, since food heats faster in a thin pot than in a thick one. Archaeologist Irena Fofana found that the settlement's storage jars, which were made by the same potters from the same clay, stayed as thick as ever. She also found that in layers from this period, the remains of slow-growing trees gradually give way to those of brush. Fofana's findings suggest that ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "the potters made their cooking pots thinner in order to save fuel."
+        },
+        {
+          "id": "B",
+          "text": "thin cooking pots cracked over the fire more often than thick ones did."
+        },
+        {
+          "id": "C",
+          "text": "clay and firewood both became scarce at the settlement after 600."
+        },
+        {
+          "id": "D",
+          "text": "the potters stopped making storage jars once brush had replaced the trees."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. If clay had been scarce, the storage jars would probably have become thinner too, but they did not. The shift from trees to brush suggests that good firewood was getting harder to find, so saving fuel is the better explanation. Choice B is incorrect because nothing in the text concerns how often the pots cracked. Choice C is incorrect because the storage jars stayed thick, which would be surprising if clay had been scarce. Choice D is incorrect because the storage jars are said to have stayed thick during this period, not to have disappeared."
+    },
+    {
+      "id": "RW-0749",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "In 1848, about 600 people in the town of Wexcombe signed a petition. Half of the signers made only a cross, and a clerk who knew them filled in their names later that day. Because a cross was the usual mark of someone who could not write, scholars have concluded that half of the signers could not write their names. Historian Callum Roth looked up some of these people in the town's marriage records and found that many had signed their full names there. He also learned that the petition was signed on a single afternoon, by people standing in long lines to use one pen. Roth's research suggests that ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "more than half of the people of Wexcombe were unable to write their names."
+        },
+        {
+          "id": "B",
+          "text": "marriage records are a poor guide to whether people in the past could write."
+        },
+        {
+          "id": "C",
+          "text": "some people who could write made a cross on the petition to save time."
+        },
+        {
+          "id": "D",
+          "text": "the clerk added to the petition the names of people who had not come to sign it."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Many of the people who made a cross had signed their full names in the marriage records, so they could write. The long lines and the single pen suggest why they made a cross instead: it was quicker. Choice A is incorrect because Roth's findings point the other way: some people who made a cross could write. Choice B is incorrect because Roth uses the marriage records as evidence that people could write, and nothing in the text casts doubt on them. Choice D is incorrect because nothing suggests that any signer was absent; the clerk only filled in the names of people who had made a cross."
+    },
+    {
+      "id": "RW-0751",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "On islands without rats, the Sella lizard is seen on the ground as often as in the bushes. On islands that rats have reached, it is seen only in the bushes, and biologists long supposed that the rats had simply eaten the lizards that lived on the ground. On one island with rats, biologist Noor Halvorsen built fences that neither rats nor lizards could cross around several patches of bushes and removed the rats inside. The number of lizards in the patches stayed the same, but within weeks they were on the ground as often as lizards on islands without rats. Halvorsen's results suggest that on islands with rats, ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "lizards become more numerous after they give up living on the ground."
+        },
+        {
+          "id": "B",
+          "text": "lizards that live in the bushes are eaten as often as lizards that live on the ground."
+        },
+        {
+          "id": "C",
+          "text": "the only lizards left are of a kind that never comes down to the ground."
+        },
+        {
+          "id": "D",
+          "text": "lizards that would otherwise use the ground stay in the bushes to avoid the rats."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. No new lizards could enter the patches, so the lizards seen on the ground were ones that had been living in the bushes. They came down once the rats were gone, which suggests that they had been avoiding the rats. Choice A is incorrect because the text says that the number of lizards in the patches stayed the same. Choice B is incorrect because the experiment did not measure how often lizards were eaten in either place. Choice C is incorrect because the lizards in the patches did come down to the ground once the rats had been removed."
+    },
+    {
+      "id": "RW-0752",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "In 2015, the town of Harrow Mills offered its residents a free device that shows how much electricity a home is using. In the following year, the households that had asked for one cut their use of electricity by 11 percent, and officials made plans to put a device in every home, expecting a similar drop across the town. But economist Thandeka Weir found that these same households had also cut their use by 10 or 11 percent in each of the three years before they received the device. Weir's finding suggests that ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "the officials' plan may save far less electricity than they expect."
+        },
+        {
+          "id": "B",
+          "text": "the households would have used more electricity if they had not been given the device."
+        },
+        {
+          "id": "C",
+          "text": "the device gave wrong readings in the first year that it was used."
+        },
+        {
+          "id": "D",
+          "text": "the officials should offer the device only to homes that use the most electricity."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The households that asked for a device were already cutting their use by about the same amount each year without it. So the device may have had little effect, and giving one to every home may not bring the drop that officials expect. Choice B is incorrect because the households were already cutting their use by about the same amount, so they would probably have used about as much without it. Choice C is incorrect because Weir's finding concerns the years before the device and gives no reason to doubt its readings. Choice D is incorrect because nothing in the text compares homes that use a great deal of electricity with homes that use little."
+    },
+    {
+      "id": "RW-0753",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "A printer in the city of Lisle decorated his books with a carved wooden fish. In the books that he dated between 1611 and 1616, the fish is whole and unmarked. In those dated 1621 and after, its tail is missing. No dated book of his from the years between survives. In an almanac that he printed without a date, the fish still has its tail, but a thin line runs across it at exactly the point where the tail would later be lost. Historian Agnes Tolliver has therefore concluded that the almanac was most likely printed ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "before 1611, when the carving had not yet been used in a dated book."
+        },
+        {
+          "id": "B",
+          "text": "between 1616 and 1621, after the carving had cracked but before it broke."
+        },
+        {
+          "id": "C",
+          "text": "after 1621, when the printer had mended the tail of the carving."
+        },
+        {
+          "id": "D",
+          "text": "between 1611 and 1616, when the fish in the printer's books still had its tail."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The fish in the almanac is cracked, unlike the unmarked fish of 1611 to 1616, but it still has the tail that is missing from 1621 on. The almanac must fall between the two. Choice A is incorrect because a carving that was already cracked before 1611 would not appear unmarked in the books of 1611 to 1616. Choice C is incorrect because the tail is missing from the books dated 1621 and after, and nothing suggests that it was ever mended. Choice D is incorrect because the fish in the books of these years is unmarked, while the one in the almanac has a line across its tail."
+    },
+    {
+      "id": "RW-0754",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Last year, the ferry that serves Port Elgin raised its fare by 20 percent. Every passenger pays the same fare for every trip. At the end of the year, the ferry's manager announced that the money collected from fares had grown by 3 percent and said that this proved that the higher fare had not driven passengers away. The manager's reasoning is mistaken, because ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "the money from fares may have grown by more than 3 percent in the years before the fare was raised."
+        },
+        {
+          "id": "B",
+          "text": "some passengers may take the ferry every day, while others take it only once or twice a year."
+        },
+        {
+          "id": "C",
+          "text": "the money from fares would have grown by much more if as many trips had been taken as before."
+        },
+        {
+          "id": "D",
+          "text": "the cost of running the ferry may have grown by more than 3 percent in the same year."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. With a single fare that rose by 20 percent, the same number of trips would have brought in 20 percent more money. An increase of only 3 percent means that fewer trips were taken. Choice A is incorrect because growth in earlier years does not show what the figures for last year mean about the number of passengers. Choice B is incorrect because how often particular passengers travel does not show whether the total number of trips fell. Choice D is incorrect because the ferry's costs have nothing to do with how many passengers it carried."
+    },
+    {
+      "id": "RW-0755",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Some orchids have no nectar. Bees visit them anyway, apparently mistaking them for flowers that do, but a bee that finds a flower empty soon learns to pass by others that look like it. In most plants that offer nectar, all the flowers of a species in a given meadow are the same color. In one species of orchid without nectar, however, purple and yellow flowers grow side by side. Botanist Elif Strand observed that a bee that had just left an empty purple orchid usually went next to a yellow one, and the reverse. Strand's observation suggests that having two colors helps these orchids by ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "making them look like other orchids that grow in the same meadow."
+        },
+        {
+          "id": "B",
+          "text": "drawing bees away from flowers that offer nectar."
+        },
+        {
+          "id": "C",
+          "text": "showing bees which of the flowers have nectar."
+        },
+        {
+          "id": "D",
+          "text": "making it harder for bees to learn to avoid them."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. A bee that has been disappointed by one color still tries the other. If all the orchids were one color, a bee would learn to pass by them all, so having two colors brings the orchids more visits. Choice A is incorrect because the text does not mention other orchids in the meadow, and the bees are said to mistake these orchids for flowers with nectar. Choice B is incorrect because the text describes bees moving from one color of orchid to the other, not leaving flowers that have nectar. Choice C is incorrect because none of these orchids has nectar, whatever its color."
+    },
+    {
+      "id": "RW-0756",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Merchants in the ancient port of Qaresh weighed goods against stones that were supposed to match a standard kept at the city gate. Archaeologist Samir Okello has weighed the stones found in forty shops. In most shops, they are close to the standard. In eleven shops, however, he found two full sets, both worn from daily use: one in which every stone is slightly heavier than the standard and one in which every stone is slightly lighter, always by the same proportion. Such regularity rules out careless carving. Okello suspects that the merchants in these eleven shops ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "used the heavier stones when buying goods and the lighter ones when selling them."
+        },
+        {
+          "id": "B",
+          "text": "opened their shops before the city had set its standard for weights."
+        },
+        {
+          "id": "C",
+          "text": "made stones for the other merchants of the city to use."
+        },
+        {
+          "id": "D",
+          "text": "sold goods that were too light or too heavy to weigh against ordinary stones."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The two sets are too regular to be accidents, and both were in daily use. A merchant who bought with heavy stones and sold with light ones would have received more than was paid for and handed over less, which explains why one shop would need both sets. Choice B is incorrect because stones that differ from the standard by the same proportion every time seem to have been made with the standard in mind. Choice C is incorrect because the stones in most of the other shops match the standard, unlike either of these two sets. Choice D is incorrect because the stones differ only slightly from the standard, so they would not have helped in weighing unusually light or heavy goods."
+    },
+    {
+      "id": "RW-0758",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "In the cliffs at Cape Orne, a band of seashells about 6,000 years old lies 12 meters above the present shore. Either the sea once stood 12 meters higher than it does now, or the land has been lifted. If the sea had been higher, shells of the same age should lie at about the same height all along the coast. Geologist Mattias Oyelowo has traced the band southward and dated it at several points. The shells are the same age everywhere, but twenty kilometers south of the cape they lie at 7 meters, and at fifty kilometers, at only 1 meter. Oyelowo's measurements suggest that ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "the sea stood 12 meters higher when the shells were formed than it does now."
+        },
+        {
+          "id": "B",
+          "text": "the land has been lifted, and by more at the cape than farther south."
+        },
+        {
+          "id": "C",
+          "text": "the shells to the south were formed later than those at the cape were."
+        },
+        {
+          "id": "D",
+          "text": "the sea has fallen by a different amount at each point along the coast."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The shells are not at the same height along the coast, so a higher sea can't explain them. The land must have risen, and since the band is highest at the cape and gets lower to the south, it rose most at the cape. Choice A is incorrect because the text says that in this case the shells would lie at about the same height all along the coast, and they do not. Choice C is incorrect because the text says that the shells are the same age everywhere. Choice D is incorrect because the text explains that a change in the level of the sea would leave shells at about the same height everywhere."
+    },
+    {
+      "id": "RW-0759",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "A male Arden warbler attacks a stranger that sings in his territory but ignores the songs of the males whose territories border his. Biologist Celeste Moriarty played recordings to males that each had one neighbor to the east and another to the west. When she played the eastern neighbor's song at the eastern border, a male ignored it. When she played the same song at the western border, he flew at the loudspeaker. The western neighbor's song, played at the western border, brought no response. These results suggest that a male warbler ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "remembers where each neighbor belongs as well as how he sounds."
+        },
+        {
+          "id": "B",
+          "text": "guards the western side of his territory more closely than the eastern side."
+        },
+        {
+          "id": "C",
+          "text": "cannot tell the song of one neighbor from the song of another."
+        },
+        {
+          "id": "D",
+          "text": "treats any song that comes from a loudspeaker as the song of a stranger."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The same song was ignored on one side and attacked on the other, so the male was not reacting to the song alone. He seems to know that this neighbor belongs in the east and that his song in the west is out of place. Choice B is incorrect because he ignored the western neighbor's song at the western border, so he does not attack every song that he hears there. Choice C is incorrect because at the western border, he attacked one neighbor's song and ignored the other's, so he can tell them apart. Choice D is incorrect because he ignored recordings of each neighbor when they were played at that neighbor's border."
+    },
+    {
+      "id": "RW-0760",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "The painter Anselm Roux died in 1889. X-rays of his best-known work, The Ferry, show a child standing in the boat where a viewer now sees only gray water. A letter from the first owner complains that the child spoils the picture, and scholars have assumed that Roux painted over the figure to please him. But the gray paint that covers the child, unlike the paint in the rest of the picture, contains titanium white, a pigment that was not sold to artists until around 1920. It follows that ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Roux added the child to the picture at the first owner's request."
+        },
+        {
+          "id": "B",
+          "text": "someone other than Roux covered the figure of the child."
+        },
+        {
+          "id": "C",
+          "text": "the first owner never told Roux what he disliked about the picture."
+        },
+        {
+          "id": "D",
+          "text": "The Ferry was painted by another artist after Roux's death."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The paint over the child contains a pigment that did not exist for artists until about three decades after Roux's death, so he can't have been the one who applied it. Choice A is incorrect because the first owner complained about the child, so it is unlikely that he had asked for it. Choice C is incorrect because the date of the gray paint does not show whether Roux knew of the owner's complaint. Choice D is incorrect because only the gray paint over the child contains the later pigment; the rest of the picture does not."
+    },
+    {
+      "id": "RW-0761",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "No flint occurs naturally on the island of Vell, yet flint tools about 5,000 years old have been found all over it. The nearest source is on the mainland, a short sail from the island's eastern shore. Archaeologist Runa Achebe found that tools from sites near this shore are large and show little wear. The farther west a site is, the smaller its tools are and the more often they have been resharpened. Had each community sailed to the mainland for its own flint, she reasons, tools from the various sites would be in much the same condition. Achebe's findings suggest that flint ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "was brought from the mainland by people from the western sites."
+        },
+        {
+          "id": "B",
+          "text": "was once found on the island itself, near its eastern shore."
+        },
+        {
+          "id": "C",
+          "text": "was used in the west for work that called for small, sharp tools."
+        },
+        {
+          "id": "D",
+          "text": "reached the western sites after passing through the hands of people farther east."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Tools were large and fresh in the east and got smaller and more worn toward the west. That is what one would expect if flint arrived in the east and was used and resharpened as it was traded westward. Choice A is incorrect because Achebe reasons that if communities had fetched their own flint, their tools would be in much the same condition as those in the east. Choice B is incorrect because the text says that no flint occurs naturally on the island. Choice C is incorrect because this does not explain why the tools become smaller and more worn little by little from east to west, and nothing in the text concerns what the tools were used for."
+    },
+    {
+      "id": "RW-0763",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Visitors to the town of Marchwell often admire its seventeenth-century houses, with their thick stone walls and oak beams, and conclude that builders of that time did better work than builders do now. Historian Bettina Aroha urges caution. The town's tax records for 1680 list about 1,900 houses. Only sixty of them are still standing. The records describe most of the others as small dwellings of thin timber and clay. The visitors' conclusion is therefore open to doubt, because ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "the houses that they admire were not listed in the town's tax records."
+        },
+        {
+          "id": "B",
+          "text": "the houses that they admire are not typical of those built at the time."
+        },
+        {
+          "id": "C",
+          "text": "the builders of the time used stone and oak only when timber and clay were scarce."
+        },
+        {
+          "id": "D",
+          "text": "the tax records do not say who built each of the houses."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Only sixty of about 1,900 houses survive, and most of the others were lightly built. The visitors are judging all the builders of the time by the few houses that were strong enough to last. Choice A is incorrect because the text says that sixty of the houses on the list are still standing, so the surviving houses were listed. Choice C is incorrect because the text does not say why builders chose one material over another. Choice D is incorrect because knowing the names of the builders would not affect whether the surviving houses are a fair sample."
+    },
+    {
+      "id": "RW-0764",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Between 1840 and 1870, watchmakers in the valley of Aubrun applied for almost no patents, and historians long took this as a sign that they invented little. Economist Felicia Dube disagrees. Watches from Aubrun became more accurate in every decade of the period, she notes, and rivals who took them apart could not work out how they had been adjusted. She adds that a patent protects an invention only in return for a published description of it, which anyone may read and which anyone may use once the patent runs out. Dube's argument implies that the watchmakers of Aubrun ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "stopped improving their watches once rivals had begun to take them apart."
+        },
+        {
+          "id": "B",
+          "text": "were unaware that the methods they had invented could be patented."
+        },
+        {
+          "id": "C",
+          "text": "made use of methods that rivals had already described in patents."
+        },
+        {
+          "id": "D",
+          "text": "saw more advantage in keeping their methods secret than in patenting them."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The watches kept improving, so the watchmakers were inventing. Rivals could not discover their methods by taking the watches apart, while a patent would have required publishing them, so secrecy offered better protection. Choice A is incorrect because the watches became more accurate in every decade of the period. Choice B is incorrect because Dube explains why a patent might not have been worth having, not that the watchmakers had never heard of patents. Choice C is incorrect because the text says that rivals could not work out how the watches had been adjusted, which suggests that the methods were not the rivals' own."
     }
   ]
 }

@@ -2138,6 +2138,66 @@
       "explanation": "Choice C is the best answer. Dvorak's conclusion has two parts: little difference at first and a large one later. The graph shows both groups at about 35 words after one day, but about 25 and 10 words after four weeks. Choice A is incorrect because it misreads the graph: after one day, both groups remembered about 35 words. Choice B is incorrect because it is true of both groups and doesn't show a difference between them. Choice D is incorrect because it follows only one group, so it doesn't show what difference spreading out the study time made."
     },
     {
+      "id": "RW-0767",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "\"The Orchard in January\" is a poem by Wren Castellane. In the poem, the speaker walks through a fruit orchard in the coldest part of the year and insists that the bare orchard is not dead but is preparing for spring: ______",
+      "prompt": "Which quotation from \"The Orchard in January\" most effectively illustrates the claim?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "\"Don't call it empty: every knuckled branch / is only holding shut a thousand doors.\""
+        },
+        {
+          "id": "B",
+          "text": "\"The snow has bent the youngest to the ground / and split the oldest down its hollow heart.\""
+        },
+        {
+          "id": "C",
+          "text": "\"The ladder leans on nothing. Leaf and fruit / have gone wherever last year's bees have gone.\""
+        },
+        {
+          "id": "D",
+          "text": "\"When April comes, I'll walk these rows again / and shake white petals from my father's coat.\""
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The speaker rejects the word \"empty\" and pictures the branches as holding closed doors, an image of buds that will open in spring. Choice B is incorrect because these lines describe damage to the trees, not preparation for spring. Choice C is incorrect because these lines present the orchard as having lost everything and give no hint of spring. Choice D is incorrect because these lines look forward to what the speaker will do in spring but do not say anything about the state of the bare trees."
+    },
+    {
+      "id": "RW-0768",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "\"On Getting Lost\" is an essay by Adaeze Holt, who has spent much of her life traveling. In the essay, Holt contrasts what she once believed about maps with what she believes now: ______",
+      "prompt": "Which quotation from \"On Getting Lost\" most effectively illustrates the claim?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "\"My father taught me to read a map before I could read a book, and I have never since left home without one in my pocket.\""
+        },
+        {
+          "id": "B",
+          "text": "\"A map is a kind of story, and like any story it is told by someone who would rather we looked here than there.\""
+        },
+        {
+          "id": "C",
+          "text": "\"I have been lost in eleven cities, and I would not trade one of those afternoons for the best map ever drawn.\""
+        },
+        {
+          "id": "D",
+          "text": "\"I was raised to think of a map as a promise; these days, I take it for a rumor, worth hearing but not worth trusting.\""
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Holt sets her earlier view of a map, \"a promise,\" beside her present one, \"a rumor,\" so the quotation shows how her belief has changed. Choice A is incorrect because this describes a habit that has stayed the same, not a change in what Holt believes. Choice B is incorrect because this gives Holt's present view of maps but does not say what she once believed. Choice C is incorrect because this shows that Holt enjoys being lost but does not contrast an earlier belief with a later one."
+    },
+    {
       "id": "RW-0165",
       "section": "rw",
       "domain": "Information and Ideas",
@@ -3279,6 +3339,626 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is the best answer. If the new method had caused the increase, the yield should have grown faster after 2012 than before. The graph shows the same steady rise before and after the change, which suggests that something else was behind it. Choice A is incorrect because it misreads the graph, which shows the yield rising from about 20 to about 35 tons per hectare between 2006 and 2012. Choice C is incorrect because a low yield before the change doesn't conflict with the claim that the new method raised yields after 2012. Choice D is incorrect because it shows the increase that Castellan describes, which fits his claim rather than weakening it."
+    },
+    {
+      "id": "RW-0765",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "The Salt Road is a novel by Teodora Vance. In one chapter, a letter brings news that ends the hopes of the main character, Orsola. Vance shows that Orsola tries to hide her disappointment from her family but that what she does gives her away: ______",
+      "prompt": "Which quotation from The Salt Road most effectively illustrates the claim?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "\"Orsola was the first to laugh when the letter had been read, and she went on cutting the bread, long after there was more of it on the table than the family could eat in a week.\""
+        },
+        {
+          "id": "B",
+          "text": "\"Orsola wept as the letter was read, and her brothers, who had never seen her cry, stood about not knowing where to put their hands.\""
+        },
+        {
+          "id": "C",
+          "text": "\"Orsola folded the letter in four and put it behind the clock, where it stayed, and it was spring before she thought of it again.\""
+        },
+        {
+          "id": "D",
+          "text": "\"Orsola waited for someone to ask what was in the letter, but the talk had turned to the price of salt, and nobody looked her way.\""
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Orsola laughs first in order to seem cheerful, but she goes on cutting bread that no one needs, which shows that her mind is on the letter. Choice B is incorrect because Orsola weeps openly here, so she is not trying to hide her disappointment. Choice C is incorrect because this suggests that the letter hardly troubled her, not that she was hiding disappointment. Choice D is incorrect because this shows that her family is not paying attention to her, not that she is trying to hide her feelings."
+    },
+    {
+      "id": "RW-0766",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "\"Night Ferry\" is a poem by Lucan Adair in which the speaker returns by sea to the town where he was born. In the poem, the speaker suggests that reaching home means giving up a freedom that he has enjoyed on the voyage: ______",
+      "prompt": "Which quotation from \"Night Ferry\" most effectively illustrates the claim?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "\"My mother's lamp is burning on the quay. / I knew it would be. I would know it blind.\""
+        },
+        {
+          "id": "B",
+          "text": "\"I slept on deck. The stars were thick as salt, / and no one came to ask me who I was.\""
+        },
+        {
+          "id": "C",
+          "text": "\"The harbor lights grow large, and every one / knows who I am. Out there, I had no name.\""
+        },
+        {
+          "id": "D",
+          "text": "\"By dawn the sea had taken back its sound / and all the things I'd meant to say of it.\""
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The lights of home \"know\" the speaker, while at sea he \"had no name.\" The contrast suggests that he was free of others' expectations on the voyage and that this freedom ends as he arrives. Choice A is incorrect because these lines describe his arrival but do not suggest that he is giving anything up. Choice B is incorrect because these lines describe a freedom that the speaker has on the voyage but not the loss of it as he reaches home. Choice D is incorrect because these lines tell of something lost, but it is the speaker's words about the sea, not a freedom, and home is not mentioned."
+    },
+    {
+      "id": "RW-0769",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "At dusk, young fish called grunts leave the coral reef where they rest and swim to beds of seagrass to feed. The grunts of a given reef take the same path every evening, year after year, even though no single fish lives there for long. Biologist Oona Salcedo hypothesizes that each new fish learns the path by following the fish that already use it, rather than by finding for itself the route that best suits the reef's surroundings.",
+      "prompt": "Which finding, if true, would most directly support Salcedo's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Grunts moved to a new reef left it at dusk, just as they had on their old one, and returned to it shortly before sunrise."
+        },
+        {
+          "id": "B",
+          "text": "Grunts that left the reef in large groups were caught by larger fish less often than grunts that left the reef in small groups."
+        },
+        {
+          "id": "C",
+          "text": "Grunts moved to a new reef took the path of the fish that lived there, but when those fish had been removed beforehand, the newcomers took other paths."
+        },
+        {
+          "id": "D",
+          "text": "Grunts living on neighboring reefs took different paths, but each of the paths led to a bed of seagrass that was only a short distance away."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. In both cases the reef and its surroundings were the same. The newcomers used the usual path only when there were fish to follow, which suggests that they learn it from others. Choice A is incorrect because this concerns the time at which the fish travel, not how they learn the path. Choice B is incorrect because this shows an advantage of swimming in a group but not how the fish come to know the path. Choice D is incorrect because this could be true whether fish follow one another or find a suitable route for themselves."
+    },
+    {
+      "id": "RW-0770",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "For centuries, the town of Stell was the busiest port on the Orr River. By 1880, few boats stopped there. A railway that ran along the opposite bank had opened in 1862, and historian Lorcan Devaraj hypothesizes that the railway caused the port's decline by drawing away its trade.",
+      "prompt": "Which finding, if true, would most directly weaken Devaraj's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Several of the merchants who used the port at Stell had put money into the railway company."
+        },
+        {
+          "id": "B",
+          "text": "The amount of cargo handled at Stell fell by the same amount each year from 1850 to 1880."
+        },
+        {
+          "id": "C",
+          "text": "Other ports on the Orr River also lost much of their trade in the twenty years after 1862."
+        },
+        {
+          "id": "D",
+          "text": "The railway charged merchants less to carry a ton of cargo than the owners of riverboats did."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. If the railway had caused the decline, the port's trade should have fallen faster after 1862. A steady fall that began twelve years earlier suggests that something else was responsible. Choice A is incorrect because this does not conflict with the idea that the railway drew trade away from the port. Choice C is incorrect because this fits the idea that the railway drew trade away from the river. Choice D is incorrect because this explains why merchants would have moved their trade to the railway, so it supports the hypothesis."
+    },
+    {
+      "id": "RW-0771",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Biologist Tomasz Ferrante caught spindle moths in several cities and in the countryside and released them, one at a time, in a dark hall with a lamp at one end. A far smaller share of the city moths flew to the lamp. Because moths that circle lamps often die before they can lay eggs, Ferrante hypothesizes that over many generations, city moths have evolved to be less drawn to light.",
+      "prompt": "Which finding, if true, would most directly weaken Ferrante's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When eggs from city moths were raised in the countryside, the adults flew to the lamp less often than moths native to the countryside did."
+        },
+        {
+          "id": "B",
+          "text": "When city moths and country moths were released in a hall with a very bright lamp, more moths from both groups flew to it than had flown to the first lamp."
+        },
+        {
+          "id": "C",
+          "text": "When country moths were kept in a city for several nights before the test, they flew to the lamp about as often as other country moths did."
+        },
+        {
+          "id": "D",
+          "text": "When eggs from city moths and from country moths were raised together in the dark, the adults from both groups flew to the lamp equally often."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. If city moths had evolved to be less drawn to light, they would pass this trait on to their young wherever they were raised. The finding suggests that the difference comes from living among lamps, not from evolution. Choice A is incorrect because this suggests that the trait is passed on to the young, so it supports the hypothesis. Choice B is incorrect because this shows that brightness matters to both groups, not that the difference between them has some other cause. Choice C is incorrect because this shows that a short stay among city lamps does not cause the difference, which if anything favors the hypothesis."
+    },
+    {
+      "id": "RW-0772",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Harbor gulls break open mussels by dropping them onto rocks. The gulls drop mussels with thick shells, which are hard to break, from greater heights than they drop mussels with thin shells. Thick shells are also heavier. Ornithologist Ingrid Folau hypothesizes that the gulls judge the thickness of a shell by how heavy the mussel feels.",
+      "prompt": "Which finding, if true, would most directly weaken Folau's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Gulls dropped thin-shelled mussels from greater heights than usual after hidden weights had made them as heavy as thick-shelled ones."
+        },
+        {
+          "id": "B",
+          "text": "Gulls dropped thin-shelled mussels from their usual low height even after hidden weights had made them as heavy as thick-shelled ones."
+        },
+        {
+          "id": "C",
+          "text": "Young gulls dropped mussels from many different heights, whether the shells were thick or thin."
+        },
+        {
+          "id": "D",
+          "text": "Gulls often had to drop thick-shelled mussels several times, even from great heights, before the shells broke."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. If the gulls judged thickness by weight, they would have treated the weighted mussels as thick-shelled and dropped them from a greater height. They did not, so they must judge thickness in some other way. Choice A is incorrect because this is what the hypothesis predicts, so it supports the hypothesis. Choice C is incorrect because this suggests that young gulls have not yet learned what to do, but it does not show how experienced gulls judge thickness. Choice D is incorrect because this shows that thick shells are hard to break, which the text already says; it does not show how the gulls judge thickness."
+    },
+    {
+      "id": "RW-0773",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "In the hills of Arun, most of the oak forests were cut down fifty years ago and replaced with pines. Since then, many of the springs that villagers use in the dry season have stopped flowing at that time of year. The oaks drop their leaves in the dry season and then use almost no water, while the pines keep their needles all year. Hydrologist Binta Olander hypothesizes that the springs fail because the pines go on drawing water from the ground during the dry season.",
+      "prompt": "Which finding, if true, would most directly support Olander's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Springs in the hills stopped flowing earlier than usual in years when the rains had been especially light."
+        },
+        {
+          "id": "B",
+          "text": "Springs below pines give less water in the dry season than they do in the wet season, when most of the year's rain falls."
+        },
+        {
+          "id": "C",
+          "text": "Springs below pines and springs below oaks give equal amounts of water in the wet season, but in the dry season, those below pines give far less."
+        },
+        {
+          "id": "D",
+          "text": "Pines planted in the hills fifty years ago have grown taller and spread faster than the oaks that they replaced."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Olander's explanation depends on a difference that appears only in the dry season, when oaks stop using water and pines do not. This finding shows exactly that pattern. Choice A is incorrect because this shows an effect of low rainfall, not of the pines. Choice B is incorrect because springs would be expected to shrink in the dry season under any kind of tree, so without a comparison to oaks this says little about the pines. Choice D is incorrect because this compares the growth of the trees, not the water that they use in the dry season."
+    },
+    {
+      "id": "RW-0774",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Army records from the region of Haldane show that the men who joined in 1930 were, on average, four centimeters taller than the men who had joined in 1900. The records do not say what the men ate as children. Historian Marisol Engstrom nevertheless hypothesizes that the diet of young people in the region improved during this period and that the region's men grew taller as a result.",
+      "prompt": "Which finding, if true, would most directly weaken Engstrom's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Beginning in 1915, the army turned away men below a certain height, many of whom it would have accepted before."
+        },
+        {
+          "id": "B",
+          "text": "In 1900 and again in 1930, men from the region's wealthy families were taller, on average, than men from its poor families."
+        },
+        {
+          "id": "C",
+          "text": "The men who joined the army in 1930 were, on average, about as tall as the men who joined in neighboring regions that year."
+        },
+        {
+          "id": "D",
+          "text": "Between 1900 and 1930, the wages of most workers in the region rose faster than the prices of milk and meat did."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. If the army stopped taking shorter men, the average height of those who joined would have risen even if the region's men had not grown any taller. The records would then be no sign of a better diet. Choice B is incorrect because a difference between families in both years does not explain why the average rose, and it may even suggest that diet affects height. Choice C is incorrect because this compares regions in a single year and does not explain why the average in Haldane rose after 1900. Choice D is incorrect because this would have made it easier for families to eat well, so it supports the hypothesis."
+    },
+    {
+      "id": "RW-0775",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Shoppers tend to buy more when a store plays slow music than when it plays fast music. Some researchers think that slow music puts shoppers in a better mood, which makes them more willing to spend. Economist Hollis Adeyemi hypothesizes instead that slow music raises sales only because it causes shoppers to walk more slowly, so that they notice more of the goods that they pass.",
+      "prompt": "Which finding, if true, would most directly support Adeyemi's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Shoppers who heard slow music walked more slowly and said that they were in a better mood than shoppers who heard fast music."
+        },
+        {
+          "id": "B",
+          "text": "Slow music raised sales of expensive goods by about the same percentage as it raised sales of inexpensive goods."
+        },
+        {
+          "id": "C",
+          "text": "Shoppers who said that they liked the music in a store spent more than other shoppers did, whether the music was slow or fast."
+        },
+        {
+          "id": "D",
+          "text": "Slow music raised sales in the aisles of a store but not at a counter where shoppers stood in line to order."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Shoppers standing in line are not walking past goods, so slow music should not affect them if Adeyemi is right. If mood were the reason, sales should have risen at the counter as well. Choice A is incorrect because this finding fits both explanations, so it does not favor Adeyemi's over the other. Choice B is incorrect because this compares kinds of goods and does not show why slow music raises sales. Choice C is incorrect because this suggests that mood matters more than walking speed, which goes against the hypothesis."
+    },
+    {
+      "id": "RW-0776",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Agronomist Solveig Mbatha tested two varieties of sorghum, a grain crop, in fields that received different amounts of rain. Variety B had been advertised as the better choice for farmers everywhere. Mbatha argues that the better choice depends on how much rain a farmer can expect.",
+      "prompt": "Which choice best describes data from the table that support Mbatha's argument?",
+      "assets": [
+        {
+          "id": "RW-0776-T1",
+          "kind": "table",
+          "title": "Yields of Two Sorghum Varieties (tons per hectare)",
+          "altText": "Table with columns rain in millimeters, variety A and variety B. With 300 millimeters of rain, variety A yielded 1.8 and variety B 2.9. With 450, A 2.9 and B 3.3. With 600, A 4.1 and B 3.6. With 750, A 4.6 and B 3.6.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Yields of Two Sorghum Varieties (tons per hectare)",
+            "headers": [
+              "Rain (millimeters)",
+              "Variety A",
+              "Variety B"
+            ],
+            "rows": [
+              [
+                "300",
+                "1.8",
+                "2.9"
+              ],
+              [
+                "450",
+                "2.9",
+                "3.3"
+              ],
+              [
+                "600",
+                "4.1",
+                "3.6"
+              ],
+              [
+                "750",
+                "4.6",
+                "3.6"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "With 750 millimeters of rain, both varieties yielded at least as much as they did with any smaller amount."
+        },
+        {
+          "id": "B",
+          "text": "With 300 millimeters of rain, variety B yielded 1.1 tons more than variety A, but with 600 millimeters, variety A yielded more."
+        },
+        {
+          "id": "C",
+          "text": "With 300 millimeters of rain and with 450 millimeters, variety B yielded more than variety A."
+        },
+        {
+          "id": "D",
+          "text": "Variety A yielded more with each increase in rain, from 1.8 tons with 300 millimeters to 4.6 tons with 750 millimeters."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Mbatha argues that neither variety is always better. These data show variety B ahead where there was little rain and variety A ahead where there was more. Choice A is incorrect because these data show that both varieties do well with plenty of rain, not that the better choice changes with the amount of rain. Choice C is incorrect because these data show variety B ahead in both cases, so by themselves they suggest that it is always the better choice. Choice D is incorrect because these data describe only one of the varieties, so they can't show which is the better choice."
+    },
+    {
+      "id": "RW-0777",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Two companies, Alder and Birch, run ferries between the same three islands. Last month, 83 percent of all Alder's trips and 86 percent of all Birch's trips were on time. A newspaper therefore told its readers that Birch is the more reliable company, whichever route they plan to take.",
+      "prompt": "Which choice best describes data from the table that weaken the newspaper's claim?",
+      "assets": [
+        {
+          "id": "RW-0777-T1",
+          "kind": "table",
+          "title": "Ferry Trips Last Month",
+          "altText": "Table with columns company, route, number of trips and percent on time. Alder, short route: 100 trips, 95 percent. Alder, long route: 400 trips, 80 percent. Birch, short route: 400 trips, 90 percent. Birch, long route: 100 trips, 70 percent.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Ferry Trips Last Month",
+            "headers": [
+              "Company",
+              "Route",
+              "Trips",
+              "On time"
+            ],
+            "rows": [
+              [
+                "Alder",
+                "Short",
+                "100",
+                "95%"
+              ],
+              [
+                "Alder",
+                "Long",
+                "400",
+                "80%"
+              ],
+              [
+                "Birch",
+                "Short",
+                "400",
+                "90%"
+              ],
+              [
+                "Birch",
+                "Long",
+                "100",
+                "70%"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "On the short route and on the long route, a larger percentage of Alder's trips than of Birch's were on time."
+        },
+        {
+          "id": "B",
+          "text": "Both companies had a larger percentage of trips on time on the short route than on the long route."
+        },
+        {
+          "id": "C",
+          "text": "On the short route, 90 percent of Birch's trips were on time, which is higher than its figure for all trips."
+        },
+        {
+          "id": "D",
+          "text": "Alder ran 400 trips on the long route, and Birch ran 400 trips on the short route."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The newspaper says that Birch is more reliable on any route, but on each route Alder did better: 95 percent to 90 percent on the short route and 80 percent to 70 percent on the long one. Birch's overall figure is higher only because most of its trips were on the easier, short route. Choice B is incorrect because this compares the routes, not the companies, so it does not challenge the claim that Birch is more reliable. Choice C is incorrect because this describes only Birch and gives no reason to think that Alder is more reliable. Choice D is incorrect because the number of trips does not by itself show which company was on time more often on either route."
+    },
+    {
+      "id": "RW-0778",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "As springs have become warmer, many birds have begun to arrive at their nesting grounds earlier. Their chicks depend on insects that are also appearing earlier. Ornithologist Pilar Eskola notes that a large change in arrival is not in itself a danger, nor is a small change a sign of safety; what matters is whether the birds have kept pace with their food. By this measure, the species in the table with the most cause for concern is the ______",
+      "prompt": "Which choice most effectively uses data from the table to complete the statement?",
+      "assets": [
+        {
+          "id": "RW-0778-T1",
+          "kind": "table",
+          "title": "Changes Since 1980 (days earlier)",
+          "altText": "Table with columns species, arrival and peak of food, in days earlier than in 1980. Reed finch: arrival 11, food 12. Marsh pipit: arrival 4, food 13. Dune lark: arrival 2, food 3. Gray martin: arrival 9, food 10.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Changes Since 1980 (days earlier)",
+            "headers": [
+              "Species",
+              "Arrival",
+              "Peak of food"
+            ],
+            "rows": [
+              [
+                "Reed finch",
+                "11",
+                "12"
+              ],
+              [
+                "Marsh pipit",
+                "4",
+                "13"
+              ],
+              [
+                "Dune lark",
+                "2",
+                "3"
+              ],
+              [
+                "Gray martin",
+                "9",
+                "10"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "dune lark, which arrives only 2 days earlier than it used to, the smallest change of any of the species."
+        },
+        {
+          "id": "B",
+          "text": "reed finch, which arrives 11 days earlier than it used to, the largest change of any of the species."
+        },
+        {
+          "id": "C",
+          "text": "marsh pipit, which arrives 4 days earlier than it used to, while its food peaks 13 days earlier."
+        },
+        {
+          "id": "D",
+          "text": "gray martin, which arrives 9 days earlier than it used to, though its food peaks 10 days earlier."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Eskola says that what matters is whether a species has kept pace with its food. The marsh pipit has fallen 9 days behind, while each of the other species is within 1 day of its food. Choice A is incorrect because a small change does not matter if the food has changed little too, and the dune lark's food peaks only 3 days earlier. Choice B is incorrect because a large change is not in itself a danger, and the reed finch's food peaks 12 days earlier, so it has nearly kept pace. Choice D is incorrect because the gray martin is only 1 day behind its food, much less than the marsh pipit is."
+    },
+    {
+      "id": "RW-0779",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Sleep researcher Emeka Thorvald divided volunteers into three groups. One group took no nap, one napped for 20 minutes, and one napped for 90 minutes. All took a memory test soon after the naps and another three hours later. Thorvald concluded that compared with a short nap, a long nap has a cost at first but brings a greater benefit in the end.",
+      "prompt": "Which choice best describes data from the table that support Thorvald's conclusion?",
+      "assets": [
+        {
+          "id": "RW-0779-T1",
+          "kind": "table",
+          "title": "Average Scores on Memory Tests",
+          "altText": "Table with columns group, first test and second test. No nap: 62 and 58. 20-minute nap: 74 and 63. 90-minute nap: 55 and 78.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Average Scores on Memory Tests",
+            "headers": [
+              "Group",
+              "First test",
+              "Second test"
+            ],
+            "rows": [
+              [
+                "No nap",
+                "62",
+                "58"
+              ],
+              [
+                "20-minute nap",
+                "74",
+                "63"
+              ],
+              [
+                "90-minute nap",
+                "55",
+                "78"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "The 90-minute group scored lower than the 20-minute group on the first test but higher than that group on the second."
+        },
+        {
+          "id": "B",
+          "text": "The 90-minute group scored 55 on the first test and 78 on the second, a larger change than that of either other group."
+        },
+        {
+          "id": "C",
+          "text": "The 90-minute group scored 20 points higher than the group that took no nap on the second test."
+        },
+        {
+          "id": "D",
+          "text": "The 20-minute group scored higher than both of the other groups on the first test but lower on the second test than on the first."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Thorvald's conclusion compares a long nap with a short one at two times. The long nap group was behind at first, 55 to 74, and ahead later, 78 to 63. Choice B is incorrect because this shows that the group improved, but without the scores of the 20-minute group, it doesn't show how a long nap compares with a short one. Choice C is incorrect because this compares a long nap with no nap, not with a short nap, and it leaves out the cost at first. Choice D is incorrect because this shows an early advantage for a short nap but does not show that a long nap brings a greater benefit later."
+    },
+    {
+      "id": "RW-0780",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "In January 2022, the city of Orlin put speed cameras on Mill Road and Canal Street. City council member Judit Farrow claims that the cameras have made these streets safer, pointing out that there were fewer collisions on both of them in 2022 than in 2021.",
+      "prompt": "Which choice best describes data from the table that weaken Farrow's claim?",
+      "assets": [
+        {
+          "id": "RW-0780-T1",
+          "kind": "table",
+          "title": "Collisions on Four Streets in Orlin",
+          "altText": "Table with columns street, cameras, 2021 and 2022. Mill Road, with cameras: 40 and 30. Canal Street, with cameras: 24 and 18. Hill Street, no cameras: 36 and 27. Park Avenue, no cameras: 20 and 15.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Collisions on Four Streets in Orlin",
+            "headers": [
+              "Street",
+              "Cameras",
+              "2021",
+              "2022"
+            ],
+            "rows": [
+              [
+                "Mill Road",
+                "Yes",
+                "40",
+                "30"
+              ],
+              [
+                "Canal Street",
+                "Yes",
+                "24",
+                "18"
+              ],
+              [
+                "Hill Street",
+                "No",
+                "36",
+                "27"
+              ],
+              [
+                "Park Avenue",
+                "No",
+                "20",
+                "15"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Mill Road had more collisions in 2022, after the cameras had been put up, than any of the other three streets had."
+        },
+        {
+          "id": "B",
+          "text": "The number of collisions on Mill Road fell from 40 to 30, a larger drop than there was on any of the other three streets."
+        },
+        {
+          "id": "C",
+          "text": "The number of collisions fell by 25 percent on Mill Road and Canal Street and by 25 percent on the two streets without cameras."
+        },
+        {
+          "id": "D",
+          "text": "Canal Street had fewer collisions than Hill Street in 2021, before the cameras had been put up, and again in 2022."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. If the cameras had made the difference, collisions should have fallen more on the streets that had them. The drop was the same without cameras, which suggests that something else caused it. Choice A is incorrect because Mill Road also had the most collisions before the cameras, so this does not show that the cameras failed to make it safer. Choice B is incorrect because this seems to favor the cameras, since Mill Road has one. Choice D is incorrect because this compares two streets in each year and does not show whether the cameras made a difference."
     }
   ]
 }
