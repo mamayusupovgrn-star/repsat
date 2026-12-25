@@ -790,6 +790,98 @@
       "explanation": "Squaring $a - b$ gives $(a - b)^2 = a^2 - 2ab + b^2$. So $a^2 + b^2 = (a - b)^2 + 2ab = 5^2 + 2(6) = 25 + 12 = 37$. (Check: $a = 6$ and $b = 1$ satisfy both equations, and $6^2 + 1^2 = 37$.)"
     },
     {
+      "id": "M-0683",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Which expression is equivalent to $\\frac{(27x^6)^{\\frac{2}{3}}}{(81x^{12})^{\\frac{1}{4}}}$, where $x > 0$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$9x$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{x}{3}$"
+        },
+        {
+          "id": "C",
+          "text": "$3x$"
+        },
+        {
+          "id": "D",
+          "text": "$3x^7$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. In the numerator, $27^{\\frac{2}{3}} = 3^2 = 9$ and $(x^6)^{\\frac{2}{3}} = x^4$. In the denominator, $81^{\\frac{1}{4}} = 3$ and $(x^{12})^{\\frac{1}{4}} = x^3$. So the expression is $\\frac{9x^4}{3x^3} = 3x$.\n\nChoice A is incorrect. This does not take the fourth root of $81$, or it leaves that number out. The denominator is $3x^3$, not $x^3$.\n\nChoice B is incorrect. This divides the numbers in the wrong order. The numerator has $9$ and the denominator has $3$, so the result is $3$, not $\\frac{1}{3}$.\n\nChoice D is incorrect. This adds the exponents $4$ and $3$. When powers of $x$ are divided, the exponents are subtracted."
+    },
+    {
+      "id": "M-0685",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "The expression $9x^2 - 30x + c$, where $c$ is a constant, is equivalent to $(3x - h)^2 + 4$, where $h$ is a constant. What is the value of $c$?",
+      "acceptedAnswers": {
+        "exactRational": "29",
+        "acceptedDecimals": [
+          "29"
+        ],
+        "displayAnswer": "29"
+      },
+      "explanation": "Expanding gives $(3x - h)^2 + 4 = 9x^2 - 6hx + h^2 + 4$. Matching the $x$ terms gives $6h = 30$, so $h = 5$. Matching the constant terms gives $c = h^2 + 4 = 25 + 4 = 29$."
+    },
+    {
+      "id": "M-0691",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "The expression $25x^2 - 40x + 16$ can be written as $(ax - b)^2$, where $a$ and $b$ are positive constants. What is the value of $a + b$?",
+      "acceptedAnswers": {
+        "exactRational": "9",
+        "acceptedDecimals": [
+          "9"
+        ],
+        "displayAnswer": "9"
+      },
+      "explanation": "Expanding gives $(ax - b)^2 = a^2x^2 - 2abx + b^2$. So $a^2 = 25$ and $b^2 = 16$. Because $a$ and $b$ are positive, $a = 5$ and $b = 4$. The middle term agrees: $2(5)(4) = 40$. So $a + b = 9$."
+    },
+    {
+      "id": "M-0692",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Which expression is equivalent to $(x + 2)^2(x - 5) - (x + 2)(x - 5)^2$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-3(x + 2)(x - 5)$"
+        },
+        {
+          "id": "B",
+          "text": "$(x + 2)(x - 5)(2x - 3)$"
+        },
+        {
+          "id": "C",
+          "text": "$7(x + 2)^2(x - 5)^2$"
+        },
+        {
+          "id": "D",
+          "text": "$7(x + 2)(x - 5)$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Both terms have the factor $(x + 2)(x - 5)$. Factoring it out leaves $(x + 2) - (x - 5) = 7$, so the expression equals $7(x + 2)(x - 5)$.\n\nChoice A is incorrect. This finds $(x + 2) - (x - 5)$ as $2 - 5$. Subtracting $-5$ adds $5$, so the difference is $7$.\n\nChoice B is incorrect. This adds $x + 2$ and $x - 5$ instead of subtracting.\n\nChoice C is incorrect. Each term has only one factor of $x + 2$ and one factor of $x - 5$ in common with the other, so neither factor is squared."
+    },
+    {
       "id": "M-0111",
       "section": "math",
       "domain": "Advanced Math",
@@ -1297,6 +1389,299 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is correct. Both expressions under the roots are perfect squares: $x^2 + 6x + 9 = (x + 3)^2$ and $x^2 - 6x + 9 = (x - 3)^2$. A square root is never negative. For $0 < x < 3$, $x + 3$ is positive, so the first root is $x + 3$, but $x - 3$ is negative, so the second root is its opposite, $3 - x$. The sum is $(x + 3) + (3 - x) = 6$.\n\nChoice B is incorrect. This takes the second root to be $x - 3$, which is negative for $0 < x < 3$. A square root can't be negative. For example, when $x = 1$ the sum is $\\sqrt{16} + \\sqrt{4} = 6$, not $2$.\n\nChoice C is incorrect. This takes both roots to be $x + 3$, but the second one comes from $(x - 3)^2$.\n\nChoice D is incorrect. This adds the expressions under the two roots. The sum of two square roots is not the square root of the sum."
+    },
+    {
+      "id": "M-0681",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "If $x + y = 12$ and $xy = 9$, what is the value of $\\frac{x}{y} + \\frac{y}{x}$?",
+      "acceptedAnswers": {
+        "exactRational": "14",
+        "acceptedDecimals": [
+          "14"
+        ],
+        "displayAnswer": "14"
+      },
+      "explanation": "Written with a common denominator, $\\frac{x}{y} + \\frac{y}{x} = \\frac{x^2 + y^2}{xy}$. Since $(x + y)^2 = x^2 + 2xy + y^2$, $x^2 + y^2 = 12^2 - 2(9) = 126$. So the value is $\\frac{126}{9} = 14$."
+    },
+    {
+      "id": "M-0682",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The equation $\\frac{2x^2 + ax - 15}{x^2 - 9} = \\frac{2x + b}{x - 3}$, where $a$ and $b$ are constants, is true for all $x > 3$. What is the value of $a - b$?",
+      "acceptedAnswers": {
+        "exactRational": "6",
+        "acceptedDecimals": [
+          "6"
+        ],
+        "displayAnswer": "6"
+      },
+      "explanation": "Since $x^2 - 9 = (x - 3)(x + 3)$, the fraction on the right equals $\\frac{(2x + b)(x + 3)}{x^2 - 9}$. So $2x^2 + ax - 15 = (2x + b)(x + 3) = 2x^2 + (6 + b)x + 3b$ for all $x > 3$. Matching the constant terms gives $3b = -15$, so $b = -5$. Matching the $x$ terms gives $a = 6 + b = 1$. So $a - b = 1 - (-5) = 6$."
+    },
+    {
+      "id": "M-0684",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The equation $2x^3 - kx^2 + 5x - 7 = (x - 3) \\cdot q(x) + 17$ is true for all values of $x$, where $k$ is a constant and $q$ is a polynomial. What is the value of $k$?",
+      "acceptedAnswers": {
+        "exactRational": "5",
+        "acceptedDecimals": [
+          "5"
+        ],
+        "displayAnswer": "5"
+      },
+      "explanation": "The equation is true for all values of $x$, so choose $x = 3$. That makes $x - 3$ equal to $0$, and the unknown polynomial $q$ drops out: $2(27) - 9k + 15 - 7 = 17$. This gives $62 - 9k = 17$, so $9k = 45$ and $k = 5$."
+    },
+    {
+      "id": "M-0686",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "Which expression is equivalent to $\\frac{x^{-2} - y^{-2}}{x^{-1} + y^{-1}}$, where $x$ and $y$ are positive?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{y - x}{xy}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{x - y}{xy}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{1}{x - y}$"
+        },
+        {
+          "id": "D",
+          "text": "$y - x$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The numerator is a difference of squares: $x^{-2} - y^{-2} = (x^{-1} + y^{-1})(x^{-1} - y^{-1})$. Dividing by $x^{-1} + y^{-1}$ leaves $x^{-1} - y^{-1} = \\frac{1}{x} - \\frac{1}{y} = \\frac{y - x}{xy}$.\n\nChoice B is incorrect. This has the opposite sign. With the common denominator $xy$, $\\frac{1}{x}$ becomes $\\frac{y}{xy}$ and $\\frac{1}{y}$ becomes $\\frac{x}{xy}$, so $y$ comes first.\n\nChoice C is incorrect. This treats $x^{-1} - y^{-1}$ as $(x - y)^{-1}$. A negative exponent can't be moved outside a difference.\n\nChoice D is incorrect. This leaves out the common denominator $xy$."
+    },
+    {
+      "id": "M-0687",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "If $3^a = x$ and $3^b = y$, which expression is equivalent to $\\frac{9^a}{27^{b + 1}}$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{x^2}{3y^3}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{x^2}{y^3 + 27}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{2x}{81y}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{x^2}{27y^3}$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Since $9 = 3^2$, $9^a = (3^a)^2 = x^2$. Since $27 = 3^3$, $27^{b + 1} = 27^b \\cdot 27 = (3^b)^3 \\cdot 27 = 27y^3$. So the expression is $\\frac{x^2}{27y^3}$.\n\nChoice A is incorrect. This multiplies by $3$ for the $+ 1$ in the exponent. The base is $27$, so the extra factor is $27$.\n\nChoice B is incorrect. This adds $27$. Adding $1$ to the exponent multiplies the power by the base.\n\nChoice C is incorrect. This turns the exponents into multipliers. $9^a$ is $x$ squared, not $2x$, and $27^b$ is $y$ cubed, not $3y$."
+    },
+    {
+      "id": "M-0688",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The equation $(x^2 + ax + 3)(x^2 - ax + 3) = x^4 - 10x^2 + 9$ is true for all values of $x$, where $a$ is a positive constant. What is the value of $a$?",
+      "acceptedAnswers": {
+        "exactRational": "4",
+        "acceptedDecimals": [
+          "4"
+        ],
+        "displayAnswer": "4"
+      },
+      "explanation": "Group the left side as a difference of squares: $[(x^2 + 3) + ax][(x^2 + 3) - ax] = (x^2 + 3)^2 - a^2x^2 = x^4 + (6 - a^2)x^2 + 9$. Matching the $x^2$ terms gives $6 - a^2 = -10$, so $a^2 = 16$. Because $a$ is positive, $a = 4$."
+    },
+    {
+      "id": "M-0689",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "Which expression is equivalent to $\\frac{x}{x - 2} - \\frac{8}{x^2 - 4}$, where $x > 2$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{x - 4}{x + 2}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{x + 4}{x + 2}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{x + 4}{x - 2}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{x - 8}{x^2 - 4}$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Since $x^2 - 4 = (x - 2)(x + 2)$, multiply the first fraction by $\\frac{x + 2}{x + 2}$: $\\frac{x(x + 2) - 8}{(x - 2)(x + 2)} = \\frac{x^2 + 2x - 8}{(x - 2)(x + 2)}$. The numerator factors as $(x + 4)(x - 2)$, so the expression simplifies to $\\frac{x + 4}{x + 2}$.\n\nChoice A is incorrect. This factors $x^2 + 2x - 8$ with the signs switched. $(x - 4)(x + 2)$ equals $x^2 - 2x - 8$.\n\nChoice C is incorrect. This cancels the wrong factor. The numerator has the factor $x - 2$, so $x + 2$ is left in the denominator.\n\nChoice D is incorrect. This subtracts the numerators without first writing $\\frac{x}{x - 2}$ with the denominator $x^2 - 4$."
+    },
+    {
+      "id": "M-0690",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A courier drives from a warehouse to a store at an average speed of $a$ miles per hour and returns by the same route at an average speed of $b$ miles per hour. The average speed for the whole trip, $S$ miles per hour, is given by $S = \\frac{2ab}{a + b}$. Which equation correctly gives $a$ in terms of $S$ and $b$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$a = \\frac{bS}{2b + S}$"
+        },
+        {
+          "id": "B",
+          "text": "$a = \\frac{bS}{2b - S}$"
+        },
+        {
+          "id": "C",
+          "text": "$a = \\frac{bS}{S - 2b}$"
+        },
+        {
+          "id": "D",
+          "text": "$a = 2S - b$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Multiplying both sides by $a + b$ gives $aS + bS = 2ab$. Collecting the terms with $a$ gives $bS = 2ab - aS = a(2b - S)$. Dividing by $2b - S$ gives $a = \\frac{bS}{2b - S}$.\n\nChoice A is incorrect. This makes a sign error when $aS$ is moved to the other side. It should be subtracted from $2ab$.\n\nChoice C is incorrect. This has the opposite sign. From $bS = 2ab - aS$, the factor that multiplies $a$ is $2b - S$.\n\nChoice D is incorrect. This would be true if $S$ were the ordinary average $\\frac{a + b}{2}$, but $S = \\frac{2ab}{a + b}$."
+    },
+    {
+      "id": "M-0693",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The equation $\\frac{6x + 2}{x^2 + 2x - 3} = \\frac{A}{x - 1} + \\frac{B}{x + 3}$, where $A$ and $B$ are constants, is true for all $x > 1$. What is the value of $AB$?",
+      "acceptedAnswers": {
+        "exactRational": "8",
+        "acceptedDecimals": [
+          "8"
+        ],
+        "displayAnswer": "8"
+      },
+      "explanation": "Since $x^2 + 2x - 3 = (x - 1)(x + 3)$, adding the fractions on the right gives $\\frac{A(x + 3) + B(x - 1)}{x^2 + 2x - 3}$. So $6x + 2 = (A + B)x + (3A - B)$, which means $A + B = 6$ and $3A - B = 2$. Adding these equations gives $4A = 8$, so $A = 2$ and $B = 4$. So $AB = 8$."
+    },
+    {
+      "id": "M-0694",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "Which expression is equivalent to $\\sqrt{18x^5} + x\\sqrt{50x^3}$, where $x > 0$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$8x^2\\sqrt{2x}$"
+        },
+        {
+          "id": "B",
+          "text": "$34x^2\\sqrt{2x}$"
+        },
+        {
+          "id": "C",
+          "text": "$2x^2\\sqrt{17x}$"
+        },
+        {
+          "id": "D",
+          "text": "$8x\\sqrt{2x}$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Take the perfect squares out of each root. $\\sqrt{18x^5} = \\sqrt{9x^4 \\cdot 2x} = 3x^2\\sqrt{2x}$, and $x\\sqrt{50x^3} = x\\sqrt{25x^2 \\cdot 2x} = 5x^2\\sqrt{2x}$. The sum is $8x^2\\sqrt{2x}$.\n\nChoice B is incorrect. This adds $9$ and $25$. Their square roots, $3$ and $5$, come out of the roots.\n\nChoice C is incorrect. This adds $18x^5$ and $50x^5$ under one root. The sum of two square roots is not the square root of the sum.\n\nChoice D is incorrect. This takes only one factor of $x$ out of each term. For example, $\\sqrt{x^4} = x^2$."
+    },
+    {
+      "id": "M-0695",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "If $4x^2 - 9y^2 = 60$ and $2x + 3y = 15$, what is the value of $12y$?",
+      "acceptedAnswers": {
+        "exactRational": "22",
+        "acceptedDecimals": [
+          "22"
+        ],
+        "displayAnswer": "22"
+      },
+      "explanation": "The first expression is a difference of squares: $4x^2 - 9y^2 = (2x + 3y)(2x - 3y)$. So $15(2x - 3y) = 60$ and $2x - 3y = 4$. Subtracting this from $2x + 3y = 15$ gives $6y = 11$, so $12y = 22$."
+    },
+    {
+      "id": "M-0696",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "Which expression is equivalent to $\\frac{x^2 - 10x + 25}{25 - x^2}$, where $x > 5$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{x - 5}{x + 5}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{x + 5}{5 - x}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{5 - x}{x + 5}$"
+        },
+        {
+          "id": "D",
+          "text": "$10x - 1$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The numerator is $(x - 5)^2$ and the denominator is $(5 - x)(5 + x) = -(x - 5)(x + 5)$. Dividing out one factor of $x - 5$ leaves $-\\frac{x - 5}{x + 5} = \\frac{5 - x}{x + 5}$.\n\nChoice A is incorrect. This cancels $x - 5$ with $5 - x$ as if they were equal. They are opposites, so a factor of $-1$ is left.\n\nChoice B is incorrect. This takes the numerator to be $(x + 5)^2$, which equals $x^2 + 10x + 25$.\n\nChoice D is incorrect. This cancels $x^2$ and $25$ from the top and bottom. Only factors of the whole numerator and denominator can be divided out, not single terms."
+    },
+    {
+      "id": "M-0697",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "For all $x > 1$, $\\frac{(x^a)^3}{x^b} = x^{12}$ and $x^a \\cdot x^b = x^8$, where $a$ and $b$ are constants. What is the value of $ab$?",
+      "acceptedAnswers": {
+        "exactRational": "15",
+        "acceptedDecimals": [
+          "15"
+        ],
+        "displayAnswer": "15"
+      },
+      "explanation": "Using the rules of exponents, the first equation gives $3a - b = 12$ and the second gives $a + b = 8$. Adding these equations gives $4a = 20$, so $a = 5$ and $b = 3$. So $ab = 15$."
     }
   ]
 }

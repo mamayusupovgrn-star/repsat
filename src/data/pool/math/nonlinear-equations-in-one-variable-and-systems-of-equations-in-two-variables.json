@@ -787,6 +787,81 @@
       "explanation": "Choice A is correct. For $x \\neq 5$, multiplying both sides by $x - 5$ gives $x^2 = 25$, so $x = 5$ or $x = -5$. But $x = 5$ makes both denominators $0$, so it isn't a solution. The value $x = -5$ works, because both sides equal $\\frac{25}{-10}$. The only solution is $-5$.\n\nChoice B is incorrect. When $x = 5$, both denominators are $0$, so neither side is defined.\n\nChoice C is incorrect. Both values satisfy $x^2 = 25$, but $x = 5$ makes the denominators in the original equation $0$.\n\nChoice D is incorrect. The value $x = -5$ makes both sides equal to $\\frac{25}{-10}$, so it is a solution."
     },
     {
+      "id": "M-0699",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "What are all the solutions to the equation $\\sqrt{2x + 15} = x$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-3$ only"
+        },
+        {
+          "id": "B",
+          "text": "$-3$ and $5$"
+        },
+        {
+          "id": "C",
+          "text": "$-5$ and $3$"
+        },
+        {
+          "id": "D",
+          "text": "$5$ only"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Squaring both sides gives $2x + 15 = x^2$, or $x^2 - 2x - 15 = 0$. Factoring gives $(x - 5)(x + 3) = 0$, so $x = 5$ or $x = -3$. Check both: $\\sqrt{25} = 5$ works, but $\\sqrt{9} = 3$, not $-3$. The only solution is $5$.\n\nChoice A is incorrect. Substituting $-3$ gives $\\sqrt{9} = 3$ on the left and $-3$ on the right.\n\nChoice B is incorrect. These are the solutions to $x^2 - 2x - 15 = 0$, but squaring both sides brought in $-3$, which does not work in the original equation.\n\nChoice C is incorrect. This factors $x^2 - 2x - 15$ with the signs switched. Neither value works in the original equation."
+    },
+    {
+      "id": "M-0701",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "What is the sum of the solutions to the equation $|2x - 5| = x + 2$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$1$"
+        },
+        {
+          "id": "B",
+          "text": "$6$"
+        },
+        {
+          "id": "C",
+          "text": "$7$"
+        },
+        {
+          "id": "D",
+          "text": "$8$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Either $2x - 5 = x + 2$, which gives $x = 7$, or $2x - 5 = -(x + 2)$, which gives $3x = 3$ and $x = 1$. Both work: $|9| = 9$ and $|-3| = 3$. The sum is $7 + 1 = 8$.\n\nChoice A is incorrect. This is only the solution from the case $2x - 5 = -(x + 2)$.\n\nChoice B is incorrect. This is the difference between the two solutions, $7 - 1$.\n\nChoice C is incorrect. This is only the solution from the case $2x - 5 = x + 2$. It is also the product of the two solutions, not their sum."
+    },
+    {
+      "id": "M-0706",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "If $(x - 4)^{\\frac{3}{2}} = 27$, what is the value of $x$?",
+      "acceptedAnswers": {
+        "exactRational": "13",
+        "acceptedDecimals": [
+          "13"
+        ],
+        "displayAnswer": "13"
+      },
+      "explanation": "Raising both sides to the power $\\frac{2}{3}$ gives $x - 4 = 27^{\\frac{2}{3}} = (\\sqrt[3]{27})^2 = 3^2 = 9$. So $x = 13$. Check: $9^{\\frac{3}{2}} = (\\sqrt{9})^3 = 27$."
+    },
+    {
       "id": "M-0141",
       "section": "math",
       "domain": "Advanced Math",
@@ -1301,6 +1376,338 @@
         "displayAnswer": "5"
       },
       "explanation": "Since $(x - y)^2 = x^2 - 2xy + y^2$, the two given equations are enough: $(x - y)^2 = 73 - 2(24) = 25$. Because $x > y$, $x - y$ is positive, so $x - y = 5$. (Check: $x = 8$ and $y = 3$ satisfy both equations.)"
+    },
+    {
+      "id": "M-0698",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The equation $-2x^2 + 12x = c$, where $c$ is an integer constant, has no real solutions. What is the least possible value of $c$?",
+      "acceptedAnswers": {
+        "exactRational": "19",
+        "acceptedDecimals": [
+          "19"
+        ],
+        "displayAnswer": "19"
+      },
+      "explanation": "Rewrite the equation as $2x^2 - 12x + c = 0$. It has no real solutions when the discriminant is negative: $(-12)^2 - 4(2)(c) < 0$, so $144 < 8c$ and $c > 18$. The least integer greater than $18$ is $19$."
+    },
+    {
+      "id": "M-0700",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A cyclist rode $60$ kilometers at a constant speed. If the cyclist's speed had been $5$ kilometers per hour faster, the ride would have taken $1$ hour less. What was the cyclist's speed, in kilometers per hour?",
+      "acceptedAnswers": {
+        "exactRational": "15",
+        "acceptedDecimals": [
+          "15"
+        ],
+        "displayAnswer": "15"
+      },
+      "explanation": "Let $s$ be the speed. The ride took $\\frac{60}{s}$ hours, and at the faster speed it would have taken $\\frac{60}{s + 5}$ hours, so $\\frac{60}{s} - \\frac{60}{s + 5} = 1$. Multiplying by $s(s + 5)$ gives $60(s + 5) - 60s = s(s + 5)$, or $s^2 + 5s - 300 = 0$. Factoring gives $(s + 20)(s - 15) = 0$. Speed is positive, so $s = 15$. Check: $\\frac{60}{15} = 4$ hours and $\\frac{60}{20} = 3$ hours."
+    },
+    {
+      "id": "M-0702",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "What is the sum of all solutions to the equation $x - 7\\sqrt{x} + 10 = 0$?",
+      "acceptedAnswers": {
+        "exactRational": "29",
+        "acceptedDecimals": [
+          "29"
+        ],
+        "displayAnswer": "29"
+      },
+      "explanation": "Let $u = \\sqrt{x}$, so $x = u^2$. The equation becomes $u^2 - 7u + 10 = 0$, or $(u - 2)(u - 5) = 0$. So $\\sqrt{x} = 2$ or $\\sqrt{x} = 5$, which gives $x = 4$ or $x = 25$. Both work in the original equation: $4 - 14 + 10 = 0$ and $25 - 35 + 10 = 0$. The sum is $4 + 25 = 29$."
+    },
+    {
+      "id": "M-0703",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the equation $x^2 - 2ax + a^2 - 9b^2 = 0$, $a$ and $b$ are positive constants. Which of the following is a solution to the equation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$a + 9b$"
+        },
+        {
+          "id": "B",
+          "text": "$a - 3b$"
+        },
+        {
+          "id": "C",
+          "text": "$3b - a$"
+        },
+        {
+          "id": "D",
+          "text": "$a^2 - 9b^2$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The first three terms form a perfect square, so the equation is $(x - a)^2 = 9b^2$. Taking square roots gives $x - a = 3b$ or $x - a = -3b$. The solutions are $a + 3b$ and $a - 3b$.\n\nChoice A is incorrect. This uses $9b$ as the square root of $9b^2$. The square root is $3b$.\n\nChoice C is incorrect. This has the wrong sign for $a$. From $(x - a)^2 = 9b^2$, $a$ is added to both sides.\n\nChoice D is incorrect. This is the product of the two solutions, not a solution."
+    },
+    {
+      "id": "M-0704",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The solutions to the equation $x^2 - 10x + c = 0$, where $c$ is a constant, are $r$ and $s$. If $r^2 + s^2 = 68$, what is the value of $c$?",
+      "acceptedAnswers": {
+        "exactRational": "16",
+        "acceptedDecimals": [
+          "16"
+        ],
+        "displayAnswer": "16"
+      },
+      "explanation": "For $x^2 - 10x + c = 0$, the sum of the solutions is $r + s = 10$ and their product is $rs = c$. Since $(r + s)^2 = r^2 + s^2 + 2rs$, $100 = 68 + 2c$, so $c = 16$. Check: the solutions to $x^2 - 10x + 16 = 0$ are $2$ and $8$, and $4 + 64 = 68$."
+    },
+    {
+      "id": "M-0705",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "$$y = x^2 - 4x + 9$$ $$y = -x^2 + 6x + 1$$ In the $xy$-plane, the graphs of the given equations intersect at two points. What is the slope of the line that passes through these two points?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-1$"
+        },
+        {
+          "id": "B",
+          "text": "$1$"
+        },
+        {
+          "id": "C",
+          "text": "$3$"
+        },
+        {
+          "id": "D",
+          "text": "$5$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Setting the expressions for $y$ equal gives $x^2 - 4x + 9 = -x^2 + 6x + 1$, or $2x^2 - 10x + 8 = 0$. Dividing by $2$ and factoring gives $(x - 1)(x - 4) = 0$, so $x = 1$ or $x = 4$. The points are $(1, 6)$ and $(4, 9)$, and the slope is $\\frac{9 - 6}{4 - 1} = 1$.\n\nChoice A is incorrect. This subtracts the coordinates in different orders, as in $\\frac{9 - 6}{1 - 4}$.\n\nChoice C is incorrect. This is the change in $y$, $9 - 6$. It still has to be divided by the change in $x$, which is also $3$.\n\nChoice D is incorrect. This is the sum of the $x$-coordinates of the two points, $1 + 4$."
+    },
+    {
+      "id": "M-0707",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "What are all the solutions to the equation $\\frac{x}{x - 3} - \\frac{2}{x + 1} = \\frac{12}{(x - 3)(x + 1)}$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$3$ only"
+        },
+        {
+          "id": "B",
+          "text": "$-2$ and $3$"
+        },
+        {
+          "id": "C",
+          "text": "$-2$ only"
+        },
+        {
+          "id": "D",
+          "text": "$-3$ and $2$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Multiplying both sides by $(x - 3)(x + 1)$ gives $x(x + 1) - 2(x - 3) = 12$, or $x^2 - x - 6 = 0$. Factoring gives $(x - 3)(x + 2) = 0$, so $x = 3$ or $x = -2$. But $x = 3$ makes the denominator $x - 3$ equal to $0$, so it is not a solution. The only solution is $-2$.\n\nChoice A is incorrect. This value makes the denominator $x - 3$ equal to $0$, so the original equation is not defined there.\n\nChoice B is incorrect. Both values solve $x^2 - x - 6 = 0$, but $3$ makes a denominator in the original equation equal to $0$.\n\nChoice D is incorrect. This factors $x^2 - x - 6$ with the signs switched. Neither value works in the original equation."
+    },
+    {
+      "id": "M-0708",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the equation $ax^2 + 8x + c = 0$, $a$ and $c$ are positive constants. If the equation has exactly one real solution, which expression represents that solution in terms of $a$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-\\frac{4}{a}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{4}{a}$"
+        },
+        {
+          "id": "C",
+          "text": "$-\\frac{8}{a}$"
+        },
+        {
+          "id": "D",
+          "text": "$-4a$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. By the quadratic formula, $x = \\frac{-8 \\pm \\sqrt{64 - 4ac}}{2a}$. With exactly one real solution, the discriminant $64 - 4ac$ is $0$, so $x = \\frac{-8}{2a} = -\\frac{4}{a}$.\n\nChoice B is incorrect. This leaves out the negative sign in $\\frac{-b}{2a}$. With $a$, $8$ and $c$ all positive, a positive value of $x$ would make the left side greater than $0$.\n\nChoice C is incorrect. This divides $-8$ by $a$ instead of by $2a$.\n\nChoice D is incorrect. This multiplies by $a$ instead of dividing by it."
+    },
+    {
+      "id": "M-0709",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A rectangular garden is $10$ meters wide and $16$ meters long. A path of the same width on all sides surrounds the garden. If the area of the path alone is $120$ square meters, what is the width of the path, in meters?",
+      "acceptedAnswers": {
+        "exactRational": "2",
+        "acceptedDecimals": [
+          "2"
+        ],
+        "displayAnswer": "2"
+      },
+      "explanation": "Let $w$ be the width of the path. The garden and the path together form a rectangle that is $10 + 2w$ meters by $16 + 2w$ meters. Its area is the garden's area plus the path's: $(10 + 2w)(16 + 2w) = 160 + 120$. Expanding gives $4w^2 + 52w - 120 = 0$, or $w^2 + 13w - 30 = 0$. Factoring gives $(w + 15)(w - 2) = 0$. The width is positive, so $w = 2$."
+    },
+    {
+      "id": "M-0710",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The graph of $y = f(x)$ is shown, where $f$ is a quadratic function. The system of equations $y = f(x)$ and $y = mx + 1$, where $m$ is a constant, has exactly one solution. What is the value of $m$?",
+      "assets": [
+        {
+          "id": "M-0710-SVG1",
+          "kind": "svg",
+          "title": "Graph of f",
+          "altText": "A graph of y = f(x) in the xy-plane. The x-axis runs from -2 to 6 with labels every 1 unit, and the y-axis runs from -4 to 6 with labels every 1 unit. The curve is a parabola that opens upward. It passes through the dot (0, 1), reaches its lowest point at the dot (2, -3), and passes through the dot (4, 1).",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 340 326\" width=\"340\" height=\"326\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"340\" height=\"326\" fill=\"#FAFAFA\"/><g stroke=\"#C8CCD2\" stroke-width=\"1\"><line x1=\"46\" y1=\"28\" x2=\"46\" y2=\"292\"/><line x1=\"78.5\" y1=\"28\" x2=\"78.5\" y2=\"292\"/><line x1=\"111\" y1=\"28\" x2=\"111\" y2=\"292\"/><line x1=\"143.5\" y1=\"28\" x2=\"143.5\" y2=\"292\"/><line x1=\"176\" y1=\"28\" x2=\"176\" y2=\"292\"/><line x1=\"208.5\" y1=\"28\" x2=\"208.5\" y2=\"292\"/><line x1=\"241\" y1=\"28\" x2=\"241\" y2=\"292\"/><line x1=\"273.5\" y1=\"28\" x2=\"273.5\" y2=\"292\"/><line x1=\"306\" y1=\"28\" x2=\"306\" y2=\"292\"/><line x1=\"46\" y1=\"292\" x2=\"306\" y2=\"292\"/><line x1=\"46\" y1=\"265.6\" x2=\"306\" y2=\"265.6\"/><line x1=\"46\" y1=\"239.2\" x2=\"306\" y2=\"239.2\"/><line x1=\"46\" y1=\"212.8\" x2=\"306\" y2=\"212.8\"/><line x1=\"46\" y1=\"186.4\" x2=\"306\" y2=\"186.4\"/><line x1=\"46\" y1=\"160\" x2=\"306\" y2=\"160\"/><line x1=\"46\" y1=\"133.6\" x2=\"306\" y2=\"133.6\"/><line x1=\"46\" y1=\"107.2\" x2=\"306\" y2=\"107.2\"/><line x1=\"46\" y1=\"80.8\" x2=\"306\" y2=\"80.8\"/><line x1=\"46\" y1=\"54.4\" x2=\"306\" y2=\"54.4\"/><line x1=\"46\" y1=\"28\" x2=\"306\" y2=\"28\"/></g><line x1=\"40\" y1=\"186.4\" x2=\"314\" y2=\"186.4\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"111\" y1=\"298\" x2=\"111\" y2=\"20\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><polygon points=\"320,186.4 312,182.4 312,190.4\" fill=\"#1B2264\"/><polygon points=\"111,14 107,22 115,22\" fill=\"#1B2264\"/><text x=\"320\" y=\"177.4\" font-family=\"Roboto, sans-serif\" font-size=\"14\" font-style=\"italic\" fill=\"#1B2264\">x</text><text x=\"120\" y=\"20\" font-family=\"Roboto, sans-serif\" font-size=\"14\" font-style=\"italic\" fill=\"#1B2264\">y</text><polyline points=\"78.64,28.7 80.38,37.06 82.11,45.27 83.84,53.33 85.58,61.24 87.31,69 89.04,76.61 90.78,84.07 92.51,91.38 94.24,98.54 95.98,105.55 97.71,112.41 99.44,119.12 101.18,125.67 102.91,132.08 104.64,138.34 106.38,144.45 108.11,150.4 109.84,156.21 111.58,161.87 113.31,167.38 115.04,172.73 116.78,177.94 118.51,183 120.24,187.9 121.98,192.66 123.71,197.26 125.44,201.72 127.18,206.02 128.91,210.18 130.64,214.18 132.38,218.04 134.11,221.74 135.84,225.3 137.58,228.7 139.31,231.96 141.04,235.06 142.78,238.01 144.51,240.82 146.24,243.47 147.98,245.97 149.71,248.33 151.44,250.53 153.18,252.58 154.91,254.48 156.64,256.24 158.38,257.84 160.11,259.29 161.84,260.59 163.58,261.74 165.31,262.74 167.04,263.6 168.78,264.3 170.51,264.85 172.24,265.25 173.98,265.5 175.71,265.6 177.44,265.55 179.18,265.35 180.91,265 182.64,264.5 184.38,263.85 186.11,263.04 187.84,262.09 189.58,260.99 191.31,259.74 193.04,258.34 194.78,256.79 196.51,255.08 198.24,253.23 199.98,251.23 201.71,249.08 203.44,246.77 205.18,244.32 206.91,241.72 208.64,238.96 210.38,236.06 212.11,233.01 213.84,229.8 215.58,226.45 217.31,222.94 219.04,219.29 220.78,215.49 222.51,211.53 224.24,207.43 225.98,203.17 227.71,198.76 229.44,194.21 231.18,189.5 232.91,184.65 234.64,179.64 236.38,174.48 238.11,169.18 239.84,163.72 241.58,158.11 243.31,152.36 245.04,146.45 246.78,140.39 248.51,134.18 250.24,127.83 251.98,121.32 253.71,114.66 255.44,107.85 257.18,100.89 258.91,93.78 260.64,86.53 262.38,79.12 264.11,71.56 265.84,63.85 267.58,55.99 269.31,47.98 271.04,39.82 272.78,31.51 273.36,28.7\" fill=\"none\" stroke=\"#324DC7\" stroke-width=\"2.5\" stroke-linejoin=\"round\"/><circle cx=\"111\" cy=\"160\" r=\"4\" fill=\"#324DC7\"/><circle cx=\"176\" cy=\"265.6\" r=\"4\" fill=\"#324DC7\"/><circle cx=\"241\" cy=\"160\" r=\"4\" fill=\"#324DC7\"/><text x=\"46\" y=\"201.4\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">−2</text><text x=\"78.5\" y=\"201.4\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">−1</text><text x=\"143.5\" y=\"201.4\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">1</text><text x=\"176\" y=\"201.4\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">2</text><text x=\"208.5\" y=\"201.4\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">3</text><text x=\"241\" y=\"201.4\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">4</text><text x=\"273.5\" y=\"201.4\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">5</text><text x=\"306\" y=\"201.4\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">6</text><text x=\"104\" y=\"296\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">−4</text><text x=\"104\" y=\"269.6\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">−3</text><text x=\"104\" y=\"243.2\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">−2</text><text x=\"104\" y=\"216.8\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">−1</text><text x=\"104\" y=\"164\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">1</text><text x=\"104\" y=\"137.6\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">2</text><text x=\"104\" y=\"111.2\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">3</text><text x=\"104\" y=\"84.8\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">4</text><text x=\"104\" y=\"58.4\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">5</text><text x=\"104\" y=\"32\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">6</text><text x=\"104\" y=\"201.4\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">0</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-4$"
+        },
+        {
+          "id": "B",
+          "text": "$-2$"
+        },
+        {
+          "id": "C",
+          "text": "$0$"
+        },
+        {
+          "id": "D",
+          "text": "$4$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The graph has its vertex at $(2, -3)$ and passes through $(0, 1)$, so $f(x) = (x - 2)^2 - 3 = x^2 - 4x + 1$. Setting $x^2 - 4x + 1 = mx + 1$ gives $x^2 - (4 + m)x = 0$, or $x(x - 4 - m) = 0$. The solutions are $x = 0$ and $x = 4 + m$. There is only one solution when $4 + m = 0$, so $m = -4$.\n\nChoice B is incorrect. This is the slope of the line through $(0, 1)$ and the vertex, $(2, -3)$. That line meets the graph at both of those points.\n\nChoice C is incorrect. The line $y = 1$ meets the graph at two points, $(0, 1)$ and $(4, 1)$.\n\nChoice D is incorrect. This has the wrong sign. The line $y = 4x + 1$ meets the graph at $x = 0$ and $x = 8$."
+    },
+    {
+      "id": "M-0711",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In the equation $2x^2 + bx - 18 = 0$, $b$ is a positive constant. If one solution to the equation is $-4$ times the other solution, what is the value of $b$?",
+      "acceptedAnswers": {
+        "exactRational": "9",
+        "acceptedDecimals": [
+          "9"
+        ],
+        "displayAnswer": "9"
+      },
+      "explanation": "Let the solutions be $r$ and $-4r$. Their product is $\\frac{-18}{2} = -9$, so $-4r^2 = -9$ and $r = \\frac{3}{2}$ or $r = -\\frac{3}{2}$. Their sum is $r - 4r = -3r$, and it equals $-\\frac{b}{2}$, so $b = 6r$. Because $b$ is positive, $r = \\frac{3}{2}$ and $b = 9$. Check: $2x^2 + 9x - 18 = (2x - 3)(x + 6)$, with solutions $\\frac{3}{2}$ and $-6$."
+    },
+    {
+      "id": "M-0712",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "What is the sum of the solutions to the equation $\\frac{1}{x^2} - \\frac{6}{x} + 8 = 0$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{1}{8}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{1}{6}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{3}{4}$"
+        },
+        {
+          "id": "D",
+          "text": "$6$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Let $u = \\frac{1}{x}$. The equation becomes $u^2 - 6u + 8 = 0$, or $(u - 2)(u - 4) = 0$. So $\\frac{1}{x} = 2$ or $\\frac{1}{x} = 4$, which gives $x = \\frac{1}{2}$ or $x = \\frac{1}{4}$. The sum is $\\frac{3}{4}$.\n\nChoice A is incorrect. This is the product of the solutions, $\\frac{1}{2} \\cdot \\frac{1}{4}$.\n\nChoice B is incorrect. This adds the values of $\\frac{1}{x}$, $2 + 4$, and then takes the reciprocal. Each solution has to be found before adding.\n\nChoice D is incorrect. This is the sum of the values of $\\frac{1}{x}$, not of the values of $x$."
+    },
+    {
+      "id": "M-0713",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "What is the product of all positive solutions to the equation $x^3 - 5x^2 - 4x + 20 = 0$?",
+      "acceptedAnswers": {
+        "exactRational": "10",
+        "acceptedDecimals": [
+          "10"
+        ],
+        "displayAnswer": "10"
+      },
+      "explanation": "Group the terms: $x^2(x - 5) - 4(x - 5) = 0$, so $(x^2 - 4)(x - 5) = 0$, or $(x - 2)(x + 2)(x - 5) = 0$. The solutions are $2$, $-2$ and $5$. The positive solutions are $2$ and $5$, and their product is $10$."
+    },
+    {
+      "id": "M-0714",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The function $h(t) = -5t^2 + 30t + 10$ models the height, in meters, of a firework above the ground $t$ seconds after it is launched. According to the model, for how many seconds is the firework at least $35$ meters above the ground?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$3$"
+        },
+        {
+          "id": "B",
+          "text": "$4$"
+        },
+        {
+          "id": "C",
+          "text": "$5$"
+        },
+        {
+          "id": "D",
+          "text": "$6$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Find when the height is exactly $35$ meters: $-5t^2 + 30t + 10 = 35$, or $t^2 - 6t + 5 = 0$. Factoring gives $(t - 1)(t - 5) = 0$, so $t = 1$ or $t = 5$. The graph of $h$ opens downward, so the height is at least $35$ meters between these times, which is $5 - 1 = 4$ seconds.\n\nChoice A is incorrect. This is the time, in seconds, when the firework is highest.\n\nChoice C is incorrect. This is when the firework falls back to $35$ meters. It was below $35$ meters for the first second.\n\nChoice D is incorrect. This is the sum of the two times, $1 + 5$, instead of the difference."
     }
   ]
 }
