@@ -1264,6 +1264,156 @@
       "explanation": "Choice C is the best answer. \"She poses the same question\" is an independent clause, and the colon correctly introduces the question itself. Choice A is incorrect because a comma isn't strong enough to join an independent clause to a complete direct question. Choice B is incorrect because nothing separates the statement from the question it introduces. Choice D is incorrect because a semicolon joins two parallel statements, but here the second part is the question that the first part announces, which calls for a colon."
     },
     {
+      "id": "RW-0801",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Restorers have analyzed the ceiling of the Ferrante chapel to learn how its colors were made. The three pigments that the workshop used ______ red ocher, a green earth from Verona, and a blue ground from a semiprecious stone.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "most were:"
+        },
+        {
+          "id": "B",
+          "text": "most, were"
+        },
+        {
+          "id": "C",
+          "text": "most were,"
+        },
+        {
+          "id": "D",
+          "text": "most were"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. No punctuation should separate the verb \"were\" from the list that completes it or from the subject, \"The three pigments that the workshop used most.\" Choice A is incorrect because a colon can't separate the verb \"were\" from the words that complete it. Choice B is incorrect because a single comma can't separate the subject from its verb, \"were.\" Choice C is incorrect because a comma can't separate the verb \"were\" from the words that complete it."
+    },
+    {
+      "id": "RW-0802",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "A swan can weigh more than ten kilograms, which is close to the limit for a flying bird. Biologists have long asked how an animal so heavy lifts itself off the ______ 2021 study used waterproof sensors to find out.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "water? A"
+        },
+        {
+          "id": "B",
+          "text": "water a"
+        },
+        {
+          "id": "C",
+          "text": "water. A"
+        },
+        {
+          "id": "D",
+          "text": "water, a"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The period correctly ends the first sentence, which reports the question that biologists asked instead of asking it directly. Choice A is incorrect because the first sentence is a statement about what biologists have asked, not a direct question, so it can't end with a question mark. Choice B is incorrect because two independent clauses can't be joined without any punctuation. Choice D is incorrect because a comma alone can't join two independent clauses."
+    },
+    {
+      "id": "RW-0803",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "The oldest public clock in the city of Lindau was built in 1602 by Marta Hessel, a locksmith by ______ workshop, only a few streets away, also made the iron gates of the town hall.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "trade. Her"
+        },
+        {
+          "id": "B",
+          "text": "trade, and, her"
+        },
+        {
+          "id": "C",
+          "text": "trade her"
+        },
+        {
+          "id": "D",
+          "text": "trade, her"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The period correctly separates two sentences. The first ends with \"a locksmith by trade,\" and the second begins with a new subject, \"Her workshop.\" Choice B is incorrect because the comma after \"and\" wrongly separates the conjunction from the clause it introduces. Choice C is incorrect because two independent clauses can't be joined without any punctuation. Choice D is incorrect because a comma alone can't join two independent clauses."
+    },
+    {
+      "id": "RW-0804",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Drawing a plant accurately takes far longer than photographing it. In a memoir about her thirty years at the city's botanical garden, scientist and ______ that a single orchid once took her eleven weeks to finish.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "illustrator Talia Brennick, recalls"
+        },
+        {
+          "id": "B",
+          "text": "illustrator Talia Brennick recalls"
+        },
+        {
+          "id": "C",
+          "text": "illustrator, Talia Brennick recalls"
+        },
+        {
+          "id": "D",
+          "text": "illustrator, Talia Brennick, recalls"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The words \"scientist and illustrator\" are a title placed before the name, so no commas are needed around the name or between the subject and its verb, \"recalls.\" Choice A is incorrect because a single comma can't separate the subject from its verb, \"recalls.\" Choice C is incorrect because a title that comes right before a name shouldn't be separated from it with a comma. Choice D is incorrect because the name isn't extra information. Without it, \"scientist and illustrator\" can't stand alone as the subject."
+    },
+    {
+      "id": "RW-0805",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "The dealer swore that the portrait was painted in 1710, but one detail troubled the museum's staff. If the portrait really was that old, how could it contain a shade of blue that no chemist had made before ______ question went unanswered for months.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1820, the"
+        },
+        {
+          "id": "B",
+          "text": "1820? The"
+        },
+        {
+          "id": "C",
+          "text": "1820. The"
+        },
+        {
+          "id": "D",
+          "text": "1820 the"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The question mark correctly ends a direct question, which begins its main clause with \"how could it contain.\" The next word then begins a new sentence. Choice A is incorrect because a comma can't end a direct question or join two independent clauses. Choice C is incorrect because the first sentence asks a direct question, so it must end with a question mark, not a period. Choice D is incorrect because a direct question and the sentence that follows it can't be run together without punctuation."
+    },
+    {
       "id": "RW-0075",
       "section": "rw",
       "domain": "Standard English Conventions",
@@ -2312,6 +2462,606 @@
       ],
       "correctAnswer": "D",
       "explanation": "Choice D is the best answer. The comma after \"fertilizer\" closes the clause \"who can harvest it several times a year without using fresh water or fertilizer.\" The conjunction \"and\" then joins \"to farmers\" with \"to the chemists.\" Choice A is incorrect because the supplementary clause that begins with \"who\" is never closed, so the chemists seem to be part of it. Choice B is incorrect because a semicolon can't close a supplementary clause opened by a comma, and \"to the chemists\" isn't an independent clause. Choice C is incorrect because a colon can't close a supplementary clause opened by a comma."
+    },
+    {
+      "id": "RW-0781",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "A burst pipe flooded the basement of the Corwen town library last winter. The repair log lists three kinds of damage: stained covers, which were mostly on the lowest shelves; torn ______ mold, which had spread through a whole box of atlases.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "pages, usually near the spine; and"
+        },
+        {
+          "id": "B",
+          "text": "pages; usually near the spine, and"
+        },
+        {
+          "id": "C",
+          "text": "pages, usually near the spine, and"
+        },
+        {
+          "id": "D",
+          "text": "pages, usually near the spine: and"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Two of the items in this list contain commas of their own, so semicolons separate the items. A comma sets off the detail \"usually near the spine,\" and a semicolon before \"and\" ends the second item. Choice B is incorrect because the semicolon separates the detail \"usually near the spine\" from the torn pages that it describes. Choice C is incorrect because the items in this list are separated by semicolons, so a comma can't end the second item. Choice D is incorrect because a colon can't be used to separate the items in a list."
+    },
+    {
+      "id": "RW-0782",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "For two centuries, visitors to the palace admired a set of love letters said to be in the queen's own handwriting. That the letters had been copied by a forger with a steady ______ clear only when a chemist dated the ink.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "hand, became"
+        },
+        {
+          "id": "B",
+          "text": "hand: became"
+        },
+        {
+          "id": "C",
+          "text": "hand became"
+        },
+        {
+          "id": "D",
+          "text": "hand; became"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The whole clause \"That the letters had been copied by a forger with a steady hand\" is the subject of the verb \"became.\" No punctuation should separate a subject from its verb. Choice A is incorrect because a single comma can't separate the subject, which is the clause beginning with \"That,\" from its verb, \"became.\" Choice B is incorrect because a colon can't separate a subject from its verb. Choice D is incorrect because a semicolon can't separate a subject from its verb."
+    },
+    {
+      "id": "RW-0783",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Gilders handle gold leaf with a soft brush because the touch of a finger can destroy it. So thin is the leaf used on most picture ______ a stack of a thousand sheets would be only about as thick as one sheet of paper.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "frames, that"
+        },
+        {
+          "id": "B",
+          "text": "frames; that"
+        },
+        {
+          "id": "C",
+          "text": "frames. That"
+        },
+        {
+          "id": "D",
+          "text": "frames that"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The sentence uses the pattern \"so . . . that.\" The clause beginning with \"that\" completes the idea begun by \"So thin,\" so no punctuation should come between them. Choice A is incorrect because a comma breaks up the \"so . . . that\" pattern, whose second part is essential to the sentence. Choice B is incorrect because a semicolon can't join a main clause to the dependent clause that completes it. Choice C is incorrect because a period leaves the clause beginning with \"That\" as a sentence fragment."
+    },
+    {
+      "id": "RW-0784",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Ferries still cross the Strait of Kell every hour, though far fewer people use them now. The first—and, until 1998, the ______ across the strait was a narrow railway span that carried coal trains but no cars.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "only, bridge"
+        },
+        {
+          "id": "B",
+          "text": "only—bridge"
+        },
+        {
+          "id": "C",
+          "text": "only; bridge"
+        },
+        {
+          "id": "D",
+          "text": "only bridge"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The words \"and, until 1998, the only\" interrupt the phrase \"The first bridge.\" Because a dash opens the interruption, a dash must close it. Choice A is incorrect because an interruption that opens with a dash can't be closed with a comma. Choice C is incorrect because an interruption that opens with a dash can't be closed with a semicolon. Choice D is incorrect because the interruption that opens with a dash is never closed."
+    },
+    {
+      "id": "RW-0785",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Few records of ordinary sailors survive from the 1840s, which makes one collection in Port Ellery especially valuable. It holds the diary of a ship's cook, who wrote every evening for eleven ______ the letters that his wife sent to him at harbors around the world.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "years and"
+        },
+        {
+          "id": "B",
+          "text": "years; and"
+        },
+        {
+          "id": "C",
+          "text": "years, and"
+        },
+        {
+          "id": "D",
+          "text": "years: and"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The comma after \"years\" closes the supplementary clause \"who wrote every evening for eleven years.\" The conjunction \"and\" then joins the two things the collection holds: the diary and the letters. Choice A is incorrect because the supplementary clause that begins with \"who\" is never closed, so the letters seem to be part of what the cook wrote. Choice B is incorrect because a supplementary clause opened by a comma can't be closed with a semicolon, and \"the letters that his wife sent\" isn't an independent clause. Choice D is incorrect because a supplementary clause opened by a comma can't be closed with a colon."
+    },
+    {
+      "id": "RW-0786",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "The island of Tavoro is so steep that no biologist had ever reached its central valley on foot. In 2017, a team was lowered in by helicopter and came back with 412 ______ never been described by science.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "beetles, many of which had"
+        },
+        {
+          "id": "B",
+          "text": "beetles; many of which had"
+        },
+        {
+          "id": "C",
+          "text": "beetles, many of them had"
+        },
+        {
+          "id": "D",
+          "text": "beetles, many had"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The comma and the relative pronoun \"which\" correctly attach the dependent clause \"many of which had never been described by science\" to the noun it describes, \"beetles.\" Choice B is incorrect because a semicolon can't join a dependent clause beginning with \"many of which\" to an independent clause. Choice C is incorrect because \"many of them had never been described by science\" is an independent clause, and a comma alone can't join it to the one before it. Choice D is incorrect because \"many had never been described by science\" is an independent clause, and a comma alone can't join it to the one before it."
+    },
+    {
+      "id": "RW-0787",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Violin maker Oskar Lindgard buys maple long before he plans to use it. He stacks the planks in an open shed, where they dry for as long as ten ______ the wood while it is still damp would leave the finished violin likely to shrink and crack.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "years and carving"
+        },
+        {
+          "id": "B",
+          "text": "years carving"
+        },
+        {
+          "id": "C",
+          "text": "years, carving"
+        },
+        {
+          "id": "D",
+          "text": "years. Carving"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. \"Carving the wood while it is still damp\" is the subject of the verb \"would leave,\" so these words begin a new independent clause. The period correctly separates the two sentences. Choice A is incorrect because joining two long independent clauses with \"and\" requires a comma before the conjunction, and without it Lindgard's planks seem to be doing the carving. Choice B is incorrect because two independent clauses can't be joined without any punctuation. Choice C is incorrect because \"carving the wood\" is the subject of a second independent clause, and a comma alone can't join two independent clauses."
+    },
+    {
+      "id": "RW-0788",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "The Merrin Reservoir hides more than water. When it is full, its surface lies just a meter below the coast road; when it is nearly ______ stone walls of a village that was flooded in 1936 rise out of the mud.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "empty. The"
+        },
+        {
+          "id": "B",
+          "text": "empty, the"
+        },
+        {
+          "id": "C",
+          "text": "empty: the"
+        },
+        {
+          "id": "D",
+          "text": "empty; the"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The comma correctly separates the introductory dependent clause \"when it is nearly empty\" from the independent clause that follows it. Choice A is incorrect because a period leaves the dependent clause \"when it is nearly empty\" without a main clause to complete it. Choice C is incorrect because a colon can't follow the dependent clause \"when it is nearly empty.\" Choice D is incorrect because a semicolon can't join an introductory dependent clause to the independent clause that follows it."
+    },
+    {
+      "id": "RW-0789",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "The dwarf violet grows in thin soil high in the Karst Mountains. Its seeds are spread not only by wind, as those of its lowland relatives ______ by ants, which carry the seeds underground and eat their oily coating.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "are but also"
+        },
+        {
+          "id": "B",
+          "text": "are. But also"
+        },
+        {
+          "id": "C",
+          "text": "are; but also"
+        },
+        {
+          "id": "D",
+          "text": "are, but also"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The comma after \"are\" closes the supplementary clause \"as those of its lowland relatives are.\" The sentence can then finish the pattern \"not only by wind . . . but also by ants.\" Choice A is incorrect because the supplementary clause that begins with \"as\" is opened with a comma but never closed. Choice B is incorrect because a period makes the words that follow it a sentence fragment and breaks up the \"not only . . . but also\" pattern. Choice C is incorrect because a semicolon can't close a supplementary clause opened by a comma or separate the two parts of the \"not only . . . but also\" pattern."
+    },
+    {
+      "id": "RW-0790",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Two stone lighthouses mark the entrance to Skerrow harbor. The ______ has guided ships since 1820; the other, on the southern breakwater, was not added until 1904, when the harbor was widened for steamships.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "lighthouse, on the northern point,"
+        },
+        {
+          "id": "B",
+          "text": "lighthouse, on the northern point"
+        },
+        {
+          "id": "C",
+          "text": "lighthouse on the northern point"
+        },
+        {
+          "id": "D",
+          "text": "lighthouse on the northern point,"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. There are two lighthouses, so \"on the northern point\" is needed to tell readers which one is meant. Essential information isn't set off with punctuation, and none should separate the subject from its verb, \"has guided.\" Choice A is incorrect because the commas treat \"on the northern point\" as extra information, but readers need it to know which of the two lighthouses is meant. Choice B is incorrect because a single comma can't come between the subject and its verb, and \"on the northern point\" is essential information. Choice D is incorrect because a single comma can't separate the subject from its verb, \"has guided.\""
+    },
+    {
+      "id": "RW-0791",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Visitors to the town hall in Velden often step back when they see its tower, which tilts toward the street. The tower is not ______ architect, who disliked right angles, deliberately designed it to lean by exactly four degrees.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "sinking, however its"
+        },
+        {
+          "id": "B",
+          "text": "sinking, however; its"
+        },
+        {
+          "id": "C",
+          "text": "sinking, however, its"
+        },
+        {
+          "id": "D",
+          "text": "sinking; however, its"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The word \"however\" contrasts the first clause, \"The tower is not sinking,\" with what visitors fear, so it belongs to that clause. The semicolon then correctly joins two independent clauses. Choice A is incorrect because a comma alone can't join two independent clauses, and \"however\" must be set off from the rest of its clause. Choice C is incorrect because commas alone can't join two independent clauses. Choice D is incorrect because placing \"however\" after the semicolon suggests that the architect's design contrasts with the fact that the tower is not sinking, but the design explains that fact."
+    },
+    {
+      "id": "RW-0792",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "In the spring of 1931, five geologists set out to study rocks near the top of Mount Ostra. Only after the last of the snow had melted from the upper ______ they reach the shelter where they had stored their food the previous fall.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "trail could"
+        },
+        {
+          "id": "B",
+          "text": "trail. Could"
+        },
+        {
+          "id": "C",
+          "text": "trail; could"
+        },
+        {
+          "id": "D",
+          "text": "trail, could"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. When a sentence opens with \"Only after,\" the helping verb comes before the subject: \"Only after . . . could they reach.\" No punctuation should separate the opening from the rest of this clause. Choice B is incorrect because a period leaves \"Only after the last of the snow had melted from the upper trail\" as a sentence fragment. Choice C is incorrect because a semicolon can't separate an introductory phrase from the main clause that it belongs to. Choice D is incorrect because a comma can't separate the opening phrase \"Only after . . . trail\" from the verb \"could\" when the subject and verb are reversed in this way."
+    },
+    {
+      "id": "RW-0793",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Cork is light, soft, and easy to cut, but so are many other materials. What makes it ideal for bottles is a less obvious ______ it is squeezed from its ends, it hardly bulges at the sides, so it slides into a narrow neck without getting stuck.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "quality, and, when"
+        },
+        {
+          "id": "B",
+          "text": "quality, when"
+        },
+        {
+          "id": "C",
+          "text": "quality: when"
+        },
+        {
+          "id": "D",
+          "text": "quality when"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The colon correctly follows an independent clause and introduces an explanation of the \"less obvious quality\" that the clause mentions. Choice A is incorrect because the commas around \"and\" wrongly set it off as an interruption, when it should join the two independent clauses. Choice B is incorrect because a comma alone can't join two independent clauses. The second one is \"it hardly bulges at the sides.\" Choice D is incorrect because two independent clauses can't be joined without any punctuation."
+    },
+    {
+      "id": "RW-0794",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "In old paintings, comets often drag a single bright tail behind them like a kite string. In fact, a comet's tails—there are usually two, one of dust and one of ______ mostly away from the Sun, even when the comet is traveling away from it too.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "gas point"
+        },
+        {
+          "id": "B",
+          "text": "gas, point"
+        },
+        {
+          "id": "C",
+          "text": "gas. Point"
+        },
+        {
+          "id": "D",
+          "text": "gas—point"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The words \"there are usually two, one of dust and one of gas\" interrupt the main clause \"a comet's tails point mostly away from the Sun.\" Because a dash opens the interruption, a dash must close it. Choice A is incorrect because the interruption that opens with a dash is never closed. Choice B is incorrect because an interruption that opens with a dash can't be closed with a comma. Choice C is incorrect because a period leaves the subject \"a comet's tails\" without its verb and the words after it without a subject."
+    },
+    {
+      "id": "RW-0795",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Making olive oil takes patience as well as force. A heavy mill first crushes the olives, pits and all, into a thick ______ paste is stirred slowly for about half an hour, which lets tiny drops of oil join into larger ones.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "paste; then the"
+        },
+        {
+          "id": "B",
+          "text": "paste, then the"
+        },
+        {
+          "id": "C",
+          "text": "paste, the"
+        },
+        {
+          "id": "D",
+          "text": "paste then the"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. \"Then\" is an adverb, not a conjunction, so it can't join two independent clauses by itself. The semicolon correctly joins them. Choice B is incorrect because a comma and the adverb \"then\" can't join two independent clauses. Choice C is incorrect because a comma alone can't join two independent clauses. Choice D is incorrect because two independent clauses can't be joined without punctuation, and \"then\" is an adverb, not a conjunction."
+    },
+    {
+      "id": "RW-0796",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "To choose a paint for the new history museum, conservators ran a yearlong test. They compared how quickly a strip of red paint faded in the north gallery, which has no ______ how quickly an identical strip faded in the glass-roofed lobby.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "windows; with"
+        },
+        {
+          "id": "B",
+          "text": "windows, with"
+        },
+        {
+          "id": "C",
+          "text": "windows. With"
+        },
+        {
+          "id": "D",
+          "text": "windows with"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The comma after \"windows\" closes the supplementary clause \"which has no windows.\" The sentence can then finish the comparison: \"compared how quickly . . . with how quickly.\" Choice A is incorrect because a semicolon can't close a supplementary clause opened by a comma, and the words after it aren't an independent clause. Choice C is incorrect because a period leaves the comparison unfinished and makes the words that follow it a sentence fragment. Choice D is incorrect because the supplementary clause that begins with \"which\" is opened with a comma but never closed."
+    },
+    {
+      "id": "RW-0797",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "When divers first reached the wreck of the Halcyon in 1987, they brought up very little. By 2004, that had changed. Iron rivets, coils of rope, barrels of pitch, a cracked ______ that could be lifted had been cleaned, photographed, and given a number.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "bell—everything"
+        },
+        {
+          "id": "B",
+          "text": "bell, everything"
+        },
+        {
+          "id": "C",
+          "text": "bell everything"
+        },
+        {
+          "id": "D",
+          "text": "bell; everything"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The dash correctly sets off the opening list from the main clause, whose subject, \"everything that could be lifted,\" sums up the items in the list. Choice B is incorrect because a comma makes \"everything\" look like one more item in the list instead of the subject of the main clause. Choice C is incorrect because some punctuation is needed to separate the opening list from the main clause. Choice D is incorrect because a semicolon can't follow the opening list, which isn't an independent clause."
+    },
+    {
+      "id": "RW-0798",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Glaciers can carry objects for years before giving them up. A weather sensor that researchers buried in the Hallet Glacier in 2009 and never heard from ______ out of the ice last summer, eleven kilometers down the valley.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "again, washed"
+        },
+        {
+          "id": "B",
+          "text": "again; washed"
+        },
+        {
+          "id": "C",
+          "text": "again washed"
+        },
+        {
+          "id": "D",
+          "text": "again. Washed"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The subject of the sentence is \"A weather sensor that researchers buried . . . and never heard from again,\" and its verb is \"washed.\" No punctuation should separate a subject from its verb. Choice A is incorrect because a single comma can't separate the subject from its verb, \"washed.\" Choice B is incorrect because a semicolon can't separate a subject from its verb. Choice D is incorrect because a period leaves both the long subject and the words that follow it as sentence fragments."
+    },
+    {
+      "id": "RW-0799",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "The schooner Annika left Bergen in October 1889 with a crew of nine and was never seen again. Nothing in the captain's letters, not even in the long one that he mailed on the morning the ship ______ that he expected trouble.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "sailed; suggests"
+        },
+        {
+          "id": "B",
+          "text": "sailed, suggests"
+        },
+        {
+          "id": "C",
+          "text": "sailed—suggests"
+        },
+        {
+          "id": "D",
+          "text": "sailed suggests"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The comma after \"sailed\" closes the supplementary phrase that begins with \"not even.\" The subject, \"Nothing in the captain's letters,\" can then connect with its verb, \"suggests.\" Choice A is incorrect because a semicolon can't close a supplementary phrase opened by a comma or separate a subject from its verb. Choice C is incorrect because a supplementary phrase opened by a comma can't be closed with a dash. Choice D is incorrect because the supplementary phrase that begins with \"not even\" is opened with a comma but never closed."
+    },
+    {
+      "id": "RW-0800",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Newspapers at home reported that freezing temperatures had stopped the 1936 expedition just short of the summit. It was not the cold, the team's leader later wrote, but the endless ______ forced them to turn back.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "wind, that"
+        },
+        {
+          "id": "B",
+          "text": "wind; that"
+        },
+        {
+          "id": "C",
+          "text": "wind: that"
+        },
+        {
+          "id": "D",
+          "text": "wind that"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The sentence uses the pattern \"It was not . . . but . . . that.\" The words beginning with \"that\" are essential to this pattern, so no punctuation should come before them. Choice A is incorrect because a comma breaks up the \"It was . . . that\" pattern, whose second part is essential to the sentence. Choice B is incorrect because a semicolon can't separate the parts of the \"It was . . . that\" pattern, because the words after it aren't an independent clause. Choice C is incorrect because a colon can't separate the parts of the \"It was . . . that\" pattern."
     }
   ]
 }
