@@ -212,6 +212,35 @@ describe("Question Banks & Schema Validator", () => {
     expect(repeats.map((q) => q.id)).toEqual([]);
   });
 
+  it("never calls someone he or she unless the text does", () => {
+    const WORDS = [
+      [/\b(she|hers?|herself)\b/i, /\b(woman|women|mother|grandmother|sister|daughter|wife|aunt|girl|queen|mrs)\b/i],
+      [/\b(he|him|his|himself)\b/i, /\b(man|men|father|grandfather|grandpa|brother|son|husband|uncle|boy|king|mr)\b/i],
+    ] as const;
+    // RW-0419 offers "him" as a wrong answer about sloths; RW-0593 is about the real Ada Lovelace.
+    const FINE = ["RW-0419", "RW-0593"];
+    const wrong = [miniRunBank, ...RW_BANKS.map(([, b]) => b), ...MATH_BANKS.map(([, b]) => b), ...FULL_TOPICS]
+      .flatMap((bank) => bank.questions as Question[])
+      .filter((q) => {
+        if (FINE.includes(q.id)) return false;
+        const choices = q.type === "mcq" ? q.choices : [];
+        const right = choices.find((c) => q.type === "mcq" && c.id === q.correctAnswer)?.text ?? "";
+        const passage = q.passage ?? q.prompt;
+        const text = passage.includes("___") ? `${passage} ${right}` : passage;
+        const rest = [q.passage ? q.prompt : "", ...choices.map((c) => c.text), q.explanation].join(" ");
+        // In a two-text question, "She would argue" needs a "she" in that person's own text.
+        const asked = /how would .*?\(Text ([12])\)/.exec(q.prompt)?.[1];
+        const own = asked ? passage.split("Text 2")[Number(asked) - 1] : "";
+        return WORDS.some(
+          ([pronoun, noun]) =>
+            (pronoun.test(rest) && !pronoun.test(text) && !noun.test(text)) ||
+            (asked && choices.some((c) => pronoun.test(c.text.split(" ")[0])) && !pronoun.test(own)),
+        );
+      })
+      .map((q) => q.id);
+    expect(wrong).toEqual([]);
+  });
+
   it("runs every topic from easy to hard", () => {
     const levels = ["easy", "medium", "hard"];
     const jumpsBack = FULL_TOPICS.filter(({ questions }) =>
