@@ -41,6 +41,19 @@ describe("MathText line breaks", () => {
     expect(long.lastElementChild?.tagName).toBe("SPAN");
   });
 
+  it("shows two prices in one text as prices, not as math", () => {
+    const text = "A pass costs $14 per week and $45 per month, a rise of $2-$3.";
+    const { container } = render(<MathText text={text} />);
+    expect(container.querySelectorAll(".katex")).toHaveLength(0);
+    expect(container.textContent).toBe(text);
+  });
+
+  it("still finds math that comes after a price", () => {
+    const { container } = render(<MathText text="It costs $5 to rent $x$ boats." />);
+    expect(container.querySelectorAll(".katex")).toHaveLength(1);
+    expect(container.textContent).toContain("It costs $5 to rent ");
+  });
+
   it("has no long list of numbers inside one piece of math, which phones would cut off", () => {
     const questions = Object.values(POOL).flatMap((topic) => topic.questions);
     expect(questions.length).toBeGreaterThan(900);

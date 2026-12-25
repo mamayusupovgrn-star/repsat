@@ -44,7 +44,9 @@ function tokenizeMathText(input: string): TextSegment[] {
       while (closeIdx > 0 && input[closeIdx - 1] === "\\") closeIdx = input.indexOf("$", closeIdx + 1);
       if (closeIdx > i + 1) {
         const inner = input.slice(i + 1, closeIdx);
-        if (!inner.includes("\n")) {
+        // "costs $14 and $45": a $ after a space, or right before a digit, starts a price and can't end math
+        const price = /\s$/.test(inner) || /\d/.test(input[closeIdx + 1] ?? "");
+        if (!price && !inner.includes("\n")) {
           flushText(i);
           segments.push({ type: "inline", content: inner.trim() });
           i = closeIdx + 1;

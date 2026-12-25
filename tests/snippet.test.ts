@@ -19,6 +19,11 @@ describe("the one-line preview of a question", () => {
     expect(short("a total of $\\$45$ for $x$ tickets")).toBe("a total of $45 for x tickets");
   });
 
+  it("keeps the dollar sign of a price", () => {
+    expect(short("The agency introduced flat $2 passes, down from $3.20")).toBe("The agency introduced flat $2 passes, down from $3.20");
+    expect(short("A ticket costs $5 for $x$ riders and $\\$2$ more later")).toBe("A ticket costs $5 for x riders and $2 more later");
+  });
+
   it("leaves no code in any question's preview", () => {
     const withCode = ALL.map(snippet).filter((text) => /[\\{}]|sqrt|overline/.test(text));
     expect(withCode).toEqual([]);
