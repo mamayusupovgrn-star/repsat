@@ -1144,6 +1144,66 @@
       "explanation": "Choice A is the best answer. The text presents the usual explanation that coffee drew customers, then gives Strand's argument, based on diaries and shop records, that many people came mainly for news and conversation. Choice B is incorrect because the text does not describe how coffee arrived in London. Choice C is incorrect because although the text says coffeehouses offered newspapers for free, it makes no claim about what newspapers cost elsewhere. Choice D is incorrect because Strand relies on diaries as evidence; the text does not question their reliability."
     },
     {
+      "id": "RW-0654",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Early photographs rarely show people smiling, and the usual explanation is technical: exposures took so long that a smile could not be held. By the 1870s, however, an exposure often took only a few seconds, and sitters went on looking solemn for decades. Historian Bertil Yamanaka looks instead to painting. In painted portraits, he notes, a broad grin had long been the mark of fools and drunkards, and people who sat for a photograph expected it to follow the same rules.",
+      "prompt": "Which choice best describes the function of the second sentence in the overall structure of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It states the explanation that Yamanaka prefers to the usual one."
+        },
+        {
+          "id": "B",
+          "text": "It provides a technical detail that supports the usual explanation."
+        },
+        {
+          "id": "C",
+          "text": "It describes the change that led people to begin smiling in photographs."
+        },
+        {
+          "id": "D",
+          "text": "It points out a fact that the usual explanation does not account for."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The usual explanation is that exposures were too long. The second sentence notes that people still looked solemn after exposures became short, which that explanation cannot account for. Choice A is incorrect because Yamanaka's explanation, which involves painted portraits, comes later in the text. Choice B is incorrect because the detail about shorter exposures counts against the usual explanation, as the word \"however\" signals. Choice C is incorrect because the second sentence says that people went on looking solemn after the change."
+    },
+    {
+      "id": "RW-0661",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "In the fishing port of Abelsund, every boat is painted in at least two bright colors. Visitors tend to assume that the custom is decorative. Harbormaster Ragna Thiessen tells them otherwise: in the heavy fog that covers the coast for much of the year, crews learned to recognize one another's boats by their color pairs long before radios were common. The pairs are still handed down within families, and no two boats in the port share one.",
+      "prompt": "Which choice best describes the main purpose of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To describe how fishing crews on a foggy coast find their way back to their home port"
+        },
+        {
+          "id": "B",
+          "text": "To explain the practical origin of a custom that is often taken to be ornamental"
+        },
+        {
+          "id": "C",
+          "text": "To argue that a town should protect a custom threatened by new technology"
+        },
+        {
+          "id": "D",
+          "text": "To show how visitors have changed the way a town presents itself"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Visitors assume that the painted boats are decorative, but Thiessen explains that the color pairs allowed crews to recognize one another in fog. Choice A is incorrect because the colors helped crews recognize one another's boats, not find the port. Choice C is incorrect because radios are mentioned only to show how old the custom is, and the text says that the custom continues. Choice D is incorrect because the visitors only misunderstand the custom; the text does not say that they have changed it."
+    },
+    {
       "id": "RW-0031",
       "section": "rw",
       "domain": "Craft and Structure",
@@ -1712,6 +1772,486 @@
       ],
       "correctAnswer": "D",
       "explanation": "Choice D is the best answer. The text presents the usual view that the paintings record successful hunts, describes Hartley's finding that antelope bones were rare at nearby campsites, and then explains that she has modified rather than discarded the hunting interpretation, proposing that the paintings show hoped-for or especially memorable hunts. Choice A is incorrect because the bone evidence does not support the common interpretation, and Hartley revises it rather than rejecting it. Choice B is incorrect because the text begins with one interpretation, and Hartley's proposal is a revision of it, not a choice in favor of an older view. Choice C is incorrect because the text does not describe excavation methods, and the list of remains serves only as evidence about the paintings."
+    },
+    {
+      "id": "RW-0645",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Experts who examine disputed signatures usually look for differences: a shaky line here, a misplaced loop there. Document examiner Celeste Mbeki suggests that they should worry at least as much about sameness. No one signs a name in exactly the same way twice, so when two signatures match in every detail, at least one of them was probably traced. In a review of sixty proven forgeries, Mbeki found that nearly a third had first been accepted as genuine precisely because they matched a known signature so well.",
+      "prompt": "Which choice best describes the function of the third sentence in the overall structure of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It acknowledges that differences between signatures are the clearest sign of forgery."
+        },
+        {
+          "id": "B",
+          "text": "It describes the usual method of examining signatures that Mbeki goes on to question."
+        },
+        {
+          "id": "C",
+          "text": "It presents a finding from Mbeki's review of proven forgeries."
+        },
+        {
+          "id": "D",
+          "text": "It gives the reasoning behind a suggestion that might otherwise seem surprising."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The second sentence makes the surprising suggestion that examiners should worry about sameness. The third explains why: real signatures always vary, so a perfect match points to tracing. Choice A is incorrect because the third sentence argues that a lack of differences can be a sign of forgery. Choice B is incorrect because the usual method, looking for differences, is described in the first sentence. Choice C is incorrect because the finding from the review comes in the last sentence, not the third."
+    },
+    {
+      "id": "RW-0646",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Museums that offer one free day a week generally do so to attract people who cannot afford a ticket. Sociologist Renzo Achebe surveyed visitors at four such museums and found that the free days drew mostly regular visitors who would otherwise have paid. One might conclude that the programs do not work. Achebe draws a different lesson: at the one museum that advertised its free day on buses and in laundromats rather than on its own website, first-time visitors made up more than half of the crowd.",
+      "prompt": "Which choice best describes the overall structure of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It states the aim of a practice, reports a disappointing result, and then offers evidence that success depends on how the practice is carried out."
+        },
+        {
+          "id": "B",
+          "text": "It presents a criticism of a practice, reports a survey that confirms the criticism, and then explains why the practice continues."
+        },
+        {
+          "id": "C",
+          "text": "It states the aim of a practice, reports evidence that the practice fails, and then recommends a different practice to replace it."
+        },
+        {
+          "id": "D",
+          "text": "It describes a practice, compares several museums that have adopted it, and then identifies the one that attracts the largest crowds of visitors on its free days."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The text gives the aim of free days, reports that they mostly drew regular visitors, and then turns to one museum where different advertising brought in many first-time visitors. Choice B is incorrect because the text begins with the aim of free days rather than a criticism, and it never explains why museums keep them. Choice C is incorrect because Achebe does not propose replacing free days; the last sentence shows that they can work when they are advertised differently. Choice D is incorrect because the last museum stands out for its share of first-time visitors, not for the size of its crowds."
+    },
+    {
+      "id": "RW-0647",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Lists of \"untranslatable\" words are popular: one language has a term for sunlight falling through leaves, another a term for the urge to pinch something cute. Linguist Oona Feraud enjoys such lists but objects to what readers often take from them. That a language has a single word for an experience, she notes, does not show that its speakers feel it more keenly, any more than the lack of a one-word English verb for \"go barefoot\" keeps English speakers from doing so. What such words do reveal, she suggests, is which experiences a community has found it useful to name quickly.",
+      "prompt": "Which choice best describes the main purpose of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To show that speakers of different languages experience the world differently"
+        },
+        {
+          "id": "B",
+          "text": "To distinguish between what the existence of certain words does and does not show"
+        },
+        {
+          "id": "C",
+          "text": "To explain why some experiences are harder to describe in English than in other languages"
+        },
+        {
+          "id": "D",
+          "text": "To argue that popular lists of unusual words often give the wrong meanings for them"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Feraud argues that having a single word for an experience \"does not show\" that speakers feel it more keenly, and she then says what such words \"do reveal.\" The text is built around that distinction. Choice A is incorrect because this is close to the conclusion that Feraud rejects. Choice C is incorrect because the remark about going barefoot is an example of a mistaken inference; the text does not discuss how hard anything is to describe in English. Choice D is incorrect because Feraud objects to the conclusions readers draw from the lists, not to the meanings the lists give."
+    },
+    {
+      "id": "RW-0648",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "The following text is from a short story. Ansel is visiting the farmhouse where he grew up.\n\nThe new owners had been kind about it. They had let him walk through every room, had apologized for the paint, and had pointed out with some pride the place on the pantry door where they had left the pencil marks that showed how tall he and his brother had been each birthday. Ansel thanked them. He said that the house looked well. It was only in the car that he noticed he had not once sat down, as one does not, in other people's houses, until one is asked.",
+      "prompt": "Which choice best describes the function of the last sentence in the overall structure of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It explains why Ansel left the house sooner than the owners expected."
+        },
+        {
+          "id": "B",
+          "text": "It suggests that Ansel disapproves of the changes that the new owners have made to the house since they moved in."
+        },
+        {
+          "id": "C",
+          "text": "It conveys, through a small detail, that Ansel has come to feel like a guest in the house."
+        },
+        {
+          "id": "D",
+          "text": "It reveals that Ansel wishes he had not agreed to visit the house."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Ansel realizes that he never sat down, as people wait to be asked in \"other people's houses.\" Without knowing it, he had behaved as a guest in what was once his home. Choice A is incorrect because the text never says that Ansel left early or that the owners expected him to stay. Choice B is incorrect because Ansel says that the house \"looked well,\" and the last sentence concerns his own behavior rather than anything the owners changed. Choice D is incorrect because Ansel notices something about his behavior, but the text does not say that he regrets the visit."
+    },
+    {
+      "id": "RW-0649",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Engineers often rank roads for repair by their condition: the worst are fixed first. The rule seems beyond dispute, yet transportation researcher Idris Falkenrath contends that it can leave a city with worse roads overall. Resurfacing a street that has just begun to crack costs about a fifth as much as rebuilding one that has crumbled, and the crumbled street will cost no more to rebuild next year than it does today. Falkenrath does not propose ignoring the worst streets, some of which are dangerous, but he would reserve part of every budget for those that are still in fair condition.",
+      "prompt": "Which choice best describes the main purpose of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To explain why cities have trouble paying for the road repairs they need"
+        },
+        {
+          "id": "B",
+          "text": "To argue that cities should stop spending money on streets that have already crumbled"
+        },
+        {
+          "id": "C",
+          "text": "To compare the costs of two methods of rebuilding streets in poor condition"
+        },
+        {
+          "id": "D",
+          "text": "To present a researcher's limited challenge to a seemingly sensible rule"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Falkenrath argues that the seemingly sensible rule of fixing the worst roads first can backfire. His challenge is limited, as the last sentence makes clear: he would not ignore the worst streets but would set aside part of the budget for others. Choice A is incorrect because the text is about how repair money should be divided, not about why it is scarce. Choice B is incorrect because the text says that Falkenrath \"does not propose ignoring the worst streets.\" Choice C is incorrect because the costs given are for different treatments of streets in different conditions, and they serve as support for Falkenrath's argument."
+    },
+    {
+      "id": "RW-0650",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "The following text is from a poem.\n\nI asked the river for its oldest word.\nIt gave me gravel, and it gave me foam,\nAnd then the call of one unhurried bird\nThat might have been the river, or its home.\nI asked again. It would not be so pressed.\nIt went around the question like a stone.\nSo I sat down, and let my asking rest,\nAnd heard, all evening, what I had been shown.",
+      "prompt": "Which choice best describes the overall structure of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It recounts the speaker's repeated question and then the speaker's realization that an answer had already been offered."
+        },
+        {
+          "id": "B",
+          "text": "It lists the sounds of a river and then contrasts them with the silence that comes with evening."
+        },
+        {
+          "id": "C",
+          "text": "It presents the speaker's mistaken belief about a river and then the event that proves the belief wrong."
+        },
+        {
+          "id": "D",
+          "text": "It describes the speaker's question, the river's failure to offer anything in reply, and the speaker's disappointed departure."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The speaker asks the river for its oldest word and later asks again. Only after giving up the question does the speaker hear \"what I had been shown,\" that is, what the river had already given. Choice B is incorrect because the speaker goes on hearing something \"all evening,\" so the poem does not end in silence. Choice C is incorrect because the poem follows a question and the way it comes to be answered; no belief about the river is stated and then disproved. Choice D is incorrect because the river gives gravel, foam, and a bird's call, and the speaker sits down to listen all evening rather than leaving."
+    },
+    {
+      "id": "RW-0651",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "How many medieval tales have been lost? It is tempting to call the question unanswerable, since a lost tale leaves, by definition, nothing to count. But literary scholar Vikram Estrada borrows a method that ecologists use to estimate how many species a survey has missed. If many of the tales we still have survive in just one copy, he reasons, then many others probably survive in none. By comparing the number of tales known from one copy with the number known from two, he arrives at an estimate of the loss.",
+      "prompt": "Which choice best describes the function of the second sentence in the overall structure of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It explains why a method used by ecologists cannot be applied to literature."
+        },
+        {
+          "id": "B",
+          "text": "It raises an apparent obstacle that the text goes on to address."
+        },
+        {
+          "id": "C",
+          "text": "It gives Estrada's reason for doubting the estimates made by other scholars."
+        },
+        {
+          "id": "D",
+          "text": "It answers the question posed in the first sentence."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The second sentence says that the question seems impossible to answer because lost tales cannot be counted. Beginning with \"But,\" the rest of the text describes a method that makes an estimate possible anyway. Choice A is incorrect because the rest of the text describes how Estrada does apply that method to literature. Choice C is incorrect because the text mentions no estimates by other scholars, and Estrada does not share the doubt expressed in the second sentence. Choice D is incorrect because the second sentence says only that the question may seem to have no answer; the estimate comes later."
+    },
+    {
+      "id": "RW-0652",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Bones tell paleontologists what an animal was; footprints, it is often said, tell them what it did. A trackway in the Orsa Basin seems a perfect example. Eleven sets of prints, all of one dinosaur species, run side by side in the same direction, apparently the trace of a herd. Paleontologist Greta Nwachukwu is not so sure. The prints lie along what was once a narrow strip of shore between cliffs and water, she observes, and eleven animals walking alone on eleven different days would have had little choice but to leave the same pattern.",
+      "prompt": "Which choice best describes the main purpose of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To present evidence that members of a dinosaur species traveled in groups"
+        },
+        {
+          "id": "B",
+          "text": "To describe how the landscape of a region affected where dinosaurs could live"
+        },
+        {
+          "id": "C",
+          "text": "To show that evidence that seems to record a behavior may have another explanation"
+        },
+        {
+          "id": "D",
+          "text": "To argue that footprints are generally less useful to paleontologists than fossilized bones are"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The side-by-side prints look like the trace of a herd, but Nwachukwu points out that lone animals on a narrow shore could have left the same pattern. Choice A is incorrect because this is the reading of the trackway that Nwachukwu calls into question. Choice B is incorrect because the narrow shore is mentioned to explain the pattern of the prints, not to show where dinosaurs lived. Choice D is incorrect because the first sentence gives bones and footprints different uses but does not rank them, and the text questions only one reading of one trackway."
+    },
+    {
+      "id": "RW-0653",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Chess masters who glance at a game in progress can rebuild the position from memory almost perfectly, a feat that might suggest that they simply have remarkable memories. When the pieces are placed on the board at random, however, the masters do little better than beginners. What they have stored, it seems, is not the places of single pieces but thousands of familiar patterns. Cognitive scientist Elif Strand has found something similar among electricians who are shown wiring diagrams and nurses who are shown patient charts.",
+      "prompt": "Which choice best describes the overall structure of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It presents an explanation of an ability, supports it with a test, and then identifies groups to which the explanation does not apply."
+        },
+        {
+          "id": "B",
+          "text": "It describes an ability, reports a test showing that the ability is rarer than was believed, and then names people in other fields who also turn out to have it."
+        },
+        {
+          "id": "C",
+          "text": "It describes an ability, uses a test result to replace one explanation of it with another, and then extends the new explanation to other fields."
+        },
+        {
+          "id": "D",
+          "text": "It presents two explanations of an ability, describes a test that fails to decide between them, and then proposes further research."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The text describes the masters' feat, uses the result with random positions to reject the idea of a remarkable memory in favor of stored patterns, and then reports something similar among electricians and nurses. Choice A is incorrect because the test undermines the first explanation, and the electricians and nurses are cases that fit the second one. Choice B is incorrect because the test with random positions concerns the cause of the ability, not how many people have it. Choice D is incorrect because the test does decide between the explanations, and the text does not call for further research."
+    },
+    {
+      "id": "RW-0655",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "The following text is from a novel. The narrator is describing his employer.\n\nMr. Pellerin never gave an order. He wondered aloud. He would stop beside a desk, look out of the window, and wonder whether the Lisbon letters had been answered, in the tone of a man wondering whether it might rain. New clerks, charmed, would agree that it was an interesting question. The rest of us had learned to reach for our pens, and we watched the new ones with the pity one feels for someone leaning comfortably on a gate that is about to open.",
+      "prompt": "Which choice best describes the main purpose of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To contrast Mr. Pellerin's kindness to new clerks with his severity toward experienced ones"
+        },
+        {
+          "id": "B",
+          "text": "To reveal the firm demands that lie behind Mr. Pellerin's mild manner"
+        },
+        {
+          "id": "C",
+          "text": "To suggest that Mr. Pellerin's vagueness causes important work to be left undone"
+        },
+        {
+          "id": "D",
+          "text": "To explain how Mr. Pellerin came to prefer hints to direct instructions"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Mr. Pellerin only \"wondered aloud,\" but the experienced clerks reached for their pens at once and pitied those who did not. Their reactions show that his remarks were really orders. Choice A is incorrect because he speaks to everyone in the same way; it is the clerks who respond differently. Choice C is incorrect because the experienced clerks understand Mr. Pellerin and begin writing at once. Choice D is incorrect because the text describes his habit but says nothing about how it developed."
+    },
+    {
+      "id": "RW-0656",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "When grain prices doubled in the winter of 1766, a crowd in the market town of Harnby seized wagonloads of wheat. Nineteenth-century writers called the event a riot and put it down to hunger. But the crowd, historian Philippa Drury points out, did not carry the wheat home. It sold the wheat in the market square at the old price and handed the money to the farmers. To Drury, this suggests less a mob driven by empty stomachs than a community enforcing its idea of a fair price.",
+      "prompt": "Which choice best describes the function of the fourth sentence in the overall structure of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It describes conduct that does not fit an earlier account of the event."
+        },
+        {
+          "id": "B",
+          "text": "It states the conclusion that Drury draws from the crowd's actions."
+        },
+        {
+          "id": "C",
+          "text": "It explains why the price of grain in Harnby had doubled."
+        },
+        {
+          "id": "D",
+          "text": "It describes the behavior that first led nineteenth-century writers to call the event a riot."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Nineteenth-century writers explained the event as a riot caused by hunger. The third and fourth sentences describe what the crowd did instead of eating the wheat, conduct that Drury finds at odds with that account. Choice B is incorrect because Drury's conclusion, that the crowd was enforcing a fair price, comes in the last sentence. Choice C is incorrect because the crowd sold the wheat after the price had doubled, and the text does not say why prices rose. Choice D is incorrect because selling the wheat and paying the farmers is behavior that those writers' account leaves unexplained."
+    },
+    {
+      "id": "RW-0657",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "The strongest objection to the surgical checklist, a short list of steps read aloud before an operation, is that it insults the people who use it: surgeons hardly need to be reminded which knee to operate on. Surgeon Halima Reinholt grants that the items are obvious. That is the point, she argues, since it is the obvious step that a skilled person in a hurry skips. She adds that reading the list aloud has a use that has nothing to do with memory. A nurse who has already spoken once, even just to read a line, is far more likely to speak up when something goes wrong.",
+      "prompt": "Which choice best describes the overall structure of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It presents an objection to a practice, reports a response that disputes the facts on which the objection is based, and then describes a further benefit of the practice."
+        },
+        {
+          "id": "B",
+          "text": "It presents an objection to a practice, reports a response that accepts the objection's premise but not its conclusion, and then describes a further benefit of the practice."
+        },
+        {
+          "id": "C",
+          "text": "It presents an objection to a practice, reports a surgeon's partial agreement with it, and then suggests how the practice could be improved."
+        },
+        {
+          "id": "D",
+          "text": "It describes a practice, explains two of its advantages, and then acknowledges that some professionals object to it."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Reinholt accepts the premise that the checklist's items are obvious but argues that this makes the list useful, not insulting. The text then adds that reading aloud makes nurses more likely to speak up. Choice A is incorrect because Reinholt \"grants that the items are obvious,\" so she does not dispute the facts behind the objection. Choice C is incorrect because although Reinholt agrees that the items are obvious, she defends the checklist as it is and suggests no changes. Choice D is incorrect because the objection comes at the beginning of the text, before the advantages are explained."
+    },
+    {
+      "id": "RW-0658",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Cookbooks look like ideal evidence of what people in the past ate, and historians have often used them that way. Food historian Solveig Amankwah proposes reading them more as one reads advertisements. The cookbooks of 1880s Bergen are full of veal and imported lemons, but the city's market records show that few households bought either. What the books preserve, in her view, is not dinner but ambition, and to a historian of that period's hopes, she says, they are worth more than any market ledger.",
+      "prompt": "Which choice best describes the main purpose of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To present a scholar's view that a type of source is valuable for a purpose other than the one it usually serves"
+        },
+        {
+          "id": "B",
+          "text": "To present a scholar's view that a type of source is too unreliable for historians to use"
+        },
+        {
+          "id": "C",
+          "text": "To explain why market records have replaced cookbooks as evidence of what people once ate"
+        },
+        {
+          "id": "D",
+          "text": "To describe how the diets of wealthy households in a city differed from those of poorer households in the same period"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Historians have used cookbooks as evidence of what people ate. Amankwah argues that the books are instead good evidence of what people hoped for. Choice B is incorrect because Amankwah says that cookbooks are \"worth more than any market ledger\" to a historian of the period's hopes. Choice C is incorrect because the market records support Amankwah's point about cookbooks; the text does not say that historians now use them instead. Choice D is incorrect because the text contrasts cookbooks with market records, not wealthy households with poor ones."
+    },
+    {
+      "id": "RW-0659",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Home teams win more often than visiting teams in nearly every sport, and cheering crowds are generally given the credit. A season in which the Norrland hockey league played to empty arenas offered a chance to test that belief. The home teams' advantage shrank by about half. Statistician Emeka Lindahl found that the shrinkage had little to do with how the players skated or shot: with no crowd present, referees simply called fewer penalties on the visitors.",
+      "prompt": "Which choice best describes the function of the last sentence in the overall structure of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It explains why half of the home teams' advantage remained when the crowds were gone."
+        },
+        {
+          "id": "B",
+          "text": "It points out a flaw in the test described in the second sentence."
+        },
+        {
+          "id": "C",
+          "text": "It provides evidence that crowds have no effect on the results of games."
+        },
+        {
+          "id": "D",
+          "text": "It identifies the means by which crowds appear to have helped home teams."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The empty arenas suggested that crowds do contribute to the home advantage. The last sentence explains how: referees call more penalties on visitors when a crowd is present, while the players' performance hardly changes. Choice A is incorrect because the change in penalties accounts for the part of the advantage that disappeared, not the part that remained. Choice B is incorrect because Lindahl builds on the results of the season in empty arenas rather than questioning them. Choice C is incorrect because the last sentence describes an effect that crowds have, one that works through the referees."
+    },
+    {
+      "id": "RW-0660",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "A desert ant that has wandered in search of food returns to its nest in a nearly straight line, which means that it must somehow know how far it has gone. To learn whether ants keep track of their steps, biologists fitted some with tiny stilts after they had reached a feeding station. On the way home, these ants marched well past the nest before they began to search for it. Ants made to walk on shortened legs stopped too soon. If ants judged distance by the landmarks they passed instead, neither group should have been fooled.",
+      "prompt": "Which choice best describes the function of the last sentence in the overall structure of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It proposes a further experiment that could test the biologists' explanation."
+        },
+        {
+          "id": "B",
+          "text": "It summarizes the results reported in the two previous sentences."
+        },
+        {
+          "id": "C",
+          "text": "It strengthens the case for one explanation by noting that the results do not fit another."
+        },
+        {
+          "id": "D",
+          "text": "It concedes that the results could be explained in more than one way."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The results fit the idea that ants count steps: longer steps carried them too far, and shorter steps not far enough. The last sentence adds that ants relying on landmarks would not have made such errors. Choice A is incorrect because the last sentence reasons about the experiment already described and does not propose a new one. Choice B is incorrect because the last sentence considers what would have happened if a different explanation were true, rather than restating the results. Choice D is incorrect because the last sentence brings up another explanation in order to show that the results count against it."
+    },
+    {
+      "id": "RW-0662",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Novelist Ottoline Grieve is often praised for dialogue that sounds real, and she has told interviewers that she simply writes down what people say. Her notebooks, opened to scholars last year, contain as many as fourteen versions of a single line. It would be easy to accuse Grieve of misleading her admirers. Critic Tobias Renn prefers to say that she was describing her goal and that they mistook it for her method. Speech that seems merely overheard, he observes, is about the hardest thing there is to write.",
+      "prompt": "Which choice best describes the overall structure of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It describes a quality of an artist's work, explains how the artist came to develop it, and then considers why critics have overlooked it."
+        },
+        {
+          "id": "B",
+          "text": "It reports an artist's account of her work, presents evidence at odds with that account, and then faults the artist for misleading the public."
+        },
+        {
+          "id": "C",
+          "text": "It reports an artist's account of her work, presents evidence at odds with that account, and then offers a way to reconcile the two."
+        },
+        {
+          "id": "D",
+          "text": "It describes a common opinion of an artist's work, presents evidence that the opinion is mistaken, and then puts forward a less favorable one."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Grieve says that she simply writes down speech, but her notebooks show many versions of a single line. Renn reconciles the two by suggesting that she was describing the effect she aimed for, not the way she achieved it. Choice A is incorrect because the quality is one for which Grieve \"is often praised,\" so critics have not overlooked it. Choice B is incorrect because the text says only that \"it would be easy\" to accuse Grieve; Renn declines to do so. Choice D is incorrect because the notebooks count against Grieve's account of her method, not against the praise for her dialogue, and Renn's view is favorable."
     }
   ]
 }

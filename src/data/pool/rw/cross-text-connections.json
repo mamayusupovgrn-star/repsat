@@ -1144,6 +1144,66 @@
       "explanation": "Choice A is the best answer. Brennan-Sato found that quizzed students \"remembered more\" a month later than students who reread their notes, and Ilunga \"agrees that quizzing helps students remember what they learn.\" Choice B is incorrect because Ilunga recommends that quizzes \"carry no weight in final grades,\" and Brennan-Sato says nothing about grading. Choice C is incorrect because Brennan-Sato found that quizzing helped students remember more than rereading did. Choice D is incorrect because Ilunga found that anxious students remembered less when quizzes were graded."
     },
     {
+      "id": "RW-0668",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\nLandscape designer Yusuf Tremaine leaves the walkways of a new campus unpaved for a year. By then, he says, people crossing the lawns have worn paths that show exactly where walkways are needed, and he simply paves them. A design drawn in advance is, at best, a guess about what people will do.\n\nText 2\nWorn paths deserve attention, writes planner Odette Kiplinger, but not obedience. They record the habits of those who can walk easily over wet grass and up a steep bank. People who use wheelchairs or push strollers leave no trace, because they never tried the route. Kiplinger studies such paths and then asks who is missing from them before she draws her plans.",
+      "prompt": "Based on the texts, Tremaine (Text 1) and Kiplinger (Text 2) would most likely agree with which statement?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Most people prefer walking on grass to walking on paved walkways."
+        },
+        {
+          "id": "B",
+          "text": "Paths worn into the ground offer useful information to designers."
+        },
+        {
+          "id": "C",
+          "text": "Worn paths fail to show the needs of some of the people who use a place."
+        },
+        {
+          "id": "D",
+          "text": "Walkways should be paved wherever people have worn paths."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Tremaine paves the paths that people have worn, and Kiplinger says that such paths \"deserve attention\" and studies them before she draws her plans. Choice A is incorrect because neither text says which surface people prefer. Choice C is incorrect because this is Kiplinger's point; Tremaine says that the paths show \"exactly where walkways are needed.\" Choice D is incorrect because Tremaine does this, but Kiplinger says that worn paths do not deserve \"obedience.\""
+    },
+    {
+      "id": "RW-0678",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\nVertical farms grow lettuce indoors on stacked shelves under electric lights. Their supporters point out that such farms use about 90 percent less water than ordinary fields do. Vertical farming, they conclude, is clearly better for the environment.\n\nText 2\nAgricultural engineer Nilufar Sands compared a vertical farm with nearby lettuce fields. The indoor farm used far less water, as expected. But its lights and cooling fans consumed so much electricity that growing each head of lettuce released several times as much carbon dioxide as growing one outdoors.",
+      "prompt": "Based on the texts, how would Sands (Text 2) most likely respond to the supporters' conclusion in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "She would agree with it, since the vertical farm did better on every measure she studied."
+        },
+        {
+          "id": "B",
+          "text": "She would argue that vertical farms use more water than their supporters claim."
+        },
+        {
+          "id": "C",
+          "text": "She would argue that it rests on an incomplete picture of environmental effects."
+        },
+        {
+          "id": "D",
+          "text": "She would argue that lettuce is less suited to vertical farms than other crops are."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The supporters base their conclusion on water. Sands confirms the savings in water but finds that the indoor farm releases far more carbon dioxide, so water alone does not settle the matter. Choice A is incorrect because the vertical farm did worse on carbon dioxide. Choice B is incorrect because Sands found that the indoor farm \"used far less water, as expected.\" Choice D is incorrect because Text 2 discusses only lettuce and compares it with no other crop."
+    },
+    {
       "id": "RW-0013",
       "section": "rw",
       "domain": "Craft and Structure",
@@ -1712,6 +1772,486 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is the best answer. Osterberg found that Holm's finches \"let people come much closer before flying away\" than forest finches, and Wexler \"accepts that Holm's finches are bolder than their forest relatives.\" Their disagreement concerns the cause of the boldness, not whether it exists. Choice A is incorrect because Wexler offers a way the boldness could arise \"without any change in the birds' genes.\" Choice B is incorrect because Osterberg found that lab-raised chicks from city eggs were still bolder, and Wexler does not dispute this result. Choice D is incorrect because Wexler says only that maternal hormones can shape temperament, offering a possible explanation rather than a proven one, and Osterberg attributes the boldness to genes."
+    },
+    {
+      "id": "RW-0663",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nArchaeologists excavating the inland town of Querne found thousands of fragments of wine jars made in coastal workshops 300 kilometers away. From the sheer number of fragments, the excavators concluded that the people of Querne imported large amounts of coastal wine.\n\nText 2\nEmpty wine jars were too sturdy to throw away. Archaeologist Zainab Holloway has shown that in region after region they were refilled and resold as containers for oil, grain, fish, and even nails, often traveling farther in their second life than in their first. A jar's clay, she notes, records where it was made; only the residue inside records what it last carried.",
+      "prompt": "Based on the texts, how would Holloway (Text 2) most likely respond to the excavators' conclusion in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "She would say that it takes for granted that the jars held wine when they reached Querne."
+        },
+        {
+          "id": "B",
+          "text": "She would argue that counting fragments exaggerates the number of jars that reached Querne."
+        },
+        {
+          "id": "C",
+          "text": "She would accept that Querne imported the wine but argue that the empty jars were later reused there for other goods."
+        },
+        {
+          "id": "D",
+          "text": "She would say that the jars were probably made in Querne and then sold to buyers on the coast."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The excavators infer wine imports from the number of jars. Holloway points out that used wine jars were refilled with other goods and that only the residue inside shows what a jar last carried, so the jars alone do not show that wine arrived. Choice B is incorrect because Text 2 questions what the jars held, not how many there were. Choice C is incorrect because her point is that jars were often refilled before they traveled, so she would not take the wine imports for granted. Choice D is incorrect because Holloway says that a jar's clay \"records where it was made,\" and nothing in Text 2 challenges the jars' coastal origin."
+    },
+    {
+      "id": "RW-0664",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nLinguist Rafe Colquhoun examined a century of newspapers from the city of Brill and found that the average sentence had shrunk from thirty-one words to nineteen. Readers' patience, he argues, shrank along with it: editors learned that long sentences cost them buyers.\n\nText 2\nLinguist Adaora Finch looked at what the Brill newspapers printed. In the early decades, sermons, speeches, and court reports filled most of the columns. Later these gave way to sports results, weather forecasts, and advertisements. Within any one of these categories, she found, the average length of a sentence hardly changed over the century.",
+      "prompt": "Based on the texts, how would Finch (Text 2) most likely respond to Colquhoun's argument in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "She would say that editors kept their readers by shortening the sentences in sports results and advertisements."
+        },
+        {
+          "id": "B",
+          "text": "She would say that Colquhoun's figures must be mistaken, since the length of sentences hardly changed over the century."
+        },
+        {
+          "id": "C",
+          "text": "She would say that readers lost patience with sermons and speeches rather than with long sentences in general."
+        },
+        {
+          "id": "D",
+          "text": "She would say that the decline reflects a change in what the newspapers printed rather than in how they wrote it."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Finch found that sentences stayed about the same length within each category, while categories such as sermons gave way to categories such as sports results. The overall average could therefore fall without editors shortening their sentences for impatient readers. Choice A is incorrect because Finch found that the length of sentences in each category hardly changed. Choice B is incorrect because Finch found little change \"within any one of these categories\"; as the mix of categories shifted, the overall average could still fall as Colquhoun reports. Choice C is incorrect because Finch reports that sermons and speeches gave way to other material but does not say why."
+    },
+    {
+      "id": "RW-0665",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nComparing fox skulls collected over a century, biologist Morag Linwood found that the jaws of city foxes have become shorter and thicker than those of country foxes. She suggests that natural selection is at work: short jaws bite harder, an inherited advantage for animals that crack open discarded bones instead of chasing quick prey.\n\nText 2\nBiologist Tendai Rourke accepts Linwood's measurements but not her inference. Young mammals raised on one diet often develop differently shaped jaws than littermates raised on another, he notes, with no difference in their genes at all. Until city fox cubs have been raised on a country diet, he argues, no one can say whether the change in their jaws is inherited.",
+      "prompt": "Based on the texts, Linwood (Text 1) and Rourke (Text 2) would most likely agree with which statement?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Foxes from the same litter may develop different jaws if they are fed different diets."
+        },
+        {
+          "id": "B",
+          "text": "City foxes with short jaws pass that trait on to their young."
+        },
+        {
+          "id": "C",
+          "text": "The kinds of food available in cities may help explain the shape of city foxes' jaws."
+        },
+        {
+          "id": "D",
+          "text": "The difference between the jaws of city foxes and those of country foxes has been overstated."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Linwood thinks that short jaws spread because they help foxes crack discarded bones, and Rourke thinks that diet may shape jaws as cubs grow. They disagree about how food has its effect, but both connect it with jaw shape. Choice A is incorrect because this follows from Rourke's point about littermates, but Linwood attributes the difference to natural selection and does not discuss how diet affects growth. Choice B is incorrect because Linwood holds this view, but Rourke says that no one can yet say whether the change is inherited. Choice D is incorrect because Linwood reports the difference as a finding, and Rourke \"accepts Linwood's measurements.\""
+    },
+    {
+      "id": "RW-0666",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nTo learn whether new roads raise incomes, economist Fabian Oduro compared villages in the Sorrel Hills that had been connected to the highway with villages that had not. Ten years after the roads were built, incomes in the connected villages were 30 percent higher. Oduro credits the roads, which let farmers reach distant buyers.\n\nText 2\nOfficials rarely choose at random where to build roads, observes economist Catalina Weir. They build first where harvests are already good, where the land is flat, and where local leaders have influence. In a study of another region, Weir found that the villages chosen for roads had been growing richer than their neighbors for years before any construction began.",
+      "prompt": "Based on the texts, how would Weir (Text 2) most likely respond to Oduro's explanation in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "She would object that ten years is too short a time in which to measure the effects of a road."
+        },
+        {
+          "id": "B",
+          "text": "She would argue that the roads did little to help farmers reach distant buyers."
+        },
+        {
+          "id": "C",
+          "text": "She would argue that incomes in the connected villages rose because of influential local leaders rather than roads."
+        },
+        {
+          "id": "D",
+          "text": "She would caution that the connected villages might have become richer than the others even without the roads."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Weir found that villages chosen for roads were often already doing better. The gap that Oduro found might therefore reflect which villages were chosen rather than what the roads did. Choice A is incorrect because Text 2 is concerned with conditions before the roads were built, not with the length of the study. Choice B is incorrect because Weir questions whether the comparison is fair, not whether farmers used the roads to reach buyers. Choice C is incorrect because Weir mentions leaders as one reason a village might be chosen; she does not claim to know what raised incomes in the Sorrel Hills."
+    },
+    {
+      "id": "RW-0667",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nConductor Amelie Brandvold insists on performing eighteenth-century music with the instruments of its time. Modern violins, with their steel strings, are louder and brighter than anything the composers heard. Only period instruments, she says, let an audience hear what the composers intended.\n\nText 2\nMusicologist Kwesi Harrow admires performances on period instruments for their warmth and clarity. He is less comfortable with what is claimed for them. Eighteenth-century composers wrote constantly to instrument makers, begging for more volume and a wider range, and several rewrote old works as soon as better instruments appeared. What a composer heard, Harrow remarks, was not always what the composer wanted.",
+      "prompt": "Based on the texts, how would Harrow (Text 2) most likely respond to Brandvold's claim about composers' intentions in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "He would argue that it treats the sounds composers had available as though they were the sounds composers wished for."
+        },
+        {
+          "id": "B",
+          "text": "He would agree that period instruments reveal composers' intentions but add that few listeners notice the difference."
+        },
+        {
+          "id": "C",
+          "text": "He would argue that it exaggerates the difference in sound between period and modern instruments."
+        },
+        {
+          "id": "D",
+          "text": "He would argue that modern instruments produce warmer and clearer performances than period instruments do."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Brandvold moves from what composers \"heard\" to what they \"intended.\" Harrow separates the two: composers begged for louder instruments, so what they heard \"was not always\" what they wanted. Choice B is incorrect because Harrow doubts that period instruments reveal composers' intentions, and he says nothing about what listeners notice. Choice C is incorrect because Harrow does not dispute that the instruments sound different; the composers' requests for more volume suggest that the difference is real. Choice D is incorrect because Harrow admires period instruments for exactly these qualities."
+    },
+    {
+      "id": "RW-0669",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nThe desert city of Qasr Amun was abandoned around 1150. Climate historian Ettore Vance links its end to a drought recorded in the growth rings of trees in the nearby mountains. With its reservoirs dry, he argues, the city could not feed itself, and its people had to leave.\n\nText 2\nHistorian Nadira Colfax does not doubt the drought. But Qasr Amun had survived two earlier ones that were just as severe, she notes, because its rulers opened the royal granaries and bought grain abroad. By 1150 a civil war had emptied the treasury. The drought, as she puts it, pushed on a door that was already off its hinges.",
+      "prompt": "Based on the texts, how would Colfax (Text 2) most likely characterize Vance's argument in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It leaves unexplained why the city could not withstand a hardship it had survived before."
+        },
+        {
+          "id": "B",
+          "text": "It correctly identifies the event that emptied the city's treasury."
+        },
+        {
+          "id": "C",
+          "text": "It treats an ordinary drought as though it had been unusually severe."
+        },
+        {
+          "id": "D",
+          "text": "It overlooks evidence that most of the people had already left the city before the drought began."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Colfax accepts that the drought happened but notes that the city survived two equally severe ones. In her view, what had changed was the empty treasury, which Vance's argument leaves out. Choice B is incorrect because Colfax says that a civil war, not the drought, emptied the treasury. Choice C is incorrect because Colfax says that the earlier droughts were \"just as severe,\" not that the drought of 1150 was mild. Choice D is incorrect because Text 2 mentions a civil war before the abandonment but does not say that people had already left."
+    },
+    {
+      "id": "RW-0670",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nRadio astronomers have detected bursts from a distant source called K-17 that come in active periods, one every sixteen days. Astronomer Livia Stroud proposes that the source orbits a massive star. During part of each orbit, she reasons, the thick wind blowing from the star would block the signal, and bursts would be seen only when the source emerged.\n\nText 2\nIf a star's wind were blocking the bursts from K-17, astronomer Dev Halloway reasons, it should affect different radio wavelengths differently: long wavelengths would be blocked for more of each cycle than short ones. Halloway's team observed K-17 at both. In every cycle, bursts at long wavelengths began earlier and continued later than bursts at short ones.",
+      "prompt": "Based on the texts, how would Halloway (Text 2) most likely view Stroud's proposal in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "As incomplete, because it does not explain why the active periods repeat"
+        },
+        {
+          "id": "B",
+          "text": "As confirmed, because the bursts behaved differently at different wavelengths"
+        },
+        {
+          "id": "C",
+          "text": "As doubtful, because long wavelengths were detected for more of each cycle than short ones"
+        },
+        {
+          "id": "D",
+          "text": "As untestable, because the effects of a star's wind on bursts cannot be observed from so far away"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. According to Halloway, a star's wind should hide long wavelengths for more of each cycle. His team found the opposite: the long wavelengths were detected for more of the cycle. The result therefore counts against Stroud's proposal. Choice A is incorrect because Stroud does explain the repetition, by means of an orbit, and Halloway's objection concerns wavelengths. Choice B is incorrect because the proposal predicts a particular kind of difference, with long wavelengths blocked for longer, and the observed difference went the other way. Choice D is incorrect because Halloway worked out a prediction from the proposal and tested it."
+    },
+    {
+      "id": "RW-0671",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nPsychologist Ingrid Solano gave two groups of volunteers a dull task, one much duller than the other, before asking them to think of new uses for a brick. The group with the duller task thought of more uses. Boredom, she concludes, sends the mind wandering, and a wandering mind finds unusual connections.\n\nText 2\nReviewing two dozen such experiments, psychologist Peter Abiola found that boredom helps only some people. Those who reported daydreaming during a dull task went on to do well; those who reported watching the clock did worse than people who had not been bored at all. What helps, he argues, is not the dullness of the task but what the mind does with it.",
+      "prompt": "Based on the texts, Solano (Text 1) and Abiola (Text 2) would most likely agree with which statement?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The duller a task is, the more ideas people will generally have after doing it."
+        },
+        {
+          "id": "B",
+          "text": "People who pay close attention to the time during a dull task gain nothing from it."
+        },
+        {
+          "id": "C",
+          "text": "Dull tasks are useful mainly to people who are already creative."
+        },
+        {
+          "id": "D",
+          "text": "Letting one's thoughts wander can make it easier to come up with new ideas."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Solano concludes that \"a wandering mind finds unusual connections,\" and Abiola found that people who daydreamed during a dull task did well afterward. Choice A is incorrect because this fits Solano's result, but Abiola found that boredom helps \"only some people\" and that dullness itself is not what helps. Choice B is incorrect because this is based on Abiola's finding alone; Solano does not discuss people who watch the clock. Choice C is incorrect because neither text compares people according to how creative they were beforehand."
+    },
+    {
+      "id": "RW-0672",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nExperiments have shown that carbon taken up by one tree can later be found in a neighboring tree whose roots are linked to the first by threads of fungus. Forest ecologist Bram Hollis concludes that trees use these networks to support one another, with large trees feeding the seedlings in their shade.\n\nText 2\nEcologist Yara Stenholm does not question that carbon passes through the networks linking trees. She asks where it ends up. In her measurements, nearly all the carbon that reached a seedling's roots stayed in the fungus coating them, and seedlings linked to large trees grew no faster than seedlings cut off from the network.",
+      "prompt": "Based on the texts, how would Stenholm (Text 2) most likely respond to Hollis's conclusion in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "She would say that carbon reaches neighboring trees through the soil rather than through fungus."
+        },
+        {
+          "id": "B",
+          "text": "She would say that the movement of carbon does not by itself show that seedlings are nourished by it."
+        },
+        {
+          "id": "C",
+          "text": "She would agree that large trees feed seedlings but add that fungi keep a small share of the carbon."
+        },
+        {
+          "id": "D",
+          "text": "She would say that being linked to large trees slows the growth of seedlings."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Hollis moves from the fact that carbon travels between trees to the claim that large trees feed seedlings. Stenholm accepts the movement but found that the carbon stayed in the fungus and that linked seedlings grew no faster. Choice A is incorrect because Stenholm \"does not question\" that carbon passes through the networks. Choice C is incorrect because she found that \"nearly all\" of the carbon stayed in the fungus and that linked seedlings gained no advantage in growth. Choice D is incorrect because linked seedlings \"grew no faster\" than others, which does not mean that they grew more slowly."
+    },
+    {
+      "id": "RW-0673",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nArchivist Rosalind Quill objects to adding color to black-and-white films. Directors and camera crews of the period chose fabrics, paint, and lighting for how they would look in gray, she notes. Color added decades later by a technician does not restore anything. It is a guess laid over somebody else's finished work.\n\nText 2\nFilmmaker Omar Teixeira agrees that a colorized film should not be called a restoration. He considers it closer to a new production of an old play. No one believes that a director who stages a tragedy in modern dress has damaged the original, which remains there for anybody who wants it. And young viewers drawn in by color, he has found, often go looking for the black-and-white version.",
+      "prompt": "Which choice best describes a difference in how Quill (Text 1) and Teixeira (Text 2) view colorized versions of black-and-white films?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Quill objects to the poor quality of the added color, whereas Teixeira finds the added color convincing."
+        },
+        {
+          "id": "B",
+          "text": "Quill believes that they keep viewers from seeking out the originals, whereas Teixeira believes that they lead viewers to the originals."
+        },
+        {
+          "id": "C",
+          "text": "Quill regards them as intrusions on completed works, whereas Teixeira regards them as separate works that leave the originals unharmed."
+        },
+        {
+          "id": "D",
+          "text": "Quill believes that they should not be called restorations, whereas Teixeira believes that they should."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Quill calls the added color \"a guess laid over somebody else's finished work.\" Teixeira compares a colorized film to a new production of a play, which does not damage the original. Choice A is incorrect because Quill objects to adding color at all, and Teixeira does not discuss how convincing the color looks. Choice B is incorrect because although the description of Teixeira is accurate, Quill says nothing about whether viewers seek out the originals. Choice D is incorrect because Teixeira \"agrees that a colorized film should not be called a restoration.\""
+    },
+    {
+      "id": "RW-0674",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nThe mountain district of Serrano is famous for the number of its residents who are said to have passed the age of 100. Nutritionist Clement Adair attributes their long lives to a diet of beans, greens, and olive oil, and he urges people elsewhere to adopt it.\n\nText 2\nDemographer Wen Castellane has noticed that regions with unusually many 100-year-olds often have something else in common: poor birth records. Where births were seldom written down, ages were later supplied from memory, and errors of ten years or more were common. When one such region checked its oldest residents against church registers, more than half proved to be younger than had been claimed.",
+      "prompt": "Based on the texts, how would Castellane (Text 2) most likely respond to Adair's explanation in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "She would want the residents' ages to be verified before anyone tried to explain them."
+        },
+        {
+          "id": "B",
+          "text": "She would argue that the residents' diet is less healthful than Adair believes."
+        },
+        {
+          "id": "C",
+          "text": "She would suggest that good record keeping, rather than diet, explains why the residents live so long."
+        },
+        {
+          "id": "D",
+          "text": "She would conclude that the residents deliberately misstated their ages."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Adair explains why so many residents reach 100. Castellane's work suggests that such ages are often wrong, so she would first ask whether there is anything to explain. Choice B is incorrect because Text 2 says nothing about diet; it questions the ages themselves. Choice C is incorrect because Castellane links reports of great age to poor records and does not claim that records affect how long people live. Choice D is incorrect because Castellane traces the errors to missing records and faulty memory, not to deception."
+    },
+    {
+      "id": "RW-0675",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nMeasuring the hand stencils on the walls of Lorne Cave, archaeologist Dagny Ferrar found that about a quarter were made by children, some no older than four. She pictures whole families at the cave wall and argues that the stencils were a form of play rather than part of a solemn ritual.\n\nText 2\nArchaeologist Simon Achterhuis confirms that many of the Lorne stencils are children's. But the painted chamber, he points out, lies at the end of a long, partly flooded passage. No one takes a four-year-old on such a journey for amusement, he argues; in many societies, children are led to dangerous or hidden places precisely when something solemn is to be taught.",
+      "prompt": "Based on the texts, Ferrar (Text 1) and Achterhuis (Text 2) would most likely agree with which statement?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The stencils were most likely made as part of a serious ceremony."
+        },
+        {
+          "id": "B",
+          "text": "That young children made some of the stencils is a clue to the purpose of the stencils."
+        },
+        {
+          "id": "C",
+          "text": "The children who made the stencils probably entered the cave without adults."
+        },
+        {
+          "id": "D",
+          "text": "The location of the painted chamber makes it unlikely that the stencils were made for fun."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Both archaeologists reason from the children's presence to the purpose of the stencils, although Ferrar concludes that the purpose was play and Achterhuis that it was something solemn. Choice A is incorrect because Achterhuis suggests this, but Ferrar argues that the stencils were a form of play. Choice C is incorrect because Ferrar pictures \"whole families\" in the cave, and Achterhuis describes children being led there. Choice D is incorrect because this is Achterhuis's argument, and it contradicts Ferrar's view that the stencils were play."
+    },
+    {
+      "id": "RW-0676",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nPolitical scientist Delphine Arkwright favors citizens' assemblies, groups of residents chosen by lottery to study an issue and recommend a policy. Because members never face an election, she argues, they can weigh the evidence without worrying about how a choice will look, and their recommendations tend to be bolder than those of elected councils.\n\nText 2\nPolitical scientist Goran Mistry has sat in on a dozen citizens' assemblies and been impressed by the seriousness of their members. What troubles him is what comes after. A council that makes an unpopular choice can be voted out; an assembly simply goes home. Freedom from elections, he argues, is freedom from having to answer for one's decisions.",
+      "prompt": "Which choice best describes a difference in how Arkwright (Text 1) and Mistry (Text 2) view the fact that members of citizens' assemblies do not face elections?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Arkwright sees it as leading to bold recommendations, whereas Mistry sees it as leading members to avoid unpopular choices."
+        },
+        {
+          "id": "B",
+          "text": "Arkwright sees it as a reason to replace elected councils with assemblies, whereas Mistry sees it as a reason to let voters choose assembly members."
+        },
+        {
+          "id": "C",
+          "text": "Arkwright sees it as a reason that members take their work seriously, whereas Mistry sees it as a reason that they do not."
+        },
+        {
+          "id": "D",
+          "text": "Arkwright sees it as allowing members to judge an issue on its merits, whereas Mistry sees it as leaving members unaccountable."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Arkwright argues that members can \"weigh the evidence\" because they never face voters. Mistry argues that the same freedom means that they never \"answer for\" what they decide. Choice A is incorrect because although the description of Arkwright is accurate, Mistry says that members face no penalty for unpopular choices, not that they avoid them. Choice B is incorrect because Arkwright does not call for replacing councils, and Mistry does not propose electing assembly members. Choice C is incorrect because Mistry was \"impressed by the seriousness\" of the members."
+    },
+    {
+      "id": "RW-0677",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nAn animal that sees itself in a mirror with a spot of paint on its face may reach for the spot on its own body, as chimpanzees do. Dogs ignore such spots. Psychologist Lorcan Pruitt therefore concludes that dogs, unlike chimpanzees, cannot recognize themselves as individuals.\n\nText 2\nDogs, observes biologist Samira Holt, care much less about how things look than about how they smell. In her study, dogs were offered samples of their own scent, some unaltered and some with another odor added. The dogs lingered far longer over the altered samples of their own scent than over the unaltered ones, and longer than over the added odor by itself.",
+      "prompt": "Based on the texts, how would Holt (Text 2) most likely respond to Pruitt's conclusion in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "She would argue that dogs were more interested in the added odor than in their own scent."
+        },
+        {
+          "id": "B",
+          "text": "She would agree that dogs cannot recognize themselves but add that they can recognize familiar odors."
+        },
+        {
+          "id": "C",
+          "text": "She would argue that dogs ignore the paint because their eyesight is too weak for them to see it."
+        },
+        {
+          "id": "D",
+          "text": "She would argue that a test based on sight is a poor way to settle the question for an animal that relies mainly on smell."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Pruitt's conclusion rests on a mirror test. Holt notes that dogs care far more about smell than sight, and in her test, dogs did react to a change in their own scent, much as chimpanzees react to a change in their reflection. Choice A is incorrect because the dogs lingered longer over altered samples of their own scent than over the added odor by itself. Choice B is incorrect because the dogs' special interest in changes to their own scent suggests that they may recognize themselves, so she would not simply agree. Choice C is incorrect because Holt says that dogs \"care much less\" about how things look, not that they are unable to see a spot of paint."
+    },
+    {
+      "id": "RW-0679",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nTo find out who wrote the anonymous novel The Glass Orchard, scholar Philip Arden counted how often it uses very common words such as \"upon,\" \"while,\" and \"whilst.\" The pattern closely matches that of the published novels of Harriet Lowell. Writers choose such words without thinking, Arden notes, so the pattern works like a fingerprint.\n\nText 2\nScholar Imani Fairweather compared nineteenth-century authors' manuscripts with their printed books. Publishers' editors, she found, routinely changed small words to suit the style of the house. As a result, novels by two authors issued by one publisher were often more alike in their use of such words than novels by one author issued by two.",
+      "prompt": "Based on the texts, how would Fairweather (Text 2) most likely respond to Arden's reasoning in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "She would argue that Lowell could not have written the novel, since its small words match those of her other books."
+        },
+        {
+          "id": "B",
+          "text": "She would ask whether the match might reflect a shared publisher rather than a shared author."
+        },
+        {
+          "id": "C",
+          "text": "She would accept the reasoning if Arden had compared more of Lowell's published novels."
+        },
+        {
+          "id": "D",
+          "text": "She would argue that writers choose common words more deliberately than Arden supposes."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Arden treats the pattern of small words as an author's fingerprint. Fairweather found that editors changed such words, so two printed novels may match because the same publisher issued them. Choice A is incorrect because Fairweather's findings make the match weaker evidence for Lowell but do not rule her out. Choice C is incorrect because adding more published novels would not help, since editors may have altered the small words in those books as well. Choice D is incorrect because Fairweather's point is that editors changed the words, not that writers chose them with care."
+    },
+    {
+      "id": "RW-0680",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nTwo years after the Harrow Dam was removed, biologist Lucan Petty counted three times as many salmon in the river above the site as before. He calls the removal a success and recommends that the region's other old dams be taken down as soon as possible.\n\nText 2\nEcologist Freya Nakashima has tracked the Harrow since the dam came down. The salmon's return is real, she writes, and worth celebrating. But a century's worth of mud that had collected behind the dam washed downstream and buried the mussel beds near the river's mouth. At the other old dams, she recommends, the mud should be dredged before anything is taken down.",
+      "prompt": "Which choice best describes a difference in how Petty (Text 1) and Nakashima (Text 2) view the removal of the region's other old dams?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Petty would proceed without delay, whereas Nakashima would first act to prevent a harm she has observed."
+        },
+        {
+          "id": "B",
+          "text": "Petty supports it for the sake of salmon, whereas Nakashima would leave the dams in place for the sake of mussels."
+        },
+        {
+          "id": "C",
+          "text": "Petty supports it because salmon returned to the Harrow, whereas Nakashima doubts that the salmon returned because of the removal."
+        },
+        {
+          "id": "D",
+          "text": "Petty wants it done as soon as possible, whereas Nakashima wants it delayed until the Harrow's mussel beds have recovered."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Petty recommends removing the dams because salmon returned to the Harrow. Nakashima agrees that the salmon returned but wants the mud dredged first so that mussel beds are not buried again. Choice B is incorrect because Nakashima recommends a step to take \"before anything is taken down,\" not that the dams stay. Choice C is incorrect because Nakashima calls the salmon's return \"real\" and \"worth celebrating\" and does not question its cause. Choice D is incorrect because although Nakashima would dredge before removal, she does not make removal depend on the recovery of the Harrow's mussels."
     }
   ]
 }
