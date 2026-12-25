@@ -1,4 +1,4 @@
-import { Fragment } from "react";
+import { Fragment, type ReactNode } from "react";
 import katex from "katex";
 
 export interface MathTextProps {
@@ -61,50 +61,77 @@ function tokenizeMathText(input: string): TextSegment[] {
   return segments;
 }
 
+/** Characters of TeX. Longer math wraps with the text around it; shorter math such as "x = 2" stays whole */
+const LONG_MATH = 24;
+
+function MathNode({ content, display }: { content: string; display: boolean }) {
+  const long = !display && content.length > LONG_MATH;
+  let html = katex.renderToString(content, {
+    displayMode: display,
+    throwOnError: false,
+    strict: "warn",
+  });
+  // Break only between the parts of long math, never between its end and the full stop after it
+  if (long) html = html.replaceAll('</span><span class="katex-base">', '</span><wbr><span class="katex-base">');
+
+  return (
+    <span
+      style={
+        display
+          ? { display: "block", margin: "12px 0", overflowX: "auto", overflowY: "visible", padding: "4px 0" }
+          : long
+            ? { display: "inline", whiteSpace: "nowrap" }
+            : { display: "inline-block", overflow: "visible", whiteSpace: "normal" }
+      }
+      dangerouslySetInnerHTML={{ __html: html }}
+    />
+  );
+}
+
 export function MathText({ text }: MathTextProps) {
   const segments = tokenizeMathText(text);
+  const out: ReactNode[] = [];
+  // Inline math and the text that touches it, such as "$x$-coordinate," or "($a$,"
+  let run: ReactNode[] = [];
+
+  const endRun = () => {
+    if (run.length > 1) {
+      out.push(<span style={{ whiteSpace: "nowrap" }}>{run.map((node, i) => <Fragment key={i}>{node}</Fragment>)}</span>);
+    } else {
+      out.push(...run);
+    }
+    run = [];
+  };
+
+  segments.forEach((seg, i) => {
+    if (seg.type === "inline") {
+      run.push(<MathNode content={seg.content} display={false} />);
+      return;
+    }
+    if (seg.type === "display") {
+      endRun();
+      out.push(<MathNode content={seg.content} display />);
+      return;
+    }
+    let rest = seg.content;
+    if (run.length > 0) {
+      const head = /^\S*/.exec(rest)![0];
+      if (head) run.push(head);
+      rest = rest.slice(head.length);
+      if (!rest) return;
+      endRun();
+    }
+    const tail = segments[i + 1]?.type === "inline" ? /\S*$/.exec(rest)![0] : "";
+    out.push(rest.slice(0, rest.length - tail.length));
+    if (tail) run.push(tail);
+  });
+  endRun();
 
   return (
     <>
-      {segments.map((seg, idx) => {
-        if (seg.type === "text") {
-          return <Fragment key={idx}>{seg.content}</Fragment>;
-        }
-
-        const isDisplay = seg.type === "display";
-        const html = katex.renderToString(seg.content, {
-          displayMode: isDisplay,
-          throwOnError: false,
-          strict: "warn",
-        });
-
-        if (isDisplay) {
-          return (
-            <span
-              key={idx}
-              style={{
-                display: "block",
-                margin: "12px 0",
-                overflowX: "auto",
-                overflowY: "visible",
-                padding: "4px 0",
-              }}
-              dangerouslySetInnerHTML={{ __html: html }}
-            />
-          );
-        }
-
-        return (
-          <span
-            key={idx}
-            style={{
-              display: "inline-block",
-              overflow: "visible",
-            }}
-            dangerouslySetInnerHTML={{ __html: html }}
-          />
-        );
-      })}
+      {out.map((node, i) => (
+        <Fragment key={i}>{node}</Fragment>
+      ))}
     </>
   );
 }

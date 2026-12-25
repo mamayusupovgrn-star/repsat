@@ -188,7 +188,7 @@
         }
       ],
       "correctAnswer": "C",
-      "explanation": "Choice C is correct. Each dot represents one hiker. Listed from least to greatest, the $13$ times are $40, 40, 41, 41, 41, 41, 42, 43, 43, 44, 44, 44, 46$. With $13$ values, the median is the $7$th value, which is $42$ minutes.\n\nChoice A is incorrect. This is the range, $46 - 40 = 6$ minutes, not the median.\n\nChoice B is incorrect. This is the mode, the time with the most dots, not the median.\n\nChoice D is incorrect. This is the value halfway between the least time, $40$, and the greatest time, $46$. The median is the middle of the $13$ data values, not the middle of the axis."
+      "explanation": "Choice C is correct. Each dot represents one hiker. Listed from least to greatest, the $13$ times are $40$, $40$, $41$, $41$, $41$, $41$, $42$, $43$, $43$, $44$, $44$, $44$, $46$. With $13$ values, the median is the $7$th value, which is $42$ minutes.\n\nChoice A is incorrect. This is the range, $46 - 40 = 6$ minutes, not the median.\n\nChoice B is incorrect. This is the mode, the time with the most dots, not the median.\n\nChoice D is incorrect. This is the value halfway between the least time, $40$, and the greatest time, $46$. The median is the middle of the $13$ data values, not the middle of the axis."
     },
     {
       "id": "M-0246",
@@ -363,7 +363,7 @@
         }
       ],
       "correctAnswer": "D",
-      "explanation": "Choice D is correct. The original $8$ values have a sum of $53$, so the original mean is $\\frac{53}{8} = 6.625$ minutes. Without $26$, the sum is $27$ and there are $7$ values, so the new mean is $\\frac{27}{7} \\approx 3.86$ minutes. The mean decreases. The original median is the mean of the $4$th and $5$th values, $\\frac{4 + 4}{2} = 4$. The new list, $2, 3, 3, 4, 4, 5, 6$, has $7$ values, so its median is the $4$th value, $4$. The median stays the same.\n\nChoice A is incorrect. Removing a value doesn't always change the median. Here the middle of the data is still $4$ after $26$ is removed.\n\nChoice B is incorrect. This switches the two measures. The mean is the measure that is pulled strongly by a very large value like $26$.\n\nChoice C is incorrect. Removing a value that is much greater than the others makes the mean smaller, not larger."
+      "explanation": "Choice D is correct. The original $8$ values have a sum of $53$, so the original mean is $\\frac{53}{8} = 6.625$ minutes. Without $26$, the sum is $27$ and there are $7$ values, so the new mean is $\\frac{27}{7} \\approx 3.86$ minutes. The mean decreases. The original median is the mean of the $4$th and $5$th values, $\\frac{4 + 4}{2} = 4$. The new list, $2$, $3$, $3$, $4$, $4$, $5$, $6$, has $7$ values, so its median is the $4$th value, $4$. The median stays the same.\n\nChoice A is incorrect. Removing a value doesn't always change the median. Here the middle of the data is still $4$ after $26$ is removed.\n\nChoice B is incorrect. This switches the two measures. The mean is the measure that is pulled strongly by a very large value like $26$.\n\nChoice C is incorrect. Removing a value that is much greater than the others makes the mean smaller, not larger."
     },
     {
       "id": "M-0251",
