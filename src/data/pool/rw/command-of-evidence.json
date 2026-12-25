@@ -1034,6 +1034,204 @@
       "explanation": "Choice A is the best answer. The statement says that compost helped the seedlings grow taller. In week 5, the graph shows an average of about 60 centimeters with compost and about 40 centimeters in plain soil. Choice B is incorrect because it shows the two groups starting out the same, not that compost made a difference. Choice C is incorrect because it describes only the seedlings in plain soil, so it can't show what compost did. Choice D is incorrect because it reverses the two groups: the taller seedlings were the ones grown with compost."
     },
     {
+      "id": "RW-1076",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "For a school project, Wen Tavares folded four paper airplanes from the same kind of paper. Each airplane had a different wingspan, the distance from the tip of one wing to the tip of the other. Tavares threw each airplane 20 times and measured how far it flew. She claims that the airplanes with narrow wingspans flew farther than those with wide wingspans.",
+      "prompt": "Which choice best describes data from the table that support Tavares's claim?",
+      "assets": [
+        {
+          "id": "RW-1076-T1",
+          "kind": "table",
+          "title": "Average Flight Distances of Four Paper Airplanes",
+          "altText": "Table listing four paper airplanes, the wingspan of each in centimeters, and the average distance that each flew in meters.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Average Flight Distances of Four Paper Airplanes",
+            "headers": [
+              "Airplane",
+              "Wingspan (centimeters)",
+              "Average distance (meters)"
+            ],
+            "rows": [
+              [
+                "Dart",
+                "10",
+                "14.2"
+              ],
+              [
+                "Arrow",
+                "12",
+                "13.0"
+              ],
+              [
+                "Hawk",
+                "20",
+                "10.3"
+              ],
+              [
+                "Glider",
+                "22",
+                "9.1"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "The Dart had a wingspan of 10 centimeters, while the Glider had a wingspan of 22 centimeters."
+        },
+        {
+          "id": "B",
+          "text": "The Dart flew an average of 14.2 meters, while the Arrow flew an average of 13.0 meters."
+        },
+        {
+          "id": "C",
+          "text": "The two airplanes with wingspans of 12 centimeters or less flew an average of 13 meters or more, while the two with wingspans of 20 centimeters or more flew an average of less than 11 meters."
+        },
+        {
+          "id": "D",
+          "text": "The Glider had the widest wingspan of the four airplanes and flew an average of 14.2 meters."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. It compares the narrow airplanes with the wide ones and shows that both narrow airplanes flew farther, which is what Tavares claims. Choice A is incorrect because it gives only wingspans. It says nothing about how far the airplanes flew. Choice B is incorrect because it compares only the two airplanes with narrow wingspans, so it does not show that they flew farther than the wide ones. Choice D is incorrect because the table shows that the Glider flew an average of 9.1 meters. The Dart flew an average of 14.2 meters."
+    },
+    {
+      "id": "RW-1077",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "For many years, visitors to the Tilbrook Clock Museum paid $8 to enter. At the start of 2016, the museum ended this fee and let everyone in for free. Director Agnes Moreira says that the change brought in many more visitors, noting that ______",
+      "prompt": "Which choice most effectively uses data from the table to complete the statement?",
+      "assets": [
+        {
+          "id": "RW-1077-T1",
+          "kind": "table",
+          "title": "Yearly Visitors to the Tilbrook Clock Museum",
+          "altText": "Table listing the years 2014 through 2017, the fee to enter the museum in each year, and the number of visitors in each year.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Yearly Visitors to the Tilbrook Clock Museum",
+            "headers": [
+              "Year",
+              "Fee to enter",
+              "Number of visitors"
+            ],
+            "rows": [
+              [
+                "2014",
+                "$8",
+                "12,100"
+              ],
+              [
+                "2015",
+                "$8",
+                "11,900"
+              ],
+              [
+                "2016",
+                "none",
+                "20,400"
+              ],
+              [
+                "2017",
+                "none",
+                "22,300"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "the fee was $8 in both 2014 and 2015, but there was no fee in 2016 or 2017."
+        },
+        {
+          "id": "B",
+          "text": "the museum had more than 20,000 visitors in each year without a fee but fewer than 13,000 in each year with one."
+        },
+        {
+          "id": "C",
+          "text": "the museum had about the same number of visitors in 2016 as in 2015."
+        },
+        {
+          "id": "D",
+          "text": "the museum had 12,100 visitors in 2014 and 11,900 visitors in 2015."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Moreira says that ending the fee brought in more visitors. This choice compares the years with a fee and the years without one and shows that the number of visitors was much greater without the fee. Choice A is incorrect because it describes the change in the fee but says nothing about the number of visitors. Choice C is incorrect because the table shows 11,900 visitors in 2015 and 20,400 in 2016, which is a large increase. Choice D is incorrect because both of these years had a fee, so the numbers do not show what happened after the fee ended."
+    },
+    {
+      "id": "RW-1078",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Psychologist Yara Lindholm wants to know why some public places fill up with trash while others stay neat. She thinks that people pay attention to what others seem to have done before them. Lindholm hypothesizes that people are less likely to drop litter in a place that is already clean.",
+      "prompt": "Which finding, if true, would most directly support Lindholm's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "People dropped the same number of paper flyers on the ground in a clean park as in a park full of litter."
+        },
+        {
+          "id": "B",
+          "text": "People who visited a clean park said that they would like the park to have more benches."
+        },
+        {
+          "id": "C",
+          "text": "When the same paper flyers were handed out in two parks, people dropped far fewer of them on the ground in the clean park than in the park full of litter."
+        },
+        {
+          "id": "D",
+          "text": "When paper flyers were handed out in a park, most people read them before throwing them away."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. It compares a clean place with one full of litter and shows that people dropped less in the clean place, as Lindholm's hypothesis predicts. Choice A is incorrect because it shows no difference between the two parks, which would weaken the hypothesis. Choice B is incorrect because it is about benches, not about dropping litter. Choice D is incorrect because it does not compare clean places with places that have litter."
+    },
+    {
+      "id": "RW-1079",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "“The Recital” is a short story by Lena Duarte. The main character is a young violinist named Ivo, who is about to play for a large audience. In the story, Ivo tries to hide how nervous he is.",
+      "prompt": "Which quotation from “The Recital” most effectively illustrates the claim?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "“Ivo had practiced the piece every day since March, and he knew each note of it by heart.”"
+        },
+        {
+          "id": "B",
+          "text": "“The hall had four hundred seats, and by seven o'clock Ivo could not find an empty one.”"
+        },
+        {
+          "id": "C",
+          "text": "“‘I'm scared,’ Ivo told his teacher. ‘I don't think that I can walk out there.’”"
+        },
+        {
+          "id": "D",
+          "text": "“‘I could play this in my sleep,’ Ivo said, and he put his hands in his pockets so that no one would see them shake.”"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Ivo's shaking hands show that he is nervous. He hides them in his pockets and speaks as if the piece were easy, so that no one will know. Choice A is incorrect because it shows that Ivo is well prepared, not that he is hiding his nerves. Choice B is incorrect because it describes the size of the audience but does not show how Ivo feels or what he hides. Choice C is incorrect because Ivo says openly that he is scared, so he is not trying to hide it."
+    },
+    {
       "id": "RW-0155",
       "section": "rw",
       "domain": "Information and Ideas",

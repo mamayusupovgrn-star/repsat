@@ -4,10 +4,10 @@ import type { SectionType } from "./schemas/question-schema";
  * What the homepage says about the question bank, kept apart from the questions themselves
  * so the homepage downloads none of them. tests/catalog.test.ts fails if this drifts from the banks.
  */
-export const POOL_QUESTION_COUNT = 2093;
+export const POOL_QUESTION_COUNT = 2145;
 
 /** Topic questions plus the fixed R&W, Math and intro sets */
-export const TOTAL_QUESTION_COUNT = 2244;
+export const TOTAL_QUESTION_COUNT = 2296;
 
 export const CATALOG_TOPICS: { slug: string; skill: string; section: SectionType; count: number }[] = [
   { slug: "area-and-volume", skill: "Area and volume", section: "math", count: 42 },
@@ -29,14 +29,14 @@ export const CATALOG_TOPICS: { slug: string; skill: string; section: SectionType
   { slug: "right-triangles-and-trigonometry", skill: "Right triangles and trigonometry", section: "math", count: 42 },
   { slug: "systems-of-two-linear-equations-in-two-variables", skill: "Systems of two linear equations in two variables", section: "math", count: 62 },
   { slug: "two-variable-data-models-and-scatterplots", skill: "Two-variable data: models and scatterplots", section: "math", count: 42 },
-  { slug: "boundaries", skill: "Boundaries", section: "rw", count: 126 },
-  { slug: "central-ideas-and-details", skill: "Central Ideas and Details", section: "rw", count: 105 },
-  { slug: "command-of-evidence", skill: "Command of Evidence", section: "rw", count: 95 },
-  { slug: "cross-text-connections", skill: "Cross-Text Connections", section: "rw", count: 97 },
-  { slug: "form-structure-and-sense", skill: "Form, Structure, and Sense", section: "rw", count: 139 },
-  { slug: "inferences", skill: "Inferences", section: "rw", count: 96 },
-  { slug: "rhetorical-synthesis", skill: "Rhetorical Synthesis", section: "rw", count: 101 },
-  { slug: "text-structure-and-purpose", skill: "Text Structure and Purpose", section: "rw", count: 101 },
-  { slug: "transitions", skill: "Transitions", section: "rw", count: 108 },
-  { slug: "words-in-context", skill: "Words in Context", section: "rw", count: 96 },
+  { slug: "boundaries", skill: "Boundaries", section: "rw", count: 132 },
+  { slug: "central-ideas-and-details", skill: "Central Ideas and Details", section: "rw", count: 110 },
+  { slug: "command-of-evidence", skill: "Command of Evidence", section: "rw", count: 99 },
+  { slug: "cross-text-connections", skill: "Cross-Text Connections", section: "rw", count: 103 },
+  { slug: "form-structure-and-sense", skill: "Form, Structure, and Sense", section: "rw", count: 144 },
+  { slug: "inferences", skill: "Inferences", section: "rw", count: 102 },
+  { slug: "rhetorical-synthesis", skill: "Rhetorical Synthesis", section: "rw", count: 105 },
+  { slug: "text-structure-and-purpose", skill: "Text Structure and Purpose", section: "rw", count: 105 },
+  { slug: "transitions", skill: "Transitions", section: "rw", count: 114 },
+  { slug: "words-in-context", skill: "Words in Context", section: "rw", count: 102 },
 ];
