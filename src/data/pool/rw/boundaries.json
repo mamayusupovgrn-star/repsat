@@ -3362,6 +3362,246 @@
       ],
       "correctAnswer": "D",
       "explanation": "Choice D is the best answer. The sentence uses the pattern \"It was not . . . but . . . that.\" The words beginning with \"that\" are essential to this pattern, so no punctuation should come before them. Choice A is incorrect because a comma breaks up the \"It was . . . that\" pattern, whose second part is essential to the sentence. Choice B is incorrect because a semicolon can't separate the parts of the \"It was . . . that\" pattern, because the words after it aren't an independent clause. Choice C is incorrect because a colon can't separate the parts of the \"It was . . . that\" pattern."
+    },
+    {
+      "id": "RW-0937",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "The port of Old Vessin was abandoned at about the time that its harbor filled with sand. Whether the harbor filled because the traders had stopped caring for it or the traders left because the harbor had ______ a question that historians have never settled.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "filled is"
+        },
+        {
+          "id": "B",
+          "text": "filled; is"
+        },
+        {
+          "id": "C",
+          "text": "filled: is"
+        },
+        {
+          "id": "D",
+          "text": "filled, is"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The long clause that begins with \"Whether\" is the subject of the sentence, and \"is\" is its verb. No punctuation should separate a subject from its verb. Choice B is incorrect because a semicolon can't separate a subject from its verb, and neither part of the sentence would be an independent clause. Choice C is incorrect because a colon must follow an independent clause, and the words before it are only the subject of the sentence. Choice D is incorrect because a single comma can't separate the subject, the clause that begins with \"Whether,\" from its verb, \"is.\""
+    },
+    {
+      "id": "RW-0938",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "The new library at Port Ansgar has windows shaped like sails and a roof that can be seen from ten kilometers away. The town council had given architect Paloma Reinholt only one instruction, which she followed more faithfully than anyone could have ______ building must be visible from every boat in the harbor.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "expected, the"
+        },
+        {
+          "id": "B",
+          "text": "expected the"
+        },
+        {
+          "id": "C",
+          "text": "expected, and the"
+        },
+        {
+          "id": "D",
+          "text": "expected: the"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The words before the colon form an independent clause that mentions an instruction, and the colon correctly introduces the instruction itself. Choice A is incorrect because a comma alone can't join two independent clauses, so the sentence would be a comma splice. Choice B is incorrect because without punctuation, the two independent clauses would run together, and \"the building\" would seem at first to be the object of \"expected.\" Choice C is incorrect because \"and\" would present the last clause as a separate fact, so the sentence would never make clear what the instruction was."
+    },
+    {
+      "id": "RW-0939",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Cosmic rays are easier to detect high in the mountains, where there is less air to stop them. In 1931, long before there were roads in the Harrow Range, physicist and ______ her instruments up Mount Corrigan in eleven trips.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "mountaineer Elsa Brandvold, carried"
+        },
+        {
+          "id": "B",
+          "text": "mountaineer, Elsa Brandvold, carried"
+        },
+        {
+          "id": "C",
+          "text": "mountaineer Elsa Brandvold carried"
+        },
+        {
+          "id": "D",
+          "text": "mountaineer, Elsa Brandvold carried"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. \"Physicist and mountaineer\" works as a title before the name \"Elsa Brandvold,\" so no punctuation should separate the title from the name or the name from its verb. Choice A is incorrect because a single comma can't separate the subject, \"physicist and mountaineer Elsa Brandvold,\" from its verb, \"carried.\" Choice B is incorrect because the name \"Elsa Brandvold\" is essential to the sentence, since the title before it has no article, so it shouldn't be set off with commas. Choice D is incorrect because no comma should come between the title \"physicist and mountaineer\" and the name that it goes with."
+    },
+    {
+      "id": "RW-0940",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Digging the Kaldur Tunnel took nine years. Two crews began on opposite sides of the mountain and worked toward each other, guided only by lamps and mirrors. The two halves of the tunnel met in May ______ floors differing in height by less than the width of a hand.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "1906. Their"
+        },
+        {
+          "id": "B",
+          "text": "1906, their"
+        },
+        {
+          "id": "C",
+          "text": "1906, and their"
+        },
+        {
+          "id": "D",
+          "text": "1906; their"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The words after the blank have no finite verb: \"differing\" is a participle. They form a supplementary phrase, which a comma correctly sets off from the main clause. Choice A is incorrect because a period would leave \"Their floors differing in height\" as a sentence fragment, because \"differing\" isn't a finite verb. Choice C is incorrect because \"and\" after a comma would have to introduce a second clause, but \"their floors differing in height\" has no finite verb. Choice D is incorrect because a semicolon would need an independent clause after it, and \"their floors differing in height\" has no finite verb."
+    },
+    {
+      "id": "RW-0941",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "The wreck of the Marigold lay in shallow water, but the storm that uncovered it had also filled the bay with mud. Not until the tide had gone out four times and the mud had ______ divers able to see the ship's name.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "settled; were"
+        },
+        {
+          "id": "B",
+          "text": "settled were"
+        },
+        {
+          "id": "C",
+          "text": "settled. Were"
+        },
+        {
+          "id": "D",
+          "text": "settled, were"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. \"Not until\" at the beginning of a sentence puts the verb before its subject: \"were divers able.\" The words up to \"settled\" are part of the same clause, so no punctuation should separate them from the verb. Choice A is incorrect because a semicolon would have to separate two independent clauses, and the words that begin with \"Not until\" aren't one. Choice C is incorrect because a period would leave the words that begin with \"Not until\" as a sentence fragment. Choice D is incorrect because a comma can't separate the opening \"Not until\" phrase from the verb that it causes to come before the subject."
+    },
+    {
+      "id": "RW-0942",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Accurate clocks need regular care, or so most clockmakers will tell you. The one in Haverly's market square—it was built in 1788 and has been repaired only ______ less than a minute a week.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "twice; loses"
+        },
+        {
+          "id": "B",
+          "text": "twice loses"
+        },
+        {
+          "id": "C",
+          "text": "twice, loses"
+        },
+        {
+          "id": "D",
+          "text": "twice—loses"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. A dash opens the interruption \"it was built in 1788 and has been repaired only twice,\" so a second dash is needed to close it before the main verb, \"loses.\" Choice A is incorrect because an interruption that a dash opens can't be closed with a semicolon, and \"loses less than a minute a week\" isn't an independent clause. Choice B is incorrect because the interruption that the first dash opens would never be closed. Choice C is incorrect because an interruption that a dash opens in the middle of a sentence can't be closed with a comma."
+    },
+    {
+      "id": "RW-0943",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "The three ships that left Tromsund in 1872 met very different fates: the Petrel sank in a storm off Greenland; the Gannet, which had been built for calmer ______ back after a month; and the Tern, the smallest of the three, came home with its holds full.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "waters; turned"
+        },
+        {
+          "id": "B",
+          "text": "waters turned"
+        },
+        {
+          "id": "C",
+          "text": "waters, turned"
+        },
+        {
+          "id": "D",
+          "text": "waters—turned"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The comma after \"waters\" closes the supplementary clause that the comma after \"Gannet\" opened, and it allows the subject, \"the Gannet,\" to connect with its verb, \"turned.\" Choice A is incorrect because the semicolons in this sentence separate the three items in the list, and this one would divide the second item in the middle. Choice B is incorrect because the supplementary clause that begins with \"which\" is opened with a comma, so another comma is needed to close it. Choice D is incorrect because a supplementary clause that is opened with a comma can't be closed with a dash."
+    },
+    {
+      "id": "RW-0944",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Few people have seen the paintings in the Ostrava cave. The entrance is too narrow for most ______ the passage behind it floods every spring, even experienced cavers go in only at the end of summer.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "visitors; because"
+        },
+        {
+          "id": "B",
+          "text": "visitors because,"
+        },
+        {
+          "id": "C",
+          "text": "visitors because"
+        },
+        {
+          "id": "D",
+          "text": "visitors, because"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The words before the semicolon form one independent clause, and the words after it form another, which begins with the reason that cavers go in only at the end of summer. Choice B is incorrect because the independent clauses would be joined by a comma alone, and no comma should come between \"because\" and the clause that it introduces. Choice C is incorrect because without stronger punctuation, the clause about flooding would seem to explain why the entrance is narrow, and the last clause would be joined to the first by a comma alone. Choice D is incorrect because a comma alone can't join the independent clause about the entrance to the one about experienced cavers, so the sentence would be a comma splice."
     }
   ]
 }

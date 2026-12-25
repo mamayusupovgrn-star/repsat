@@ -1234,6 +1234,156 @@
       "explanation": "Choice C is the best answer. The outer part of a beam turns to charcoal at a predictable rate while the inside stays strong. Extra thickness allows for the wood that would be lost in an hour and leaves enough to hold the load. Choice A is incorrect because the charcoal protects the wood inside, so removing it would do harm. Choice B is incorrect because the text says that fire soon reaches the center of a thin board. Choice D is incorrect because the charcoal is what protects the beam, so engineers would not want to avoid it."
     },
     {
+      "id": "RW-0918",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Crickets chirp more slowly when the air is colder. One calm, clear evening, biologist Anselm Roque recorded crickets of the same species in two neighboring meadows, one on a hillside and one at the bottom of the hill. The crickets at the bottom chirped much more slowly. Roque does not think that the two groups of crickets differ. On calm nights, he points out, cold air sinks and collects in low places, whereas wind mixes the air so that hilltops and hollows are about equally warm. If Roque is right, then on a windy night the crickets at the bottom of the hill should ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "chirp faster than the crickets on the hillside."
+        },
+        {
+          "id": "B",
+          "text": "chirp even more slowly than they do on a calm night."
+        },
+        {
+          "id": "C",
+          "text": "move up the hill to join the other crickets."
+        },
+        {
+          "id": "D",
+          "text": "chirp about as fast as the crickets on the hillside."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. If cold air alone made the lower crickets chirp more slowly, the difference should disappear on a windy night, when both meadows are about equally warm. Choice A is incorrect because wind makes the two meadows about equally warm, not the lower one warmer. Choice B is incorrect because wind mixes the air, so the low meadow should be warmer than it is on a calm night, not colder. Choice C is incorrect because Roque's explanation concerns how fast the crickets chirp, and nothing suggests that they move between the meadows."
+    },
+    {
+      "id": "RW-0919",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "The ferry company in Port Nessa announced in April that a ticket would cost more from the first of June. In May, the company sold three times as many tickets as it usually does in that month. In June, it sold only half as many as usual. A local newspaper wrote that the higher price had driven half of the passengers away. But a ferry ticket can be used at any time within a year, and the company's records show that nearly as many people rode the ferry in June as in any other June. It is likely, then, that many of the passengers in June ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "were traveling with tickets that they had bought before the price went up."
+        },
+        {
+          "id": "B",
+          "text": "would have bought more tickets if the price had not gone up."
+        },
+        {
+          "id": "C",
+          "text": "were riding the ferry for the first time."
+        },
+        {
+          "id": "D",
+          "text": "had not heard that the price of a ticket had gone up."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Few tickets were sold in June, yet the ferries were about as full as usual. The large number of tickets sold in May, which stay valid for a year, explains the difference. Choice B is incorrect because the number of passengers barely changed, so nothing suggests that people wanted to travel more than they did. Choice C is incorrect because nothing in the text shows whether the passengers had used the ferry before. Choice D is incorrect because the unusually high sales in May suggest that many people had heard about the change."
+    },
+    {
+      "id": "RW-0920",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "One kind of barnacle that lives on sea turtles grows about a centimeter a month in warm water but stops growing when the water is cold. In June, biologist Farid Lindqvist examined turtles off Cape Ensor, where the water is always cold. On every turtle, the barnacles were about three centimeters wide. On most turtles, the barnacles were clean. On a few, however, they were covered with a thick layer of an alga that grows slowly and lives only in cold water. Lindqvist concluded that those few turtles had probably ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "left Cape Ensor and returned to it several times."
+        },
+        {
+          "id": "B",
+          "text": "picked up their barnacles after they reached Cape Ensor."
+        },
+        {
+          "id": "C",
+          "text": "arrived at Cape Ensor earlier than the other turtles had."
+        },
+        {
+          "id": "D",
+          "text": "spent less time in warm water than the other turtles had."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The barnacles are the same size on all of the turtles, so all had spent about as long in warm water. The thick layer of cold-water algae suggests that a few of the turtles had been in the cold water longer. Choice A is incorrect because trips to warm water would have allowed the barnacles to grow, but they were no larger than those on the other turtles. Choice B is incorrect because the barnacles do not grow in cold water, so barnacles three centimeters wide must have grown before the turtles arrived. Choice D is incorrect because the barnacles grow only in warm water, and they were about the same size on all of the turtles."
+    },
+    {
+      "id": "RW-0921",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Visitors to the Orangerie Museum of Clocks who rent the audio guide stay forty minutes longer, on average, than visitors who do not. The museum's director concluded that the guide keeps people in the building. As a test, the museum gave the guide to every visitor for free throughout March. Nearly everyone used it. Yet the average visit in March was no longer than it had been in February, when only a tenth of visitors had rented the guide. The result suggests that visitors who choose to rent the guide ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "listen to less of it than visitors who are given it for free."
+        },
+        {
+          "id": "B",
+          "text": "would stay longer if the guide were free."
+        },
+        {
+          "id": "C",
+          "text": "visit the museum more often in February than in March."
+        },
+        {
+          "id": "D",
+          "text": "are people who would tend to stay longer even without it."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. When everyone had the guide, visits did not get longer, so the guide itself does not seem to keep people in the museum. The people who choose to rent it are probably those who are more interested to begin with. Choice A is incorrect because the text says nothing about how much of the guide either group listened to. Choice B is incorrect because visits did not get longer when the guide was free. Choice C is incorrect because the text compares the length of visits, not how often particular people come."
+    },
+    {
+      "id": "RW-0922",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "The date 1612 is written in large numerals on the bell of the church in Orlan. When metallurgist Rosalba Quist tested the bell, however, she found that its bronze contains tin from a mine that was not opened until 1740. Quist does not think that anyone meant to deceive the town. A cracked bell was usually melted down, she notes, and its bronze was mixed with new metal to make another. Out of respect for the old bell, the makers often copied the words and numerals on it exactly. The bell in Orlan, Quist suggests, was probably ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "made in 1612 and repaired with new metal after 1740."
+        },
+        {
+          "id": "B",
+          "text": "given an early date so that the church would seem older than it was."
+        },
+        {
+          "id": "C",
+          "text": "made after 1740 to take the place of a bell that was made in 1612."
+        },
+        {
+          "id": "D",
+          "text": "made in 1612 for some other town and brought to Orlan after 1740."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The tin shows that the bell cannot be older than 1740, and the custom of copying an old bell's numerals explains why it bears the date 1612. Choice A is incorrect because the text says that a cracked bell was melted down and made into another, not that it was repaired. Choice B is incorrect because Quist does not think that anyone meant to deceive the town. Choice D is incorrect because the bell contains tin that was not available until 1740, so it could not have been made in 1612."
+    },
+    {
       "id": "RW-0195",
       "section": "rw",
       "domain": "Information and Ideas",

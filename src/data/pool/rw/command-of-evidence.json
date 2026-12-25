@@ -2198,6 +2198,165 @@
       "explanation": "Choice D is the best answer. Holt sets her earlier view of a map, \"a promise,\" beside her present one, \"a rumor,\" so the quotation shows how her belief has changed. Choice A is incorrect because this describes a habit that has stayed the same, not a change in what Holt believes. Choice B is incorrect because this gives Holt's present view of maps but does not say what she once believed. Choice C is incorrect because this shows that Holt enjoys being lost but does not contrast an earlier belief with a later one."
     },
     {
+      "id": "RW-0923",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "\"Winter Kitchen\" is a poem by Solveig Marrable. In the poem, the speaker remembers a grandmother's cooking and suggests that it was the grandmother's way of speaking to her family.",
+      "prompt": "Which quotation from \"Winter Kitchen\" most effectively illustrates the claim?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "\"She salted soup as others end a sentence, / and all of us, by supper, understood.\""
+        },
+        {
+          "id": "B",
+          "text": "\"She cooked in silence, with the lamp turned low; / the only voice was water in the pot.\""
+        },
+        {
+          "id": "C",
+          "text": "\"I have her pan, her apron, and her knife. / I do not have the taste, and never will.\""
+        },
+        {
+          "id": "D",
+          "text": "\"We talked of snow, of cousins, and of debts, / and passed the bread from hand to hand to hand.\""
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The lines compare a step in the grandmother's cooking to finishing a sentence and say that the family \"understood\" her, which presents the cooking as a way of speaking. Choice B is incorrect because these lines show that the grandmother was silent as she cooked but do not suggest that her cooking said anything to her family. Choice C is incorrect because these lines express the speaker's sense of loss, not the idea that cooking was a way of speaking. Choice D is incorrect because these lines describe the family's own conversation, not the grandmother's cooking as a kind of speech."
+    },
+    {
+      "id": "RW-0924",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Barnacles that settle on the bottom of a boat slow it down. Marine engineer Ilan Brodeur tested three coatings on boats that were kept in the same harbor for six months. He recommends coating C to owners of small boats, arguing that it gives nearly as much protection as the best of the coatings at a much lower price.",
+      "prompt": "Which choice best describes data from the table that support Brodeur's argument?",
+      "assets": [
+        {
+          "id": "RW-0924-T1",
+          "kind": "table",
+          "title": "Results of Three Coatings After Six Months",
+          "altText": "Table of three boat coatings and uncoated boats. No coating: 58 percent covered by barnacles, no price. Coating A: 6 percent, 45 dollars per square meter. Coating B: 31 percent, 11 dollars. Coating C: 9 percent, 14 dollars.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Results of Three Coatings After Six Months",
+            "headers": [
+              "Coating",
+              "Surface covered by barnacles",
+              "Price per square meter"
+            ],
+            "rows": [
+              [
+                "None",
+                "58%",
+                "—"
+              ],
+              [
+                "A",
+                "6%",
+                "$45"
+              ],
+              [
+                "B",
+                "31%",
+                "$11"
+              ],
+              [
+                "C",
+                "9%",
+                "$14"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Coating B costs $11 per square meter, which is less than the price of either coating A or coating C."
+        },
+        {
+          "id": "B",
+          "text": "Barnacles covered 9 percent of the surface of boats with coating C and 6 percent of the surface of boats with coating A, but coating C costs $14 per square meter and coating A costs $45."
+        },
+        {
+          "id": "C",
+          "text": "Barnacles covered 58 percent of the surface of boats with no coating but only 9 percent of the surface of boats with coating C, which costs $14 per square meter."
+        },
+        {
+          "id": "D",
+          "text": "Barnacles covered 31 percent of the surface of boats with coating B but only 9 percent of the surface of boats with coating C, which costs $3 more per square meter."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The figures show that coating C protected boats nearly as well as coating A, the most effective one, and that it costs less than a third as much. Choice A is incorrect because this concerns coating B, which Brodeur does not recommend, and says nothing about protection. Choice C is incorrect because this shows that coating C works but does not compare it with the best of the coatings. Choice D is incorrect because this compares coating C with a cheaper and less effective coating, not with the best one."
+    },
+    {
+      "id": "RW-0925",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "People often hum while they do dull, repetitive work. The usual explanation is that humming keeps them from getting bored. Psychologist Emeka Straub has proposed a different one: humming provides a beat that helps people work at a steady pace.",
+      "prompt": "Which finding, if true, would most directly support Straub's explanation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Volunteers who listened to music while folding boxes hummed less than volunteers who folded boxes in a quiet room."
+        },
+        {
+          "id": "B",
+          "text": "Volunteers who were asked to fold boxes for an hour hummed more often than volunteers who were asked to solve puzzles for an hour."
+        },
+        {
+          "id": "C",
+          "text": "Volunteers who hummed while folding boxes found the task just as boring as other volunteers did, but the time that they took varied less from one box to the next."
+        },
+        {
+          "id": "D",
+          "text": "Volunteers who hummed while folding boxes said that the hour had passed more quickly than other volunteers did."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The volunteers' pace was steadier when they hummed, as Straub's explanation predicts, although humming did not make the task less boring. Choice A is incorrect because this could fit either explanation, since music might relieve boredom or provide a beat. Choice B is incorrect because this shows that people hum during repetitive work, which both explanations assume. Choice D is incorrect because this supports the usual explanation, that humming keeps people from getting bored."
+    },
+    {
+      "id": "RW-0926",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "The village of Eskmere was empty by 1350. Because the plague reached the region in 1349, historians have long assumed that it ended the village's life within a few months. Philippa Orne disagrees. She argues that the villagers had been leaving for decades, one family at a time, in search of better farmland.",
+      "prompt": "Which finding from the ruins of Eskmere, if true, would most directly support Orne's argument?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In more than half of the houses, tools and cooking pots were found in their usual places, as if the owners had expected to return."
+        },
+        {
+          "id": "B",
+          "text": "In more than half of the houses, the newest objects found were made before 1330, and the tools and cooking pots had been taken away."
+        },
+        {
+          "id": "C",
+          "text": "The soil around the ruins contains less of what crops need than the soil of most other villages in the region does."
+        },
+        {
+          "id": "D",
+          "text": "The village's cemetery contains fewer graves from 1349 than the cemeteries of most other villages in the region do."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. If many houses contain nothing made after 1330, their owners had left long before the plague arrived. The missing tools and pots suggest that the owners took their things with them to live somewhere else. Choice A is incorrect because belongings left in place would suggest that people died or fled suddenly, not that they moved away to farm elsewhere. Choice C is incorrect because this suggests a reason that the villagers might have left but does not show that they left before the plague. Choice D is incorrect because this suggests that the plague killed few people in Eskmere but does not show when or why people left."
+    },
+    {
       "id": "RW-0165",
       "section": "rw",
       "domain": "Information and Ideas",
