@@ -754,6 +754,36 @@
       "explanation": "Choice B is the best answer. The text says that when a shell has a crack, \"the steam leaks out through the crack, so it never pushes hard enough to make the kernel pop.\" Choice A is incorrect because the text says that the soft inside puffs out when a kernel pops. Choice C is incorrect because the text says that every kernel has a hard shell. The problem is a crack in the shell. Choice D is incorrect because the text does not mention kernels with too much water."
     },
     {
+      "id": "RW-0344",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "A Venus flytrap catches insects with a pair of hinged leaves lined with tiny trigger hairs. Snapping the trap shut uses a lot of energy, and reopening it can take a day or more, so closing for no reason is costly. The plant has a safeguard against such mistakes: a single touch to a trigger hair does not make the trap shut. Instead, the trap closes only if its hairs are touched twice within about half a minute. A falling raindrop or a bit of windblown debris usually brushes a hair just once, but a struggling insect is likely to touch the hairs again and again.",
+      "prompt": "According to the text, how does the Venus flytrap avoid wasting energy on false alarms?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It reopens its trap within a few seconds if nothing has been caught."
+        },
+        {
+          "id": "B",
+          "text": "It closes its trap only during dry weather, when no rain is falling."
+        },
+        {
+          "id": "C",
+          "text": "Its trigger hairs can tell insects apart from raindrops by their weight."
+        },
+        {
+          "id": "D",
+          "text": "It closes only when its trigger hairs are touched twice within a short period."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The text says a single touch does not make the trap shut; it closes only if its hairs are touched twice within about half a minute, which raindrops and debris rarely do but struggling insects often do. Choice A is incorrect because the text says reopening the trap can take a day or more. Choice B is incorrect because the text never says the trap closes only in dry weather; it explains that a raindrop usually touches a hair just once. Choice C is incorrect because the text says the plant tells the difference by counting touches, not by sensing weight."
+    },
+    {
       "id": "RW-0125",
       "section": "rw",
       "domain": "Information and Ideas",
@@ -1262,36 +1292,6 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is the best answer. Ilya had put the chess set away, but once Dani asks him to teach her, he becomes eager to play, digs out his old notebooks and admits that he hadn't forgotten; he simply had no one to remember the games for. Choice A is incorrect because Ilya says, \"I didn't forget,\" which shows his excuse about being too old to remember wasn't true. Choice C is incorrect because the text never compares how well Dani and Ilya play. Choice D is incorrect because the text says the notebooks record games Ilya played, not specifically games he lost."
-    },
-    {
-      "id": "RW-0344",
-      "section": "rw",
-      "domain": "Information and Ideas",
-      "skill": "Central Ideas and Details",
-      "difficulty": "medium",
-      "type": "mcq",
-      "passage": "A Venus flytrap catches insects with a pair of hinged leaves lined with tiny trigger hairs. Snapping the trap shut uses a lot of energy, and reopening it can take a day or more, so closing for no reason is costly. The plant has a safeguard against such mistakes: a single touch to a trigger hair does not make the trap shut. Instead, the trap closes only if its hairs are touched twice within about half a minute. A falling raindrop or a bit of windblown debris usually brushes a hair just once, but a struggling insect is likely to touch the hairs again and again.",
-      "prompt": "According to the text, how does the Venus flytrap avoid wasting energy on false alarms?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "It reopens its trap within a few seconds if nothing has been caught."
-        },
-        {
-          "id": "B",
-          "text": "It closes its trap only during dry weather, when no rain is falling."
-        },
-        {
-          "id": "C",
-          "text": "Its trigger hairs can tell insects apart from raindrops by their weight."
-        },
-        {
-          "id": "D",
-          "text": "It closes only when its trigger hairs are touched twice within a short period."
-        }
-      ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. The text says a single touch does not make the trap shut; it closes only if its hairs are touched twice within about half a minute, which raindrops and debris rarely do but struggling insects often do. Choice A is incorrect because the text says reopening the trap can take a day or more. Choice B is incorrect because the text never says the trap closes only in dry weather; it explains that a raindrop usually touches a hair just once. Choice C is incorrect because the text says the plant tells the difference by counting touches, not by sensing weight."
     },
     {
       "id": "RW-0345",

@@ -1564,36 +1564,6 @@
       "explanation": "Choice B is the best answer. The photographs seem spontaneous to critics, but Okabe plans them carefully. \"In reality\" introduces the truth behind a mistaken impression. Choice A is incorrect because Okabe's careful planning is not a result of the critics' praise. Choice C is incorrect because \"By the same token\" introduces a point that agrees with the one before it, but planning is the opposite of spontaneity. Choice D is incorrect because the second sentence contradicts the idea of spontaneity instead of giving a detail that illustrates it."
     },
     {
-      "id": "RW-0908",
-      "section": "rw",
-      "domain": "Expression of Ideas",
-      "skill": "Transitions",
-      "difficulty": "medium",
-      "type": "mcq",
-      "passage": "The orchid growers of Palan water their plants only at dawn. Few of them can say why; it is simply what their parents did. ______ the custom is a sensible one: water that is left on the leaves overnight allows a harmful fungus to spread.",
-      "prompt": "Which choice completes the text with the most logical transition?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "To that end,"
-        },
-        {
-          "id": "B",
-          "text": "As a result,"
-        },
-        {
-          "id": "C",
-          "text": "As it happens,"
-        },
-        {
-          "id": "D",
-          "text": "In the same way,"
-        }
-      ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. The growers do not know of a reason for the custom, yet there turns out to be a good one. \"As it happens\" introduces a fact of this kind, one that is true whether or not anyone had it in mind. Choice A is incorrect because the text has not mentioned a goal that the custom's being sensible would serve. Choice B is incorrect because the custom is not sensible because the growers cannot explain it. Choice D is incorrect because the second point is not similar to the first; it adds something that the growers do not know."
-    },
-    {
       "id": "RW-0257",
       "section": "rw",
       "domain": "Expression of Ideas",
@@ -1952,36 +1922,6 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is the best answer. The text reports that the two groups scored about the same on the first quiz. The last sentence reports a very different outcome on the later quiz: one group remembered far more words than the other. \"However\" signals this contrast between the two results. Choice B is incorrect because \"Similarly\" would mean the second quiz matched the first, but the groups scored about the same the first time and very differently the second time. Choice C is incorrect because the equal scores on the first quiz did not cause the gap on the second quiz. Choice D is incorrect because the month-later result is a new finding that differs from the first quiz, not a restatement of it."
-    },
-    {
-      "id": "RW-0681",
-      "section": "rw",
-      "domain": "Expression of Ideas",
-      "skill": "Transitions",
-      "difficulty": "medium",
-      "type": "mcq",
-      "passage": "To a violinist rehearsing in an empty hall, each note seems to ring for several seconds. When the audience arrives, however, its coats and scarves soak up the sound, and the same hall goes dry. ______ a wood that echoes in January is hushed in June, once its branches are thick with leaves.",
-      "prompt": "Which choice completes the text with the most logical transition?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "As a result,"
-        },
-        {
-          "id": "B",
-          "text": "By contrast,"
-        },
-        {
-          "id": "C",
-          "text": "In other words,"
-        },
-        {
-          "id": "D",
-          "text": "Similarly,"
-        }
-      ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. Both sentences describe the same effect: soft things, clothing in one case and leaves in the other, soak up sound and make a place quieter. \"Similarly\" introduces a second case that works like the first. Choice A is incorrect because the arrival of an audience in a hall does not cause a wood to grow quiet. Choice B is incorrect because although the text mentions both January and June, the wood as a whole is being likened to the hall, which also grows quieter as soft material fills it. Choice C is incorrect because the last sentence describes a different place, not the hall again in different words."
     },
     {
       "id": "RW-0693",
@@ -3422,6 +3362,66 @@
       ],
       "correctAnswer": "D",
       "explanation": "Choice D is the best answer. The first sentence seems to clear the bookkeeper. The second takes back much of that comfort, since the accounts could not have shown a theft. \"Then again\" introduces a second thought like this. Choice A is incorrect because the second sentence does not restate the first. It gives a reason why the first proves little. Choice B is incorrect because the bad accounts are not a result of finding no sign of theft. Choice C is incorrect because the second sentence does not add a similar point. It weakens what the first seems to show."
+    },
+    {
+      "id": "RW-0908",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "The orchid growers of Palan water their plants only at dawn. Few of them can say why; it is simply what their parents did. ______ the custom is a sensible one: water that is left on the leaves overnight allows a harmful fungus to spread.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To that end,"
+        },
+        {
+          "id": "B",
+          "text": "As a result,"
+        },
+        {
+          "id": "C",
+          "text": "As it happens,"
+        },
+        {
+          "id": "D",
+          "text": "In the same way,"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The growers do not know of a reason for the custom, yet there turns out to be a good one. \"As it happens\" introduces a fact of this kind, one that is true whether or not anyone had it in mind. Choice A is incorrect because the text has not mentioned a goal that the custom's being sensible would serve. Choice B is incorrect because the custom is not sensible because the growers cannot explain it. Choice D is incorrect because the second point is not similar to the first; it adds something that the growers do not know."
+    },
+    {
+      "id": "RW-0681",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "To a violinist rehearsing in an empty hall, each note seems to ring for several seconds. When the audience arrives, however, its coats and scarves soak up the sound, and the same hall goes dry. ______ a wood that echoes in January is hushed in June, once its branches are thick with leaves.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "As a result,"
+        },
+        {
+          "id": "B",
+          "text": "By contrast,"
+        },
+        {
+          "id": "C",
+          "text": "In other words,"
+        },
+        {
+          "id": "D",
+          "text": "Similarly,"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Both sentences describe the same effect: soft things, clothing in one case and leaves in the other, soak up sound and make a place quieter. \"Similarly\" introduces a second case that works like the first. Choice A is incorrect because the arrival of an audience in a hall does not cause a wood to grow quiet. Choice B is incorrect because although the text mentions both January and June, the wood as a whole is being likened to the hall, which also grows quieter as soft material fills it. Choice C is incorrect because the last sentence describes a different place, not the hall again in different words."
     }
   ]
 }

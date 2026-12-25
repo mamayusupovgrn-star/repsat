@@ -754,6 +754,36 @@
       "explanation": "Choice B is the best answer. The lamp belongs to one lighthouse, so the singular possessive \"lighthouse's\" is correct. Choice A is incorrect because \"lighthouses'\" is a plural possessive, but the text is about only one lighthouse. Choice C is incorrect because an apostrophe is needed to show that the lamp belongs to the lighthouse. Choice D is incorrect because \"lighthouses's\" is not a correct form of the word. The possessive of \"lighthouse\" is \"lighthouse's.\""
     },
     {
+      "id": "RW-0829",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Young hoatzins, birds of the Amazon rain forest, hatch with two tiny claws on each wing. When a snake approaches the nest, the chicks drop into the water below, swim to the bank, and use ______ claws to climb back up to the nest.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "they're"
+        },
+        {
+          "id": "B",
+          "text": "its"
+        },
+        {
+          "id": "C",
+          "text": "their"
+        },
+        {
+          "id": "D",
+          "text": "there"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The pronoun refers to the plural noun \"chicks,\" so the plural possessive \"their\" is correct. Choice A is incorrect because \"they're\" is a contraction of \"they are,\" not a possessive. Choice B is incorrect because the pronoun refers to the plural noun \"chicks,\" so the singular \"its\" doesn't agree with it. Choice D is incorrect because \"there\" refers to a place and isn't a possessive."
+    },
+    {
       "id": "RW-0095",
       "section": "rw",
       "domain": "Standard English Conventions",
@@ -812,36 +842,6 @@
       ],
       "correctAnswer": "D",
       "explanation": "Choice D is the best answer. The introductory phrase \"After gathering a glob of molten glass on the end of a long metal blowpipe\" describes something a person does, so the subject that comes right after it must name that person. In choice D, the subject is \"Lindqvist,\" the glassblower who gathers the glass. Choice A is incorrect because it makes \"a flat steel table\" the subject, which illogically says the table gathered the glass. Choice B is incorrect because it makes \"the glass\" the subject, which illogically says the glass gathered itself onto the blowpipe. Choice C is incorrect because it makes \"Lindqvist's next step\" the subject, and a step can't gather glass; only Lindqvist can."
-    },
-    {
-      "id": "RW-0097",
-      "section": "rw",
-      "domain": "Standard English Conventions",
-      "skill": "Form, Structure, and Sense",
-      "difficulty": "medium",
-      "type": "mcq",
-      "passage": "Salt marshes form along sheltered coastlines, where seawater regularly floods low-lying land. In the lowest zone of many marshes, an area that the tide covers at least once a day, ______ dense stands of cordgrass, one of the few plants that can survive being soaked in salt water so often.",
-      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "grow"
-        },
-        {
-          "id": "B",
-          "text": "grows"
-        },
-        {
-          "id": "C",
-          "text": "is growing"
-        },
-        {
-          "id": "D",
-          "text": "has grown"
-        }
-      ],
-      "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. This sentence is inverted, so the verb comes before its subject. The subject is \"dense stands of cordgrass,\" and its main noun, \"stands,\" is plural, so the plural verb \"grow\" is correct. The singular nouns before the blank, such as \"zone,\" \"area,\" and \"tide,\" are not the subject of this verb. Choice B is incorrect because the singular verb \"grows\" doesn't agree with the plural subject \"stands.\" Choice C is incorrect because \"is growing\" is a singular verb, so it doesn't agree with \"stands.\" Choice D is incorrect because \"has grown\" is a singular verb, so it doesn't agree with \"stands.\""
     },
     {
       "id": "RW-0098",
@@ -1534,36 +1534,6 @@
       "explanation": "Choice A is the best answer. The sentence uses the pattern \"not . . . but,\" and the two parts should have the same form. \"By changing\" matches \"by adding.\" Choice B is incorrect because \"they changed\" is a subject and verb, which doesn't match the form of \"by adding\" in the \"not . . . but\" pattern. Choice C is incorrect because \"changed\" doesn't match the form of \"by adding\" in the \"not . . . but\" pattern. Choice D is incorrect because \"to change\" doesn't match the form of \"by adding\" in the \"not . . . but\" pattern."
     },
     {
-      "id": "RW-0829",
-      "section": "rw",
-      "domain": "Standard English Conventions",
-      "skill": "Form, Structure, and Sense",
-      "difficulty": "medium",
-      "type": "mcq",
-      "passage": "Young hoatzins, birds of the Amazon rain forest, hatch with two tiny claws on each wing. When a snake approaches the nest, the chicks drop into the water below, swim to the bank, and use ______ claws to climb back up to the nest.",
-      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "they're"
-        },
-        {
-          "id": "B",
-          "text": "its"
-        },
-        {
-          "id": "C",
-          "text": "their"
-        },
-        {
-          "id": "D",
-          "text": "there"
-        }
-      ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. The pronoun refers to the plural noun \"chicks,\" so the plural possessive \"their\" is correct. Choice A is incorrect because \"they're\" is a contraction of \"they are,\" not a possessive. Choice B is incorrect because the pronoun refers to the plural noun \"chicks,\" so the singular \"its\" doesn't agree with it. Choice D is incorrect because \"there\" refers to a place and isn't a possessive."
-    },
-    {
       "id": "RW-0830",
       "section": "rw",
       "domain": "Standard English Conventions",
@@ -2050,7 +2020,7 @@
       "skill": "Form, Structure, and Sense",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "The Halvorsen Prize in Architecture is awarded every two years to a building that serves its community in an unusual way. After months of site visits and debate, the panel of seven judges, drawn from four different countries, announced ______ choice: a small public library built almost entirely from reclaimed timber.",
+      "passage": "The Halvorsen Prize in Architecture is awarded every two years to a building that serves its community in an unusual way. This year's winner, a small public library admired by all seven judges and by many of the town's residents, owes ______ warmth to walls built almost entirely from reclaimed timber.",
       "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
       "choices": [
         {
@@ -2071,7 +2041,7 @@
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. The pronoun refers back to \"the panel,\" which is the subject of the sentence. \"Panel\" is a collective noun that names one group, so it takes the singular possessive \"its.\" The plural words \"judges\" and \"countries\" come between the subject and the pronoun but aren't the antecedent. Choice B is incorrect because \"their\" is plural and seems to refer to \"judges\" instead of \"panel.\" Choice C is incorrect because \"it's\" is a contraction of \"it is,\" which makes no sense before \"choice.\" Choice D is incorrect because \"they're\" means \"they are\" and is also plural."
+      "explanation": "Choice A is the best answer. The warmth belongs to \"this year's winner, a small public library,\" which is a single building, so the singular possessive \"its\" is needed. The plural nouns \"judges\" and \"residents\" come between the library and the pronoun, but the walls give warmth to the library, not to those people. Choice B is incorrect because \"their\" is plural and would refer to the judges or the residents instead of the library. Choice C is incorrect because \"it's\" is a contraction of \"it is,\" which makes no sense before \"warmth.\" Choice D is incorrect because \"they're\" means \"they are\" and is also plural."
     },
     {
       "id": "RW-0428",
@@ -4322,6 +4292,36 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is the best answer. The pronoun refers to the singular \"each batch,\" so the singular \"it is\" is needed. Choice A is incorrect because the plural pronoun \"these\" doesn't agree with the singular \"each batch\" to which the pronoun must refer. Choice B is incorrect because the plural pronoun \"they\" doesn't agree with the singular \"each batch.\" It would seem to refer to the blankets themselves. Choice D is incorrect because the plural pronoun \"those\" doesn't agree with the singular \"each batch\" to which the pronoun must refer."
+    },
+    {
+      "id": "RW-0097",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Salt marshes form along sheltered coastlines, where seawater regularly floods low-lying land. In the lowest zone of many marshes, an area that the tide covers at least once a day, ______ dense stands of cordgrass, one of the few plants that can survive being soaked in salt water so often.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "grow"
+        },
+        {
+          "id": "B",
+          "text": "grows"
+        },
+        {
+          "id": "C",
+          "text": "is growing"
+        },
+        {
+          "id": "D",
+          "text": "has grown"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. This sentence is inverted, so the verb comes before its subject. The subject is \"dense stands of cordgrass,\" and its main noun, \"stands,\" is plural, so the plural verb \"grow\" is correct. The singular nouns before the blank, such as \"zone,\" \"area,\" and \"tide,\" are not the subject of this verb. Choice B is incorrect because the singular verb \"grows\" doesn't agree with the plural subject \"stands.\" Choice C is incorrect because \"is growing\" is a singular verb, so it doesn't agree with \"stands.\" Choice D is incorrect because \"has grown\" is a singular verb, so it doesn't agree with \"stands.\""
     }
   ]
 }

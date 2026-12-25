@@ -1330,7 +1330,7 @@
       "skill": "Inferences",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "At a wind farm on the Dessen coast, the turbines along the western edge need repairs about twice as often as the others. The wind there usually blows from the west, so engineers assumed that the western turbines were being worn out by stronger gusts. Then engineer Ravindra Castellanos looked at the records. The western turbines had been put up five years before the rest, and when he compared turbines of the same age, he found that those in the west had been repaired no more often than the others. His comparison suggests that the western turbines need more repairs mainly because ______",
+      "passage": "At a wind farm on the Dessen coast, the turbines along the western edge need repairs about twice as often as the others. The wind there usually blows from the west, so engineers assumed that the western turbines were being worn out by stronger gusts. Then engineer Ravindra Castellanos looked at the records. The western turbines had been put up five years before the rest, and when he compared how often each turbine had been repaired by the time it was ten years old, he found no difference between those in the west and the others. His comparison suggests that the western turbines need more repairs mainly because ______",
       "prompt": "Which choice most logically completes the text?",
       "choices": [
         {
@@ -1351,7 +1351,7 @@
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. When Castellanos compared turbines of the same age, the difference in repairs disappeared. So the difference in age, not the position of the turbines, explains why the western ones need more repairs. Choice A is incorrect because the text says nothing about the quality of the repairs. Choice C is incorrect because the text does not compare how fast the turbines turn. Choice D is incorrect because turbines of the same age needed repairs equally often wherever they stood, so position does not explain the difference."
+      "explanation": "Choice B is the best answer. When Castellanos compared the repairs that turbines had needed by the same age, the difference disappeared. So the difference in age, not the position of the turbines, explains why the western ones need more repairs. Choice A is incorrect because the text says nothing about the quality of the repairs. Choice C is incorrect because the text does not compare how fast the turbines turn. Choice D is incorrect because by the same age, turbines had needed repairs equally often wherever they stood, so position does not explain the difference."
     },
     {
       "id": "RW-0757",
@@ -1472,36 +1472,6 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is the best answer. Few tickets were sold in June, yet the ferries were about as full as usual. The large number of tickets sold in May, which stay valid for a year, explains the difference. Choice B is incorrect because the number of passengers barely changed, so nothing suggests that people wanted to travel more than they did. Choice C is incorrect because nothing in the text shows whether the passengers had used the ferry before. Choice D is incorrect because the unusually high sales in May suggest that many people had heard about the change."
-    },
-    {
-      "id": "RW-0920",
-      "section": "rw",
-      "domain": "Information and Ideas",
-      "skill": "Inferences",
-      "difficulty": "medium",
-      "type": "mcq",
-      "passage": "One kind of barnacle that lives on sea turtles grows about a centimeter a month in warm water but stops growing when the water is cold. In June, biologist Farid Lindqvist examined turtles off Cape Ensor, where the water is always cold. On every turtle, the barnacles were about three centimeters wide. On most turtles, the barnacles were clean. On a few, however, they were covered with a thick layer of an alga that grows slowly and lives only in cold water. Lindqvist concluded that those few turtles had probably ______",
-      "prompt": "Which choice most logically completes the text?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "left Cape Ensor and returned to it several times."
-        },
-        {
-          "id": "B",
-          "text": "picked up their barnacles after they reached Cape Ensor."
-        },
-        {
-          "id": "C",
-          "text": "arrived at Cape Ensor earlier than the other turtles had."
-        },
-        {
-          "id": "D",
-          "text": "spent less time in warm water than the other turtles had."
-        }
-      ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. The barnacles are the same size on all of the turtles, so all had spent about as long in warm water. The thick layer of cold-water algae suggests that a few of the turtles had been in the cold water longer. Choice A is incorrect because trips to warm water would have allowed the barnacles to grow, but they were no larger than those on the other turtles. Choice B is incorrect because the barnacles do not grow in cold water, so barnacles three centimeters wide must have grown before the turtles arrived. Choice D is incorrect because the barnacles grow only in warm water, and they were about the same size on all of the turtles."
     },
     {
       "id": "RW-0921",
@@ -3139,6 +3109,36 @@
       ],
       "correctAnswer": "D",
       "explanation": "Choice D is the best answer. If novels and other books were returned late equally often, novels would make up 95 percent of the late books, just as they do of all borrowed books. They make up only 90 percent, so they are returned late less often than other books are. Choice A is incorrect because the two figures compare novels with other books. They do not say what share of all borrowed novels are returned late. Choice B is incorrect because the share of novels is smaller among the late books than among all borrowed books, so novels are less likely to be late, not more. Choice C is incorrect because the two figures look close, but they mean that other books, only 5 percent of those lent, make up 10 percent of the late ones, twice their share."
+    },
+    {
+      "id": "RW-0920",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "One kind of barnacle that lives on sea turtles grows about a centimeter a month in warm water but stops growing when the water is cold. In June, biologist Farid Lindqvist examined turtles off Cape Ensor, where the water is always cold. On every turtle, the barnacles were about three centimeters wide. On most turtles, the barnacles were clean. On a few, however, they were covered with a thick layer of an alga that grows slowly and lives only in cold water. Lindqvist concluded that those few turtles had probably ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "left Cape Ensor and returned to it several times."
+        },
+        {
+          "id": "B",
+          "text": "picked up their barnacles after they reached Cape Ensor."
+        },
+        {
+          "id": "C",
+          "text": "arrived at Cape Ensor earlier than the other turtles had."
+        },
+        {
+          "id": "D",
+          "text": "spent less time in warm water than the other turtles had."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The barnacles are the same size on all of the turtles, so all had spent about as long in warm water. The thick layer of cold-water algae suggests that a few of the turtles had been in the cold water longer. Choice A is incorrect because trips to warm water would have allowed the barnacles to grow, but they were no larger than those on the other turtles. Choice B is incorrect because the barnacles do not grow in cold water, so barnacles three centimeters wide must have grown before the turtles arrived. Choice D is incorrect because the barnacles grow only in warm water, and they were about the same size on all of the turtles."
     }
   ]
 }

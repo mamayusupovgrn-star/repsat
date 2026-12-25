@@ -185,7 +185,7 @@ describe("Question Banks & Schema Validator", () => {
         expect(findQuestion(q.id)).toBe(q);
       }
     }
-    expect(seen.size).toBe(2145);
+    expect(seen.size).toBe(2146);
   });
 
   it("shows every question's math, dollar amounts included, without errors", () => {
@@ -196,6 +196,20 @@ describe("Question Banks & Schema Validator", () => {
       return texts.some((text) => renderToStaticMarkup(createElement(MathText, { text })).includes("katex-error"));
     });
     expect(broken.map((q) => q.id)).toEqual([]);
+  });
+
+  it("never repeats a word on either side of a filled blank", () => {
+    const banks = [miniRunBank, ...RW_BANKS.map(([, b]) => b), ...FULL_TOPICS];
+    const words = (text: string) => text.toLowerCase().match(/[\p{L}\d'’]+/gu) ?? [];
+    const repeats = banks.flatMap((bank) => bank.questions as Question[]).filter((q) => {
+      const [before, after] = (q.passage ?? "").split("______").map(words);
+      if (!after || q.type !== "mcq") return false;
+      return q.choices.some((c) => {
+        const choice = words(c.text);
+        return choice.length > 0 && (choice[0] === before.at(-1) || choice.at(-1) === after[0]);
+      });
+    });
+    expect(repeats.map((q) => q.id)).toEqual([]);
   });
 
   it("runs every topic from easy to hard", () => {

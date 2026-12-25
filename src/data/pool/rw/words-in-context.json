@@ -754,34 +754,64 @@
       "explanation": "Choice A is the best answer. The tents will be taken down in the spring, so they are meant to last for only a short time, or are \"temporary.\" Choice B is incorrect because the text is about how long the tents will be used, not about how they feel inside. Choice C is incorrect because the tents are already being used for lessons, and the text is about how long they will stay. Choice D is incorrect because something permanent lasts forever, but the tents will be taken down in the spring."
     },
     {
-      "id": "RW-0043",
+      "id": "RW-0556",
       "section": "rw",
       "domain": "Craft and Structure",
       "skill": "Words in Context",
-      "difficulty": "medium",
+      "difficulty": "easy",
       "type": "mcq",
-      "passage": "The following text is from Jane Austen's 1815 novel Emma.\n\nEmma Woodhouse, handsome, clever, and rich, with a comfortable home and happy disposition, seemed to ______ some of the best blessings of existence; and had lived nearly twenty-one years in the world with very little to distress or vex her.",
+      "passage": "Some scientists once dismissed the songs of humpback whales as random strings of noise. Recordings made by marine biologist Ingrid Halvorsen suggest that the songs are in fact highly ______: each song consists of short themes repeated in a fixed order, and all the males in a given population sing nearly the same version.",
       "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
       "choices": [
         {
           "id": "A",
-          "text": "unite"
+          "text": "random"
         },
         {
           "id": "B",
-          "text": "forfeit"
+          "text": "faint"
         },
         {
           "id": "C",
-          "text": "envy"
+          "text": "individual"
         },
         {
           "id": "D",
-          "text": "conceal"
+          "text": "organized"
         }
       ],
-      "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. The narrator lists many advantages that Emma possesses at once (beauty, intelligence, wealth, a comfortable home, and a happy disposition), so she seems to \"unite,\" or combine in herself, many of life's best blessings. Choice B is incorrect because the text shows Emma having these blessings, not giving them up. Choice C is incorrect because one envies what one lacks, and Emma already has these blessings. Choice D is incorrect because nothing suggests Emma hides her advantages; the narrator describes them openly."
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The text contrasts the old view of the songs as random noise with Halvorsen's finding that they follow a fixed order of repeated themes. Songs with this kind of ordered structure are \"organized.\" Choice A is incorrect because the text presents Halvorsen's findings as challenging the claim that the songs are random. Choice B is incorrect because the text discusses how the songs are arranged, not how loud they are. Choice C is incorrect because all the males in a population sing nearly the same version, so the songs are shared rather than unique to each whale."
+    },
+    {
+      "id": "RW-0561",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "The transportation committee's review of the city's new bus routes was ______. It praised the routes for reaching neighborhoods that had never had bus service before, yet it faulted them for running so rarely that few residents could depend on them to get to work.",
+      "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "glowing"
+        },
+        {
+          "id": "B",
+          "text": "brief"
+        },
+        {
+          "id": "C",
+          "text": "mixed"
+        },
+        {
+          "id": "D",
+          "text": "hostile"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The review both praised the routes for their reach and criticized them for their infrequent service, so it combined positive and negative judgments; it was \"mixed.\" Choice A is incorrect because a glowing review would be wholly positive, but this one also found fault with the routes. Choice B is incorrect because the text describes what the review said, not how long it was. Choice D is incorrect because a hostile review would be wholly negative, but this one also praised the routes."
     },
     {
       "id": "RW-0044",
@@ -1144,36 +1174,6 @@
       "explanation": "Choice C is the best answer. The text lists many very different kinds of sources, from company records to jingles to floor plans, so Oyelaran's sources are varied, or \"diverse.\" Choice A is incorrect because a long list of different kinds of material is the opposite of a narrow set. Choice B is incorrect because the sources come from the early radio industry, so they are old, not recent. Choice D is incorrect because the text says nothing about how trustworthy the sources are; it emphasizes how many different kinds there are."
     },
     {
-      "id": "RW-0556",
-      "section": "rw",
-      "domain": "Craft and Structure",
-      "skill": "Words in Context",
-      "difficulty": "medium",
-      "type": "mcq",
-      "passage": "Some scientists once dismissed the songs of humpback whales as random strings of noise. Recordings made by marine biologist Ingrid Halvorsen suggest that the songs are in fact highly ______: each song consists of short themes repeated in a fixed order, and all the males in a given population sing nearly the same version.",
-      "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "random"
-        },
-        {
-          "id": "B",
-          "text": "faint"
-        },
-        {
-          "id": "C",
-          "text": "individual"
-        },
-        {
-          "id": "D",
-          "text": "organized"
-        }
-      ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. The text contrasts the old view of the songs as random noise with Halvorsen's finding that they follow a fixed order of repeated themes. Songs with this kind of ordered structure are \"organized.\" Choice A is incorrect because the text presents Halvorsen's findings as challenging the claim that the songs are random. Choice B is incorrect because the text discusses how the songs are arranged, not how loud they are. Choice C is incorrect because all the males in a population sing nearly the same version, so the songs are shared rather than unique to each whale."
-    },
-    {
       "id": "RW-0557",
       "section": "rw",
       "domain": "Craft and Structure",
@@ -1292,66 +1292,6 @@
       ],
       "correctAnswer": "D",
       "explanation": "Choice D is the best answer. Varma worries that a catalyst that works under carefully controlled lab conditions might not work as well in factories, so she doubts that its success will carry over, or \"translate,\" to that new setting. Choice A is incorrect because the issue is whether the catalyst will work in factories, not whether factories will find it attractive. Choice B is incorrect because \"revert\" means to return to an earlier state, and the catalyst has not yet been used in factories. Choice C is incorrect because success cannot raise an objection; the word does not make sense in this context."
-    },
-    {
-      "id": "RW-0561",
-      "section": "rw",
-      "domain": "Craft and Structure",
-      "skill": "Words in Context",
-      "difficulty": "medium",
-      "type": "mcq",
-      "passage": "The transportation committee's review of the city's new bus routes was ______. It praised the routes for reaching neighborhoods that had never had bus service before, yet it faulted them for running so rarely that few residents could depend on them to get to work.",
-      "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "glowing"
-        },
-        {
-          "id": "B",
-          "text": "brief"
-        },
-        {
-          "id": "C",
-          "text": "mixed"
-        },
-        {
-          "id": "D",
-          "text": "hostile"
-        }
-      ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. The review both praised the routes for their reach and criticized them for their infrequent service, so it combined positive and negative judgments; it was \"mixed.\" Choice A is incorrect because a glowing review would be wholly positive, but this one also found fault with the routes. Choice B is incorrect because the text describes what the review said, not how long it was. Choice D is incorrect because a hostile review would be wholly negative, but this one also praised the routes."
-    },
-    {
-      "id": "RW-0624",
-      "section": "rw",
-      "domain": "Craft and Structure",
-      "skill": "Words in Context",
-      "difficulty": "medium",
-      "type": "mcq",
-      "passage": "Archivists long treated the sketches in the margins of court clerk Anselm Roe's ledgers as ______ to the records themselves, and early catalogs left them unmentioned. Paper historian Mina Castellanos has changed that view. Because Roe drew the ships he could see from his window, she has been able to match his sketches to harbor logs and correct the dates of more than thirty trials.",
-      "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "detrimental"
-        },
-        {
-          "id": "B",
-          "text": "equivalent"
-        },
-        {
-          "id": "C",
-          "text": "integral"
-        },
-        {
-          "id": "D",
-          "text": "incidental"
-        }
-      ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. The archivists did not even mention the sketches, so they must have thought them unimportant additions to the records. Something minor that merely accompanies something else is \"incidental\" to it. Choice A is incorrect because the text says that the sketches were ignored, not that they were thought to harm the records. Choice B is incorrect because sketches considered equal to the records would not have gone unmentioned. Choice C is incorrect because archivists who thought the sketches essential to the records would have listed them in the catalogs."
     },
     {
       "id": "RW-0632",
@@ -1742,6 +1682,36 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is the best answer. The team uses an adhesive that can later be dissolved without harming the glass, and Osei-Lambert wants future conservators to be able to use better methods. A repair that can be undone later is reversible. Choice B is incorrect because a permanent repair could not be undone, which would block future conservators from using better methods. Choice C is incorrect because Osei-Lambert admits the bonded panes look less seamless than the copies, so she is not insisting that her repairs be impossible to see. Choice D is incorrect because the text is about preserving the original glass, not about making the repairs ornamental."
+    },
+    {
+      "id": "RW-1117",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "The channel of the Orrin River is dry for most of the year. Hydrologist Tamsin Adeyemi expected water to appear in it each summer, when most of the region's storms arrive. Over four years, however, her gauge recorded water on only eleven days: two in one March, one the following October, none at all for the next fourteen months, and then eight scattered across every season. Adeyemi therefore describes the river's flow as ______ and warns campers that no month is reliably safe for sleeping in the channel.",
+      "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "seasonal"
+        },
+        {
+          "id": "B",
+          "text": "gradual"
+        },
+        {
+          "id": "C",
+          "text": "sporadic"
+        },
+        {
+          "id": "D",
+          "text": "abundant"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The gauge recorded water only now and then, with long gaps and no pattern, and Adeyemi warns that no month is reliably safe. Something that happens at irregular times is sporadic. Choice A is incorrect because Adeyemi expected the flow to follow the summer storms, but the record shows water in every season and at no regular time. Choice B is incorrect because the text describes when water appears, not how slowly it rises. Choice D is incorrect because water on only eleven days in four years is very little, not a large amount."
     },
     {
       "id": "RW-0049",
@@ -3062,6 +3032,66 @@
       ],
       "correctAnswer": "D",
       "explanation": "Choice D is the best answer. Brandvold says that the critics credit the treaty with an aim that its authors said it did not have. To \"impute\" something to a person or thing is to say that it belongs to them, often wrongly. Choice A is incorrect because to \"commend\" something to someone is to recommend it. The critics are not recommending an ambition. Choice B is incorrect because to \"sacrifice\" one thing to another is to give it up for the other's sake. The critics do not give up an ambition. Choice C is incorrect because to \"subordinate\" one thing to another is to treat it as less important. The critics do not rank the ambition below the treaty."
+    },
+    {
+      "id": "RW-0043",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "The following text is from Jane Austen's 1815 novel Emma.\n\nEmma Woodhouse, handsome, clever, and rich, with a comfortable home and happy disposition, seemed to ______ some of the best blessings of existence; and had lived nearly twenty-one years in the world with very little to distress or vex her.",
+      "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "unite"
+        },
+        {
+          "id": "B",
+          "text": "forfeit"
+        },
+        {
+          "id": "C",
+          "text": "envy"
+        },
+        {
+          "id": "D",
+          "text": "conceal"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The narrator lists many advantages that Emma possesses at once (beauty, intelligence, wealth, a comfortable home, and a happy disposition), so she seems to \"unite,\" or combine in herself, many of life's best blessings. Choice B is incorrect because the text shows Emma having these blessings, not giving them up. Choice C is incorrect because one envies what one lacks, and Emma already has these blessings. Choice D is incorrect because nothing suggests Emma hides her advantages; the narrator describes them openly."
+    },
+    {
+      "id": "RW-0624",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Archivists long treated the sketches in the margins of court clerk Anselm Roe's ledgers as ______ to the records themselves, and early catalogs left them unmentioned. Paper historian Mina Castellanos has changed that view. Because Roe drew the ships he could see from his window, she has been able to match his sketches to harbor logs and correct the dates of more than thirty trials.",
+      "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "detrimental"
+        },
+        {
+          "id": "B",
+          "text": "equivalent"
+        },
+        {
+          "id": "C",
+          "text": "integral"
+        },
+        {
+          "id": "D",
+          "text": "incidental"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The archivists did not even mention the sketches, so they must have thought them unimportant additions to the records. Something minor that merely accompanies something else is \"incidental\" to it. Choice A is incorrect because the text says that the sketches were ignored, not that they were thought to harm the records. Choice B is incorrect because sketches considered equal to the records would not have gone unmentioned. Choice C is incorrect because archivists who thought the sketches essential to the records would have listed them in the catalogs."
     }
   ]
 }

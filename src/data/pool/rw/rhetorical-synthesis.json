@@ -754,6 +754,186 @@
       "explanation": "Choice D is the best answer. It tells what Varga changed and what happened: the average noise level went down. Choice A is incorrect because it gives a general fact about sound, not the result of Varga's study. Choice B is incorrect because it gives a reason for the study but not its result. Choice C is incorrect because it says what Varga did but not what the study found."
     },
     {
+      "id": "RW-0216",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "While researching jellyfish blooms, a student has taken the following notes:\n\n• A jellyfish bloom is a sudden increase in the number of jellyfish in an area.\n• A bloom can contain thousands or even millions of jellyfish.\n• Large blooms can clog the pipes that coastal power plants use to draw in seawater for cooling.\n• Scientists think that warming oceans may be making blooms more common in some areas.\n• In July 2022, marine biologist Soraya Benhaddou recorded a bloom of moon jellyfish in Kervalen Bay.",
+      "prompt": "The student wants to explain the term \"jellyfish bloom\" to an audience unfamiliar with it. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In July 2022, marine biologist Soraya Benhaddou recorded a jellyfish bloom made up of moon jellyfish in the waters of Kervalen Bay."
+        },
+        {
+          "id": "B",
+          "text": "Large jellyfish blooms can be a problem for coastal power plants, clogging the pipes that the plants use to draw in seawater for cooling."
+        },
+        {
+          "id": "C",
+          "text": "A jellyfish bloom, which can contain thousands or even millions of jellyfish, is a sudden increase in the number of jellyfish in an area."
+        },
+        {
+          "id": "D",
+          "text": "Scientists think that warming oceans may be making jellyfish blooms, such as the one recorded in Kervalen Bay in July 2022, more common in some areas."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. It tells an unfamiliar reader exactly what a jellyfish bloom is, a sudden increase in the number of jellyfish in an area, and adds how large a bloom can be. Choice A is incorrect because it reports one bloom without ever explaining what a bloom is. Choice B is incorrect because it describes a problem blooms can cause but assumes the reader already knows what a bloom is. Choice D is incorrect because it explains why blooms may be becoming more common, not what the term means."
+    },
+    {
+      "id": "RW-0219",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "While researching the restoration of old film reels, a student has taken the following notes:\n\n• Many films from the mid-1900s were printed on a plastic called cellulose acetate.\n• As acetate film ages, it can break down and give off a sharp smell of vinegar.\n• Heat and humidity speed up this breakdown.\n• To slow the breakdown, the Velkomarsk Film Archive keeps its acetate reels in cold, dry vaults.\n• Restorers at the archive scan damaged reels frame by frame to create digital copies.",
+      "prompt": "The student wants to explain why the Velkomarsk Film Archive keeps its acetate reels in cold, dry vaults. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Many films from the mid-1900s were printed on cellulose acetate, a plastic that can break down and give off a sharp smell of vinegar as it ages."
+        },
+        {
+          "id": "B",
+          "text": "Restorers at the Velkomarsk Film Archive scan damaged acetate reels frame by frame to create digital copies of the films printed on them."
+        },
+        {
+          "id": "C",
+          "text": "The Velkomarsk Film Archive keeps its acetate reels in cold, dry vaults because heat and humidity speed up the breakdown of acetate film."
+        },
+        {
+          "id": "D",
+          "text": "The Velkomarsk Film Archive keeps its acetate reels in cold, dry vaults, and its restorers scan damaged reels frame by frame to make digital copies."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. It states where the archive stores its reels and explains the reason: heat and humidity speed up the breakdown of acetate film, so cold, dry vaults slow it down. Choice A is incorrect because it describes acetate film and how it changes with age but never mentions the archive's vaults or what speeds up the breakdown. Choice B is incorrect because it describes how restorers make digital copies, not why the reels are kept cold and dry. Choice D is incorrect because it says that the archive uses cold, dry vaults and adds a detail about restorers, but it does not explain why the vaults are cold and dry."
+    },
+    {
+      "id": "RW-0224",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "While researching a novelist who writes in two languages, a student has taken the following notes:\n\n• Zhanar Kemelbekova is a novelist who writes in both Kazakh and Russian.\n• Her novel The Salt Orchard (2015) was written in Kazakh and is set in a village of apple growers.\n• Her novel The Winter Ferry (2020) was written in Russian and is set along a northern river.\n• Each of the two novels is narrated by a grandmother recalling her childhood.\n• The Winter Ferry was the first of her books to be translated into English.",
+      "prompt": "The student wants to emphasize a similarity between The Salt Orchard and The Winter Ferry. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Kemelbekova, a novelist who writes in both Kazakh and Russian, wrote The Salt Orchard in Kazakh in 2015 but wrote The Winter Ferry in Russian in 2020."
+        },
+        {
+          "id": "B",
+          "text": "Though Kemelbekova wrote them in different languages, The Salt Orchard and The Winter Ferry are each narrated by a grandmother recalling her childhood."
+        },
+        {
+          "id": "C",
+          "text": "The Salt Orchard is set in a village of apple growers, whereas The Winter Ferry, which Kemelbekova wrote five years later in Russian, is set along a northern river."
+        },
+        {
+          "id": "D",
+          "text": "Published in 2020, five years after The Salt Orchard, The Winter Ferry was the first of Kemelbekova's books to be translated into English."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. It points out something the two novels share: each is narrated by a grandmother recalling her childhood. Choice A is incorrect because it emphasizes a difference between the novels, the languages they were written in, rather than a similarity. Choice C is incorrect because it emphasizes a difference in where the novels are set. Choice D is incorrect because it highlights something true of only The Winter Ferry, its English translation, so it does not show how the two novels are alike."
+    },
+    {
+      "id": "RW-0474",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "While researching ancient writing materials, a student has taken the following notes:\n\n• Papyrus and parchment were both used as writing surfaces in the ancient Mediterranean world.\n• Papyrus was made from strips of the stem of the papyrus plant, which grew along the Nile River in Egypt.\n• Parchment was made from animal skin that had been cleaned, stretched and dried.\n• Papyrus could become brittle and crack, especially when folded.\n• Parchment could be written on both sides and folded into pages without cracking.",
+      "prompt": "The student wants to emphasize a difference in how papyrus and parchment were made. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Papyrus and parchment were both used as writing surfaces in the ancient Mediterranean world."
+        },
+        {
+          "id": "B",
+          "text": "Unlike papyrus, which could become brittle and crack when folded, parchment could be folded into pages without cracking."
+        },
+        {
+          "id": "C",
+          "text": "Papyrus was made from strips of the stem of the papyrus plant, which grew along the Nile River in Egypt."
+        },
+        {
+          "id": "D",
+          "text": "Papyrus was made from strips of a plant's stem, whereas parchment was made from animal skin that had been cleaned, stretched and dried."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. It contrasts how the two materials were made: papyrus came from strips of a plant's stem, while parchment came from animal skin that was cleaned, stretched and dried. Choice A is incorrect because it states a similarity between the materials, not a difference. Choice B is incorrect because, although it contrasts the two materials, the difference it emphasizes is how well they held up when folded, not how they were made. Choice C is incorrect because it describes how only papyrus was made, so there is no comparison with parchment."
+    },
+    {
+      "id": "RW-0478",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "While researching food coolers that don't use electricity, a student has taken the following notes:\n\n• Engineer Chidera Obi designed the Cool Basin, a clay pot set inside a larger clay pot with wet sand between them.\n• Designer Ravi Menon designed the Earth Cabinet, a clay box with a water tank on top that keeps its walls damp.\n• Both devices keep food cool through evaporation: as water evaporates from damp clay, it draws heat away from the food inside.\n• Neither device needs electricity.\n• The Cool Basin is sold in markets in northern Nigeria, while the Earth Cabinet is sold in Gujarat, India.",
+      "prompt": "The student wants to emphasize a similarity in how the two devices keep food cool. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The Cool Basin is a clay pot set inside a larger clay pot with wet sand between them, whereas the Earth Cabinet is a clay box with a water tank on top."
+        },
+        {
+          "id": "B",
+          "text": "Engineer Chidera Obi's Cool Basin keeps food cool as water evaporates from its damp clay and draws heat away from the food inside."
+        },
+        {
+          "id": "C",
+          "text": "Although they are built differently, Chidera Obi's Cool Basin and Ravi Menon's Earth Cabinet both keep food cool through evaporation, as water evaporating from damp clay draws heat away from the food."
+        },
+        {
+          "id": "D",
+          "text": "The Cool Basin is sold in markets in northern Nigeria, while the Earth Cabinet is sold in Gujarat, India."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. It names both devices and emphasizes what they share in how they work: each keeps food cool through evaporation, as water evaporating from damp clay draws heat away from the food. Choice A is incorrect because it emphasizes a difference in how the devices are built, not a similarity in how they keep food cool. Choice B is incorrect because it explains how only the Cool Basin works, so it doesn't show what the two devices have in common. Choice D is incorrect because it emphasizes a difference in where the devices are sold."
+    },
+    {
+      "id": "RW-0479",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "While researching how languages borrow words, a student has taken the following notes:\n\n• A loanword is a word that one language takes from another language and uses as its own.\n• Loanwords often enter a language when speakers of different languages trade or live near each other.\n• The Japanese word pan, meaning \"bread,\" was borrowed from Portuguese in the 1500s.\n• The English word \"kindergarten\" was borrowed from German.\n• Linguist Amaru Mamani studies loanwords from Spanish in the Quechua language.",
+      "prompt": "The student wants to explain the term \"loanword\" to an audience unfamiliar with it, using a specific example. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Loanwords often enter a language when speakers of different languages trade with each other or live near each other."
+        },
+        {
+          "id": "B",
+          "text": "A loanword is a word that one language takes from another language and uses as its own, such as \"kindergarten,\" which English borrowed from German."
+        },
+        {
+          "id": "C",
+          "text": "The Japanese word pan, meaning \"bread,\" was borrowed from Portuguese in the 1500s, and the English word \"kindergarten\" was borrowed from German."
+        },
+        {
+          "id": "D",
+          "text": "Linguist Amaru Mamani studies loanwords that the Quechua language has taken from Spanish."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. It defines the term, a word that one language takes from another and uses as its own, and gives a specific example, \"kindergarten,\" which English borrowed from German. Choice A is incorrect because it explains how loanwords tend to enter a language but assumes the reader already knows what a loanword is. Choice C is incorrect because it gives two examples of borrowed words but never uses or explains the term \"loanword.\" Choice D is incorrect because it uses the term without defining it and names no specific loanword as an example."
+    },
+    {
       "id": "RW-0215",
       "section": "rw",
       "domain": "Expression of Ideas",
@@ -782,36 +962,6 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is the best answer. It walks through the whole process: the Sun moves, the gnomon's shadow moves across the dial, and the hour line under the shadow shows the time. Choice A is incorrect because it tells how old sundials are and when they do not work, not how they show the time. Choice C is incorrect because it names the parts of a sundial but does not explain how those parts show the time. Choice D is incorrect because it describes the moving shadow but stops before explaining how the shadow shows the time, which happens when it falls on an hour line."
-    },
-    {
-      "id": "RW-0216",
-      "section": "rw",
-      "domain": "Expression of Ideas",
-      "skill": "Rhetorical Synthesis",
-      "difficulty": "medium",
-      "type": "mcq",
-      "passage": "While researching jellyfish blooms, a student has taken the following notes:\n\n• A jellyfish bloom is a sudden increase in the number of jellyfish in an area.\n• A bloom can contain thousands or even millions of jellyfish.\n• Large blooms can clog the pipes that coastal power plants use to draw in seawater for cooling.\n• Scientists think that warming oceans may be making blooms more common in some areas.\n• In July 2022, marine biologist Soraya Benhaddou recorded a bloom of moon jellyfish in Kervalen Bay.",
-      "prompt": "The student wants to explain the term \"jellyfish bloom\" to an audience unfamiliar with it. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "In July 2022, marine biologist Soraya Benhaddou recorded a jellyfish bloom made up of moon jellyfish in the waters of Kervalen Bay."
-        },
-        {
-          "id": "B",
-          "text": "Large jellyfish blooms can be a problem for coastal power plants, clogging the pipes that the plants use to draw in seawater for cooling."
-        },
-        {
-          "id": "C",
-          "text": "A jellyfish bloom, which can contain thousands or even millions of jellyfish, is a sudden increase in the number of jellyfish in an area."
-        },
-        {
-          "id": "D",
-          "text": "Scientists think that warming oceans may be making jellyfish blooms, such as the one recorded in Kervalen Bay in July 2022, more common in some areas."
-        }
-      ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. It tells an unfamiliar reader exactly what a jellyfish bloom is, a sudden increase in the number of jellyfish in an area, and adds how large a bloom can be. Choice A is incorrect because it reports one bloom without ever explaining what a bloom is. Choice B is incorrect because it describes a problem blooms can cause but assumes the reader already knows what a bloom is. Choice D is incorrect because it explains why blooms may be becoming more common, not what the term means."
     },
     {
       "id": "RW-0217",
@@ -872,36 +1022,6 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is the best answer. It tells an unfamiliar audience who Daswani is (an architect) and what the Orchard Bend Library is (a library she designed that opened in Vellacourt in 2019), and it adds a detail about the building. Choice B is incorrect because it refers to Daswani by last name only and never says who she is, as if the reader already knew her. Choice C is incorrect because it describes the library but never mentions Daswani. Choice D is incorrect because it introduces Daswani but never names the Orchard Bend Library, so the reader cannot tell which building is meant."
-    },
-    {
-      "id": "RW-0219",
-      "section": "rw",
-      "domain": "Expression of Ideas",
-      "skill": "Rhetorical Synthesis",
-      "difficulty": "medium",
-      "type": "mcq",
-      "passage": "While researching the restoration of old film reels, a student has taken the following notes:\n\n• Many films from the mid-1900s were printed on a plastic called cellulose acetate.\n• As acetate film ages, it can break down and give off a sharp smell of vinegar.\n• Heat and humidity speed up this breakdown.\n• To slow the breakdown, the Velkomarsk Film Archive keeps its acetate reels in cold, dry vaults.\n• Restorers at the archive scan damaged reels frame by frame to create digital copies.",
-      "prompt": "The student wants to explain why the Velkomarsk Film Archive keeps its acetate reels in cold, dry vaults. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Many films from the mid-1900s were printed on cellulose acetate, a plastic that can break down and give off a sharp smell of vinegar as it ages."
-        },
-        {
-          "id": "B",
-          "text": "Restorers at the Velkomarsk Film Archive scan damaged acetate reels frame by frame to create digital copies of the films printed on them."
-        },
-        {
-          "id": "C",
-          "text": "The Velkomarsk Film Archive keeps its acetate reels in cold, dry vaults because heat and humidity speed up the breakdown of acetate film."
-        },
-        {
-          "id": "D",
-          "text": "The Velkomarsk Film Archive keeps its acetate reels in cold, dry vaults, and its restorers scan damaged reels frame by frame to make digital copies."
-        }
-      ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. It states where the archive stores its reels and explains the reason: heat and humidity speed up the breakdown of acetate film, so cold, dry vaults slow it down. Choice A is incorrect because it describes acetate film and how it changes with age but never mentions the archive's vaults or what speeds up the breakdown. Choice B is incorrect because it describes how restorers make digital copies, not why the reels are kept cold and dry. Choice D is incorrect because it says that the archive uses cold, dry vaults and adds a detail about restorers, but it does not explain why the vaults are cold and dry."
     },
     {
       "id": "RW-0220",
@@ -1024,36 +1144,6 @@
       "explanation": "Choice D is the best answer. It gives the reason the residents built the nets: their only nearby well dried up, and they needed a new supply of drinking water. Choice A is incorrect because it tells how much water the nets collect, not why the residents built them. Choice B is incorrect because it explains how fog-catching nets work in general and does not mention Huaraqueta at all. Choice C is incorrect because it says when the residents built the nets, how many they built, and how the nets work, but it leaves out why they built them."
     },
     {
-      "id": "RW-0224",
-      "section": "rw",
-      "domain": "Expression of Ideas",
-      "skill": "Rhetorical Synthesis",
-      "difficulty": "medium",
-      "type": "mcq",
-      "passage": "While researching a novelist who writes in two languages, a student has taken the following notes:\n\n• Zhanar Kemelbekova is a novelist who writes in both Kazakh and Russian.\n• Her novel The Salt Orchard (2015) was written in Kazakh and is set in a village of apple growers.\n• Her novel The Winter Ferry (2020) was written in Russian and is set along a northern river.\n• Each of the two novels is narrated by a grandmother recalling her childhood.\n• The Winter Ferry was the first of her books to be translated into English.",
-      "prompt": "The student wants to emphasize a similarity between The Salt Orchard and The Winter Ferry. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Kemelbekova, a novelist who writes in both Kazakh and Russian, wrote The Salt Orchard in Kazakh in 2015 but wrote The Winter Ferry in Russian in 2020."
-        },
-        {
-          "id": "B",
-          "text": "Though Kemelbekova wrote them in different languages, The Salt Orchard and The Winter Ferry are each narrated by a grandmother recalling her childhood."
-        },
-        {
-          "id": "C",
-          "text": "The Salt Orchard is set in a village of apple growers, whereas The Winter Ferry, which Kemelbekova wrote five years later in Russian, is set along a northern river."
-        },
-        {
-          "id": "D",
-          "text": "Published in 2020, five years after The Salt Orchard, The Winter Ferry was the first of Kemelbekova's books to be translated into English."
-        }
-      ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. It points out something the two novels share: each is narrated by a grandmother recalling her childhood. Choice A is incorrect because it emphasizes a difference between the novels, the languages they were written in, rather than a similarity. Choice C is incorrect because it emphasizes a difference in where the novels are set. Choice D is incorrect because it highlights something true of only The Winter Ferry, its English translation, so it does not show how the two novels are alike."
-    },
-    {
       "id": "RW-0472",
       "section": "rw",
       "domain": "Expression of Ideas",
@@ -1112,36 +1202,6 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is the best answer. It makes a broad statement about many plants of dry regions, that they store water in their stems, trunks or leaves, and uses the saguaro, the baobab and aloe only as examples. Choice B is incorrect because it describes one specific plant, the saguaro, rather than making a general statement. Choice C is incorrect because it contrasts where two specific plants store water instead of stating what plants of dry regions generally have in common. Choice D is incorrect because it describes what happens to one plant after rain, which is a specific detail, not a generalization."
-    },
-    {
-      "id": "RW-0474",
-      "section": "rw",
-      "domain": "Expression of Ideas",
-      "skill": "Rhetorical Synthesis",
-      "difficulty": "medium",
-      "type": "mcq",
-      "passage": "While researching ancient writing materials, a student has taken the following notes:\n\n• Papyrus and parchment were both used as writing surfaces in the ancient Mediterranean world.\n• Papyrus was made from strips of the stem of the papyrus plant, which grew along the Nile River in Egypt.\n• Parchment was made from animal skin that had been cleaned, stretched and dried.\n• Papyrus could become brittle and crack, especially when folded.\n• Parchment could be written on both sides and folded into pages without cracking.",
-      "prompt": "The student wants to emphasize a difference in how papyrus and parchment were made. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Papyrus and parchment were both used as writing surfaces in the ancient Mediterranean world."
-        },
-        {
-          "id": "B",
-          "text": "Unlike papyrus, which could become brittle and crack when folded, parchment could be folded into pages without cracking."
-        },
-        {
-          "id": "C",
-          "text": "Papyrus was made from strips of the stem of the papyrus plant, which grew along the Nile River in Egypt."
-        },
-        {
-          "id": "D",
-          "text": "Papyrus was made from strips of a plant's stem, whereas parchment was made from animal skin that had been cleaned, stretched and dried."
-        }
-      ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. It contrasts how the two materials were made: papyrus came from strips of a plant's stem, while parchment came from animal skin that was cleaned, stretched and dried. Choice A is incorrect because it states a similarity between the materials, not a difference. Choice B is incorrect because, although it contrasts the two materials, the difference it emphasizes is how well they held up when folded, not how they were made. Choice C is incorrect because it describes how only papyrus was made, so there is no comparison with parchment."
     },
     {
       "id": "RW-0475",
@@ -1232,66 +1292,6 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is the best answer. It tells an unfamiliar audience what The Last Ferry is (a 2023 documentary about the final year of a ferry service across the Kwela River) and who made it (South African filmmaker Thandiwe Mokoena). Choice B is incorrect because it refers to the director by last name only and never explains who she is or what the film is about. Choice C is incorrect because it introduces Mokoena but never names The Last Ferry, so the reader can't tell which film is meant. Choice D is incorrect because it describes the film but never mentions its director."
-    },
-    {
-      "id": "RW-0478",
-      "section": "rw",
-      "domain": "Expression of Ideas",
-      "skill": "Rhetorical Synthesis",
-      "difficulty": "medium",
-      "type": "mcq",
-      "passage": "While researching food coolers that don't use electricity, a student has taken the following notes:\n\n• Engineer Chidera Obi designed the Cool Basin, a clay pot set inside a larger clay pot with wet sand between them.\n• Designer Ravi Menon designed the Earth Cabinet, a clay box with a water tank on top that keeps its walls damp.\n• Both devices keep food cool through evaporation: as water evaporates from damp clay, it draws heat away from the food inside.\n• Neither device needs electricity.\n• The Cool Basin is sold in markets in northern Nigeria, while the Earth Cabinet is sold in Gujarat, India.",
-      "prompt": "The student wants to emphasize a similarity in how the two devices keep food cool. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "The Cool Basin is a clay pot set inside a larger clay pot with wet sand between them, whereas the Earth Cabinet is a clay box with a water tank on top."
-        },
-        {
-          "id": "B",
-          "text": "Engineer Chidera Obi's Cool Basin keeps food cool as water evaporates from its damp clay and draws heat away from the food inside."
-        },
-        {
-          "id": "C",
-          "text": "Although they are built differently, Chidera Obi's Cool Basin and Ravi Menon's Earth Cabinet both keep food cool through evaporation, as water evaporating from damp clay draws heat away from the food."
-        },
-        {
-          "id": "D",
-          "text": "The Cool Basin is sold in markets in northern Nigeria, while the Earth Cabinet is sold in Gujarat, India."
-        }
-      ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. It names both devices and emphasizes what they share in how they work: each keeps food cool through evaporation, as water evaporating from damp clay draws heat away from the food. Choice A is incorrect because it emphasizes a difference in how the devices are built, not a similarity in how they keep food cool. Choice B is incorrect because it explains how only the Cool Basin works, so it doesn't show what the two devices have in common. Choice D is incorrect because it emphasizes a difference in where the devices are sold."
-    },
-    {
-      "id": "RW-0479",
-      "section": "rw",
-      "domain": "Expression of Ideas",
-      "skill": "Rhetorical Synthesis",
-      "difficulty": "medium",
-      "type": "mcq",
-      "passage": "While researching how languages borrow words, a student has taken the following notes:\n\n• A loanword is a word that one language takes from another language and uses as its own.\n• Loanwords often enter a language when speakers of different languages trade or live near each other.\n• The Japanese word pan, meaning \"bread,\" was borrowed from Portuguese in the 1500s.\n• The English word \"kindergarten\" was borrowed from German.\n• Linguist Amaru Mamani studies loanwords from Spanish in the Quechua language.",
-      "prompt": "The student wants to explain the term \"loanword\" to an audience unfamiliar with it, using a specific example. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Loanwords often enter a language when speakers of different languages trade with each other or live near each other."
-        },
-        {
-          "id": "B",
-          "text": "A loanword is a word that one language takes from another language and uses as its own, such as \"kindergarten,\" which English borrowed from German."
-        },
-        {
-          "id": "C",
-          "text": "The Japanese word pan, meaning \"bread,\" was borrowed from Portuguese in the 1500s, and the English word \"kindergarten\" was borrowed from German."
-        },
-        {
-          "id": "D",
-          "text": "Linguist Amaru Mamani studies loanwords that the Quechua language has taken from Spanish."
-        }
-      ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. It defines the term, a word that one language takes from another and uses as its own, and gives a specific example, \"kindergarten,\" which English borrowed from German. Choice A is incorrect because it explains how loanwords tend to enter a language but assumes the reader already knows what a loanword is. Choice C is incorrect because it gives two examples of borrowed words but never uses or explains the term \"loanword.\" Choice D is incorrect because it uses the term without defining it and names no specific loanword as an example."
     },
     {
       "id": "RW-0480",

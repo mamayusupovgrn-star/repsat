@@ -754,6 +754,36 @@
       "explanation": "Choice A is the best answer. Text 1 says that most spiders live alone. Text 2 describes a kind of spider that lives and hunts in a large group. Choice B is incorrect because neither text describes a problem that scientists solved. Choice C is incorrect because the spider in Text 2 lives in a group, so it does not support the claim that spiders live alone. It is an exception. Choice D is incorrect because Text 1 says only that each spider builds its own web, and Text 2 does not say that the spiders leave."
     },
     {
+      "id": "RW-0399",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Text 1\nEducation researcher Olivia Brennan-Sato found that students who took short practice quizzes on new material remembered more of it a month later than students who spent the same amount of time rereading their notes. She argues that teachers should quiz students on new material frequently.\n\nText 2\nTeacher and researcher Mateo Ilunga agrees that quizzing helps students remember what they learn. In his classes, however, when frequent quizzes counted toward students' grades, students who reported high test anxiety remembered less than when the same quizzes were ungraded. Ilunga recommends that frequent quizzes carry no weight in final grades.",
+      "prompt": "Based on the texts, Brennan-Sato (Text 1) and Ilunga (Text 2) would most likely agree with which statement?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Taking quizzes on new material can help students remember that material."
+        },
+        {
+          "id": "B",
+          "text": "Frequent quizzes should count toward students' final grades."
+        },
+        {
+          "id": "C",
+          "text": "Rereading notes helps students remember more than taking quizzes does."
+        },
+        {
+          "id": "D",
+          "text": "Students with high test anxiety benefit most from quizzes that are graded."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Brennan-Sato found that quizzed students \"remembered more\" a month later than students who reread their notes, and Ilunga \"agrees that quizzing helps students remember what they learn.\" Choice B is incorrect because Ilunga recommends that quizzes \"carry no weight in final grades,\" and Brennan-Sato says nothing about grading. Choice C is incorrect because Brennan-Sato found that quizzing helped students remember more than rereading did. Choice D is incorrect because Ilunga found that anxious students remembered less when quizzes were graded."
+    },
+    {
       "id": "RW-0007",
       "section": "rw",
       "domain": "Craft and Structure",
@@ -1292,36 +1322,6 @@
       ],
       "correctAnswer": "D",
       "explanation": "Choice D is the best answer. Tanabe concludes that alarm calls mainly protect \"the caller's offspring.\" Oyelowo found that squirrels with no young also called often when \"close relatives were nearby\" but rarely called near unrelated squirrels. His findings suggest that the calls protect relatives broadly, of which offspring are only one kind. Choice A is incorrect because the squirrels in Oyelowo's study \"had no young of their own.\" Choice B is incorrect because Oyelowo's squirrels rarely called when only unrelated squirrels were nearby, which suggests the calls are not mainly about protecting the caller. Choice C is incorrect because Oyelowo studied squirrels without young and gives no reason to doubt Tanabe's observations of squirrels with young."
-    },
-    {
-      "id": "RW-0399",
-      "section": "rw",
-      "domain": "Craft and Structure",
-      "skill": "Cross-Text Connections",
-      "difficulty": "medium",
-      "type": "mcq",
-      "passage": "Text 1\nEducation researcher Olivia Brennan-Sato found that students who took short practice quizzes on new material remembered more of it a month later than students who spent the same amount of time rereading their notes. She argues that teachers should quiz students on new material frequently.\n\nText 2\nTeacher and researcher Mateo Ilunga agrees that quizzing helps students remember what they learn. In his classes, however, when frequent quizzes counted toward students' grades, students who reported high test anxiety remembered less than when the same quizzes were ungraded. Ilunga recommends that frequent quizzes carry no weight in final grades.",
-      "prompt": "Based on the texts, Brennan-Sato (Text 1) and Ilunga (Text 2) would most likely agree with which statement?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Taking quizzes on new material can help students remember that material."
-        },
-        {
-          "id": "B",
-          "text": "Frequent quizzes should count toward students' final grades."
-        },
-        {
-          "id": "C",
-          "text": "Rereading notes helps students remember more than taking quizzes does."
-        },
-        {
-          "id": "D",
-          "text": "Students with high test anxiety benefit most from quizzes that are graded."
-        }
-      ],
-      "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. Brennan-Sato found that quizzed students \"remembered more\" a month later than students who reread their notes, and Ilunga \"agrees that quizzing helps students remember what they learn.\" Choice B is incorrect because Ilunga recommends that quizzes \"carry no weight in final grades,\" and Brennan-Sato says nothing about grading. Choice C is incorrect because Brennan-Sato found that quizzing helped students remember more than rereading did. Choice D is incorrect because Ilunga found that anxious students remembered less when quizzes were graded."
     },
     {
       "id": "RW-0668",
