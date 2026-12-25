@@ -4128,6 +4128,14 @@ button.v-tile:active {
   }
 }
 
+/* Most phones: "105 of 105" and "See results" fit in one bar */
+@media (max-width: 400px) {
+  .a-test-pill,
+  .a-test-btn {
+    padding-inline: 9px;
+  }
+}
+
 /* The smallest phones: every word and button still fits */
 @media (max-width: 360px) {
   .a-test-foot {
