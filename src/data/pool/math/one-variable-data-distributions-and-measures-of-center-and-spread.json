@@ -1143,6 +1143,228 @@
         "displayAnswer": "7/12 (or .5833, 0.583)"
       },
       "explanation": "Let $p$ be the fraction of the members who are 11th graders, so $1 - p$ is the fraction who are 10th graders. The mean for all members is the average of the two group means, weighted by these fractions: $72(1 - p) + 84p = 79$. This simplifies to $72 + 12p = 79$, so $12p = 7$ and $p = \\frac{7}{12}$.\n\nCheck: a club with $5$ tenth graders and $7$ eleventh graders has a mean time of $\\frac{5(72) + 7(84)}{12} = \\frac{948}{12} = 79$ minutes. So $\\frac{7}{12}$ of the members, or about $0.583$, are 11th graders."
+    },
+    {
+      "id": "M-0761",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The mean of $12$ numbers is $35$. When two of the numbers are removed, the mean of the remaining $10$ numbers is $33$. If one of the removed numbers is $4$ more than the other, what is the greater of the two removed numbers?",
+      "acceptedAnswers": {
+        "exactRational": "47",
+        "acceptedDecimals": [
+          "47"
+        ],
+        "displayAnswer": "47"
+      },
+      "explanation": "The sum of the $12$ numbers is $12(35) = 420$, and the sum of the remaining $10$ is $10(33) = 330$. So the two removed numbers add up to $90$. If the greater is $x$, then $x + (x - 4) = 90$, which gives $2x = 94$ and $x = 47$."
+    },
+    {
+      "id": "M-0762",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A data set has a median of $m$ and a range of $r$. Each value in the data set is multiplied by $-2$, and then $5$ is added to each result. Which of the following gives the median and the range of the new data set?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Median $5 - 2m$; range $5 - 2r$"
+        },
+        {
+          "id": "B",
+          "text": "Median $5 - 2m$; range $2r$"
+        },
+        {
+          "id": "C",
+          "text": "Median $5 - 2m$; range $2r + 5$"
+        },
+        {
+          "id": "D",
+          "text": "Median $5 + 2m$; range $2r$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Multiplying by $-2$ reverses the order of the values, but the middle stays in the middle, so the median becomes $-2m + 5$. The distance between the least and greatest values is doubled, and adding $5$ to every value does not change that distance. A range can't be negative, so it is $2r$.\n\nChoice A is incorrect. Adding $5$ to every value does not change the range, and a range is never negative.\n\nChoice C is incorrect. Adding $5$ to every value shifts both the least and the greatest value, so it does not change the range.\n\nChoice D is incorrect. The median is multiplied by $-2$, not by $2$."
+    },
+    {
+      "id": "M-0763",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The table shows the number of goals a hockey team scored in each of its games last season. The mean number of goals per game was $2.15$. What is the value of $x$?",
+      "assets": [
+        {
+          "id": "M-0763-T1",
+          "kind": "table",
+          "title": "Goals Scored per Game",
+          "altText": "Table with columns goals in a game and number of games. 0 goals: 2 games. 1 goal: 5 games. 2 goals: x games. 3 goals: 6 games. 4 goals: 3 games.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Goals Scored per Game",
+            "headers": [
+              "Goals in a game",
+              "Number of games"
+            ],
+            "rows": [
+              [
+                "$0$",
+                "$2$"
+              ],
+              [
+                "$1$",
+                "$5$"
+              ],
+              [
+                "$2$",
+                "$x$"
+              ],
+              [
+                "$3$",
+                "$6$"
+              ],
+              [
+                "$4$",
+                "$3$"
+              ]
+            ]
+          }
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "4",
+        "acceptedDecimals": [
+          "4"
+        ],
+        "displayAnswer": "4"
+      },
+      "explanation": "The team played $2 + 5 + x + 6 + 3 = x + 16$ games. It scored $0(2) + 1(5) + 2x + 3(6) + 4(3) = 2x + 35$ goals. So $\\frac{2x + 35}{x + 16} = 2.15$, which gives $2x + 35 = 2.15x + 34.4$. Then $0.6 = 0.15x$ and $x = 4$."
+    },
+    {
+      "id": "M-0764",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In Class A, $20$ students took a test, and their mean score was $78$. In Class B, $n$ students took the same test, and their mean score was $84$. If the mean score for all the students in the two classes was greater than $82$, what is the least possible value of $n$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$11$"
+        },
+        {
+          "id": "B",
+          "text": "$21$"
+        },
+        {
+          "id": "C",
+          "text": "$40$"
+        },
+        {
+          "id": "D",
+          "text": "$41$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The mean for all the students is $\\frac{20(78) + 84n}{20 + n}$. For this to be greater than $82$, $1{,}560 + 84n > 1{,}640 + 82n$, so $2n > 80$ and $n > 40$. The least whole number greater than $40$ is $41$.\n\nChoice A is incorrect. This reverses the weights. The overall mean is closer to $84$, so Class B must have more students than Class A, not fewer.\n\nChoice B is incorrect. With $21$ students in Class B, the overall mean would be only a little greater than $81$, the midpoint of $78$ and $84$.\n\nChoice C is incorrect. With $40$ students in Class B, the overall mean would be exactly $82$, not greater than $82$."
+    },
+    {
+      "id": "M-0765",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The table summarizes the number of minutes that each of $20$ customers waited at a post office. Which of the following could be the mean waiting time, in minutes, of the $20$ customers?",
+      "assets": [
+        {
+          "id": "M-0765-T1",
+          "kind": "table",
+          "title": "Waiting Times at a Post Office",
+          "altText": "Table with columns waiting time in minutes and number of customers. At least 0 but less than 10: 6 customers. At least 10 but less than 20: 9 customers. At least 20 but less than 30: 3 customers. At least 30 but less than 40: 2 customers.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Waiting Times at a Post Office",
+            "headers": [
+              "Waiting time (minutes)",
+              "Number of customers"
+            ],
+            "rows": [
+              [
+                "At least $0$ but less than $10$",
+                "$6$"
+              ],
+              [
+                "At least $10$ but less than $20$",
+                "$9$"
+              ],
+              [
+                "At least $20$ but less than $30$",
+                "$3$"
+              ],
+              [
+                "At least $30$ but less than $40$",
+                "$2$"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$8$"
+        },
+        {
+          "id": "B",
+          "text": "$10$"
+        },
+        {
+          "id": "C",
+          "text": "$17$"
+        },
+        {
+          "id": "D",
+          "text": "$21$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The least possible total comes from using the least value in each interval: $6(0) + 9(10) + 3(20) + 2(30) = 210$, for a mean of $10.5$. Each customer waited less than $10$ minutes longer than the least value in the interval, so the mean must be less than $20.5$. Of the choices, only $17$ is at least $10.5$ and less than $20.5$.\n\nChoice A is incorrect. Even if every customer waited the shortest time in their interval, the mean would be $10.5$ minutes.\n\nChoice B is incorrect. This is below the least possible mean, which is $10.5$ minutes.\n\nChoice D is incorrect. Even if every customer waited nearly the longest time in their interval, the mean would be less than $20.5$ minutes."
+    },
+    {
+      "id": "M-0766",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "Data set P consists of the integers from $1$ through $9$. Data set Q is formed from data set P by replacing the $1$ with a $5$ and the $9$ with a $5$. Which of the following correctly compares the two data sets?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The means are equal, and the standard deviations are equal."
+        },
+        {
+          "id": "B",
+          "text": "The mean of Q is greater than the mean of P, and the standard deviation of Q is less than the standard deviation of P."
+        },
+        {
+          "id": "C",
+          "text": "The means are equal, and the standard deviation of Q is less than the standard deviation of P."
+        },
+        {
+          "id": "D",
+          "text": "The means are equal, and the standard deviation of Q is greater than the standard deviation of P."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Replacing $1$ and $9$, which add up to $10$, with two $5$s, which also add up to $10$, keeps the sum and the mean the same. The mean of both sets is $5$. The two values farthest from the mean were replaced with values equal to the mean, so Q is less spread out.\n\nChoice A is incorrect. The mean stays the same, but two values were moved from the ends to the mean, so the spread is smaller.\n\nChoice B is incorrect. Replacing $1$ with $5$ adds $4$ to the sum, but replacing $9$ with $5$ takes $4$ away, so the mean does not change.\n\nChoice D is incorrect. Moving values toward the mean makes the standard deviation smaller, not greater."
     }
   ]
 }

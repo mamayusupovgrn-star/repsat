@@ -915,6 +915,156 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is correct. The sample percent is $\\frac{60}{250} = 0.24$, or $24\\%$. With a margin of error of $4$ percentage points, the plausible values for the percent of the town's adults who sleep less than $6$ hours a night run from $24\\% - 4\\% = 20\\%$ to $24\\% + 4\\% = 28\\%$. Applying these percents to the town's $5{,}000$ adults gives $0.20(5{,}000) = 1{,}000$ and $0.28(5{,}000) = 1{,}400$. So the plausible values for the number of these adults run from $1{,}000$ to $1{,}400$.\n\nChoice A is incorrect. This applies the percents from $20\\%$ to $28\\%$ to the $250$ adults in the sample instead of to the town's $5{,}000$ adults. The number in the sample isn't uncertain: it is exactly $60$.\n\nChoice C is incorrect. This takes $4\\%$ of the estimate $0.24(5{,}000) = 1{,}200$, which is $48$, and adds and subtracts it. A margin of error of $4$ percentage points is $4\\%$ of the whole town, or $0.04(5{,}000) = 200$ adults.\n\nChoice D is incorrect. This adds $4$ to and subtracts $4$ from the estimate of $1{,}200$, treating the margin of error as a number of adults instead of a number of percentage points."
+    },
+    {
+      "id": "M-0749",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In a random sample of a city's residents, $270$ said that they have a library card. Based on this sample and its margin of error, researchers concluded that between $41\\%$ and $49\\%$ of the city's residents have a library card. How many residents were in the sample?",
+      "acceptedAnswers": {
+        "exactRational": "600",
+        "acceptedDecimals": [
+          "600"
+        ],
+        "displayAnswer": "600"
+      },
+      "explanation": "The interval is centered on the sample percent, which is $\\frac{41 + 49}{2} = 45$ percent. So $270$ is $45\\%$ of the sample, and the sample had $\\frac{270}{0.45} = 600$ residents."
+    },
+    {
+      "id": "M-0750",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "Biologists caught $120$ fish in a lake, tagged them, and returned them to the lake. Later, they caught a random sample of $80$ fish from the lake. Of these, $15$ had tags, and $48$ were perch. Based on the sample, what is the best estimate of the number of perch in the lake?",
+      "acceptedAnswers": {
+        "exactRational": "384",
+        "acceptedDecimals": [
+          "384"
+        ],
+        "displayAnswer": "384"
+      },
+      "explanation": "In the sample, $\\frac{15}{80}$ of the fish had tags. If the same fraction of all $N$ fish in the lake have tags, then $\\frac{120}{N} = \\frac{15}{80}$, so $N = 640$. In the sample, $\\frac{48}{80} = 0.6$ of the fish were perch, so the best estimate is $0.6(640) = 384$ perch."
+    },
+    {
+      "id": "M-0751",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "Two random samples were taken from the same town's adults in the same week. In the first, $52\\%$ favored building a new park, with a margin of error of $6$ percentage points. In the second, $58\\%$ favored it, with a margin of error of $3$ percentage points. Which of the following percents of the town's adults is plausible based on both samples?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$47\\%$"
+        },
+        {
+          "id": "B",
+          "text": "$54\\%$"
+        },
+        {
+          "id": "C",
+          "text": "$57\\%$"
+        },
+        {
+          "id": "D",
+          "text": "$60\\%$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The first sample makes values from $46\\%$ to $58\\%$ plausible, and the second makes values from $55\\%$ to $61\\%$ plausible. Only values from $55\\%$ to $58\\%$ are plausible based on both, and $57\\%$ is one of them.\n\nChoice A is incorrect. This is plausible based on the first sample but is below the second sample's range.\n\nChoice B is incorrect. This is plausible based on the first sample, but it is just below the second sample's range, which starts at $55\\%$.\n\nChoice D is incorrect. This is plausible based on the second sample, but it is above the first sample's range, which ends at $58\\%$."
+    },
+    {
+      "id": "M-0752",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A warehouse holds $2{,}500$ crates. In a random sample of the crates, the mean mass was $18.4$ kilograms, with a margin of error of $0.6$ kilogram. Based on the sample, which of the following is the best conclusion about the total mass of the $2{,}500$ crates?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The total mass is certain to be greater than $45{,}000$ kilograms, because $2{,}500(18.4)$ is $46{,}000$."
+        },
+        {
+          "id": "B",
+          "text": "The total mass is plausibly between $45{,}999.4$ and $46{,}000.6$ kilograms."
+        },
+        {
+          "id": "C",
+          "text": "It is plausible that the total mass is less than $45{,}000$ kilograms, and it is plausible that it is greater than $45{,}000$ kilograms."
+        },
+        {
+          "id": "D",
+          "text": "The total mass is not plausibly greater than $46{,}000$ kilograms."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Plausible values for the mean mass run from $17.8$ to $19.0$ kilograms, so plausible values for the total run from $2{,}500(17.8) = 44{,}500$ to $2{,}500(19.0) = 47{,}500$ kilograms. The value $45{,}000$ is inside this range, so totals on either side of it are plausible.\n\nChoice A is incorrect. The value $46{,}000$ is only an estimate. With the margin of error, totals as low as $44{,}500$ kilograms are plausible.\n\nChoice B is incorrect. This applies the margin of error for the mean mass of a crate to the total without multiplying it by $2{,}500$.\n\nChoice D is incorrect. With the margin of error, totals as high as $47{,}500$ kilograms are plausible."
+    },
+    {
+      "id": "M-0753",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In a random sample of $50$ of a town's $1{,}300$ households, the mean number of people per household was found to be $2.6$. Later, it was discovered that one household in the sample with $7$ people had been recorded by mistake as having $2$ people. After the mistake is corrected, what is the best estimate of the number of people who live in the town's $1{,}300$ households?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$3{,}380$"
+        },
+        {
+          "id": "B",
+          "text": "$3{,}385$"
+        },
+        {
+          "id": "C",
+          "text": "$3{,}510$"
+        },
+        {
+          "id": "D",
+          "text": "$3{,}562$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The recorded total for the sample was $50(2.6) = 130$ people. The corrected total is $130 - 2 + 7 = 135$, so the corrected mean is $\\frac{135}{50} = 2.7$. The best estimate is $1{,}300(2.7) = 3{,}510$ people.\n\nChoice A is incorrect. This uses the original mean, $2.6$.\n\nChoice B is incorrect. This adds the $5$ missing people to the original estimate for the town. The correction changes the sample mean, so it affects the whole estimate.\n\nChoice D is incorrect. This adds $7$ to the sample total without taking away the $2$ that had been recorded."
+    },
+    {
+      "id": "M-0754",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In a random sample of $240$ adults in a county, $72$ own a bicycle. Of those $72$ adults, $48$ ride their bicycle at least once a week, and these $48$ ride a mean distance of $9$ miles per week. The county has $30{,}000$ adults. Based on the sample, what is the best estimate of the total distance, in miles, ridden each week by the county's adults who own a bicycle and ride it at least once a week?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$54{,}000$"
+        },
+        {
+          "id": "B",
+          "text": "$81{,}000$"
+        },
+        {
+          "id": "C",
+          "text": "$180{,}000$"
+        },
+        {
+          "id": "D",
+          "text": "$270{,}000$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. In the sample, $\\frac{48}{240} = \\frac{1}{5}$ of the adults own a bicycle and ride it at least once a week. That suggests $\\frac{1}{5}(30{,}000) = 6{,}000$ such adults in the county. At a mean of $9$ miles each, they ride about $6{,}000 \\cdot 9 = 54{,}000$ miles per week.\n\nChoice B is incorrect. This uses all bicycle owners, $\\frac{72}{240}$ of the adults, instead of only those who ride at least once a week.\n\nChoice C is incorrect. This applies $\\frac{48}{72}$, the fraction of bicycle owners who ride weekly, to all the adults in the county.\n\nChoice D is incorrect. This multiplies $9$ miles by the number of all the adults in the county."
     }
   ]
 }

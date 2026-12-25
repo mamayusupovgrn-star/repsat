@@ -972,6 +972,180 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is correct. The study used chance twice. First, the $80$ dishes were randomly selected from the lab's $600$ dishes, so the results can be generalized to all $600$ dishes. Second, the dishes were randomly assigned to the two temperatures, so the extra colony growth can be credited to the temperature. Together, these support the conclusion that keeping dishes at $37^\\circ\\text{C}$ rather than $30^\\circ\\text{C}$ causes more growth, on average, for the lab's $600$ dishes of this strain.\n\nChoice A is incorrect. Only one strain was studied, and only the lab's dishes of that strain could be selected. The result can't be extended to all strains of bacteria, which may respond to temperature differently.\n\nChoice C is incorrect. This ignores the random assignment. Because chance decided which dishes were kept at each temperature, a cause-and-effect conclusion is supported.\n\nChoice D is incorrect. This ignores the random selection. Because the $80$ dishes were a random sample of the $600$, the conclusion applies to all $600$ dishes, not just the $80$ in the study."
+    },
+    {
+      "id": "M-0743",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A gym invited its $5{,}000$ members to take part in a study, and $180$ of them volunteered. All $180$ volunteers were randomly assigned to exercise either in the morning or in the evening for two months. The evening group slept significantly longer, on average, than the morning group. Which conclusion is best supported by the study?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "For the volunteers, exercising in the evening rather than in the morning caused an increase in average sleep, but the same may not be true for all the gym's members."
+        },
+        {
+          "id": "B",
+          "text": "For all the gym's members, exercising in the evening rather than in the morning would cause an increase in average sleep."
+        },
+        {
+          "id": "C",
+          "text": "For the volunteers, exercising in the evening is associated with longer sleep, but no conclusion about cause can be drawn."
+        },
+        {
+          "id": "D",
+          "text": "No conclusion can be drawn, because the people in the study were not selected at random."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Random assignment makes a cause-and-effect conclusion possible for the people in the study. Because those people volunteered instead of being selected at random, the result may not apply to all $5{,}000$ members.\n\nChoice B is incorrect. The volunteers may differ from the other members, so the result can't safely be applied to all of them.\n\nChoice C is incorrect. The volunteers were randomly assigned to the two groups, which does allow a conclusion about cause.\n\nChoice D is incorrect. Without random selection, the result can't be applied to all members, but a conclusion about the volunteers is still possible."
+    },
+    {
+      "id": "M-0744",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "At a school, the $90$ students with the lowest scores on a math test in September were all given tutoring. On a similar test in December, their mean score was $6$ points higher. Which change to the study would best help determine whether the tutoring caused the increase?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Tutoring all of the school's students and comparing the school's mean scores in September and December"
+        },
+        {
+          "id": "B",
+          "text": "Randomly choosing $90$ students from the whole school, tutoring all of them, and comparing their mean scores in September and December"
+        },
+        {
+          "id": "C",
+          "text": "Giving the $90$ students a third test in March and comparing their mean scores on all three tests"
+        },
+        {
+          "id": "D",
+          "text": "Randomly choosing half of the $90$ students to receive tutoring and comparing the changes in the two halves' mean scores"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The students' scores might have risen without tutoring, for example because of their regular classes. With random assignment, the two halves would be alike except for the tutoring, so a difference between their changes could be credited to it.\n\nChoice A is incorrect. With everyone tutored, there would still be no way to tell what would have happened without the tutoring.\n\nChoice B is incorrect. Random selection would help apply the results to the whole school, but there would still be no group without tutoring to compare with.\n\nChoice C is incorrect. More tests would show how the scores change over time but not whether the tutoring is the reason."
+    },
+    {
+      "id": "M-0745",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "To estimate the mean number of children per household in a town, a researcher asked $300$ students, selected at random from all the students in the town's schools, how many children live in their household. The mean of the $300$ answers was $2.7$. Which statement about using $2.7$ as an estimate of the mean for all the town's households is most accurate?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It is likely too low, because some households may have been represented by more than one student."
+        },
+        {
+          "id": "B",
+          "text": "It is likely too high, because households with more children were more likely to be represented and households with no children could not be."
+        },
+        {
+          "id": "C",
+          "text": "It is likely close to the true mean, because the students were selected at random."
+        },
+        {
+          "id": "D",
+          "text": "It is likely inaccurate, but a larger random sample of students would correct the problem."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. A household with four students has about four times the chance of being represented that a household with one student has, and a household with no children has no chance at all. Both facts push the sample mean above the mean for all households.\n\nChoice A is incorrect. Households with several students are the larger ones, so counting them more than once makes the mean too high, not too low.\n\nChoice C is incorrect. The students were a random sample of students, not of households, so the sample is not representative of the town's households.\n\nChoice D is incorrect. A larger sample selected in the same way would still leave out households with no children and favor those with many."
+    },
+    {
+      "id": "M-0746",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In a study, $200$ people with colds were randomly assigned to two groups of $100$. People in one group were given a tablet containing zinc, and people in the other group were given nothing. On average, the people who took the tablet said that their symptoms ended sooner. Which of the following is the best reason that the study does not show that the zinc caused the difference?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The people in the study were not randomly selected from all people with colds."
+        },
+        {
+          "id": "B",
+          "text": "The people who were given a tablet knew that they were being treated, which may have affected what they reported."
+        },
+        {
+          "id": "C",
+          "text": "The people who were given a tablet may have had milder colds than the others to begin with."
+        },
+        {
+          "id": "D",
+          "text": "The two groups had the same number of people."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The two groups differed in two ways: one took zinc, and the same people also knew that they were being treated. The study can't separate these. Giving the other group a similar tablet without zinc would fix the problem.\n\nChoice A is incorrect. This limits the people to whom the result applies, but it does not prevent a conclusion about cause within the study.\n\nChoice C is incorrect. Random assignment makes it unlikely that the groups differed much at the start.\n\nChoice D is incorrect. Groups of equal size are not a problem in an experiment."
+    },
+    {
+      "id": "M-0747",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "River High School has $900$ students, and Lake High School has $2{,}100$ students. In random samples of $150$ students from each school, $40\\%$ of the River students and $60\\%$ of the Lake students said they favor a later start to the school day. A reporter concluded that about $50\\%$ of all $3{,}000$ students favor a later start. Which statement about the reporter's estimate is most accurate?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It is too high, because a larger fraction of River's students were surveyed; a better estimate is $46\\%$."
+        },
+        {
+          "id": "B",
+          "text": "It is reasonable, because the two samples were random and of equal size."
+        },
+        {
+          "id": "C",
+          "text": "No estimate can be made for all $3{,}000$ students, because the schools were surveyed separately."
+        },
+        {
+          "id": "D",
+          "text": "It is too low, because Lake has more students than River; a better estimate is $54\\%$."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The samples suggest that about $0.40(900) = 360$ River students and $0.60(2{,}100) = 1{,}260$ Lake students favor a later start. That is $1{,}620$ of $3{,}000$ students, or $54\\%$. The reporter's $50\\%$ counts the two schools equally even though Lake is much larger.\n\nChoice A is incorrect. This gives River's percent the greater weight, but Lake has more students, so its percent should count for more.\n\nChoice B is incorrect. Equal sample sizes don't make the schools equal in size. A plain average of $40\\%$ and $60\\%$ gives River's students too much weight.\n\nChoice C is incorrect. Each sample gives an estimate for its own school, and these can be combined by using the number of students at each school."
+    },
+    {
+      "id": "M-0748",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A company has $8{,}000$ employees in $40$ departments. In a random sample of $500$ of its employees, $62\\%$ said that they prefer a four-day workweek, with a margin of error of $4$ percentage points. A manager claims, “The survey shows that most of the employees in my department prefer a four-day workweek.” Which statement best describes the manager's claim?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It is not supported, because the survey gives an estimate for all $8{,}000$ employees taken together, not for a single department."
+        },
+        {
+          "id": "B",
+          "text": "It is supported, because every plausible value for the percent, from $58\\%$ to $66\\%$, is greater than $50\\%$."
+        },
+        {
+          "id": "C",
+          "text": "It is supported, because the sample was selected at random from all the company's employees."
+        },
+        {
+          "id": "D",
+          "text": "It is not supported, because $500$ employees are too few to represent a company of $8{,}000$."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The sample was drawn from the whole company, so its result describes the whole company. Preferences may differ from one department to another, and only a few people from any one department are likely to be in the sample.\n\nChoice B is incorrect. These are plausible values for the whole company. They don't tell us about the manager's department.\n\nChoice C is incorrect. Random selection allows a conclusion about all the employees taken together, not about each department.\n\nChoice D is incorrect. A random sample of $500$ can represent the company well, as the margin of error of $4$ percentage points shows."
     }
   ]
 }

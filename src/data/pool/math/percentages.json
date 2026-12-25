@@ -907,6 +907,156 @@
         "displayAnswer": "64"
       },
       "explanation": "Suppose the reserve has $100$ tagged animals; any total gives the same percent. Then $60$ are mammals and $40$ are birds. The juvenile mammals are $15\\%$ of $60$, which is $0.15(60) = 9$, and the juvenile birds are $40\\%$ of $40$, which is $0.4(40) = 16$. So there are $9 + 16 = 25$ tagged juveniles, and $16$ of them are birds. The birds make up $\\frac{16}{25} = 0.64$, or $64\\%$, of the tagged juveniles, so $p = 64$."
+    },
+    {
+      "id": "M-0767",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The number $x$ is $40\\%$ less than the number $y$, and the number $z$ is $25\\%$ greater than $y$, where $x$, $y$, and $z$ are positive. The number $x$ is what percent less than $z$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$15\\%$"
+        },
+        {
+          "id": "B",
+          "text": "$48\\%$"
+        },
+        {
+          "id": "C",
+          "text": "$52\\%$"
+        },
+        {
+          "id": "D",
+          "text": "$65\\%$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. In terms of $y$, $x = 0.6y$ and $z = 1.25y$. So $\\frac{x}{z} = \\frac{0.6}{1.25} = 0.48$, which means that $x$ is $48\\%$ of $z$. That is $100\\% - 48\\% = 52\\%$ less than $z$.\n\nChoice A is incorrect. This subtracts $25$ from $40$. The two percents are changes in opposite directions from $y$.\n\nChoice B is incorrect. This is the percent of $z$ that $x$ is, not the percent by which $x$ is less than $z$.\n\nChoice D is incorrect. This is the difference between $x$ and $z$ as a percent of $y$, not of $z$."
+    },
+    {
+      "id": "M-0768",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A pot contains $40$ kilograms of a syrup made of sugar and water. The syrup is $30\\%$ sugar by mass. The pot is heated so that only water evaporates, until the remaining syrup is $48\\%$ sugar by mass. How many kilograms of water evaporate?",
+      "acceptedAnswers": {
+        "exactRational": "15",
+        "acceptedDecimals": [
+          "15"
+        ],
+        "displayAnswer": "15"
+      },
+      "explanation": "The pot contains $0.30(40) = 12$ kilograms of sugar, and this amount does not change. When the syrup is $48\\%$ sugar, its mass is $\\frac{12}{0.48} = 25$ kilograms. So $40 - 25 = 15$ kilograms of water evaporate."
+    },
+    {
+      "id": "M-0769",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The price of a jacket was increased by $p\\%$, and then the new price was decreased by $p\\%$. The final price was $9\\%$ less than the original price. What is the value of $p$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$3$"
+        },
+        {
+          "id": "B",
+          "text": "$4.5$"
+        },
+        {
+          "id": "C",
+          "text": "$9$"
+        },
+        {
+          "id": "D",
+          "text": "$30$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The final price is $\\left(1 + \\frac{p}{100}\\right)\\left(1 - \\frac{p}{100}\\right) = 1 - \\left(\\frac{p}{100}\\right)^2$ times the original price. Since this equals $0.91$, $\\left(\\frac{p}{100}\\right)^2 = 0.09$. So $\\frac{p}{100} = 0.3$ and $p = 30$.\n\nChoice A is incorrect. This is the square root of $9$. As a decimal, $9\\%$ is $0.09$, and its square root is $0.3$, or $30\\%$.\n\nChoice B is incorrect. This divides $9$ by $2$, as if each change lowered the price by the same amount.\n\nChoice C is incorrect. An increase and a decrease of $9\\%$ would lower the price by only $0.81\\%$."
+    },
+    {
+      "id": "M-0770",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In 2020, a company had $500$ employees, and $40\\%$ of them worked remotely. From 2020 to 2024, the number of employees increased by $20\\%$, and the number of employees who worked remotely increased by $65\\%$. In 2024, what percent of the company's employees worked remotely?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$45\\%$"
+        },
+        {
+          "id": "B",
+          "text": "$55\\%$"
+        },
+        {
+          "id": "C",
+          "text": "$66\\%$"
+        },
+        {
+          "id": "D",
+          "text": "$85\\%$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. In 2020, $0.40(500) = 200$ employees worked remotely. In 2024, there were $1.20(500) = 600$ employees, and $1.65(200) = 330$ of them worked remotely. So the percent was $\\frac{330}{600} = 55\\%$.\n\nChoice A is incorrect. This is the difference between the two percent increases, $65 - 20$.\n\nChoice C is incorrect. This compares the $330$ remote employees in 2024 with the $500$ employees in 2020.\n\nChoice D is incorrect. This adds $40$ and $65$ and then subtracts $20$. The percents are of different amounts, so they can't be combined this way."
+    },
+    {
+      "id": "M-0771",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The number $a$ is $140\\%$ greater than the positive number $b$, and the number $c$ is $35\\%$ of $a$. If $c$ is $p\\%$ less than $b$, what is the value of $p$?",
+      "acceptedAnswers": {
+        "exactRational": "16",
+        "acceptedDecimals": [
+          "16"
+        ],
+        "displayAnswer": "16"
+      },
+      "explanation": "A number that is $140\\%$ greater than $b$ is $100\\% + 140\\% = 240\\%$ of $b$, so $a = 2.4b$. Then $c = 0.35(2.4b) = 0.84b$. This means that $c$ is $84\\%$ of $b$, which is $100\\% - 84\\% = 16\\%$ less than $b$. So $p = 16$."
+    },
+    {
+      "id": "M-0772",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A store takes $15\\%$ off the regular price of a tent and then adds an $8\\%$ sales tax to the discounted price. A customer pays a total of $d$ dollars for the tent. Which expression gives the amount, in dollars, that the discount took off the regular price?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{0.15d}{(0.85)(1.08)}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{d}{(0.85)(1.08)}$"
+        },
+        {
+          "id": "C",
+          "text": "$(0.15)(0.85)(1.08)d$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{0.15d}{1.08}$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. If the regular price is $r$ dollars, then $d = (0.85r)(1.08)$, so $r = \\frac{d}{(0.85)(1.08)}$. The discount is $15\\%$ of the regular price, which is $0.15r = \\frac{0.15d}{(0.85)(1.08)}$.\n\nChoice B is incorrect. This is the regular price, not the amount of the discount.\n\nChoice C is incorrect. The regular price is found by dividing $d$ by $(0.85)(1.08)$, not by multiplying.\n\nChoice D is incorrect. This takes $15\\%$ of the discounted price, $\\frac{d}{1.08}$, instead of $15\\%$ of the regular price."
     }
   ]
 }

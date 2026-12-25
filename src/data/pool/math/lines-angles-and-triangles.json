@@ -1028,6 +1028,166 @@
         "displayAnswer": "46"
       },
       "explanation": "Let the measure of angle $ABC$ be $\\beta$ degrees. Because $AB = AC$, the angles opposite those sides are equal, so angle $ACB$ also measures $\\beta^\\circ$. Because $CD = CB$, triangle $CBD$ is isosceles, so angle $CDB$ equals angle $CBD$, which is the same angle as $ABC$; both measure $\\beta^\\circ$. The angle sum of triangle $CBD$ then gives angle $BCD = 180 - 2\\beta$ degrees. Segment $\\overline{CD}$ splits angle $ACB$ into angles $ACD$ and $BCD$, so $21 + (180 - 2\\beta) = \\beta$. This gives $201 = 3\\beta$, or $\\beta = 67$. Finally, the angle sum of triangle $ABC$ gives angle $BAC = 180 - 2(67) = 46$ degrees."
+    },
+    {
+      "id": "M-0755",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In triangle $ABC$, point $D$ lies on side $\\overline{BC}$ so that $AD = BD$ and $AD = AC$. If the measure of angle $BAC$ is $96^\\circ$, what is the measure, in degrees, of angle $C$?",
+      "acceptedAnswers": {
+        "exactRational": "56",
+        "acceptedDecimals": [
+          "56"
+        ],
+        "displayAnswer": "56"
+      },
+      "explanation": "Let the measure of angle $B$ be $x^\\circ$. Since $AD = BD$, angle $BAD$ also measures $x^\\circ$, so exterior angle $ADC$ of triangle $ABD$ measures $2x^\\circ$. Since $AD = AC$, angle $C$ also measures $2x^\\circ$. The angles of triangle $ABC$ add up to $180^\\circ$, so $96 + x + 2x = 180$ and $x = 28$. Angle $C$ measures $2(28) = 56$ degrees."
+    },
+    {
+      "id": "M-0756",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In triangle $ABC$, point $D$ lies on $\\overline{AB}$ and point $E$ lies on $\\overline{AC}$ so that $\\overline{DE}$ is parallel to $\\overline{BC}$. The perimeter of triangle $ADE$ is $\\frac{3}{5}$ of the perimeter of triangle $ABC$. If $DB = 8$, what is the length of $\\overline{AD}$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{24}{5}$"
+        },
+        {
+          "id": "B",
+          "text": "$12$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{40}{3}$"
+        },
+        {
+          "id": "D",
+          "text": "$20$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Because $\\overline{DE}$ is parallel to $\\overline{BC}$, triangles $ADE$ and $ABC$ are similar, and their sides have the same ratio as their perimeters. So $AD = \\frac{3}{5}AB$, which means that $DB = \\frac{2}{5}AB = 8$. Then $AB = 20$ and $AD = 20 - 8 = 12$.\n\nChoice A is incorrect. This is $\\frac{3}{5}$ of $DB$. The ratio compares $AD$ with $AB$, not with $DB$.\n\nChoice C is incorrect. This takes $DB$ to be $\\frac{3}{5}$ of $\\overline{AB}$ and gives the length of $\\overline{AB}$.\n\nChoice D is incorrect. This is the length of $\\overline{AB}$."
+    },
+    {
+      "id": "M-0757",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "Each interior angle of a regular polygon with $n$ sides measures $12^\\circ$ less than each interior angle of a regular polygon with $2n$ sides. What is the value of $n$?",
+      "acceptedAnswers": {
+        "exactRational": "15",
+        "acceptedDecimals": [
+          "15"
+        ],
+        "displayAnswer": "15"
+      },
+      "explanation": "An interior angle and its exterior angle add up to $180^\\circ$, so the exterior angle of the polygon with $n$ sides is $12^\\circ$ greater than that of the polygon with $2n$ sides. The exterior angles measure $\\frac{360}{n}$ and $\\frac{360}{2n} = \\frac{180}{n}$ degrees. So $\\frac{360}{n} - \\frac{180}{n} = 12$, which gives $\\frac{180}{n} = 12$ and $n = 15$."
+    },
+    {
+      "id": "M-0758",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the figure, point $D$ lies on side $\\overline{AC}$ of triangle $ABC$, and angle $ABD$ has the same measure as angle $ACB$. If $AB = 12$ and $AD = 8$, what is the length of $\\overline{DC}$?",
+      "assets": [
+        {
+          "id": "M-0758-SVG1",
+          "kind": "svg",
+          "title": "Triangle ABC with segment BD",
+          "altText": "Triangle ABC with A at the bottom left, C at the bottom right and B above them. Point D is on side AC, and segment BD is drawn. Side AB is labeled 12 and segment AD is labeled 8. Angle ABD and angle ACB are each marked with one arc.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 370 270\" width=\"370\" height=\"270\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"370\" height=\"270\" fill=\"#FAFAFA\"/><polygon points=\"50,230 153.2,82.6 320,230\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"153.2\" y1=\"82.6\" x2=\"170\" y2=\"230\" stroke=\"#1B2264\" stroke-width=\"2\"/><text x=\"38\" y=\"240\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"153\" y=\"72\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"333\" y=\"240\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"170\" y=\"250\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">D</text><text x=\"86\" y=\"152\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">12</text><text x=\"110\" y=\"249\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">8</text><path d=\"M 139.4 102.3 A 24 24 0 0 0 155.9 106.4\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><path d=\"M 297.5 210.1 A 30 30 0 0 0 290 230\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$4$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{16}{3}$"
+        },
+        {
+          "id": "C",
+          "text": "$10$"
+        },
+        {
+          "id": "D",
+          "text": "$18$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Triangles $ABD$ and $ACB$ share angle $A$, and angle $ABD$ is congruent to angle $ACB$, so the triangles are similar. Then $\\frac{AD}{AB} = \\frac{AB}{AC}$, or $\\frac{8}{12} = \\frac{12}{AC}$, which gives $AC = 18$. So $DC = 18 - 8 = 10$.\n\nChoice A is incorrect. This subtracts $AD$ from $AB$.\n\nChoice B is incorrect. This is $\\frac{8^2}{12}$, which comes from matching the wrong sides of the similar triangles.\n\nChoice D is incorrect. This is the length of $\\overline{AC}$, not $\\overline{DC}$."
+    },
+    {
+      "id": "M-0759",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "One exterior angle is drawn at each vertex of a triangle, and the measures of these three exterior angles are in the ratio $2:3:4$. What is the measure, in degrees, of the smallest interior angle of the triangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$20$"
+        },
+        {
+          "id": "B",
+          "text": "$40$"
+        },
+        {
+          "id": "C",
+          "text": "$60$"
+        },
+        {
+          "id": "D",
+          "text": "$80$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The three exterior angles add up to $360^\\circ$, so with a ratio of $2:3:4$ they measure $80^\\circ$, $120^\\circ$, and $160^\\circ$. The interior angles are $180^\\circ$ minus these: $100^\\circ$, $60^\\circ$, and $20^\\circ$. The smallest is $20^\\circ$.\n\nChoice B is incorrect. This would be the smallest angle if the interior angles were in the ratio $2:3:4$.\n\nChoice C is incorrect. This is the second-smallest interior angle.\n\nChoice D is incorrect. This is the smallest exterior angle, and the interior angle at that vertex is the largest."
+    },
+    {
+      "id": "M-0760",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In triangles $ABC$ and $DEF$, $AB = DE$, and angle $B$ is congruent to angle $E$. Which additional piece of information is NOT sufficient to prove that triangle $ABC$ is congruent to triangle $DEF$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$BC = EF$"
+        },
+        {
+          "id": "B",
+          "text": "$\\angle A \\cong \\angle D$"
+        },
+        {
+          "id": "C",
+          "text": "$\\angle C \\cong \\angle F$"
+        },
+        {
+          "id": "D",
+          "text": "$AC = DF$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. With this information, the known angle is not between the two known sides. Two triangles can have two pairs of equal sides and an equal angle that is not between them without being congruent, so this is not enough.\n\nChoice A is incorrect. Angle $B$ lies between sides $\\overline{AB}$ and $\\overline{BC}$, so this would prove congruence by side-angle-side.\n\nChoice B is incorrect. Side $\\overline{AB}$ lies between angles $A$ and $B$, so this would prove congruence by angle-side-angle.\n\nChoice C is incorrect. With two pairs of congruent angles and one pair of equal sides, this would prove congruence by angle-angle-side."
     }
   ]
 }

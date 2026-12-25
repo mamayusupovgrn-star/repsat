@@ -37,9 +37,9 @@ describe("tests built from the topic pool", () => {
   });
 
   it("spreads every test across all skills, even when some skills have more questions than others", () => {
-    for (const level of ["easy", "medium", "hard"] as const) {
-      expect(buildTestCount("math", "short", level)).toBe(19);
-      for (let n = 1; n <= 19; n++) {
+    for (const [level, tests] of [["easy", 19], ["medium", 19], ["hard", 30]] as const) {
+      expect(buildTestCount("math", "short", level)).toBe(tests);
+      for (let n = 1; n <= tests; n++) {
         const { questions } = getQuestionBank("math", 1, `${level}-short-${n}`);
         expect(new Set(questions.map((q) => topicOf(q.id))).size).toBe(10);
       }

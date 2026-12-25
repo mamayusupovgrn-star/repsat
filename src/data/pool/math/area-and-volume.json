@@ -921,6 +921,154 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is correct. The cube has volume $(2k)^3 = 8k^3$. The hole is a cylinder with radius $\\frac{k}{2}$, half its diameter. It goes all the way through the cube, so its length is the edge length, $2k$. Its volume is $\\pi \\left(\\frac{k}{2}\\right)^2 (2k) = \\pi \\cdot \\frac{k^2}{4} \\cdot 2k = \\frac{\\pi k^3}{2}$. The solid that remains has volume $8k^3 - \\frac{\\pi k^3}{2}$.\n\nChoice A is incorrect. This uses $2k^3$ for the cube's volume, but $(2k)^3 = 8k^3$ because the $2$ is cubed too.\n\nChoice B is incorrect. This uses the diameter, $k$, as the radius of the hole: $\\pi k^2 (2k) = 2\\pi k^3$.\n\nChoice D is incorrect. This uses $k$ for the length of the hole instead of $2k$: $\\pi \\left(\\frac{k}{2}\\right)^2 k = \\frac{\\pi k^3}{4}$."
+    },
+    {
+      "id": "M-0731",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "When the length of each edge of a cube is increased by $3$ centimeters, the surface area of the cube increases by $234$ square centimeters. What was the volume, in cubic centimeters, of the original cube?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$25$"
+        },
+        {
+          "id": "B",
+          "text": "$125$"
+        },
+        {
+          "id": "C",
+          "text": "$150$"
+        },
+        {
+          "id": "D",
+          "text": "$512$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. If the original edge length is $s$, then $6(s + 3)^2 - 6s^2 = 234$. Dividing by $6$ gives $(s + 3)^2 - s^2 = 39$, so $6s + 9 = 39$ and $s = 5$. The original volume was $5^3 = 125$.\n\nChoice A is incorrect. This is the area of one face of the original cube, $5^2$.\n\nChoice C is incorrect. This is the surface area of the original cube, $6(5)^2$.\n\nChoice D is incorrect. This is the volume of the enlarged cube, whose edge length is $8$."
+    },
+    {
+      "id": "M-0732",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A square is cut from each corner of a rectangular sheet of cardboard that is $30$ centimeters long and $20$ centimeters wide, and the sides are folded up to form a box with no lid. The four squares are the same size, and the base of the box has an area of $264$ square centimeters. What is the volume of the box, in cubic centimeters?",
+      "acceptedAnswers": {
+        "exactRational": "1056",
+        "acceptedDecimals": [
+          "1056"
+        ],
+        "displayAnswer": "1056"
+      },
+      "explanation": "Let $x$ be the side length of each square. The base measures $30 - 2x$ by $20 - 2x$, so $(30 - 2x)(20 - 2x) = 264$. Dividing by $4$ gives $(15 - x)(10 - x) = 66$, or $x^2 - 25x + 84 = 0$, which factors as $(x - 4)(x - 21) = 0$. Since the sheet is only $20$ centimeters wide, $x = 4$. The height of the box is $4$, so its volume is $264 \\cdot 4 = 1{,}056$ cubic centimeters."
+    },
+    {
+      "id": "M-0733",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A rectangular sheet of metal has side lengths $a$ and $b$, where $a > b$. The sheet can be rolled, with no overlap, to form the curved side of a cylinder with height $a$ or the curved side of a cylinder with height $b$. The volume of the cylinder with height $b$ is how many times the volume of the cylinder with height $a$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$1$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{b}{a}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{a}{b}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{a^2}{b^2}$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The cylinder with height $b$ has circumference $a$, so its radius is $\\frac{a}{2\\pi}$ and its volume is $\\pi\\left(\\frac{a}{2\\pi}\\right)^2 b = \\frac{a^2 b}{4\\pi}$. In the same way, the cylinder with height $a$ has volume $\\frac{ab^2}{4\\pi}$. Dividing gives $\\frac{a^2 b}{ab^2} = \\frac{a}{b}$.\n\nChoice A is incorrect. The curved sides have equal areas, but that does not make the volumes equal.\n\nChoice B is incorrect. This compares the volumes in the reverse order.\n\nChoice D is incorrect. This compares the areas of the bases and leaves out the heights."
+    },
+    {
+      "id": "M-0734",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A tank has the shape of a right circular cone with its vertex at the bottom. Water flows into the empty tank at a constant rate. After $8$ minutes, the depth of the water is $\\frac{2}{3}$ of the height of the tank. How many more minutes will it take to fill the tank?",
+      "acceptedAnswers": {
+        "exactRational": "19",
+        "acceptedDecimals": [
+          "19"
+        ],
+        "displayAnswer": "19"
+      },
+      "explanation": "The water forms a cone similar to the tank, with a scale factor of $\\frac{2}{3}$, so it fills $\\left(\\frac{2}{3}\\right)^3 = \\frac{8}{27}$ of the tank's volume. Since the flow is constant, $\\frac{8}{27}$ of the total time is $8$ minutes, and the total time is $27$ minutes. That leaves $27 - 8 = 19$ minutes."
+    },
+    {
+      "id": "M-0735",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the figure, $ABCD$ is a square with side length $12$. Point $E$ lies on $\\overline{BC}$ with $BE = 4$, and point $F$ is the midpoint of $\\overline{CD}$. What is the area of triangle $AEF$?",
+      "assets": [
+        {
+          "id": "M-0735-SVG1",
+          "kind": "svg",
+          "title": "Triangle AEF inside square ABCD",
+          "altText": "A square ABCD with A at the top left, B at the top right, C at the bottom right and D at the bottom left. Side AB is labeled 12. Point E is on side BC, and segment BE is labeled 4. Point F is the midpoint of side CD. Segments AE, EF and AF form a shaded triangle inside the square.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 360 320\" width=\"360\" height=\"320\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"360\" height=\"320\" fill=\"#FAFAFA\"/><polygon points=\"60,40 300,40 300,280 60,280\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"60,40 300,120 180,280\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"48\" y=\"38\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"312\" y=\"38\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"312\" y=\"296\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"48\" y=\"296\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">D</text><text x=\"314\" y=\"125\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">E</text><text x=\"180\" y=\"300\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">F</text><text x=\"180\" y=\"30\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">12</text><text x=\"314\" y=\"84\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">4</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$24$"
+        },
+        {
+          "id": "B",
+          "text": "$60$"
+        },
+        {
+          "id": "C",
+          "text": "$72$"
+        },
+        {
+          "id": "D",
+          "text": "$84$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The square has area $144$. Outside triangle $AEF$ are three right triangles: $ABE$, with area $\\frac{1}{2}(12)(4) = 24$; $ADF$, with area $\\frac{1}{2}(12)(6) = 36$; and $CEF$, with area $\\frac{1}{2}(8)(6) = 24$. So the area of triangle $AEF$ is $144 - 24 - 36 - 24 = 60$.\n\nChoice A is incorrect. This is the area of triangle $ABE$, which is also the area of triangle $CEF$.\n\nChoice C is incorrect. This takes the triangle to be half of the square.\n\nChoice D is incorrect. This subtracts triangles $ABE$ and $ADF$ but leaves out triangle $CEF$."
+    },
+    {
+      "id": "M-0736",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "Three faces of a rectangular prism that meet at one vertex have areas of $18$, $30$, and $60$ square inches. What is the volume of the prism, in cubic inches?",
+      "acceptedAnswers": {
+        "exactRational": "180",
+        "acceptedDecimals": [
+          "180"
+        ],
+        "displayAnswer": "180"
+      },
+      "explanation": "Let the edge lengths be $x$, $y$, and $z$, with $xy = 18$, $yz = 30$, and $xz = 60$. Multiplying the three equations gives $(xyz)^2 = 18 \\cdot 30 \\cdot 60 = 32{,}400$. So the volume is $xyz = \\sqrt{32{,}400} = 180$ cubic inches. (The edges are $6$, $3$, and $10$ inches long.)"
     }
   ]
 }

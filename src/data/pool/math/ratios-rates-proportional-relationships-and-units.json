@@ -882,6 +882,156 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is correct. On the 1985 map, a square $1$ centimeter on each side represents a square $2$ kilometers on each side, so $1$ square centimeter represents $2 \\cdot 2 = 4$ square kilometers. The glacier's area in 1985 was $27 \\cdot 4 = 108$ square kilometers. On the 2020 map, $1$ square centimeter represents $3 \\cdot 3 = 9$ square kilometers, so the area in 2020 was $8 \\cdot 9 = 72$ square kilometers. The area decreased by $108 - 72 = 36$ square kilometers.\n\nChoice A is incorrect. This is $27 - 8$, the difference between the two map areas. The maps use different scales, and map areas must be converted to square kilometers before they can be compared.\n\nChoice B is incorrect. This results from multiplying each map area by the length scale instead of the area scale: $27 \\cdot 2 - 8 \\cdot 3 = 54 - 24 = 30$. For areas, each scale factor must be squared.\n\nChoice D is incorrect. This results from subtracting the map areas first and then converting with the 1985 scale only: $(27 - 8) \\cdot 4 = 76$. The 2020 map uses a different scale."
+    },
+    {
+      "id": "M-0779",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A machine moves gravel at a constant rate of $6$ cubic yards per hour. What is this rate, in cubic feet per minute? ($1$ yard $= 3$ feet)",
+      "acceptedAnswers": {
+        "exactRational": "27/10",
+        "acceptedDecimals": [
+          "2.7"
+        ],
+        "displayAnswer": "27/10 (or 2.7)"
+      },
+      "explanation": "Since $1$ yard is $3$ feet, $1$ cubic yard is $3^3 = 27$ cubic feet. The machine moves $6(27) = 162$ cubic feet per hour. There are $60$ minutes in an hour, so the rate is $\\frac{162}{60} = 2.7$ cubic feet per minute."
+    },
+    {
+      "id": "M-0780",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "Working alone at a constant rate, machine A fills $240$ boxes in $4$ hours. Working together at their constant rates, machine A and machine B fill $240$ boxes in $2.4$ hours. How many hours does machine B, working alone, take to fill $240$ boxes?",
+      "acceptedAnswers": {
+        "exactRational": "6",
+        "acceptedDecimals": [
+          "6"
+        ],
+        "displayAnswer": "6"
+      },
+      "explanation": "Machine A fills $\\frac{240}{4} = 60$ boxes per hour, and the two machines together fill $\\frac{240}{2.4} = 100$ boxes per hour. So machine B fills $100 - 60 = 40$ boxes per hour and takes $\\frac{240}{40} = 6$ hours to fill $240$ boxes."
+    },
+    {
+      "id": "M-0781",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A hiker walked up a trail at an average speed of $4$ kilometers per hour and then walked back down the same trail at an average speed of $6$ kilometers per hour. The hiker spent a total of $5$ hours walking. What was the total distance, in kilometers, that the hiker walked?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$12$"
+        },
+        {
+          "id": "B",
+          "text": "$24$"
+        },
+        {
+          "id": "C",
+          "text": "$25$"
+        },
+        {
+          "id": "D",
+          "text": "$50$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. If the trail is $d$ kilometers long, then $\\frac{d}{4} + \\frac{d}{6} = 5$. Multiplying by $12$ gives $3d + 2d = 60$, so $d = 12$. The hiker walked the trail twice, for a total of $24$ kilometers.\n\nChoice A is incorrect. This is the length of the trail. The hiker walked it twice.\n\nChoice C is incorrect. This multiplies $5$ hours by $5$, the average of the two speeds. More time was spent at the slower speed, so the average speed for the whole hike was less than $5$.\n\nChoice D is incorrect. This multiplies $5$ hours by the sum of the two speeds."
+    },
+    {
+      "id": "M-0782",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The distance that a car travels from the moment the driver applies the brakes until the car stops is proportional to the square of the car's speed. If the car's speed increases by $50\\%$, by what percent does this distance increase?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$50\\%$"
+        },
+        {
+          "id": "B",
+          "text": "$100\\%$"
+        },
+        {
+          "id": "C",
+          "text": "$125\\%$"
+        },
+        {
+          "id": "D",
+          "text": "$225\\%$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. When the speed is multiplied by $1.5$, its square is multiplied by $1.5^2 = 2.25$, and so is the distance. A distance that is $2.25$ times the original is $225\\%$ of it, which is an increase of $125\\%$.\n\nChoice A is incorrect. This would be true if the distance were proportional to the speed itself.\n\nChoice B is incorrect. This doubles $50\\%$ instead of squaring $1.5$.\n\nChoice D is incorrect. The new distance is $225\\%$ of the original distance, but the increase is $225\\% - 100\\%$."
+    },
+    {
+      "id": "M-0783",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "For positive numbers $a$, $b$, and $c$, the ratio of $a$ to $b$ is $2$ to $3$, and the ratio of $b$ to $c$ is $4$ to $5$. If $c$ is $21$ greater than $a$, what is the value of $b$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$21$"
+        },
+        {
+          "id": "B",
+          "text": "$24$"
+        },
+        {
+          "id": "C",
+          "text": "$36$"
+        },
+        {
+          "id": "D",
+          "text": "$45$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. To combine the ratios, write both with the same number for $b$: $a:b = 8:12$ and $b:c = 12:15$, so $a:b:c = 8:12:15$. The difference between $c$ and $a$ is $15 - 8 = 7$ parts, which equals $21$, so each part is $3$. Then $b = 12(3) = 36$.\n\nChoice A is incorrect. This uses the ratio $2:3:5$, which doesn't match the ratio of $b$ to $c$, because $b$ is $3$ in one ratio and $4$ in the other.\n\nChoice B is incorrect. This is the value of $a$.\n\nChoice D is incorrect. This is the value of $c$."
+    },
+    {
+      "id": "M-0784",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A car uses $f$ liters of fuel for every $100$ kilometers it travels, and fuel costs $c$ dollars per liter. Which expression gives the number of kilometers that the car can travel on $d$ dollars' worth of fuel?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{100d}{cf}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{cdf}{100}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{100cd}{f}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{df}{100c}$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. With $d$ dollars, the driver can buy $\\frac{d}{c}$ liters of fuel. Each liter takes the car $\\frac{100}{f}$ kilometers, so the distance is $\\frac{d}{c} \\cdot \\frac{100}{f} = \\frac{100d}{cf}$ kilometers.\n\nChoice B is incorrect. This multiplies by $c$ and $f$. With costlier fuel or a car that uses more of it, the distance should be shorter.\n\nChoice C is incorrect. This multiplies by the cost per liter. Dividing $d$ by $c$ gives the number of liters.\n\nChoice D is incorrect. This multiplies the number of liters by $\\frac{f}{100}$, the liters used per kilometer, instead of dividing by it."
     }
   ]
 }

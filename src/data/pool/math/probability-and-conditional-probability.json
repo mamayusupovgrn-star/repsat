@@ -1167,6 +1167,185 @@
       ],
       "correctAnswer": "D",
       "explanation": "Choice D is correct. The total number of welds is $3k + 2k + 60 + 20 = 5k + 80$. Each weld gets only one grade, so $60 + 20 = 80$ welds are graded fair or poor, and $\\frac{80}{5k + 80} = \\frac{1}{6}$. Then $5k + 80 = 480$, so $k = 80$ and there are $480$ welds. There are $3(80) = 240$ excellent welds and $60$ fair welds, so $240 + 60 = 300$ welds are graded excellent or fair. The probability is $\\frac{300}{480} = \\frac{5}{8}$.\n\nChoice A is incorrect. This is $\\frac{1}{2} \\cdot \\frac{1}{8} = \\frac{1}{16}$, the product of the probability of an excellent weld and the probability of a fair weld. For grades that can't happen together, the probability of one or the other is the sum, not the product.\n\nChoice B is incorrect. This is $\\frac{80 + 60}{480} = \\frac{7}{24}$, which uses $k = 80$ as the number of excellent welds. The table shows $3k = 240$ excellent welds.\n\nChoice C is incorrect. This is $\\frac{240}{480} = \\frac{1}{2}$, the probability that the weld is graded excellent. The $60$ fair welds also have to be counted."
+    },
+    {
+      "id": "M-0773",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A bag contains only red marbles and blue marbles. The probability of selecting a red marble at random from the bag is $\\frac{3}{8}$. After $8$ red marbles are removed from the bag, the probability of selecting a red marble at random is $\\frac{1}{4}$. How many blue marbles are in the bag?",
+      "acceptedAnswers": {
+        "exactRational": "30",
+        "acceptedDecimals": [
+          "30"
+        ],
+        "displayAnswer": "30"
+      },
+      "explanation": "Let the bag start with $3k$ red marbles out of $8k$ marbles, so there are $5k$ blue marbles. After $8$ red marbles are removed, $\\frac{3k - 8}{8k - 8} = \\frac{1}{4}$. Then $12k - 32 = 8k - 8$, so $4k = 24$ and $k = 6$. The number of blue marbles is $5(6) = 30$."
+    },
+    {
+      "id": "M-0774",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "Of the employees at a company, $60\\%$ sometimes take the bus to work, $35\\%$ sometimes ride a bicycle to work, and $15\\%$ sometimes do both. If an employee who sometimes takes the bus, rides a bicycle, or does both is selected at random, what is the probability that the employee does only one of the two?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{3}{16}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{13}{20}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{13}{19}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{13}{16}$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The percent who take the bus, ride a bicycle, or do both is $60 + 35 - 15 = 80$. Of these, $80 - 15 = 65$ percent do only one of the two. So the probability is $\\frac{65}{80} = \\frac{13}{16}$.\n\nChoice A is incorrect. This is the probability that the employee does both.\n\nChoice B is incorrect. This divides by all the employees instead of by the $80\\%$ who do at least one of the two.\n\nChoice C is incorrect. This divides by $60 + 35 = 95$, which counts the employees who do both twice."
+    },
+    {
+      "id": "M-0775",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "At a factory, $10\\%$ of the parts produced are defective. A scanner checks every part. It flags $90\\%$ of the defective parts, and it also flags $5\\%$ of the parts that are not defective. If a flagged part is selected at random, what is the probability that the part is defective?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{9}{100}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{1}{3}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{2}{3}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{9}{10}$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Consider $1{,}000$ parts. Of these, $100$ are defective, and the scanner flags $90$ of them. The other $900$ are not defective, and the scanner flags $0.05(900) = 45$ of them. So $90$ of the $90 + 45 = 135$ flagged parts are defective, and the probability is $\\frac{90}{135} = \\frac{2}{3}$.\n\nChoice A is incorrect. This is the probability that a part selected from all the parts is both defective and flagged.\n\nChoice B is incorrect. This is the probability that a flagged part is not defective.\n\nChoice D is incorrect. This is the probability that a defective part is flagged, which reverses the condition."
+    },
+    {
+      "id": "M-0776",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The table shows how many members of a chess club played in last month's tournament, where $x$ is a constant. Of the members who played, one is selected at random. The probability that this member is under $30$ years old is $\\frac{2}{5}$. If a member is selected at random from the whole club, what is the probability that the member did not play?",
+      "assets": [
+        {
+          "id": "M-0776-T1",
+          "kind": "table",
+          "title": "Members Who Played in the Tournament",
+          "altText": "Table with columns age, played and did not play. Under 30: x played, 2x did not play. 30 or older: 45 played, 15 did not play.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Chess Club Members",
+            "headers": [
+              "Age",
+              "Played",
+              "Did not play"
+            ],
+            "rows": [
+              [
+                "Under $30$",
+                "$x$",
+                "$2x$"
+              ],
+              [
+                "$30$ or older",
+                "$45$",
+                "$15$"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{1}{4}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{1}{2}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{2}{3}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{4}{5}$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Of the $x + 45$ members who played, $x$ are under $30$, so $\\frac{x}{x + 45} = \\frac{2}{5}$. Then $5x = 2x + 90$ and $x = 30$. The members who did not play number $2(30) + 15 = 75$, and the club has $30 + 60 + 45 + 15 = 150$ members. The probability is $\\frac{75}{150} = \\frac{1}{2}$.\n\nChoice A is incorrect. This is the probability that a member who is $30$ or older did not play.\n\nChoice C is incorrect. This is the probability that a member under $30$ did not play.\n\nChoice D is incorrect. This is the probability that a member who did not play is under $30$."
+    },
+    {
+      "id": "M-0777",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "An integer is selected at random from the integers $10$ through $99$, inclusive. What is the probability that the tens digit of the integer is greater than its units digit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{2}{5}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{5}{11}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{1}{2}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{3}{5}$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. There are $90$ integers from $10$ through $99$. For a tens digit of $1$, only the units digit $0$ is smaller; for a tens digit of $2$, there are $2$ smaller digits; and so on, up to $9$ smaller digits for a tens digit of $9$. The total is $1 + 2 + \\cdots + 9 = 45$, so the probability is $\\frac{45}{90} = \\frac{1}{2}$.\n\nChoice A is incorrect. This counts the $36$ integers whose tens digit is less than the units digit, and $\\frac{36}{90} = \\frac{2}{5}$.\n\nChoice B is incorrect. This divides $45$ by $99$, but there are only $90$ integers from $10$ through $99$.\n\nChoice D is incorrect. This also counts the $9$ integers whose two digits are equal, and $\\frac{54}{90} = \\frac{3}{5}$."
+    },
+    {
+      "id": "M-0778",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A club has $84$ members. The probability that a member selected at random plays chess is $\\frac{2}{3}$. The probability that a member selected at random from those who play chess also plays checkers is $\\frac{3}{7}$. The probability that a member selected at random from those who play checkers also plays chess is $\\frac{3}{4}$. How many members of the club play neither game?",
+      "acceptedAnswers": {
+        "exactRational": "20",
+        "acceptedDecimals": [
+          "20"
+        ],
+        "displayAnswer": "20"
+      },
+      "explanation": "The number of members who play chess is $\\frac{2}{3}(84) = 56$, and the number who play both games is $\\frac{3}{7}(56) = 24$. These $24$ are $\\frac{3}{4}$ of the members who play checkers, so $32$ members play checkers. The number who play at least one game is $56 + 32 - 24 = 64$, which leaves $84 - 64 = 20$ who play neither."
     }
   ]
 }

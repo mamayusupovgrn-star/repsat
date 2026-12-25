@@ -912,6 +912,166 @@
         "displayAnswer": "1/2 (or .5, 0.5)"
       },
       "explanation": "First find the squared length of each side with the Pythagorean theorem (the distance formula):\n\n$AB^2 = (2 - (-3))^2 + (12 - 2)^2 = 25 + 100 = 125$\n\n$AC^2 = (5 - (-3))^2 + (8 - 2)^2 = 64 + 36 = 100$\n\n$BC^2 = (5 - 2)^2 + (8 - 12)^2 = 9 + 16 = 25$\n\nSince $AC^2 + BC^2 = 100 + 25 = 125 = AB^2$, the converse of the Pythagorean theorem tells us that angle $C$ is a right angle and $\\overline{AB}$ is the hypotenuse.\n\nSo $AC = 10$ and $BC = 5$. For angle $A$, the opposite leg is $\\overline{BC}$ and the adjacent leg is $\\overline{AC}$, so $\\tan A = \\frac{BC}{AC} = \\frac{5}{10} = \\frac{1}{2}$."
+    },
+    {
+      "id": "M-0785",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The base of a rectangular prism is $8$ inches long and $6$ inches wide. A diagonal of the prism, drawn from a vertex of the base to the opposite vertex of the top, makes a $45^\\circ$ angle with the base. What is the height, in inches, of the prism?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2\\sqrt{7}$"
+        },
+        {
+          "id": "B",
+          "text": "$10$"
+        },
+        {
+          "id": "C",
+          "text": "$14$"
+        },
+        {
+          "id": "D",
+          "text": "$10\\sqrt{2}$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The diagonal of the base is $\\sqrt{8^2 + 6^2} = 10$ inches long. This diagonal, the height of the prism, and the diagonal of the prism form a right triangle with a $45^\\circ$ angle, so its legs are equal. The height is $10$ inches.\n\nChoice A is incorrect. This is $\\sqrt{8^2 - 6^2}$. The squares should be added to find the diagonal of the base.\n\nChoice C is incorrect. This adds the length and the width instead of finding the diagonal of the base.\n\nChoice D is incorrect. This is the length of the diagonal of the prism."
+    },
+    {
+      "id": "M-0786",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In right triangle $ABC$, angle $C$ is the right angle, and $\\sin A = \\frac{3}{5}$. The altitude from $C$ to $\\overline{AB}$ has length $12$. What is the length of $\\overline{AB}$?",
+      "acceptedAnswers": {
+        "exactRational": "25",
+        "acceptedDecimals": [
+          "25"
+        ],
+        "displayAnswer": "25"
+      },
+      "explanation": "Let the altitude meet $\\overline{AB}$ at $D$. In right triangle $ACD$, $\\sin A = \\frac{CD}{AC}$, so $\\frac{3}{5} = \\frac{12}{AC}$ and $AC = 20$. Since $\\sin A = \\frac{3}{5}$, $\\cos A = \\frac{4}{5}$. In triangle $ABC$, $\\cos A = \\frac{AC}{AB}$, so $\\frac{4}{5} = \\frac{20}{AB}$ and $AB = 25$."
+    },
+    {
+      "id": "M-0787",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "Each side of a rhombus is $14$ units long, and one of its angles measures $120^\\circ$. What is the length, in units, of the longer diagonal of the rhombus?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$7\\sqrt{3}$"
+        },
+        {
+          "id": "B",
+          "text": "$14$"
+        },
+        {
+          "id": "C",
+          "text": "$14\\sqrt{2}$"
+        },
+        {
+          "id": "D",
+          "text": "$14\\sqrt{3}$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The diagonals of a rhombus are perpendicular and bisect its angles, so they divide it into four right triangles with angles of $30^\\circ$, $60^\\circ$, and $90^\\circ$ and a hypotenuse of $14$. The leg opposite the $60^\\circ$ angle is $7\\sqrt{3}$, which is half of the longer diagonal. So the longer diagonal is $14\\sqrt{3}$.\n\nChoice A is incorrect. This is half the length of the longer diagonal.\n\nChoice B is incorrect. This is the length of the shorter diagonal.\n\nChoice C is incorrect. This would be the length of a diagonal if the rhombus were a square."
+    },
+    {
+      "id": "M-0788",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "An equilateral triangle with a perimeter of $36$ units has all three of its vertices on a circle. What is the area, in square units, of the circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$12\\pi$"
+        },
+        {
+          "id": "B",
+          "text": "$36\\pi$"
+        },
+        {
+          "id": "C",
+          "text": "$48\\pi$"
+        },
+        {
+          "id": "D",
+          "text": "$108\\pi$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Each side is $12$ units long. A line from the center of the circle perpendicular to a side cuts that side in half, and a radius to a vertex bisects the $60^\\circ$ angle there. This forms a right triangle with a $30^\\circ$ angle, a longer leg of $6$, and the radius $r$ as its hypotenuse. So $\\cos 30^\\circ = \\frac{6}{r}$, which gives $r = \\frac{12}{\\sqrt{3}} = 4\\sqrt{3}$. The area is $\\pi(4\\sqrt{3})^2 = 48\\pi$.\n\nChoice A is incorrect. This uses the distance from the center to a side, $2\\sqrt{3}$, as the radius.\n\nChoice B is incorrect. This takes a side of the triangle to be a diameter of the circle, but the center of the circle is inside the triangle.\n\nChoice D is incorrect. This uses the height of the triangle, $6\\sqrt{3}$, as the radius."
+    },
+    {
+      "id": "M-0789",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A $25$-foot ladder leans against a vertical wall, with its base on level ground $7$ feet from the wall. The top of the ladder then slides $4$ feet down the wall. How many feet farther from the wall does the base of the ladder move?",
+      "acceptedAnswers": {
+        "exactRational": "8",
+        "acceptedDecimals": [
+          "8"
+        ],
+        "displayAnswer": "8"
+      },
+      "explanation": "At first, the top of the ladder is $\\sqrt{25^2 - 7^2} = 24$ feet above the ground. After it slides, the top is $24 - 4 = 20$ feet above the ground, so the base is $\\sqrt{25^2 - 20^2} = 15$ feet from the wall. The base moves $15 - 7 = 8$ feet."
+    },
+    {
+      "id": "M-0790",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the figure, $ABCD$ is an isosceles trapezoid with $\\overline{AB}$ parallel to $\\overline{DC}$. If $AB = 10$, $DC = 22$, and $AD = BC = 10$, what is the value of $\\sin D$?",
+      "assets": [
+        {
+          "id": "M-0790-SVG1",
+          "kind": "svg",
+          "title": "Isosceles trapezoid ABCD",
+          "altText": "An isosceles trapezoid with A at the top left, B at the top right, C at the bottom right and D at the bottom left. The top side AB is labeled 10, the bottom side DC is labeled 22, and the slanted sides AD and BC are each labeled 10.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 380 250\" width=\"380\" height=\"250\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"380\" height=\"250\" fill=\"#FAFAFA\"/><polygon points=\"40,210 121,102 256,102 337,210\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"28\" y=\"222\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">D</text><text x=\"113\" y=\"94\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"264\" y=\"94\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"349\" y=\"222\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"188\" y=\"92\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">10</text><text x=\"188\" y=\"231\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">22</text><text x=\"66\" y=\"150\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">10</text><text x=\"311\" y=\"150\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">10</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{3}{5}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{3}{4}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{4}{5}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{4}{3}$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Perpendicular segments from $A$ and $B$ to $\\overline{DC}$ cut off two congruent right triangles, each with a base of $\\frac{22 - 10}{2} = 6$ and a hypotenuse of $10$. The height is $\\sqrt{10^2 - 6^2} = 8$. So $\\sin D = \\frac{8}{10} = \\frac{4}{5}$.\n\nChoice A is incorrect. This is $\\cos D$, which is $\\frac{6}{10}$.\n\nChoice B is incorrect. This is the ratio of the base of the right triangle to its height.\n\nChoice D is incorrect. This is $\\tan D$, which is $\\frac{8}{6}$."
     }
   ]
 }

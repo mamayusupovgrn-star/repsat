@@ -1116,6 +1116,156 @@
         "displayAnswer": "9/4 (or 2.25)"
       },
       "explanation": "Divide the two values to eliminate $a$: $\\frac{f(5)}{f(2)} = \\frac{a \\cdot b^{5}}{a \\cdot b^{2}} = b^{3}$, so $b^{3} = \\frac{135}{40} = \\frac{27}{8}$. Since $b$ is positive, $b = \\frac{3}{2}$, which means the estimate is multiplied by $\\frac{3}{2}$ each week. Over $2$ weeks, it is multiplied by $b^{2} = \\left(\\frac{3}{2}\\right)^{2} = \\frac{9}{4}$, or $2.25$."
+    },
+    {
+      "id": "M-0791",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: models and scatterplots",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "Two models, one linear and one exponential, are used to predict the number of members of a club $t$ years after it was started. Both models give $200$ members for $t = 0$ and $288$ members for $t = 2$. For $t = 1$, the prediction of the linear model is how much greater than the prediction of the exponential model?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$0$"
+        },
+        {
+          "id": "B",
+          "text": "$4$"
+        },
+        {
+          "id": "C",
+          "text": "$40$"
+        },
+        {
+          "id": "D",
+          "text": "$44$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The linear model adds the same number each year: $\\frac{288 - 200}{2} = 44$. So it gives $200 + 44 = 244$ members for $t = 1$. The exponential model multiplies by the same number $b$ each year: $200b^2 = 288$, so $b^2 = 1.44$ and $b = 1.2$. So it gives $200(1.2) = 240$ members for $t = 1$. The difference is $244 - 240 = 4$.\n\nChoice A is incorrect. The models agree for $t = 0$ and $t = 2$, but they don't agree between those two times.\n\nChoice C is incorrect. This is the number of members that the exponential model adds in the first year.\n\nChoice D is incorrect. This is the number of members that the linear model adds each year."
+    },
+    {
+      "id": "M-0792",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: models and scatterplots",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A line of best fit for a set of data relates the number of hours $x$ that a shop is open in a week to its weekly sales $y$, in hundreds of dollars. The line passes through $(12, 40)$ and predicts sales of $5{,}500$ dollars for a week in which the shop is open $18$ hours. What value of $y$ does the line predict for a week in which the shop is open $30$ hours?",
+      "acceptedAnswers": {
+        "exactRational": "85",
+        "acceptedDecimals": [
+          "85"
+        ],
+        "displayAnswer": "85"
+      },
+      "explanation": "Since $y$ is in hundreds of dollars, sales of $5{,}500$ dollars correspond to $y = 55$, so the line also passes through $(18, 55)$. Its slope is $\\frac{55 - 40}{18 - 12} = 2.5$. From $x = 18$ to $x = 30$ is $12$ more hours, so the predicted value is $55 + 12(2.5) = 85$."
+    },
+    {
+      "id": "M-0793",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: models and scatterplots",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The line of best fit $y = 3x + 14$ models the depth of the snow on a field, $y$, in centimeters, $x$ hours after midnight. Which equation gives the same model if $d$ is the depth in millimeters and $t$ is the time in minutes after midnight? ($1$ centimeter $= 10$ millimeters)",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$d = 0.5t + 14$"
+        },
+        {
+          "id": "B",
+          "text": "$d = 30t + 140$"
+        },
+        {
+          "id": "C",
+          "text": "$d = 1{,}800t + 140$"
+        },
+        {
+          "id": "D",
+          "text": "$d = 0.5t + 140$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. A time of $t$ minutes is $\\frac{t}{60}$ hour, so the depth in centimeters is $3 \\cdot \\frac{t}{60} + 14 = 0.05t + 14$. Multiplying by $10$ to change to millimeters gives $d = 0.5t + 140$.\n\nChoice A is incorrect. This changes the slope correctly but leaves the starting depth in centimeters.\n\nChoice B is incorrect. This changes centimeters to millimeters but does not change hours to minutes.\n\nChoice C is incorrect. This multiplies the slope by $60$ instead of dividing by $60$. The snow gets less deep per minute than it does per hour."
+    },
+    {
+      "id": "M-0794",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: models and scatterplots",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In a scatterplot of $10$ data points, nine of the points lie on the line $y = 2x + 1$ and have the $x$-values $1$ through $9$. The tenth point is $(10, 3)$. If the tenth point is removed, how will the slope and the $y$-intercept of the line of best fit change?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The slope will increase, and the $y$-intercept will increase."
+        },
+        {
+          "id": "B",
+          "text": "The slope will decrease, and the $y$-intercept will increase."
+        },
+        {
+          "id": "C",
+          "text": "The slope will increase, and the $y$-intercept will decrease."
+        },
+        {
+          "id": "D",
+          "text": "The slope will decrease, and the $y$-intercept will decrease."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The point $(10, 3)$ is far below the other points and at the right end of the plot, so it pulls the right end of the line of best fit down. This makes the slope less than $2$ and lifts the left end of the line above the points there. When the point is removed, the line of best fit becomes $y = 2x + 1$, so its slope increases and its $y$-intercept decreases.\n\nChoice A is incorrect. The slope does increase, but the low point at the right end had tilted the line so that its left end was too high. Removing the point lowers the $y$-intercept.\n\nChoice B is incorrect. This is what happens when the point is added, not when it is removed.\n\nChoice D is incorrect. The low point at the right end makes the line less steep, so removing it increases the slope."
+    },
+    {
+      "id": "M-0795",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: models and scatterplots",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The function $f(t) = 250(1.44)^t$ models the number of members of an online forum $t$ years after it was started. Based on the model, by what percent does the number of members increase every $6$ months?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$12\\%$"
+        },
+        {
+          "id": "B",
+          "text": "$20\\%$"
+        },
+        {
+          "id": "C",
+          "text": "$22\\%$"
+        },
+        {
+          "id": "D",
+          "text": "$44\\%$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Six months is half a year, so the number of members is multiplied by $(1.44)^{\\frac{1}{2}} = \\sqrt{1.44} = 1.2$ every $6$ months. That is an increase of $20\\%$.\n\nChoice A is incorrect. This misplaces the decimal point: $\\sqrt{1.44}$ is $1.2$, which is an increase of $20\\%$, not $12\\%$.\n\nChoice C is incorrect. This takes half of $44\\%$. Two increases of $22\\%$ would multiply the number by $1.22^2$, which is more than $1.44$.\n\nChoice D is incorrect. This is the percent increase every year, not every $6$ months."
+    },
+    {
+      "id": "M-0796",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: models and scatterplots",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A line of best fit for a scatterplot has the equation $y = 1.5x + b$, where $b$ is a constant. The scatterplot includes the point $(10, 30)$, and the $y$-value of this point is $20\\%$ greater than the $y$-value that the line predicts for $x = 10$. What is the value of $b$?",
+      "acceptedAnswers": {
+        "exactRational": "10",
+        "acceptedDecimals": [
+          "10"
+        ],
+        "displayAnswer": "10"
+      },
+      "explanation": "If the predicted value is $p$, then $30 = 1.2p$, so $p = 25$. The line predicts $1.5(10) + b = 15 + b$ for $x = 10$. So $15 + b = 25$ and $b = 10$."
     }
   ]
 }
