@@ -2357,6 +2357,80 @@
       "explanation": "Choice B is the best answer. If many houses contain nothing made after 1330, their owners had left long before the plague arrived. The missing tools and pots suggest that the owners took their things with them to live somewhere else. Choice A is incorrect because belongings left in place would suggest that people died or fled suddenly, not that they moved away to farm elsewhere. Choice C is incorrect because this suggests a reason that the villagers might have left but does not show that they left before the plague. Choice D is incorrect because this suggests that the plague killed few people in Eskmere but does not show when or why people left."
     },
     {
+      "id": "RW-0373",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "A city launched a program that collects food scraps from households for composting. Households must sign up to join, and the city's four districts differ greatly in size. Sanitation official Haruto Ito concluded that, relative to its number of households, the Eastgate district has embraced the program more than any other district, even though Eastgate does not have the most participating households, noting that ______",
+      "prompt": "Which choice most effectively uses data from the table to complete the statement?",
+      "assets": [
+        {
+          "id": "RW-0373-T1",
+          "kind": "table",
+          "title": "Participation in a Food-Scrap Composting Program, by District",
+          "altText": "Table listing a city's four districts, the total number of households in each, the number of households participating in a composting program, and the percentage of households participating.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Households Participating in the Composting Program",
+            "headers": [
+              "District",
+              "Total households",
+              "Participating households",
+              "Share of households participating (%)"
+            ],
+            "rows": [
+              [
+                "Northside",
+                "48,000",
+                "2,400",
+                "5"
+              ],
+              [
+                "Eastgate",
+                "12,000",
+                "1,560",
+                "13"
+              ],
+              [
+                "Southview",
+                "30,000",
+                "2,700",
+                "9"
+              ],
+              [
+                "Westbrook",
+                "20,000",
+                "1,200",
+                "6"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Southview had 2,700 participating households, the most of any district and more than Eastgate's 1,560."
+        },
+        {
+          "id": "B",
+          "text": "13% of Eastgate's households participated, a larger share than in any other district, even though both Southview and Northside had more participating households than Eastgate did."
+        },
+        {
+          "id": "C",
+          "text": "Eastgate had 12,000 households in all, fewer than any other district in the city."
+        },
+        {
+          "id": "D",
+          "text": "Eastgate had more participating households than Westbrook did (1,560 compared with 1,200), even though Eastgate had fewer households in all."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Ito's conclusion has two parts: Eastgate has the largest share of households participating, and Eastgate does not have the most participating households. Choice B supports both parts: Eastgate's 13% is higher than the 5%, 9%, and 6% in the other districts, yet Southview (2,700) and Northside (2,400) each had more participating households than Eastgate (1,560). Choice A is incorrect because it supports only the second part of the conclusion and says nothing about the share of Eastgate's households that joined. Choice C is incorrect because it gives only Eastgate's total number of households, not how many of them joined the program. Choice D is incorrect because it compares Eastgate with only one district, so it can't show that Eastgate's share was larger than every other district's, and it doesn't address the districts that had more participants than Eastgate."
+    },
+    {
       "id": "RW-0165",
       "section": "rw",
       "domain": "Information and Ideas",
@@ -2867,78 +2941,34 @@
       "explanation": "Choice B is the best answer. Rahimi argues that how evenly a child's exposure is divided between two languages, not simply being bilingual, is what weakens mutual exclusivity. A child who spends more time hearing the less-used language is closer to an even split, and taking a new word to name the unfamiliar object less often means showing the tendency less strongly. So B shows the tendency weakening as exposure becomes more balanced even though every child compared is bilingual, which is just what her hypothesis predicts. Choice A is incorrect because both the bilingualism explanation and Rahimi's balance explanation predict that evenly balanced bilinguals would show the tendency less strongly than monolinguals, so this comparison can't show that balance is what matters. Choice C is incorrect because it is about how many words toddlers know, not about how strongly they show mutual exclusivity. Choice D is incorrect because it concerns monolingual toddlers hearing two names for the same object in one language, which says nothing about how evenly a child's exposure is divided between two languages."
     },
     {
-      "id": "RW-0373",
+      "id": "RW-0974",
       "section": "rw",
       "domain": "Information and Ideas",
       "skill": "Command of Evidence",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "A city launched a program that collects food scraps from households for composting. Households must sign up to join, and the city's four districts differ greatly in size. Sanitation official Haruto Ito concluded that, relative to its number of households, the Eastgate district has embraced the program more than any other district, even though Eastgate does not have the most participating households, noting that ______",
-      "prompt": "Which choice most effectively uses data from the table to complete the statement?",
-      "assets": [
-        {
-          "id": "RW-0373-T1",
-          "kind": "table",
-          "title": "Participation in a Food-Scrap Composting Program, by District",
-          "altText": "Table listing a city's four districts, the total number of households in each, the number of households participating in a composting program, and the percentage of households participating.",
-          "zoomable": false,
-          "tableData": {
-            "caption": "Households Participating in the Composting Program",
-            "headers": [
-              "District",
-              "Total households",
-              "Participating households",
-              "Share of households participating (%)"
-            ],
-            "rows": [
-              [
-                "Northside",
-                "48,000",
-                "2,400",
-                "5"
-              ],
-              [
-                "Eastgate",
-                "12,000",
-                "1,560",
-                "13"
-              ],
-              [
-                "Southview",
-                "30,000",
-                "2,700",
-                "9"
-              ],
-              [
-                "Westbrook",
-                "20,000",
-                "1,200",
-                "6"
-              ]
-            ]
-          }
-        }
-      ],
+      "passage": "Wild parrots in the Ombla Valley eat clay from a riverbank. Biologist Ilka Sorensen has proposed that they do so because the clay binds to poisons in the seeds they eat and keeps the poisons from being absorbed. Others think that the birds eat the clay for its salt, which is scarce in the valley.",
+      "prompt": "Which finding, if true, would most directly support Sorensen's explanation over the other one?",
       "choices": [
         {
           "id": "A",
-          "text": "Southview had 2,700 participating households, the most of any district and more than Eastgate's 1,560."
+          "text": "When clay from the riverbank is mixed with crushed seeds in a laboratory, it binds to most of the poisons in them and releases some of its salt."
         },
         {
           "id": "B",
-          "text": "13% of Eastgate's households participated, a larger share than in any other district, even though both Southview and Northside had more participating households than Eastgate did."
+          "text": "The parrots eat the most clay in the months when their seeds are most poisonous, and they pass over a nearby bank whose clay is saltier but does not bind to the poisons."
         },
         {
           "id": "C",
-          "text": "Eastgate had 12,000 households in all, fewer than any other district in the city."
+          "text": "Parrots in a neighboring valley eat no clay, and the seeds that they eat are less poisonous and richer in salt than those in the Ombla Valley."
         },
         {
           "id": "D",
-          "text": "Eastgate had more participating households than Westbrook did (1,560 compared with 1,200), even though Eastgate had fewer households in all."
+          "text": "The parrots eat clay throughout the year, and the clay that they eat contains more salt than the seeds and fruit in their diet do."
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. Ito's conclusion has two parts: Eastgate has the largest share of households participating, and Eastgate does not have the most participating households. Choice B supports both parts: Eastgate's 13% is higher than the 5%, 9%, and 6% in the other districts, yet Southview (2,700) and Northside (2,400) each had more participating households than Eastgate (1,560). Choice A is incorrect because it supports only the second part of the conclusion and says nothing about the share of Eastgate's households that joined. Choice C is incorrect because it gives only Eastgate's total number of households, not how many of them joined the program. Choice D is incorrect because it compares Eastgate with only one district, so it can't show that Eastgate's share was larger than every other district's, and it doesn't address the districts that had more participants than Eastgate."
+      "explanation": "Choice B is the best answer. Eating the most clay when seeds are most poisonous fits Sorensen's explanation. Passing over saltier clay that doesn't bind to poisons counts against the idea that the birds are after salt. Choice A is incorrect because this shows that the clay could serve either purpose, so it doesn't favor one explanation over the other. Choice C is incorrect because both explanations predict this: the neighboring birds have less poison to deal with and also have less need of salt. Choice D is incorrect because clay that is a rich source of salt fits the other explanation at least as well as Sorensen's."
     },
     {
       "id": "RW-0374",

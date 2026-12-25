@@ -1414,6 +1414,186 @@
       "explanation": "Choice A is the best answer. Haddadi finds that the marked speeds \"feel perfectly natural\" on a piano built in 1823. This suggests that the marks are right for such instruments and that no device was broken. Choice B is incorrect because Haddadi gives a reason to think that the marked speeds were correct. Choice C is incorrect because Haddadi points to differences between pianos, not between pianists. Choice D is incorrect because Haddadi says that the pieces feel natural at the marked speeds, not that the marks were meant to be ignored."
     },
     {
+      "id": "RW-0016",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\nHistorians often estimate past literacy rates by counting how many brides and grooms could sign their names in parish marriage registers rather than making a mark. Using this method, historian Agnes Whitlock concludes that fewer than one-third of women in the county of Hallam could read in 1770, since only about thirty percent of brides there signed their names.\n\nText 2\nHistorian Rafael Duarte points out that in eighteenth-century England, children were typically taught to read first and to write only later, often after years of schooling that many girls never received. Reading was commonly learned at home, from parents or from religious instruction. As a result, Duarte argues, many people who could not sign a register were nonetheless able to read, so signature counts reveal writing ability more directly than reading ability.",
+      "prompt": "Based on the texts, how would Duarte (Text 2) most likely respond to Whitlock's conclusion in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "He would argue that it reflects writing ability and so underestimates how many women in Hallam could read."
+        },
+        {
+          "id": "B",
+          "text": "He would argue that it overstates literacy, since some brides could sign their names without being able to read."
+        },
+        {
+          "id": "C",
+          "text": "He would accept it as an estimate of reading ability but question whether it also applies to men."
+        },
+        {
+          "id": "D",
+          "text": "He would argue that the registers recorded too few marriages to support an estimate for the county."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Whitlock treats signatures as a measure of reading. Duarte argues that reading was taught before writing, so many people who could not sign \"were nonetheless able to read.\" Signature counts therefore track writing more closely, and the share of readers was likely higher than thirty percent. Choice B is incorrect because Duarte argues that signatures miss readers, not that signers couldn't read; this reverses the direction of his criticism. Choice C is incorrect because Duarte challenges the figure as a measure of reading, and Text 2 says nothing about men. Choice D is incorrect because Duarte questions what signatures measure, not how many marriages the registers recorded."
+    },
+    {
+      "id": "RW-0276",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\nAgricultural researcher Joon-ho Abernathy studied bumblebee colonies in the Tirelli Valley and found that colonies near large fields of flowering canola grew noticeably larger while the crop was in bloom. He concludes that such mass-flowering crops can sustain wild bee populations, making it less necessary for farmers to plant strips of wild flowers along their fields.\n\nText 2\nEcologist Ngozi Halvorsen accepts that blooming crops give colonies a real boost. But canola flowers for only a few weeks, and a colony needs food from early spring to late summer, when only wild flowers are available. In her own study, colonies near canola but far from wild flowers produced fewer new queens by the season's end than colonies with wild flowers nearby.",
+      "prompt": "Based on the texts, how would Halvorsen (Text 2) most likely respond to Abernathy's conclusion in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "She would argue that flowering crops such as canola provide bumblebee colonies with no useful food."
+        },
+        {
+          "id": "B",
+          "text": "She would agree that wild flowers are unnecessary for colonies that live near crops blooming for several weeks."
+        },
+        {
+          "id": "C",
+          "text": "She would accept that flowering crops help colonies grow but deny that this makes wild flowers less necessary."
+        },
+        {
+          "id": "D",
+          "text": "She would contend that the colonies in his study grew larger only because wild flowers were also blooming nearby."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Abernathy concludes that flowering crops can sustain wild bees, so wild flower strips are less necessary. Halvorsen \"accepts that blooming crops give colonies a real boost,\" but she notes that canola blooms for only a few weeks while colonies need food all season, and her study found that colonies without nearby wild flowers produced fewer new queens. She would therefore agree that crops help but reject the idea that they reduce the need for wild flowers. Choice A is incorrect because Halvorsen says crops give colonies \"a real boost,\" so she does not think they provide no useful food. Choice B is incorrect because her point is that a few weeks of crop bloom is not enough, and her study shows colonies near canola still did worse without wild flowers. Choice D is incorrect because Halvorsen never questions why the colonies in his study grew during the bloom."
+    },
+    {
+      "id": "RW-0401",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\nConservation biologist Ilse Rautenbach argues that zoos should reserve their limited breeding space for species that can realistically be returned to the wild within the next few decades. A species that survives only in captivity, she contends, has lost much of what makes it worth saving: its role in a living ecosystem.\n\nText 2\nBiologist Kofi Amankwah-Reyes agrees that returning animals to the wild should be the goal of zoo breeding whenever possible. But he points to several frog species wiped out in the wild by a fungal disease that still lingers in their former habitats. No one can say when, or whether, a treatment will be found, yet the captive frogs, he argues, are what keep the possibility of release open at all.",
+      "prompt": "Which choice best describes a difference in how Rautenbach (Text 1) and Amankwah-Reyes (Text 2) view zoo breeding programs?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Rautenbach believes breeding programs should aim to return animals to the wild, whereas Amankwah-Reyes believes that goal is not worth pursuing."
+        },
+        {
+          "id": "B",
+          "text": "Rautenbach would focus breeding on species with a realistic near-term chance of release, whereas Amankwah-Reyes sees value in breeding species whose chance of release is uncertain."
+        },
+        {
+          "id": "C",
+          "text": "Rautenbach thinks a species that survives only in captivity is still fully worth saving, whereas Amankwah-Reyes thinks it is not."
+        },
+        {
+          "id": "D",
+          "text": "Rautenbach believes the fungal disease will soon disappear from the frogs' former habitats, whereas Amankwah-Reyes believes it never will."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Rautenbach would reserve breeding space for species that \"can realistically be returned to the wild within the next few decades.\" Amankwah-Reyes shares the goal of release but defends breeding frogs whose release depends on a treatment that may come \"when, or whether\" no one can say, because captive populations keep \"the possibility of release open.\" Choice A is incorrect because Amankwah-Reyes \"agrees that returning animals to the wild should be the goal.\" Choice C is incorrect because it reverses Rautenbach's view: she says a captive-only species \"has lost much of what makes it worth saving,\" and Amankwah-Reyes defends keeping such species. Choice D is incorrect because Rautenbach never mentions the fungal disease, and Amankwah-Reyes says only that no one knows whether a treatment will be found."
+    },
+    {
+      "id": "RW-0402",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\nLinguist Matthias Oduya argues that the islands' schools played a decisive part in the decline of the dialect once spoken throughout the Fennick Islands. After 1950, when classes began to be taught only in the national language, the number of young people who spoke the dialect fell sharply. Many children who were punished for speaking it at school, Oduya notes, later chose not to teach it to their own children.\n\nText 2\nLinguist Sunita Rahman-Volk agrees that the 1950 school policy discouraged use of the Fennick dialect. But surveys from the 1930s show that use of the dialect among young islanders was already falling then, as many left to take jobs on the mainland, where only the national language was useful. In her view, the school policy hastened a shift that economic change had already set in motion.",
+      "prompt": "Based on the texts, Oduya (Text 1) and Rahman-Volk (Text 2) would most likely agree with which statement?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The Fennick dialect began to decline only after the 1950 school policy took effect."
+        },
+        {
+          "id": "B",
+          "text": "Jobs on the mainland did more than the school policy to reduce use of the Fennick dialect."
+        },
+        {
+          "id": "C",
+          "text": "The 1950 school policy contributed to the decline of the Fennick dialect."
+        },
+        {
+          "id": "D",
+          "text": "Children who were punished for speaking the dialect at school usually went on to teach it to their own children."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Oduya argues that the schools \"played a decisive part\" in the dialect's decline, and Rahman-Volk agrees that the policy \"discouraged use\" of the dialect and \"hastened\" its decline. Both, then, see the policy as one cause of the decline, though they disagree about how it ranks against other causes. Choice A is incorrect because Rahman-Volk cites surveys showing the decline had begun by the 1930s. Choice B is incorrect because Rahman-Volk says only that economic change began the shift and the policy sped it up; she never ranks the two causes, and Oduya does not mention mainland jobs at all. Choice D is incorrect because Oduya says many punished children \"chose not to teach it to their own children.\""
+    },
+    {
+      "id": "RW-0404",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\nAfter beavers were reintroduced along Ardley Creek, ecologist Callum Reyes-Hartley found that their dams raised the water table in the surrounding meadows and that willows along the banks grew back vigorously. He proposes releasing beavers along streams throughout the region as an inexpensive way to restore them.\n\nText 2\nHydrologist Oksana Bilyk does not dispute what happened at Ardley Creek, whose broad, gently sloping valley lets water spread out behind a dam. Many of the region's other streams, however, run through steep, narrow valleys. There, she notes, spring floods regularly tear dams apart, and beavers released in such valleys have usually abandoned them within a year or two.",
+      "prompt": "Based on the texts, how would Bilyk (Text 2) most likely respond to Reyes-Hartley's proposal in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "She would reject it, arguing that beaver dams do not raise the water table along the region's streams."
+        },
+        {
+          "id": "B",
+          "text": "She would caution that the results at Ardley Creek may not carry over to streams in steep, narrow valleys."
+        },
+        {
+          "id": "C",
+          "text": "She would support it, provided that beavers are released first in the steepest valleys, where flooding is most severe."
+        },
+        {
+          "id": "D",
+          "text": "She would argue that the willows at Ardley Creek grew back because of spring floods rather than because of the dams."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Reyes-Hartley proposes releasing beavers \"throughout the region\" based on results at Ardley Creek. Bilyk accepts those results but explains that Ardley's broad valley suits dams, while in the region's \"steep, narrow valleys\" floods destroy dams and released beavers usually leave. She would therefore warn that his results may not apply everywhere he proposes releasing beavers. Choice A is incorrect because Bilyk \"does not dispute what happened at Ardley Creek,\" where the dams did raise the water table. Choice C is incorrect because Bilyk points to the steep valleys as the places where beaver releases have usually failed. Choice D is incorrect because Bilyk mentions floods only as a threat to dams in steep valleys, not as a cause of the willow growth at Ardley Creek."
+    },
+    {
+      "id": "RW-0887",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\nWhen novelist Ada Loring died, she left thirty chapters of her last book and an outline of the ten that were still to come. Editor Clement Hargrove has now written those ten. Some readers object, but Hargrove feels that he has added nothing of his own: the outline shows exactly how Loring's story was going to end.\n\nText 2\nCritic Soraya Finch has compared the outlines of Loring's eleven earlier novels with the published books. Not one of the endings matches. Loring, Finch concludes, wrote an outline in order to discover what was wrong with it. What she would have done with her last story, no one can say.",
+      "prompt": "Which choice best describes a difference in how Hargrove (Text 1) and Finch (Text 2) view Loring's outline?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Hargrove treats it as a record of what Loring would have written, whereas Finch treats it as a plan that Loring would probably have changed."
+        },
+        {
+          "id": "B",
+          "text": "Hargrove regards it as part of the finished book, whereas Finch thinks that it should have been kept from the public."
+        },
+        {
+          "id": "C",
+          "text": "Hargrove considers it detailed enough to guide another writer, whereas Finch considers it too brief to be useful."
+        },
+        {
+          "id": "D",
+          "text": "Hargrove believes that it improves on the endings of Loring's earlier novels, whereas Finch prefers the earlier endings."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Hargrove says that the outline \"shows exactly\" how the story was going to end. Finch found that Loring never kept to the ending in an outline, so she doubts that this one shows what Loring would have written. Choice B is incorrect because Hargrove uses the outline to write chapters, and Finch doesn't say that it should have been kept private. Choice C is incorrect because Finch says nothing about how detailed the outline is; her point is that Loring didn't follow her outlines. Choice D is incorrect because neither Hargrove nor Finch compares the quality of the endings."
+    },
+    {
       "id": "RW-0013",
       "section": "rw",
       "domain": "Craft and Structure",
@@ -1504,34 +1684,34 @@
       "explanation": "Choice C is the best answer. Lowe's team proposes restoring reefs by transplanting heat-tolerant corals, and Okonkwo recommends mixtures that pair heat-tolerant corals with faster-growing ones. Although they disagree about the mix, both include heat-tolerant corals in restoration. Choice A is incorrect because, although it matches Text 1's proposal, Okonkwo warns that reefs built solely from such corals would be slow to regain their structure. Choice B is incorrect because this is Okonkwo's point alone; Lowe's team considers only survival and does not discuss growth rates. Choice D is incorrect because Text 1 says nothing about the growth of corals from variable reefs, and Okonkwo speaks of heat-tolerant strains generally, not of corals from particular reefs."
     },
     {
-      "id": "RW-0016",
+      "id": "RW-1037",
       "section": "rw",
       "domain": "Craft and Structure",
       "skill": "Cross-Text Connections",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Text 1\nHistorians often estimate past literacy rates by counting how many brides and grooms could sign their names in parish marriage registers rather than making a mark. Using this method, historian Agnes Whitlock concludes that fewer than one-third of women in the county of Hallam could read in 1770, since only about thirty percent of brides there signed their names.\n\nText 2\nHistorian Rafael Duarte points out that in eighteenth-century England, children were typically taught to read first and to write only later, often after years of schooling that many girls never received. Reading was commonly learned at home, from parents or from religious instruction. As a result, Duarte argues, many people who could not sign a register were nonetheless able to read, so signature counts reveal writing ability more directly than reading ability.",
-      "prompt": "Based on the texts, how would Duarte (Text 2) most likely respond to Whitlock's conclusion in Text 1?",
+      "passage": "Text 1\nHistorian Gareth Lowell wanted to know how well people in eighteenth-century Norwich ate. He studied the cookbooks printed in the city between 1740 and 1790 and counted the recipes that call for meat, butter, or sugar. More than 80 percent do. Ordinary people in Norwich, he concludes, ate far better than has been supposed.\n\nText 2\nCookbooks were expensive, notes historian Miriam Oyelowo: in the 1760s, a new one cost about what a weaver earned in a week. Those who bought them were mostly the housekeepers of large homes. Nor, she adds, does a recipe prove a meal. The cookbooks whose pages are stained and worn tend to fall open at the same few places, which are seldom those with the grandest dishes.",
+      "prompt": "Based on the texts, how would Oyelowo (Text 2) most likely respond to Lowell's conclusion in Text 1?",
       "choices": [
         {
           "id": "A",
-          "text": "He would argue that it reflects writing ability and so underestimates how many women in Hallam could read."
+          "text": "She would say that the recipes he counted reveal little about the meals of ordinary people, or even about those of the cookbooks' owners."
         },
         {
           "id": "B",
-          "text": "He would argue that it overstates literacy, since some brides could sign their names without being able to read."
+          "text": "She would say that weavers in Norwich ate many of the same dishes as the people who lived in large homes."
         },
         {
           "id": "C",
-          "text": "He would accept it as an estimate of reading ability but question whether it also applies to men."
+          "text": "She would say that he should have counted only the recipes on pages that are stained and worn."
         },
         {
           "id": "D",
-          "text": "He would argue that the registers recorded too few marriages to support an estimate for the county."
+          "text": "She would say that ordinary people in Norwich ate worse in the 1760s than at other times in the century."
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. Whitlock treats signatures as a measure of reading. Duarte argues that reading was taught before writing, so many people who could not sign \"were nonetheless able to read.\" Signature counts therefore track writing more closely, and the share of readers was likely higher than thirty percent. Choice B is incorrect because Duarte argues that signatures miss readers, not that signers couldn't read; this reverses the direction of his criticism. Choice C is incorrect because Duarte challenges the figure as a measure of reading, and Text 2 says nothing about men. Choice D is incorrect because Duarte questions what signatures measure, not how many marriages the registers recorded."
+      "explanation": "Choice A is the best answer. Oyelowo makes two points: ordinary people such as weavers rarely bought cookbooks, and even those who did buy them used only a few of the recipes, seldom the grandest. Choice B is incorrect because Oyelowo's evidence sets weavers apart from the people who bought cookbooks; nothing suggests that they ate the same dishes. Choice C is incorrect because counting those recipes would still not show what ordinary people ate, since they rarely owned cookbooks. Choice D is incorrect because Oyelowo gives the price of a cookbook in the 1760s but doesn't compare diets at different times."
     },
     {
       "id": "RW-0017",
@@ -1684,34 +1864,34 @@
       "explanation": "Choice D is the best answer. Mbeki-Larsen proposes that octopuses \"may be replaying waking experiences\" during active sleep, and Castellanos acknowledges that active sleep \"may well involve a replay of waking activity.\" Both therefore accept that the sleeping patterns could reflect waking activity; they disagree only about whether this counts as dreaming. Choice A is incorrect because Castellanos argues that skin patterns cannot reveal inner experience, and even Mbeki-Larsen says only that octopuses \"may\" be doing something like dreaming. Choice B is incorrect because Castellanos says \"no recording of skin patterns\" can answer the question. Choice C is incorrect because Mbeki-Larsen directly compares octopus sleep to human dreaming, and Castellanos never says the two cannot be compared; he questions only whether skin patterns can reveal an inner experience."
     },
     {
-      "id": "RW-0276",
+      "id": "RW-1038",
       "section": "rw",
       "domain": "Craft and Structure",
       "skill": "Cross-Text Connections",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Text 1\nAgricultural researcher Joon-ho Abernathy studied bumblebee colonies in the Tirelli Valley and found that colonies near large fields of flowering canola grew noticeably larger while the crop was in bloom. He concludes that such mass-flowering crops can sustain wild bee populations, making it less necessary for farmers to plant strips of wild flowers along their fields.\n\nText 2\nEcologist Ngozi Halvorsen accepts that blooming crops give colonies a real boost. But canola flowers for only a few weeks, and a colony needs food from early spring to late summer, when only wild flowers are available. In her own study, colonies near canola but far from wild flowers produced fewer new queens by the season's end than colonies with wild flowers nearby.",
-      "prompt": "Based on the texts, how would Halvorsen (Text 2) most likely respond to Abernathy's conclusion in Text 1?",
+      "passage": "Text 1\nWhen a wolf pack settled in the Esker Valley, the valley's willows, which elk had been eating to the ground, began to grow back. Biologist Stellan Quade counted the elk and found nearly as many as before. The wolves, he concludes, did not reduce the elk herd by much. They made the elk afraid to linger among the willows, where a wolf is hard to see coming.\n\nText 2\nHydrologist Ada Quarshie has studied the streams of the Esker Valley. Beavers were released there two years before the wolves arrived, she notes, and their dams have raised the level of the water in the ground. Willows are thirsty plants. Quarshie found that they have grown back strongly near the dams and hardly at all along streams that have no beavers, although elk avoid both.",
+      "prompt": "Based on the texts, how would Quarshie (Text 2) most likely respond to Quade's conclusion about the elk in Text 1?",
       "choices": [
         {
           "id": "A",
-          "text": "She would argue that flowering crops such as canola provide bumblebee colonies with no useful food."
+          "text": "She would accept that the wolves saved the willows but say that they did so by killing elk."
         },
         {
           "id": "B",
-          "text": "She would agree that wild flowers are unnecessary for colonies that live near crops blooming for several weeks."
+          "text": "She would accept that the elk now avoid the willows but say that this alone does not explain the plants' return."
         },
         {
           "id": "C",
-          "text": "She would accept that flowering crops help colonies grow but deny that this makes wild flowers less necessary."
+          "text": "She would argue that the elk avoid the willows because of the beavers rather than because of the wolves."
         },
         {
           "id": "D",
-          "text": "She would contend that the colonies in his study grew larger only because wild flowers were also blooming nearby."
+          "text": "She would argue that the willows would have grown back just as well if the elk had gone on eating them."
         }
       ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. Abernathy concludes that flowering crops can sustain wild bees, so wild flower strips are less necessary. Halvorsen \"accepts that blooming crops give colonies a real boost,\" but she notes that canola blooms for only a few weeks while colonies need food all season, and her study found that colonies without nearby wild flowers produced fewer new queens. She would therefore agree that crops help but reject the idea that they reduce the need for wild flowers. Choice A is incorrect because Halvorsen says crops give colonies \"a real boost,\" so she does not think they provide no useful food. Choice B is incorrect because her point is that a few weeks of crop bloom is not enough, and her study shows colonies near canola still did worse without wild flowers. Choice D is incorrect because Halvorsen never questions why the colonies in his study grew during the bloom."
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Quarshie found that elk avoid streams both with and without beavers, which fits Quade's claim about their behavior. But willows came back strongly only near the dams, so she would credit the higher water level. Choice A is incorrect because Quarshie says nothing about the number of elk killed, and her evidence points to water, not wolves, as the reason for the strong growth. Choice C is incorrect because Quarshie found that the elk also avoid streams that have no beavers. Choice D is incorrect because Quarshie shows that willows need water to return but doesn't claim that being eaten would do them no harm."
     },
     {
       "id": "RW-0400",
@@ -1744,64 +1924,64 @@
       "explanation": "Choice D is the best answer. The method in Text 1 treats the number of surviving copies as a measure of readership. Duval explains that handbooks were \"stored with care\" in monasteries while romances were read aloud \"until their pages wore out,\" and inventories show many more copies of Sir Aldric than survive. Her point is that survival depended on how books were used and kept, so survival counts can mislead. Choice A is incorrect because Duval says only that monastery books were handled rarely; she never concludes that the handbook had few readers. Choice B is incorrect because Text 2 states directly that Duval \"does not claim that the romance outsold the handbook.\" Choice C is incorrect because Duval uses the inventories as evidence that more romances existed than survive; she does not say the inventories undercount them, and she does not accept the method."
     },
     {
-      "id": "RW-0401",
+      "id": "RW-1039",
       "section": "rw",
       "domain": "Craft and Structure",
       "skill": "Cross-Text Connections",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Text 1\nConservation biologist Ilse Rautenbach argues that zoos should reserve their limited breeding space for species that can realistically be returned to the wild within the next few decades. A species that survives only in captivity, she contends, has lost much of what makes it worth saving: its role in a living ecosystem.\n\nText 2\nBiologist Kofi Amankwah-Reyes agrees that returning animals to the wild should be the goal of zoo breeding whenever possible. But he points to several frog species wiped out in the wild by a fungal disease that still lingers in their former habitats. No one can say when, or whether, a treatment will be found, yet the captive frogs, he argues, are what keep the possibility of release open at all.",
-      "prompt": "Which choice best describes a difference in how Rautenbach (Text 1) and Amankwah-Reyes (Text 2) view zoo breeding programs?",
+      "passage": "Text 1\nPhilosopher Leopold Anders believes that a forged painting, once exposed, ought to be taken off a museum's walls. It may look exactly like the work of a master, he concedes. But a painting is also something that a person did at a certain time, against certain difficulties. The forger of a Vermeer solved none of Vermeer's problems. He merely copied down the answers.\n\nText 2\nCurator Bettina Lorch keeps an exposed forgery on display, beside a label that tells its story. It fooled every expert in Europe for nineteen years, she says, and no visitor who has read the label looks at the genuine pictures around it in quite the same way. They begin to ask how anyone knows. Lorch does not call it a great painting. She calls it the most useful object in the room.",
+      "prompt": "Which choice best describes a difference in how Anders (Text 1) and Lorch (Text 2) view exposed forgeries?",
       "choices": [
         {
           "id": "A",
-          "text": "Rautenbach believes breeding programs should aim to return animals to the wild, whereas Amankwah-Reyes believes that goal is not worth pursuing."
+          "text": "Anders blames the experts who are fooled by them, whereas Lorch admires the skill of the forgers who made them."
         },
         {
           "id": "B",
-          "text": "Rautenbach would focus breeding on species with a realistic near-term chance of release, whereas Amankwah-Reyes sees value in breeding species whose chance of release is uncertain."
+          "text": "Anders considers them inferior in appearance to genuine works, whereas Lorch considers them equally beautiful."
         },
         {
           "id": "C",
-          "text": "Rautenbach thinks a species that survives only in captivity is still fully worth saving, whereas Amankwah-Reyes thinks it is not."
+          "text": "Anders judges them by what their makers achieved as artists, whereas Lorch values them for what they teach visitors about judging art."
         },
         {
           "id": "D",
-          "text": "Rautenbach believes the fungal disease will soon disappear from the frogs' former habitats, whereas Amankwah-Reyes believes it never will."
-        }
-      ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. Rautenbach would reserve breeding space for species that \"can realistically be returned to the wild within the next few decades.\" Amankwah-Reyes shares the goal of release but defends breeding frogs whose release depends on a treatment that may come \"when, or whether\" no one can say, because captive populations keep \"the possibility of release open.\" Choice A is incorrect because Amankwah-Reyes \"agrees that returning animals to the wild should be the goal.\" Choice C is incorrect because it reverses Rautenbach's view: she says a captive-only species \"has lost much of what makes it worth saving,\" and Amankwah-Reyes defends keeping such species. Choice D is incorrect because Rautenbach never mentions the fungal disease, and Amankwah-Reyes says only that no one knows whether a treatment will be found."
-    },
-    {
-      "id": "RW-0402",
-      "section": "rw",
-      "domain": "Craft and Structure",
-      "skill": "Cross-Text Connections",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "Text 1\nLinguist Matthias Oduya argues that the islands' schools played a decisive part in the decline of the dialect once spoken throughout the Fennick Islands. After 1950, when classes began to be taught only in the national language, the number of young people who spoke the dialect fell sharply. Many children who were punished for speaking it at school, Oduya notes, later chose not to teach it to their own children.\n\nText 2\nLinguist Sunita Rahman-Volk agrees that the 1950 school policy discouraged use of the Fennick dialect. But surveys from the 1930s show that use of the dialect among young islanders was already falling then, as many left to take jobs on the mainland, where only the national language was useful. In her view, the school policy hastened a shift that economic change had already set in motion.",
-      "prompt": "Based on the texts, Oduya (Text 1) and Rahman-Volk (Text 2) would most likely agree with which statement?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "The Fennick dialect began to decline only after the 1950 school policy took effect."
-        },
-        {
-          "id": "B",
-          "text": "Jobs on the mainland did more than the school policy to reduce use of the Fennick dialect."
-        },
-        {
-          "id": "C",
-          "text": "The 1950 school policy contributed to the decline of the Fennick dialect."
-        },
-        {
-          "id": "D",
-          "text": "Children who were punished for speaking the dialect at school usually went on to teach it to their own children."
+          "text": "Anders thinks that they deceive visitors even when they are labeled, whereas Lorch thinks that a label prevents this."
         }
       ],
       "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. Oduya argues that the schools \"played a decisive part\" in the dialect's decline, and Rahman-Volk agrees that the policy \"discouraged use\" of the dialect and \"hastened\" its decline. Both, then, see the policy as one cause of the decline, though they disagree about how it ranks against other causes. Choice A is incorrect because Rahman-Volk cites surveys showing the decline had begun by the 1930s. Choice B is incorrect because Rahman-Volk says only that economic change began the shift and the policy sped it up; she never ranks the two causes, and Oduya does not mention mainland jobs at all. Choice D is incorrect because Oduya says many punished children \"chose not to teach it to their own children.\""
+      "explanation": "Choice C is the best answer. Anders objects that a forger \"solved none of Vermeer's problems,\" so a forgery isn't a real achievement. Lorch agrees that hers isn't a great painting but finds it \"useful\" because it leads visitors to ask \"how anyone knows.\" Choice A is incorrect because Anders says nothing about experts, and Lorch values her forgery for its usefulness, not for the forger's skill. Choice B is incorrect because Anders concedes that a forgery may look exactly like a master's work, and Lorch makes no claim about beauty. Choice D is incorrect because Anders objects to forgeries because of how they were made, not because visitors might be deceived."
+    },
+    {
+      "id": "RW-1040",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nLinguist Katya Petrakis recorded 300 hours of talk between parents and babies. When parents spoke to their babies, they used shorter sentences, higher voices, and more repetition than when they spoke to each other. Such speech, she proposes, exists because it helps babies learn. Parents simplify their language in order to teach it.\n\nText 2\nAmong the Kesh, reports anthropologist Raúl Menendez, adults hardly ever speak to babies, whom they consider unable to understand. Kesh children nonetheless begin to talk at the usual age. Kesh adults do have a high, simple, repetitive way of speaking, Menendez adds. They use it with their dogs.",
+      "prompt": "Based on the texts, how would Menendez (Text 2) most likely respond to Petrakis's proposal in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "He would say that parents in Petrakis's study wrongly believed that their babies could understand them."
+        },
+        {
+          "id": "B",
+          "text": "He would say that such speech helps babies learn only if adults also use it with one another."
+        },
+        {
+          "id": "C",
+          "text": "He would say that Kesh children learn to talk by listening to the way in which adults speak to dogs."
+        },
+        {
+          "id": "D",
+          "text": "He would say that such speech is not needed for learning to talk and that people use it where teaching is not the aim."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Kesh children learn to talk on time although adults hardly speak to them, so the special speech isn't necessary. And because Kesh adults use such speech with dogs, its purpose doesn't seem to be teaching language. Choice A is incorrect because Menendez reports what the Kesh believe about babies; he doesn't say that other parents are wrong. Choice B is incorrect because neither text suggests that adults use such speech with one another, and Menendez's evidence suggests that babies don't need it. Choice C is incorrect because Menendez mentions the dogs to show that such speech isn't used for teaching, not to explain how children learn."
     },
     {
       "id": "RW-0403",
@@ -1834,34 +2014,34 @@
       "explanation": "Choice A is the best answer. Ferris concludes that \"gratitude, specifically,\" raised well-being. Saraswati's gratitude group also improved, so she would not deny that the exercise helped. But her kindness group improved \"by about the same amount,\" which suggests that something other than gratitude in particular, such as reflecting on positive events, may explain the benefit. Choice B is incorrect because Saraswati's gratitude group reported greater life satisfaction than the neutral group. Choice C is incorrect because the two groups improved by about the same amount, not by different amounts. Choice D is incorrect because nothing in Text 2 questions the honesty of anyone's reports."
     },
     {
-      "id": "RW-0404",
+      "id": "RW-1041",
       "section": "rw",
       "domain": "Craft and Structure",
       "skill": "Cross-Text Connections",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Text 1\nAfter beavers were reintroduced along Ardley Creek, ecologist Callum Reyes-Hartley found that their dams raised the water table in the surrounding meadows and that willows along the banks grew back vigorously. He proposes releasing beavers along streams throughout the region as an inexpensive way to restore them.\n\nText 2\nHydrologist Oksana Bilyk does not dispute what happened at Ardley Creek, whose broad, gently sloping valley lets water spread out behind a dam. Many of the region's other streams, however, run through steep, narrow valleys. There, she notes, spring floods regularly tear dams apart, and beavers released in such valleys have usually abandoned them within a year or two.",
-      "prompt": "Based on the texts, how would Bilyk (Text 2) most likely respond to Reyes-Hartley's proposal in Text 1?",
+      "passage": "Text 1\nThe island of Tarn lost its last trees around 1500, and by 1600 most of its people were gone. Geographer Hollis Venn sees a warning in this. The islanders, he writes, cut down the forest that fed and sheltered them, and someone must have cut the last tree knowing that it was the last.\n\nText 2\nPalm nuts found on Tarn, writes archaeologist Lani Okoro, are nearly all marked by the teeth of rats. Rats came to the island with the first settlers, and in a few generations there were millions. Old palms went on standing for a century or two, but almost no seeds survived to replace them. By the time anyone could have noticed, there was little to be done.",
+      "prompt": "Based on the texts, Okoro (Text 2) would most likely say that Venn's account in Text 1",
       "choices": [
         {
           "id": "A",
-          "text": "She would reject it, arguing that beaver dams do not raise the water table along the region's streams."
+          "text": "mistakenly presents the loss of the forest as something that the islanders knowingly chose."
         },
         {
           "id": "B",
-          "text": "She would caution that the results at Ardley Creek may not carry over to streams in steep, narrow valleys."
+          "text": "places the loss of the island's trees much earlier than it really happened."
         },
         {
           "id": "C",
-          "text": "She would support it, provided that beavers are released first in the steepest valleys, where flooding is most severe."
+          "text": "overlooks evidence that the islanders tried to protect their palms from rats."
         },
         {
           "id": "D",
-          "text": "She would argue that the willows at Ardley Creek grew back because of spring floods rather than because of the dams."
+          "text": "is wrong to suggest that the first settlers had any part in the loss of the forest."
         }
       ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. Reyes-Hartley proposes releasing beavers \"throughout the region\" based on results at Ardley Creek. Bilyk accepts those results but explains that Ardley's broad valley suits dams, while in the region's \"steep, narrow valleys\" floods destroy dams and released beavers usually leave. She would therefore warn that his results may not apply everywhere he proposes releasing beavers. Choice A is incorrect because Bilyk \"does not dispute what happened at Ardley Creek,\" where the dams did raise the water table. Choice C is incorrect because Bilyk points to the steep valleys as the places where beaver releases have usually failed. Choice D is incorrect because Bilyk mentions floods only as a threat to dams in steep valleys, not as a cause of the willow growth at Ardley Creek."
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Venn imagines someone cutting the last tree \"knowing that it was the last.\" Okoro blames rats that ate the seeds and says that the problem could hardly have been noticed in time. Choice B is incorrect because Okoro doesn't dispute the dates; she offers a different cause. Choice C is incorrect because Okoro says that little could have been done by the time anyone noticed and mentions no such efforts. Choice D is incorrect because Okoro says that the rats came with the first settlers, so the settlers did play a part, though not a deliberate one."
     },
     {
       "id": "RW-0405",
@@ -2554,34 +2734,34 @@
       "explanation": "Choice B is the best answer. The boats moved to the edge of the protected area, where Moreau counted fish \"just outside\" it. Heavier fishing there would lower the outside count, so the difference doesn't show that the number inside doubled. Choice A is incorrect because Castellane describes where the boats went, not where the fish went, and heavier fishing outside would make the difference larger. Choice C is incorrect because Castellane discusses what the boats did after the ban, not how many fish there were before it. Choice D is incorrect because Castellane reports that the boats moved to the edge of the area, not that they fished inside it."
     },
     {
-      "id": "RW-0887",
+      "id": "RW-1042",
       "section": "rw",
       "domain": "Craft and Structure",
       "skill": "Cross-Text Connections",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Text 1\nWhen novelist Ada Loring died, she left thirty chapters of her last book and an outline of the ten that were still to come. Editor Clement Hargrove has now written those ten. Some readers object, but Hargrove feels that he has added nothing of his own: the outline shows exactly how Loring's story was going to end.\n\nText 2\nCritic Soraya Finch has compared the outlines of Loring's eleven earlier novels with the published books. Not one of the endings matches. Loring, Finch concludes, wrote an outline in order to discover what was wrong with it. What she would have done with her last story, no one can say.",
-      "prompt": "Which choice best describes a difference in how Hargrove (Text 1) and Finch (Text 2) view Loring's outline?",
+      "passage": "Text 1\nEvery autumn, thousands of starlings gather over the marsh at Ruan and wheel about in great shifting clouds before they settle for the night. Zoologist Perrin Doyle has shown that hawks catch far fewer starlings from the larger clouds than from the smaller ones. The displays, he concludes, are a defense against hawks.\n\nText 2\nDo starlings gather in clouds because of hawks? Ornithologist Ximena Hale compared 23 marshes. At nine of them, hawks have not been seen for decades. The starlings there put on displays as large and as long as anywhere else. They do so, however, only on cold evenings; on mild ones, at every marsh, they settle almost at once.",
+      "prompt": "Based on the texts, Doyle (Text 1) and Hale (Text 2) would most likely disagree about whether",
       "choices": [
         {
           "id": "A",
-          "text": "Hargrove treats it as a record of what Loring would have written, whereas Finch treats it as a plan that Loring would probably have changed."
+          "text": "hawks are found at every marsh where starlings gather."
         },
         {
           "id": "B",
-          "text": "Hargrove regards it as part of the finished book, whereas Finch thinks that it should have been kept from the public."
+          "text": "protection from hawks is the reason that starlings gather in clouds."
         },
         {
           "id": "C",
-          "text": "Hargrove considers it detailed enough to guide another writer, whereas Finch considers it too brief to be useful."
+          "text": "starlings gather in larger clouds on cold evenings than on mild ones."
         },
         {
           "id": "D",
-          "text": "Hargrove believes that it improves on the endings of Loring's earlier novels, whereas Finch prefers the earlier endings."
+          "text": "starlings in large clouds are less likely to be caught than those in small ones."
         }
       ],
-      "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. Hargrove says that the outline \"shows exactly\" how the story was going to end. Finch found that Loring never kept to the ending in an outline, so she doubts that this one shows what Loring would have written. Choice B is incorrect because Hargrove uses the outline to write chapters, and Finch doesn't say that it should have been kept private. Choice C is incorrect because Finch says nothing about how detailed the outline is; her point is that Loring didn't follow her outlines. Choice D is incorrect because neither Hargrove nor Finch compares the quality of the endings."
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Doyle concludes that the displays \"are a defense against hawks.\" Hale found equally large displays where there are no hawks and a link with cold evenings instead, which suggests a different reason. Choice A is incorrect because Hale reports that there are no hawks at some marshes, but Doyle makes no claim about marshes other than Ruan. Choice C is incorrect because Doyle doesn't discuss the temperature. Choice D is incorrect because Hale doesn't question Doyle's finding about how many starlings the hawks catch."
     },
     {
       "id": "RW-0888",

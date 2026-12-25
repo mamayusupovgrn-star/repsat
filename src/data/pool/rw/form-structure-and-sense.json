@@ -574,6 +574,36 @@
       "explanation": "Choice B is the best answer. The phrase \"Next summer\" places the event in the future, so the future-tense \"will celebrate\" is correct. Choice A is incorrect because the past-tense \"celebrated\" describes something that already happened. Choice C is incorrect because the present perfect \"has celebrated\" describes something that has already happened. Choice D is incorrect because the past perfect \"had celebrated\" describes something finished before another past event."
     },
     {
+      "id": "RW-0431",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Today, a ship traveling between the Atlantic and Pacific coasts of the United States can pass through the Panama Canal, which shortens the voyage by thousands of miles. Before the canal opened in 1914, however, such ships ______ all the way around the southern tip of South America.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "have had to sail"
+        },
+        {
+          "id": "B",
+          "text": "had to sail"
+        },
+        {
+          "id": "C",
+          "text": "must sail"
+        },
+        {
+          "id": "D",
+          "text": "will have to sail"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The phrase \"Before the canal opened in 1914\" places the action in the past, so the past-tense \"had to sail\" is correct. The present-tense first sentence describes ships \"Today,\" but the second sentence shifts to an earlier time. Choice A is incorrect because the present perfect \"have had to sail\" links the action to the present, but these voyages ended when the canal opened in 1914. Choice C is incorrect because the present-tense \"must sail\" doesn't fit a time before 1914. Choice D is incorrect because \"will have to sail\" describes the future."
+    },
+    {
       "id": "RW-0095",
       "section": "rw",
       "domain": "Standard English Conventions",
@@ -1714,6 +1744,546 @@
       "explanation": "Choice C is the best answer. The subject is the singular \"Replacing its worn bolts,\" so the singular verb \"takes\" is correct. Choice A is incorrect because the subject is the singular action \"Replacing its worn bolts,\" not the plural noun \"bolts.\" Choice B is incorrect because the sentence would then have no main verb. Choice D is incorrect because the plural \"have taken\" doesn't agree with the singular subject \"Replacing its worn bolts.\""
     },
     {
+      "id": "RW-0107",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Light damages many artworks gradually, and the damage cannot be undone: the pigments in watercolors, for example, can fade noticeably after years of display under bright lamps. Conservator Amara Feldmann-Osei, who oversees the display of works on paper at a regional art museum, ______ the gallery's watercolors under dim light of about 50 lux, a level bright enough for visitors to appreciate the colors but low enough to slow the fading that builds up with every hour of exposure.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "keeping"
+        },
+        {
+          "id": "B",
+          "text": "to keep"
+        },
+        {
+          "id": "C",
+          "text": "keeps"
+        },
+        {
+          "id": "D",
+          "text": "having kept"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The subject \"Conservator Amara Feldmann-Osei\" is followed by a long \"who\" clause, and the sentence still needs a main verb for that subject; the finite verb \"keeps\" supplies it. Choice A is incorrect because \"keeping\" is an -ing form that can't act as the main verb, so the sentence would be a fragment. Choice B is incorrect because the infinitive \"to keep\" can't act as the main verb either, leaving the sentence without one. Choice D is incorrect because \"having kept\" is a participle, not a main verb, so the sentence would still be incomplete."
+    },
+    {
+      "id": "RW-0109",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "A prosthetic leg is only as comfortable as its socket, the part that fits over the residual limb and carries the wearer's weight with every step. When engineer Rafael Quispe and his team tested a new socket design, they asked twelve volunteers, all of whom had worn prostheses for years, to keep journals during a month of daily use. The ______ led the team to reshape the socket's rim, where several wearers had described painful rubbing after long walks.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "volunteer's comments"
+        },
+        {
+          "id": "B",
+          "text": "volunteers comments'"
+        },
+        {
+          "id": "C",
+          "text": "volunteers' comment's"
+        },
+        {
+          "id": "D",
+          "text": "volunteers' comments"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The comments belong to the twelve volunteers, so the plural possessive \"volunteers'\" is needed, and \"comments\" is a plain plural noun because nothing belongs to the comments. Choice A is incorrect because the singular possessive \"volunteer's\" refers to only one volunteer, but the text describes twelve. Choice B is incorrect because \"volunteers\" lacks the apostrophe needed to show possession, and \"comments'\" wrongly makes the comments possessive. Choice C is incorrect because \"comment's\" is a singular possessive, but the sentence needs the plain plural \"comments.\""
+    },
+    {
+      "id": "RW-0110",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Few merchants traveled the entire length of the Silk Road; instead, goods usually changed hands many times at oasis cities and trading posts between China and the Mediterranean. Studying a collection of trade contracts, historian Laleh Moradi notes that by the time a bolt of silk reached a market in the eastern Mediterranean, it ______ through the hands of several traders, each of whom added to its price.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "passes"
+        },
+        {
+          "id": "B",
+          "text": "has passed"
+        },
+        {
+          "id": "C",
+          "text": "will have passed"
+        },
+        {
+          "id": "D",
+          "text": "had passed"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The phrase \"by the time a bolt of silk reached\" sets a point in the past, and the trading happened before that point, so the past perfect \"had passed\" correctly shows the earlier of the two past events. Choice A is incorrect because the present-tense \"passes\" doesn't fit the past-tense \"reached.\" Choice B is incorrect because the present perfect \"has passed\" connects an action to the present, not to an earlier point in the past. Choice C is incorrect because the future perfect \"will have passed\" describes something that will be finished by a future time, but this event is in the past."
+    },
+    {
+      "id": "RW-0112",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Unlike the roots of trees and other land plants, which draw water and minerals up from the soil, the holdfast of a giant kelp serves mainly as an anchor, gripping rocks on the seafloor so that waves cannot wash the alga away. Instead, the alga absorbs dissolved nutrients directly from the surrounding seawater, largely through ______ blades, the broad, leaflike structures that also capture sunlight for photosynthesis.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "its"
+        },
+        {
+          "id": "B",
+          "text": "their"
+        },
+        {
+          "id": "C",
+          "text": "it's"
+        },
+        {
+          "id": "D",
+          "text": "they're"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The blades belong to \"the alga,\" a singular noun, so the singular possessive pronoun \"its\" is correct. Choice B is incorrect because \"their\" is plural and doesn't agree with the singular antecedent \"the alga\"; the plural nouns nearby, such as \"nutrients,\" don't own the blades. Choice C is incorrect because \"it's\" is a contraction of \"it is,\" which makes no sense before \"blades.\" Choice D is incorrect because \"they're\" is a contraction of \"they are\" and also doesn't show possession."
+    },
+    {
+      "id": "RW-0113",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Every snow crystal begins as a tiny hexagonal prism of ice, and the shape it grows into depends closely on the temperature and humidity of the surrounding air. In a series of experiments last winter, physicist Hana Ishikawa-Brandt grew crystals on a chilled fiber inside a sealed chamber; whenever she ______ the chamber's temperature by just a few degrees, the crystals switched from forming flat plates to forming long, thin needles, or back again.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "shifted"
+        },
+        {
+          "id": "B",
+          "text": "shifts"
+        },
+        {
+          "id": "C",
+          "text": "will shift"
+        },
+        {
+          "id": "D",
+          "text": "has shifted"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The experiments took place \"last winter,\" and the other verbs describing them, \"grew\" and \"switched,\" are in the past tense, so the past-tense \"shifted\" fits. Choice B is incorrect because the present-tense \"shifts\" doesn't match the past-tense time cues. Choice C is incorrect because the future-tense \"will shift\" describes something that hasn't happened yet, but the experiments are already over. Choice D is incorrect because the present perfect \"has shifted\" doesn't fit a finished event tied to a specific past time, \"last winter.\""
+    },
+    {
+      "id": "RW-0427",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "The Halvorsen Prize in Architecture is awarded every two years to a building that serves its community in an unusual way. After months of site visits and debate, the panel of seven judges, drawn from four different countries, announced ______ choice: a small public library built almost entirely from reclaimed timber.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "its"
+        },
+        {
+          "id": "B",
+          "text": "their"
+        },
+        {
+          "id": "C",
+          "text": "it's"
+        },
+        {
+          "id": "D",
+          "text": "they're"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The pronoun refers back to \"the panel,\" which is the subject of the sentence. \"Panel\" is a collective noun that names one group, so it takes the singular possessive \"its.\" The plural words \"judges\" and \"countries\" come between the subject and the pronoun but aren't the antecedent. Choice B is incorrect because \"their\" is plural and seems to refer to \"judges\" instead of \"panel.\" Choice C is incorrect because \"it's\" is a contraction of \"it is,\" which makes no sense before \"choice.\" Choice D is incorrect because \"they're\" means \"they are\" and is also plural."
+    },
+    {
+      "id": "RW-0428",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Food historian Nadia Benali spent three years visiting home cooks in Fez, Morocco, and writing down family recipes that had never been printed. Each of the forty handwritten recipes that she eventually donated to the city's library, most of them for slow-cooked tagines and pastries, ______ a short note about where the cook first learned the dish.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "include"
+        },
+        {
+          "id": "B",
+          "text": "are including"
+        },
+        {
+          "id": "C",
+          "text": "have included"
+        },
+        {
+          "id": "D",
+          "text": "includes"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The subject of the sentence is \"Each,\" which is singular, so it needs the singular verb \"includes.\" The long phrase \"of the forty handwritten recipes that she eventually donated to the city's library, most of them for slow-cooked tagines and pastries\" comes between the subject and the verb, but it doesn't change the subject. Choice A is incorrect because \"include\" is plural and seems to agree with \"recipes\" or \"pastries.\" Choice B is incorrect because \"are including\" is plural. Choice C is incorrect because \"have included\" is also plural."
+    },
+    {
+      "id": "RW-0429",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "In 2015, the Corwin River wetlands, which had been drained decades earlier for farmland, were flooded again as part of a restoration project. According to ecologist Mateo Varga, the number of bird species that volunteers have recorded at the restored marshes and ponds ______ since then, and several of the newcomers now nest there.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "has nearly doubled"
+        },
+        {
+          "id": "B",
+          "text": "have nearly doubled"
+        },
+        {
+          "id": "C",
+          "text": "are nearly doubling"
+        },
+        {
+          "id": "D",
+          "text": "were nearly doubled"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The subject of the clause is \"the number,\" which is singular, so it needs the singular verb \"has nearly doubled.\" The present perfect also fits the phrase \"since then,\" which describes a change from a past point up to the present. The plural nouns \"species,\" \"volunteers,\" \"marshes,\" and \"ponds\" come between the subject and the verb but aren't the subject. Choice B is incorrect because \"have nearly doubled\" is plural. Choice C is incorrect because \"are nearly doubling\" is plural. Choice D is incorrect because \"were nearly doubled\" is plural and past tense, which doesn't fit \"since then.\""
+    },
+    {
+      "id": "RW-0430",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Unlike many other members of the cat family, which tend to avoid water, ______",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "the jaguar's hunting often takes place in rivers, where it catches fish, turtles, and even caimans."
+        },
+        {
+          "id": "B",
+          "text": "rivers are where the jaguar often hunts, catching fish, turtles, and even caimans."
+        },
+        {
+          "id": "C",
+          "text": "the jaguar often hunts in rivers, catching fish, turtles, and even caimans."
+        },
+        {
+          "id": "D",
+          "text": "fish, turtles, and even caimans are often caught by the jaguar in rivers."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The phrase \"Unlike many other members of the cat family\" sets up a comparison between cats, so the subject that follows the comma must also be a cat. In choice C, it is: \"the jaguar.\" Choice A is incorrect because it compares other cats to \"the jaguar's hunting,\" not to the jaguar itself. Choice B is incorrect because it compares other cats to \"rivers.\" Choice D is incorrect because it compares other cats to \"fish, turtles, and even caimans.\""
+    },
+    {
+      "id": "RW-0433",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Folklorist Tomasz Wróbel spent two years recording the clapping rhymes that children chant on playgrounds across Kraków. Comparing recordings from more than thirty schools, he found that the ______ rhymes varied far less from one school to another than he had expected.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "childrens'"
+        },
+        {
+          "id": "B",
+          "text": "child's"
+        },
+        {
+          "id": "C",
+          "text": "childrens"
+        },
+        {
+          "id": "D",
+          "text": "children's"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The rhymes belong to many children, so the text needs a plural possessive. \"Children\" is an irregular plural that doesn't end in \"s,\" so its possessive is formed by adding \"'s\": \"children's.\" Choice A is incorrect because \"childrens'\" isn't a correct form; \"children\" is already plural, so no \"s\" should be added before the apostrophe. Choice B is incorrect because \"child's\" is singular possessive and would mean the rhymes belong to just one child. Choice C is incorrect because \"childrens\" isn't a word in Standard English and also lacks the apostrophe needed to show possession."
+    },
+    {
+      "id": "RW-0595",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "The idea that plants might warn one another of danger by releasing chemicals into the air, once dismissed by many botanists as fanciful, ______ support from dozens of careful experiments since the early 1980s.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "have gained"
+        },
+        {
+          "id": "B",
+          "text": "has gained"
+        },
+        {
+          "id": "C",
+          "text": "gaining"
+        },
+        {
+          "id": "D",
+          "text": "having gained"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The singular subject \"idea\" needs a singular main verb, and \"since the early 1980s\" calls for the present perfect tense. \"Has gained\" meets both requirements. Choice A is incorrect because the plural verb \"have gained\" doesn't agree with the singular subject \"idea.\" Choice C is incorrect because \"gaining\" can't serve as the main verb, which leaves a sentence fragment. Choice D is incorrect because \"having gained\" can't serve as the main verb, which leaves a sentence fragment."
+    },
+    {
+      "id": "RW-0596",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Zoologists measure how hard an animal can bite by having it clamp down on a padded sensor. In one set of tests, the bite force of a large saltwater crocodile was several times greater than ______",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "a lion."
+        },
+        {
+          "id": "B",
+          "text": "those of a lion."
+        },
+        {
+          "id": "C",
+          "text": "that of a lion."
+        },
+        {
+          "id": "D",
+          "text": "lions."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The sentence must compare one bite force with another. The pronoun \"that\" stands for the singular noun phrase \"the bite force,\" so the comparison is logical. Choice A is incorrect because it illogically compares a bite force with a lion. Choice B is incorrect because the plural pronoun \"those\" doesn't agree with the singular noun phrase \"the bite force\" that it stands for. Choice D is incorrect because it illogically compares a bite force with lions."
+    },
+    {
+      "id": "RW-0597",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "In an 1868 report to investors, engineer Clara Whitcombe described her plan for a railway through the Tarn Mountains. She predicted that within ten years, trains ______ the coast from the capital in a single day, a journey that then took nearly a week.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "would reach"
+        },
+        {
+          "id": "B",
+          "text": "will reach"
+        },
+        {
+          "id": "C",
+          "text": "reach"
+        },
+        {
+          "id": "D",
+          "text": "have reached"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Whitcombe made her prediction in the past, about a time that was still in the future for her. \"Would\" is the form used for the future as seen from a past moment. Choice B is incorrect because \"will reach\" places the event in the future from today's point of view, which doesn't fit a prediction made in 1868 about the following ten years. Choice C is incorrect because the present tense doesn't fit a prediction made in 1868 about the years that followed. Choice D is incorrect because the present perfect describes something already completed, not something predicted."
+    },
+    {
+      "id": "RW-0602",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "No two concerts on the tour have sounded alike, and recordings of the same piece can differ by as much as ten minutes. Working without a written score, ______",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "jazz pianist Lena Fortunato builds each performance around a melody suggested by the audience."
+        },
+        {
+          "id": "B",
+          "text": "each of jazz pianist Lena Fortunato's performances is built around a melody suggested by the audience."
+        },
+        {
+          "id": "C",
+          "text": "a melody suggested by the audience is what jazz pianist Lena Fortunato builds each performance around."
+        },
+        {
+          "id": "D",
+          "text": "the audience suggests a melody, and jazz pianist Lena Fortunato builds each performance around it."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The opening phrase \"Working without a written score\" must describe the subject that follows it. Fortunato is the one working without a score, so her name must come next. Choice B is incorrect because it wrongly suggests that the performances are what is working without a score. Choice C is incorrect because it wrongly suggests that a melody is what is working without a score. Choice D is incorrect because it wrongly suggests that the audience is working without a score."
+    },
+    {
+      "id": "RW-0605",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "The Swedish warship Vasa sank in Stockholm harbor in 1628 and was raised, nearly whole, in 1961. When conservator Rui Teixeira first saw it, he wanted to know ______",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "how had so much of the wood survived for three centuries?"
+        },
+        {
+          "id": "B",
+          "text": "how so much of the wood had survived for three centuries."
+        },
+        {
+          "id": "C",
+          "text": "how so much of the wood had survived for three centuries?"
+        },
+        {
+          "id": "D",
+          "text": "how had so much of the wood survived for three centuries."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The words after \"know\" form an indirect question, so they use the normal word order of a statement, with the subject before the verb, and the sentence ends with a period. Choice A is incorrect because an indirect question doesn't put \"had\" before the subject, and the sentence as a whole is a statement, not a question. Choice C is incorrect because the sentence as a whole is a statement about what Teixeira wanted to know, so it can't end with a question mark. Choice D is incorrect because an indirect question uses statement word order, so the subject must come before \"had.\""
+    },
+    {
+      "id": "RW-0810",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Reviewers often remark on how noisy the novels of Per Halvard are, and the author has offered an explanation. Having grown up in an apartment above a shipyard, ______",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Halvard writes scenes full of hammers, saws, and shouting."
+        },
+        {
+          "id": "B",
+          "text": "it is natural for Halvard's scenes to be full of hammers, saws, and shouting."
+        },
+        {
+          "id": "C",
+          "text": "hammers, saws, and shouting fill the scenes that Halvard writes."
+        },
+        {
+          "id": "D",
+          "text": "Halvard's scenes are full of hammers, saws, and shouting."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The opening phrase \"Having grown up in an apartment above a shipyard\" describes a person, so the subject right after it must be \"Halvard.\" Choice B is incorrect because the phrase \"Having grown up\" has no person to describe, because the subject of the main clause is \"it.\" Choice C is incorrect because the phrase \"Having grown up\" would describe the hammers, saws, and shouting. Choice D is incorrect because the phrase \"Having grown up\" would describe the scenes, not Halvard, and scenes can't grow up in an apartment."
+    },
+    {
+      "id": "RW-0816",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "The Orvane Collection owns forty world maps that were drawn between 1450 and 1600. Every one of these maps, including several that were copied from older charts in other countries, ______ south at the top.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "place"
+        },
+        {
+          "id": "B",
+          "text": "are placing"
+        },
+        {
+          "id": "C",
+          "text": "have placed"
+        },
+        {
+          "id": "D",
+          "text": "places"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The subject is the singular \"Every one,\" so it takes the singular verb \"places.\" Choice A is incorrect because the subject is the singular \"Every one,\" not \"maps,\" \"charts,\" or \"countries,\" so the plural verb \"place\" doesn't agree with it. Choice B is incorrect because the plural verb \"are placing\" doesn't agree with the singular subject \"Every one.\" Choice C is incorrect because the plural verb \"have placed\" doesn't agree with the singular subject \"Every one.\""
+    },
+    {
+      "id": "RW-0822",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "The Great Pyramid's stones fit together so closely that some people doubt they were cut by hand. The idea that some of the blocks were poured in place, like concrete, rather than cut from quarries ______ by most geologists, who point to natural layers in the rock.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "to be rejected"
+        },
+        {
+          "id": "B",
+          "text": "being rejected"
+        },
+        {
+          "id": "C",
+          "text": "is rejected"
+        },
+        {
+          "id": "D",
+          "text": "are rejected"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The subject is the singular \"The idea,\" so the sentence needs a singular finite verb. \"Is rejected\" supplies one. Choice A is incorrect because \"to be rejected\" isn't a finite verb, so the sentence would have no main verb. Choice B is incorrect because \"being rejected\" isn't a finite verb, so the sentence would have no main verb. Choice D is incorrect because the subject is the singular \"The idea,\" not \"blocks\" or \"quarries,\" so the plural verb \"are rejected\" doesn't agree with it."
+    },
+    {
       "id": "RW-0105",
       "section": "rw",
       "domain": "Standard English Conventions",
@@ -1774,34 +2344,34 @@
       "explanation": "Choice C is the best answer. This sentence is inverted, so the subject comes after the verb: \"the river's main channel and the many smaller channels.\" Two subjects joined by \"and\" make a plural subject, so the plural verb \"run\" is needed, even though the singular noun \"channel\" comes first. Choice A is incorrect because the singular verb \"runs\" doesn't agree with the plural compound subject. Choice B is incorrect because \"has run\" is a singular verb form that doesn't agree with the compound subject. Choice D is incorrect because \"was running\" is singular and doesn't agree with the compound subject."
     },
     {
-      "id": "RW-0107",
+      "id": "RW-1006",
       "section": "rw",
       "domain": "Standard English Conventions",
       "skill": "Form, Structure, and Sense",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Light damages many artworks gradually, and the damage cannot be undone: the pigments in watercolors, for example, can fade noticeably after years of display under bright lamps. Conservator Amara Feldmann-Osei, who oversees the display of works on paper at a regional art museum, ______ the gallery's watercolors under dim light of about 50 lux, a level bright enough for visitors to appreciate the colors but low enough to slow the fading that builds up with every hour of exposure.",
+      "passage": "Restorers have traced the blue in the ceiling at Sant'Elmo to a surprising source. The pigments that the workshop's founder ground by hand and that later painters, unable to find his recipe, ______ with cheaper dyes turn out to have come from a single quarry.",
       "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
       "choices": [
         {
           "id": "A",
-          "text": "keeping"
+          "text": "having replaced"
         },
         {
           "id": "B",
-          "text": "to keep"
+          "text": "replacing"
         },
         {
           "id": "C",
-          "text": "keeps"
+          "text": "replaced"
         },
         {
           "id": "D",
-          "text": "having kept"
+          "text": "to replace"
         }
       ],
       "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. The subject \"Conservator Amara Feldmann-Osei\" is followed by a long \"who\" clause, and the sentence still needs a main verb for that subject; the finite verb \"keeps\" supplies it. Choice A is incorrect because \"keeping\" is an -ing form that can't act as the main verb, so the sentence would be a fragment. Choice B is incorrect because the infinitive \"to keep\" can't act as the main verb either, leaving the sentence without one. Choice D is incorrect because \"having kept\" is a participle, not a main verb, so the sentence would still be incomplete."
+      "explanation": "Choice C is the best answer. The clause \"that later painters . . . replaced with cheaper dyes\" needs a finite verb to go with its subject, \"later painters.\" The verb of the sentence itself is \"turn out.\" Choice A is incorrect because this form can't serve as the verb of the clause that begins with \"that later painters.\" Choice B is incorrect because this form can't serve as the verb of the clause that begins with \"that later painters.\" Choice D is incorrect because this form can't serve as the verb of the clause that begins with \"that later painters.\""
     },
     {
       "id": "RW-0108",
@@ -1834,64 +2404,64 @@
       "explanation": "Choice C is the best answer. The subject of the verb is the plural noun \"pallets,\" not the singular nouns that come between it and the blank (\"anchor,\" \"lever,\" \"motion,\" \"pendulum\"), so the plural verb \"catch\" is needed. Choice A is incorrect because the singular verb \"catches\" doesn't agree with the plural subject \"pallets.\" Choice B is incorrect because \"has caught\" is a singular verb form that doesn't agree with \"pallets.\" Choice D is incorrect because \"is catching\" is also singular and doesn't agree with \"pallets.\""
     },
     {
-      "id": "RW-0109",
+      "id": "RW-1007",
       "section": "rw",
       "domain": "Standard English Conventions",
       "skill": "Form, Structure, and Sense",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "A prosthetic leg is only as comfortable as its socket, the part that fits over the residual limb and carries the wearer's weight with every step. When engineer Rafael Quispe and his team tested a new socket design, they asked twelve volunteers, all of whom had worn prostheses for years, to keep journals during a month of daily use. The ______ led the team to reshape the socket's rim, where several wearers had described painful rubbing after long walks.",
+      "passage": "The surveyors who mapped the Lorne Delta in the 1700s worked quickly and rarely left their boats. What their maps, the best of which is still admired for its beauty, most often ______ are the narrow channels that dry out in summer.",
       "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
       "choices": [
         {
           "id": "A",
-          "text": "volunteer's comments"
+          "text": "omits"
         },
         {
           "id": "B",
-          "text": "volunteers comments'"
+          "text": "omit"
         },
         {
           "id": "C",
-          "text": "volunteers' comment's"
+          "text": "omitting"
         },
         {
           "id": "D",
-          "text": "volunteers' comments"
+          "text": "has omitted"
         }
       ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. The comments belong to the twelve volunteers, so the plural possessive \"volunteers'\" is needed, and \"comments\" is a plain plural noun because nothing belongs to the comments. Choice A is incorrect because the singular possessive \"volunteer's\" refers to only one volunteer, but the text describes twelve. Choice B is incorrect because \"volunteers\" lacks the apostrophe needed to show possession, and \"comments'\" wrongly makes the comments possessive. Choice C is incorrect because \"comment's\" is a singular possessive, but the sentence needs the plain plural \"comments.\""
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The subject of the verb is the plural noun \"maps,\" so the plural verb \"omit\" is needed. The words between the commas, including the singular \"best,\" don't affect the verb. Choice A is incorrect because the singular verb \"omits\" doesn't agree with its plural subject, \"maps.\" Choice C is incorrect because the clause that begins with \"What their maps\" needs a finite verb. Choice D is incorrect because the singular verb \"has omitted\" doesn't agree with its plural subject, \"maps.\""
     },
     {
-      "id": "RW-0110",
+      "id": "RW-1008",
       "section": "rw",
       "domain": "Standard English Conventions",
       "skill": "Form, Structure, and Sense",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Few merchants traveled the entire length of the Silk Road; instead, goods usually changed hands many times at oasis cities and trading posts between China and the Mediterranean. Studying a collection of trade contracts, historian Laleh Moradi notes that by the time a bolt of silk reached a market in the eastern Mediterranean, it ______ through the hands of several traders, each of whom added to its price.",
+      "passage": "Fire destroyed the leather workshop at Vindal in the third century and, by burying it, preserved it. Among the tools and scraps of hide that covered the floor, beneath a layer of ash nearly a meter thick, ______ a bronze blade that is still sharp enough to cut leather.",
       "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
       "choices": [
         {
           "id": "A",
-          "text": "passes"
+          "text": "are"
         },
         {
           "id": "B",
-          "text": "has passed"
+          "text": "were"
         },
         {
           "id": "C",
-          "text": "will have passed"
+          "text": "have been"
         },
         {
           "id": "D",
-          "text": "had passed"
+          "text": "was"
         }
       ],
       "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. The phrase \"by the time a bolt of silk reached\" sets a point in the past, and the trading happened before that point, so the past perfect \"had passed\" correctly shows the earlier of the two past events. Choice A is incorrect because the present-tense \"passes\" doesn't fit the past-tense \"reached.\" Choice B is incorrect because the present perfect \"has passed\" connects an action to the present, not to an earlier point in the past. Choice C is incorrect because the future perfect \"will have passed\" describes something that will be finished by a future time, but this event is in the past."
+      "explanation": "Choice D is the best answer. The subject comes after the verb: \"a bronze blade . . . was among the tools.\" The singular subject \"blade\" needs a singular verb. Choice A is incorrect because the subject is the singular noun \"blade,\" which follows the verb, not the plural \"tools and scraps.\" Choice B is incorrect because the subject is the singular noun \"blade,\" which follows the verb, not the plural \"tools and scraps.\" Choice C is incorrect because the subject is the singular noun \"blade,\" which follows the verb, not the plural \"tools and scraps.\""
     },
     {
       "id": "RW-0111",
@@ -1924,64 +2494,64 @@
       "explanation": "Choice B is the best answer. The introductory phrase \"Comparing dozens of possible English equivalents\" describes what a person did, so the subject right after the comma must be that person. Placing \"translator Yusuf Demirci\" there makes it clear who did the comparing. Choice A is incorrect because it makes \"the translation\" the one comparing equivalents, which is a dangling modifier. Choice C is incorrect because it makes \"a single English word\" the one comparing equivalents, which doesn't make sense. Choice D is incorrect because the subject after the comma is \"choice,\" not Demirci himself, so the modifier still dangles."
     },
     {
-      "id": "RW-0112",
+      "id": "RW-1009",
       "section": "rw",
       "domain": "Standard English Conventions",
       "skill": "Form, Structure, and Sense",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Unlike the roots of trees and other land plants, which draw water and minerals up from the soil, the holdfast of a giant kelp serves mainly as an anchor, gripping rocks on the seafloor so that waves cannot wash the alga away. Instead, the alga absorbs dissolved nutrients directly from the surrounding seawater, largely through ______ blades, the broad, leaflike structures that also capture sunlight for photosynthesis.",
+      "passage": "Geologists sampled the rock of Corvane at forty sites and found that its layers differ in age by thousands of years. Rather than a single eruption, as had long been believed, ______",
       "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
       "choices": [
         {
           "id": "A",
-          "text": "its"
+          "text": "a series of small ones seems to have built the island."
         },
         {
           "id": "B",
-          "text": "their"
+          "text": "the island seems to have been built by a series of small ones."
         },
         {
           "id": "C",
-          "text": "it's"
+          "text": "it seems that the island was built by a series of small ones."
         },
         {
           "id": "D",
-          "text": "they're"
+          "text": "the building of the island seems to have taken a series of small ones."
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. The blades belong to \"the alga,\" a singular noun, so the singular possessive pronoun \"its\" is correct. Choice B is incorrect because \"their\" is plural and doesn't agree with the singular antecedent \"the alga\"; the plural nouns nearby, such as \"nutrients,\" don't own the blades. Choice C is incorrect because \"it's\" is a contraction of \"it is,\" which makes no sense before \"blades.\" Choice D is incorrect because \"they're\" is a contraction of \"they are\" and also doesn't show possession."
+      "explanation": "Choice A is the best answer. The phrase \"Rather than a single eruption\" must be followed by what is being contrasted with a single eruption: \"a series of small ones.\" Choice B is incorrect because this wording illogically contrasts \"a single eruption\" with \"the island.\" Choice C is incorrect because the phrase \"Rather than a single eruption\" isn't followed by the thing that a single eruption is contrasted with. Choice D is incorrect because this wording illogically contrasts \"a single eruption\" with \"the building of the island.\""
     },
     {
-      "id": "RW-0113",
+      "id": "RW-1010",
       "section": "rw",
       "domain": "Standard English Conventions",
       "skill": "Form, Structure, and Sense",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Every snow crystal begins as a tiny hexagonal prism of ice, and the shape it grows into depends closely on the temperature and humidity of the surrounding air. In a series of experiments last winter, physicist Hana Ishikawa-Brandt grew crystals on a chilled fiber inside a sealed chamber; whenever she ______ the chamber's temperature by just a few degrees, the crystals switched from forming flat plates to forming long, thin needles, or back again.",
+      "passage": "The notebooks of violin maker Tibor Vasko contain recipes for varnish that no one has been able to reproduce. They were sold in 1922 to a collector in Trieste, one of whose grandchildren ______ to let chemists study them, provided that the pages never leave the family's house.",
       "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
       "choices": [
         {
           "id": "A",
-          "text": "shifted"
+          "text": "have agreed"
         },
         {
           "id": "B",
-          "text": "shifts"
+          "text": "are agreeing"
         },
         {
           "id": "C",
-          "text": "will shift"
+          "text": "has agreed"
         },
         {
           "id": "D",
-          "text": "has shifted"
+          "text": "agreeing"
         }
       ],
-      "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. The experiments took place \"last winter,\" and the other verbs describing them, \"grew\" and \"switched,\" are in the past tense, so the past-tense \"shifted\" fits. Choice B is incorrect because the present-tense \"shifts\" doesn't match the past-tense time cues. Choice C is incorrect because the future-tense \"will shift\" describes something that hasn't happened yet, but the experiments are already over. Choice D is incorrect because the present perfect \"has shifted\" doesn't fit a finished event tied to a specific past time, \"last winter.\""
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The subject of the verb is the singular pronoun \"one\" in \"one of whose grandchildren,\" so the singular verb \"has agreed\" is needed. Choice A is incorrect because the subject is the singular pronoun \"one,\" not the plural \"grandchildren.\" Choice B is incorrect because the subject is the singular pronoun \"one,\" not the plural \"grandchildren.\" Choice D is incorrect because the clause \"one of whose grandchildren\" needs a finite verb."
     },
     {
       "id": "RW-0114",
@@ -2014,154 +2584,154 @@
       "explanation": "Choice B is the best answer. The sentence already has a main clause with the subject \"Choreographer Teodora Vasquez-Lind\" and the verb \"records,\" so the part after the comma should be a modifying phrase. The -ing form \"adjusting\" creates that phrase, describing how she records her works. Choice A is incorrect because \"she adjusts\" creates a second independent clause joined to the first with only a comma, which is a comma splice. Choice C is incorrect because \"adjusts\" is a second main verb attached with only a comma and no conjunction such as \"and.\" Choice D is incorrect because \"she adjusted\" also creates a comma splice, and its past tense doesn't match the present-tense \"records.\""
     },
     {
-      "id": "RW-0427",
+      "id": "RW-1011",
       "section": "rw",
       "domain": "Standard English Conventions",
       "skill": "Form, Structure, and Sense",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "The Halvorsen Prize in Architecture is awarded every two years to a building that serves its community in an unusual way. After months of site visits and debate, the panel of seven judges, drawn from four different countries, announced ______ choice: a small public library built almost entirely from reclaimed timber.",
+      "passage": "The extinct owl of Merle Island could barely fly and is thought to have hunted on foot. Its leg bones, which are long and unusually thick, are more like ______",
       "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
       "choices": [
         {
           "id": "A",
-          "text": "its"
+          "text": "a heron than those of any living owl."
         },
         {
           "id": "B",
-          "text": "their"
+          "text": "those of a heron than those of any living owl."
         },
         {
           "id": "C",
-          "text": "it's"
+          "text": "a heron than any living owl."
         },
         {
           "id": "D",
-          "text": "they're"
-        }
-      ],
-      "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. The pronoun refers back to \"the panel,\" which is the subject of the sentence. \"Panel\" is a collective noun that names one group, so it takes the singular possessive \"its.\" The plural words \"judges\" and \"countries\" come between the subject and the pronoun but aren't the antecedent. Choice B is incorrect because \"their\" is plural and seems to refer to \"judges\" instead of \"panel.\" Choice C is incorrect because \"it's\" is a contraction of \"it is,\" which makes no sense before \"choice.\" Choice D is incorrect because \"they're\" means \"they are\" and is also plural."
-    },
-    {
-      "id": "RW-0428",
-      "section": "rw",
-      "domain": "Standard English Conventions",
-      "skill": "Form, Structure, and Sense",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "Food historian Nadia Benali spent three years visiting home cooks in Fez, Morocco, and writing down family recipes that had never been printed. Each of the forty handwritten recipes that she eventually donated to the city's library, most of them for slow-cooked tagines and pastries, ______ a short note about where the cook first learned the dish.",
-      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "include"
-        },
-        {
-          "id": "B",
-          "text": "are including"
-        },
-        {
-          "id": "C",
-          "text": "have included"
-        },
-        {
-          "id": "D",
-          "text": "includes"
-        }
-      ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. The subject of the sentence is \"Each,\" which is singular, so it needs the singular verb \"includes.\" The long phrase \"of the forty handwritten recipes that she eventually donated to the city's library, most of them for slow-cooked tagines and pastries\" comes between the subject and the verb, but it doesn't change the subject. Choice A is incorrect because \"include\" is plural and seems to agree with \"recipes\" or \"pastries.\" Choice B is incorrect because \"are including\" is plural. Choice C is incorrect because \"have included\" is also plural."
-    },
-    {
-      "id": "RW-0429",
-      "section": "rw",
-      "domain": "Standard English Conventions",
-      "skill": "Form, Structure, and Sense",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "In 2015, the Corwin River wetlands, which had been drained decades earlier for farmland, were flooded again as part of a restoration project. According to ecologist Mateo Varga, the number of bird species that volunteers have recorded at the restored marshes and ponds ______ since then, and several of the newcomers now nest there.",
-      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "has nearly doubled"
-        },
-        {
-          "id": "B",
-          "text": "have nearly doubled"
-        },
-        {
-          "id": "C",
-          "text": "are nearly doubling"
-        },
-        {
-          "id": "D",
-          "text": "were nearly doubled"
-        }
-      ],
-      "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. The subject of the clause is \"the number,\" which is singular, so it needs the singular verb \"has nearly doubled.\" The present perfect also fits the phrase \"since then,\" which describes a change from a past point up to the present. The plural nouns \"species,\" \"volunteers,\" \"marshes,\" and \"ponds\" come between the subject and the verb but aren't the subject. Choice B is incorrect because \"have nearly doubled\" is plural. Choice C is incorrect because \"are nearly doubling\" is plural. Choice D is incorrect because \"were nearly doubled\" is plural and past tense, which doesn't fit \"since then.\""
-    },
-    {
-      "id": "RW-0430",
-      "section": "rw",
-      "domain": "Standard English Conventions",
-      "skill": "Form, Structure, and Sense",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "Unlike many other members of the cat family, which tend to avoid water, ______",
-      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "the jaguar's hunting often takes place in rivers, where it catches fish, turtles, and even caimans."
-        },
-        {
-          "id": "B",
-          "text": "rivers are where the jaguar often hunts, catching fish, turtles, and even caimans."
-        },
-        {
-          "id": "C",
-          "text": "the jaguar often hunts in rivers, catching fish, turtles, and even caimans."
-        },
-        {
-          "id": "D",
-          "text": "fish, turtles, and even caimans are often caught by the jaguar in rivers."
-        }
-      ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. The phrase \"Unlike many other members of the cat family\" sets up a comparison between cats, so the subject that follows the comma must also be a cat. In choice C, it is: \"the jaguar.\" Choice A is incorrect because it compares other cats to \"the jaguar's hunting,\" not to the jaguar itself. Choice B is incorrect because it compares other cats to \"rivers.\" Choice D is incorrect because it compares other cats to \"fish, turtles, and even caimans.\""
-    },
-    {
-      "id": "RW-0431",
-      "section": "rw",
-      "domain": "Standard English Conventions",
-      "skill": "Form, Structure, and Sense",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "Today, a ship traveling between the Atlantic and Pacific coasts of the United States can pass through the Panama Canal, which shortens the voyage by thousands of miles. Before the canal opened in 1914, however, such ships ______ all the way around the southern tip of South America.",
-      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "have had to sail"
-        },
-        {
-          "id": "B",
-          "text": "had to sail"
-        },
-        {
-          "id": "C",
-          "text": "must sail"
-        },
-        {
-          "id": "D",
-          "text": "will have to sail"
+          "text": "those of a heron than any living owl."
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. The phrase \"Before the canal opened in 1914\" places the action in the past, so the past-tense \"had to sail\" is correct. The present-tense first sentence describes ships \"Today,\" but the second sentence shifts to an earlier time. Choice A is incorrect because the present perfect \"have had to sail\" links the action to the present, but these voyages ended when the canal opened in 1914. Choice C is incorrect because the present-tense \"must sail\" doesn't fit a time before 1914. Choice D is incorrect because \"will have to sail\" describes the future."
+      "explanation": "Choice B is the best answer. The sentence compares leg bones with leg bones. \"Those\" stands for \"leg bones\" in both parts of the comparison. Choice A is incorrect because this wording compares the leg bones with a whole heron in one part and with an owl's leg bones in the other. Choice C is incorrect because this wording illogically compares the owl's leg bones with whole birds. Choice D is incorrect because this wording compares the leg bones with a heron's leg bones in one part but with a whole owl in the other."
+    },
+    {
+      "id": "RW-1012",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "A line of rocks lies just beneath the surface at the mouth of Tamber Bay, and it has wrecked at least thirty ships. Oddly, neither the charts that the harbor pilots carried nor the great map that hangs in the governor's hall ______ any sign of it.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "have shown"
+        },
+        {
+          "id": "B",
+          "text": "are showing"
+        },
+        {
+          "id": "C",
+          "text": "show"
+        },
+        {
+          "id": "D",
+          "text": "shows"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. When subjects are joined by \"neither . . . nor,\" the verb agrees with the nearer one. The nearer subject is the singular noun \"map,\" so the singular verb \"shows\" is needed. Choice A is incorrect because the nearer subject, \"map,\" is singular, so the plural verb \"have shown\" doesn't agree with it. Choice B is incorrect because the nearer subject, \"map,\" is singular, so the plural verb \"are showing\" doesn't agree with it. Choice C is incorrect because the nearer subject, \"map,\" is singular, so the plural verb \"show\" doesn't agree with it."
+    },
+    {
+      "id": "RW-1013",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Entomologist Sabela Roy hung lamps in the Quill Forest at sunset every evening for a year. The number of moth species that fly only at dusk, when most of the birds that hunt them are settling into the trees, ______ out to be far greater than she had expected.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "turning"
+        },
+        {
+          "id": "B",
+          "text": "are turning"
+        },
+        {
+          "id": "C",
+          "text": "have turned"
+        },
+        {
+          "id": "D",
+          "text": "has turned"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The subject of the sentence is the singular noun \"number,\" so the singular verb \"has turned\" is needed. The words between \"number\" and the verb don't affect it. Choice A is incorrect because the sentence needs a finite verb. Choice B is incorrect because the subject is the singular noun \"number,\" not the plural \"species\" or \"birds.\" Choice C is incorrect because the subject is the singular noun \"number,\" not the plural \"species\" or \"birds.\""
+    },
+    {
+      "id": "RW-1014",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "When the walls of Harrow were pulled down in 1840, two of its gates were sold for their stone, and two were rebuilt in the park. The North Gate is the only one of the town's five medieval gates that ______ where its builders put it.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "still stands"
+        },
+        {
+          "id": "B",
+          "text": "are still standing"
+        },
+        {
+          "id": "C",
+          "text": "still stand"
+        },
+        {
+          "id": "D",
+          "text": "still standing"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The clause describes \"the only one,\" since just one gate is where its builders put it. The singular \"one\" needs the singular verb \"stands.\" Choice B is incorrect because the clause describes \"the only one,\" which is singular, not \"gates.\" Choice C is incorrect because the clause describes \"the only one,\" which is singular, not \"gates.\" Choice D is incorrect because the clause that begins with \"that\" needs a finite verb."
+    },
+    {
+      "id": "RW-1015",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "The orchard at Penhallow covers eleven hectares and has never been sprayed. Its oldest trees, which were planted before the railway came, stand along the river, their branches, propped up with poles, still ______ more fruit than those of trees half their age.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "are bearing"
+        },
+        {
+          "id": "B",
+          "text": "bearing"
+        },
+        {
+          "id": "C",
+          "text": "bore"
+        },
+        {
+          "id": "D",
+          "text": "bear"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The words after \"river\" form a phrase that adds detail to a sentence that is already complete. \"Their branches\" isn't the subject of a new independent clause, which couldn't be joined to the sentence with only a comma, so the nonfinite form \"bearing\" is needed. Choice A is incorrect because a finite verb would make the words after \"river\" an independent clause joined to the sentence by only a comma. Choice C is incorrect because a finite verb would make the words after \"river\" an independent clause joined to the sentence by only a comma. Choice D is incorrect because a finite verb would make the words after \"river\" an independent clause joined to the sentence by only a comma."
     },
     {
       "id": "RW-0432",
@@ -2194,34 +2764,34 @@
       "explanation": "Choice C is the best answer. The sentence needs a main verb for its subject, \"The archive,\" which is singular, so the singular verb \"is\" is correct. The phrase \"of these letters, many of them containing sketches of melodies that Marthaler never finished\" comes between the subject and the verb but doesn't change the subject. Choice A is incorrect because \"are\" is plural and seems to agree with \"letters,\" \"sketches,\" or \"melodies\" instead of \"archive.\" Choice B is incorrect because \"being\" can't serve as a main verb, so the sentence would be incomplete. Choice D is incorrect because \"having been\" can't serve as a main verb either."
     },
     {
-      "id": "RW-0433",
+      "id": "RW-1016",
       "section": "rw",
       "domain": "Standard English Conventions",
       "skill": "Form, Structure, and Sense",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Folklorist Tomasz Wróbel spent two years recording the clapping rhymes that children chant on playgrounds across Kraków. Comparing recordings from more than thirty schools, he found that the ______ rhymes varied far less from one school to another than he had expected.",
+      "passage": "The belief that the lighthouse keeper at Skarn, who was alone on the rock for eleven months of the year with only his goats for company, ______ his days in idleness is hard to square with the forty notebooks of weather records that he left.",
       "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
       "choices": [
         {
           "id": "A",
-          "text": "childrens'"
+          "text": "spending"
         },
         {
           "id": "B",
-          "text": "child's"
+          "text": "to spend"
         },
         {
           "id": "C",
-          "text": "childrens"
+          "text": "spent"
         },
         {
           "id": "D",
-          "text": "children's"
+          "text": "having spent"
         }
       ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. The rhymes belong to many children, so the text needs a plural possessive. \"Children\" is an irregular plural that doesn't end in \"s,\" so its possessive is formed by adding \"'s\": \"children's.\" Choice A is incorrect because \"childrens'\" isn't a correct form; \"children\" is already plural, so no \"s\" should be added before the apostrophe. Choice B is incorrect because \"child's\" is singular possessive and would mean the rhymes belong to just one child. Choice C is incorrect because \"childrens\" isn't a word in Standard English and also lacks the apostrophe needed to show possession."
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The clause that begins with \"that the lighthouse keeper\" needs a finite verb to go with \"keeper.\" The main verb of the sentence, \"is,\" goes with \"belief.\" Choice A is incorrect because the clause that begins with \"that the lighthouse keeper\" needs a finite verb. Choice B is incorrect because the clause that begins with \"that the lighthouse keeper\" needs a finite verb. Choice D is incorrect because the clause that begins with \"that the lighthouse keeper\" needs a finite verb."
     },
     {
       "id": "RW-0434",
@@ -2404,94 +2974,94 @@
       "explanation": "Choice B is the best answer. The opening phrase \"Carved from a single piece of whalebone\" must describe the subject that follows it. The comb is what was carved, so \"the comb\" must come next. Choice A is incorrect because it wrongly suggests that the knife was carved from whalebone. Choice C is incorrect because it wrongly suggests that the visitors were carved from whalebone. Choice D is incorrect because it wrongly suggests that the marks were carved from whalebone."
     },
     {
-      "id": "RW-0595",
+      "id": "RW-1017",
       "section": "rw",
       "domain": "Standard English Conventions",
       "skill": "Form, Structure, and Sense",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "The idea that plants might warn one another of danger by releasing chemicals into the air, once dismissed by many botanists as fanciful, ______ support from dozens of careful experiments since the early 1980s.",
+      "passage": "Almost every page of the Arlesford cookbook, which was written out by hand around 1580, contains words spelled in ways that are found nowhere else. Once dismissed as the slips of a tired copyist, ______",
       "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
       "choices": [
         {
           "id": "A",
-          "text": "have gained"
+          "text": "these spellings may in fact show how the words were pronounced in the copyist's village."
         },
         {
           "id": "B",
-          "text": "has gained"
+          "text": "scholars now suspect that these spellings show how the words were pronounced in the copyist's village."
         },
         {
           "id": "C",
-          "text": "gaining"
+          "text": "the cookbook may in fact show, through these spellings, how the words were pronounced in the copyist's village."
         },
         {
           "id": "D",
-          "text": "having gained"
-        }
-      ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. The singular subject \"idea\" needs a singular main verb, and \"since the early 1980s\" calls for the present perfect tense. \"Has gained\" meets both requirements. Choice A is incorrect because the plural verb \"have gained\" doesn't agree with the singular subject \"idea.\" Choice C is incorrect because \"gaining\" can't serve as the main verb, which leaves a sentence fragment. Choice D is incorrect because \"having gained\" can't serve as the main verb, which leaves a sentence fragment."
-    },
-    {
-      "id": "RW-0596",
-      "section": "rw",
-      "domain": "Standard English Conventions",
-      "skill": "Form, Structure, and Sense",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "Zoologists measure how hard an animal can bite by having it clamp down on a padded sensor. In one set of tests, the bite force of a large saltwater crocodile was several times greater than ______",
-      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "a lion."
-        },
-        {
-          "id": "B",
-          "text": "those of a lion."
-        },
-        {
-          "id": "C",
-          "text": "that of a lion."
-        },
-        {
-          "id": "D",
-          "text": "lions."
-        }
-      ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. The sentence must compare one bite force with another. The pronoun \"that\" stands for the singular noun phrase \"the bite force,\" so the comparison is logical. Choice A is incorrect because it illogically compares a bite force with a lion. Choice B is incorrect because the plural pronoun \"those\" doesn't agree with the singular noun phrase \"the bite force\" that it stands for. Choice D is incorrect because it illogically compares a bite force with lions."
-    },
-    {
-      "id": "RW-0597",
-      "section": "rw",
-      "domain": "Standard English Conventions",
-      "skill": "Form, Structure, and Sense",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "In an 1868 report to investors, engineer Clara Whitcombe described her plan for a railway through the Tarn Mountains. She predicted that within ten years, trains ______ the coast from the capital in a single day, a journey that then took nearly a week.",
-      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "would reach"
-        },
-        {
-          "id": "B",
-          "text": "will reach"
-        },
-        {
-          "id": "C",
-          "text": "reach"
-        },
-        {
-          "id": "D",
-          "text": "have reached"
+          "text": "the pronunciation of the words in the copyist's village may in fact be shown by these spellings."
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. Whitcombe made her prediction in the past, about a time that was still in the future for her. \"Would\" is the form used for the future as seen from a past moment. Choice B is incorrect because \"will reach\" places the event in the future from today's point of view, which doesn't fit a prediction made in 1868 about the following ten years. Choice C is incorrect because the present tense doesn't fit a prediction made in 1868 about the years that followed. Choice D is incorrect because the present perfect describes something already completed, not something predicted."
+      "explanation": "Choice A is the best answer. The opening phrase describes things that were dismissed as slips, so it must be followed directly by \"these spellings.\" Choice B is incorrect because the opening phrase would illogically describe scholars as slips. Choice C is incorrect because the opening phrase would illogically describe the cookbook as slips. Choice D is incorrect because the opening phrase would illogically describe the pronunciation as slips."
+    },
+    {
+      "id": "RW-1018",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Repairing the wooden ferries that carry visitors to the outer islands each summer, several of which were built more than a century ago, ______ a kind of carpentry that only two workshops in the region still practice.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "require"
+        },
+        {
+          "id": "B",
+          "text": "have required"
+        },
+        {
+          "id": "C",
+          "text": "requires"
+        },
+        {
+          "id": "D",
+          "text": "requiring"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The subject of the sentence is \"Repairing the wooden ferries,\" an action treated as a single thing, so the singular verb \"requires\" is needed. Choice A is incorrect because the subject is the singular \"Repairing,\" not the plural \"ferries\" or \"islands.\" Choice B is incorrect because the subject is the singular \"Repairing,\" not the plural \"ferries\" or \"islands.\" Choice D is incorrect because the sentence needs a finite verb."
+    },
+    {
+      "id": "RW-1019",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "The first performance of Aurelio Danso's Third Quartet took place six days late. His demand that the players, who had already spent three weeks learning the piece, ______ the entire last movement standing up had led two of them to resign.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "performing"
+        },
+        {
+          "id": "B",
+          "text": "having performed"
+        },
+        {
+          "id": "C",
+          "text": "to perform"
+        },
+        {
+          "id": "D",
+          "text": "perform"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. After a noun such as \"demand,\" a clause that begins with \"that\" says what someone is asked to do and takes the base form of the verb: \"that the players . . . perform.\" Choice A is incorrect because the clause that begins with \"that the players\" needs a verb that can go with \"players,\" and \"performing\" can't do so by itself. Choice B is incorrect because the clause that begins with \"that the players\" needs a verb that can go with \"players,\" and \"having performed\" can't do so. Choice C is incorrect because an infinitive can't serve as the verb of the clause that begins with \"that the players.\""
     },
     {
       "id": "RW-0598",
@@ -2584,64 +3154,64 @@
       "explanation": "Choice D is the best answer. The subject of the clause is the singular pronoun \"each,\" so the singular verb \"is\" is needed. Choice A is incorrect because the plural verb \"are\" doesn't agree with the singular subject \"each.\" Choice B is incorrect because \"being made\" isn't a complete verb, so the clause that begins with \"each of which\" has no main verb. Choice C is incorrect because the plural verb \"have\" doesn't agree with the singular subject \"each.\""
     },
     {
-      "id": "RW-0602",
+      "id": "RW-1020",
       "section": "rw",
       "domain": "Standard English Conventions",
       "skill": "Form, Structure, and Sense",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "No two concerts on the tour have sounded alike, and recordings of the same piece can differ by as much as ten minutes. Working without a written score, ______",
+      "passage": "Birdwatchers have searched the salt flats around Lake Ansary for more than a hundred years. So rare ______ a confirmed sighting of the gray night parrot, even among people who have spent decades looking, that each of the four on record has a book devoted to it.",
       "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
       "choices": [
         {
           "id": "A",
-          "text": "jazz pianist Lena Fortunato builds each performance around a melody suggested by the audience."
+          "text": "have been"
         },
         {
           "id": "B",
-          "text": "each of jazz pianist Lena Fortunato's performances is built around a melody suggested by the audience."
+          "text": "is"
         },
         {
           "id": "C",
-          "text": "a melody suggested by the audience is what jazz pianist Lena Fortunato builds each performance around."
+          "text": "are"
         },
         {
           "id": "D",
-          "text": "the audience suggests a melody, and jazz pianist Lena Fortunato builds each performance around it."
-        }
-      ],
-      "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. The opening phrase \"Working without a written score\" must describe the subject that follows it. Fortunato is the one working without a score, so her name must come next. Choice B is incorrect because it wrongly suggests that the performances are what is working without a score. Choice C is incorrect because it wrongly suggests that a melody is what is working without a score. Choice D is incorrect because it wrongly suggests that the audience is working without a score."
-    },
-    {
-      "id": "RW-0605",
-      "section": "rw",
-      "domain": "Standard English Conventions",
-      "skill": "Form, Structure, and Sense",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "The Swedish warship Vasa sank in Stockholm harbor in 1628 and was raised, nearly whole, in 1961. When conservator Rui Teixeira first saw it, he wanted to know ______",
-      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "how had so much of the wood survived for three centuries?"
-        },
-        {
-          "id": "B",
-          "text": "how so much of the wood had survived for three centuries."
-        },
-        {
-          "id": "C",
-          "text": "how so much of the wood had survived for three centuries?"
-        },
-        {
-          "id": "D",
-          "text": "how had so much of the wood survived for three centuries."
+          "text": "were"
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. The words after \"know\" form an indirect question, so they use the normal word order of a statement, with the subject before the verb, and the sentence ends with a period. Choice A is incorrect because an indirect question doesn't put \"had\" before the subject, and the sentence as a whole is a statement, not a question. Choice C is incorrect because the sentence as a whole is a statement about what Teixeira wanted to know, so it can't end with a question mark. Choice D is incorrect because an indirect question uses statement word order, so the subject must come before \"had.\""
+      "explanation": "Choice B is the best answer. The subject comes after the verb: \"a confirmed sighting . . . is so rare.\" The singular subject \"sighting\" needs a singular verb. Choice A is incorrect because the subject is the singular noun \"sighting,\" which follows the verb. Choice C is incorrect because the subject is the singular noun \"sighting,\" which follows the verb. Choice D is incorrect because the subject is the singular noun \"sighting,\" which follows the verb."
+    },
+    {
+      "id": "RW-1021",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "The city of Brannoch gets its water from lakes high in the hills. Roughly a third of the water that its oldest pipes, some of them made of hollowed logs, ______ from the lakes leaks into the ground before it reaches a tap.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "has carried"
+        },
+        {
+          "id": "B",
+          "text": "carrying"
+        },
+        {
+          "id": "C",
+          "text": "carries"
+        },
+        {
+          "id": "D",
+          "text": "carry"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The subject of this verb is the plural noun \"pipes\" in the clause \"that its oldest pipes . . . carry from the lakes.\" The verb \"leaks\" goes with \"a third of the water.\" Choice A is incorrect because the subject of this verb is the plural noun \"pipes,\" not the singular \"water\" or \"third.\" Choice B is incorrect because the clause that begins with \"that its oldest pipes\" needs a finite verb. Choice C is incorrect because the subject of this verb is the plural noun \"pipes,\" not the singular \"water\" or \"third.\""
     },
     {
       "id": "RW-0606",
@@ -2884,34 +3454,34 @@
       "explanation": "Choice C is the best answer. When two subjects are joined by \"neither . . . nor,\" the verb agrees with the nearer one. Here that is the singular \"its cook,\" so the singular verb \"mentions\" is correct. Choice A is incorrect because the verb must agree with the nearer subject, the singular \"its cook,\" and \"have mentioned\" is plural. Choice B is incorrect because the verb must agree with the nearer subject, the singular \"its cook,\" and \"mention\" is plural. Choice D is incorrect because the verb must agree with the nearer subject, the singular \"its cook,\" and \"are mentioning\" is plural."
     },
     {
-      "id": "RW-0810",
+      "id": "RW-1022",
       "section": "rw",
       "domain": "Standard English Conventions",
       "skill": "Form, Structure, and Sense",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Reviewers often remark on how noisy the novels of Per Halvard are, and the author has offered an explanation. Having grown up in an apartment above a shipyard, ______",
+      "passage": "The Ferris sisters lived on opposite sides of a closed border and could write to each other only through a government office. The few letters that they exchanged, every one of which was read by a clerk before it was delivered, ______ little about politics and a great deal about soup.",
       "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
       "choices": [
         {
           "id": "A",
-          "text": "Halvard writes scenes full of hammers, saws, and shouting."
+          "text": "say"
         },
         {
           "id": "B",
-          "text": "it is natural for Halvard's scenes to be full of hammers, saws, and shouting."
+          "text": "saying"
         },
         {
           "id": "C",
-          "text": "hammers, saws, and shouting fill the scenes that Halvard writes."
+          "text": "has said"
         },
         {
           "id": "D",
-          "text": "Halvard's scenes are full of hammers, saws, and shouting."
+          "text": "says"
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. The opening phrase \"Having grown up in an apartment above a shipyard\" describes a person, so the subject right after it must be \"Halvard.\" Choice B is incorrect because the phrase \"Having grown up\" has no person to describe, because the subject of the main clause is \"it.\" Choice C is incorrect because the phrase \"Having grown up\" would describe the hammers, saws, and shouting. Choice D is incorrect because the phrase \"Having grown up\" would describe the scenes, not Halvard, and scenes can't grow up in an apartment."
+      "explanation": "Choice A is the best answer. The subject of the sentence is the plural noun \"letters,\" so the plural verb \"say\" is needed. The words between the commas, including the singular \"every one,\" don't affect the verb. Choice B is incorrect because the sentence needs a finite verb, and \"exchanged\" belongs to the clause that describes the letters. Choice C is incorrect because the subject is the plural noun \"letters,\" not the singular \"every one\" or \"clerk.\" Choice D is incorrect because the subject is the plural noun \"letters,\" not the singular \"every one\" or \"clerk.\""
     },
     {
       "id": "RW-0811",
@@ -3064,34 +3634,34 @@
       "explanation": "Choice A is the best answer. The pronoun \"that\" refers to the singular \"the microscopic structure,\" so it takes the singular verb \"gives.\" Choice B is incorrect because \"that\" refers to the singular \"the microscopic structure,\" so the plural verb \"have given\" doesn't agree with it. Choice C is incorrect because \"giving\" isn't a finite verb, so the clause beginning with \"that\" would have no main verb. Choice D is incorrect because \"that\" refers to the singular \"the microscopic structure,\" not to \"scales\" or \"wings,\" so the plural verb \"give\" doesn't agree with it."
     },
     {
-      "id": "RW-0816",
+      "id": "RW-1023",
       "section": "rw",
       "domain": "Standard English Conventions",
       "skill": "Form, Structure, and Sense",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "The Orvane Collection owns forty world maps that were drawn between 1450 and 1600. Every one of these maps, including several that were copied from older charts in other countries, ______ south at the top.",
+      "passage": "Comets were once thought to pass the Sun a single time and never return. That the comet of 1402, which terrified the city of Arle, and the far fainter one that was seen from a ship in 1479 ______ in fact the same object was first suggested by a schoolteacher.",
       "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
       "choices": [
         {
           "id": "A",
-          "text": "place"
+          "text": "was"
         },
         {
           "id": "B",
-          "text": "are placing"
+          "text": "being"
         },
         {
           "id": "C",
-          "text": "have placed"
+          "text": "were"
         },
         {
           "id": "D",
-          "text": "places"
+          "text": "has been"
         }
       ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. The subject is the singular \"Every one,\" so it takes the singular verb \"places.\" Choice A is incorrect because the subject is the singular \"Every one,\" not \"maps,\" \"charts,\" or \"countries,\" so the plural verb \"place\" doesn't agree with it. Choice B is incorrect because the plural verb \"are placing\" doesn't agree with the singular subject \"Every one.\" Choice C is incorrect because the plural verb \"have placed\" doesn't agree with the singular subject \"Every one.\""
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. In the clause that begins with \"That,\" the subject is \"the comet of 1402 . . . and the far fainter one,\" two things joined by \"and.\" This compound subject needs the plural verb \"were.\" Choice A is incorrect because the subject of this verb is the compound \"the comet of 1402 . . . and the far fainter one,\" which is plural. Choice B is incorrect because the clause that begins with \"That the comet of 1402\" needs a finite verb. Choice D is incorrect because the subject of this verb is the compound \"the comet of 1402 . . . and the far fainter one,\" which is plural."
     },
     {
       "id": "RW-0817",
@@ -3244,34 +3814,34 @@
       "explanation": "Choice A is the best answer. With a fraction such as \"a third,\" the verb agrees with the noun that follows \"of.\" Because \"bats\" is plural, the plural verb \"roost\" is correct. Choice B is incorrect because \"a third\" refers to the plural \"bats,\" so the singular verb \"is roosting\" doesn't agree with it. Choice C is incorrect because \"a third\" refers to the plural \"bats,\" so the singular verb \"has roosted\" doesn't agree with it. Choice D is incorrect because \"a third\" refers to the plural \"bats,\" so the singular verb \"roosts\" doesn't agree with it."
     },
     {
-      "id": "RW-0822",
+      "id": "RW-1024",
       "section": "rw",
       "domain": "Standard English Conventions",
       "skill": "Form, Structure, and Sense",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "The Great Pyramid's stones fit together so closely that some people doubt they were cut by hand. The idea that some of the blocks were poured in place, like concrete, rather than cut from quarries ______ by most geologists, who point to natural layers in the rock.",
+      "passage": "No written rules survive for the game that was played in the courtyards of Osmar two thousand years ago. What little archaeologists know about it, including the names of its pieces, ______ from a cartoon scratched on the wall of a tavern.",
       "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
       "choices": [
         {
           "id": "A",
-          "text": "to be rejected"
+          "text": "coming"
         },
         {
           "id": "B",
-          "text": "being rejected"
+          "text": "comes"
         },
         {
           "id": "C",
-          "text": "is rejected"
+          "text": "have come"
         },
         {
           "id": "D",
-          "text": "are rejected"
+          "text": "come"
         }
       ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. The subject is the singular \"The idea,\" so the sentence needs a singular finite verb. \"Is rejected\" supplies one. Choice A is incorrect because \"to be rejected\" isn't a finite verb, so the sentence would have no main verb. Choice B is incorrect because \"being rejected\" isn't a finite verb, so the sentence would have no main verb. Choice D is incorrect because the subject is the singular \"The idea,\" not \"blocks\" or \"quarries,\" so the plural verb \"are rejected\" doesn't agree with it."
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The subject of the sentence is \"What little archaeologists know about it,\" which is singular, so the singular verb \"comes\" is needed. Choice A is incorrect because the sentence needs a finite verb. Choice C is incorrect because the subject is the singular \"What little archaeologists know about it,\" not the plural \"pieces\" or \"names.\" Choice D is incorrect because the subject is the singular \"What little archaeologists know about it,\" not the plural \"pieces\" or \"names.\""
     },
     {
       "id": "RW-0823",

@@ -2,7 +2,8 @@ import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import App from "../src/App";
-import { saveCompletedRun } from "../src/storage/storage-service";
+import { getBankInfo, savedRunBank } from "../src/data/questions";
+import { getCompletedRunById, saveCompletedRun } from "../src/storage/storage-service";
 
 function renderAt(path: string) {
   return render(
@@ -17,7 +18,7 @@ const pick = (group: string, option: string) =>
 
 const startLink = () => screen.getByRole("link", { name: /^Start test/ });
 
-function saveBuiltRun(build: string) {
+function saveBuiltRun(build: string, submittedAnswers: Record<string, string | null> = {}) {
   saveCompletedRun({
     schemaVersion: 1,
     runId: `run-${build}`,
@@ -41,7 +42,7 @@ function saveBuiltRun(build: string) {
       referenceSheetOpened: false,
       gridInEntered: false,
     },
-    submittedAnswers: {},
+    submittedAnswers,
   });
 }
 
@@ -82,7 +83,7 @@ describe("practice test picker", () => {
 
   it("lets you pick any test by number, and starts over when the kind of test changes", () => {
     renderAt("/practice#build");
-    pick("Medium tests: 0 of 27 finished", "Test 4");
+    pick("Medium tests: 0 of 30 finished", "Test 4");
     expect(startLink()).toHaveAttribute("href", "/run/rw?mode=timed&build=medium-short-4");
     expect(within(ticket()).getByText("Reading & Writing · Medium · Short 4")).toBeInTheDocument();
     pick("Difficulty", "Easy");
@@ -104,7 +105,18 @@ describe("practice test picker", () => {
     expect(screen.getAllByText("7 easy · 11 medium · 4 hard").length).toBeGreaterThan(0);
     cleanup();
     renderAt("/practice");
-    expect(screen.getAllByText("84 questions").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("98 questions").length).toBeGreaterThan(0);
+  });
+
+  it("reviews a finished test with the questions it had, also after one of them was swapped", () => {
+    const had = getBankInfo("rw", null, "hard-short-1").questions.map((q) => q.id);
+    const later = getBankInfo("rw", null, "hard-short-2").questions.map((q) => q.id);
+    [had[3], had[6]] = [later[3], later[6]];
+    // Accounts sort the saved answers by question, so the test's own order has to come from elsewhere
+    saveBuiltRun("hard-short-1", Object.fromEntries([...had].sort().map((id, i) => [id, i === 9 ? null : "A"])));
+    const bank = savedRunBank(getCompletedRunById("run-hard-short-1")!);
+    expect(bank.questions.map((q) => q.id)).toEqual(had);
+    expect(bank.title).toBe("Reading & Writing · Hard · Short 1");
   });
 
   it("runs a built test in the exam player, with directions that match its size", () => {

@@ -574,6 +574,66 @@
       "explanation": "Choice B is the best answer. The third sentence explains that because every tamale is made by hand, the party lasts from morning until evening. Choice A is incorrect because the text never describes how the fillings are prepared. Choice C is incorrect because the text does not say who started the tradition. Choice D is incorrect because what guests take home is described in the fourth sentence, not the third."
     },
     {
+      "id": "RW-0509",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "The following text is from a short story. The narrator describes her aunt Delphine.\n\nMy aunt Delphine kept a garden that the neighbors called a disgrace. Nothing grew in rows. Squash vines climbed the fence and spilled into the alley, sunflowers leaned over the tomatoes, and mint crept up through the cracks in the path until no one could walk to the door without crushing it and filling the air with its smell. For years I assumed, as the neighbors did, that she simply could not be bothered to keep it tidy. Only during the summer I spent with her did I learn that she knew the name of every plant in that tangle, and why each one grew exactly where it did.",
+      "prompt": "Which choice best describes the overall structure of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It describes a garden in detail and then explains how the neighbors came to admire it."
+        },
+        {
+          "id": "B",
+          "text": "It presents an unfavorable view of a character's garden, describes the garden, and then reveals that the narrator later came to understand it differently."
+        },
+        {
+          "id": "C",
+          "text": "It recounts a disagreement between the narrator and her aunt about how a garden should be arranged and then describes how they settled it."
+        },
+        {
+          "id": "D",
+          "text": "It contrasts the narrator's carefully kept garden with her aunt's neglected one."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The text opens with the neighbors' view that Delphine's garden was a disgrace, describes its tangled plants, notes that the narrator long shared that view, and then reveals that she later learned her aunt knew every plant and had a reason for where each one grew. Choice A is incorrect because the text never says the neighbors changed their opinion; only the narrator comes to see the garden differently. Choice C is incorrect because the narrator describes no disagreement with her aunt; she simply held a mistaken assumption. Choice D is incorrect because the text says nothing about a garden kept by the narrator."
+    },
+    {
+      "id": "RW-0513",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "The following text is from a poem.\n\nThe kitchen clock still runs ten minutes fast,\nthe way she set it, so we'd not be late.\nFor years I meant to fix it. Every guest\nwho glanced at it would turn and ask the time,\nand I would do the sum out loud: subtract\nten minutes, and you have the actual hour.\nBut now that she is gone, I leave it be.\nEach morning when I check it, I am rushed\na little, as she wanted, out the door,\nand hear, inside that small, deliberate error,\nher voice still telling me to hurry up.",
+      "prompt": "Which choice best describes the overall structure of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It describes an object, explains how the object was damaged, and then recounts the speaker's attempts to repair it."
+        },
+        {
+          "id": "B",
+          "text": "It recalls an argument between the speaker and another person and then expresses the speaker's regret about that argument."
+        },
+        {
+          "id": "C",
+          "text": "It presents the speaker's frustration with an object and then reveals that the speaker has finally corrected the problem."
+        },
+        {
+          "id": "D",
+          "text": "It describes a quirk of an object, recounts the speaker's earlier intention to correct it, and then explains why the speaker now chooses to keep it as it is."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The poem opens by describing a clock that runs ten minutes fast because \"she\" set it that way, recalls that the speaker long meant to fix it and had to correct the time for guests, and then explains that since her death the speaker leaves the clock alone because it still seems to carry her voice urging the speaker to hurry. Choice A is incorrect because the clock is not damaged; it was set fast on purpose, and the speaker never tries to repair it. Choice B is incorrect because the poem describes no argument. Choice C is incorrect because the speaker does not correct the clock; the poem says \"I leave it be.\""
+    },
+    {
       "id": "RW-0025",
       "section": "rw",
       "domain": "Craft and Structure",
@@ -1414,6 +1474,246 @@
       "explanation": "Choice A is the best answer. The chicks need about five months before they can swim. This fact explains why they must hatch in winter if they are to enter the sea in summer, when food is easiest to find. Choice B is incorrect because the sentence states how long the feathers take to grow; it doesn't describe a danger. Choice C is incorrect because the text says nothing about how quickly chicks would grow in another season. Choice D is incorrect because the sentence applies to emperor penguin chicks in general and helps explain the behavior in the first sentence."
     },
     {
+      "id": "RW-0032",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Because bioluminescent dinoflagellates glow only when disturbed, ecologists have generally interpreted the light as a \"burglar alarm\": by illuminating the small crustaceans that graze on the plankton, the flash may draw larger fish that prey on those grazers. Marine ecologist Ines Varga does not dispute that this mechanism operates, but her laboratory trials suggest it tells only part of the story. Grazing copepods exposed to flashing dinoflagellates reduced their feeding even in tanks with no fish present, indicating that the light may also startle grazers directly.",
+      "prompt": "Which choice best describes the main purpose of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To argue that the burglar alarm explanation of dinoflagellate bioluminescence should be rejected in favor of a new one"
+        },
+        {
+          "id": "B",
+          "text": "To present a finding suggesting that a widely accepted explanation is incomplete rather than wrong"
+        },
+        {
+          "id": "C",
+          "text": "To describe how dinoflagellates produce flashes of light when small crustaceans disturb them while feeding"
+        },
+        {
+          "id": "D",
+          "text": "To explain why larger fish are drawn to glowing plankton"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The text presents the widely held burglar alarm explanation, then reports Varga's finding that copepods ate less even when no fish were present. Varga \"does not dispute\" the burglar alarm mechanism but thinks it \"tells only part of the story,\" so her finding suggests the explanation is incomplete, not wrong. Choice A is incorrect because Varga explicitly accepts that the burglar alarm mechanism operates. Choice C is incorrect because the text says that dinoflagellates glow when disturbed but never explains how they produce light. Choice D is incorrect because the attraction of fish is part of the background explanation, not the main focus of the text."
+    },
+    {
+      "id": "RW-0285",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Because the rules of most ancient board games were never written down, archaeologists have usually reconstructed them by borrowing rules from modern games played on similar boards. Archaeologist Sefa Amankwah-Lind has questioned this approach. Examining 23 stone boards excavated at the settlement of Qarvesh, she measured the wear left by pieces sliding across their surfaces and found that, on several boards, the most heavily worn squares were ones that the borrowed rules would rarely use. Amankwah-Lind does not claim to have recovered the original rules, but she argues that wear patterns can at least rule out some reconstructions.",
+      "prompt": "Which choice best describes the function of the first sentence in the overall structure of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To state a conclusion that the archaeologist's measurements go on to confirm"
+        },
+        {
+          "id": "B",
+          "text": "To present a method that the rest of the text shows to be entirely unreliable"
+        },
+        {
+          "id": "C",
+          "text": "To introduce the technique the archaeologist uses to measure wear on game boards"
+        },
+        {
+          "id": "D",
+          "text": "To describe a usual approach that the rest of the text calls into question"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The first sentence describes how archaeologists have usually reconstructed ancient game rules, by borrowing rules from modern games. The rest of the text questions that approach: Amankwah-Lind's wear measurements show that, on several boards, the borrowed rules would rarely use the most-worn squares. Choice A is incorrect because her findings cast doubt on the borrowed rules rather than confirming them. Choice B is incorrect because the text stops short of calling the method entirely unreliable; Amankwah-Lind says only that wear patterns can rule out some reconstructions, and she does not claim to know the real rules. Choice C is incorrect because her wear-measuring technique is described in the third sentence, while the first sentence describes the method of borrowing modern rules."
+    },
+    {
+      "id": "RW-0288",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Standard economic models predict that when many vendors sell nearly identical goods side by side, competition will push prices down close to the vendors' costs. Studying 14 street markets in the port city of Corvasse, economist Tavita Leaupepe found that vendors' prices did converge, but at levels noticeably above cost. She attributes this partly to customer loyalty: shoppers tended to return to vendors they knew even when a neighbor charged slightly less, allowing vendors to keep modest margins without losing business. Leaupepe cautions, however, that the markets she studied were small and long established, and that loyalty may matter less where vendors and shoppers change often.",
+      "prompt": "Which choice best describes the main purpose of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To argue that standard models of competition are wrong and should be replaced by models of customer loyalty"
+        },
+        {
+          "id": "B",
+          "text": "To show that customer loyalty is the only reason prices in street markets stay above vendors' costs"
+        },
+        {
+          "id": "C",
+          "text": "To present a study that partly departs from a standard prediction and to note a limit on its findings"
+        },
+        {
+          "id": "D",
+          "text": "To explain why vendors in long-established markets charge more than vendors in markets that change often"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The text states a standard prediction, reports Leaupepe's finding that prices converged but stayed above cost (only partly matching the prediction), offers her explanation, and ends with her caution that the results may not hold in markets where people change often. Choice A is incorrect because the text does not call the standard models wrong or say they should be replaced; Leaupepe's finding only partly departs from them. Choice B is incorrect because Leaupepe attributes the higher prices \"partly\" to loyalty, so the text does not say loyalty is the only reason. Choice D is incorrect because Leaupepe did not compare the two kinds of markets; she only suggests that loyalty may matter less in markets that change often."
+    },
+    {
+      "id": "RW-0508",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Historians studying the nineteenth-century textile mills of the river town of Ostby have relied heavily on the mills' payroll ledgers, which list each worker's name and weekly wages. Historian Corinne Halvorsen points out that the ledgers recorded only the person who collected the pay, usually the head of a household. Comparing the ledgers with church records and a rare surviving set of foremen's notebooks, she found that many of the listed \"workers\" were in fact collecting wages earned by several family members, including children as young as eight. Halvorsen argues that historians who have treated the ledgers as complete lists of employees have substantially underestimated how many children worked in the mills.",
+      "prompt": "Which choice best describes the main purpose of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To describe the working conditions that children faced in Ostby's textile mills"
+        },
+        {
+          "id": "B",
+          "text": "To argue that church records are more reliable than payroll ledgers for historical research"
+        },
+        {
+          "id": "C",
+          "text": "To explain how Ostby's mills calculated the wages they paid to each household"
+        },
+        {
+          "id": "D",
+          "text": "To discuss a historian's claim that a limitation of a widely used source has led to an undercount of child workers in Ostby's mills"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The text explains that historians have relied on payroll ledgers, identifies Halvorsen's point that the ledgers named only the person who collected the pay, describes the evidence she used, and ends with her argument that treating the ledgers as complete has led historians to undercount child workers. Choice A is incorrect because the text mentions that children as young as eight worked in the mills but does not describe their working conditions. Choice B is incorrect because Halvorsen used church records alongside the ledgers and foremen's notebooks; the text does not claim that one kind of record is more reliable in general. Choice C is incorrect because the text mentions how wages were collected, not how they were calculated."
+    },
+    {
+      "id": "RW-0511",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Critics have often described the late piano works of composer Matthias Oduya as austere, pointing to their sparse textures and long silences. Musicologist Hana Lindqvist does not dispute that description, but she argues that critics have misjudged its cause. Oduya's letters show that during the years he wrote these pieces, arthritis made it painful for him to play rapid passages, and Lindqvist suggests that the sparseness began as a way of accommodating his hands. Yet she also notes that Oduya continued to write in the same style after a new treatment had largely relieved his pain, evidence, in her view, that what began as a necessity became a deliberate artistic choice.",
+      "prompt": "Which choice best describes the function of the last sentence in the overall structure of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It offers evidence that contradicts the critics' description of Oduya's late works as austere."
+        },
+        {
+          "id": "B",
+          "text": "It suggests that Lindqvist's explanation of the works' sparseness is probably mistaken."
+        },
+        {
+          "id": "C",
+          "text": "It presents evidence that leads Lindqvist to extend her account, proposing that a style first adopted out of physical necessity later became intentional."
+        },
+        {
+          "id": "D",
+          "text": "It explains how Oduya's arthritis was eventually treated."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The third sentence gives Lindqvist's view that the sparse style began as an accommodation to Oduya's arthritis. The last sentence adds that he kept writing in that style after his pain was relieved, which Lindqvist takes as evidence that the style later became a deliberate choice. The sentence thus extends her explanation rather than replacing it. Choice A is incorrect because Lindqvist accepts the critics' description of the works as austere; she disagrees only about its cause. Choice B is incorrect because the last sentence builds on Lindqvist's explanation; she presents the evidence herself and does not abandon her claim about how the style began. Choice D is incorrect because the treatment is mentioned only as a detail; the sentence does not explain how Oduya was treated."
+    },
+    {
+      "id": "RW-0512",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "City planners commonly measure a neighborhood's walkability by counting the shops, schools, and parks within a short distance of its homes. Urban geographer Lucía Barrantes argues that such counts can be misleading. In her study of the city of Puerto Salvo, two neighborhoods with nearly identical numbers of nearby destinations differed sharply in how often residents walked: in one, wide, fast-moving roads with few crossings separated homes from shops, making even short trips feel unsafe on foot. Barrantes does not reject destination counts, which she considers a useful starting point, but she contends that they should be paired with measures of the routes people would actually have to travel.",
+      "prompt": "Which choice best describes the main purpose of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To argue that planners should stop using destination counts and rely only on measures of walking routes"
+        },
+        {
+          "id": "B",
+          "text": "To present a researcher's case that a standard measure of walkability can be misleading unless it is combined with other information"
+        },
+        {
+          "id": "C",
+          "text": "To explain why residents of Puerto Salvo walk more often than residents of other cities"
+        },
+        {
+          "id": "D",
+          "text": "To describe the road designs that make walking unsafe in most cities"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The text describes the usual way planners measure walkability, presents Barrantes's claim that this measure can mislead, supports it with her comparison of two neighborhoods, and ends with her recommendation to pair destination counts with measures of routes. Choice A is incorrect because the text says Barrantes does not reject destination counts and considers them a useful starting point. Choice C is incorrect because Barrantes compares two neighborhoods within Puerto Salvo, not Puerto Salvo with other cities. Choice D is incorrect because the wide roads in one neighborhood are an example supporting Barrantes's point, and the text makes no claim about most cities."
+    },
+    {
+      "id": "RW-0515",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "When the water authority in Kestrel County introduced tiered pricing, charging households more per liter as their monthly use rose, officials predicted a sharp drop in consumption. Consumption did fall, but by far less than forecast. Analyzing billing data, economist Oluwaseun Brandt found that most households cut back during the first few months and then gradually returned to nearly their earlier levels. Brandt attributes this rebound not to indifference about cost but to the fact that bills arrived only every three months, too seldom for households to connect particular habits with higher charges. He suggests that more frequent billing might accomplish what the higher rates alone did not.",
+      "prompt": "Which choice best describes the main purpose of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To argue that tiered pricing does not reduce water use and should be abandoned"
+        },
+        {
+          "id": "B",
+          "text": "To describe how the water authority produced its forecast of household water consumption"
+        },
+        {
+          "id": "C",
+          "text": "To present an economist's explanation for why a policy had a weaker effect than predicted and his suggestion for strengthening it"
+        },
+        {
+          "id": "D",
+          "text": "To show that households in Kestrel County were largely indifferent to the cost of water"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The text describes a pricing policy that reduced water use less than expected, reports Brandt's finding that households cut back and then rebounded, gives his explanation that infrequent bills kept people from linking habits to costs, and ends with his suggestion of more frequent billing. Choice A is incorrect because consumption did fall, and Brandt proposes adding more frequent billing, not abandoning tiered pricing. Choice B is incorrect because the text mentions the officials' prediction but does not describe how it was produced. Choice D is incorrect because Brandt explicitly rejects indifference about cost as the explanation for the rebound."
+    },
+    {
+      "id": "RW-0516",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Rock paintings in the Seluma Highlands, many of which depict herds of antelope, have usually been interpreted as records of successful hunts. Archaeologist Nomvula Hartley at first accepted this reading. But when she compared the paintings with animal bones excavated from nearby campsites, she found that antelope made up only a small fraction of the remains; most bones came from small game such as hares and birds. Rather than discarding the hunting interpretation entirely, Hartley now proposes that the paintings may depict hunts that were hoped for, or remembered as especially important, rather than the everyday hunts on which the painters depended for food.",
+      "prompt": "Which choice best describes the overall structure of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It presents a common interpretation, describes evidence that supports it, and then explains why a researcher nonetheless rejects it."
+        },
+        {
+          "id": "B",
+          "text": "It presents two competing interpretations of some paintings and then explains why a researcher favors the older one."
+        },
+        {
+          "id": "C",
+          "text": "It describes the methods a researcher used to excavate several campsites and then lists the kinds of remains she found."
+        },
+        {
+          "id": "D",
+          "text": "It presents a widely held interpretation, describes evidence that complicates it, and then explains how a researcher has revised the interpretation rather than abandoning it."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The text presents the usual view that the paintings record successful hunts, describes Hartley's finding that antelope bones were rare at nearby campsites, and then explains that she has modified rather than discarded the hunting interpretation, proposing that the paintings show hoped-for or especially memorable hunts. Choice A is incorrect because the bone evidence does not support the common interpretation, and Hartley revises it rather than rejecting it. Choice B is incorrect because the text begins with one interpretation, and Hartley's proposal is a revision of it, not a choice in favor of an older view. Choice C is incorrect because the text does not describe excavation methods, and the list of remains serves only as evidence about the paintings."
+    },
+    {
       "id": "RW-0031",
       "section": "rw",
       "domain": "Craft and Structure",
@@ -1444,34 +1744,34 @@
       "explanation": "Choice A is the best answer. The speaker opens by asking whether to compare the addressee to a summer's day and immediately qualifies the comparison: the addressee is \"more lovely and more temperate.\" Lines 3-8 catalog summer's shortcomings (rough winds, a short \"lease,\" a sun too hot or dimmed, and the decline of \"every fair\"). Beginning with \"But\" in line 9, the speaker claims that the addressee's \"eternal summer shall not fade,\" because the poem (\"this\") \"gives life to thee.\" Choice B is incorrect because, although the couplet mentions the poem (\"this\"), it says the poem \"gives life to thee\"; the poem matters as a way to preserve the addressee, not as a new object of praise. Choice C is incorrect because the speaker says the addressee is more lovely than summer and will not fade, so the two do not share the same shortcomings, and only the addressee is preserved. Choice D is incorrect because the question comes in line 1, not line 9, and line 9 makes an assertion (\"thy eternal summer shall not fade\") rather than asking a question."
     },
     {
-      "id": "RW-0032",
+      "id": "RW-1027",
       "section": "rw",
       "domain": "Craft and Structure",
       "skill": "Text Structure and Purpose",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Because bioluminescent dinoflagellates glow only when disturbed, ecologists have generally interpreted the light as a \"burglar alarm\": by illuminating the small crustaceans that graze on the plankton, the flash may draw larger fish that prey on those grazers. Marine ecologist Ines Varga does not dispute that this mechanism operates, but her laboratory trials suggest it tells only part of the story. Grazing copepods exposed to flashing dinoflagellates reduced their feeding even in tanks with no fish present, indicating that the light may also startle grazers directly.",
+      "passage": "The first maps of the sewers in the city of Carrow showed where the pipes were supposed to run. Engineer Harriet Voss, hired in 1931 to find out where they did run, went down with a lamp and a notebook. Her map differs from the earlier ones on almost every street. City officials thanked her, paid her, and filed it away. For the next thirty years, workers sent to repair a pipe were given the old maps, and the more experienced among them learned to ask the clerk, in a low voice, for \"the lady's.\"",
       "prompt": "Which choice best describes the main purpose of the text?",
       "choices": [
         {
           "id": "A",
-          "text": "To argue that the burglar alarm explanation of dinoflagellate bioluminescence should be rejected in favor of a new one"
+          "text": "To show that city officials did not notice how much Voss's map differed from the earlier ones"
         },
         {
           "id": "B",
-          "text": "To present a finding suggesting that a widely accepted explanation is incomplete rather than wrong"
+          "text": "To explain why the first maps of Carrow's sewers contained so many errors"
         },
         {
           "id": "C",
-          "text": "To describe how dinoflagellates produce flashes of light when small crustaceans disturb them while feeding"
+          "text": "To describe how Voss's map gradually replaced the older ones over a period of thirty years"
         },
         {
           "id": "D",
-          "text": "To explain why larger fish are drawn to glowing plankton"
+          "text": "To suggest that the worth of Voss's map was recognized by those who used it, though not officially"
         }
       ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. The text presents the widely held burglar alarm explanation, then reports Varga's finding that copepods ate less even when no fish were present. Varga \"does not dispute\" the burglar alarm mechanism but thinks it \"tells only part of the story,\" so her finding suggests the explanation is incomplete, not wrong. Choice A is incorrect because Varga explicitly accepts that the burglar alarm mechanism operates. Choice C is incorrect because the text says that dinoflagellates glow when disturbed but never explains how they produce light. Choice D is incorrect because the attraction of fish is part of the background explanation, not the main focus of the text."
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The officials filed Voss's map away and went on handing out the old ones, but experienced workers quietly asked for hers. Choice A is incorrect because the text reports that the officials filed the map away but doesn't say what they noticed. Choice B is incorrect because the text says that the first maps showed where the pipes were supposed to run, but its focus is on what became of Voss's map. Choice C is incorrect because workers were still being given the old maps throughout those years."
     },
     {
       "id": "RW-0033",
@@ -1594,34 +1894,34 @@
       "explanation": "Choice B is the best answer. The first sentence describes the transit method, the second identifies its bias toward large, close-orbiting planets, and the third presents Solberg's caution that this bias may explain why \"hot Jupiters\" seemed so common among planets found by early transit surveys. Choice A is incorrect because the second sentence explains which planets the method favors, not why it has found so many. Choice C is incorrect because it describes only the first two sentences; the explanation of why large, close planets are easy to detect is in the second sentence, and the text goes on to draw a consequence from it. Choice D is incorrect because it reverses the order: the text describes the method first and reaches the pattern in early survey results only in the last sentence."
     },
     {
-      "id": "RW-0285",
+      "id": "RW-1028",
       "section": "rw",
       "domain": "Craft and Structure",
       "skill": "Text Structure and Purpose",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Because the rules of most ancient board games were never written down, archaeologists have usually reconstructed them by borrowing rules from modern games played on similar boards. Archaeologist Sefa Amankwah-Lind has questioned this approach. Examining 23 stone boards excavated at the settlement of Qarvesh, she measured the wear left by pieces sliding across their surfaces and found that, on several boards, the most heavily worn squares were ones that the borrowed rules would rarely use. Amankwah-Lind does not claim to have recovered the original rules, but she argues that wear patterns can at least rule out some reconstructions.",
-      "prompt": "Which choice best describes the function of the first sentence in the overall structure of the text?",
+      "passage": "Pandas digest bamboo badly. Their gut is that of a meat eater, and most of what they swallow passes through them unused. It would be easy to conclude that they are poorly suited to the life they lead, and more than one biologist has said so. But an animal that wastes most of its food can still thrive if the food is everywhere and nothing else wants it. A panda eats for fourteen hours a day because it must. It is able to because almost no one else in the forest is eating what it eats.",
+      "prompt": "Which choice best describes the function of the third sentence in the overall structure of the text?",
       "choices": [
         {
           "id": "A",
-          "text": "To state a conclusion that the archaeologist's measurements go on to confirm"
+          "text": "It points out a disagreement among biologists that the text leaves unresolved."
         },
         {
           "id": "B",
-          "text": "To present a method that the rest of the text shows to be entirely unreliable"
+          "text": "It presents a judgment that the text goes on to challenge."
         },
         {
           "id": "C",
-          "text": "To introduce the technique the archaeologist uses to measure wear on game boards"
+          "text": "It draws the conclusion that the rest of the text supports."
         },
         {
           "id": "D",
-          "text": "To describe a usual approach that the rest of the text calls into question"
+          "text": "It offers a reason for the fact stated in the first sentence."
         }
       ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. The first sentence describes how archaeologists have usually reconstructed ancient game rules, by borrowing rules from modern games. The rest of the text questions that approach: Amankwah-Lind's wear measurements show that, on several boards, the borrowed rules would rarely use the most-worn squares. Choice A is incorrect because her findings cast doubt on the borrowed rules rather than confirming them. Choice B is incorrect because the text stops short of calling the method entirely unreliable; Amankwah-Lind says only that wear patterns can rule out some reconstructions, and she does not claim to know the real rules. Choice C is incorrect because her wear-measuring technique is described in the third sentence, while the first sentence describes the method of borrowing modern rules."
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The third sentence gives the conclusion that pandas are poorly suited to their life. The next sentence, which begins with \"But,\" explains how such an animal \"can still thrive.\" Choice A is incorrect because the sentence says that several biologists share a view, and the text then argues against that view. Choice C is incorrect because the rest of the text argues against the idea that pandas are poorly suited to their life. Choice D is incorrect because the second sentence gives the reason that pandas digest bamboo badly; the third gives a conclusion that some draw from it."
     },
     {
       "id": "RW-0286",
@@ -1684,94 +1984,94 @@
       "explanation": "Choice A is the best answer. The second sentence says the common view of bleaching as a death sentence overstates the case, and the third sentence supports that point by noting that many corals survive if the water cools within a few weeks. It qualifies, or limits, the common view rather than overturning it. Choice B is incorrect because the text goes on to say recovery is far less certain when heat persists, so it does not claim bleaching seldom causes lasting harm. Choice C is incorrect because the replacement of dead corals by new colonies is described in the fourth sentence, not the third. Choice D is incorrect because the causes of bleaching are given in the first sentence."
     },
     {
-      "id": "RW-0288",
+      "id": "RW-1029",
       "section": "rw",
       "domain": "Craft and Structure",
       "skill": "Text Structure and Purpose",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Standard economic models predict that when many vendors sell nearly identical goods side by side, competition will push prices down close to the vendors' costs. Studying 14 street markets in the port city of Corvasse, economist Tavita Leaupepe found that vendors' prices did converge, but at levels noticeably above cost. She attributes this partly to customer loyalty: shoppers tended to return to vendors they knew even when a neighbor charged slightly less, allowing vendors to keep modest margins without losing business. Leaupepe cautions, however, that the markets she studied were small and long established, and that loyalty may matter less where vendors and shoppers change often.",
+      "passage": "The following text is from a novel. The narrator works in her uncle's hotel.\n\nMy uncle had a rule for everything, and the rule for the piano was that it must be kept locked. Guests asked, of course. He told them that the key was lost. He told one persistent lady that it had been lost at sea. But on the first of March every year, with the hotel empty and the shutters closed, I would hear from the back stairs the same eleven notes, and then the lid, and then the small sound of the lock.",
       "prompt": "Which choice best describes the main purpose of the text?",
       "choices": [
         {
           "id": "A",
-          "text": "To argue that standard models of competition are wrong and should be replaced by models of customer loyalty"
+          "text": "To hint that a rule about the piano conceals something private that the uncle does not explain"
         },
         {
           "id": "B",
-          "text": "To show that customer loyalty is the only reason prices in street markets stay above vendors' costs"
+          "text": "To suggest that the uncle has forgotten where he keeps the key to the piano"
         },
         {
           "id": "C",
-          "text": "To present a study that partly departs from a standard prediction and to note a limit on its findings"
+          "text": "To describe how the narrator discovers that her uncle once worked as a musician"
         },
         {
           "id": "D",
-          "text": "To explain why vendors in long-established markets charge more than vendors in markets that change often"
+          "text": "To show that the uncle is too strict to let his guests enjoy themselves"
         }
       ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. The text states a standard prediction, reports Leaupepe's finding that prices converged but stayed above cost (only partly matching the prediction), offers her explanation, and ends with her caution that the results may not hold in markets where people change often. Choice A is incorrect because the text does not call the standard models wrong or say they should be replaced; Leaupepe's finding only partly departs from them. Choice B is incorrect because Leaupepe attributes the higher prices \"partly\" to loyalty, so the text does not say loyalty is the only reason. Choice D is incorrect because Leaupepe did not compare the two kinds of markets; she only suggests that loyalty may matter less in markets that change often."
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The uncle says that the key is lost, yet he unlocks the piano on the same day each year, when the hotel is empty, to play the same few notes. The text suggests that the piano has a meaning that he keeps to himself. Choice B is incorrect because the narrator hears him open and lock the piano every year, so he has the key. Choice C is incorrect because the uncle plays eleven notes once a year, and nothing in the text says that he was ever a musician. Choice D is incorrect because the uncle puts guests off with stories about a lost key, and the scene in March suggests a reason other than strictness."
     },
     {
-      "id": "RW-0508",
+      "id": "RW-1030",
       "section": "rw",
       "domain": "Craft and Structure",
       "skill": "Text Structure and Purpose",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Historians studying the nineteenth-century textile mills of the river town of Ostby have relied heavily on the mills' payroll ledgers, which list each worker's name and weekly wages. Historian Corinne Halvorsen points out that the ledgers recorded only the person who collected the pay, usually the head of a household. Comparing the ledgers with church records and a rare surviving set of foremen's notebooks, she found that many of the listed \"workers\" were in fact collecting wages earned by several family members, including children as young as eight. Halvorsen argues that historians who have treated the ledgers as complete lists of employees have substantially underestimated how many children worked in the mills.",
-      "prompt": "Which choice best describes the main purpose of the text?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "To describe the working conditions that children faced in Ostby's textile mills"
-        },
-        {
-          "id": "B",
-          "text": "To argue that church records are more reliable than payroll ledgers for historical research"
-        },
-        {
-          "id": "C",
-          "text": "To explain how Ostby's mills calculated the wages they paid to each household"
-        },
-        {
-          "id": "D",
-          "text": "To discuss a historian's claim that a limitation of a widely used source has led to an undercount of child workers in Ostby's mills"
-        }
-      ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. The text explains that historians have relied on payroll ledgers, identifies Halvorsen's point that the ledgers named only the person who collected the pay, describes the evidence she used, and ends with her argument that treating the ledgers as complete has led historians to undercount child workers. Choice A is incorrect because the text mentions that children as young as eight worked in the mills but does not describe their working conditions. Choice B is incorrect because Halvorsen used church records alongside the ledgers and foremen's notebooks; the text does not claim that one kind of record is more reliable in general. Choice C is incorrect because the text mentions how wages were collected, not how they were calculated."
-    },
-    {
-      "id": "RW-0509",
-      "section": "rw",
-      "domain": "Craft and Structure",
-      "skill": "Text Structure and Purpose",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "The following text is from a short story. The narrator describes her aunt Delphine.\n\nMy aunt Delphine kept a garden that the neighbors called a disgrace. Nothing grew in rows. Squash vines climbed the fence and spilled into the alley, sunflowers leaned over the tomatoes, and mint crept up through the cracks in the path until no one could walk to the door without crushing it and filling the air with its smell. For years I assumed, as the neighbors did, that she simply could not be bothered to keep it tidy. Only during the summer I spent with her did I learn that she knew the name of every plant in that tangle, and why each one grew exactly where it did.",
+      "passage": "A smell cannot be put in a case, so museums have mostly left smells out. Chemist Lucinda Farrow thinks this a serious gap. She has rebuilt the air of a 1760s wig shop (hot iron, lard, orange flower) from bills and recipes. Is it accurate? Farrow says that she cannot know. No one alive has smelled the original, and a visitor who finds the lard disgusting is not smelling what a wigmaker, who no longer noticed it, smelled. What she offers, she says, is not the past but a better question about it.",
       "prompt": "Which choice best describes the overall structure of the text?",
       "choices": [
         {
           "id": "A",
-          "text": "It describes a garden in detail and then explains how the neighbors came to admire it."
+          "text": "It explains how a smell from the past was rebuilt, describes how visitors reacted to it, and argues that their reactions prove its accuracy."
         },
         {
           "id": "B",
-          "text": "It presents an unfavorable view of a character's garden, describes the garden, and then reveals that the narrator later came to understand it differently."
+          "text": "It describes a problem that museums face, presents a solution, and explains why most museums have rejected it."
         },
         {
           "id": "C",
-          "text": "It recounts a disagreement between the narrator and her aunt about how a garden should be arranged and then describes how they settled it."
+          "text": "It presents a scientist's claim, questions the evidence for it, and concludes that the claim is mistaken."
         },
         {
           "id": "D",
-          "text": "It contrasts the narrator's carefully kept garden with her aunt's neglected one."
+          "text": "It introduces a project meant to fill a gap, raises a doubt about it, and presents its creator's modest view of what it achieves."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The text says what museums leave out and how Farrow has tried to supply it. It then asks whether the result is accurate, and Farrow answers that it isn't \"the past but a better question about it.\" Choice A is incorrect because the text uses an imagined visitor to show why accuracy can't be known. Choice B is incorrect because the text doesn't say that museums have rejected Farrow's work. Choice C is incorrect because Farrow doesn't claim that her smell is accurate, so there is no such claim for the text to show mistaken."
+    },
+    {
+      "id": "RW-1031",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "When a bone breaks, the body does not simply glue the pieces together. It first surrounds the break with a thick collar of soft, disorderly bone, far more than is needed. Months later, cells begin to take most of it away. Medical students sometimes ask why the body should build so much only to remove it. Surgeon Nadim Corrie answers with a question of his own: when they see a stone arch, do they suppose that the builders held up the stones by hand until the last one was in place?",
+      "prompt": "Which choice best describes the function of the last sentence in the overall structure of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It suggests, by means of a comparison, that healed bone is as strong as stone."
+        },
+        {
+          "id": "B",
+          "text": "It suggests, by means of a comparison, that the extra bone gives temporary support."
+        },
+        {
+          "id": "C",
+          "text": "It points out that medical students know too little about how arches are built."
+        },
+        {
+          "id": "D",
+          "text": "It questions the assumption that the body removes most of the extra bone."
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. The text opens with the neighbors' view that Delphine's garden was a disgrace, describes its tangled plants, notes that the narrator long shared that view, and then reveals that she later learned her aunt knew every plant and had a reason for where each one grew. Choice A is incorrect because the text never says the neighbors changed their opinion; only the narrator comes to see the garden differently. Choice C is incorrect because the narrator describes no disagreement with her aunt; she simply held a mistaken assumption. Choice D is incorrect because the text says nothing about a garden kept by the narrator."
+      "explanation": "Choice B is the best answer. A stone arch needs a wooden frame to hold it up until it is finished. Corrie's question implies that the collar of soft bone does the same for the break and, like the frame, is removed once it is no longer needed. Choice A is incorrect because the comparison concerns how an arch is held up while it is being built, not the strength of stone. Choice C is incorrect because Corrie's question relies on the students' knowing that builders need something to hold the stones up. Choice D is incorrect because Corrie accepts that the extra bone is removed; his question explains why it was built."
     },
     {
       "id": "RW-0510",
@@ -1804,94 +2104,94 @@
       "explanation": "Choice A is the best answer. The first sentence states the accepted view that hedgerows are valuable habitat, and the second notes that this value has usually been measured only by counting species within the hedgerows. Sesay's study, described next, looks beyond the hedgerows to their effects on nearby fields, addressing that narrow way of measuring. Choice B is incorrect because the second sentence does not question whether hedgerows are valuable; it points to how their value has been measured, and Sesay's findings suggest they are even more valuable than recognized. Choice C is incorrect because Sesay's survey is described in the third sentence. Choice D is incorrect because the text never mentions farmers being unwilling to preserve hedgerows."
     },
     {
-      "id": "RW-0511",
+      "id": "RW-1032",
       "section": "rw",
       "domain": "Craft and Structure",
       "skill": "Text Structure and Purpose",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Critics have often described the late piano works of composer Matthias Oduya as austere, pointing to their sparse textures and long silences. Musicologist Hana Lindqvist does not dispute that description, but she argues that critics have misjudged its cause. Oduya's letters show that during the years he wrote these pieces, arthritis made it painful for him to play rapid passages, and Lindqvist suggests that the sparseness began as a way of accommodating his hands. Yet she also notes that Oduya continued to write in the same style after a new treatment had largely relieved his pain, evidence, in her view, that what began as a necessity became a deliberate artistic choice.",
-      "prompt": "Which choice best describes the function of the last sentence in the overall structure of the text?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "It offers evidence that contradicts the critics' description of Oduya's late works as austere."
-        },
-        {
-          "id": "B",
-          "text": "It suggests that Lindqvist's explanation of the works' sparseness is probably mistaken."
-        },
-        {
-          "id": "C",
-          "text": "It presents evidence that leads Lindqvist to extend her account, proposing that a style first adopted out of physical necessity later became intentional."
-        },
-        {
-          "id": "D",
-          "text": "It explains how Oduya's arthritis was eventually treated."
-        }
-      ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. The third sentence gives Lindqvist's view that the sparse style began as an accommodation to Oduya's arthritis. The last sentence adds that he kept writing in that style after his pain was relieved, which Lindqvist takes as evidence that the style later became a deliberate choice. The sentence thus extends her explanation rather than replacing it. Choice A is incorrect because Lindqvist accepts the critics' description of the works as austere; she disagrees only about its cause. Choice B is incorrect because the last sentence builds on Lindqvist's explanation; she presents the evidence herself and does not abandon her claim about how the style began. Choice D is incorrect because the treatment is mentioned only as a detail; the sentence does not explain how Oduya was treated."
-    },
-    {
-      "id": "RW-0512",
-      "section": "rw",
-      "domain": "Craft and Structure",
-      "skill": "Text Structure and Purpose",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "City planners commonly measure a neighborhood's walkability by counting the shops, schools, and parks within a short distance of its homes. Urban geographer Lucía Barrantes argues that such counts can be misleading. In her study of the city of Puerto Salvo, two neighborhoods with nearly identical numbers of nearby destinations differed sharply in how often residents walked: in one, wide, fast-moving roads with few crossings separated homes from shops, making even short trips feel unsafe on foot. Barrantes does not reject destination counts, which she considers a useful starting point, but she contends that they should be paired with measures of the routes people would actually have to travel.",
-      "prompt": "Which choice best describes the main purpose of the text?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "To argue that planners should stop using destination counts and rely only on measures of walking routes"
-        },
-        {
-          "id": "B",
-          "text": "To present a researcher's case that a standard measure of walkability can be misleading unless it is combined with other information"
-        },
-        {
-          "id": "C",
-          "text": "To explain why residents of Puerto Salvo walk more often than residents of other cities"
-        },
-        {
-          "id": "D",
-          "text": "To describe the road designs that make walking unsafe in most cities"
-        }
-      ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. The text describes the usual way planners measure walkability, presents Barrantes's claim that this measure can mislead, supports it with her comparison of two neighborhoods, and ends with her recommendation to pair destination counts with measures of routes. Choice A is incorrect because the text says Barrantes does not reject destination counts and considers them a useful starting point. Choice C is incorrect because Barrantes compares two neighborhoods within Puerto Salvo, not Puerto Salvo with other cities. Choice D is incorrect because the wide roads in one neighborhood are an example supporting Barrantes's point, and the text makes no claim about most cities."
-    },
-    {
-      "id": "RW-0513",
-      "section": "rw",
-      "domain": "Craft and Structure",
-      "skill": "Text Structure and Purpose",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "The following text is from a poem.\n\nThe kitchen clock still runs ten minutes fast,\nthe way she set it, so we'd not be late.\nFor years I meant to fix it. Every guest\nwho glanced at it would turn and ask the time,\nand I would do the sum out loud: subtract\nten minutes, and you have the actual hour.\nBut now that she is gone, I leave it be.\nEach morning when I check it, I am rushed\na little, as she wanted, out the door,\nand hear, inside that small, deliberate error,\nher voice still telling me to hurry up.",
+      "passage": "The following text is from a poem.\n\nThey asked the oldest rower how he steered\nin fog, with neither star nor shore to go by.\nHe said there was a rock that broke the swell\nand made it stammer. \"There. You feel it? There.\"\nThey felt the sea. They nodded, being young,\nand wrote down in their notebooks: Ask again.",
       "prompt": "Which choice best describes the overall structure of the text?",
       "choices": [
         {
           "id": "A",
-          "text": "It describes an object, explains how the object was damaged, and then recounts the speaker's attempts to repair it."
+          "text": "It presents a question, shows that the rower refuses to answer it, and describes how the listeners react."
         },
         {
           "id": "B",
-          "text": "It recalls an argument between the speaker and another person and then expresses the speaker's regret about that argument."
+          "text": "It describes a danger, explains how it can be avoided, and shows that the advice came too late."
         },
         {
           "id": "C",
-          "text": "It presents the speaker's frustration with an object and then reveals that the speaker has finally corrected the problem."
+          "text": "It presents a question, gives an answer that depends on long experience, and shows that the answer was not understood."
         },
         {
           "id": "D",
-          "text": "It describes a quirk of an object, recounts the speaker's earlier intention to correct it, and then explains why the speaker now chooses to keep it as it is."
+          "text": "It presents a question, gives an answer, and shows that those who asked have learned to do what the rower does."
         }
       ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. The poem opens by describing a clock that runs ten minutes fast because \"she\" set it that way, recalls that the speaker long meant to fix it and had to correct the time for guests, and then explains that since her death the speaker leaves the clock alone because it still seems to carry her voice urging the speaker to hurry. Choice A is incorrect because the clock is not damaged; it was set fast on purpose, and the speaker never tries to repair it. Choice B is incorrect because the poem describes no argument. Choice C is incorrect because the speaker does not correct the clock; the poem says \"I leave it be.\""
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The rower's answer relies on a change in the waves that he can feel. The young people nod, but their note, \"Ask again,\" shows that they couldn't feel what he meant. Choice A is incorrect because the rower does answer: he steers by the way that a rock changes the swell. Choice B is incorrect because the text presents fog as a difficulty that the rower knows how to deal with, and no harm comes to anyone. Choice D is incorrect because the note \"Ask again\" shows that the listeners did not understand."
+    },
+    {
+      "id": "RW-1033",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "For most of the twentieth century, the small stone balls found at Neolithic sites in Orkney were described as weapons. Nothing about them shows that they were ever thrown. Archaeologist Una Selkirk once asked an audience of her colleagues what they would have called the balls if they had been found in a nursery. There was laughter, and then a pause that, she says, she has been thinking about ever since. She does not claim that the balls were toys. She claims that no one had wondered.",
+      "prompt": "Which choice best describes the main purpose of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To suggest that scholars accepted an interpretation without considering whether there were others"
+        },
+        {
+          "id": "B",
+          "text": "To criticize scholars for refusing to take a colleague's theory seriously"
+        },
+        {
+          "id": "C",
+          "text": "To show that archaeologists today know more about Neolithic life in Orkney than earlier scholars did"
+        },
+        {
+          "id": "D",
+          "text": "To argue that objects that were long described as weapons were in fact made as toys"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Selkirk doesn't argue for a different use. Her question, and the pause that followed it, showed that no one had asked whether the balls were anything other than weapons. Choice B is incorrect because Selkirk offered a question, not a theory, and the pause suggests that the audience took it seriously. Choice C is incorrect because the text describes a gap in scholars' thinking and makes no comparison of how much each generation knows. Choice D is incorrect because the text says that Selkirk \"does not claim that the balls were toys.\""
+    },
+    {
+      "id": "RW-1034",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Ecologist Bao Merrick can tell the age of a hedge by walking along it. The method is simple: count the kinds of trees and shrubs in thirty paces, and allow a hundred years for each. It was worked out in the 1970s from 227 hedges whose dates were known from documents, and in much of England it serves well. Merrick uses it often. He has also planted, behind his own house, a hedge with nine kinds of shrub. It is six years old, and he likes to walk new students along it first.",
+      "prompt": "Which choice best describes the function of the last sentence in the overall structure of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It provides an example of a hedge whose age confirms that the method is accurate."
+        },
+        {
+          "id": "B",
+          "text": "It describes how Merrick teaches students that a method he relies on can mislead."
+        },
+        {
+          "id": "C",
+          "text": "It explains why Merrick decided to give up the method described in the text."
+        },
+        {
+          "id": "D",
+          "text": "It shows that Merrick wants his students to learn the names of many kinds of shrub."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. By the counting method, a hedge with nine kinds of shrub should be about nine hundred years old. Because Merrick's hedge is only six years old, students who apply the method to it will be badly wrong. Choice A is incorrect because nine kinds of shrub should mean about nine hundred years, but the hedge is six years old. Choice C is incorrect because the text says that Merrick uses the method often. Choice D is incorrect because the point of the hedge lies in the mismatch between its age and its nine kinds of shrub, not in learning names."
     },
     {
       "id": "RW-0514",
@@ -1924,64 +2224,64 @@
       "explanation": "Choice A is the best answer. The first sentence presents a problem: dinosaur colors were largely guesswork. The second sentence describes the discovery of melanosomes in fossil feathers. The third sentence explains why that discovery matters: because melanosome shapes match particular colors in living birds, fossil melanosomes can be used to infer original colors, which addresses the guesswork. Choice B is incorrect because the method's limits are described in the fourth sentence. Choice C is incorrect because the text never names a particular dinosaur or describes its colors. Choice D is incorrect because the first sentence says the older method involved guesswork, and the third sentence does not discuss why the older reconstructions were wrong."
     },
     {
-      "id": "RW-0515",
+      "id": "RW-1035",
       "section": "rw",
       "domain": "Craft and Structure",
       "skill": "Text Structure and Purpose",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "When the water authority in Kestrel County introduced tiered pricing, charging households more per liter as their monthly use rose, officials predicted a sharp drop in consumption. Consumption did fall, but by far less than forecast. Analyzing billing data, economist Oluwaseun Brandt found that most households cut back during the first few months and then gradually returned to nearly their earlier levels. Brandt attributes this rebound not to indifference about cost but to the fact that bills arrived only every three months, too seldom for households to connect particular habits with higher charges. He suggests that more frequent billing might accomplish what the higher rates alone did not.",
+      "passage": "Economist Farah Lindholm was asked to find out why the town of Brask had so few complaints about its new parking fees. Officials believed that people had accepted them. Lindholm visited the office where complaints were received. It was open on Tuesdays from two to four. It was on the third floor, and parking outside it cost six euros. Her report to the town, which runs to a single page, gives the officials no advice. It lists the office's hours, its floor, and its parking fee.",
       "prompt": "Which choice best describes the main purpose of the text?",
       "choices": [
         {
           "id": "A",
-          "text": "To argue that tiered pricing does not reduce water use and should be abandoned"
+          "text": "To criticize Lindholm for giving the town a report that was too short to be useful"
         },
         {
           "id": "B",
-          "text": "To describe how the water authority produced its forecast of household water consumption"
+          "text": "To explain why the officials in Brask decided to charge drivers higher parking fees"
         },
         {
           "id": "C",
-          "text": "To present an economist's explanation for why a policy had a weaker effect than predicted and his suggestion for strengthening it"
+          "text": "To show how Lindholm let plain facts suggest an explanation that differs from the officials' own"
         },
         {
           "id": "D",
-          "text": "To show that households in Kestrel County were largely indifferent to the cost of water"
+          "text": "To show that people in Brask had come to accept the new parking fees"
         }
       ],
       "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. The text describes a pricing policy that reduced water use less than expected, reports Brandt's finding that households cut back and then rebounded, gives his explanation that infrequent bills kept people from linking habits to costs, and ends with his suggestion of more frequent billing. Choice A is incorrect because consumption did fall, and Brandt proposes adding more frequent billing, not abandoning tiered pricing. Choice B is incorrect because the text mentions the officials' prediction but does not describe how it was produced. Choice D is incorrect because Brandt explicitly rejects indifference about cost as the explanation for the rebound."
+      "explanation": "Choice C is the best answer. The facts in Lindholm's report show that it is hard to complain. They imply, without saying so, that the small number of complaints doesn't mean that people have accepted the fees. Choice A is incorrect because the details in the report answer the town's question, and the text presents its brevity as pointed, not as a failure. Choice B is incorrect because the text doesn't say why the fees were introduced. Choice D is incorrect because this is what the officials believed, and Lindholm's findings suggest that they were wrong."
     },
     {
-      "id": "RW-0516",
+      "id": "RW-1036",
       "section": "rw",
       "domain": "Craft and Structure",
       "skill": "Text Structure and Purpose",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Rock paintings in the Seluma Highlands, many of which depict herds of antelope, have usually been interpreted as records of successful hunts. Archaeologist Nomvula Hartley at first accepted this reading. But when she compared the paintings with animal bones excavated from nearby campsites, she found that antelope made up only a small fraction of the remains; most bones came from small game such as hares and birds. Rather than discarding the hunting interpretation entirely, Hartley now proposes that the paintings may depict hunts that were hoped for, or remembered as especially important, rather than the everyday hunts on which the painters depended for food.",
+      "passage": "Beekeeper Ansel Dray was fined in 1903 for selling honey that was \"not of this county.\" His bees, the court heard, had been seen in the orchards of the next one. Dray did not deny it. He asked only that the court tell him which of his bees had crossed the line, so that he could speak to them. The fine stood. It was eleven years before the law was changed, and the member of parliament who proposed the change read out Dray's request, to general laughter, in place of a speech.",
       "prompt": "Which choice best describes the overall structure of the text?",
       "choices": [
         {
           "id": "A",
-          "text": "It presents a common interpretation, describes evidence that supports it, and then explains why a researcher nonetheless rejects it."
+          "text": "It describes an unfair law, presents one man's successful challenge to it in court, and explains how it was changed as a result."
         },
         {
           "id": "B",
-          "text": "It presents two competing interpretations of some paintings and then explains why a researcher favors the older one."
+          "text": "It recounts a legal case, explains why the court's decision was correct, and describes how the law came to be enforced elsewhere."
         },
         {
           "id": "C",
-          "text": "It describes the methods a researcher used to excavate several campsites and then lists the kinds of remains she found."
+          "text": "It recounts a legal case, reports an apology that the court refused to accept, and describes how the case was forgotten."
         },
         {
           "id": "D",
-          "text": "It presents a widely held interpretation, describes evidence that complicates it, and then explains how a researcher has revised the interpretation rather than abandoning it."
+          "text": "It recounts a legal case, reports a reply that showed how absurd the law was, and describes that reply's later influence."
         }
       ],
       "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. The text presents the usual view that the paintings record successful hunts, describes Hartley's finding that antelope bones were rare at nearby campsites, and then explains that she has modified rather than discarded the hunting interpretation, proposing that the paintings show hoped-for or especially memorable hunts. Choice A is incorrect because the bone evidence does not support the common interpretation, and Hartley revises it rather than rejecting it. Choice B is incorrect because the text begins with one interpretation, and Hartley's proposal is a revision of it, not a choice in favor of an older view. Choice C is incorrect because the text does not describe excavation methods, and the list of remains serves only as evidence about the paintings."
+      "explanation": "Choice D is the best answer. Dray's request made plain that no beekeeper can control where bees fly. It didn't help him in court, but it was read out in place of a speech when the law was changed. Choice A is incorrect because Dray's challenge failed in court: \"The fine stood.\" Choice B is incorrect because the text gives no defense of the decision, and the law was changed, not extended. Choice C is incorrect because Dray's request was a joke at the law's expense, not an apology, and it was remembered eleven years later."
     },
     {
       "id": "RW-0645",

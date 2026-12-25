@@ -1414,6 +1414,456 @@
       "explanation": "Choice C is the best answer. The growers do not know of a reason for the custom, yet there turns out to be a good one. \"As it happens\" introduces a fact of this kind, one that is true whether or not anyone had it in mind. Choice A is incorrect because the text has not mentioned a goal that the custom's being sensible would serve. Choice B is incorrect because the custom is not sensible because the growers cannot explain it. Choice D is incorrect because the second point is not similar to the first; it adds something that the growers do not know."
     },
     {
+      "id": "RW-0257",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Permafrost, soil and rock that has stayed at or below 0°C for two or more consecutive years, covers much of the Arctic and holds the remains of plants and animals that froze thousands of years ago. When permafrost thaws, microbes decompose these remains, releasing carbon dioxide and methane. Many climate models have represented this thaw as heat seeping down from the surface, so that each summer the thawed layer reaches only slightly deeper than it did the summer before. ______ where the ground contains large bodies of ice, the ice can melt and leave the land above it unsupported; the surface sinks and caves in, and soil that lay several meters down can begin to thaw within a few years.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Therefore,"
+        },
+        {
+          "id": "B",
+          "text": "However,"
+        },
+        {
+          "id": "C",
+          "text": "For instance,"
+        },
+        {
+          "id": "D",
+          "text": "Similarly,"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The sentence before the blank says that many climate models picture thaw as heat working down from the surface, so the thawed layer gets only slightly deeper each summer. The sentence after the blank describes ground where melting ice makes the surface cave in and soil several meters down starts thawing within a few years, which departs sharply from that picture. \"However\" signals this contrast between what the models assume and what can actually happen. Choice A is incorrect because the collapse does not follow from the models' picture of slow thaw from the surface; it is something that picture leaves out. Choice C is incorrect because, although the sentence after the blank describes a particular kind of place, the collapse there is not an example of the slight yearly deepening the models describe; it contradicts it. Choice D is incorrect because land caving in and exposing deep soil within a few years is not similar to a thawed layer that deepens only slightly each summer."
+    },
+    {
+      "id": "RW-0258",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Many structures made of ancient Roman concrete, including harbor walls battered by waves for centuries, are still standing some 2,000 years later. Part of the explanation lies in the volcanic ash that Roman builders mixed with lime: over time, the ash reacts with the lime and water to form new minerals that strengthen the material. ______ the concrete is dotted with small white lumps of lime, long dismissed as signs of careless mixing, that appear to help it repair itself. When water seeps into a crack, some of the lime dissolves, and the dissolved material then hardens into new mineral deposits that seal the crack.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "However,"
+        },
+        {
+          "id": "B",
+          "text": "For example,"
+        },
+        {
+          "id": "C",
+          "text": "Consequently,"
+        },
+        {
+          "id": "D",
+          "text": "Additionally,"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The sentence before the blank gives one reason Roman concrete has lasted: volcanic ash reacts over time to form minerals that strengthen it. The sentence after the blank gives a second, separate reason: lumps of lime that help the concrete seal its own cracks. Because the text says the ash is only part of the explanation, \"additionally\" logically adds another part. Choice A is incorrect because the lime lumps do not contradict the role of the volcanic ash; both help explain why the concrete has lasted. Choice B is incorrect because lumps of lime are not an example of volcanic ash forming new minerals; they are a different feature of the concrete. Choice C is incorrect because the ash reacting to form minerals does not cause the concrete to contain lumps of lime."
+    },
+    {
+      "id": "RW-0259",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "In tonal languages, the pitch at which a syllable is spoken can change a word's meaning, so whistled forms of these languages can convey words largely by reproducing their pitch patterns. Spanish has no such tones; whistlers of Silbo Gomero, on the Canary Island of La Gomera, instead use rising and falling pitch to imitate the sounds of vowels and consonants. ______ in Kuşköy, a mountain village in northern Turkey, residents who whistle Turkish, a language that also lacks tones, shape their whistles to mimic vowels and consonants rather than word melodies.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "By contrast,"
+        },
+        {
+          "id": "B",
+          "text": "Consequently,"
+        },
+        {
+          "id": "C",
+          "text": "Similarly,"
+        },
+        {
+          "id": "D",
+          "text": "In other words,"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The text first contrasts tonal languages, whose whistled forms follow each word's pitch, with Spanish, whose whistlers imitate vowels and consonants instead. The sentence after the blank describes Turkish, another language without tones, whose whistlers also imitate vowels and consonants. Because the Kuşköy whistlers do the same thing as the Silbo Gomero whistlers, \"similarly\" is the logical transition. Choice A is incorrect because the Kuşköy whistlers do not differ from the Silbo Gomero whistlers described just before the blank; they use the same approach. Choice B is incorrect because the way people whistle Spanish on La Gomera does not cause people in a Turkish village to whistle the way they do. Choice D is incorrect because the sentence about Kuşköy does not restate the sentence about Silbo Gomero; it describes a different language in a different place."
+    },
+    {
+      "id": "RW-0261",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Nearly every food web on Earth's surface starts with sunlight, which plants and algae use to make food through photosynthesis. Near deep-sea hydrothermal vents, where sunlight never reaches, food webs start instead with microbes that run on hydrogen sulfide, a gas dissolved in the scalding water the vents release. Many of the animals there do more than eat these microbes: they carry them inside their bodies, giving them shelter and a steady supply of vent chemicals in exchange for the food the microbes make. ______ the giant tube worm, which as an adult lacks both a mouth and a gut, holds vast numbers of the microbes in a special organ and absorbs the nutrients they produce.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "For instance,"
+        },
+        {
+          "id": "B",
+          "text": "In other words,"
+        },
+        {
+          "id": "C",
+          "text": "By contrast,"
+        },
+        {
+          "id": "D",
+          "text": "As a result,"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The sentence before the blank makes a general claim about many vent animals: they carry microbes inside their bodies and trade shelter and chemicals for the food the microbes make. The sentence after the blank describes one particular animal, the giant tube worm, that lives exactly this way, so it gives an instance of the general claim. Choice B is incorrect because, although the tube worm sentence echoes the idea of microbes living inside an animal, it does not reword the general claim; it narrows it to one species and adds new details, such as the worm's lack of a mouth and gut and the special organ that holds the microbes. Choice C is incorrect because the tube worm does not differ from the animals described before the blank; it is one of them. Choice D is incorrect because the fact that many vent animals host microbes does not cause the tube worm to do so; the tube worm is one of the animals that claim already covers, not a consequence of it."
+    },
+    {
+      "id": "RW-0262",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "In the 1850s and 1860s, telegraph lines made it possible for observers in distant towns to send readings of air pressure, wind, and temperature to a central office within hours. By plotting these readings on a map, forecasters could follow a storm as it moved and warn towns in its path before it arrived. ______ news about the weather could travel no faster than the people and vehicles that carried it, such as riders, ships, and trains, so by the time reports from distant places had been gathered, the weather they described had usually changed.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Previously,"
+        },
+        {
+          "id": "B",
+          "text": "As a result,"
+        },
+        {
+          "id": "C",
+          "text": "Similarly,"
+        },
+        {
+          "id": "D",
+          "text": "For example,"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The first two sentences describe how, starting in the 1850s and 1860s, the telegraph let forecasters collect weather readings quickly and warn towns ahead of storms. The sentence after the blank describes how slowly weather news traveled before that, when it could move only as fast as riders, ships, and trains. \"Previously\" signals this shift back to an earlier time. Choice B is incorrect because the telegraph's speed did not cause weather news to travel slowly; the slow news belongs to the time before the telegraph. Choice C is incorrect because slow-moving news is not similar to the fast telegraph reports described before the blank; it is very different from them. Choice D is incorrect because slow-moving news is not an example of forecasters using telegraph reports to track storms."
+    },
+    {
+      "id": "RW-0263",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Ornithologist Ayumi Kurosawa-Hale presented wild-caught New Caledonian crows with a puzzle box none of them had seen before. The box opened only if a bird pulled a string, lifted a latch, and slid a door aside, in that order. Most of the crows did not poke at the parts at random; they spent several seconds studying the box from different angles and then completed all three steps correctly on their first attempt. ______ the birds seemed to work out the entire sequence before acting, instead of discovering it through trial and error.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nevertheless,"
+        },
+        {
+          "id": "B",
+          "text": "In other words,"
+        },
+        {
+          "id": "C",
+          "text": "Additionally,"
+        },
+        {
+          "id": "D",
+          "text": "For example,"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The sentence before the blank describes what the crows did: instead of poking at the box at random, they studied it and then completed all three steps correctly on the first try. The sentence after the blank sums up that same behavior in different words: the crows seemed to plan the sequence before acting rather than relying on trial and error. \"In other words\" signals this kind of restatement. Choice A is incorrect because the sentence after the blank agrees with the behavior described before it; it does not go against it. Choice C is incorrect because the sentence after the blank does not report a new, separate finding; it explains what the behavior already described means. Choice D is incorrect because the sentence after the blank is a general conclusion about the crows, not a specific example of something mentioned before it."
+    },
+    {
+      "id": "RW-0264",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Sleep helps people hold on to what they learned during the day, and one leading explanation is that during deep sleep the brain replays the patterns of activity it produced while learning, which strengthens the new memories. Neuroscientist Kwabena Ostergaard had 60 volunteers memorize the positions of 30 images on a screen while a faint scent of rosemary filled the room. That night, half the volunteers smelled the same scent again during deep sleep. Overnight recordings showed more frequent replay of the learning session in these volunteers' brains than in the brains of volunteers who slept in unscented air. ______ the scent group recalled the positions of 14 percent more images the next morning.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "As a result,"
+        },
+        {
+          "id": "B",
+          "text": "Nevertheless,"
+        },
+        {
+          "id": "C",
+          "text": "In other words,"
+        },
+        {
+          "id": "D",
+          "text": "Meanwhile,"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The text opens by explaining that replay during deep sleep strengthens new memories. The sentence before the blank reports that the scent led to more replay of the learning session in the scent group's brains, and the sentence after the blank reports what followed from that extra replay: better recall of the image positions the next morning. \"As a result\" signals this cause-and-effect relationship. Choice B is incorrect because better recall is what the opening explanation predicts from more replay, not something that happens in spite of it. Choice C is incorrect because, although both sentences concern memory, the recall score is not a rewording of the overnight replay; it is a separate measurement, taken later, of the outcome that replay is thought to produce. Choice D is incorrect because \"meanwhile\" signals that two things happen at the same time, but the recall test took place the next morning, after the replay was recorded overnight."
+    },
+    {
+      "id": "RW-0536",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Film composers often give a major character a short musical theme that returns whenever that character appears, so that audiences come to link the melody with the person. Video game composer Renata Okonkwo-Lindahl uses repeated melodies for a different purpose: to give players information. In her score for the game Tidewater, a brief theme plays whenever a player comes near a hidden passage, so that over hours of play the music, rather than anything on the screen, teaches players where secrets lie. ______ in her earlier game Lanternfall, a three-note figure sounds a moment before an enemy attacks, giving attentive players a warning that the screen itself does not provide.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "By contrast,"
+        },
+        {
+          "id": "B",
+          "text": "Similarly,"
+        },
+        {
+          "id": "C",
+          "text": "Consequently,"
+        },
+        {
+          "id": "D",
+          "text": "In other words,"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The text says Okonkwo-Lindahl uses repeated melodies to give players information. In Tidewater, a theme reveals hidden passages that the screen does not show, and in Lanternfall, a figure warns of attacks that the screen does not show. Both games use music in the same way, so \"Similarly\" fits. Choice A is incorrect because, although the text contrasts film scores with Okonkwo-Lindahl's approach, the two games being compared use music for the same purpose rather than different ones. Choice C is incorrect because the Lanternfall music was not caused by the Tidewater music; Lanternfall is in fact the earlier game. Choice D is incorrect because the sentence describes a different game and a different use of a melody, not a restatement of the Tidewater example."
+    },
+    {
+      "id": "RW-0539",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "In 2016, an intense marine heat wave struck the shallow reefs around Sarap Island, and surveys that year found that more than half of the corals had bleached, expelling the algae that supply most of their food. Corals that remain bleached for more than a few weeks usually starve. ______ when marine biologist Lucía Bermejo-Tan's team returned to the reefs two years later, most of the bleached colonies had regained their algae and were growing again, a recovery she attributes to cool water that rose from the deep ocean soon after the heat wave ended.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Therefore,"
+        },
+        {
+          "id": "B",
+          "text": "Indeed,"
+        },
+        {
+          "id": "C",
+          "text": "For example,"
+        },
+        {
+          "id": "D",
+          "text": "However,"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The text says that more than half of the corals bleached and that bleached corals usually starve, which leads a reader to expect that many corals died. The last sentence reports the opposite: most bleached corals recovered. \"However\" signals this contrast between what was expected and what happened. Choice A is incorrect because recovery does not follow from the fact that bleached corals usually starve; it goes against it. Choice B is incorrect because \"Indeed\" would introduce a point that confirms or strengthens the warning about starvation, but the corals' recovery contradicts that warning. Choice C is incorrect because the recovering corals are not an example of corals starving; they are an exception to that pattern."
+    },
+    {
+      "id": "RW-0541",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Medieval mapmakers did not always try to show distances and directions accurately. Many world maps of the period were organized around religious and historical meaning instead, placing holy sites at the center and filling the margins with scenes from legend. A map's shape could reflect these priorities as much as the shape of the land itself. ______ on a fourteenth-century world map now kept in the archive of the town of Saint-Aubert, Jerusalem sits at the exact middle, and the Mediterranean Sea is stretched into a narrow band so that the cities important to pilgrims fit neatly along its shores.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "However,"
+        },
+        {
+          "id": "B",
+          "text": "For instance,"
+        },
+        {
+          "id": "C",
+          "text": "In other words,"
+        },
+        {
+          "id": "D",
+          "text": "Similarly,"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The text claims that medieval maps were often shaped by religious meaning rather than accurate geography. The last sentence describes one particular map that shows this: Jerusalem is placed at the center, and the Mediterranean is distorted to fit pilgrimage cities. \"For instance\" introduces a specific example of a general claim. Choice A is incorrect because the Saint-Aubert map supports the claim about medieval maps rather than contradicting it. Choice C is incorrect because the last sentence does not restate the general claim; it moves from the general claim to a single specific map. Choice D is incorrect because \"Similarly\" would require an earlier specific map for the Saint-Aubert map to resemble, but the text before the blank describes medieval maps only in general."
+    },
+    {
+      "id": "RW-0542",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Supporters of a proposed light-rail line in the city of Brannock argue that it will ease congestion on the city's crowded east-west highway. Transportation planner Esi Mbeki-Larsen is skeptical of that claim. In other cities of Brannock's size, she notes, new rail lines have drawn most of their riders from existing bus routes rather than from drivers, leaving highway traffic largely unchanged. ______ she points out, the money needed to build the line would pay for doubling bus service along the east-west corridor for more than twenty years.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Nevertheless,"
+        },
+        {
+          "id": "B",
+          "text": "In other words,"
+        },
+        {
+          "id": "C",
+          "text": "As a result,"
+        },
+        {
+          "id": "D",
+          "text": "Moreover,"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Mbeki-Larsen is skeptical of the light-rail line. Her first point is that rail lines elsewhere have not reduced highway traffic, and her second point is that the same money could pay for decades of extra bus service. Both points support her skepticism, so \"Moreover,\" which adds another point in the same direction, fits. Choice A is incorrect because \"Nevertheless\" signals a point that goes against what came before, but the cost comparison strengthens her case against the line. Choice B is incorrect because the cost comparison is a new argument, not a restatement of the point about where riders come from. Choice C is incorrect because the cost of the line is not caused by riders shifting from buses to rail; it is a separate reason to doubt the project."
+    },
+    {
+      "id": "RW-0543",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Psychologist Rangi Te Awa asked two groups of volunteers to learn the meanings of 40 made-up words. One group studied the words in a single two-hour session; the other studied for the same total time but spread across four half-hour sessions on different days. On a quiz given right after each group's final session, the two groups scored about the same. ______ when both groups were quizzed again a month later, the volunteers who had spread out their study remembered nearly twice as many words as those who had studied in one sitting.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "However,"
+        },
+        {
+          "id": "B",
+          "text": "Similarly,"
+        },
+        {
+          "id": "C",
+          "text": "As a result,"
+        },
+        {
+          "id": "D",
+          "text": "In other words,"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The text reports that the two groups scored about the same on the first quiz. The last sentence reports a very different outcome on the later quiz: one group remembered far more words than the other. \"However\" signals this contrast between the two results. Choice B is incorrect because \"Similarly\" would mean the second quiz matched the first, but the groups scored about the same the first time and very differently the second time. Choice C is incorrect because the equal scores on the first quiz did not cause the gap on the second quiz. Choice D is incorrect because the month-later result is a new finding that differs from the first quiz, not a restatement of it."
+    },
+    {
+      "id": "RW-0681",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "To a violinist rehearsing in an empty hall, each note seems to ring for several seconds. When the audience arrives, however, its coats and scarves soak up the sound, and the same hall goes dry. ______ a wood that echoes in January is hushed in June, once its branches are thick with leaves.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "As a result,"
+        },
+        {
+          "id": "B",
+          "text": "By contrast,"
+        },
+        {
+          "id": "C",
+          "text": "In other words,"
+        },
+        {
+          "id": "D",
+          "text": "Similarly,"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Both sentences describe the same effect: soft things, clothing in one case and leaves in the other, soak up sound and make a place quieter. \"Similarly\" introduces a second case that works like the first. Choice A is incorrect because the arrival of an audience in a hall does not cause a wood to grow quiet. Choice B is incorrect because although the text mentions both January and June, the wood as a whole is being likened to the hall, which also grows quieter as soft material fills it. Choice C is incorrect because the last sentence describes a different place, not the hall again in different words."
+    },
+    {
+      "id": "RW-0693",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "The Pell Street market did not close for lack of customers; on most Saturdays it was packed. Nor were the rents too high, as the newspapers claimed. ______ the market depended on a single baker, whose stall drew nearly everyone who came, and when he retired, the other vendors could not survive without him.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "As a result,"
+        },
+        {
+          "id": "B",
+          "text": "Additionally,"
+        },
+        {
+          "id": "C",
+          "text": "Instead,"
+        },
+        {
+          "id": "D",
+          "text": "For example,"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The text rejects two explanations for the market's closing and then gives the real one. \"Instead\" introduces what is true in place of what has been denied. Choice A is incorrect because the market's dependence on the baker was not an effect of its having many customers and fair rents. Choice B is incorrect because the last sentence gives the actual cause; it does not add another item to the list of explanations being rejected. Choice D is incorrect because the loss of the baker is the explanation itself, not an example of high rents or a lack of customers."
+    },
+    {
+      "id": "RW-0694",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "The region's two great cathedrals were begun in the same year, in the same stone, by masons who had trained in the same workshop. At Averne, the money ran out, and those who finished the building sixty years later followed a new fashion in arches. ______ the cathedral at Loss was completed within a single generation, and from door to altar its arches are all of one kind.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In particular,"
+        },
+        {
+          "id": "B",
+          "text": "By contrast,"
+        },
+        {
+          "id": "C",
+          "text": "As a result,"
+        },
+        {
+          "id": "D",
+          "text": "Likewise,"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Work on the cathedral at Averne was interrupted and its arches changed in style, while the one at Loss was built quickly and in a single style. \"By contrast\" signals this difference. Choice A is incorrect because the last sentence is about a different cathedral; it does not give a detail about Averne. Choice C is incorrect because the delay at Averne did not cause the cathedral at Loss to be finished quickly. Choice D is incorrect because although the cathedrals had similar beginnings, the last sentence describes how the history of Loss differed from that of Averne."
+    },
+    {
       "id": "RW-0255",
       "section": "rw",
       "domain": "Expression of Ideas",
@@ -1474,94 +1924,94 @@
       "explanation": "Choice C is the best answer. The sentence before the blank grants a point to the older view: Vasquez-Iriarte agrees that the codex's handwriting really does look like writing from the 1420s. The sentence after the blank pushes back, arguing that handwriting can show only the earliest possible date. \"Still\" signals this kind of concession: she admits one thing but rejects the conclusion other scholars drew from it. Choice A is incorrect because her claim about what handwriting can prove is not an example of the resemblance being real; it limits what that resemblance can show. Choice B is incorrect because \"likewise\" signals a point similar to the one before it, but her claim works against the older dating rather than supporting it the way the resemblance did. Choice D is incorrect because her claim does not restate the idea that the resemblance is real; it adds a new argument that narrows what the resemblance means."
     },
     {
-      "id": "RW-0257",
+      "id": "RW-0975",
       "section": "rw",
       "domain": "Expression of Ideas",
       "skill": "Transitions",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Permafrost, soil and rock that has stayed at or below 0°C for two or more consecutive years, covers much of the Arctic and holds the remains of plants and animals that froze thousands of years ago. When permafrost thaws, microbes decompose these remains, releasing carbon dioxide and methane. Many climate models have represented this thaw as heat seeping down from the surface, so that each summer the thawed layer reaches only slightly deeper than it did the summer before. ______ where the ground contains large bodies of ice, the ice can melt and leave the land above it unsupported; the surface sinks and caves in, and soil that lay several meters down can begin to thaw within a few years.",
+      "passage": "The novel's second printing sold out in a week, and its publisher called this proof that the reviewers had been wrong about the book. ______ the second printing had consisted of only ninety copies, and members of the publisher's own family are known to have bought a fair number of them.",
       "prompt": "Which choice completes the text with the most logical transition?",
       "choices": [
         {
           "id": "A",
-          "text": "Therefore,"
+          "text": "Then again,"
         },
         {
           "id": "B",
-          "text": "However,"
-        },
-        {
-          "id": "C",
-          "text": "For instance,"
-        },
-        {
-          "id": "D",
-          "text": "Similarly,"
-        }
-      ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. The sentence before the blank says that many climate models picture thaw as heat working down from the surface, so the thawed layer gets only slightly deeper each summer. The sentence after the blank describes ground where melting ice makes the surface cave in and soil several meters down starts thawing within a few years, which departs sharply from that picture. \"However\" signals this contrast between what the models assume and what can actually happen. Choice A is incorrect because the collapse does not follow from the models' picture of slow thaw from the surface; it is something that picture leaves out. Choice C is incorrect because, although the sentence after the blank describes a particular kind of place, the collapse there is not an example of the slight yearly deepening the models describe; it contradicts it. Choice D is incorrect because land caving in and exposing deep soil within a few years is not similar to a thawed layer that deepens only slightly each summer."
-    },
-    {
-      "id": "RW-0258",
-      "section": "rw",
-      "domain": "Expression of Ideas",
-      "skill": "Transitions",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "Many structures made of ancient Roman concrete, including harbor walls battered by waves for centuries, are still standing some 2,000 years later. Part of the explanation lies in the volcanic ash that Roman builders mixed with lime: over time, the ash reacts with the lime and water to form new minerals that strengthen the material. ______ the concrete is dotted with small white lumps of lime, long dismissed as signs of careless mixing, that appear to help it repair itself. When water seeps into a crack, some of the lime dissolves, and the dissolved material then hardens into new mineral deposits that seal the crack.",
-      "prompt": "Which choice completes the text with the most logical transition?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "However,"
-        },
-        {
-          "id": "B",
-          "text": "For example,"
-        },
-        {
-          "id": "C",
-          "text": "Consequently,"
-        },
-        {
-          "id": "D",
-          "text": "Additionally,"
-        }
-      ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. The sentence before the blank gives one reason Roman concrete has lasted: volcanic ash reacts over time to form minerals that strengthen it. The sentence after the blank gives a second, separate reason: lumps of lime that help the concrete seal its own cracks. Because the text says the ash is only part of the explanation, \"additionally\" logically adds another part. Choice A is incorrect because the lime lumps do not contradict the role of the volcanic ash; both help explain why the concrete has lasted. Choice B is incorrect because lumps of lime are not an example of volcanic ash forming new minerals; they are a different feature of the concrete. Choice C is incorrect because the ash reacting to form minerals does not cause the concrete to contain lumps of lime."
-    },
-    {
-      "id": "RW-0259",
-      "section": "rw",
-      "domain": "Expression of Ideas",
-      "skill": "Transitions",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "In tonal languages, the pitch at which a syllable is spoken can change a word's meaning, so whistled forms of these languages can convey words largely by reproducing their pitch patterns. Spanish has no such tones; whistlers of Silbo Gomero, on the Canary Island of La Gomera, instead use rising and falling pitch to imitate the sounds of vowels and consonants. ______ in Kuşköy, a mountain village in northern Turkey, residents who whistle Turkish, a language that also lacks tones, shape their whistles to mimic vowels and consonants rather than word melodies.",
-      "prompt": "Which choice completes the text with the most logical transition?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "By contrast,"
-        },
-        {
-          "id": "B",
-          "text": "Consequently,"
-        },
-        {
-          "id": "C",
-          "text": "Similarly,"
-        },
-        {
-          "id": "D",
           "text": "In other words,"
+        },
+        {
+          "id": "C",
+          "text": "Similarly,"
+        },
+        {
+          "id": "D",
+          "text": "Accordingly,"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The first sentence gives the publisher's proof of the novel's success. The next gives facts that make the proof look weak. \"Then again\" introduces a second thought that casts doubt on what came before. Choice B is incorrect because the second sentence gives new facts that weaken the publisher's claim; it doesn't restate the claim. Choice C is incorrect because the second sentence undercuts the publisher's claim instead of adding something like it. Choice D is incorrect because the size of the printing isn't a result of the publisher's claim."
+    },
+    {
+      "id": "RW-0976",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Did composer Ada Marchetti lose the score of her only opera on a train, as she claimed, or did she burn it, as her sister later wrote? The question will probably never be settled. ______ no copy survives, and the work is known only from a review of its single performance.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "On the contrary,"
+        },
+        {
+          "id": "B",
+          "text": "Consequently,"
+        },
+        {
+          "id": "C",
+          "text": "At any rate,"
+        },
+        {
+          "id": "D",
+          "text": "For example,"
         }
       ],
       "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. The text first contrasts tonal languages, whose whistled forms follow each word's pitch, with Spanish, whose whistlers imitate vowels and consonants instead. The sentence after the blank describes Turkish, another language without tones, whose whistlers also imitate vowels and consonants. Because the Kuşköy whistlers do the same thing as the Silbo Gomero whistlers, \"similarly\" is the logical transition. Choice A is incorrect because the Kuşköy whistlers do not differ from the Silbo Gomero whistlers described just before the blank; they use the same approach. Choice B is incorrect because the way people whistle Spanish on La Gomera does not cause people in a Turkish village to whistle the way they do. Choice D is incorrect because the sentence about Kuşköy does not restate the sentence about Silbo Gomero; it describes a different language in a different place."
+      "explanation": "Choice C is the best answer. The first sentences raise a question that can't be answered. The last turns to what is certain whichever answer is true. \"At any rate\" sets a doubt aside in this way. Choice A is incorrect because the last sentence doesn't contradict the statement that the question will never be settled. Choice B is incorrect because the loss of the score isn't a result of the uncertainty about how it was lost. Choice D is incorrect because the fact that no copy survives isn't an example of a question that can't be settled."
+    },
+    {
+      "id": "RW-0977",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Critics of the new Shetland dictionary complain that it only records how people speak and never tells them how they should. The editors have not disputed the charge. ______ they have printed it on the cover.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In fact,"
+        },
+        {
+          "id": "B",
+          "text": "As a result,"
+        },
+        {
+          "id": "C",
+          "text": "Nevertheless,"
+        },
+        {
+          "id": "D",
+          "text": "Similarly,"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The editors not only accept the charge but also advertise it. \"In fact\" introduces a stronger point in support of the one just made. Choice B is incorrect because printing the charge on the cover is stronger evidence of the editors' attitude, not something caused by their failure to dispute it. Choice C is incorrect because printing the charge on the cover agrees with the editors' decision not to dispute it, so there is no contrast. Choice D is incorrect because printing the charge on the cover isn't a separate case like the first; it is a stronger sign of the same attitude."
     },
     {
       "id": "RW-0260",
@@ -1594,103 +2044,73 @@
       "explanation": "Choice D is the best answer. The text begins by explaining that adding more cars to a highway eventually slows every driver and causes jams, and Leaupepe set out to see whether ants face the same limit. The sentence after the blank reports that the ants did not slow down or form jams even on very crowded bridges, which is the opposite of what happens on highways. \"By contrast\" signals this difference. Choice A is incorrect because the ants did not behave like highway traffic; they kept moving at nearly the same speed. Choice B is incorrect because filming the bridges as more ants crowded onto them did not cause the ants to keep their speed; the sentence reports what Leaupepe observed, not an effect of her setup. Choice C is incorrect because the ants' steady speed is a new finding, not a restatement of how Leaupepe set up her experiment."
     },
     {
-      "id": "RW-0261",
+      "id": "RW-0978",
       "section": "rw",
       "domain": "Expression of Ideas",
       "skill": "Transitions",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Nearly every food web on Earth's surface starts with sunlight, which plants and algae use to make food through photosynthesis. Near deep-sea hydrothermal vents, where sunlight never reaches, food webs start instead with microbes that run on hydrogen sulfide, a gas dissolved in the scalding water the vents release. Many of the animals there do more than eat these microbes: they carry them inside their bodies, giving them shelter and a steady supply of vent chemicals in exchange for the food the microbes make. ______ the giant tube worm, which as an adult lacks both a mouth and a gut, holds vast numbers of the microbes in a special organ and absorbs the nutrients they produce.",
+      "passage": "Among the frogs of the Tarrant Forest, the species with the loudest calls live beside rushing streams, where a soft call would be lost. ______ the species that live beside still ponds call so quietly that researchers needed special microphones to record them.",
       "prompt": "Which choice completes the text with the most logical transition?",
       "choices": [
         {
           "id": "A",
-          "text": "For instance,"
-        },
-        {
-          "id": "B",
-          "text": "In other words,"
-        },
-        {
-          "id": "C",
-          "text": "By contrast,"
-        },
-        {
-          "id": "D",
-          "text": "As a result,"
-        }
-      ],
-      "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. The sentence before the blank makes a general claim about many vent animals: they carry microbes inside their bodies and trade shelter and chemicals for the food the microbes make. The sentence after the blank describes one particular animal, the giant tube worm, that lives exactly this way, so it gives an instance of the general claim. Choice B is incorrect because, although the tube worm sentence echoes the idea of microbes living inside an animal, it does not reword the general claim; it narrows it to one species and adds new details, such as the worm's lack of a mouth and gut and the special organ that holds the microbes. Choice C is incorrect because the tube worm does not differ from the animals described before the blank; it is one of them. Choice D is incorrect because the fact that many vent animals host microbes does not cause the tube worm to do so; the tube worm is one of the animals that claim already covers, not a consequence of it."
-    },
-    {
-      "id": "RW-0262",
-      "section": "rw",
-      "domain": "Expression of Ideas",
-      "skill": "Transitions",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "In the 1850s and 1860s, telegraph lines made it possible for observers in distant towns to send readings of air pressure, wind, and temperature to a central office within hours. By plotting these readings on a map, forecasters could follow a storm as it moved and warn towns in its path before it arrived. ______ news about the weather could travel no faster than the people and vehicles that carried it, such as riders, ships, and trains, so by the time reports from distant places had been gathered, the weather they described had usually changed.",
-      "prompt": "Which choice completes the text with the most logical transition?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Previously,"
-        },
-        {
-          "id": "B",
-          "text": "As a result,"
-        },
-        {
-          "id": "C",
-          "text": "Similarly,"
-        },
-        {
-          "id": "D",
           "text": "For example,"
-        }
-      ],
-      "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. The first two sentences describe how, starting in the 1850s and 1860s, the telegraph let forecasters collect weather readings quickly and warn towns ahead of storms. The sentence after the blank describes how slowly weather news traveled before that, when it could move only as fast as riders, ships, and trains. \"Previously\" signals this shift back to an earlier time. Choice B is incorrect because the telegraph's speed did not cause weather news to travel slowly; the slow news belongs to the time before the telegraph. Choice C is incorrect because slow-moving news is not similar to the fast telegraph reports described before the blank; it is very different from them. Choice D is incorrect because slow-moving news is not an example of forecasters using telegraph reports to track storms."
-    },
-    {
-      "id": "RW-0263",
-      "section": "rw",
-      "domain": "Expression of Ideas",
-      "skill": "Transitions",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "Ornithologist Ayumi Kurosawa-Hale presented wild-caught New Caledonian crows with a puzzle box none of them had seen before. The box opened only if a bird pulled a string, lifted a latch, and slid a door aside, in that order. Most of the crows did not poke at the parts at random; they spent several seconds studying the box from different angles and then completed all three steps correctly on their first attempt. ______ the birds seemed to work out the entire sequence before acting, instead of discovering it through trial and error.",
-      "prompt": "Which choice completes the text with the most logical transition?",
-      "choices": [
+        },
         {
-          "id": "A",
+          "id": "B",
+          "text": "Likewise,"
+        },
+        {
+          "id": "C",
+          "text": "Conversely,"
+        },
+        {
+          "id": "D",
           "text": "Nevertheless,"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The two sentences describe opposite cases: loud water goes with loud calls, and quiet water goes with quiet calls. \"Conversely\" introduces the reverse of what was just described. Choice A is incorrect because the quiet species of the ponds aren't an example of the loud species of the streams. Choice B is incorrect because the second sentence describes an opposite pattern, not a similar one. Choice D is incorrect because the quiet calls beside ponds are the opposite case, not something surprising in view of the first sentence."
+    },
+    {
+      "id": "RW-0979",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "The potters of Ellmere did not give up their wood kilns when gas arrived in the 1920s. Nor, as is often said, did some of them choose wood while others chose gas. ______ every workshop fired each pot twice: first with gas, to harden it, and then with wood, to color it.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Therefore,"
         },
         {
           "id": "B",
-          "text": "In other words,"
+          "text": "Rather,"
         },
         {
           "id": "C",
-          "text": "Additionally,"
+          "text": "Still,"
         },
         {
           "id": "D",
-          "text": "For example,"
+          "text": "Similarly,"
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. The sentence before the blank describes what the crows did: instead of poking at the box at random, they studied it and then completed all three steps correctly on the first try. The sentence after the blank sums up that same behavior in different words: the crows seemed to plan the sequence before acting rather than relying on trial and error. \"In other words\" signals this kind of restatement. Choice A is incorrect because the sentence after the blank agrees with the behavior described before it; it does not go against it. Choice C is incorrect because the sentence after the blank does not report a new, separate finding; it explains what the behavior already described means. Choice D is incorrect because the sentence after the blank is a general conclusion about the crows, not a specific example of something mentioned before it."
+      "explanation": "Choice B is the best answer. The first two sentences reject two accounts of what the potters did. The third says what they did in reality. \"Rather\" introduces the correct account after a mistaken one. Choice A is incorrect because the potters' method isn't a result of the fact that the other accounts are wrong. Choice C is incorrect because the third sentence replaces the mistaken accounts; it doesn't concede them and then make a contrasting point. Choice D is incorrect because the third sentence gives an account that differs from the two that are rejected."
     },
     {
-      "id": "RW-0264",
+      "id": "RW-0980",
       "section": "rw",
       "domain": "Expression of Ideas",
       "skill": "Transitions",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Sleep helps people hold on to what they learned during the day, and one leading explanation is that during deep sleep the brain replays the patterns of activity it produced while learning, which strengthens the new memories. Neuroscientist Kwabena Ostergaard had 60 volunteers memorize the positions of 30 images on a screen while a faint scent of rosemary filled the room. That night, half the volunteers smelled the same scent again during deep sleep. Overnight recordings showed more frequent replay of the learning session in these volunteers' brains than in the brains of volunteers who slept in unscented air. ______ the scent group recalled the positions of 14 percent more images the next morning.",
+      "passage": "The pump that Josef Karras built in his barn weighed two tons, leaked oil, and needed an hour to warm up before it would move a drop. ______ it supplied the valley with water for thirty-one years without a single serious failure.",
       "prompt": "Which choice completes the text with the most logical transition?",
       "choices": [
         {
@@ -1699,7 +2119,7 @@
         },
         {
           "id": "B",
-          "text": "Nevertheless,"
+          "text": "To that end,"
         },
         {
           "id": "C",
@@ -1707,11 +2127,41 @@
         },
         {
           "id": "D",
-          "text": "Meanwhile,"
+          "text": "For all that,"
         }
       ],
-      "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. The text opens by explaining that replay during deep sleep strengthens new memories. The sentence before the blank reports that the scent led to more replay of the learning session in the scent group's brains, and the sentence after the blank reports what followed from that extra replay: better recall of the image positions the next morning. \"As a result\" signals this cause-and-effect relationship. Choice B is incorrect because better recall is what the opening explanation predicts from more replay, not something that happens in spite of it. Choice C is incorrect because, although both sentences concern memory, the recall score is not a rewording of the overnight replay; it is a separate measurement, taken later, of the outcome that replay is thought to produce. Choice D is incorrect because \"meanwhile\" signals that two things happen at the same time, but the recall test took place the next morning, after the replay was recorded overnight."
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The first sentence lists the pump's faults, and the second describes its long success. \"For all that\" means \"in spite of that.\" Choice A is incorrect because the pump's success came in spite of its faults, not because of them. Choice B is incorrect because the pump's faults weren't a goal that its long service was meant to achieve. Choice C is incorrect because the second sentence contrasts with the first instead of restating it."
+    },
+    {
+      "id": "RW-0981",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "The clockmaker's contract of 1851 required her to keep the tower clock \"true to the town.\" ______ she was to set it by the noon bell of the local church, and not by the far more accurate telegraph signal that arrived each morning from the capital.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Even so,"
+        },
+        {
+          "id": "B",
+          "text": "That is,"
+        },
+        {
+          "id": "C",
+          "text": "In addition,"
+        },
+        {
+          "id": "D",
+          "text": "Later,"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The second sentence explains what the phrase \"true to the town\" meant in practice. \"That is\" introduces such an explanation. Choice A is incorrect because using the local bell is what the phrase \"true to the town\" asks for, so there is no contrast. Choice C is incorrect because the second sentence explains the requirement in the first; it doesn't add another. Choice D is incorrect because the second sentence tells what the contract meant, not what happened after it."
     },
     {
       "id": "RW-0535",
@@ -1744,34 +2194,34 @@
       "explanation": "Choice C is the best answer. Achterberg rejects two explanations: that the beads were imported finished and that they were made from raw materials on site. The last sentence gives the explanation she offers in place of both. \"Rather\" signals an alternative that replaces ideas that have just been ruled out. Choice A is incorrect because her proposal is not an example of her doubts; it is a new explanation that answers them. Choice B is incorrect because \"Likewise\" signals a point similar to the one before, but her proposal differs from both explanations she doubts. Choice D is incorrect because \"In addition\" would introduce a further doubt or another point of the same kind, but the last sentence shifts from what she rejects to what she accepts."
     },
     {
-      "id": "RW-0536",
+      "id": "RW-0982",
       "section": "rw",
       "domain": "Expression of Ideas",
       "skill": "Transitions",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Film composers often give a major character a short musical theme that returns whenever that character appears, so that audiences come to link the melody with the person. Video game composer Renata Okonkwo-Lindahl uses repeated melodies for a different purpose: to give players information. In her score for the game Tidewater, a brief theme plays whenever a player comes near a hidden passage, so that over hours of play the music, rather than anything on the screen, teaches players where secrets lie. ______ in her earlier game Lanternfall, a three-note figure sounds a moment before an enemy attacks, giving attentive players a warning that the screen itself does not provide.",
+      "passage": "The new ferry has cut the trip to the mainland from five hours to one. People on Sorrel Island see their doctors sooner and their grandchildren more often. ______ they now do most of their shopping in the city, and two of the island's three stores have closed.",
       "prompt": "Which choice completes the text with the most logical transition?",
       "choices": [
         {
           "id": "A",
-          "text": "By contrast,"
+          "text": "For instance,"
         },
         {
           "id": "B",
-          "text": "Similarly,"
+          "text": "In other words,"
         },
         {
           "id": "C",
-          "text": "Consequently,"
+          "text": "Instead,"
         },
         {
           "id": "D",
-          "text": "In other words,"
+          "text": "At the same time,"
         }
       ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. The text says Okonkwo-Lindahl uses repeated melodies to give players information. In Tidewater, a theme reveals hidden passages that the screen does not show, and in Lanternfall, a figure warns of attacks that the screen does not show. Both games use music in the same way, so \"Similarly\" fits. Choice A is incorrect because, although the text contrasts film scores with Okonkwo-Lindahl's approach, the two games being compared use music for the same purpose rather than different ones. Choice C is incorrect because the Lanternfall music was not caused by the Tidewater music; Lanternfall is in fact the earlier game. Choice D is incorrect because the sentence describes a different game and a different use of a melody, not a restatement of the Tidewater example."
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The ferry has made life better in some ways and worse in another. \"At the same time\" introduces a different side of the same situation. Choice A is incorrect because the closing of the stores isn't an example of the benefits just described. Choice B is incorrect because the closing of the stores is a new fact, not a restatement of the ferry's benefits. Choice C is incorrect because the islanders' shopping in the city doesn't take the place of the visits to doctors and grandchildren."
     },
     {
       "id": "RW-0537",
@@ -1834,34 +2284,34 @@
       "explanation": "Choice A is the best answer. The text explains that on islands, small mammals tend to get bigger and large mammals tend to get smaller. The last sentence sums up this same pattern in different terms: both groups move toward a medium size. \"In other words\" signals a restatement. Choice B is incorrect because the last sentence is a general summary of the pattern, not a specific case of it; the dwarf elephants are the example in the text. Choice C is incorrect because the last sentence agrees with the description of rodents and elephants rather than contrasting with it. Choice D is incorrect because \"Meanwhile\" signals a separate event happening at the same time, but the last sentence describes the same changes already discussed."
     },
     {
-      "id": "RW-0539",
+      "id": "RW-0983",
       "section": "rw",
       "domain": "Expression of Ideas",
       "skill": "Transitions",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "In 2016, an intense marine heat wave struck the shallow reefs around Sarap Island, and surveys that year found that more than half of the corals had bleached, expelling the algae that supply most of their food. Corals that remain bleached for more than a few weeks usually starve. ______ when marine biologist Lucía Bermejo-Tan's team returned to the reefs two years later, most of the bleached colonies had regained their algae and were growing again, a recovery she attributes to cool water that rose from the deep ocean soon after the heat wave ended.",
+      "passage": "Every date in the Ravel manuscript is written in browner ink than the words around it, and several are squeezed into gaps that are too small for them. ______ the scribe left spaces for the dates and filled them in after checking them elsewhere.",
       "prompt": "Which choice completes the text with the most logical transition?",
       "choices": [
         {
           "id": "A",
-          "text": "Therefore,"
+          "text": "Presumably,"
         },
         {
           "id": "B",
-          "text": "Indeed,"
+          "text": "Subsequently,"
         },
         {
           "id": "C",
-          "text": "For example,"
+          "text": "In addition,"
         },
         {
           "id": "D",
-          "text": "However,"
+          "text": "Nevertheless,"
         }
       ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. The text says that more than half of the corals bleached and that bleached corals usually starve, which leads a reader to expect that many corals died. The last sentence reports the opposite: most bleached corals recovered. \"However\" signals this contrast between what was expected and what happened. Choice A is incorrect because recovery does not follow from the fact that bleached corals usually starve; it goes against it. Choice B is incorrect because \"Indeed\" would introduce a point that confirms or strengthens the warning about starvation, but the corals' recovery contradicts that warning. Choice C is incorrect because the recovering corals are not an example of corals starving; they are an exception to that pattern."
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The first sentence gives evidence, and the second offers a likely explanation of it. \"Presumably\" marks a conclusion that is probable but not certain. Choice B is incorrect because the scribe left the spaces before, not after, writing the dates that the first sentence describes. Choice C is incorrect because the second sentence interprets the evidence instead of adding to it. Choice D is incorrect because the second sentence explains the odd ink and spacing instead of contrasting with them."
     },
     {
       "id": "RW-0540",
@@ -1894,124 +2344,124 @@
       "explanation": "Choice A is the best answer. The text explains that a gene used for eyes in related beetles is active in the cave beetle's vibration-sensing legs instead. The last sentence draws a conclusion from this evidence: the gene has taken on a new job. \"Thus\" signals a conclusion based on what came before. Choice B is incorrect because \"Nevertheless\" signals an idea that goes against the previous sentence, but the finding about the legs supports the conclusion rather than conflicting with it. Choice C is incorrect because the last sentence is a general conclusion about the gene, not a specific example of the findings. Choice D is incorrect because \"Previously\" signals an earlier time, but the last sentence interprets Venkataraman-Hollis's findings rather than describing what happened before her research or before the gene appeared in the legs."
     },
     {
-      "id": "RW-0541",
+      "id": "RW-0984",
       "section": "rw",
       "domain": "Expression of Ideas",
       "skill": "Transitions",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Medieval mapmakers did not always try to show distances and directions accurately. Many world maps of the period were organized around religious and historical meaning instead, placing holy sites at the center and filling the margins with scenes from legend. A map's shape could reflect these priorities as much as the shape of the land itself. ______ on a fourteenth-century world map now kept in the archive of the town of Saint-Aubert, Jerusalem sits at the exact middle, and the Mediterranean Sea is stretched into a narrow band so that the cities important to pilgrims fit neatly along its shores.",
+      "passage": "The lantern moth flies only at night, for that is when the moonvine, its one source of food, opens its flowers. The dune bee is never seen after noon. ______ it keeps the hours of a plant: the blue sage on which it feeds shuts its flowers in the heat of the day.",
       "prompt": "Which choice completes the text with the most logical transition?",
       "choices": [
         {
           "id": "A",
-          "text": "However,"
-        },
-        {
-          "id": "B",
-          "text": "For instance,"
-        },
-        {
-          "id": "C",
-          "text": "In other words,"
-        },
-        {
-          "id": "D",
-          "text": "Similarly,"
-        }
-      ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. The text claims that medieval maps were often shaped by religious meaning rather than accurate geography. The last sentence describes one particular map that shows this: Jerusalem is placed at the center, and the Mediterranean is distorted to fit pilgrimage cities. \"For instance\" introduces a specific example of a general claim. Choice A is incorrect because the Saint-Aubert map supports the claim about medieval maps rather than contradicting it. Choice C is incorrect because the last sentence does not restate the general claim; it moves from the general claim to a single specific map. Choice D is incorrect because \"Similarly\" would require an earlier specific map for the Saint-Aubert map to resemble, but the text before the blank describes medieval maps only in general."
-    },
-    {
-      "id": "RW-0542",
-      "section": "rw",
-      "domain": "Expression of Ideas",
-      "skill": "Transitions",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "Supporters of a proposed light-rail line in the city of Brannock argue that it will ease congestion on the city's crowded east-west highway. Transportation planner Esi Mbeki-Larsen is skeptical of that claim. In other cities of Brannock's size, she notes, new rail lines have drawn most of their riders from existing bus routes rather than from drivers, leaving highway traffic largely unchanged. ______ she points out, the money needed to build the line would pay for doubling bus service along the east-west corridor for more than twenty years.",
-      "prompt": "Which choice completes the text with the most logical transition?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Nevertheless,"
-        },
-        {
-          "id": "B",
-          "text": "In other words,"
-        },
-        {
-          "id": "C",
-          "text": "As a result,"
-        },
-        {
-          "id": "D",
-          "text": "Moreover,"
-        }
-      ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. Mbeki-Larsen is skeptical of the light-rail line. Her first point is that rail lines elsewhere have not reduced highway traffic, and her second point is that the same money could pay for decades of extra bus service. Both points support her skepticism, so \"Moreover,\" which adds another point in the same direction, fits. Choice A is incorrect because \"Nevertheless\" signals a point that goes against what came before, but the cost comparison strengthens her case against the line. Choice B is incorrect because the cost comparison is a new argument, not a restatement of the point about where riders come from. Choice C is incorrect because the cost of the line is not caused by riders shifting from buses to rail; it is a separate reason to doubt the project."
-    },
-    {
-      "id": "RW-0543",
-      "section": "rw",
-      "domain": "Expression of Ideas",
-      "skill": "Transitions",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "Psychologist Rangi Te Awa asked two groups of volunteers to learn the meanings of 40 made-up words. One group studied the words in a single two-hour session; the other studied for the same total time but spread across four half-hour sessions on different days. On a quiz given right after each group's final session, the two groups scored about the same. ______ when both groups were quizzed again a month later, the volunteers who had spread out their study remembered nearly twice as many words as those who had studied in one sitting.",
-      "prompt": "Which choice completes the text with the most logical transition?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "However,"
-        },
-        {
-          "id": "B",
-          "text": "Similarly,"
-        },
-        {
-          "id": "C",
-          "text": "As a result,"
-        },
-        {
-          "id": "D",
-          "text": "In other words,"
-        }
-      ],
-      "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. The text reports that the two groups scored about the same on the first quiz. The last sentence reports a very different outcome on the later quiz: one group remembered far more words than the other. \"However\" signals this contrast between the two results. Choice B is incorrect because \"Similarly\" would mean the second quiz matched the first, but the groups scored about the same the first time and very differently the second time. Choice C is incorrect because the equal scores on the first quiz did not cause the gap on the second quiz. Choice D is incorrect because the month-later result is a new finding that differs from the first quiz, not a restatement of it."
-    },
-    {
-      "id": "RW-0681",
-      "section": "rw",
-      "domain": "Expression of Ideas",
-      "skill": "Transitions",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "To a violinist rehearsing in an empty hall, each note seems to ring for several seconds. When the audience arrives, however, its coats and scarves soak up the sound, and the same hall goes dry. ______ a wood that echoes in January is hushed in June, once its branches are thick with leaves.",
-      "prompt": "Which choice completes the text with the most logical transition?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "As a result,"
-        },
-        {
-          "id": "B",
           "text": "By contrast,"
         },
         {
+          "id": "B",
+          "text": "Nevertheless,"
+        },
+        {
           "id": "C",
-          "text": "In other words,"
+          "text": "Likewise,"
         },
         {
           "id": "D",
-          "text": "Similarly,"
+          "text": "Consequently,"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The moth and the bee are active at different times, but the point of the passage is what they share: each follows the timetable of the plant that feeds it. Choice A is incorrect because although the moth and the bee are active at different times, the last sentence says that the bee keeps \"the hours of a plant,\" just as the moth does. Choice B is incorrect because the bee's dependence on the sage explains why it isn't seen after noon, so there is no contrast between the two statements. Choice D is incorrect because the bee's dependence on the sage is the cause of its habit of stopping at noon, not a result of it."
+    },
+    {
+      "id": "RW-0985",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Engineer Paz Orduña wants the city to replace its buses with trams. ______ trams cost more to build, and nine streets would have to be dug up to lay the tracks. But a tram lasts three times as long as a bus and carries twice as many people, so the city, she argues, would come out ahead within fifteen years.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In other words,"
+        },
+        {
+          "id": "B",
+          "text": "Therefore,"
+        },
+        {
+          "id": "C",
+          "text": "For example,"
+        },
+        {
+          "id": "D",
+          "text": "To be sure,"
         }
       ],
       "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. Both sentences describe the same effect: soft things, clothing in one case and leaves in the other, soak up sound and make a place quieter. \"Similarly\" introduces a second case that works like the first. Choice A is incorrect because the arrival of an audience in a hall does not cause a wood to grow quiet. Choice B is incorrect because although the text mentions both January and June, the wood as a whole is being likened to the hall, which also grows quieter as soft material fills it. Choice C is incorrect because the last sentence describes a different place, not the hall again in different words."
+      "explanation": "Choice D is the best answer. The second sentence grants a point against Orduña's plan, and the third, which begins with \"But,\" answers it. \"To be sure\" introduces a point that a writer concedes before arguing against it. Choice A is incorrect because the second sentence raises a difficulty with the plan instead of restating it. Choice B is incorrect because the high cost of trams isn't a result of Orduña's proposal. Choice C is incorrect because the cost of trams isn't an example of what Orduña wants."
+    },
+    {
+      "id": "RW-0986",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Scholars agree that the letter was written out by Queen Isaude's secretary, not by the queen. The arguments in it, however, are hers, as are the jokes, the insults, and the sudden changes of subject. ______ the letter is the queen's in every sense except the one that would interest a handwriting expert.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Even so,"
+        },
+        {
+          "id": "B",
+          "text": "For example,"
+        },
+        {
+          "id": "C",
+          "text": "In short,"
+        },
+        {
+          "id": "D",
+          "text": "In addition,"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The second sentence lists the many things in the letter that come from the queen. The last sums them up: apart from the handwriting, the letter is hers. \"In short\" introduces such a summary. Choice A is incorrect because the last sentence agrees with the list of things that come from the queen instead of contrasting with it. Choice B is incorrect because the last sentence sums up the evidence; it doesn't give one example of it. Choice D is incorrect because the last sentence draws together what has been said instead of adding another item to the list."
+    },
+    {
+      "id": "RW-0987",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "The binding of the Orley Psalter was made in the 1470s, and scholars long assumed that its pages were equally old. Bindings, however, wore out faster than parchment and were often replaced. ______ the pages may have been written centuries before the covers that now hold them.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Likewise,"
+        },
+        {
+          "id": "B",
+          "text": "Thus,"
+        },
+        {
+          "id": "C",
+          "text": "Even so,"
+        },
+        {
+          "id": "D",
+          "text": "In other words,"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Since bindings were often replaced, the age of this one doesn't show the age of the pages. The last sentence is a conclusion that follows from this fact. Choice A is incorrect because the last sentence draws a conclusion about the pages; it doesn't describe a second case that is like the first. Choice C is incorrect because the last sentence follows from the fact that bindings were often replaced instead of contrasting with it. Choice D is incorrect because the last sentence draws a new conclusion about this book; it doesn't restate the general fact about bindings."
     },
     {
       "id": "RW-0683",
@@ -2284,64 +2734,64 @@
       "explanation": "Choice A is the best answer. After praising the maps, the text points out a limitation: they show only one dry season. \"That said\" introduces a point that qualifies what came before. Choice B is incorrect because \"Indeed\" would introduce further support for the praise, but the last sentence points out a weakness. Choice C is incorrect because the limitation is a new point, not a restatement of the praise. Choice D is incorrect because the limitation of the maps does not follow from their being detailed and useful."
     },
     {
-      "id": "RW-0693",
+      "id": "RW-0988",
       "section": "rw",
       "domain": "Expression of Ideas",
       "skill": "Transitions",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "The Pell Street market did not close for lack of customers; on most Saturdays it was packed. Nor were the rents too high, as the newspapers claimed. ______ the market depended on a single baker, whose stall drew nearly everyone who came, and when he retired, the other vendors could not survive without him.",
+      "passage": "No one knows who designed the stone bridge at Tolven or why it was given nine arches when three would have done. ______ no one knows how old it is: the earliest document that mentions it is a complaint, from 1402, that it needed repair.",
       "prompt": "Which choice completes the text with the most logical transition?",
       "choices": [
         {
           "id": "A",
-          "text": "As a result,"
+          "text": "For that matter,"
         },
         {
           "id": "B",
-          "text": "Additionally,"
+          "text": "For this reason,"
         },
         {
           "id": "C",
-          "text": "Instead,"
+          "text": "On the contrary,"
         },
         {
           "id": "D",
-          "text": "For example,"
+          "text": "Even so,"
         }
       ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. The text rejects two explanations for the market's closing and then gives the real one. \"Instead\" introduces what is true in place of what has been denied. Choice A is incorrect because the market's dependence on the baker was not an effect of its having many customers and fair rents. Choice B is incorrect because the last sentence gives the actual cause; it does not add another item to the list of explanations being rejected. Choice D is incorrect because the loss of the baker is the explanation itself, not an example of high rents or a lack of customers."
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The second sentence adds one more thing that isn't known about the bridge. \"For that matter\" introduces a further point to which the same statement applies. Choice B is incorrect because people's ignorance of the bridge's age isn't caused by their ignorance of its designer. Choice C is incorrect because the second sentence agrees with the first that little is known about the bridge. Choice D is incorrect because the second sentence adds to the first instead of contrasting with it."
     },
     {
-      "id": "RW-0694",
+      "id": "RW-0989",
       "section": "rw",
       "domain": "Expression of Ideas",
       "skill": "Transitions",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "The region's two great cathedrals were begun in the same year, in the same stone, by masons who had trained in the same workshop. At Averne, the money ran out, and those who finished the building sixty years later followed a new fashion in arches. ______ the cathedral at Loss was completed within a single generation, and from door to altar its arches are all of one kind.",
+      "passage": "Visitors to the greenhouse at Elvery are often told that its giant agave blooms once every hundred years. ______ it blooms once in its life, which may last anywhere from ten to thirty years, and then dies.",
       "prompt": "Which choice completes the text with the most logical transition?",
       "choices": [
         {
           "id": "A",
-          "text": "In particular,"
+          "text": "For instance,"
         },
         {
           "id": "B",
-          "text": "By contrast,"
+          "text": "Consequently,"
         },
         {
           "id": "C",
-          "text": "As a result,"
+          "text": "More accurately,"
         },
         {
           "id": "D",
           "text": "Likewise,"
         }
       ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. Work on the cathedral at Averne was interrupted and its arches changed in style, while the one at Loss was built quickly and in a single style. \"By contrast\" signals this difference. Choice A is incorrect because the last sentence is about a different cathedral; it does not give a detail about Averne. Choice C is incorrect because the delay at Averne did not cause the cathedral at Loss to be finished quickly. Choice D is incorrect because although the cathedrals had similar beginnings, the last sentence describes how the history of Loss differed from that of Averne."
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The first sentence gives a popular but mistaken statement, and the second corrects it. \"More accurately\" introduces a corrected version of what was just said. Choice A is incorrect because the second sentence corrects the statement in the first instead of giving an example of it. Choice B is incorrect because the plant's real life cycle isn't a result of what visitors are told. Choice D is incorrect because the second sentence differs from what visitors are told, so it isn't a similar point."
     },
     {
       "id": "RW-0695",

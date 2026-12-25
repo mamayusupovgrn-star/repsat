@@ -574,6 +574,36 @@
       "explanation": "Choice D is the best answer. The text says that as fog from the ocean blows through the nets, tiny drops of water stick to the mesh and drip into pipes. Choice A is incorrect because the text says rain rarely falls in the hills. Choice B is incorrect because the text never mentions wells. Choice C is incorrect because the text never mentions streams; the water comes from the fog."
     },
     {
+      "id": "RW-0350",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Art historians have long described the late landscapes of the painter Ottilie Brandvold as unfinished, pointing to the patches of bare canvas visible in many of them and assuming that her failing eyesight in old age kept her from completing the works. Conservator Jun Takemura's technical study of eleven of these paintings complicates that view. Infrared imaging revealed that Brandvold had marked out the bare areas in her preliminary drawings and then deliberately painted around them, and in several paintings she had scraped away paint to restore a bare patch she had earlier covered. Takemura does not deny that Brandvold's eyesight declined, but he argues that the bare canvas in these works was a choice she made and revised, not evidence that she lacked the ability to finish them.",
+      "prompt": "Which choice best states the main idea of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Takemura's study shows that, contrary to what art historians believed, Brandvold's eyesight did not decline in her old age."
+        },
+        {
+          "id": "B",
+          "text": "Takemura's study suggests that the bare areas in Brandvold's late landscapes were intentional rather than signs that the works were left incomplete."
+        },
+        {
+          "id": "C",
+          "text": "Takemura's study reveals that Brandvold scraped away paint from every one of her late landscapes."
+        },
+        {
+          "id": "D",
+          "text": "Takemura's study indicates that art historians have overrated the artistic value of Brandvold's late landscapes."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Takemura found that Brandvold planned the bare areas in her drawings, painted around them and sometimes scraped paint away to restore them, and he concludes that the bare canvas was a deliberate choice rather than a sign the works were unfinished. Choice A is incorrect because the text says Takemura does not deny that her eyesight declined. Choice C is incorrect because the text says she scraped away paint in several of the eleven paintings studied, not in every late landscape. Choice D is incorrect because the text concerns whether the paintings were finished, not how highly they have been valued."
+    },
+    {
       "id": "RW-0125",
       "section": "rw",
       "domain": "Information and Ideas",
@@ -1448,7 +1478,7 @@
       "section": "rw",
       "domain": "Information and Ideas",
       "skill": "Central Ideas and Details",
-      "difficulty": "hard",
+      "difficulty": "medium",
       "type": "mcq",
       "passage": "Many plants depend on fruit-eating birds to carry their seeds away from the parent plant, and ecologists have often judged a bird species' value as a seed disperser by counting how many seeds it removes. Biologist Seo-yeon Park argues that this count can mislead. Tracking two bird species in a mountain forest in Saravel, Park's team found that a large pigeon removed far more fig seeds than a small thrush did. But the pigeons tended to drop seeds beneath their roosting trees, where seedlings crowded one another and few survived, while the thrushes scattered fewer seeds into sunny forest gaps where seedlings thrived. Measured by surviving seedlings, the thrushes were the more effective dispersers. Park concludes that where a bird drops seeds can matter as much as how many it takes.",
       "prompt": "Which choice best states the main idea of the text?",
@@ -1472,6 +1502,396 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is the best answer. Park argues that counting removed seeds \"can mislead,\" and her study shows why: pigeons took more seeds, but thrushes dropped theirs in better places, so thrushes produced more surviving seedlings. Choice C states this main point. Choice A is incorrect because it reverses the finding; the pigeons removed far more fig seeds than the thrushes did. Choice B is incorrect because it describes one detail of the study rather than the point the study is used to make. Choice D is incorrect because the study looked at fig seeds in one forest, so it can't show what most plants depend on."
+    },
+    {
+      "id": "RW-0137",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "City planners often assume that planting street trees cools an urban heat island evenly, but a study led by climatologist Ines Barrocal complicates that picture. Measuring afternoon air temperatures in forty neighborhoods of the coastal city of Valmora, Barrocal's team found that tree canopy lowered temperatures substantially in neighborhoods of low, widely spaced buildings, where cooled air could circulate. In districts of tall, closely packed towers, however, the same amount of canopy produced little measurable cooling, apparently because the narrow streets limited airflow and kept warm air trapped near the ground. Barrocal argues that cities hoping to reduce urban heat should consider how their streets are built before assuming that new trees will deliver the same benefit everywhere.",
+      "prompt": "Which choice best states the main idea of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Barrocal's study shows that street trees do little to reduce temperatures in most cities and should be replaced by other cooling strategies."
+        },
+        {
+          "id": "B",
+          "text": "Barrocal's team found that districts of tall, closely packed towers have narrower streets than districts of low, widely spaced buildings do."
+        },
+        {
+          "id": "C",
+          "text": "Barrocal's study suggests that how much street trees cool a neighborhood depends partly on how densely that neighborhood is built."
+        },
+        {
+          "id": "D",
+          "text": "Barrocal argues that cities should construct lower, more widely spaced buildings so that more trees can be planted along their streets."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The study found that the same amount of tree canopy cooled low, spread-out neighborhoods a lot but cooled tightly packed tower districts very little, and Barrocal concludes that cities should consider their street layout before expecting trees to help everywhere. That is the central point of the whole text. Choice A is incorrect because the text says trees lowered temperatures substantially in some neighborhoods, and Barrocal never says trees should be replaced. Choice B is incorrect because it picks out one background detail about street width and leaves out the study's main finding about cooling. Choice D is incorrect because Barrocal only says cities should consider how their streets are built; she never recommends constructing different kinds of buildings."
+    },
+    {
+      "id": "RW-0139",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Architects who design towers covered with trees often promote them as tools for absorbing carbon dioxide. Engineer Kofi Boateng questions whether that is their main benefit. Trees on a tower must grow in heavy containers, and he calculates that the extra concrete and steel needed to support them cause more carbon emissions during construction than the trees will absorb for several decades. Boateng does not conclude that such towers are a mistake, however. His measurements of one tower in the city of Dorvane showed that its trees shaded the walls enough to cut summer cooling costs by nearly a fifth, and residents reported valuing the greenery highly. He argues that these benefits, rather than carbon absorption, make the strongest case for the design.",
+      "prompt": "Based on the text, what is true about the tower in Dorvane that Boateng measured?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its trees absorbed more carbon dioxide than was released in producing the materials that support them."
+        },
+        {
+          "id": "B",
+          "text": "Its residents reported that the trees made their apartments noticeably cooler in summer."
+        },
+        {
+          "id": "C",
+          "text": "It required less concrete and steel than most other towers covered with trees."
+        },
+        {
+          "id": "D",
+          "text": "Shade from its trees reduced the cost of cooling the building in summer by close to 20 percent."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The text says Boateng's measurements showed that the tower's trees shaded its walls enough \"to cut summer cooling costs by nearly a fifth,\" and nearly a fifth is close to 20 percent. Choice A is incorrect because it reverses his calculation: he says the support materials cause more emissions than the trees absorb for several decades. Choice B is incorrect because the residents said they valued the greenery; the cooling result came from his measurements, not from what residents reported. Choice C is incorrect because the text never compares this tower's materials with those of other towers."
+    },
+    {
+      "id": "RW-0141",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "When historian Jonas Eklund began an oral history project with retired dockworkers in the port town of Kestrel Bay, he expected their interviews to fill gaps in the shipping company's official records, which listed cargoes and schedules but said little about working conditions. The interviews did supply such details, yet Eklund found their greatest value elsewhere. Several workers described the same 1958 strike in conflicting ways: some remembered a unified walkout, while others recalled a bitter split between crews. These clashing memories revealed how the strike's meaning had been disputed within the community for decades. Eklund concluded that oral histories matter most not as a supplement to written archives but as evidence of how people interpret shared events.",
+      "prompt": "According to the text, why did Eklund come to value the dockworkers' interviews most highly?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The interviews showed that members of the community had understood a shared event in competing ways for many years."
+        },
+        {
+          "id": "B",
+          "text": "The interviews provided information about working conditions that the shipping company's records left out."
+        },
+        {
+          "id": "C",
+          "text": "The interviews corrected mistakes in the shipping company's records about cargoes and schedules."
+        },
+        {
+          "id": "D",
+          "text": "The interviews proved that the 1958 strike had been a unified walkout rather than a split between crews."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The text says Eklund found the interviews' \"greatest value\" in the workers' conflicting accounts of the 1958 strike, which showed that the strike's meaning had been disputed in the community for decades. Choice B is incorrect because the text says the interviews did provide details about working conditions, but it says their greatest value was \"elsewhere.\" Choice C is incorrect because the text never says the company's records about cargoes and schedules contained mistakes. Choice D is incorrect because the workers disagreed about the strike, so the interviews did not prove that either version was correct."
+    },
+    {
+      "id": "RW-0142",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Sewage sludge, spread on many farm fields as fertilizer, is a known source of microplastics in soil, and some researchers have proposed that these particles harm crops by altering soil structure. Soil scientist Amara Okonkwo-Reyes tested this idea by growing wheat in plots treated with sludge containing different concentrations of microplastic fibers. At the concentrations typically found on farms today, wheat yields did not differ measurably from those in untreated plots. At much higher concentrations, however, the fibers loosened the soil enough that it dried out faster, and yields fell. Okonkwo-Reyes cautions that her results do not show current levels to be harmless in the long run, since fibers build up with each application, but they suggest that the threat to yields is not yet immediate.",
+      "prompt": "Which choice best states the main idea of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Okonkwo-Reyes's experiment shows that microplastics pose no risk to wheat because the fibers do not change the structure of farm soil."
+        },
+        {
+          "id": "B",
+          "text": "Okonkwo-Reyes's experiment demonstrates that farmers should stop spreading sewage sludge on fields because each application adds more microplastic fibers."
+        },
+        {
+          "id": "C",
+          "text": "Okonkwo-Reyes's experiment found that soil containing very high concentrations of microplastic fibers dries out faster than untreated soil does."
+        },
+        {
+          "id": "D",
+          "text": "Okonkwo-Reyes's experiment suggests that microplastic fibers at the levels now typical on farms do not immediately reduce wheat yields, although much higher levels did."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The experiment found no measurable drop in wheat yields at today's typical concentrations but lower yields at much higher concentrations, and Okonkwo-Reyes concludes that the threat to yields \"is not yet immediate.\" Choice D captures both parts of that finding. Choice A is incorrect because at high concentrations the fibers did change the soil, loosening it so it dried out faster, and Okonkwo-Reyes warns that current levels may not be harmless in the long run. Choice B is incorrect because Okonkwo-Reyes never tells farmers to stop using sewage sludge. Choice C is incorrect because it describes only one result of the experiment and leaves out the main finding about typical farm levels."
+    },
+    {
+      "id": "RW-0144",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Mirela had translated her grandmother's folk tale into English sentence by sentence, and every sentence was accurate. Yet when she read the story of the clever goat aloud to her cousin's children, they fidgeted through the very scenes that had made her laugh as a child. That night she laid the two versions side by side. In the original, the goat repeated its boast three times, each time a little louder, and her grandmother's listeners had always chanted it along with her. In English, Mirela had trimmed the repetitions as clumsy. She picked up her pen and began restoring them, realizing that what she had cut was not decoration but the very place where the audience joined in the telling.",
+      "prompt": "Which choice best states the main idea of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Mirela discovers that her translation contains errors that changed the meaning of her grandmother's tale."
+        },
+        {
+          "id": "B",
+          "text": "Mirela realizes that by removing repetitions she found awkward, she cut a feature that drew listeners into the tale."
+        },
+        {
+          "id": "C",
+          "text": "Mirela learns that her cousin's children prefer stories about clever animals to other kinds of folk tales."
+        },
+        {
+          "id": "D",
+          "text": "Mirela concludes that folk tales cannot be translated into English without losing the humor they once had for her."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The children are bored, Mirela compares the versions, and she realizes that the repeated boast she had trimmed \"as clumsy\" was actually where listeners chanted along and joined in. She then starts putting the repetitions back. Choice A is incorrect because the text says every sentence of her translation was accurate. Choice C is incorrect because the text never says what kinds of stories the children prefer; they were bored by her version of this tale. Choice D is incorrect because Mirela begins restoring the repetitions, which suggests she believes the tale can be translated well, not that it can't."
+    },
+    {
+      "id": "RW-0346",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Historians often date a region's adoption of a new crop by the year the crop first appears in tax records, reasoning that officials documented taxable harvests carefully. Agricultural historian Yesenia Calderón argues that this method consistently makes adoption appear later than it was. Studying the valley of Arandel, she compared its tax rolls with the inventories of local seed merchants and with letters written by farming families. The letters mention potatoes growing in household gardens nearly forty years before the crop appears in the tax rolls, and merchants were selling seed potatoes in quantity some twenty years before the first taxed harvest. Calderón suggests that a crop typically enters tax records only once it is grown on a scale large enough to interest officials, so the records capture the moment it became commercially important rather than the moment it arrived.",
+      "prompt": "Which choice best states the main idea of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Calderón's research shows that potatoes were grown in Arandel nearly forty years earlier than in any other region."
+        },
+        {
+          "id": "B",
+          "text": "Calderón's research suggests that seed merchants' inventories are more reliable historical sources than farming families' letters are."
+        },
+        {
+          "id": "C",
+          "text": "Calderón's research reveals that farmers in Arandel concealed their potato harvests from officials in order to avoid taxes."
+        },
+        {
+          "id": "D",
+          "text": "Calderón's research indicates that tax records may show when a crop became commercially significant rather than when farmers first began growing it."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Calderón found that letters and merchant inventories show potatoes in Arandel decades before they appear in tax rolls, and she concludes that crops enter tax records only once they are grown on a large scale, so the records reflect commercial importance rather than first arrival. Choice A is incorrect because the forty-year gap is between the letters and Arandel's own tax rolls; the text never compares Arandel with other regions. Choice B is incorrect because Calderón uses both the inventories and the letters as evidence and never ranks one above the other. Choice C is incorrect because Calderón explains the gap by the small scale of early growing, not by farmers hiding their harvests."
+    },
+    {
+      "id": "RW-0347",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Mr. Thorne had kept the accounts of the Hollins mill for thirty years, and in all that time no column of his had ever failed to balance. He was accordingly much surprised, on the morning of his retirement, to find that the clerks had prepared for him not the customary purse of coins but a bound volume, in which each of them had set down some small kindness he had shown them (a debt quietly forgiven here, an afternoon's leave granted there) that he had never troubled to record. He turned the pages slowly. It seemed to him, as he read, that he had been keeping a second ledger all those years without knowing it, and that of the two, this was the one he would have been less willing to lose.",
+      "prompt": "Which choice best states the main idea of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Thorne is disappointed that the clerks have given him a book instead of the customary purse of coins."
+        },
+        {
+          "id": "B",
+          "text": "At his retirement, Thorne comes to see that the unrecorded kindnesses he showed the clerks matter more to him than his careful official accounts."
+        },
+        {
+          "id": "C",
+          "text": "Thorne discovers that his accounts for the mill contain errors that he had failed to notice for thirty years."
+        },
+        {
+          "id": "D",
+          "text": "The clerks resent Thorne for having kept exact records of the debts they owed to the mill."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The clerks' book records kindnesses Thorne never wrote down, and as he reads it he feels he has been keeping \"a second ledger\" that he would be less willing to lose than his official accounts. Choice A is incorrect because Thorne is described as surprised, and his slow, moved reading of the book shows he values it rather than feeling disappointed. Choice C is incorrect because the text says none of his columns ever failed to balance; the \"second ledger\" is a comparison, not a reference to errors. Choice D is incorrect because the clerks' book celebrates Thorne's kindness, including debts he forgave, so they do not resent him."
+    },
+    {
+      "id": "RW-0351",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "The following text is from a poem.\n\nMy mother's hands knew weather before the sky did:\nshe'd press a palm to the barn's north wall at dusk\nand say tomorrow, rain, and it would rain.\nI have her hands, the same square nails, the scar\nthe baler gave us both in different summers,\nbut when I touch that wall I feel only boards,\ncool, a little damp, telling me nothing.\nStill, every evening, I go out and listen.",
+      "prompt": "Which choice best states the main idea of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The speaker learns to predict the weather by copying the mother's habit of touching the barn wall."
+        },
+        {
+          "id": "B",
+          "text": "The speaker regrets that the baler injured both the speaker and the speaker's mother."
+        },
+        {
+          "id": "C",
+          "text": "The speaker suspects that the mother's predictions about the weather were usually wrong."
+        },
+        {
+          "id": "D",
+          "text": "The speaker keeps up the mother's evening ritual even though the speaker has not inherited the ability that gave it meaning."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The speaker shares the mother's hands and even the same scar, but when the speaker touches the barn wall, the boards are \"telling me nothing\"; the final line shows that the speaker still goes out every evening to listen anyway. Choice A is incorrect because the speaker feels only boards and learns nothing about the weather from touching the wall. Choice B is incorrect because the scar is mentioned as one of the traits the speaker shares with the mother, not as a source of regret. Choice C is incorrect because the poem says that when the mother predicted rain, \"it would rain,\" so her predictions were right."
+    },
+    {
+      "id": "RW-0352",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Earthquake early-warning systems work by detecting the first, faster-moving seismic waves near a quake's origin and sending out alerts before the slower, more destructive waves arrive. Because electronic signals travel far faster than seismic waves, an alert can reach a city seconds before strong shaking begins. Seismologist Ngozi Adeyemi-Hart points out, however, that the systems help least where shaking is worst. Places closest to the origin feel the strongest shaking but receive little or no warning, since destructive waves reach them almost as soon as the quake is detected; places farther away receive longer warnings but usually feel weaker shaking. Adeyemi-Hart therefore argues that early-warning systems should be promoted as one layer of protection alongside strict building codes, not as a replacement for them.",
+      "prompt": "Which choice best states the main idea of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Adeyemi-Hart argues that because early-warning systems give the least warning where shaking is strongest, they should supplement rather than replace protections such as building codes."
+        },
+        {
+          "id": "B",
+          "text": "Adeyemi-Hart argues that early-warning systems are not worth building because they fail to warn the places closest to an earthquake's origin."
+        },
+        {
+          "id": "C",
+          "text": "Adeyemi-Hart explains that because electronic signals travel faster than seismic waves, alerts can arrive seconds before strong shaking."
+        },
+        {
+          "id": "D",
+          "text": "Adeyemi-Hart finds that places far from an earthquake's origin usually experience stronger shaking than places nearby."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Adeyemi-Hart points out that places nearest the origin feel the worst shaking but get little or no warning, and she concludes that early-warning systems should be one layer of protection alongside building codes, not a replacement for them. Choice B is incorrect because she still supports the systems as one layer of protection; she never says they aren't worth building. Choice C is incorrect because it describes only how the systems work, which is background to her argument rather than its main point. Choice D is incorrect because it reverses the text, which says places farther away usually feel weaker shaking."
+    },
+    {
+      "id": "RW-0353",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Male fiddler crabs wave a single oversized claw to attract females, and biologists long assumed that females simply prefer males with the largest claws. Behavioral ecologist Lucía Barrantes-Wood found a more complicated pattern among crabs on the mudflats of the Merrow Estuary. When she showed females robotic crab models waving claws of different sizes at the same speed, they favored the larger claws. But when a smaller claw was waved faster than a larger one, females approached the faster waver about as often as the larger one, except when temperatures were low, in which case they consistently chose the larger claw. Barrantes-Wood suggests that because cold slows every crab's movements, waving speed may reveal less about a male's vigor in cold conditions, leading females to rely on claw size instead.",
+      "prompt": "Based on the text, what is true about the females Barrantes-Wood studied when temperatures were low?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They approached faster-waving models about as often as they approached models with larger claws."
+        },
+        {
+          "id": "B",
+          "text": "They stopped responding to the waving robotic models altogether."
+        },
+        {
+          "id": "C",
+          "text": "They consistently chose the larger claw even when a smaller claw was being waved faster."
+        },
+        {
+          "id": "D",
+          "text": "They preferred models with smaller claws because those claws could be waved faster in the cold."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The text says that when a smaller claw was waved faster than a larger one, females usually chose about evenly, except at low temperatures, when \"they consistently chose the larger claw.\" Choice A is incorrect because it describes how the females behaved when it was not cold. Choice B is incorrect because the text says the females kept choosing a claw in the cold; they did not stop responding. Choice D is incorrect because it reverses the finding: in the cold, females chose the larger claws, not the smaller ones."
+    },
+    {
+      "id": "RW-0354",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Handwritten household recipe books from the 1700s survive in large numbers, and food historians have often treated them as records of what families ate. Historian Imogen Achterberg cautions that this approach overlooks how the books were actually assembled. Examining dozens of books from estates in the region of Halverhaven, she found that many recipes had been copied from printed cookbooks or from neighbors' collections, often with no sign that they had ever been tried. Only some entries bear marks of use, such as revised quantities, stains, or notes like \"too sweet, use less.\" Achterberg argues that the books are better understood as collections of possibilities that households gathered and exchanged, and that only the annotated recipes can safely be taken as evidence of what was actually cooked.",
+      "prompt": "Which choice best states the main idea of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Achterberg argues that historians should stop using recipe books from the 1700s as evidence because most of their recipes were copied from other sources."
+        },
+        {
+          "id": "B",
+          "text": "Achterberg argues that recipe books from the 1700s largely record recipes that households collected, so only entries showing signs of use reliably indicate what families cooked."
+        },
+        {
+          "id": "C",
+          "text": "Achterberg found that households in Halverhaven rarely cooked the recipes they had copied from printed cookbooks."
+        },
+        {
+          "id": "D",
+          "text": "Achterberg found that the annotated recipes in the Halverhaven books were more often for sweet dishes than for savory ones."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Achterberg found that many recipes were copied with no sign they were tried and concludes that the books are collections of possibilities, with only the annotated recipes serving as safe evidence of what was cooked. Choice A is incorrect because she says the annotated recipes can still be used as evidence, so she does not reject the books entirely. Choice C is incorrect because her point is that unmarked recipes give no evidence either way; a lack of signs that a recipe was tried doesn't show it was rarely cooked. Choice D is incorrect because \"too sweet\" is a single example of a note, and the text never compares how many sweet and savory recipes were annotated."
+    },
+    {
+      "id": "RW-0738",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Marine biologist Joaquin Adeleke asked three generations of fishers in the village of Punta Serra how many groupers they had caught on a good day in their first years of fishing. The oldest remembered about twenty-five; their children, ten; their grandchildren, three. Each group said that fishing had become somewhat worse since they started. No group, however, described the sea as ruined, though a drop from twenty-five fish to fewer than three would seem to call for the word. Adeleke observes that people judge a loss by the abundance they themselves first knew.",
+      "prompt": "Based on the text, why did no generation of fishers describe the sea as ruined?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each generation was still able to catch as many groupers on a good day as they had when they began."
+        },
+        {
+          "id": "B",
+          "text": "The older fishers had never told the younger ones how many groupers they used to catch."
+        },
+        {
+          "id": "C",
+          "text": "Each generation compared the sea only with what it had been like when they began to fish."
+        },
+        {
+          "id": "D",
+          "text": "The fishers believed that the groupers would return if they were left alone for a time."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Adeleke says that people judge a loss by \"the abundance they themselves first knew.\" Each generation had seen only part of the decline, so to each it seemed modest. Choice A is incorrect because each group said that fishing had become worse since they started. Choice B is incorrect because the text does not say what the generations told one another, and even the oldest fishers did not call the sea ruined. Choice D is incorrect because the text says nothing about what the fishers expected to happen in the future."
+    },
+    {
+      "id": "RW-0953",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "The following text is from a short story. Bram has come home after eleven years.\n\nHis brother showed him everything: the new well, the new roof, the road that now ran all the way to the gate. Bram admired each of them. At supper he reached behind him, without looking, for the salt, and his hand met the wall. \"We moved the shelf,\" said his brother. \"Years ago.\" Bram said that it was better where it was now. For the rest of the meal he kept his hands on the table and asked for what he needed.",
+      "prompt": "Which choice best states the main idea of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Bram is annoyed with his brother for changing the house without asking him."
+        },
+        {
+          "id": "B",
+          "text": "Bram regrets that he did not help his brother with the work on the house."
+        },
+        {
+          "id": "C",
+          "text": "Bram is impressed by how much his brother has improved the house while he was away."
+        },
+        {
+          "id": "D",
+          "text": "Bram comes to feel that he is a guest in a house that he once knew by heart."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Bram praises the changes, but when he reaches for the salt out of habit, he finds that the house he remembers is gone. Afterward he keeps his hands still and asks for things, as a guest would. Choice A is incorrect because Bram says that the shelf is better where it is, and his quiet care for the rest of the meal suggests unease, not annoyance. Choice B is incorrect because Bram looks at the well, the roof, and the road, but nothing suggests that he wishes he had helped with them. Choice C is incorrect because Bram admires the changes aloud, but his behavior after he reaches for the salt shows a feeling that his praise doesn't express."
     },
     {
       "id": "RW-0136",
@@ -1504,34 +1924,34 @@
       "explanation": "Choice C is the best answer. The text says the team favors wide surveys because errors from poorly measured galaxies \"can be corrected statistically,\" while an unrepresentative sample of sky cannot be fixed. Choice C restates that reason. Choice A is incorrect because it reverses the text: wide surveys spend less time on each patch and measure faint galaxies poorly. Choice B is incorrect because the text says every survey must average the distortions of millions of galaxies to detect dark matter. Choice D is incorrect because the text never compares how strongly dark matter affects faint and bright galaxies."
     },
     {
-      "id": "RW-0137",
+      "id": "RW-0954",
       "section": "rw",
       "domain": "Information and Ideas",
       "skill": "Central Ideas and Details",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "City planners often assume that planting street trees cools an urban heat island evenly, but a study led by climatologist Ines Barrocal complicates that picture. Measuring afternoon air temperatures in forty neighborhoods of the coastal city of Valmora, Barrocal's team found that tree canopy lowered temperatures substantially in neighborhoods of low, widely spaced buildings, where cooled air could circulate. In districts of tall, closely packed towers, however, the same amount of canopy produced little measurable cooling, apparently because the narrow streets limited airflow and kept warm air trapped near the ground. Barrocal argues that cities hoping to reduce urban heat should consider how their streets are built before assuming that new trees will deliver the same benefit everywhere.",
+      "passage": "In 1890, the town of Cressing planted elms along both sides of its main street, and in 1974 a disease killed every one of them. The town replaced them with maples. This time, however, it planted other trees as well: lindens, oaks, and a few species that no one in Cressing could name. Older residents grumble that the street has never looked right since. They have a point. A row of matching trees is a fine sight. It is also, as the town learned in 1974, a single tree as far as a disease is concerned.",
       "prompt": "Which choice best states the main idea of the text?",
       "choices": [
         {
           "id": "A",
-          "text": "Barrocal's study shows that street trees do little to reduce temperatures in most cities and should be replaced by other cooling strategies."
+          "text": "The disease that killed Cressing's elms could have been stopped if the town had acted sooner."
         },
         {
           "id": "B",
-          "text": "Barrocal's team found that districts of tall, closely packed towers have narrower streets than districts of low, widely spaced buildings do."
+          "text": "The mixture of trees on Cressing's main street looks less orderly than the old elms did, but it is safer."
         },
         {
           "id": "C",
-          "text": "Barrocal's study suggests that how much street trees cool a neighborhood depends partly on how densely that neighborhood is built."
+          "text": "Older residents of Cressing do not understand why the town planted more than one kind of tree."
         },
         {
           "id": "D",
-          "text": "Barrocal argues that cities should construct lower, more widely spaced buildings so that more trees can be planted along their streets."
+          "text": "Cressing should have replaced its elms with maples alone so that the street would look as it once did."
         }
       ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. The study found that the same amount of tree canopy cooled low, spread-out neighborhoods a lot but cooled tightly packed tower districts very little, and Barrocal concludes that cities should consider their street layout before expecting trees to help everywhere. That is the central point of the whole text. Choice A is incorrect because the text says trees lowered temperatures substantially in some neighborhoods, and Barrocal never says trees should be replaced. Choice B is incorrect because it picks out one background detail about street width and leaves out the study's main finding about cooling. Choice D is incorrect because Barrocal only says cities should consider how their streets are built; she never recommends constructing different kinds of buildings."
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The text grants that the residents \"have a point\" about how the street looks. It then explains, through the image of \"a single tree,\" that matching trees can all be lost to one disease, which a mixture prevents. Choice A is incorrect because the text doesn't say that anything could have stopped the disease once it arrived. Choice C is incorrect because the text reports only that the residents dislike how the street looks, and it says that they have a point. Choice D is incorrect because the text grants that matching trees look fine but ends by showing the danger of planting them."
     },
     {
       "id": "RW-0138",
@@ -1564,34 +1984,34 @@
       "explanation": "Choice A is the best answer. Solvang confirms that the willows recovered, but he points to other changes during the same period and to equal recovery where wolves rarely went, and he concludes that the recovery \"likely has several causes.\" Choice A sums up that conclusion. Choice B is incorrect because the text never says wolves had no effect on deer, and Solvang says wolves \"may have contributed\" to the recovery. Choice C is incorrect because it states only one piece of evidence Solvang found, not the conclusion that evidence supports. Choice D is incorrect because Solvang does not name hunting as the single cause; he says the change likely has several causes, possibly including wolves."
     },
     {
-      "id": "RW-0139",
+      "id": "RW-0955",
       "section": "rw",
       "domain": "Information and Ideas",
       "skill": "Central Ideas and Details",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Architects who design towers covered with trees often promote them as tools for absorbing carbon dioxide. Engineer Kofi Boateng questions whether that is their main benefit. Trees on a tower must grow in heavy containers, and he calculates that the extra concrete and steel needed to support them cause more carbon emissions during construction than the trees will absorb for several decades. Boateng does not conclude that such towers are a mistake, however. His measurements of one tower in the city of Dorvane showed that its trees shaded the walls enough to cut summer cooling costs by nearly a fifth, and residents reported valuing the greenery highly. He argues that these benefits, rather than carbon absorption, make the strongest case for the design.",
-      "prompt": "Based on the text, what is true about the tower in Dorvane that Boateng measured?",
+      "passage": "Historian Annika Bose has studied the tax rolls of Merrin for the year 1665, when plague struck the city. The number of households that paid tax fell by a third, and earlier historians took this to mean that a third of the households had died out. Bose compared the rolls with those of three nearby villages. There the number of households rose sharply in 1665 and fell again in 1667, just as the number in Merrin was recovering. The plague did kill many people in Merrin, she writes, but the tax rolls are a poor place to count them.",
+      "prompt": "Based on the text, which statement about Merrin would Bose most likely agree with?",
       "choices": [
         {
           "id": "A",
-          "text": "Its trees absorbed more carbon dioxide than was released in producing the materials that support them."
+          "text": "The fall in the number of taxpaying households in Merrin largely reflects people who fled the plague and later returned."
         },
         {
           "id": "B",
-          "text": "Its residents reported that the trees made their apartments noticeably cooler in summer."
+          "text": "The plague of 1665 did more harm to the villages near Merrin than to Merrin itself."
         },
         {
           "id": "C",
-          "text": "It required less concrete and steel than most other towers covered with trees."
+          "text": "The plague killed fewer people in Merrin than in other cities of the same size."
         },
         {
           "id": "D",
-          "text": "Shade from its trees reduced the cost of cooling the building in summer by close to 20 percent."
+          "text": "Officials in Merrin stopped keeping accurate tax rolls while the plague was in the city."
         }
       ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. The text says Boateng's measurements showed that the tower's trees shaded its walls enough \"to cut summer cooling costs by nearly a fifth,\" and nearly a fifth is close to 20 percent. Choice A is incorrect because it reverses his calculation: he says the support materials cause more emissions than the trees absorb for several decades. Choice B is incorrect because the residents said they valued the greenery; the cooling result came from his measurements, not from what residents reported. Choice C is incorrect because the text never compares this tower's materials with those of other towers."
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The villages gained households just as Merrin lost them, and lost households just as Merrin gained them back. This pattern suggests that many households left the city and came home, so the rolls can't be used to count deaths. Choice B is incorrect because the number of households in the villages rose in 1665, and the text says nothing about deaths there. Choice C is incorrect because the text doesn't compare Merrin with other cities. Choice D is incorrect because Bose doesn't say that the rolls are inaccurate; she says that they don't show how many people died."
     },
     {
       "id": "RW-0140",
@@ -1624,64 +2044,64 @@
       "explanation": "Choice B is the best answer. The text says Ferreyra-Haas thinks the manuals were written for students and show ornaments in their simplest, most predictable forms, while skilled performers of the era varied their ornaments from one performance to the next, and it says she improvises \"for this reason.\" In other words, the manuals capture a beginner's version of a practice that experts handled flexibly. Choice A is incorrect because although she believes the manuals were written for students, she still treats them as \"a guide to the style's vocabulary,\" so she doesn't think they reveal little about the style. Choice C is incorrect because the text says skilled performers varied their ornaments from one performance to the next, so there was no single exact version to recreate; she improvises to follow their flexible practice, not to copy particular ornaments. Choice D is incorrect because the text never discusses what modern audiences prefer; the word \"predictable\" describes the manuals' ornaments, not audiences' tastes."
     },
     {
-      "id": "RW-0141",
+      "id": "RW-0956",
       "section": "rw",
       "domain": "Information and Ideas",
       "skill": "Central Ideas and Details",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "When historian Jonas Eklund began an oral history project with retired dockworkers in the port town of Kestrel Bay, he expected their interviews to fill gaps in the shipping company's official records, which listed cargoes and schedules but said little about working conditions. The interviews did supply such details, yet Eklund found their greatest value elsewhere. Several workers described the same 1958 strike in conflicting ways: some remembered a unified walkout, while others recalled a bitter split between crews. These clashing memories revealed how the strike's meaning had been disputed within the community for decades. Eklund concluded that oral histories matter most not as a supplement to written archives but as evidence of how people interpret shared events.",
-      "prompt": "According to the text, why did Eklund come to value the dockworkers' interviews most highly?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "The interviews showed that members of the community had understood a shared event in competing ways for many years."
-        },
-        {
-          "id": "B",
-          "text": "The interviews provided information about working conditions that the shipping company's records left out."
-        },
-        {
-          "id": "C",
-          "text": "The interviews corrected mistakes in the shipping company's records about cargoes and schedules."
-        },
-        {
-          "id": "D",
-          "text": "The interviews proved that the 1958 strike had been a unified walkout rather than a split between crews."
-        }
-      ],
-      "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. The text says Eklund found the interviews' \"greatest value\" in the workers' conflicting accounts of the 1958 strike, which showed that the strike's meaning had been disputed in the community for decades. Choice B is incorrect because the text says the interviews did provide details about working conditions, but it says their greatest value was \"elsewhere.\" Choice C is incorrect because the text never says the company's records about cargoes and schedules contained mistakes. Choice D is incorrect because the workers disagreed about the strike, so the interviews did not prove that either version was correct."
-    },
-    {
-      "id": "RW-0142",
-      "section": "rw",
-      "domain": "Information and Ideas",
-      "skill": "Central Ideas and Details",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "Sewage sludge, spread on many farm fields as fertilizer, is a known source of microplastics in soil, and some researchers have proposed that these particles harm crops by altering soil structure. Soil scientist Amara Okonkwo-Reyes tested this idea by growing wheat in plots treated with sludge containing different concentrations of microplastic fibers. At the concentrations typically found on farms today, wheat yields did not differ measurably from those in untreated plots. At much higher concentrations, however, the fibers loosened the soil enough that it dried out faster, and yields fell. Okonkwo-Reyes cautions that her results do not show current levels to be harmless in the long run, since fibers build up with each application, but they suggest that the threat to yields is not yet immediate.",
+      "passage": "Asked why her maps of the ocean floor leave so much blank, cartographer Thandeka Rourke likes to bring out an atlas from 1950. It shows the same waters covered from edge to edge with smooth, confident contour lines. Its makers had about forty measurements to work with. They drew the rest, Rourke says, the way one might draw a face after glimpsing an ear. Her own map draws on nine million measurements and shows far less. Students often assume that the older atlas is the better informed of the two. Rourke does not blame them: it was designed to look that way.",
       "prompt": "Which choice best states the main idea of the text?",
       "choices": [
         {
           "id": "A",
-          "text": "Okonkwo-Reyes's experiment shows that microplastics pose no risk to wheat because the fibers do not change the structure of farm soil."
+          "text": "Rourke hopes to fill in the blank areas of her map when more measurements have been made."
         },
         {
           "id": "B",
-          "text": "Okonkwo-Reyes's experiment demonstrates that farmers should stop spreading sewage sludge on fields because each application adds more microplastic fibers."
+          "text": "Rourke's map is less useful to students than the 1950 atlas because it shows less of the ocean floor."
         },
         {
           "id": "C",
-          "text": "Okonkwo-Reyes's experiment found that soil containing very high concentrations of microplastic fibers dries out faster than untreated soil does."
+          "text": "The blank areas on Rourke's map reflect honesty about what is unknown, not a lack of information."
         },
         {
           "id": "D",
-          "text": "Okonkwo-Reyes's experiment suggests that microplastic fibers at the levels now typical on farms do not immediately reduce wheat yields, although much higher levels did."
+          "text": "The makers of the 1950 atlas had more confidence in their measurements than Rourke has in hers."
         }
       ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. The experiment found no measurable drop in wheat yields at today's typical concentrations but lower yields at much higher concentrations, and Okonkwo-Reyes concludes that the threat to yields \"is not yet immediate.\" Choice D captures both parts of that finding. Choice A is incorrect because at high concentrations the fibers did change the soil, loosening it so it dried out faster, and Okonkwo-Reyes warns that current levels may not be harmless in the long run. Choice B is incorrect because Okonkwo-Reyes never tells farmers to stop using sewage sludge. Choice C is incorrect because it describes only one result of the experiment and leaves out the main finding about typical farm levels."
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The 1950 atlas filled its page although it rested on about forty measurements. Rourke's map rests on millions but leaves blank what hasn't been measured, so its gaps show honesty rather than ignorance. Choice A is incorrect because the text doesn't mention any plan to complete the map. Choice B is incorrect because the text says that students misjudge the two maps, not that the older atlas serves them better. Choice D is incorrect because the text says that the atlas looks confident, not that its makers trusted their few measurements more than Rourke trusts hers."
+    },
+    {
+      "id": "RW-0957",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "The following text is from a poem.\n\nThe tailor kept a coat that no one claimed.\nEach spring he brushed it, moved the hook, and aired it.\n\"He'll have grown stout by now,\" he'd say, and let\nthe seams out by the width of half a thumb.\nThe year he shut the shop, he let them out\nonce more, and wrote his home address inside.",
+      "prompt": "Which choice best states the main idea of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The tailor has decided to keep the coat for himself."
+        },
+        {
+          "id": "B",
+          "text": "The tailor goes on caring for a customer who may never come back."
+        },
+        {
+          "id": "C",
+          "text": "The tailor is too proud of his work to let a customer leave with a coat that does not fit."
+        },
+        {
+          "id": "D",
+          "text": "The tailor closes his shop because so many customers fail to claim their coats."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The tailor adjusts an unclaimed coat year after year to fit a man he hasn't seen, and when the shop closes, he writes his home address in it so that the owner can still find him. Choice A is incorrect because the tailor lets out the seams to fit the owner and writes his address inside, which suggests that he still means the coat for the man. Choice C is incorrect because the coat's owner hasn't come for it, and the tailor's yearly changes imagine how the man may have aged; nothing suggests pride. Choice D is incorrect because the text mentions one unclaimed coat and doesn't say why the shop closes."
     },
     {
       "id": "RW-0143",
@@ -1714,94 +2134,94 @@
       "explanation": "Choice A is the best answer. The text says obsidian from the nearby source \"appeared mainly in burials, shaped into finely made blades,\" while obsidian from the distant source turned up in household trash as ordinary scraping tools. Choice B is incorrect because it swaps the two sources: the distant obsidian was found in household trash, not mainly in burials. Choice C is incorrect because the text links scraping tools to the distant source and fine blades to the nearby source, so the two were not used in equal amounts. Choice D is incorrect because the text says obsidian from each source has a distinct chemical signature, and her findings depend on telling the two sources apart."
     },
     {
-      "id": "RW-0144",
+      "id": "RW-0958",
       "section": "rw",
       "domain": "Information and Ideas",
       "skill": "Central Ideas and Details",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Mirela had translated her grandmother's folk tale into English sentence by sentence, and every sentence was accurate. Yet when she read the story of the clever goat aloud to her cousin's children, they fidgeted through the very scenes that had made her laugh as a child. That night she laid the two versions side by side. In the original, the goat repeated its boast three times, each time a little louder, and her grandmother's listeners had always chanted it along with her. In English, Mirela had trimmed the repetitions as clumsy. She picked up her pen and began restoring them, realizing that what she had cut was not decoration but the very place where the audience joined in the telling.",
-      "prompt": "Which choice best states the main idea of the text?",
+      "passage": "Biologist Oluwaseun Pratt wanted to know how desert mice find water in the Karsa Basin, where it may not rain for three years. For two summers he looked for hidden springs, and he followed marked mice every night to see where they drank. He never saw one drink. The answer came from a student who had been asked to weigh the seeds in the animals' burrows. Seeds taken from deep in the burrows weighed nearly a tenth more than seeds of the same kind gathered from the ground above. The air in a closed burrow is damp with the mice's own breath, and dry seeds soak the moisture up.",
+      "prompt": "According to the text, how do the mice in the Karsa Basin get water?",
       "choices": [
         {
           "id": "A",
-          "text": "Mirela discovers that her translation contains errors that changed the meaning of her grandmother's tale."
+          "text": "They breathe in moisture that dry seeds give off inside the burrow."
         },
         {
           "id": "B",
-          "text": "Mirela realizes that by removing repetitions she found awkward, she cut a feature that drew listeners into the tale."
+          "text": "They gather heavier seeds, which contain more water, and leave the lighter ones on the ground."
         },
         {
           "id": "C",
-          "text": "Mirela learns that her cousin's children prefer stories about clever animals to other kinds of folk tales."
+          "text": "They eat stored seeds that have absorbed moisture from the air of the burrow."
         },
         {
           "id": "D",
-          "text": "Mirela concludes that folk tales cannot be translated into English without losing the humor they once had for her."
+          "text": "They drink from springs that lie so deep that Pratt could not find them."
         }
       ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. The children are bored, Mirela compares the versions, and she realizes that the repeated boast she had trimmed \"as clumsy\" was actually where listeners chanted along and joined in. She then starts putting the repetitions back. Choice A is incorrect because the text says every sentence of her translation was accurate. Choice C is incorrect because the text never says what kinds of stories the children prefer; they were bored by her version of this tale. Choice D is incorrect because Mirela begins restoring the repetitions, which suggests she believes the tale can be translated well, not that it can't."
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The seeds deep in the burrows weigh more because they soak up moisture from air that is damp with the mice's breath. The text presents this finding as \"the answer\" to how the mice get water. Choice A is incorrect because this reverses the process: the seeds take in the moisture that the mice breathe out. Choice B is incorrect because the seeds in the burrows are of the same kind as those above and become heavier after they are stored. Choice D is incorrect because Pratt looked for hidden springs and followed the mice every night but never saw one drink."
     },
     {
-      "id": "RW-0346",
+      "id": "RW-0959",
       "section": "rw",
       "domain": "Information and Ideas",
       "skill": "Central Ideas and Details",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Historians often date a region's adoption of a new crop by the year the crop first appears in tax records, reasoning that officials documented taxable harvests carefully. Agricultural historian Yesenia Calderón argues that this method consistently makes adoption appear later than it was. Studying the valley of Arandel, she compared its tax rolls with the inventories of local seed merchants and with letters written by farming families. The letters mention potatoes growing in household gardens nearly forty years before the crop appears in the tax rolls, and merchants were selling seed potatoes in quantity some twenty years before the first taxed harvest. Calderón suggests that a crop typically enters tax records only once it is grown on a scale large enough to interest officials, so the records capture the moment it became commercially important rather than the moment it arrived.",
+      "passage": "When the violinist Corin Achebe lost the use of two fingers, he was forty and famous. He did not, as the newspapers later had it, \"overcome\" the injury. He went back to the pieces that he had played a thousand times and found that most could no longer be played. So he asked which notes the music could do without. The recordings that followed are thinner than his early ones, and there are listeners who will not have them in the house. Achebe himself could not bear to hear the early ones again. They were, he said, the work of a man who had never been made to choose.",
       "prompt": "Which choice best states the main idea of the text?",
       "choices": [
         {
           "id": "A",
-          "text": "Calderón's research shows that potatoes were grown in Arandel nearly forty years earlier than in any other region."
+          "text": "Achebe's injury led him to a sparer way of playing that he came to value above his earlier style."
         },
         {
           "id": "B",
-          "text": "Calderón's research suggests that seed merchants' inventories are more reliable historical sources than farming families' letters are."
+          "text": "Achebe's listeners came to prefer his later recordings once they learned about his injury."
         },
         {
           "id": "C",
-          "text": "Calderón's research reveals that farmers in Arandel concealed their potato harvests from officials in order to avoid taxes."
+          "text": "Achebe's later recordings disappointed him because they lacked the richness of his early ones."
         },
         {
           "id": "D",
-          "text": "Calderón's research indicates that tax records may show when a crop became commercially significant rather than when farmers first began growing it."
+          "text": "Achebe recovered from his injury well enough to play the pieces that had made him famous."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. After the injury, Achebe had to ask \"which notes the music could do without.\" He came to dislike his early recordings as the work of someone who \"had never been made to choose,\" so he valued the choices that the injury forced on him. Choice B is incorrect because the text mentions only listeners who refuse to own the later recordings. Choice C is incorrect because it is some listeners who reject the later recordings; Achebe himself couldn't bear to hear the early ones. Choice D is incorrect because the text rejects the idea that he \"overcame\" the injury and says that most of the pieces could no longer be played."
+    },
+    {
+      "id": "RW-0960",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "It is often said that the Tessaly script has never been deciphered because so few examples of it survive. In fact there are more than two thousand. The trouble, linguist Imre Falk points out, is what they are. Nearly all of them are clay tags that were once tied to sacks of grain, and nearly all say the same thing, or seem to: a sign for a place, a sign for a number, a sign for barley. Falk would gladly trade the lot for a single letter from someone with a grievance.",
+      "prompt": "Which choice best states the main idea of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The Tessaly script was used only by people who bought and sold grain."
+        },
+        {
+          "id": "B",
+          "text": "The Tessaly script remains undeciphered because too few examples of it survive."
+        },
+        {
+          "id": "C",
+          "text": "Falk believes that a letter written in the Tessaly script will eventually be found."
+        },
+        {
+          "id": "D",
+          "text": "The Tessaly script remains undeciphered because the surviving examples of it are too much alike."
         }
       ],
       "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. Calderón found that letters and merchant inventories show potatoes in Arandel decades before they appear in tax rolls, and she concludes that crops enter tax records only once they are grown on a large scale, so the records reflect commercial importance rather than first arrival. Choice A is incorrect because the forty-year gap is between the letters and Arandel's own tax rolls; the text never compares Arandel with other regions. Choice B is incorrect because Calderón uses both the inventories and the letters as evidence and never ranks one above the other. Choice C is incorrect because Calderón explains the gap by the small scale of early growing, not by farmers hiding their harvests."
-    },
-    {
-      "id": "RW-0347",
-      "section": "rw",
-      "domain": "Information and Ideas",
-      "skill": "Central Ideas and Details",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "Mr. Thorne had kept the accounts of the Hollins mill for thirty years, and in all that time no column of his had ever failed to balance. He was accordingly much surprised, on the morning of his retirement, to find that the clerks had prepared for him not the customary purse of coins but a bound volume, in which each of them had set down some small kindness he had shown them (a debt quietly forgiven here, an afternoon's leave granted there) that he had never troubled to record. He turned the pages slowly. It seemed to him, as he read, that he had been keeping a second ledger all those years without knowing it, and that of the two, this was the one he would have been less willing to lose.",
-      "prompt": "Which choice best states the main idea of the text?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Thorne is disappointed that the clerks have given him a book instead of the customary purse of coins."
-        },
-        {
-          "id": "B",
-          "text": "At his retirement, Thorne comes to see that the unrecorded kindnesses he showed the clerks matter more to him than his careful official accounts."
-        },
-        {
-          "id": "C",
-          "text": "Thorne discovers that his accounts for the mill contain errors that he had failed to notice for thirty years."
-        },
-        {
-          "id": "D",
-          "text": "The clerks resent Thorne for having kept exact records of the debts they owed to the mill."
-        }
-      ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. The clerks' book records kindnesses Thorne never wrote down, and as he reads it he feels he has been keeping \"a second ledger\" that he would be less willing to lose than his official accounts. Choice A is incorrect because Thorne is described as surprised, and his slow, moved reading of the book shows he values it rather than feeling disappointed. Choice C is incorrect because the text says none of his columns ever failed to balance; the \"second ledger\" is a comparison, not a reference to errors. Choice D is incorrect because the clerks' book celebrates Thorne's kindness, including debts he forgave, so they do not resent him."
+      "explanation": "Choice D is the best answer. There are over two thousand examples, but nearly all are grain tags with the same few signs. Falk would trade them all for one letter because a letter would contain more varied language. Choice A is incorrect because the text describes the examples that survive, and it doesn't claim that the script had no other use. Choice B is incorrect because the text presents this as a common belief and rejects it: more than two thousand examples exist. Choice C is incorrect because Falk says what he would give for such a letter, not that he expects one to turn up."
     },
     {
       "id": "RW-0348",
@@ -1864,154 +2284,154 @@
       "explanation": "Choice C is the best answer. The text says waits averaged about twelve minutes in all three groups, and the customers quoted eight minutes gave lower ratings than either of the other groups, which includes the group that received no estimate. Choice A is incorrect because the text says their waits again averaged about twelve minutes, the same as the other groups. Choice B is incorrect because their ratings were lower than those of every other group, including the group told fifteen minutes. Choice D is incorrect because the text never mentions any customers leaving before being seated."
     },
     {
-      "id": "RW-0350",
+      "id": "RW-0961",
       "section": "rw",
       "domain": "Information and Ideas",
       "skill": "Central Ideas and Details",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Art historians have long described the late landscapes of the painter Ottilie Brandvold as unfinished, pointing to the patches of bare canvas visible in many of them and assuming that her failing eyesight in old age kept her from completing the works. Conservator Jun Takemura's technical study of eleven of these paintings complicates that view. Infrared imaging revealed that Brandvold had marked out the bare areas in her preliminary drawings and then deliberately painted around them, and in several paintings she had scraped away paint to restore a bare patch she had earlier covered. Takemura does not deny that Brandvold's eyesight declined, but he argues that the bare canvas in these works was a choice she made and revised, not evidence that she lacked the ability to finish them.",
+      "passage": "The following text is from a novel. Mrs. Aldous has given a dinner for her new neighbors.\n\nEveryone agreed that it had been a success. The Pryors had stayed until eleven; the judge had told his story about the bear. When the last carriage had gone, Mrs. Aldous sat down among the glasses and counted on her fingers the questions she had been asked that evening. There had been two. One was whether the window might be closed, and the other was whether she had always had such luck with her cook.",
       "prompt": "Which choice best states the main idea of the text?",
       "choices": [
         {
           "id": "A",
-          "text": "Takemura's study shows that, contrary to what art historians believed, Brandvold's eyesight did not decline in her old age."
+          "text": "Mrs. Aldous realizes that her guests enjoyed themselves without showing any interest in her."
         },
         {
           "id": "B",
-          "text": "Takemura's study suggests that the bare areas in Brandvold's late landscapes were intentional rather than signs that the works were left incomplete."
+          "text": "Mrs. Aldous is relieved that her dinner went well in spite of a few complaints."
         },
         {
           "id": "C",
-          "text": "Takemura's study reveals that Brandvold scraped away paint from every one of her late landscapes."
+          "text": "Mrs. Aldous is proud that her guests noticed how good the food was."
         },
         {
           "id": "D",
-          "text": "Takemura's study indicates that art historians have overrated the artistic value of Brandvold's late landscapes."
-        }
-      ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. Takemura found that Brandvold planned the bare areas in her drawings, painted around them and sometimes scraped paint away to restore them, and he concludes that the bare canvas was a deliberate choice rather than a sign the works were unfinished. Choice A is incorrect because the text says Takemura does not deny that her eyesight declined. Choice C is incorrect because the text says she scraped away paint in several of the eleven paintings studied, not in every late landscape. Choice D is incorrect because the text concerns whether the paintings were finished, not how highly they have been valued."
-    },
-    {
-      "id": "RW-0351",
-      "section": "rw",
-      "domain": "Information and Ideas",
-      "skill": "Central Ideas and Details",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "The following text is from a poem.\n\nMy mother's hands knew weather before the sky did:\nshe'd press a palm to the barn's north wall at dusk\nand say tomorrow, rain, and it would rain.\nI have her hands, the same square nails, the scar\nthe baler gave us both in different summers,\nbut when I touch that wall I feel only boards,\ncool, a little damp, telling me nothing.\nStill, every evening, I go out and listen.",
-      "prompt": "Which choice best states the main idea of the text?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "The speaker learns to predict the weather by copying the mother's habit of touching the barn wall."
-        },
-        {
-          "id": "B",
-          "text": "The speaker regrets that the baler injured both the speaker and the speaker's mother."
-        },
-        {
-          "id": "C",
-          "text": "The speaker suspects that the mother's predictions about the weather were usually wrong."
-        },
-        {
-          "id": "D",
-          "text": "The speaker keeps up the mother's evening ritual even though the speaker has not inherited the ability that gave it meaning."
-        }
-      ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. The speaker shares the mother's hands and even the same scar, but when the speaker touches the barn wall, the boards are \"telling me nothing\"; the final line shows that the speaker still goes out every evening to listen anyway. Choice A is incorrect because the speaker feels only boards and learns nothing about the weather from touching the wall. Choice B is incorrect because the scar is mentioned as one of the traits the speaker shares with the mother, not as a source of regret. Choice C is incorrect because the poem says that when the mother predicted rain, \"it would rain,\" so her predictions were right."
-    },
-    {
-      "id": "RW-0352",
-      "section": "rw",
-      "domain": "Information and Ideas",
-      "skill": "Central Ideas and Details",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "Earthquake early-warning systems work by detecting the first, faster-moving seismic waves near a quake's origin and sending out alerts before the slower, more destructive waves arrive. Because electronic signals travel far faster than seismic waves, an alert can reach a city seconds before strong shaking begins. Seismologist Ngozi Adeyemi-Hart points out, however, that the systems help least where shaking is worst. Places closest to the origin feel the strongest shaking but receive little or no warning, since destructive waves reach them almost as soon as the quake is detected; places farther away receive longer warnings but usually feel weaker shaking. Adeyemi-Hart therefore argues that early-warning systems should be promoted as one layer of protection alongside strict building codes, not as a replacement for them.",
-      "prompt": "Which choice best states the main idea of the text?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Adeyemi-Hart argues that because early-warning systems give the least warning where shaking is strongest, they should supplement rather than replace protections such as building codes."
-        },
-        {
-          "id": "B",
-          "text": "Adeyemi-Hart argues that early-warning systems are not worth building because they fail to warn the places closest to an earthquake's origin."
-        },
-        {
-          "id": "C",
-          "text": "Adeyemi-Hart explains that because electronic signals travel faster than seismic waves, alerts can arrive seconds before strong shaking."
-        },
-        {
-          "id": "D",
-          "text": "Adeyemi-Hart finds that places far from an earthquake's origin usually experience stronger shaking than places nearby."
+          "text": "Mrs. Aldous suspects that her guests stayed late only out of politeness."
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. Adeyemi-Hart points out that places nearest the origin feel the worst shaking but get little or no warning, and she concludes that early-warning systems should be one layer of protection alongside building codes, not a replacement for them. Choice B is incorrect because she still supports the systems as one layer of protection; she never says they aren't worth building. Choice C is incorrect because it describes only how the systems work, which is background to her argument rather than its main point. Choice D is incorrect because it reverses the text, which says places farther away usually feel weaker shaking."
+      "explanation": "Choice A is the best answer. The evening pleased the guests, but when Mrs. Aldous counts the questions they asked her, she finds only two, and neither was about her. Choice B is incorrect because the two questions aren't presented as complaints, and her counting them alone among the glasses doesn't suggest relief. Choice C is incorrect because the remark about her cook is one of only two questions she was asked, and the text presents it as a sign of how little the guests asked about her. Choice D is incorrect because everyone agreed that the dinner was a success, and nothing suggests that the guests wanted to leave."
     },
     {
-      "id": "RW-0353",
+      "id": "RW-0962",
       "section": "rw",
       "domain": "Information and Ideas",
       "skill": "Central Ideas and Details",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Male fiddler crabs wave a single oversized claw to attract females, and biologists long assumed that females simply prefer males with the largest claws. Behavioral ecologist Lucía Barrantes-Wood found a more complicated pattern among crabs on the mudflats of the Merrow Estuary. When she showed females robotic crab models waving claws of different sizes at the same speed, they favored the larger claws. But when a smaller claw was waved faster than a larger one, females approached the faster waver about as often as the larger one, except when temperatures were low, in which case they consistently chose the larger claw. Barrantes-Wood suggests that because cold slows every crab's movements, waving speed may reveal less about a male's vigor in cold conditions, leading females to rely on claw size instead.",
-      "prompt": "Based on the text, what is true about the females Barrantes-Wood studied when temperatures were low?",
+      "passage": "Tortoises on the island of Meru were once thought to live for about eighty years, a figure based on animals kept in zoos. Ecologist Rosario Whitfield has now followed two hundred wild ones for three decades. In that time, only nine have died, and all nine were killed by falling rocks or in floods. The oldest tortoises in the group were adults in photographs taken in 1902. They are no more likely to die in a given year than the youngest are. Asked how long the animals live, Whitfield answers that she can say only how long they have lived so far.",
+      "prompt": "Which statement about Whitfield's study is best supported by the text?",
       "choices": [
         {
           "id": "A",
-          "text": "They approached faster-waving models about as often as they approached models with larger claws."
+          "text": "Whitfield cannot tell which of the tortoises on Meru are the oldest."
         },
         {
           "id": "B",
-          "text": "They stopped responding to the waving robotic models altogether."
+          "text": "Whitfield expects the tortoises on Meru to live for about as long as tortoises in zoos do."
         },
         {
           "id": "C",
-          "text": "They consistently chose the larger claw even when a smaller claw was being waved faster."
+          "text": "Whitfield has seen no sign that the tortoises on Meru die of old age."
         },
         {
           "id": "D",
-          "text": "They preferred models with smaller claws because those claws could be waved faster in the cold."
+          "text": "Whitfield has found that tortoises on Meru face more dangers than tortoises in zoos do."
         }
       ],
       "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. The text says that when a smaller claw was waved faster than a larger one, females usually chose about evenly, except at low temperatures, when \"they consistently chose the larger claw.\" Choice A is incorrect because it describes how the females behaved when it was not cold. Choice B is incorrect because the text says the females kept choosing a claw in the cold; they did not stop responding. Choice D is incorrect because it reverses the finding: in the cold, females chose the larger claws, not the smaller ones."
+      "explanation": "Choice C is the best answer. All nine deaths were accidents, and the oldest tortoises are no more likely to die in a given year than the youngest. This is why Whitfield won't name a natural limit to their lives. Choice A is incorrect because the text says that the oldest ones can be identified in photographs from 1902. Choice B is incorrect because some of the wild tortoises were already adults in 1902, so they have outlived the zoo figure of about eighty years. Choice D is incorrect because the text mentions rocks and floods as causes of a few deaths but doesn't compare the dangers in the two settings."
     },
     {
-      "id": "RW-0354",
+      "id": "RW-0963",
       "section": "rw",
       "domain": "Information and Ideas",
       "skill": "Central Ideas and Details",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Handwritten household recipe books from the 1700s survive in large numbers, and food historians have often treated them as records of what families ate. Historian Imogen Achterberg cautions that this approach overlooks how the books were actually assembled. Examining dozens of books from estates in the region of Halverhaven, she found that many recipes had been copied from printed cookbooks or from neighbors' collections, often with no sign that they had ever been tried. Only some entries bear marks of use, such as revised quantities, stains, or notes like \"too sweet, use less.\" Achterberg argues that the books are better understood as collections of possibilities that households gathered and exchanged, and that only the annotated recipes can safely be taken as evidence of what was actually cooked.",
+      "passage": "Every guidebook to Oravia repeats that the town's bakers still shape their bread as they did in the Middle Ages. The bakers repeat it too, and they are quite sincere. Folklorist Petra Lindgren, however, found the first mention of the shape in a leaflet from 1923, printed for the opening of the railway station. She has no wish to expose anyone. A hundred years is a respectable age for a custom, she says; what interests her is how quickly the leaflet was forgotten and the Middle Ages were remembered.",
       "prompt": "Which choice best states the main idea of the text?",
       "choices": [
         {
           "id": "A",
-          "text": "Achterberg argues that historians should stop using recipe books from the 1700s as evidence because most of their recipes were copied from other sources."
+          "text": "Lindgren believes that a custom must be more than a hundred years old in order to deserve respect."
         },
         {
           "id": "B",
-          "text": "Achterberg argues that recipe books from the 1700s largely record recipes that households collected, so only entries showing signs of use reliably indicate what families cooked."
+          "text": "Lindgren has shown that the bread of Oravia is no longer shaped as it was in the Middle Ages."
         },
         {
           "id": "C",
-          "text": "Achterberg found that households in Halverhaven rarely cooked the recipes they had copied from printed cookbooks."
+          "text": "The bakers of Oravia invented a story about the Middle Ages in 1923 in order to attract visitors who came by train."
         },
         {
           "id": "D",
-          "text": "Achterberg found that the annotated recipes in the Halverhaven books were more often for sweet dishes than for savory ones."
+          "text": "A custom in Oravia that is widely believed to be medieval is about a century old, and Lindgren is most interested in how that belief arose."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Lindgren traced the shape of the bread to 1923. Rather than blame the bakers, she wonders how people came so quickly to forget the leaflet and to \"remember\" a medieval origin. Choice A is incorrect because Lindgren calls a hundred years \"a respectable age for a custom.\" Choice B is incorrect because Lindgren found that the shape was first mentioned in 1923, not that bakers have moved away from a medieval shape. Choice C is incorrect because the bakers today are \"quite sincere,\" and the text doesn't say that the bakers of 1923 made up the story."
+    },
+    {
+      "id": "RW-0964",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Fishers on the Sund had long complained that seals were eating their herring. In 2004 the seals were removed, and the herring catch fell. Marine biologist Tomas Okeke was not surprised. In the stomachs of 340 seals, he had found some herring and a great deal of cod, and cod, he reminded the fishers, eat young herring by the thousands. The fishers were not fools, he adds. They had seen seals with herring in their mouths, and a cod at sixty meters does its hunting unseen.",
+      "prompt": "Which choice best states the main idea of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The seals on the Sund ate much less herring than cod did, so removing them had no effect on the herring."
+        },
+        {
+          "id": "B",
+          "text": "The seals on the Sund protected the herring by feeding on cod, though the fishers had no easy way to notice this."
+        },
+        {
+          "id": "C",
+          "text": "The fishers on the Sund ignored evidence that cod were to blame for their poor herring catches."
+        },
+        {
+          "id": "D",
+          "text": "The seals on the Sund were removed because Okeke had not yet studied what they ate."
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. Achterberg found that many recipes were copied with no sign they were tried and concludes that the books are collections of possibilities, with only the annotated recipes serving as safe evidence of what was cooked. Choice A is incorrect because she says the annotated recipes can still be used as evidence, so she does not reject the books entirely. Choice C is incorrect because her point is that unmarked recipes give no evidence either way; a lack of signs that a recipe was tried doesn't show it was rarely cooked. Choice D is incorrect because \"too sweet\" is a single example of a note, and the text never compares how many sweet and savory recipes were annotated."
+      "explanation": "Choice B is the best answer. The seals ate many cod, which eat young herring, so removing the seals let the cod take more. Okeke adds that the fishers could see the seals but couldn't see what the cod were doing. Choice A is incorrect because removing the seals did have an effect: the herring catch fell. Choice C is incorrect because Okeke says that the fishers weren't fools and that they had no way to see what the cod were doing. Choice D is incorrect because the text doesn't say why the seals were removed in spite of Okeke's work; it says that he wasn't surprised by the result."
+    },
+    {
+      "id": "RW-0965",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Translators are often praised for being invisible. Reviewers say that a good translation reads \"as if it had been written in English.\" Kenji Abara, who translates from Finnish, keeps such reviews in a drawer with his unpaid bills. The novelist whom he translates writes strange Finnish, he explains. Her sentences stop where no Finnish sentence would, and her readers at home are forever writing to newspapers about it. If English readers glide through her books without a bump, then somebody has been repaired, and it was not the reader.",
+      "prompt": "Which choice best states the main idea of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Abara believes that the novelist whom he translates would be more popular in Finland if her sentences were smoother."
+        },
+        {
+          "id": "B",
+          "text": "Abara regards the smoothness for which translations are praised as a sign that something of the original has been lost."
+        },
+        {
+          "id": "C",
+          "text": "Abara thinks that English readers are less patient with difficult writing than Finnish readers are."
+        },
+        {
+          "id": "D",
+          "text": "Abara wishes that reviewers would pay translators as much attention as they pay novelists."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The novelist's Finnish is deliberately strange. If the English version reads without \"a bump,\" Abara says, the author has been \"repaired\": her strangeness has been removed. That is why he doesn't take such praise as a compliment. Choice A is incorrect because the text mentions Finnish readers' letters but says nothing about what would make the novelist more popular. Choice C is incorrect because the text describes Finnish readers who complain, and it makes no such comparison. Choice D is incorrect because his objection is to what the reviews praise, not to how much attention translators receive."
     },
     {
       "id": "RW-0731",
@@ -2164,34 +2584,34 @@
       "explanation": "Choice A is the best answer. The father sets the clock by the train until it stops running, then by birds, rain, and cows. The last line, \"we were never, that I know of, late,\" shows that he managed just as well. Choice B is incorrect because the last line says that the family was never late, so their days stayed orderly. Choice C is incorrect because the poem does not say how he felt about losing the train; it tells what he did afterward. Choice D is incorrect because the father sets the clock in this way himself; the poem does not say that he taught the speaker to do so."
     },
     {
-      "id": "RW-0738",
+      "id": "RW-0966",
       "section": "rw",
       "domain": "Information and Ideas",
       "skill": "Central Ideas and Details",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Marine biologist Joaquin Adeleke asked three generations of fishers in the village of Punta Serra how many groupers they had caught on a good day in their first years of fishing. The oldest remembered about twenty-five; their children, ten; their grandchildren, three. Each group said that fishing had become somewhat worse since they started. No group, however, described the sea as ruined, though a drop from twenty-five fish to fewer than three would seem to call for the word. Adeleke observes that people judge a loss by the abundance they themselves first knew.",
-      "prompt": "Based on the text, why did no generation of fishers describe the sea as ruined?",
+      "passage": "In Hallam Bay, oysters are farmed in cages that hang from floats. When a storm is expected, farmers lower the cages to the seabed, where the water is calm. Economist Dagmar Yeo examined twelve years of records and found that farms that lowered their cages most often lost the fewest oysters to storms but earned the least. An oyster on the seabed is safe, but it does not feed. The most profitable farms, she found, were not the ones that never lowered their cages, either. They were the ones that left their cages up during small storms and lost a few oysters every year.",
+      "prompt": "Based on the text, what is true about the most profitable oyster farms in Hallam Bay?",
       "choices": [
         {
           "id": "A",
-          "text": "Each generation was still able to catch as many groupers on a good day as they had when they began."
+          "text": "They lose fewer oysters to storms than other farms in the bay do."
         },
         {
           "id": "B",
-          "text": "The older fishers had never told the younger ones how many groupers they used to catch."
+          "text": "They never move their cages, so their oysters feed all year."
         },
         {
           "id": "C",
-          "text": "Each generation compared the sea only with what it had been like when they began to fish."
+          "text": "They accept some storm losses as the price of letting their oysters feed."
         },
         {
           "id": "D",
-          "text": "The fishers believed that the groupers would return if they were left alone for a time."
+          "text": "They lower their cages before every storm that is expected."
         }
       ],
       "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. Adeleke says that people judge a loss by \"the abundance they themselves first knew.\" Each generation had seen only part of the decline, so to each it seemed modest. Choice A is incorrect because each group said that fishing had become worse since they started. Choice B is incorrect because the text does not say what the generations told one another, and even the oldest fishers did not call the sea ruined. Choice D is incorrect because the text says nothing about what the fishers expected to happen in the future."
+      "explanation": "Choice C is the best answer. The most profitable farms leave the cages up in small storms and lose a few oysters each year. Lowered cages keep oysters safe but stop them from feeding, so avoiding every loss costs more than it saves. Choice A is incorrect because the farms that lost the fewest oysters were those that lowered their cages most often, and those earned the least. Choice B is incorrect because the text says that the most profitable farms weren't the ones that never lowered their cages. Choice D is incorrect because farms that lowered their cages most often earned the least."
     },
     {
       "id": "RW-0739",

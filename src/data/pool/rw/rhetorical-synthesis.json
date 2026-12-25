@@ -574,6 +574,66 @@
       "explanation": "Choice B is the best answer. It gives the reason for expansion joints: steel and concrete change size with the weather, and the joints give a bridge room to expand and shrink without cracking. Choice A is incorrect because it describes what expansion joints look like, not why bridges need them. Choice C is incorrect because it gives details about one bridge's joints and the sound they make, not the reason for them. Choice D is incorrect because it explains that bridges change size but never mentions expansion joints, so it doesn't explain why bridges have them."
     },
     {
+      "id": "RW-0481",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "While researching rooftops and city heat, a student has taken the following notes:\n\n• An urban heat island is a city area that is noticeably warmer than the surrounding countryside.\n• Dark roofs and pavement absorb sunlight and release the heat slowly, especially at night.\n• Climate scientist Ifeoma Chukwu measured rooftop surface temperatures on 40 buildings in the city of Rendale during July 2022.\n• Dark tar roofs averaged 68°C at midday.\n• White-painted roofs averaged 37°C at midday.\n• Roofs covered with plants averaged 31°C at midday.",
+      "prompt": "The student wants to emphasize which type of roof stayed coolest in Chukwu's study, comparing it with both of the other types. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In Ifeoma Chukwu's July 2022 study of 40 Rendale buildings, dark tar roofs averaged 68°C at midday, far hotter than plant-covered roofs, which averaged 31°C."
+        },
+        {
+          "id": "B",
+          "text": "Ifeoma Chukwu found that white-painted roofs in Rendale, which averaged 37°C at midday, stayed much cooler than dark tar roofs, which averaged 68°C."
+        },
+        {
+          "id": "C",
+          "text": "Because dark roofs absorb sunlight, dark tar roofs in Ifeoma Chukwu's Rendale study averaged 68°C at midday, hotter than both white-painted roofs (37°C) and plant-covered roofs (31°C)."
+        },
+        {
+          "id": "D",
+          "text": "In Ifeoma Chukwu's study of 40 Rendale rooftops, plant-covered roofs stayed the coolest, averaging 31°C at midday, compared with 37°C for white-painted roofs and 68°C for dark tar roofs."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. It identifies plant-covered roofs as the coolest type in Chukwu's study and compares their 31°C midday average with both other types: 37°C for white-painted roofs and 68°C for dark tar roofs. Choice A is incorrect because, although it includes the plant-covered roofs, it emphasizes how hot the dark tar roofs were and leaves out the white-painted roofs, so the comparison covers only two of the three types. Choice B is incorrect because it compares only white-painted and dark tar roofs and never mentions the plant-covered roofs, which were the coolest. Choice C is incorrect because, although it gives all three temperatures, it emphasizes which type was hottest rather than which stayed coolest."
+    },
+    {
+      "id": "RW-0485",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "While researching library late fees, a student has taken the following notes:\n\n• Many public libraries once charged late fees for overdue books, partly to encourage borrowers to return books on time.\n• Some officials worried that ending late fees would lead to more books being returned late.\n• In 2019, the Ashgrove Public Library ended its late fees.\n• Librarian Marisol Echeverría compared the library's return records from the year before and the year after the change.\n• She found that the share of books returned on time stayed about the same.\n• She also found that the number of active cardholders rose by 12 percent.",
+      "prompt": "The student wants to contrast officials' concern about ending late fees with what Echeverría found about that concern. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "After the Ashgrove Public Library ended its late fees in 2019, librarian Marisol Echeverría found that the number of active cardholders rose by 12 percent."
+        },
+        {
+          "id": "B",
+          "text": "Although some officials worried that ending late fees would lead to more late returns, Marisol Echeverría found that after the Ashgrove Public Library ended its fees in 2019, the share of books returned on time stayed about the same."
+        },
+        {
+          "id": "C",
+          "text": "Many public libraries once charged late fees partly to encourage borrowers to return books on time, and some officials worried that ending those fees would lead to more late returns."
+        },
+        {
+          "id": "D",
+          "text": "Comparing return records from the years before and after the Ashgrove Public Library ended its late fees in 2019, librarian Marisol Echeverría found that the share of books returned on time stayed about the same."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. It states the officials' concern, that ending late fees would lead to more late returns, and contrasts it with Echeverría's finding that, at Ashgrove, the share of books returned on time stayed about the same. Choice A is incorrect because the finding it presents, a rise in active cardholders, doesn't address the officials' concern about late returns, and the concern itself is never mentioned. Choice C is incorrect because it explains the concern but never presents what Echeverría found. Choice D is incorrect because, although it presents the finding that addresses the concern, it never states the concern, so no contrast is drawn."
+    },
+    {
       "id": "RW-0215",
       "section": "rw",
       "domain": "Expression of Ideas",
@@ -1418,7 +1478,7 @@
       "section": "rw",
       "domain": "Expression of Ideas",
       "skill": "Rhetorical Synthesis",
-      "difficulty": "hard",
+      "difficulty": "medium",
       "type": "mcq",
       "passage": "While researching sourdough bread, a student has taken the following notes:\n\n• A sourdough starter is a mixture of flour and water that contains wild yeasts and bacteria.\n• The yeasts release carbon dioxide gas, which makes dough rise, while the bacteria produce acids that give the bread its sour taste.\n• Microbiologist Paloma Iturbe collected 120 starters from home bakers in 18 countries.\n• She found that the starters' bacterial makeup varied more with the bakers' feeding habits, such as how often they added fresh flour, than with the country the starters came from.\n• She also found that starters fed daily tended to be dominated by fewer bacterial species than starters fed weekly.",
       "prompt": "The student wants to describe the size and range of Iturbe's sample and present what she found about the importance of geography. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
@@ -1442,6 +1502,246 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is the best answer. It describes the size and range of Iturbe's sample, 120 starters from home bakers in 18 countries, and presents what she found about geography: a starter's country of origin mattered less to its bacteria than how its baker fed it. Choice A is incorrect because, although it describes the size and range of the sample, the finding it presents compares daily and weekly feeding and says nothing about geography. Choice B is incorrect because, although it describes the sample, it explains how yeasts and bacteria work in a starter instead of presenting any of Iturbe's findings. Choice D is incorrect because, although it presents Iturbe's finding about geography, it explains what a starter is instead of giving the size and range of her sample."
+    },
+    {
+      "id": "RW-0229",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "While researching theories of how the Moon formed, a student has taken the following notes:\n\n• The capture theory proposed that the Moon formed elsewhere in the solar system and was later pulled into orbit by Earth's gravity.\n• The giant-impact theory proposes that a Mars-sized body struck the early Earth and that debris from the collision gathered to form the Moon.\n• Rock samples brought back by the Apollo missions are chemically very similar to rocks on Earth.\n• The capture theory has difficulty explaining this similarity, since a body formed elsewhere would likely differ chemically from Earth.\n• The giant-impact theory is now the most widely accepted explanation.",
+      "prompt": "The student wants to explain a weakness of the capture theory and identify the evidence that reveals it. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The capture theory, which holds that the Moon formed elsewhere and was later pulled into orbit by Earth's gravity, struggles to explain why rock samples brought back by the Apollo missions are chemically so similar to rocks on Earth."
+        },
+        {
+          "id": "B",
+          "text": "Apollo rock samples are chemically very similar to rocks on Earth, and the giant-impact theory, which proposes that the Moon formed from the debris of a Mars-sized body's collision with the early Earth, is now more widely accepted than the capture theory."
+        },
+        {
+          "id": "C",
+          "text": "According to the capture theory, the Moon formed elsewhere in the solar system before Earth's gravity pulled it into orbit, which means that a Moon formed in this way would likely differ chemically from Earth."
+        },
+        {
+          "id": "D",
+          "text": "The giant-impact theory, now the most widely accepted explanation, proposes that a Mars-sized body struck the early Earth and that debris from the collision gathered to form the Moon."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. It explains the weakness of the capture theory, its difficulty accounting for a key observation, and identifies the evidence that reveals it: Apollo rock samples that are chemically very similar to Earth's rocks, which is hard to explain if the Moon formed somewhere else. Choice B is incorrect because, although it mentions the Apollo samples and the capture theory, it never connects the two; it notes which theory is more widely accepted instead of explaining why the samples are a problem for the capture theory. Choice C is incorrect because, although it explains what the capture theory implies about the Moon's chemistry, it never identifies the Apollo samples, the evidence that shows this implication to be a weakness. Choice D is incorrect because it describes the giant-impact theory and says nothing about a weakness of the capture theory or the evidence behind it."
+    },
+    {
+      "id": "RW-0482",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "While researching a painting whose artist is disputed, a student has taken the following notes:\n\n• The painting Harbor at Dawn was long believed to be the work of 18th-century painter Matthias Ahlgren.\n• Art historian Yewande Adebayo-Clarke argues that it was painted instead by Ahlgren's student, Liesbet Moor.\n• X-ray images show that the painting's first sketch, hidden beneath the paint, was drawn with short, overlapping strokes.\n• Moor's other known paintings all begin with sketches made of short, overlapping strokes.\n• Ahlgren's known paintings begin with sketches made of long, continuous lines.\n• Harbor at Dawn hangs in the Vessmar Museum, which bought it in 1931.",
+      "prompt": "The student wants to present Adebayo-Clarke's claim and the evidence that supports it. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "X-ray images reveal that the hidden first sketch of Harbor at Dawn, a painting the Vessmar Museum bought in 1931, was drawn with short, overlapping strokes."
+        },
+        {
+          "id": "B",
+          "text": "Art historian Yewande Adebayo-Clarke argues that Harbor at Dawn was painted not by Matthias Ahlgren but by his student Liesbet Moor, since X-rays show that its first sketch was drawn with the short, overlapping strokes found in Moor's work rather than the long, continuous lines of Ahlgren's."
+        },
+        {
+          "id": "C",
+          "text": "Art historian Yewande Adebayo-Clarke argues that Harbor at Dawn, long believed to be the work of 18th-century painter Matthias Ahlgren, was actually painted by his student Liesbet Moor."
+        },
+        {
+          "id": "D",
+          "text": "Whereas Liesbet Moor's known paintings all begin with sketches made of short, overlapping strokes, the known paintings of her teacher, Matthias Ahlgren, begin with long, continuous lines."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. It presents Adebayo-Clarke's claim, that Moor rather than Ahlgren painted Harbor at Dawn, and the evidence behind it: X-rays show the painting's first sketch was made with short, overlapping strokes like Moor's, not the long, continuous lines Ahlgren used. Choice A is incorrect because, although it gives part of the evidence, it never states Adebayo-Clarke's claim or explains why the strokes point to Moor. Choice C is incorrect because it states the claim but offers no evidence for it. Choice D is incorrect because, although it describes how the two painters' sketches differ, it never mentions Harbor at Dawn or Adebayo-Clarke's claim, so the contrast isn't connected to the question of who made the painting."
+    },
+    {
+      "id": "RW-0483",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "While researching space telescopes, a student has taken the following notes:\n\n• The Hubble Space Telescope was launched in 1990, and the James Webb Space Telescope was launched in 2021.\n• Both telescopes observe distant galaxies, stars and planets.\n• Hubble observes mainly visible and ultraviolet light.\n• Webb observes mainly infrared light.\n• Infrared light can pass through clouds of dust that block visible light.\n• Hubble orbits about 540 kilometers above Earth, while Webb orbits the Sun about 1.5 million kilometers from Earth.",
+      "prompt": "The student wants to emphasize a difference in the light the two telescopes observe and explain an advantage that difference gives Webb. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Whereas Hubble observes mainly visible and ultraviolet light, Webb observes mainly infrared light, which can pass through the clouds of dust that block visible light."
+        },
+        {
+          "id": "B",
+          "text": "Both the Hubble Space Telescope, launched in 1990, and the James Webb Space Telescope, launched in 2021, observe distant galaxies, stars and planets."
+        },
+        {
+          "id": "C",
+          "text": "Unlike Hubble, which orbits about 540 kilometers above Earth, Webb, which observes mainly infrared light, orbits the Sun about 1.5 million kilometers from Earth."
+        },
+        {
+          "id": "D",
+          "text": "Webb observes mainly infrared light, which can pass through clouds of dust that block visible light, as it studies distant galaxies, stars and planets."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. It contrasts the light the telescopes observe (visible and ultraviolet for Hubble, infrared for Webb) and explains the advantage this gives Webb: infrared light can pass through dust clouds that block visible light. Choice B is incorrect because it emphasizes what the telescopes have in common rather than a difference. Choice C is incorrect because, although it mentions that Webb observes infrared light, the difference it emphasizes is where the telescopes orbit, and it never explains any advantage. Choice D is incorrect because, although it explains why infrared light is useful, it never mentions Hubble, so it doesn't emphasize a difference between the two telescopes."
+    },
+    {
+      "id": "RW-0488",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "While researching a citizen-science project, a student has taken the following notes:\n\n• Entomologist Haruto Ishikawa started the Glowline Project.\n• He wants to learn whether artificial light at night is reducing the number of fireflies.\n• Fireflies are insects that use flashes of light to find mates.\n• Volunteers in the project count the fireflies in their backyards on summer evenings.\n• They report their counts through a smartphone app.\n• Since 2017, more than 9,000 volunteers in 31 countries have taken part.",
+      "prompt": "The student wants to state the question the Glowline Project aims to answer and explain how volunteers contribute to it. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Since 2017, more than 9,000 volunteers in 31 countries have taken part in the Glowline Project, counting the fireflies in their backyards and reporting the counts through a smartphone app."
+        },
+        {
+          "id": "B",
+          "text": "Entomologist Haruto Ishikawa started the Glowline Project to learn whether artificial light at night is reducing the number of fireflies, insects that use flashes of light to find mates."
+        },
+        {
+          "id": "C",
+          "text": "To help entomologist Haruto Ishikawa learn whether artificial light at night is reducing the number of fireflies, Glowline Project volunteers count the fireflies in their backyards on summer evenings and report the counts through a smartphone app."
+        },
+        {
+          "id": "D",
+          "text": "Haruto Ishikawa's Glowline Project, which more than 9,000 volunteers in 31 countries have joined since 2017, aims to learn whether artificial light at night is reducing the number of fireflies."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. It states the project's question, whether artificial light at night is reducing the number of fireflies, and explains what volunteers do to help answer it: they count fireflies in their backyards on summer evenings and report the counts through an app. Choice A is incorrect because, although it explains how volunteers contribute, it never states the question the project aims to answer. Choice B is incorrect because, although it states the project's question, it explains what fireflies are instead of how volunteers contribute. Choice D is incorrect because, although it states the project's question and tells how many volunteers have joined, it never explains what those volunteers actually do."
+    },
+    {
+      "id": "RW-0489",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "While researching the dùndún, a student has taken the following notes:\n\n• The dùndún is an hourglass-shaped drum played by Yoruba musicians in West Africa.\n• Cords run between the drum's two heads; squeezing the cords tightens the heads and raises the drum's pitch.\n• Yoruba is a tonal language: the pitch at which a syllable is spoken can change a word's meaning.\n• By changing the drum's pitch, a player can imitate the tones of spoken Yoruba, so listeners can recognize phrases.\n• Ethnomusicologist Morenike Adeyemi-Lawal played 20 recorded drum phrases for 50 Yoruba speakers and 50 people who do not speak Yoruba.\n• On average, the Yoruba speakers identified 17 of the 20 phrases, while the others identified almost none.",
+      "prompt": "The student wants to explain how a dùndún player can imitate Yoruba speech. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Squeezing the cords that run between the two heads of a dùndún tightens the heads and raises the drum's pitch, so a player can produce a range of tones."
+        },
+        {
+          "id": "B",
+          "text": "In a study by ethnomusicologist Morenike Adeyemi-Lawal, Yoruba speakers identified an average of 17 of 20 recorded dùndún phrases, while people who do not speak Yoruba identified almost none."
+        },
+        {
+          "id": "C",
+          "text": "Because Yoruba is a tonal language, in which the pitch of a syllable can change a word's meaning, listeners who speak Yoruba can recognize phrases played on the dùndún."
+        },
+        {
+          "id": "D",
+          "text": "Because Yoruba is a tonal language, in which a syllable's pitch can change a word's meaning, a dùndún player can imitate speech by squeezing the drum's cords to change its pitch and match the tones of spoken Yoruba."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. It joins the two facts the explanation needs: Yoruba carries meaning through pitch, and a dùndún player changes the drum's pitch by squeezing its cords, so the drum can match the tones of spoken Yoruba. Choice A is incorrect because, although it explains how the drum's pitch is changed, it never connects those changes to the tones of the Yoruba language, so it doesn't explain how the drum imitates speech. Choice B is incorrect because it offers evidence that listeners can recognize drummed phrases but doesn't explain how the drum imitates speech. Choice C is incorrect because, although it explains that Yoruba is a tonal language, it never says how the player changes the drum's pitch to imitate those tones."
+    },
+    {
+      "id": "RW-0708",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "While researching village wells, a student has taken the following notes:\n\n• Hydrologist Tove Lindahl measured the water level in the wells of four villages in 2010 and 2020.\n• In Aske, the level fell by 2 meters.\n• In Brun, it fell by 3 meters.\n• In Dal, it fell by 2.5 meters.\n• In Fell, it rose by 1 meter.\n• Fell is the only one of the four villages that limits pumping in summer.",
+      "prompt": "The student wants to state the overall trend in Lindahl's data and suggest a reason for the exception to it. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Water levels fell in most of the villages that Lindahl studied but rose in Fell, perhaps because it is the only one that limits pumping in summer."
+        },
+        {
+          "id": "B",
+          "text": "Between 2010 and 2020, water levels fell by 2 meters in Aske, 3 meters in Brun, and 2.5 meters in Dal, but they rose by 1 meter in Fell."
+        },
+        {
+          "id": "C",
+          "text": "Fell, where the water level rose by 1 meter, is the only one of the four villages in Lindahl's study that limits pumping in summer."
+        },
+        {
+          "id": "D",
+          "text": "Of the four villages in Lindahl's study, Brun saw the largest fall in its water level between 2010 and 2020, and Fell was the only one to see a rise."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. It states the overall trend, falling water levels, and offers a reason that Fell did not follow it: the village limits pumping in summer. Choice B is incorrect because although it reports every measurement, it neither sums up the trend nor suggests why Fell was different. Choice C is incorrect because it points to a reason for the exception but never states the trend in the other villages. Choice D is incorrect because it picks out the two extremes and gives no reason for the rise in Fell."
+    },
+    {
+      "id": "RW-0716",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "While researching a landscape painter, a student has taken the following notes:\n\n• Painter Clement Oduya is best known for his landscapes of Lake Aru.\n• Historian Felix Brandt claims that Oduya took no interest in politics.\n• In a 1957 letter, Oduya wrote, \"I paint the lake because they mean to drain it.\"\n• In the same letter, he wrote, \"My days are quiet, and the light is good.\"\n• The government gave up its plan to drain the lake in 1961.",
+      "prompt": "The student wants to use a quotation from Oduya to challenge Brandt's claim. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Oduya, who is best known for his landscapes of Lake Aru, wrote in a 1957 letter, \"I paint the lake because they mean to drain it.\""
+        },
+        {
+          "id": "B",
+          "text": "Brandt's claim that Oduya took no interest in politics overlooks the fact that the lake he painted was one that the government planned to drain."
+        },
+        {
+          "id": "C",
+          "text": "Brandt claims that Oduya took no interest in politics, but the painter explained in a letter, \"I paint the lake because they mean to drain it.\""
+        },
+        {
+          "id": "D",
+          "text": "Brandt claims that Oduya took no interest in politics, and in a 1957 letter, the painter did write, \"My days are quiet, and the light is good.\""
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. It states Brandt's claim and answers it with a quotation showing that Oduya painted the lake in response to a government plan. Choice A is incorrect because it uses a fitting quotation but does not mention Brandt's claim, so it does not challenge it. Choice B is incorrect because it challenges Brandt's claim but does not use a quotation from Oduya. Choice D is incorrect because the quotation it uses seems to support Brandt's claim rather than challenge it."
+    },
+    {
+      "id": "RW-0990",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "While researching the painter Wilhelmina Drost, a student has taken the following notes:\n\n• Wilhelmina Drost was a Dutch painter who moved to Java in 1921.\n• No painting signed \"Drost\" and dated later than 1921 is known.\n• Many scholars have concluded that she stopped painting after the move.\n• In 2009, historian Femke Aalders found fourteen landscapes signed \"W. de Haan.\"\n• The landscapes are dated from 1923 to 1931.\n• De Haan was Drost's married name.",
+      "prompt": "The student wants to refute the claim that Drost stopped painting after she moved to Java. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Although many scholars have concluded that Drost stopped painting after she moved to Java, historian Femke Aalders disagrees with them."
+        },
+        {
+          "id": "B",
+          "text": "Fourteen landscapes dated from 1923 to 1931 bear Drost's married name, which shows that she was still painting after her move in 1921."
+        },
+        {
+          "id": "C",
+          "text": "No painting signed \"Drost\" is dated later than 1921, the year in which the painter moved to Java."
+        },
+        {
+          "id": "D",
+          "text": "In 2009, historian Femke Aalders found fourteen landscapes that were signed with a name other than Drost's."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. It gives the evidence that contradicts the claim: paintings made after the move and signed with a name that Drost used. Choice A is incorrect because it says that a historian disagrees but gives no evidence that the claim is wrong. Choice C is incorrect because this is the evidence behind the claim, not evidence against it. Choice D is incorrect because it doesn't say that the name was Drost's married name or that the landscapes were painted after the move."
     },
     {
       "id": "RW-0226",
@@ -1534,34 +1834,34 @@
       "explanation": "Choice B is the best answer. It explains how termite mounds stay cool (air moving through their tunnels carries heat out as temperatures change between day and night) and identifies a human application: the Ikeoluwa Tower, whose vents and chimneys imitate those tunnels. Choice A is incorrect because, although it describes the mounds' tunnels and a building that imitates them, it never explains how the tunnels keep a mound cool. Choice C is incorrect because, although it explains how mounds stay cool and mentions the Ikeoluwa Tower's energy savings, it never says that the building imitates the mounds, so it does not show the feature being applied to a human building. Choice D is incorrect because it explains the cooling process but does not identify any way it has been applied to human buildings."
     },
     {
-      "id": "RW-0229",
+      "id": "RW-0991",
       "section": "rw",
       "domain": "Expression of Ideas",
       "skill": "Rhetorical Synthesis",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "While researching theories of how the Moon formed, a student has taken the following notes:\n\n• The capture theory proposed that the Moon formed elsewhere in the solar system and was later pulled into orbit by Earth's gravity.\n• The giant-impact theory proposes that a Mars-sized body struck the early Earth and that debris from the collision gathered to form the Moon.\n• Rock samples brought back by the Apollo missions are chemically very similar to rocks on Earth.\n• The capture theory has difficulty explaining this similarity, since a body formed elsewhere would likely differ chemically from Earth.\n• The giant-impact theory is now the most widely accepted explanation.",
-      "prompt": "The student wants to explain a weakness of the capture theory and identify the evidence that reveals it. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "passage": "While researching two craters on the Moon's far side, a student has taken the following notes:\n\n• The crater Aldo is 84 kilometers in diameter.\n• It is 4.1 kilometers deep.\n• It is about 3 billion years old.\n• The crater Brisa has a radius of 61 kilometers.\n• It is 2.6 kilometers deep.\n• It is about 3.9 billion years old.",
+      "prompt": "The student wants to make a comparison showing that the wider of the two craters is not the deeper one. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
       "choices": [
         {
           "id": "A",
-          "text": "The capture theory, which holds that the Moon formed elsewhere and was later pulled into orbit by Earth's gravity, struggles to explain why rock samples brought back by the Apollo missions are chemically so similar to rocks on Earth."
+          "text": "With a depth of 4.1 kilometers, Aldo is deeper than Brisa, which is 2.6 kilometers deep and almost a billion years older."
         },
         {
           "id": "B",
-          "text": "Apollo rock samples are chemically very similar to rocks on Earth, and the giant-impact theory, which proposes that the Moon formed from the debris of a Mars-sized body's collision with the early Earth, is now more widely accepted than the capture theory."
+          "text": "Brisa, which has a radius of 61 kilometers, is not as deep as it is wide, and the same is true of Aldo."
         },
         {
           "id": "C",
-          "text": "According to the capture theory, the Moon formed elsewhere in the solar system before Earth's gravity pulled it into orbit, which means that a Moon formed in this way would likely differ chemically from Earth."
+          "text": "Aldo is 84 kilometers wide and Brisa is 61, but Brisa is the shallower of the two, with a depth of 2.6 kilometers."
         },
         {
           "id": "D",
-          "text": "The giant-impact theory, now the most widely accepted explanation, proposes that a Mars-sized body struck the early Earth and that debris from the collision gathered to form the Moon."
+          "text": "Brisa is 122 kilometers across, compared with Aldo's 84, but at 2.6 kilometers it is shallower than Aldo, which is 4.1 kilometers deep."
         }
       ],
-      "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. It explains the weakness of the capture theory, its difficulty accounting for a key observation, and identifies the evidence that reveals it: Apollo rock samples that are chemically very similar to Earth's rocks, which is hard to explain if the Moon formed somewhere else. Choice B is incorrect because, although it mentions the Apollo samples and the capture theory, it never connects the two; it notes which theory is more widely accepted instead of explaining why the samples are a problem for the capture theory. Choice C is incorrect because, although it explains what the capture theory implies about the Moon's chemistry, it never identifies the Apollo samples, the evidence that shows this implication to be a weakness. Choice D is incorrect because it describes the giant-impact theory and says nothing about a weakness of the capture theory or the evidence behind it."
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Brisa's radius of 61 kilometers means a diameter of 122 kilometers, so Brisa is wider than Aldo, and its depth of 2.6 kilometers is less than Aldo's 4.1. Choice A is incorrect because it compares the craters' depths and ages but not their widths. Choice B is incorrect because it compares each crater's depth with its own width instead of comparing the two craters. Choice C is incorrect because 61 kilometers is Brisa's radius, not its width, so this wrongly presents Aldo as the wider crater."
     },
     {
       "id": "RW-0230",
@@ -1714,94 +2014,94 @@
       "explanation": "Choice C is the best answer. Its opening clause acknowledges the difference in materials (basalt for Vahrenkamp, copper for Waretini), and its main clause emphasizes what the sculptors share in finishing their work: both leave visible signs of how the figures were made, chisel marks on hers and unpolished seams on his. Choice A is incorrect because it reverses the emphasis: it tucks the shared finishing into its opening clause and uses its main clause to stress the difference in materials. Choice B is incorrect because, although it emphasizes the shared finishing, the difference it acknowledges is in the size of the figures, not in the sculptors' materials. Choice D is incorrect because it describes only Vahrenkamp, so it can show neither a similarity nor a difference between the two sculptors."
     },
     {
-      "id": "RW-0481",
+      "id": "RW-0992",
       "section": "rw",
       "domain": "Expression of Ideas",
       "skill": "Rhetorical Synthesis",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "While researching rooftops and city heat, a student has taken the following notes:\n\n• An urban heat island is a city area that is noticeably warmer than the surrounding countryside.\n• Dark roofs and pavement absorb sunlight and release the heat slowly, especially at night.\n• Climate scientist Ifeoma Chukwu measured rooftop surface temperatures on 40 buildings in the city of Rendale during July 2022.\n• Dark tar roofs averaged 68°C at midday.\n• White-painted roofs averaged 37°C at midday.\n• Roofs covered with plants averaged 31°C at midday.",
-      "prompt": "The student wants to emphasize which type of roof stayed coolest in Chukwu's study, comparing it with both of the other types. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "passage": "While researching how old wooden buildings are dated, a student has taken the following notes:\n\n• Tree-ring dating matches the pattern of rings in a beam to a record of past weather.\n• It can show the exact year in which a tree was cut down.\n• It works only if a beam has at least fifty rings.\n• Radiocarbon dating can be used on a piece of wood of any size.\n• It gives a range of dates, often fifty years or more.\n• The beams of the Osk chapel have more than ninety rings.",
+      "prompt": "The student wants to recommend a method for finding out exactly when the wood in the Osk chapel was cut and justify the recommendation. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
       "choices": [
         {
           "id": "A",
-          "text": "In Ifeoma Chukwu's July 2022 study of 40 Rendale buildings, dark tar roofs averaged 68°C at midday, far hotter than plant-covered roofs, which averaged 31°C."
+          "text": "Because the chapel's beams have more than ninety rings, tree-ring dating, which needs at least fifty, can be used to find the exact year in which the wood was cut."
         },
         {
           "id": "B",
-          "text": "Ifeoma Chukwu found that white-painted roofs in Rendale, which averaged 37°C at midday, stayed much cooler than dark tar roofs, which averaged 68°C."
+          "text": "Radiocarbon dating, which works on a piece of wood of any size, could be used on the chapel's beams, although it would give a range of dates."
         },
         {
           "id": "C",
-          "text": "Because dark roofs absorb sunlight, dark tar roofs in Ifeoma Chukwu's Rendale study averaged 68°C at midday, hotter than both white-painted roofs (37°C) and plant-covered roofs (31°C)."
+          "text": "The beams of the Osk chapel have more than ninety rings, which suggests that the trees they came from were at least that old when they were cut down."
         },
         {
           "id": "D",
-          "text": "In Ifeoma Chukwu's study of 40 Rendale rooftops, plant-covered roofs stayed the coolest, averaging 31°C at midday, compared with 37°C for white-painted roofs and 68°C for dark tar roofs."
-        }
-      ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. It identifies plant-covered roofs as the coolest type in Chukwu's study and compares their 31°C midday average with both other types: 37°C for white-painted roofs and 68°C for dark tar roofs. Choice A is incorrect because, although it includes the plant-covered roofs, it emphasizes how hot the dark tar roofs were and leaves out the white-painted roofs, so the comparison covers only two of the three types. Choice B is incorrect because it compares only white-painted and dark tar roofs and never mentions the plant-covered roofs, which were the coolest. Choice C is incorrect because, although it gives all three temperatures, it emphasizes which type was hottest rather than which stayed coolest."
-    },
-    {
-      "id": "RW-0482",
-      "section": "rw",
-      "domain": "Expression of Ideas",
-      "skill": "Rhetorical Synthesis",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "While researching a painting whose artist is disputed, a student has taken the following notes:\n\n• The painting Harbor at Dawn was long believed to be the work of 18th-century painter Matthias Ahlgren.\n• Art historian Yewande Adebayo-Clarke argues that it was painted instead by Ahlgren's student, Liesbet Moor.\n• X-ray images show that the painting's first sketch, hidden beneath the paint, was drawn with short, overlapping strokes.\n• Moor's other known paintings all begin with sketches made of short, overlapping strokes.\n• Ahlgren's known paintings begin with sketches made of long, continuous lines.\n• Harbor at Dawn hangs in the Vessmar Museum, which bought it in 1931.",
-      "prompt": "The student wants to present Adebayo-Clarke's claim and the evidence that supports it. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "X-ray images reveal that the hidden first sketch of Harbor at Dawn, a painting the Vessmar Museum bought in 1931, was drawn with short, overlapping strokes."
-        },
-        {
-          "id": "B",
-          "text": "Art historian Yewande Adebayo-Clarke argues that Harbor at Dawn was painted not by Matthias Ahlgren but by his student Liesbet Moor, since X-rays show that its first sketch was drawn with the short, overlapping strokes found in Moor's work rather than the long, continuous lines of Ahlgren's."
-        },
-        {
-          "id": "C",
-          "text": "Art historian Yewande Adebayo-Clarke argues that Harbor at Dawn, long believed to be the work of 18th-century painter Matthias Ahlgren, was actually painted by his student Liesbet Moor."
-        },
-        {
-          "id": "D",
-          "text": "Whereas Liesbet Moor's known paintings all begin with sketches made of short, overlapping strokes, the known paintings of her teacher, Matthias Ahlgren, begin with long, continuous lines."
-        }
-      ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. It presents Adebayo-Clarke's claim, that Moor rather than Ahlgren painted Harbor at Dawn, and the evidence behind it: X-rays show the painting's first sketch was made with short, overlapping strokes like Moor's, not the long, continuous lines Ahlgren used. Choice A is incorrect because, although it gives part of the evidence, it never states Adebayo-Clarke's claim or explains why the strokes point to Moor. Choice C is incorrect because it states the claim but offers no evidence for it. Choice D is incorrect because, although it describes how the two painters' sketches differ, it never mentions Harbor at Dawn or Adebayo-Clarke's claim, so the contrast isn't connected to the question of who made the painting."
-    },
-    {
-      "id": "RW-0483",
-      "section": "rw",
-      "domain": "Expression of Ideas",
-      "skill": "Rhetorical Synthesis",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "While researching space telescopes, a student has taken the following notes:\n\n• The Hubble Space Telescope was launched in 1990, and the James Webb Space Telescope was launched in 2021.\n• Both telescopes observe distant galaxies, stars and planets.\n• Hubble observes mainly visible and ultraviolet light.\n• Webb observes mainly infrared light.\n• Infrared light can pass through clouds of dust that block visible light.\n• Hubble orbits about 540 kilometers above Earth, while Webb orbits the Sun about 1.5 million kilometers from Earth.",
-      "prompt": "The student wants to emphasize a difference in the light the two telescopes observe and explain an advantage that difference gives Webb. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Whereas Hubble observes mainly visible and ultraviolet light, Webb observes mainly infrared light, which can pass through the clouds of dust that block visible light."
-        },
-        {
-          "id": "B",
-          "text": "Both the Hubble Space Telescope, launched in 1990, and the James Webb Space Telescope, launched in 2021, observe distant galaxies, stars and planets."
-        },
-        {
-          "id": "C",
-          "text": "Unlike Hubble, which orbits about 540 kilometers above Earth, Webb, which observes mainly infrared light, orbits the Sun about 1.5 million kilometers from Earth."
-        },
-        {
-          "id": "D",
-          "text": "Webb observes mainly infrared light, which can pass through clouds of dust that block visible light, as it studies distant galaxies, stars and planets."
+          "text": "Tree-ring dating can show the exact year in which a tree was cut down, whereas radiocarbon dating gives only a range of dates, often fifty years or more."
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. It contrasts the light the telescopes observe (visible and ultraviolet for Hubble, infrared for Webb) and explains the advantage this gives Webb: infrared light can pass through dust clouds that block visible light. Choice B is incorrect because it emphasizes what the telescopes have in common rather than a difference. Choice C is incorrect because, although it mentions that Webb observes infrared light, the difference it emphasizes is where the telescopes orbit, and it never explains any advantage. Choice D is incorrect because, although it explains why infrared light is useful, it never mentions Hubble, so it doesn't emphasize a difference between the two telescopes."
+      "explanation": "Choice A is the best answer. It names the method that can give an exact year and shows that the chapel's beams meet the condition that the method requires. Choice B is incorrect because it recommends a method that can't show exactly when the wood was cut. Choice C is incorrect because it draws a conclusion about the trees' age instead of recommending a method. Choice D is incorrect because it explains why tree-ring dating is more exact but doesn't show that the method would work on the chapel."
+    },
+    {
+      "id": "RW-0993",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "While researching why geese fly in a V, a student has taken the following notes:\n\n• Some scientists think that flying in a V saves geese energy.\n• Others think that a V helps the geese see one another.\n• Geese can also see one another when they fly side by side in a line.\n• A bird's heart beats more slowly when the bird is using less energy.\n• A study found that geese's hearts beat more slowly in a V than when the birds flew alone.\n• It found that their hearts beat as fast in a side-by-side line as when they flew alone.",
+      "prompt": "The student wants to use the study's findings to support one explanation over the other. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Geese's hearts beat as fast in a side-by-side line as when the birds fly alone, although geese in such a line are able to see one another."
+        },
+        {
+          "id": "B",
+          "text": "Geese's hearts beat more slowly in a V than in a side-by-side line, where the birds can also see one another, which suggests that a V saves energy."
+        },
+        {
+          "id": "C",
+          "text": "Geese's hearts beat more slowly in a V than when the birds fly alone, which suggests that being able to see one another helps the birds save energy."
+        },
+        {
+          "id": "D",
+          "text": "Flying in a V may save geese energy or help them see one another, and a study found that their hearts beat more slowly in a V than when they flew alone."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. A slower heartbeat is a sign that a bird is using less energy. Since the birds can see one another in both formations but save energy only in the V, the finding favors the first explanation over the second. Choice A is incorrect because it gives a finding but doesn't say which explanation the finding supports. Choice C is incorrect because it combines the two explanations, and the finding about side-by-side lines counts against it: birds in such a line can see one another but save no energy. Choice D is incorrect because it mentions both explanations without supporting either one over the other."
+    },
+    {
+      "id": "RW-0994",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "While researching the Greyling, a famous ship, a student has taken the following notes:\n\n• The Greyling was launched in 1868 and carried tea.\n• All of its planks were replaced between 1890 and 1954.\n• Its masts were replaced in 1961.\n• Philosopher Agnes Tull argues that an object stays the same as long as it is repaired a little at a time.\n• Philosopher Moritz Bay argues that an object is no longer the same once all of its original material is gone.\n• The ship's iron keel is original.",
+      "prompt": "The student wants to explain why Bay would still consider the Greyling to be the ship that was launched in 1868. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Although the ship's planks and masts have been replaced, its iron keel is original, so by Bay's standard, it is still the ship that was launched in 1868."
+        },
+        {
+          "id": "B",
+          "text": "Bay argues that an object is no longer the same once all of its original material is gone, and all of the Greyling's planks were replaced between 1890 and 1954."
+        },
+        {
+          "id": "C",
+          "text": "Tull and Bay disagree about when an object stops being the same, but both would consider the Greyling to be the ship that was launched in 1868."
+        },
+        {
+          "id": "D",
+          "text": "Because its planks and masts were replaced a little at a time over many years, the Greyling is still the ship that was launched in 1868."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Bay holds that an object stops being the same only when all of its original material is gone. The keel shows that some of the ship's original material remains. Choice B is incorrect because this suggests that Bay would not consider the ship the same, and it leaves out the original keel. Choice C is incorrect because it says what Bay would think but doesn't explain why. Choice D is incorrect because this applies Tull's standard, not Bay's."
     },
     {
       "id": "RW-0484",
@@ -1834,34 +2134,34 @@
       "explanation": "Choice C is the best answer. It explains how rotation restores a nutrient, with root bacteria in soybeans adding back the nitrogen that corn removed, and it uses Raghunathan's Iowa farm, where she follows corn with soybeans, as the example. Choice A is incorrect because, although it uses Raghunathan's farm as an example of crop rotation, it never explains how rotation restores a nutrient. Choice B is incorrect because, although it explains how planting soybeans after corn restores nitrogen, it doesn't use Raghunathan's farm as an example. Choice D is incorrect because, although it uses Raghunathan's farm, the benefit of rotation it describes is disrupting pests, not restoring a nutrient."
     },
     {
-      "id": "RW-0485",
+      "id": "RW-0995",
       "section": "rw",
       "domain": "Expression of Ideas",
       "skill": "Rhetorical Synthesis",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "While researching library late fees, a student has taken the following notes:\n\n• Many public libraries once charged late fees for overdue books, partly to encourage borrowers to return books on time.\n• Some officials worried that ending late fees would lead to more books being returned late.\n• In 2019, the Ashgrove Public Library ended its late fees.\n• Librarian Marisol Echeverría compared the library's return records from the year before and the year after the change.\n• She found that the share of books returned on time stayed about the same.\n• She also found that the number of active cardholders rose by 12 percent.",
-      "prompt": "The student wants to contrast officials' concern about ending late fees with what Echeverría found about that concern. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "passage": "While researching the honeyguide, an African bird, a student has taken the following notes:\n\n• Honeyguides lead people to wild bees' nests.\n• People open the nests for honey, and the birds eat the wax that is left behind.\n• In Mozambique, honey hunters call the birds with a loud trill followed by a grunt.\n• In Tanzania, honey hunters call the birds with a whistle.\n• A 2023 study found that honeyguides respond best to the call used in their own area.\n• The birds are not trained or kept by people.",
+      "prompt": "The student wants to support the claim that honeyguides learn the calls of the people who live near them. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
       "choices": [
         {
           "id": "A",
-          "text": "After the Ashgrove Public Library ended its late fees in 2019, librarian Marisol Echeverría found that the number of active cardholders rose by 12 percent."
+          "text": "Honey hunters in Mozambique call honeyguides with a loud trill followed by a grunt, whereas those in Tanzania use a whistle."
         },
         {
           "id": "B",
-          "text": "Although some officials worried that ending late fees would lead to more late returns, Marisol Echeverría found that after the Ashgrove Public Library ended its fees in 2019, the share of books returned on time stayed about the same."
+          "text": "Honeyguides, which are not trained or kept by people, lead honey hunters in Mozambique and Tanzania to the nests of wild bees."
         },
         {
           "id": "C",
-          "text": "Many public libraries once charged late fees partly to encourage borrowers to return books on time, and some officials worried that ending those fees would lead to more late returns."
+          "text": "Honeyguides respond to the calls of honey hunters because the birds eat the wax that is left when a nest is opened."
         },
         {
           "id": "D",
-          "text": "Comparing return records from the years before and after the Ashgrove Public Library ended its late fees in 2019, librarian Marisol Echeverría found that the share of books returned on time stayed about the same."
+          "text": "Honey hunters in Mozambique and Tanzania use different calls, and honeyguides in each place respond best to the one used there."
         }
       ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. It states the officials' concern, that ending late fees would lead to more late returns, and contrasts it with Echeverría's finding that, at Ashgrove, the share of books returned on time stayed about the same. Choice A is incorrect because the finding it presents, a rise in active cardholders, doesn't address the officials' concern about late returns, and the concern itself is never mentioned. Choice C is incorrect because it explains the concern but never presents what Echeverría found. Choice D is incorrect because, although it presents the finding that addresses the concern, it never states the concern, so no contrast is drawn."
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. If the birds were born knowing a call, they wouldn't be expected to respond best to whichever call is used in their area. The match between birds and local calls supports the idea that they learn it. Choice A is incorrect because it shows that people's calls differ but not that the birds respond differently to them. Choice B is incorrect because it describes what the birds do in both countries but says nothing about how they respond to calls. Choice C is incorrect because it explains why the birds help people, not how they come to know the calls."
     },
     {
       "id": "RW-0486",
@@ -1924,64 +2224,64 @@
       "explanation": "Choice A is the best answer. It explains how the method works (carbon-14 decays at a steady, known rate after death, so the amount left shows how long ago the living thing died) and identifies the age limit: after about 50,000 years, too little carbon-14 remains to measure. Choice B is incorrect because, although it explains the method and names a limitation, that limitation concerns the kinds of objects that can be dated, not how old a sample can be. Choice C is incorrect because, although it identifies the 50,000-year limit, it never explains how radiocarbon dating works. Choice D is incorrect because it describes part of the process behind the method but neither explains how measuring carbon-14 reveals age nor identifies any limit."
     },
     {
-      "id": "RW-0488",
+      "id": "RW-0996",
       "section": "rw",
       "domain": "Expression of Ideas",
       "skill": "Rhetorical Synthesis",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "While researching a citizen-science project, a student has taken the following notes:\n\n• Entomologist Haruto Ishikawa started the Glowline Project.\n• He wants to learn whether artificial light at night is reducing the number of fireflies.\n• Fireflies are insects that use flashes of light to find mates.\n• Volunteers in the project count the fireflies in their backyards on summer evenings.\n• They report their counts through a smartphone app.\n• Since 2017, more than 9,000 volunteers in 31 countries have taken part.",
-      "prompt": "The student wants to state the question the Glowline Project aims to answer and explain how volunteers contribute to it. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "passage": "While researching the closing of a railway line, a student has taken the following notes:\n\n• The Aldermoor railway line closed in 1964.\n• The railway company said that too few passengers used the line.\n• In 1962, the company moved the line's morning train from 7:40 to 9:15.\n• Most passengers on the line were workers whose jobs began at 8:30.\n• The number of passengers fell by 60 percent within a year.\n• Historian Colm Everard has studied the company's records.",
+      "prompt": "The student wants to suggest that the railway company was partly responsible for the reason it gave for closing the line. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
       "choices": [
         {
           "id": "A",
-          "text": "Since 2017, more than 9,000 volunteers in 31 countries have taken part in the Glowline Project, counting the fireflies in their backyards and reporting the counts through a smartphone app."
+          "text": "The company said that too few passengers used the Aldermoor line, and its records show that the number of passengers did fall by 60 percent within a year."
         },
         {
           "id": "B",
-          "text": "Entomologist Haruto Ishikawa started the Glowline Project to learn whether artificial light at night is reducing the number of fireflies, insects that use flashes of light to find mates."
+          "text": "Most passengers on the Aldermoor line were workers whose jobs began at 8:30, so many of them had to find another way to travel after the line closed in 1964."
         },
         {
           "id": "C",
-          "text": "To help entomologist Haruto Ishikawa learn whether artificial light at night is reducing the number of fireflies, Glowline Project volunteers count the fireflies in their backyards on summer evenings and report the counts through a smartphone app."
+          "text": "The company closed the line for lack of passengers, but the number had fallen by 60 percent after it moved the morning train to a time too late for most of the workers who used it."
         },
         {
           "id": "D",
-          "text": "Haruto Ishikawa's Glowline Project, which more than 9,000 volunteers in 31 countries have joined since 2017, aims to learn whether artificial light at night is reducing the number of fireflies."
+          "text": "In 1962, two years before the Aldermoor line closed, the company moved the line's morning train from 7:40 to 9:15."
         }
       ],
       "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. It states the project's question, whether artificial light at night is reducing the number of fireflies, and explains what volunteers do to help answer it: they count fireflies in their backyards on summer evenings and report the counts through an app. Choice A is incorrect because, although it explains how volunteers contribute, it never states the question the project aims to answer. Choice B is incorrect because, although it states the project's question, it explains what fireflies are instead of how volunteers contribute. Choice D is incorrect because, although it states the project's question and tells how many volunteers have joined, it never explains what those volunteers actually do."
+      "explanation": "Choice C is the best answer. It connects the company's reason, too few passengers, with the company's own decision to run the train after most passengers' jobs had begun. Choice A is incorrect because it supports the company's reason without suggesting that the company helped to cause the problem. Choice B is incorrect because it describes an effect of the closing, not the company's part in the reason for it. Choice D is incorrect because it mentions the change but doesn't say how the change affected passengers or connect it with the closing."
     },
     {
-      "id": "RW-0489",
+      "id": "RW-0997",
       "section": "rw",
       "domain": "Expression of Ideas",
       "skill": "Rhetorical Synthesis",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "While researching the dùndún, a student has taken the following notes:\n\n• The dùndún is an hourglass-shaped drum played by Yoruba musicians in West Africa.\n• Cords run between the drum's two heads; squeezing the cords tightens the heads and raises the drum's pitch.\n• Yoruba is a tonal language: the pitch at which a syllable is spoken can change a word's meaning.\n• By changing the drum's pitch, a player can imitate the tones of spoken Yoruba, so listeners can recognize phrases.\n• Ethnomusicologist Morenike Adeyemi-Lawal played 20 recorded drum phrases for 50 Yoruba speakers and 50 people who do not speak Yoruba.\n• On average, the Yoruba speakers identified 17 of the 20 phrases, while the others identified almost none.",
-      "prompt": "The student wants to explain how a dùndún player can imitate Yoruba speech. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "passage": "While researching the novelist Tamsin Achterlo, a student has taken the following notes:\n\n• Tamsin Achterlo published The Low Road in 1987.\n• Reviewers called it a novel about her childhood in a fishing village.\n• Achterlo grew up in a city, two hundred kilometers from the sea.\n• In a 1990 interview, she said, \"I have never gutted a fish. I read about it, and then I lied.\"\n• The Low Road has been translated into nineteen languages.\n• It is narrated by a fisherman's daughter.",
+      "prompt": "The student wants to use a quotation from Achterlo to correct a mistaken belief about The Low Road. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
       "choices": [
         {
           "id": "A",
-          "text": "Squeezing the cords that run between the two heads of a dùndún tightens the heads and raises the drum's pitch, so a player can produce a range of tones."
+          "text": "Reviewers took The Low Road for an account of Achterlo's own childhood in a fishing village, but she grew up in a city and said of gutting fish, \"I read about it, and then I lied.\""
         },
         {
           "id": "B",
-          "text": "In a study by ethnomusicologist Morenike Adeyemi-Lawal, Yoruba speakers identified an average of 17 of 20 recorded dùndún phrases, while people who do not speak Yoruba identified almost none."
+          "text": "Although reviewers called The Low Road a novel about Achterlo's childhood in a fishing village, she grew up in a city, two hundred kilometers from the sea."
         },
         {
           "id": "C",
-          "text": "Because Yoruba is a tonal language, in which the pitch of a syllable can change a word's meaning, listeners who speak Yoruba can recognize phrases played on the dùndún."
+          "text": "Achterlo said in a 1990 interview that she had \"never gutted a fish,\" although the narrator of The Low Road is a fisherman's daughter."
         },
         {
           "id": "D",
-          "text": "Because Yoruba is a tonal language, in which a syllable's pitch can change a word's meaning, a dùndún player can imitate speech by squeezing the drum's cords to change its pitch and match the tones of spoken Yoruba."
+          "text": "In 1990, three years after The Low Road was published, Achterlo said of her writing, \"I read about it, and then I lied,\" but reviewers went on praising the novel."
         }
       ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. It joins the two facts the explanation needs: Yoruba carries meaning through pitch, and a dùndún player changes the drum's pitch by squeezing its cords, so the drum can match the tones of spoken Yoruba. Choice A is incorrect because, although it explains how the drum's pitch is changed, it never connects those changes to the tones of the Yoruba language, so it doesn't explain how the drum imitates speech. Choice B is incorrect because it offers evidence that listeners can recognize drummed phrases but doesn't explain how the drum imitates speech. Choice C is incorrect because, although it explains that Yoruba is a tonal language, it never says how the player changes the drum's pitch to imitate those tones."
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. It states the mistaken belief and corrects it with Achterlo's own words, which show that she didn't write from experience. Choice B is incorrect because it corrects the mistaken belief but doesn't quote Achterlo. Choice C is incorrect because it quotes Achterlo but doesn't state the mistaken belief that the quotation corrects. Choice D is incorrect because it doesn't say what reviewers mistakenly believed, and the notes don't mention reviews that appeared after the interview."
     },
     {
       "id": "RW-0707",
@@ -2014,34 +2314,34 @@
       "explanation": "Choice C is the best answer. It sets what Voss wanted for her readers beside what Arriaga wanted for his, using each translator's own words, so it contrasts their aims. Choice A is incorrect because it says that both translators explained their aims but never says what the aims were or how they differed. Choice B is incorrect because it gives Arriaga's aim but leaves out Voss's. Choice D is incorrect because it contrasts the forms of the two translations but does not say what either translator hoped to achieve."
     },
     {
-      "id": "RW-0708",
+      "id": "RW-0998",
       "section": "rw",
       "domain": "Expression of Ideas",
       "skill": "Rhetorical Synthesis",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "While researching village wells, a student has taken the following notes:\n\n• Hydrologist Tove Lindahl measured the water level in the wells of four villages in 2010 and 2020.\n• In Aske, the level fell by 2 meters.\n• In Brun, it fell by 3 meters.\n• In Dal, it fell by 2.5 meters.\n• In Fell, it rose by 1 meter.\n• Fell is the only one of the four villages that limits pumping in summer.",
-      "prompt": "The student wants to state the overall trend in Lindahl's data and suggest a reason for the exception to it. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "passage": "While researching three studies of tree planting in cities, a student has taken the following notes:\n\n• A study in Lisbon found that streets with trees were 3°C cooler at noon than streets without them.\n• A study in Phoenix found a difference of 5°C at noon.\n• A study in Bergen found a difference of less than 1°C at noon.\n• Noon temperatures in the Lisbon study averaged 31°C.\n• Those in the Phoenix study averaged 41°C.\n• Those in the Bergen study averaged 17°C.",
+      "prompt": "The student wants to make a generalization that is supported by all three studies. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
       "choices": [
         {
           "id": "A",
-          "text": "Water levels fell in most of the villages that Lindahl studied but rose in Fell, perhaps because it is the only one that limits pumping in summer."
+          "text": "Cities with many trees have lower noon temperatures than cities with few trees."
         },
         {
           "id": "B",
-          "text": "Between 2010 and 2020, water levels fell by 2 meters in Aske, 3 meters in Brun, and 2.5 meters in Dal, but they rose by 1 meter in Fell."
+          "text": "Streets with trees are at least 3°C cooler at noon than streets without them."
         },
         {
           "id": "C",
-          "text": "Fell, where the water level rose by 1 meter, is the only one of the four villages in Lindahl's study that limits pumping in summer."
+          "text": "Trees cooled the streets of Phoenix, where noon temperatures averaged 41°C, more than they cooled the streets of Lisbon."
         },
         {
           "id": "D",
-          "text": "Of the four villages in Lindahl's study, Brun saw the largest fall in its water level between 2010 and 2020, and Fell was the only one to see a rise."
+          "text": "The hotter a city's noon temperatures are, the more its trees seem to cool its streets."
         }
       ],
-      "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. It states the overall trend, falling water levels, and offers a reason that Fell did not follow it: the village limits pumping in summer. Choice B is incorrect because although it reports every measurement, it neither sums up the trend nor suggests why Fell was different. Choice C is incorrect because it points to a reason for the exception but never states the trend in the other villages. Choice D is incorrect because it picks out the two extremes and gives no reason for the rise in Fell."
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The order of the cities by temperature (Bergen, Lisbon, Phoenix) matches their order by the cooling that was found (less than 1°C, 3°C, and 5°C). Choice A is incorrect because the studies compared streets within each city, and the notes don't say how many trees each city has. Choice B is incorrect because the difference in Bergen was less than 1°C. Choice C is incorrect because it reports results from two of the studies instead of making a generalization based on all three."
     },
     {
       "id": "RW-0709",
@@ -2194,34 +2494,34 @@
       "explanation": "Choice D is the best answer. It uses the rise in visits to challenge the claim and acknowledges that the new ferry may have contributed to that rise. Choice A is incorrect because it lists the data without saying what they suggest about the residents' claim. Choice B is incorrect because it mentions the ferry but gives no data on the number of visitors. Choice C is incorrect because it uses data to challenge the claim but does not acknowledge another factor."
     },
     {
-      "id": "RW-0716",
+      "id": "RW-0999",
       "section": "rw",
       "domain": "Expression of Ideas",
       "skill": "Rhetorical Synthesis",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "While researching a landscape painter, a student has taken the following notes:\n\n• Painter Clement Oduya is best known for his landscapes of Lake Aru.\n• Historian Felix Brandt claims that Oduya took no interest in politics.\n• In a 1957 letter, Oduya wrote, \"I paint the lake because they mean to drain it.\"\n• In the same letter, he wrote, \"My days are quiet, and the light is good.\"\n• The government gave up its plan to drain the lake in 1961.",
-      "prompt": "The student wants to use a quotation from Oduya to challenge Brandt's claim. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "passage": "While researching the origins of a folk song, a student has taken the following notes:\n\n• \"The Miller's Three Sons\" is a song known in both Scotland and Norway.\n• The earliest written version from Scotland dates from 1776.\n• The earliest written version from Norway dates from 1840.\n• Folklorist Signe Holm argues that the song began in Norway.\n• The Scottish version contains two words that make no sense in Scots but are ordinary words in Norwegian.\n• Songs were often sung for generations before being written down.",
+      "prompt": "The student wants to present Holm's argument and explain why the dates of the written versions do not disprove it. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
       "choices": [
         {
           "id": "A",
-          "text": "Oduya, who is best known for his landscapes of Lake Aru, wrote in a 1957 letter, \"I paint the lake because they mean to drain it.\""
+          "text": "Holm argues that the song began in Norway, but the earliest written version from Scotland dates from 1776, more than sixty years before the earliest one from Norway."
         },
         {
           "id": "B",
-          "text": "Brandt's claim that Oduya took no interest in politics overlooks the fact that the lake he painted was one that the government planned to drain."
+          "text": "Holm argues that the song began in Norway, noting that the Scottish version contains Norwegian words; although it was written down first in Scotland, songs were often sung for generations before being written down."
         },
         {
           "id": "C",
-          "text": "Brandt claims that Oduya took no interest in politics, but the painter explained in a letter, \"I paint the lake because they mean to drain it.\""
+          "text": "Two words in the Scottish version of the song make no sense in Scots but are ordinary words in Norwegian, which leads Holm to argue that the song began in Norway."
         },
         {
           "id": "D",
-          "text": "Brandt claims that Oduya took no interest in politics, and in a 1957 letter, the painter did write, \"My days are quiet, and the light is good.\""
+          "text": "Because songs were often sung for generations before being written down, no one can say whether \"The Miller's Three Sons\" began in Scotland or in Norway."
         }
       ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. It states Brandt's claim and answers it with a quotation showing that Oduya painted the lake in response to a government plan. Choice A is incorrect because it uses a fitting quotation but does not mention Brandt's claim, so it does not challenge it. Choice B is incorrect because it challenges Brandt's claim but does not use a quotation from Oduya. Choice D is incorrect because the quotation it uses seems to support Brandt's claim rather than challenge it."
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. It gives Holm's claim with its evidence and then explains why the earlier date in Scotland doesn't show that the song began there. Choice A is incorrect because it presents the dates as a problem for Holm's argument and doesn't explain why they don't disprove it. Choice C is incorrect because it presents Holm's argument but doesn't mention the dates. Choice D is incorrect because it explains why the dates prove little but leaves out Holm's argument."
     },
     {
       "id": "RW-0717",
