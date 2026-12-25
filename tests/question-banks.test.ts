@@ -1,4 +1,7 @@
+import { createElement } from "react";
+import { renderToStaticMarkup } from "react-dom/server";
 import { describe, expect, it } from "vitest";
+import { MathText } from "../src/components/exam/MathText";
 import miniRunBank from "../src/data/questions/mini-run.json";
 import rwModuleBank1 from "../src/data/questions/rw-module-1.json";
 import rwModuleBank2 from "../src/data/questions/rw-module-2.json";
@@ -9,7 +12,7 @@ import mathModuleBank3 from "../src/data/questions/math-module-3.json";
 import { findQuestion, getQuestionBank } from "../src/data/questions";
 import { FULL_TOPICS } from "./full-topics";
 import { validateQuestionBank } from "../src/data/schemas/validate-bank";
-import type { GridInAnswerSpec } from "../src/data/schemas/question-schema";
+import type { GridInAnswerSpec, Question } from "../src/data/schemas/question-schema";
 import { gradeGridInAnswer } from "../src/engine/grid-in-validator";
 
 const RW_BANKS = [
@@ -182,7 +185,17 @@ describe("Question Banks & Schema Validator", () => {
         expect(findQuestion(q.id)).toBe(q);
       }
     }
-    expect(seen.size).toBe(1200);
+    expect(seen.size).toBe(1300);
+  });
+
+  it("shows every question's math, dollar amounts included, without errors", () => {
+    const banks = [miniRunBank, ...RW_BANKS.map(([, b]) => b), ...MATH_BANKS.map(([, b]) => b), ...FULL_TOPICS];
+    const broken = banks.flatMap((bank) => bank.questions as Question[]).filter((q) => {
+      const cells = (q.assets ?? []).flatMap((a) => [...(a.tableData?.headers ?? []), ...(a.tableData?.rows.flat() ?? [])]);
+      const texts = [q.passage ?? "", q.prompt, q.explanation, ...(q.type === "mcq" ? q.choices.map((c) => c.text) : []), ...cells];
+      return texts.some((text) => renderToStaticMarkup(createElement(MathText, { text })).includes("katex-error"));
+    });
+    expect(broken.map((q) => q.id)).toEqual([]);
   });
 
   it("runs every topic from easy to hard", () => {

@@ -568,6 +568,64 @@
       "explanation": "From 8:00 a.m. to 1:00 p.m. is $5$ hours, and the reading went up by $5{,}520 - 5{,}320 = 200$ MWh. So the reading increased at a rate of $\\frac{200}{5} = 40$ MWh per hour. From 6:00 a.m. to 8:00 a.m. is $2$ hours, so the reading at 6:00 a.m. was $2 \\cdot 40 = 80$ MWh less than at 8:00 a.m.: $5{,}320 - 80 = 5{,}240$ MWh. (Equivalently, if $h$ is the number of hours after 6:00 a.m., the reading is $E = 40h + 5{,}240$.)"
     },
     {
+      "id": "M-0647",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, the graph of $ax + by = 12$, where $a$ and $b$ are constants, passes through the points $(2, 3)$ and $(6, -3)$. What is the value of $a + b$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$1$"
+        },
+        {
+          "id": "B",
+          "text": "$3$"
+        },
+        {
+          "id": "C",
+          "text": "$5$"
+        },
+        {
+          "id": "D",
+          "text": "$6$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Substituting the points gives $2a + 3b = 12$ and $6a - 3b = 12$. Adding the equations gives $8a = 24$, so $a = 3$. Then $2(3) + 3b = 12$, so $b = 2$. Therefore, $a + b = 5$.\n\nChoice A is incorrect. This is the value of $a - b$.\n\nChoice B is incorrect. This is the value of $a$ alone.\n\nChoice D is incorrect. This is the value of $ab$."
+    },
+    {
+      "id": "M-0649",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, a line with a slope of $\\frac{2}{5}$ passes through the points $(c, d)$ and $(c + 15, e)$, where $c$, $d$ and $e$ are constants. What is the value of $e - d$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2$"
+        },
+        {
+          "id": "B",
+          "text": "$6$"
+        },
+        {
+          "id": "C",
+          "text": "$15$"
+        },
+        {
+          "id": "D",
+          "text": "$37.5$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The slope is the change in $y$ divided by the change in $x$. Here the change in $x$ is $(c + 15) - c = 15$, so $\\frac{e - d}{15} = \\frac{2}{5}$ and $e - d = 6$.\n\nChoice A is incorrect. This is the change in $y$ when $x$ increases by $5$, not by $15$.\n\nChoice C is incorrect. This is the change in $x$, not the change in $y$.\n\nChoice D is incorrect. This divides $15$ by the slope instead of multiplying."
+    },
+    {
       "id": "M-0031",
       "section": "math",
       "domain": "Algebra",
@@ -821,6 +879,232 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is correct. Solving $ax + by = c$ for $y$ gives $y = -\\frac{a}{b}x + \\frac{c}{b}$. The slope is $-\\frac{a}{b}$. It is positive, so $\\frac{a}{b}$ is negative, which means $a$ and $b$ have opposite signs. The $y$-intercept is $\\frac{c}{b}$. It is negative, so $c$ and $b$ also have opposite signs. Since $a$ and $c$ both have the sign opposite to $b$, they have the same sign as each other, so $ac > 0$.\n\nChoice A is incorrect. This comes from taking the slope to be $\\frac{a}{b}$ instead of $-\\frac{a}{b}$. Because the slope $-\\frac{a}{b}$ is positive, $a$ and $b$ have opposite signs, so $ab < 0$.\n\nChoice B is incorrect. This comes from taking the $y$-intercept to be $-\\frac{c}{b}$ instead of $\\frac{c}{b}$. Because $\\frac{c}{b}$ is negative, $c$ and $b$ have opposite signs, so $bc < 0$.\n\nChoice D is incorrect. This comes from forgetting the negative sign in the slope, which leads to $a$ and $b$ having the same sign while $c$ has the opposite sign. In fact $a$ and $c$ have the same sign."
+    },
+    {
+      "id": "M-0641",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, line $k$ passes through the points $(-4, 7)$ and $(2, -5)$. Line $j$ is perpendicular to line $k$ and passes through the point halfway between these two points. What is the $y$-coordinate of the $y$-intercept of line $j$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-1$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{1}{2}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{3}{2}$"
+        },
+        {
+          "id": "D",
+          "text": "$3$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The slope of line $k$ is $\\frac{-5 - 7}{2 - (-4)} = \\frac{-12}{6} = -2$, so the slope of line $j$ is $\\frac{1}{2}$. The point halfway between the two points is $\\left(\\frac{-4 + 2}{2}, \\frac{7 + (-5)}{2}\\right) = (-1, 1)$. Then $1 = \\frac{1}{2}(-1) + b$, so $b = \\frac{3}{2}$.\n\nChoice A is incorrect. This uses the slope of line $k$, $-2$, instead of the perpendicular slope.\n\nChoice B is incorrect. This is the slope of line $j$, not its $y$-intercept.\n\nChoice D is incorrect. This uses a slope of $2$, which drops the negative sign from the slope of line $k$ without taking the reciprocal."
+    },
+    {
+      "id": "M-0642",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In the $xy$-plane, the graph of $3x + 4y = k$, where $k$ is a positive constant, and the two axes form a triangle with an area of $54$ square units. What is the value of $k$?",
+      "acceptedAnswers": {
+        "exactRational": "36",
+        "acceptedDecimals": [
+          "36"
+        ],
+        "displayAnswer": "36"
+      },
+      "explanation": "The $x$-intercept is $\\left(\\frac{k}{3}, 0\\right)$ and the $y$-intercept is $\\left(0, \\frac{k}{4}\\right)$. The triangle has a right angle at the origin, so its area is $\\frac{1}{2} \\cdot \\frac{k}{3} \\cdot \\frac{k}{4} = \\frac{k^2}{24}$. Setting this equal to $54$ gives $k^2 = 1{,}296$, and because $k$ is positive, $k = 36$."
+    },
+    {
+      "id": "M-0643",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The table shows three values of $x$ and their corresponding values of $y$, where $k$ is a constant. There is a linear relationship between $x$ and $y$. What is the value of $k$?",
+      "assets": [
+        {
+          "id": "M-0643-T1",
+          "kind": "table",
+          "title": "Values of x and y",
+          "altText": "Table with columns x and y. When x is 2, y is k. When x is 5, y is 3k. When x is 11, y is 28.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Values of x and y",
+            "headers": [
+              "$x$",
+              "$y$"
+            ],
+            "rows": [
+              [
+                "2",
+                "$k$"
+              ],
+              [
+                "5",
+                "$3k$"
+              ],
+              [
+                "11",
+                "28"
+              ]
+            ]
+          }
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "4",
+        "acceptedDecimals": [
+          "4"
+        ],
+        "displayAnswer": "4"
+      },
+      "explanation": "The slope is the same between any two points. From $(2, k)$ to $(5, 3k)$ it is $\\frac{3k - k}{5 - 2} = \\frac{2k}{3}$. From $(5, 3k)$ to $(11, 28)$ it is $\\frac{28 - 3k}{6}$. Setting these equal and multiplying by $6$ gives $4k = 28 - 3k$, so $7k = 28$ and $k = 4$. Check: the points $(2, 4)$, $(5, 12)$ and $(11, 28)$ all lie on a line with slope $\\frac{8}{3}$."
+    },
+    {
+      "id": "M-0644",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, the graph of $2x - 5y = 20$ is translated up $6$ units. What is the $x$-coordinate of the $x$-intercept of the resulting line?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-5$"
+        },
+        {
+          "id": "B",
+          "text": "$4$"
+        },
+        {
+          "id": "C",
+          "text": "$16$"
+        },
+        {
+          "id": "D",
+          "text": "$25$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Solving for $y$ gives $y = \\frac{2}{5}x - 4$. Translating up $6$ units gives $y = \\frac{2}{5}x + 2$. Setting $y = 0$ gives $\\frac{2}{5}x = -2$, so $x = -5$.\n\nChoice B is incorrect. This subtracts $6$ from the original $x$-intercept, $10$. Moving the line up $6$ units doesn't move its $x$-intercept by $6$ units.\n\nChoice C is incorrect. This adds $6$ to the original $x$-intercept, $10$. Moving the line up $6$ units doesn't move its $x$-intercept by $6$ units.\n\nChoice D is incorrect. This translates the line down $6$ units instead of up: $\\frac{2}{5}x - 10 = 0$."
+    },
+    {
+      "id": "M-0645",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In the $xy$-plane, a line has a $y$-intercept of $(0, 6)$ and passes through the points $(p, 3p)$ and $(p + 4, 3p + 10)$, where $p$ is a constant. What is the value of $p$?",
+      "acceptedAnswers": {
+        "exactRational": "12",
+        "acceptedDecimals": [
+          "12"
+        ],
+        "displayAnswer": "12"
+      },
+      "explanation": "The slope of the line is $\\frac{(3p + 10) - 3p}{(p + 4) - p} = \\frac{10}{4} = \\frac{5}{2}$. With a $y$-intercept of $(0, 6)$, the line has equation $y = \\frac{5}{2}x + 6$. Since $(p, 3p)$ is on the line, $3p = \\frac{5}{2}p + 6$, so $\\frac{1}{2}p = 6$ and $p = 12$."
+    },
+    {
+      "id": "M-0646",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A caterer charges $5$ dollars for each sandwich and $2$ dollars for each drink. The equation $5x + 2y = 190$ represents an order of $x$ sandwiches and $y$ drinks that costs $190$ dollars. How many different pairs $(x, y)$ of whole numbers, including $0$, satisfy the equation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$19$"
+        },
+        {
+          "id": "B",
+          "text": "$20$"
+        },
+        {
+          "id": "C",
+          "text": "$38$"
+        },
+        {
+          "id": "D",
+          "text": "$39$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Since $2y = 190 - 5x$ must be even and at least $0$, $x$ must be an even number from $0$ to $38$. The even numbers $0, 2, 4, \\ldots, 38$ give $20$ values of $x$, and each one gives exactly one value of $y$.\n\nChoice A is incorrect. This leaves out one end of the list, either $x = 0$ or $x = 38$. Both give whole-number values of $y$: $95$ and $0$.\n\nChoice C is incorrect. This is the greatest possible value of $x$, not the number of pairs.\n\nChoice D is incorrect. This counts every whole number from $0$ to $38$, but an odd value of $x$ makes $190 - 5x$ odd, so $y$ isn't a whole number."
+    },
+    {
+      "id": "M-0648",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, the graph of $(k + 1)x + 4y = 9$ is perpendicular to the graph of $6x - 3y = 5$, where $k$ is a constant. What is the value of $k$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-9$"
+        },
+        {
+          "id": "B",
+          "text": "$-3$"
+        },
+        {
+          "id": "C",
+          "text": "$1$"
+        },
+        {
+          "id": "D",
+          "text": "$7$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The slope of the first line is $-\\frac{k + 1}{4}$. The second equation can be written $y = 2x - \\frac{5}{3}$, so its slope is $2$. The slopes of perpendicular lines have a product of $-1$, so $-\\frac{k + 1}{4} = -\\frac{1}{2}$. Then $k + 1 = 2$ and $k = 1$.\n\nChoice A is incorrect. This makes the lines parallel instead of perpendicular: $-\\frac{k + 1}{4} = 2$.\n\nChoice B is incorrect. This uses a slope of $\\frac{1}{2}$ for the first line. The perpendicular slope must be negative.\n\nChoice D is incorrect. This uses a slope of $-2$ for the first line, which changes the sign but doesn't take the reciprocal."
+    },
+    {
+      "id": "M-0650",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, line $m$ has an $x$-intercept of $(a, 0)$ and a $y$-intercept of $(0, b)$, where $a$ and $b$ are positive constants. Line $n$ has an $x$-intercept of $(2a, 0)$ and a $y$-intercept of $\\left(0, \\frac{b}{2}\\right)$. The slope of line $n$ is how many times the slope of line $m$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{1}{4}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{1}{2}$"
+        },
+        {
+          "id": "C",
+          "text": "$1$"
+        },
+        {
+          "id": "D",
+          "text": "$4$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The slope of line $m$ is $\\frac{b - 0}{0 - a} = -\\frac{b}{a}$. The slope of line $n$ is $-\\frac{b/2}{2a} = -\\frac{b}{4a}$, which is $\\frac{1}{4}$ of $-\\frac{b}{a}$.\n\nChoice B is incorrect. This accounts for only one of the two changes. Halving the $y$-intercept halves the slope, and doubling the $x$-intercept halves it again.\n\nChoice C is incorrect. This treats the two changes as canceling out, but both of them make the line less steep.\n\nChoice D is incorrect. This is how many times the slope of line $n$ the slope of line $m$ is."
     }
   ]
 }

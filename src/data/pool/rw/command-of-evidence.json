@@ -954,6 +954,86 @@
       "explanation": "Choice B is the best answer. Park claims that the challenge increased checkouts of children's books, and B shows that checkouts rose at both branches once the challenge was offered: from 1,850 to 3,120 at North Branch and from 1,420 to 2,610 at River Branch. Choice A is incorrect because it compares the two branches with each other rather than comparing checkouts with and without the challenge. Choice C is incorrect because it gives checkouts for only one branch in only the year without the challenge, so it shows no change. Choice D is incorrect because it misreads the table: in July 2024, River Branch checked out 2,610 books, fewer than North Branch's 3,120."
     },
     {
+      "id": "RW-0611",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Larkfield Park is open all year, and its paths, lawns, and playground are looked after by a small crew. Park manager Bo Lindgren wants to hire extra workers for part of the year. He claims that the extra help is needed most in summer, when the park is far busier than at any other time.",
+      "prompt": "Which choice best describes data from the graph that support Lindgren's claim?",
+      "assets": [
+        {
+          "id": "RW-0611-SVG1",
+          "kind": "svg",
+          "title": "Visitors to Larkfield Park",
+          "altText": "Bar graph of the average number of visitors a day to Larkfield Park in four seasons. Spring: about 400. Summer: about 900. Fall: about 500. Winter: about 200.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 400 330\" width=\"400\" height=\"330\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"400\" height=\"330\" fill=\"#FAFAFA\"/><line x1=\"64\" y1=\"278\" x2=\"386\" y2=\"278\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"56\" y=\"282\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">0</text><line x1=\"64\" y1=\"226\" x2=\"386\" y2=\"226\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"230\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">200</text><line x1=\"64\" y1=\"174\" x2=\"386\" y2=\"174\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"178\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">400</text><line x1=\"64\" y1=\"122\" x2=\"386\" y2=\"122\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"126\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">600</text><line x1=\"64\" y1=\"70\" x2=\"386\" y2=\"70\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"74\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">800</text><line x1=\"64\" y1=\"18\" x2=\"386\" y2=\"18\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"22\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">1,000</text><text x=\"16\" y=\"148\" text-anchor=\"middle\" transform=\"rotate(-90 16 148)\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Average visitors per day</text><text x=\"225\" y=\"320\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Season</text><rect x=\"82.2\" y=\"174\" width=\"44\" height=\"104\" fill=\"#324DC7\" stroke=\"#1B2264\" stroke-width=\"1\"/><rect x=\"162.8\" y=\"44\" width=\"44\" height=\"234\" fill=\"#324DC7\" stroke=\"#1B2264\" stroke-width=\"1\"/><rect x=\"243.2\" y=\"148\" width=\"44\" height=\"130\" fill=\"#324DC7\" stroke=\"#1B2264\" stroke-width=\"1\"/><rect x=\"323.8\" y=\"226\" width=\"44\" height=\"52\" fill=\"#324DC7\" stroke=\"#1B2264\" stroke-width=\"1\"/><text x=\"104.2\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Spring</text><text x=\"184.8\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Summer</text><text x=\"265.2\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Fall</text><text x=\"345.8\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Winter</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "The park averaged about 200 visitors a day in winter, fewer than in spring."
+        },
+        {
+          "id": "B",
+          "text": "The park averaged about 500 visitors a day in fall, more than in spring or winter."
+        },
+        {
+          "id": "C",
+          "text": "The park averaged about 900 visitors a day in both summer and fall."
+        },
+        {
+          "id": "D",
+          "text": "The park averaged about 900 visitors a day in summer but no more than about 500 a day in any other season."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Lindgren claims that summer is far busier than any other time. The graph shows about 900 visitors a day in summer, compared with about 400 in spring, 500 in fall, and 200 in winter. Choice A is incorrect because comparing winter with spring says nothing about whether summer is the busiest season. Choice B is incorrect because it leaves out summer, the season that Lindgren's claim is about. Choice C is incorrect because it misreads the graph: the park averaged about 500 visitors a day in fall, not 900."
+    },
+    {
+      "id": "RW-0612",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Compost, a dark material made from rotted leaves and food scraps, adds nutrients to soil. For a school project, Dalia Haddad planted sunflower seeds in two boxes. One box held plain soil, and the other held soil mixed with compost. She measured the seedlings every week for five weeks and found that compost helped them grow taller, noting that ______",
+      "prompt": "Which choice most effectively uses data from the graph to complete the statement?",
+      "assets": [
+        {
+          "id": "RW-0612-SVG1",
+          "kind": "svg",
+          "title": "Average Height of Sunflower Seedlings",
+          "altText": "Line graph of average seedling height in centimeters over five weeks. With compost: about 5 in week 1, 15 in week 2, 30 in week 3, 45 in week 4, and 60 in week 5. In plain soil: about 5 in week 1, 10 in week 2, 20 in week 3, 30 in week 4, and 40 in week 5.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 400 330\" width=\"400\" height=\"330\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"400\" height=\"330\" fill=\"#FAFAFA\"/><line x1=\"64\" y1=\"278\" x2=\"386\" y2=\"278\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"56\" y=\"282\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">0</text><line x1=\"64\" y1=\"244.6\" x2=\"386\" y2=\"244.6\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"248.6\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">10</text><line x1=\"64\" y1=\"211.1\" x2=\"386\" y2=\"211.1\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"215.1\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">20</text><line x1=\"64\" y1=\"177.7\" x2=\"386\" y2=\"177.7\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"181.7\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">30</text><line x1=\"64\" y1=\"144.3\" x2=\"386\" y2=\"144.3\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"148.3\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">40</text><line x1=\"64\" y1=\"110.9\" x2=\"386\" y2=\"110.9\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"114.9\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">50</text><line x1=\"64\" y1=\"77.4\" x2=\"386\" y2=\"77.4\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"81.4\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">60</text><line x1=\"64\" y1=\"44\" x2=\"386\" y2=\"44\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"48\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">70</text><text x=\"16\" y=\"161\" text-anchor=\"middle\" transform=\"rotate(-90 16 161)\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Average height (cm)</text><text x=\"225\" y=\"320\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Week</text><polyline points=\"84,261.3 154.5,227.9 225,177.7 295.5,127.6 366,77.4\" fill=\"none\" stroke=\"#324DC7\" stroke-width=\"2.5\"/><circle cx=\"84\" cy=\"261.3\" r=\"4.5\" fill=\"#324DC7\"/><circle cx=\"154.5\" cy=\"227.9\" r=\"4.5\" fill=\"#324DC7\"/><circle cx=\"225\" cy=\"177.7\" r=\"4.5\" fill=\"#324DC7\"/><circle cx=\"295.5\" cy=\"127.6\" r=\"4.5\" fill=\"#324DC7\"/><circle cx=\"366\" cy=\"77.4\" r=\"4.5\" fill=\"#324DC7\"/><line x1=\"64\" y1=\"20\" x2=\"94\" y2=\"20\" stroke=\"#324DC7\" stroke-width=\"2.5\"/><circle cx=\"79\" cy=\"20\" r=\"4.5\" fill=\"#324DC7\"/><text x=\"102\" y=\"25\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">With compost</text><polyline points=\"84,261.3 154.5,244.6 225,211.1 295.5,177.7 366,144.3\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"2.5\" stroke-dasharray=\"7 5\"/><rect x=\"79.5\" y=\"256.8\" width=\"9\" height=\"9\" fill=\"#FAFAFA\" stroke=\"#1B2264\" stroke-width=\"2\"/><rect x=\"150\" y=\"240.1\" width=\"9\" height=\"9\" fill=\"#FAFAFA\" stroke=\"#1B2264\" stroke-width=\"2\"/><rect x=\"220.5\" y=\"206.6\" width=\"9\" height=\"9\" fill=\"#FAFAFA\" stroke=\"#1B2264\" stroke-width=\"2\"/><rect x=\"291\" y=\"173.2\" width=\"9\" height=\"9\" fill=\"#FAFAFA\" stroke=\"#1B2264\" stroke-width=\"2\"/><rect x=\"361.5\" y=\"139.8\" width=\"9\" height=\"9\" fill=\"#FAFAFA\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"229\" y1=\"20\" x2=\"259\" y2=\"20\" stroke=\"#1B2264\" stroke-width=\"2.5\" stroke-dasharray=\"7 5\"/><rect x=\"239.5\" y=\"15.5\" width=\"9\" height=\"9\" fill=\"#FAFAFA\" stroke=\"#1B2264\" stroke-width=\"2\"/><text x=\"267\" y=\"25\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Plain soil</text><text x=\"84\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">1</text><text x=\"154.5\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">2</text><text x=\"225\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">3</text><text x=\"295.5\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">4</text><text x=\"366\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">5</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "by week 5, the seedlings grown with compost averaged about 60 centimeters, while those in plain soil averaged about 40."
+        },
+        {
+          "id": "B",
+          "text": "in week 1, the seedlings in both boxes averaged about 5 centimeters."
+        },
+        {
+          "id": "C",
+          "text": "the seedlings in plain soil grew from about 5 centimeters in week 1 to about 40 centimeters in week 5."
+        },
+        {
+          "id": "D",
+          "text": "by week 5, the seedlings in plain soil averaged about 60 centimeters, while those grown with compost averaged about 40."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The statement says that compost helped the seedlings grow taller. In week 5, the graph shows an average of about 60 centimeters with compost and about 40 centimeters in plain soil. Choice B is incorrect because it shows the two groups starting out the same, not that compost made a difference. Choice C is incorrect because it describes only the seedlings in plain soil, so it can't show what compost did. Choice D is incorrect because it reverses the two groups: the taller seedlings were the ones grown with compost."
+    },
+    {
       "id": "RW-0155",
       "section": "rw",
       "domain": "Information and Ideas",
@@ -1896,6 +1976,166 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is the best answer. Pillai hypothesizes that ice moving south carried the boulders to the plain. If the boulders match rock found only far to the north, they must have traveled a long way from the north, which is what southward-moving ice would have done. Choice A is incorrect because boulders made of the same rock as the ground beneath them suggest they formed nearby, which weakens the hypothesis. Choice B is incorrect because the lichen growing on the boulders says nothing about how they got to the plain. Choice D is incorrect because the plants of the plain don't show where the boulders came from."
+    },
+    {
+      "id": "RW-0613",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Electric buses travel a shorter distance on one charge in cold weather, partly because heating the cabin drains the battery. A transit agency in a northern city tested two models, driving each on the same route in July and again in January. Although Model A had the greater range in July, the agency chose Model B for its long winter routes, noting that ______",
+      "prompt": "Which choice most effectively uses data from the graph to complete the statement?",
+      "assets": [
+        {
+          "id": "RW-0613-SVG1",
+          "kind": "svg",
+          "title": "Range of Two Electric Buses on One Charge",
+          "altText": "Grouped bar graph of the distance in kilometers that two bus models traveled on one charge. In July: Model A about 300, Model B about 260. In January: Model A about 180, Model B about 220.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 400 330\" width=\"400\" height=\"330\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"400\" height=\"330\" fill=\"#FAFAFA\"/><line x1=\"64\" y1=\"278\" x2=\"386\" y2=\"278\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"56\" y=\"282\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">0</text><line x1=\"64\" y1=\"248.8\" x2=\"386\" y2=\"248.8\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"252.8\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">40</text><line x1=\"64\" y1=\"219.5\" x2=\"386\" y2=\"219.5\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"223.5\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">80</text><line x1=\"64\" y1=\"190.2\" x2=\"386\" y2=\"190.2\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"194.2\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">120</text><line x1=\"64\" y1=\"161\" x2=\"386\" y2=\"161\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"165\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">160</text><line x1=\"64\" y1=\"131.8\" x2=\"386\" y2=\"131.8\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"135.8\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">200</text><line x1=\"64\" y1=\"102.5\" x2=\"386\" y2=\"102.5\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"106.5\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">240</text><line x1=\"64\" y1=\"73.2\" x2=\"386\" y2=\"73.2\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"77.2\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">280</text><line x1=\"64\" y1=\"44\" x2=\"386\" y2=\"44\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"48\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">320</text><text x=\"16\" y=\"161\" text-anchor=\"middle\" transform=\"rotate(-90 16 161)\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Distance on one charge (km)</text><text x=\"225\" y=\"320\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Month of test</text><rect x=\"99.5\" y=\"58.6\" width=\"44\" height=\"219.4\" fill=\"#1B2264\" stroke=\"#1B2264\" stroke-width=\"1\"/><rect x=\"260.5\" y=\"146.4\" width=\"44\" height=\"131.6\" fill=\"#1B2264\" stroke=\"#1B2264\" stroke-width=\"1\"/><rect x=\"64\" y=\"14\" width=\"13\" height=\"13\" fill=\"#1B2264\" stroke=\"#1B2264\"/><text x=\"84\" y=\"25\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Model A</text><rect x=\"145.5\" y=\"87.9\" width=\"44\" height=\"190.1\" fill=\"#9DB0F5\" stroke=\"#1B2264\" stroke-width=\"1\"/><rect x=\"306.5\" y=\"117.1\" width=\"44\" height=\"160.9\" fill=\"#9DB0F5\" stroke=\"#1B2264\" stroke-width=\"1\"/><rect x=\"229\" y=\"14\" width=\"13\" height=\"13\" fill=\"#9DB0F5\" stroke=\"#1B2264\"/><text x=\"249\" y=\"25\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Model B</text><text x=\"144.5\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">July</text><text x=\"305.5\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">January</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "both models traveled a shorter distance on one charge in January than in July."
+        },
+        {
+          "id": "B",
+          "text": "in January, Model B traveled about 220 kilometers on one charge, while Model A traveled about 180."
+        },
+        {
+          "id": "C",
+          "text": "in January, Model B traveled about 260 kilometers on one charge, the same distance as in July."
+        },
+        {
+          "id": "D",
+          "text": "in July, Model A traveled about 300 kilometers on one charge, while Model B traveled about 260."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The agency chose a bus for winter routes, so the January results matter most. In January, Model B's range of about 220 kilometers was greater than Model A's range of about 180. Choice A is incorrect because it is true of both models, so it doesn't explain why the agency preferred Model B. Choice C is incorrect because it misreads the graph: Model B's range fell to about 220 kilometers in January. Choice D is incorrect because it gives a reason to choose Model A and says nothing about winter."
+    },
+    {
+      "id": "RW-0614",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Delivery companies in crowded cities have begun replacing some vans with electric cargo bikes, which can use bike lanes and stop almost anywhere. Transportation planner Mai Tran claims that cargo bikes deliver packages faster than vans do in every part of a city. To examine this claim, a company timed deliveries made by bike and by van in four districts.",
+      "prompt": "Which choice best describes data from the graph that weaken Tran's claim?",
+      "assets": [
+        {
+          "id": "RW-0614-SVG1",
+          "kind": "svg",
+          "title": "Average Delivery Time by District",
+          "altText": "Grouped bar graph of average delivery time in minutes. Center: bike about 20, van about 40. Market: bike about 25, van about 45. Hill: bike about 30, van about 40. Harbor: bike about 50, van about 35.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 400 330\" width=\"400\" height=\"330\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"400\" height=\"330\" fill=\"#FAFAFA\"/><line x1=\"64\" y1=\"278\" x2=\"386\" y2=\"278\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"56\" y=\"282\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">0</text><line x1=\"64\" y1=\"239\" x2=\"386\" y2=\"239\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"243\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">10</text><line x1=\"64\" y1=\"200\" x2=\"386\" y2=\"200\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"204\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">20</text><line x1=\"64\" y1=\"161\" x2=\"386\" y2=\"161\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"165\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">30</text><line x1=\"64\" y1=\"122\" x2=\"386\" y2=\"122\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"126\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">40</text><line x1=\"64\" y1=\"83\" x2=\"386\" y2=\"83\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"87\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">50</text><line x1=\"64\" y1=\"44\" x2=\"386\" y2=\"44\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"48\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">60</text><text x=\"16\" y=\"161\" text-anchor=\"middle\" transform=\"rotate(-90 16 161)\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Average time (minutes)</text><text x=\"225\" y=\"320\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">District</text><rect x=\"74\" y=\"200\" width=\"29.2\" height=\"78\" fill=\"#1B2264\" stroke=\"#1B2264\" stroke-width=\"1\"/><rect x=\"154.5\" y=\"180.5\" width=\"29.2\" height=\"97.5\" fill=\"#1B2264\" stroke=\"#1B2264\" stroke-width=\"1\"/><rect x=\"235\" y=\"161\" width=\"29.2\" height=\"117\" fill=\"#1B2264\" stroke=\"#1B2264\" stroke-width=\"1\"/><rect x=\"315.5\" y=\"83\" width=\"29.2\" height=\"195\" fill=\"#1B2264\" stroke=\"#1B2264\" stroke-width=\"1\"/><rect x=\"64\" y=\"14\" width=\"13\" height=\"13\" fill=\"#1B2264\" stroke=\"#1B2264\"/><text x=\"84\" y=\"25\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Bike</text><rect x=\"105.2\" y=\"122\" width=\"29.2\" height=\"156\" fill=\"#9DB0F5\" stroke=\"#1B2264\" stroke-width=\"1\"/><rect x=\"185.8\" y=\"102.5\" width=\"29.2\" height=\"175.5\" fill=\"#9DB0F5\" stroke=\"#1B2264\" stroke-width=\"1\"/><rect x=\"266.2\" y=\"122\" width=\"29.2\" height=\"156\" fill=\"#9DB0F5\" stroke=\"#1B2264\" stroke-width=\"1\"/><rect x=\"346.8\" y=\"141.5\" width=\"29.2\" height=\"136.5\" fill=\"#9DB0F5\" stroke=\"#1B2264\" stroke-width=\"1\"/><rect x=\"229\" y=\"14\" width=\"13\" height=\"13\" fill=\"#9DB0F5\" stroke=\"#1B2264\"/><text x=\"249\" y=\"25\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Van</text><text x=\"104.2\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Center</text><text x=\"184.8\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Market</text><text x=\"265.2\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Hill</text><text x=\"345.8\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Harbor</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "In the Hill district, deliveries took about 40 minutes by bike but about 30 minutes by van."
+        },
+        {
+          "id": "B",
+          "text": "In the Center district, deliveries took about 20 minutes by bike but about 40 minutes by van."
+        },
+        {
+          "id": "C",
+          "text": "In the Harbor district, deliveries took about 50 minutes by bike but about 35 minutes by van."
+        },
+        {
+          "id": "D",
+          "text": "Deliveries by bike took about 25 minutes in the Market district and about 30 minutes in the Hill district."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Tran claims that bikes are faster everywhere in a city. A single district where vans were faster is enough to weaken that claim, and in the Harbor district vans took about 15 minutes less. Choice A is incorrect because it reverses the two bars: in the Hill district, bikes took about 30 minutes and vans about 40. Choice B is incorrect because faster deliveries by bike support Tran's claim rather than weaken it. Choice D is incorrect because it compares bikes in two districts and says nothing about vans."
+    },
+    {
+      "id": "RW-0615",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Residents of Kallio, a town on a northern lake, have recorded the dates when the lake freezes and thaws for well over a century. Climate scientist Aino Virtanen used their notebooks to work out how many days the lake stayed frozen in an average winter of each decade. She claims that the ice season has not only become shorter but has also been shrinking faster in recent decades.",
+      "prompt": "Which choice best describes data from the graph that support Virtanen's claim?",
+      "assets": [
+        {
+          "id": "RW-0615-SVG1",
+          "kind": "svg",
+          "title": "Length of the Ice Season on the Lake at Kallio",
+          "altText": "Line graph of the average number of days per winter that the lake was frozen, by decade. 1960s: about 120. 1970s: about 115. 1980s: about 110. 1990s: about 95. 2000s: about 80. 2010s: about 60.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 400 330\" width=\"400\" height=\"330\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"400\" height=\"330\" fill=\"#FAFAFA\"/><line x1=\"64\" y1=\"278\" x2=\"386\" y2=\"278\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"56\" y=\"282\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">0</text><line x1=\"64\" y1=\"240.9\" x2=\"386\" y2=\"240.9\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"244.9\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">20</text><line x1=\"64\" y1=\"203.7\" x2=\"386\" y2=\"203.7\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"207.7\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">40</text><line x1=\"64\" y1=\"166.6\" x2=\"386\" y2=\"166.6\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"170.6\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">60</text><line x1=\"64\" y1=\"129.4\" x2=\"386\" y2=\"129.4\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"133.4\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">80</text><line x1=\"64\" y1=\"92.3\" x2=\"386\" y2=\"92.3\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"96.3\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">100</text><line x1=\"64\" y1=\"55.1\" x2=\"386\" y2=\"55.1\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"59.1\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">120</text><line x1=\"64\" y1=\"18\" x2=\"386\" y2=\"18\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"22\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">140</text><text x=\"16\" y=\"148\" text-anchor=\"middle\" transform=\"rotate(-90 16 148)\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Average days frozen per winter</text><text x=\"225\" y=\"320\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Decade</text><polyline points=\"84,55.1 140.4,64.4 196.8,73.7 253.2,101.6 309.6,129.4 366,166.6\" fill=\"none\" stroke=\"#324DC7\" stroke-width=\"2.5\"/><circle cx=\"84\" cy=\"55.1\" r=\"4.5\" fill=\"#324DC7\"/><circle cx=\"140.4\" cy=\"64.4\" r=\"4.5\" fill=\"#324DC7\"/><circle cx=\"196.8\" cy=\"73.7\" r=\"4.5\" fill=\"#324DC7\"/><circle cx=\"253.2\" cy=\"101.6\" r=\"4.5\" fill=\"#324DC7\"/><circle cx=\"309.6\" cy=\"129.4\" r=\"4.5\" fill=\"#324DC7\"/><circle cx=\"366\" cy=\"166.6\" r=\"4.5\" fill=\"#324DC7\"/><text x=\"84\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">1960s</text><text x=\"140.4\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">1970s</text><text x=\"196.8\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">1980s</text><text x=\"253.2\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">1990s</text><text x=\"309.6\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">2000s</text><text x=\"366\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">2010s</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "The ice season shrank by about 10 days between the 1960s and the 1980s but by about 35 days between the 1990s and the 2010s."
+        },
+        {
+          "id": "B",
+          "text": "The ice season lasted about 120 days in the 1960s but only about 60 days in the 2010s."
+        },
+        {
+          "id": "C",
+          "text": "The ice season lasted about 110 days in the 1980s, about 5 days fewer than in the 1970s."
+        },
+        {
+          "id": "D",
+          "text": "The ice season shrank by about 35 days between the 1960s and the 1980s but by about 10 days between the 1990s and the 2010s."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Virtanen makes two claims: the ice season is shorter, and it has been shrinking faster. The graph shows a drop from about 120 to 110 days over the first three decades and from about 95 to 60 over the last three, so the later loss was much larger. Choice B is incorrect because it shows that the season became shorter but not that the shrinking sped up. Choice C is incorrect because it describes only the slow change of the early decades, so it doesn't show that the change became faster. Choice D is incorrect because it reverses the two periods: the larger loss came in the later one."
+    },
+    {
+      "id": "RW-0616",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Repeating new information once is rarely enough to remember it for long. Psychologist Pavel Dvorak had two groups learn the same forty words in a new language. One group studied them for an hour in a single day, while the other studied them for fifteen minutes on each of four days. Dvorak concluded that spreading out study time matters little at first but a great deal later, noting that ______",
+      "prompt": "Which choice most effectively uses data from the graph to complete the statement?",
+      "assets": [
+        {
+          "id": "RW-0616-SVG1",
+          "kind": "svg",
+          "title": "Average Number of Words Remembered",
+          "altText": "Grouped bar graph of the average number of words remembered, out of 40. After 1 day: studied on one day about 35, studied on four days about 35. After 1 week: studied on one day about 20, studied on four days about 30. After 4 weeks: studied on one day about 10, studied on four days about 25.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 400 330\" width=\"400\" height=\"330\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"400\" height=\"330\" fill=\"#FAFAFA\"/><line x1=\"64\" y1=\"278\" x2=\"386\" y2=\"278\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"56\" y=\"282\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">0</text><line x1=\"64\" y1=\"248.8\" x2=\"386\" y2=\"248.8\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"252.8\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">5</text><line x1=\"64\" y1=\"219.5\" x2=\"386\" y2=\"219.5\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"223.5\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">10</text><line x1=\"64\" y1=\"190.2\" x2=\"386\" y2=\"190.2\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"194.2\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">15</text><line x1=\"64\" y1=\"161\" x2=\"386\" y2=\"161\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"165\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">20</text><line x1=\"64\" y1=\"131.8\" x2=\"386\" y2=\"131.8\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"135.8\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">25</text><line x1=\"64\" y1=\"102.5\" x2=\"386\" y2=\"102.5\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"106.5\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">30</text><line x1=\"64\" y1=\"73.2\" x2=\"386\" y2=\"73.2\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"77.2\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">35</text><line x1=\"64\" y1=\"44\" x2=\"386\" y2=\"44\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"48\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">40</text><text x=\"16\" y=\"161\" text-anchor=\"middle\" transform=\"rotate(-90 16 161)\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Average words remembered</text><text x=\"225\" y=\"320\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Time since studying</text><rect x=\"74\" y=\"73.2\" width=\"42.7\" height=\"204.8\" fill=\"#1B2264\" stroke=\"#1B2264\" stroke-width=\"1\"/><rect x=\"181.3\" y=\"161\" width=\"42.7\" height=\"117\" fill=\"#1B2264\" stroke=\"#1B2264\" stroke-width=\"1\"/><rect x=\"288.7\" y=\"219.5\" width=\"42.7\" height=\"58.5\" fill=\"#1B2264\" stroke=\"#1B2264\" stroke-width=\"1\"/><rect x=\"64\" y=\"14\" width=\"13\" height=\"13\" fill=\"#1B2264\" stroke=\"#1B2264\"/><text x=\"84\" y=\"25\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Studied on one day</text><rect x=\"118.7\" y=\"73.2\" width=\"42.7\" height=\"204.8\" fill=\"#9DB0F5\" stroke=\"#1B2264\" stroke-width=\"1\"/><rect x=\"226\" y=\"102.5\" width=\"42.7\" height=\"175.5\" fill=\"#9DB0F5\" stroke=\"#1B2264\" stroke-width=\"1\"/><rect x=\"333.3\" y=\"131.8\" width=\"42.7\" height=\"146.2\" fill=\"#9DB0F5\" stroke=\"#1B2264\" stroke-width=\"1\"/><rect x=\"229\" y=\"14\" width=\"13\" height=\"13\" fill=\"#9DB0F5\" stroke=\"#1B2264\"/><text x=\"249\" y=\"25\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Studied on four days</text><text x=\"117.7\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">1 day</text><text x=\"225\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">1 week</text><text x=\"332.3\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">4 weeks</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "one day after studying, the four-day group remembered about 35 words, while the one-day group remembered only about 10."
+        },
+        {
+          "id": "B",
+          "text": "both groups remembered fewer words four weeks after studying than they had remembered one day after studying."
+        },
+        {
+          "id": "C",
+          "text": "one day after studying, both groups remembered about 35 words, but after four weeks the four-day group remembered about 25 and the one-day group only about 10."
+        },
+        {
+          "id": "D",
+          "text": "four weeks after studying, the four-day group remembered about 25 words, fewer than the 35 it remembered after one day."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Dvorak's conclusion has two parts: little difference at first and a large one later. The graph shows both groups at about 35 words after one day, but about 25 and 10 words after four weeks. Choice A is incorrect because it misreads the graph: after one day, both groups remembered about 35 words. Choice B is incorrect because it is true of both groups and doesn't show a difference between them. Choice D is incorrect because it follows only one group, so it doesn't show what difference spreading out the study time made."
     },
     {
       "id": "RW-0165",
@@ -2879,6 +3119,166 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is the best answer. MacLeod claims that the invasive fish caused the frogs' decline. Choice C shows that the frog population had already dropped by 150 (from 410 to 260) before any fish were counted, so something other than the fish must have been driving much of the decline. Choice A is incorrect because frogs falling as fish numbers rose fits MacLeod's claim, so it doesn't weaken it. Choice B is incorrect because it shows that the population was lowest in 2022 but says nothing about what caused the decline. Choice D is incorrect because a drop in frogs in the year the fish arrived is also consistent with MacLeod's claim rather than weakening it."
+    },
+    {
+      "id": "RW-0617",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "The seeds of some forest plants carry a small, fatty coating that ants like to eat. Botanist Renata Soares hypothesized that ants, and not mice or birds, are the animals that carry off such seeds, and that the coating is what attracts them. She set out coated seeds and seeds with the coating removed. Half of each kind sat under wire cages that kept out larger animals, and half sat on small platforms that ants couldn't climb. The results support both parts of her hypothesis: ______",
+      "prompt": "Which choice most effectively uses data from the graph to complete the statement?",
+      "assets": [
+        {
+          "id": "RW-0617-SVG1",
+          "kind": "svg",
+          "title": "Seeds Taken Within Two Days",
+          "altText": "Grouped bar graph of the percentage of seeds taken within two days. In cages that only ants could enter: coated seeds about 80 percent, uncoated seeds about 20 percent. On platforms that ants could not climb: coated seeds about 10 percent, uncoated seeds about 10 percent.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 400 330\" width=\"400\" height=\"330\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"400\" height=\"330\" fill=\"#FAFAFA\"/><line x1=\"64\" y1=\"278\" x2=\"386\" y2=\"278\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"56\" y=\"282\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">0</text><line x1=\"64\" y1=\"231.2\" x2=\"386\" y2=\"231.2\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"235.2\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">20</text><line x1=\"64\" y1=\"184.4\" x2=\"386\" y2=\"184.4\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"188.4\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">40</text><line x1=\"64\" y1=\"137.6\" x2=\"386\" y2=\"137.6\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"141.6\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">60</text><line x1=\"64\" y1=\"90.8\" x2=\"386\" y2=\"90.8\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"94.8\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">80</text><line x1=\"64\" y1=\"44\" x2=\"386\" y2=\"44\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"48\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">100</text><text x=\"16\" y=\"161\" text-anchor=\"middle\" transform=\"rotate(-90 16 161)\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Seeds taken (%)</text><text x=\"225\" y=\"320\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Where the seeds were placed</text><rect x=\"99.5\" y=\"90.8\" width=\"44\" height=\"187.2\" fill=\"#1B2264\" stroke=\"#1B2264\" stroke-width=\"1\"/><rect x=\"260.5\" y=\"254.6\" width=\"44\" height=\"23.4\" fill=\"#1B2264\" stroke=\"#1B2264\" stroke-width=\"1\"/><rect x=\"64\" y=\"14\" width=\"13\" height=\"13\" fill=\"#1B2264\" stroke=\"#1B2264\"/><text x=\"84\" y=\"25\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Coated seeds</text><rect x=\"145.5\" y=\"231.2\" width=\"44\" height=\"46.8\" fill=\"#9DB0F5\" stroke=\"#1B2264\" stroke-width=\"1\"/><rect x=\"306.5\" y=\"254.6\" width=\"44\" height=\"23.4\" fill=\"#9DB0F5\" stroke=\"#1B2264\" stroke-width=\"1\"/><rect x=\"229\" y=\"14\" width=\"13\" height=\"13\" fill=\"#9DB0F5\" stroke=\"#1B2264\"/><text x=\"249\" y=\"25\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Uncoated seeds</text><text x=\"144.5\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Cages (ants only)</text><text x=\"305.5\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Platforms (no ants)</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "in the cages, where ants could reach the seeds, about 80 percent of the coated seeds were taken but only about 20 percent of the uncoated ones."
+        },
+        {
+          "id": "B",
+          "text": "in the cages, where ants could reach the seeds, about 80 percent of the coated seeds were taken but only about 20 percent of the uncoated ones, while on the platforms no more than about 10 percent of either kind were taken."
+        },
+        {
+          "id": "C",
+          "text": "on the platforms, which ants couldn't climb, about 80 percent of the coated seeds were taken but only about 20 percent of the uncoated ones."
+        },
+        {
+          "id": "D",
+          "text": "about 80 percent of the coated seeds in the cages were taken, compared with only about 10 percent of the coated seeds on the platforms."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The hypothesis has two parts. The high share of coated seeds taken where only ants could reach them, compared with the platforms, shows that ants are the carriers. The gap between coated and uncoated seeds in the cages shows that the coating attracts them. Choice A is incorrect because it shows that the coating matters but leaves out the platforms, so it doesn't rule out that mice or birds would carry off just as many seeds. Choice C is incorrect because it misreads the graph: those shares are for the cages, not the platforms. Choice D is incorrect because it shows that ants are the carriers but leaves out the uncoated seeds, so it doesn't show that the coating attracts them."
+    },
+    {
+      "id": "RW-0618",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Two after-school programs help struggling readers. Both use the same books, but Program X meets four times a week for the first two months and once a week after that, while Program Y meets twice a week for all six months. Education researcher Joy Nakamura tested similar groups of students in each program. She concluded that the choice of program affects when students improve more than how much they improve in the end, noting that ______",
+      "prompt": "Which choice most effectively uses data from the graph to complete the statement?",
+      "assets": [
+        {
+          "id": "RW-0618-SVG1",
+          "kind": "svg",
+          "title": "Average Reading Score",
+          "altText": "Line graph of average reading scores at the start and in months 2, 4, and 6. Program X: about 40, 60, 65, and 70. Program Y: about 40, 45, 55, and 70.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 400 330\" width=\"400\" height=\"330\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"400\" height=\"330\" fill=\"#FAFAFA\"/><line x1=\"64\" y1=\"278\" x2=\"386\" y2=\"278\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"56\" y=\"282\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">0</text><line x1=\"64\" y1=\"248.8\" x2=\"386\" y2=\"248.8\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"252.8\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">10</text><line x1=\"64\" y1=\"219.5\" x2=\"386\" y2=\"219.5\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"223.5\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">20</text><line x1=\"64\" y1=\"190.2\" x2=\"386\" y2=\"190.2\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"194.2\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">30</text><line x1=\"64\" y1=\"161\" x2=\"386\" y2=\"161\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"165\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">40</text><line x1=\"64\" y1=\"131.8\" x2=\"386\" y2=\"131.8\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"135.8\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">50</text><line x1=\"64\" y1=\"102.5\" x2=\"386\" y2=\"102.5\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"106.5\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">60</text><line x1=\"64\" y1=\"73.2\" x2=\"386\" y2=\"73.2\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"77.2\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">70</text><line x1=\"64\" y1=\"44\" x2=\"386\" y2=\"44\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"48\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">80</text><text x=\"16\" y=\"161\" text-anchor=\"middle\" transform=\"rotate(-90 16 161)\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Average score (points)</text><text x=\"225\" y=\"320\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Month</text><polyline points=\"84,161 178,102.5 272,87.9 366,73.2\" fill=\"none\" stroke=\"#324DC7\" stroke-width=\"2.5\"/><circle cx=\"84\" cy=\"161\" r=\"4.5\" fill=\"#324DC7\"/><circle cx=\"178\" cy=\"102.5\" r=\"4.5\" fill=\"#324DC7\"/><circle cx=\"272\" cy=\"87.9\" r=\"4.5\" fill=\"#324DC7\"/><circle cx=\"366\" cy=\"73.2\" r=\"4.5\" fill=\"#324DC7\"/><line x1=\"64\" y1=\"20\" x2=\"94\" y2=\"20\" stroke=\"#324DC7\" stroke-width=\"2.5\"/><circle cx=\"79\" cy=\"20\" r=\"4.5\" fill=\"#324DC7\"/><text x=\"102\" y=\"25\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Program X</text><polyline points=\"84,161 178,146.4 272,117.1 366,73.2\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"2.5\" stroke-dasharray=\"7 5\"/><rect x=\"79.5\" y=\"156.5\" width=\"9\" height=\"9\" fill=\"#FAFAFA\" stroke=\"#1B2264\" stroke-width=\"2\"/><rect x=\"173.5\" y=\"141.9\" width=\"9\" height=\"9\" fill=\"#FAFAFA\" stroke=\"#1B2264\" stroke-width=\"2\"/><rect x=\"267.5\" y=\"112.6\" width=\"9\" height=\"9\" fill=\"#FAFAFA\" stroke=\"#1B2264\" stroke-width=\"2\"/><rect x=\"361.5\" y=\"68.8\" width=\"9\" height=\"9\" fill=\"#FAFAFA\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"229\" y1=\"20\" x2=\"259\" y2=\"20\" stroke=\"#1B2264\" stroke-width=\"2.5\" stroke-dasharray=\"7 5\"/><rect x=\"239.5\" y=\"15.5\" width=\"9\" height=\"9\" fill=\"#FAFAFA\" stroke=\"#1B2264\" stroke-width=\"2\"/><text x=\"267\" y=\"25\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Program Y</text><text x=\"84\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Start</text><text x=\"178\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">2</text><text x=\"272\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">4</text><text x=\"366\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">6</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "students in Program Y gained about 20 points by month 2, while those in Program X gained most of their points after month 4."
+        },
+        {
+          "id": "B",
+          "text": "in month 2, students in Program X averaged about 60 points, while those in Program Y averaged about 45."
+        },
+        {
+          "id": "C",
+          "text": "students in both programs averaged about 40 points at the start and about 70 points in month 6."
+        },
+        {
+          "id": "D",
+          "text": "students in both programs averaged about 70 points in month 6, but by month 2 those in Program X had gained about 20 points and those in Program Y only about 5."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Nakamura's conclusion is that the final gains are alike but their timing differs. The graph shows both programs going from about 40 to about 70 points, with most of Program X's gain coming early and most of Program Y's coming late. Choice A is incorrect because it reverses the two programs: Program X made the large early gain. Choice B is incorrect because it shows a difference in timing but not that the two groups ended in the same place. Choice C is incorrect because it shows that the final gains were alike but says nothing about when students improved."
+    },
+    {
+      "id": "RW-0619",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Museums often shorten the labels beside their paintings, assuming that visitors skip long ones. Curator Abena Osei disagrees. She claims that how crowded a gallery is affects whether visitors finish a label far more than the label's length does. In one gallery, she displayed a short label for a month and then a long one for a month, and observers recorded the share of visitors who read each label to the end on quiet weekdays and on crowded weekends.",
+      "prompt": "Which choice best describes data from the graph that support Osei's claim?",
+      "assets": [
+        {
+          "id": "RW-0619-SVG1",
+          "kind": "svg",
+          "title": "Visitors Who Read the Whole Label",
+          "altText": "Grouped bar graph of the percentage of visitors who read a label to the end. On weekdays: short label about 70 percent, long label about 65 percent. On weekends: short label about 40 percent, long label about 35 percent.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 400 330\" width=\"400\" height=\"330\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"400\" height=\"330\" fill=\"#FAFAFA\"/><line x1=\"64\" y1=\"278\" x2=\"386\" y2=\"278\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"56\" y=\"282\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">0</text><line x1=\"64\" y1=\"248.8\" x2=\"386\" y2=\"248.8\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"252.8\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">10</text><line x1=\"64\" y1=\"219.5\" x2=\"386\" y2=\"219.5\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"223.5\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">20</text><line x1=\"64\" y1=\"190.2\" x2=\"386\" y2=\"190.2\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"194.2\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">30</text><line x1=\"64\" y1=\"161\" x2=\"386\" y2=\"161\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"165\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">40</text><line x1=\"64\" y1=\"131.8\" x2=\"386\" y2=\"131.8\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"135.8\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">50</text><line x1=\"64\" y1=\"102.5\" x2=\"386\" y2=\"102.5\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"106.5\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">60</text><line x1=\"64\" y1=\"73.2\" x2=\"386\" y2=\"73.2\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"77.2\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">70</text><line x1=\"64\" y1=\"44\" x2=\"386\" y2=\"44\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"48\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">80</text><text x=\"16\" y=\"161\" text-anchor=\"middle\" transform=\"rotate(-90 16 161)\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Visitors who finished (%)</text><text x=\"225\" y=\"320\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Type of day</text><rect x=\"99.5\" y=\"73.2\" width=\"44\" height=\"204.8\" fill=\"#1B2264\" stroke=\"#1B2264\" stroke-width=\"1\"/><rect x=\"260.5\" y=\"161\" width=\"44\" height=\"117\" fill=\"#1B2264\" stroke=\"#1B2264\" stroke-width=\"1\"/><rect x=\"64\" y=\"14\" width=\"13\" height=\"13\" fill=\"#1B2264\" stroke=\"#1B2264\"/><text x=\"84\" y=\"25\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Short label</text><rect x=\"145.5\" y=\"87.9\" width=\"44\" height=\"190.1\" fill=\"#9DB0F5\" stroke=\"#1B2264\" stroke-width=\"1\"/><rect x=\"306.5\" y=\"175.6\" width=\"44\" height=\"102.4\" fill=\"#9DB0F5\" stroke=\"#1B2264\" stroke-width=\"1\"/><rect x=\"229\" y=\"14\" width=\"13\" height=\"13\" fill=\"#9DB0F5\" stroke=\"#1B2264\"/><text x=\"249\" y=\"25\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Long label</text><text x=\"144.5\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Weekdays (quiet)</text><text x=\"305.5\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Weekends (crowded)</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "About 70 percent of visitors finished the short label on weekdays, but only about 35 percent finished the long label on weekends."
+        },
+        {
+          "id": "B",
+          "text": "On weekends, about 40 percent of visitors finished the short label, and about 35 percent finished the long one."
+        },
+        {
+          "id": "C",
+          "text": "On weekdays, about 70 percent of visitors finished the short label, compared with about 65 percent who finished the long one."
+        },
+        {
+          "id": "D",
+          "text": "For both labels, the share of visitors who finished was about 30 percentage points lower on weekends, while on any given type of day the two labels differed by only about 5 points."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Osei claims that crowding matters far more than length, so the evidence must compare the two effects. The shares fell from about 70 to 40 percent for the short label and from about 65 to 35 percent for the long one, while the two labels were only about 5 points apart. Choice A is incorrect because it changes both the length and the crowding at once, so it can't show which one matters more. Choice B is incorrect because it compares the two labels only in a crowded gallery, so it doesn't show the effect of crowding. Choice C is incorrect because it shows only the small effect of length and leaves out crowding."
+    },
+    {
+      "id": "RW-0620",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "In the winter of 2012, the owners of a large apple orchard in the Brenn Valley began cutting back their trees in a new way that lets more sunlight reach the lower branches. By 2018, the orchard was producing far more fruit than it had in 2012. Farm adviser Hugo Castellan claims that the new pruning method caused this increase and urges other growers to adopt it.",
+      "prompt": "Which choice best describes data from the graph that weaken Castellan's claim?",
+      "assets": [
+        {
+          "id": "RW-0620-SVG1",
+          "kind": "svg",
+          "title": "Apple Yield at a Brenn Valley Orchard",
+          "altText": "Line graph of apple yield in tons per hectare. 2006: about 20. 2008: about 25. 2010: about 30. 2012: about 35. 2014: about 40. 2016: about 45. 2018: about 50.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 400 330\" width=\"400\" height=\"330\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"400\" height=\"330\" fill=\"#FAFAFA\"/><line x1=\"64\" y1=\"278\" x2=\"386\" y2=\"278\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"56\" y=\"282\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">0</text><line x1=\"64\" y1=\"234.7\" x2=\"386\" y2=\"234.7\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"238.7\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">10</text><line x1=\"64\" y1=\"191.3\" x2=\"386\" y2=\"191.3\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"195.3\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">20</text><line x1=\"64\" y1=\"148\" x2=\"386\" y2=\"148\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"152\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">30</text><line x1=\"64\" y1=\"104.7\" x2=\"386\" y2=\"104.7\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"108.7\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">40</text><line x1=\"64\" y1=\"61.3\" x2=\"386\" y2=\"61.3\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"65.3\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">50</text><line x1=\"64\" y1=\"18\" x2=\"386\" y2=\"18\" stroke=\"#D5D8DD\" stroke-width=\"1\"/><text x=\"56\" y=\"22\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">60</text><text x=\"16\" y=\"148\" text-anchor=\"middle\" transform=\"rotate(-90 16 148)\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Yield (tons per hectare)</text><text x=\"225\" y=\"320\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">Year</text><polyline points=\"84,191.3 131,169.7 178,148 225,126.3 272,104.7 319,83 366,61.3\" fill=\"none\" stroke=\"#324DC7\" stroke-width=\"2.5\"/><circle cx=\"84\" cy=\"191.3\" r=\"4.5\" fill=\"#324DC7\"/><circle cx=\"131\" cy=\"169.7\" r=\"4.5\" fill=\"#324DC7\"/><circle cx=\"178\" cy=\"148\" r=\"4.5\" fill=\"#324DC7\"/><circle cx=\"225\" cy=\"126.3\" r=\"4.5\" fill=\"#324DC7\"/><circle cx=\"272\" cy=\"104.7\" r=\"4.5\" fill=\"#324DC7\"/><circle cx=\"319\" cy=\"83\" r=\"4.5\" fill=\"#324DC7\"/><circle cx=\"366\" cy=\"61.3\" r=\"4.5\" fill=\"#324DC7\"/><text x=\"84\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">2006</text><text x=\"131\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">2008</text><text x=\"178\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">2010</text><text x=\"225\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">2012</text><text x=\"272\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">2014</text><text x=\"319\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">2016</text><text x=\"366\" y=\"297\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\">2018</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "The orchard's yield stayed at about 35 tons per hectare from 2006 to 2012 and then rose to about 50 tons per hectare by 2018."
+        },
+        {
+          "id": "B",
+          "text": "The orchard's yield rose by about 5 tons per hectare every two years from 2006 to 2012 and continued to rise by about the same amount from 2012 to 2018."
+        },
+        {
+          "id": "C",
+          "text": "The orchard's yield was lower in 2006 than in any later year shown."
+        },
+        {
+          "id": "D",
+          "text": "The orchard's yield was about 50 tons per hectare in 2018, compared with about 35 tons per hectare in 2012."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. If the new method had caused the increase, the yield should have grown faster after 2012 than before. The graph shows the same steady rise before and after the change, which suggests that something else was behind it. Choice A is incorrect because it misreads the graph, which shows the yield rising from about 20 to about 35 tons per hectare between 2006 and 2012. Choice C is incorrect because a low yield before the change doesn't conflict with the claim that the new method raised yields after 2012. Choice D is incorrect because it shows the increase that Castellan describes, which fits his claim rather than weakening it."
     }
   ]
 }

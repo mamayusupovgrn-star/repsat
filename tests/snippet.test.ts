@@ -16,6 +16,7 @@ describe("the one-line preview of a question", () => {
     expect(short("What is $\\sqrt{\\frac{1}{4}}$?")).toBe("What is √(1/4)?");
     expect(short("$\\sqrt[3]{x^2} \\cdot x$")).toBe("³√(x²) · x");
     expect(short("the graph of $y = x^2 - 3x^{10}$")).toBe("the graph of y = x² - 3x¹⁰");
+    expect(short("a total of $\\$45$ for $x$ tickets")).toBe("a total of $45 for x tickets");
   });
 
   it("leaves no code in any question's preview", () => {

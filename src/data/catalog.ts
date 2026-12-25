@@ -4,10 +4,10 @@ import type { SectionType } from "./schemas/question-schema";
  * What the homepage says about the question bank, kept apart from the questions themselves
  * so the homepage downloads none of them. tests/catalog.test.ts fails if this drifts from the banks.
  */
-export const POOL_QUESTION_COUNT = 1200;
+export const POOL_QUESTION_COUNT = 1300;
 
 /** Topic questions plus the fixed R&W, Math and intro sets */
-export const TOTAL_QUESTION_COUNT = 1351;
+export const TOTAL_QUESTION_COUNT = 1451;
 
 export const CATALOG_TOPICS: { slug: string; skill: string; section: SectionType; count: number }[] = [
   { slug: "area-and-volume", skill: "Area and volume", section: "math", count: 30 },
@@ -15,10 +15,10 @@ export const CATALOG_TOPICS: { slug: string; skill: string; section: SectionType
   { slug: "equivalent-expressions", skill: "Equivalent expressions", section: "math", count: 50 },
   { slug: "evaluating-statistical-claims-observational-studies-and-experiments", skill: "Evaluating statistical claims: observational studies and experiments", section: "math", count: 30 },
   { slug: "inference-from-sample-statistics-and-margin-of-error", skill: "Inference from sample statistics and margin of error", section: "math", count: 30 },
-  { slug: "linear-equations-in-one-variable", skill: "Linear equations in one variable", section: "math", count: 30 },
-  { slug: "linear-equations-in-two-variables", skill: "Linear equations in two variables", section: "math", count: 30 },
-  { slug: "linear-functions", skill: "Linear functions", section: "math", count: 30 },
-  { slug: "linear-inequalities-in-one-or-two-variables", skill: "Linear inequalities in one or two variables", section: "math", count: 30 },
+  { slug: "linear-equations-in-one-variable", skill: "Linear equations in one variable", section: "math", count: 40 },
+  { slug: "linear-equations-in-two-variables", skill: "Linear equations in two variables", section: "math", count: 40 },
+  { slug: "linear-functions", skill: "Linear functions", section: "math", count: 40 },
+  { slug: "linear-inequalities-in-one-or-two-variables", skill: "Linear inequalities in one or two variables", section: "math", count: 40 },
   { slug: "lines-angles-and-triangles", skill: "Lines, angles, and triangles", section: "math", count: 30 },
   { slug: "nonlinear-equations-in-one-variable-and-systems-of-equations-in-two-variables", skill: "Nonlinear equations in one variable and systems of equations in two variables", section: "math", count: 50 },
   { slug: "nonlinear-functions", skill: "Nonlinear functions", section: "math", count: 50 },
@@ -27,13 +27,13 @@ export const CATALOG_TOPICS: { slug: string; skill: string; section: SectionType
   { slug: "probability-and-conditional-probability", skill: "Probability and conditional probability", section: "math", count: 30 },
   { slug: "ratios-rates-proportional-relationships-and-units", skill: "Ratios, rates, proportional relationships, and units", section: "math", count: 30 },
   { slug: "right-triangles-and-trigonometry", skill: "Right triangles and trigonometry", section: "math", count: 30 },
-  { slug: "systems-of-two-linear-equations-in-two-variables", skill: "Systems of two linear equations in two variables", section: "math", count: 30 },
+  { slug: "systems-of-two-linear-equations-in-two-variables", skill: "Systems of two linear equations in two variables", section: "math", count: 40 },
   { slug: "two-variable-data-models-and-scatterplots", skill: "Two-variable data: models and scatterplots", section: "math", count: 30 },
-  { slug: "boundaries", skill: "Boundaries", section: "rw", count: 57 },
+  { slug: "boundaries", skill: "Boundaries", section: "rw", count: 77 },
   { slug: "central-ideas-and-details", skill: "Central Ideas and Details", section: "rw", count: 57 },
-  { slug: "command-of-evidence", skill: "Command of Evidence", section: "rw", count: 57 },
+  { slug: "command-of-evidence", skill: "Command of Evidence", section: "rw", count: 67 },
   { slug: "cross-text-connections", skill: "Cross-Text Connections", section: "rw", count: 57 },
-  { slug: "form-structure-and-sense", skill: "Form, Structure, and Sense", section: "rw", count: 57 },
+  { slug: "form-structure-and-sense", skill: "Form, Structure, and Sense", section: "rw", count: 77 },
   { slug: "inferences", skill: "Inferences", section: "rw", count: 57 },
   { slug: "rhetorical-synthesis", skill: "Rhetorical Synthesis", section: "rw", count: 57 },
   { slug: "text-structure-and-purpose", skill: "Text Structure and Purpose", section: "rw", count: 57 },

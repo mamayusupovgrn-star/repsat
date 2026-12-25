@@ -566,6 +566,64 @@
       "explanation": "Choice C is correct. From the first equation, $c = 350 - d$. Substituting into the second equation gives $8(350 - d) + 20d = 4{,}000$, or $2{,}800 + 12d = 4{,}000$. So $12d = 1{,}200$ and $d = 100$, which makes $c = 350 - 100 = 250$. The solution is $(c, d) = (250, 100)$. Since $c$ counts short-stay cars and $d$ counts long-stay cars, the garage parked $250$ short-stay cars and $100$ long-stay cars.\n\nChoice A is incorrect. It switches the two variables: $c = 250$ is the number of short-stay cars, not long-stay cars.\n\nChoice B is incorrect. The values $250$ and $100$ are numbers of cars, not amounts of money. The garage actually collected $8(250) = 2{,}000$ dollars from short-stay cars.\n\nChoice D is incorrect. It treats $c$ as the total number of cars, but the total is $c + d = 350$. The value $250$ is the number of short-stay cars only."
     },
     {
+      "id": "M-0663",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A boat traveled $24$ kilometers up a river in $3$ hours and then the same distance back down the river in $2$ hours. The boat's speed in still water and the speed of the current were both constant. What was the speed of the current, in kilometers per hour?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2$"
+        },
+        {
+          "id": "B",
+          "text": "$4$"
+        },
+        {
+          "id": "C",
+          "text": "$8$"
+        },
+        {
+          "id": "D",
+          "text": "$10$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Upstream the boat traveled at $\\frac{24}{3} = 8$ kilometers per hour, and downstream at $\\frac{24}{2} = 12$ kilometers per hour. If $b$ is the boat's speed in still water and $c$ is the speed of the current, then $b - c = 8$ and $b + c = 12$. Subtracting the first equation from the second gives $2c = 4$, so $c = 2$.\n\nChoice B is incorrect. This is the difference between the two speeds, which is twice the speed of the current.\n\nChoice C is incorrect. This is the boat's speed upstream.\n\nChoice D is incorrect. This is the boat's speed in still water."
+    },
+    {
+      "id": "M-0665",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A jar contains only quarters, worth $\\$0.25$ each, and dimes, worth $\\$0.10$ each. There are $90$ coins in the jar, and their total value is $\\$15.00$. What is the total value, in dollars, of the dimes in the jar?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$5$"
+        },
+        {
+          "id": "B",
+          "text": "$10$"
+        },
+        {
+          "id": "C",
+          "text": "$40$"
+        },
+        {
+          "id": "D",
+          "text": "$50$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Let $q$ be the number of quarters and $d$ the number of dimes. Then $q + d = 90$ and $0.25q + 0.10d = 15$. Substituting $q = 90 - d$ gives $22.5 - 0.15d = 15$, so $d = 50$. The dimes are worth $50(0.10) = 5$ dollars.\n\nChoice B is incorrect. This is the total value of the quarters.\n\nChoice C is incorrect. This is the number of quarters.\n\nChoice D is incorrect. This is the number of dimes, not their value."
+    },
+    {
       "id": "M-0085",
       "section": "math",
       "domain": "Algebra",
@@ -818,6 +876,178 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is correct. A system of two linear equations has no solution when the lines are parallel and distinct: the coefficients of $x$ and $y$ are proportional, but the constants are not in the same proportion. The coefficients are proportional when $\\frac{a}{4} = \\frac{9}{a}$, so $a^2 = 36$, and $a = 6$ or $a = -6$. If $a = 6$, the equations are $6x + 9y = 6$ and $4x + 6y = 4$; dividing them by $3$ and $2$ gives $2x + 3y = 2$ both times, so they are the same line and the system has infinitely many solutions. If $a = -6$, the equations are $-6x + 9y = 6$ and $4x - 6y = -8$; dividing them by $3$ and $-2$ gives $-2x + 3y = 2$ and $-2x + 3y = 4$, which are parallel, distinct lines. So the system has no solution only when $a = -6$.\n\nChoice B is incorrect. This comes from setting the ratio of the $x$-coefficients, $\\frac{a}{4}$, equal to the ratio of the constants, $\\frac{6}{a - 2}$, which gives $a^2 - 2a - 24 = 0$ and $a = 6$ or $a = -4$. With $a = -4$, the slopes are different, so the system has exactly one solution.\n\nChoice C is incorrect. With $a = 6$, both equations simplify to $2x + 3y = 2$, so the system has infinitely many solutions, not no solution.\n\nChoice D is incorrect. This is the value of $a^2$, not $a$. It leaves out the step of taking the square root of $36$."
+    },
+    {
+      "id": "M-0661",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The length of a rectangle is $3$ centimeters more than twice its width. If the width were $2$ centimeters less and the length were doubled, the perimeter would be $78$ centimeters. What is the perimeter, in centimeters, of the original rectangle?",
+      "acceptedAnswers": {
+        "exactRational": "48",
+        "acceptedDecimals": [
+          "48"
+        ],
+        "displayAnswer": "48"
+      },
+      "explanation": "Let $w$ be the width and $\\ell$ the length, so $\\ell = 2w + 3$. The changed rectangle has sides $w - 2$ and $2\\ell$, so $2(w - 2) + 2(2\\ell) = 78$, or $w + 2\\ell = 41$. Substituting gives $w + 4w + 6 = 41$, so $w = 7$ and $\\ell = 17$. The original perimeter is $2(7) + 2(17) = 48$ centimeters."
+    },
+    {
+      "id": "M-0662",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "$$4x + y = 5k$$ $$x - y = 5$$ In the given system of equations, $k$ is a constant. If $(x, y)$ is the solution to the system, which expression represents $y$ in terms of $k$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$k - 6$"
+        },
+        {
+          "id": "B",
+          "text": "$k + 1$"
+        },
+        {
+          "id": "C",
+          "text": "$k + 6$"
+        },
+        {
+          "id": "D",
+          "text": "$k - 4$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Adding the equations gives $5x = 5k + 5$, so $x = k + 1$. Then $y = x - 5 = k + 1 - 5 = k - 4$. Check: $4(k + 1) + (k - 4) = 5k$.\n\nChoice A is incorrect. This makes a sign error and uses $x = k - 1$.\n\nChoice B is incorrect. This is the expression for $x$, not for $y$.\n\nChoice C is incorrect. This adds $5$ to $x$ instead of subtracting it. Since $x - y = 5$, $y$ is $5$ less than $x$."
+    },
+    {
+      "id": "M-0664",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In the $xy$-plane, the graphs of $2x + 3y = 12$, $5x - 3y = 9$ and $y = mx - 4$, where $m$ is a constant, all pass through the same point. What is the value of $m$?",
+      "acceptedAnswers": {
+        "exactRational": "2",
+        "acceptedDecimals": [
+          "2"
+        ],
+        "displayAnswer": "2"
+      },
+      "explanation": "Adding the first two equations gives $7x = 21$, so $x = 3$. Then $2(3) + 3y = 12$, so $y = 2$. The third line must also pass through $(3, 2)$, so $2 = 3m - 4$ and $m = 2$."
+    },
+    {
+      "id": "M-0666",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "Two machines each make parts at a constant rate. If Machine P runs for $4$ hours and Machine Q runs for $6$ hours, they make $500$ parts in total. If Machine P runs for $6$ hours and Machine Q runs for $4$ hours, they make $520$ parts in total. How many parts do the two machines make in total if both run for $8$ hours?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$102$"
+        },
+        {
+          "id": "B",
+          "text": "$510$"
+        },
+        {
+          "id": "C",
+          "text": "$816$"
+        },
+        {
+          "id": "D",
+          "text": "$1{,}020$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Let $p$ and $q$ be the numbers of parts the machines make per hour. Then $4p + 6q = 500$ and $6p + 4q = 520$. Adding the equations gives $10p + 10q = 1{,}020$, so $p + q = 102$. In $8$ hours the machines make $8(102) = 816$ parts.\n\nChoice A is incorrect. This is the number of parts the two machines make together in $1$ hour.\n\nChoice B is incorrect. This is the number of parts made if both machines run for $5$ hours.\n\nChoice D is incorrect. This is the sum of the two totals, which is the number made if both machines run for $10$ hours."
+    },
+    {
+      "id": "M-0667",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "$$5x - y = 6a$$ $$x + y = 4a + 10$$ In the given system of equations, $a$ is a constant. The solution $(x, y)$ to the system satisfies $y = 2x$. What is the value of $a$?",
+      "acceptedAnswers": {
+        "exactRational": "5",
+        "acceptedDecimals": [
+          "5"
+        ],
+        "displayAnswer": "5"
+      },
+      "explanation": "Substituting $2x$ for $y$ in the first equation gives $5x - 2x = 6a$, so $x = 2a$ and $y = 4a$. Substituting these into the second equation gives $2a + 4a = 4a + 10$, so $2a = 10$ and $a = 5$. Check: $x = 10$ and $y = 20$ give $50 - 20 = 30 = 6(5)$ and $10 + 20 = 30 = 4(5) + 10$."
+    },
+    {
+      "id": "M-0668",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "$$kx + 2y = 6$$ $$12x + 8y = 24$$ In the given system of equations, $k$ is a constant. If the system has exactly one solution, which of the following must be true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$k = 3$"
+        },
+        {
+          "id": "B",
+          "text": "$k \\ne 0$"
+        },
+        {
+          "id": "C",
+          "text": "$k \\ne 12$"
+        },
+        {
+          "id": "D",
+          "text": "$k \\ne 3$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Dividing the second equation by $4$ gives $3x + 2y = 6$. If $k = 3$, the two equations are the same and there are infinitely many solutions. If $k$ is any other number, the lines have different slopes and meet at exactly one point. So $k \\ne 3$.\n\nChoice A is incorrect. In this case the two equations represent the same line, so the system has infinitely many solutions.\n\nChoice B is incorrect. If $k = 0$, the first equation is $y = 3$, and the system still has exactly one solution, $(0, 3)$.\n\nChoice C is incorrect. This compares $k$ with $12$ without first making the coefficients of $y$ equal. If $k = 12$, the system has exactly one solution, $(0, 3)$."
+    },
+    {
+      "id": "M-0669",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A bakery packed muffins into $40$ boxes. Each small box holds $6$ muffins and each large box holds $15$ muffins. All the boxes were full, and $411$ muffins were packed in total. How many muffins were packed in large boxes?",
+      "acceptedAnswers": {
+        "exactRational": "285",
+        "acceptedDecimals": [
+          "285"
+        ],
+        "displayAnswer": "285"
+      },
+      "explanation": "Let $s$ and $b$ be the numbers of small and large boxes. Then $s + b = 40$ and $6s + 15b = 411$. Substituting $s = 40 - b$ gives $240 + 9b = 411$, so $9b = 171$ and $b = 19$. The large boxes held $19(15) = 285$ muffins."
+    },
+    {
+      "id": "M-0670",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The sum of the digits of a two-digit number is $11$. When the two digits are reversed, the new number is $27$ greater than the original number. What is the original number?",
+      "acceptedAnswers": {
+        "exactRational": "47",
+        "acceptedDecimals": [
+          "47"
+        ],
+        "displayAnswer": "47"
+      },
+      "explanation": "Let $t$ be the tens digit and $u$ the units digit of the original number. Then $t + u = 11$. The original number is $10t + u$ and the new number is $10u + t$, so $(10u + t) - (10t + u) = 27$, which gives $9u - 9t = 27$ and $u - t = 3$. Adding the two equations gives $2u = 14$, so $u = 7$ and $t = 4$. The original number is $47$. Check: $74 - 47 = 27$."
     }
   ]
 }

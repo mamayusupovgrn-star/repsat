@@ -30,6 +30,8 @@ function plainMath(code: string): string {
 
 /** The start of a question on one line, for lists and labels */
 export function snippet(question: Question): string {
-  const text = plainMath(question.passage ?? question.prompt).replace(/[$*_]/g, "").replace(/\s+/g, " ").trim();
+  // \$ is a real dollar sign: ＄ holds its place while the $ marks around math are taken out
+  const raw = (question.passage ?? question.prompt).replaceAll("\\$", "＄");
+  const text = plainMath(raw).replace(/[$*_]/g, "").replaceAll("＄", "$").replace(/\s+/g, " ").trim();
   return text.length > 90 ? `${text.slice(0, 90).trimEnd()}…` : text;
 }

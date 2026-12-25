@@ -39,7 +39,9 @@ function tokenizeMathText(input: string): TextSegment[] {
     }
 
     if (input[i] === "$") {
-      const closeIdx = input.indexOf("$", i + 1);
+      // \$ inside math is a dollar sign, not the end of the math
+      let closeIdx = input.indexOf("$", i + 1);
+      while (closeIdx > 0 && input[closeIdx - 1] === "\\") closeIdx = input.indexOf("$", closeIdx + 1);
       if (closeIdx > i + 1) {
         const inner = input.slice(i + 1, closeIdx);
         if (!inner.includes("\n")) {

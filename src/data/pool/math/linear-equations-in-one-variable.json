@@ -524,6 +524,52 @@
       "explanation": "Choice D is correct. Multiply every term by $12$, the least common denominator: $3(x - 1) - 2(x + 2) = 24$. Distribute carefully, including the negative sign: $3x - 3 - 2x - 4 = 24$. Combine like terms: $x - 7 = 24$, so $x = 31$. Check: $\\frac{30}{4} - \\frac{33}{6} = 7.5 - 5.5 = 2$.\n\nChoice A is incorrect. This comes from multiplying the left side by $12$ but not the right side, which gives $x - 7 = 2$.\n\nChoice B is incorrect. This comes from distributing $-2$ over $(x + 2)$ as $-2x + 4$ instead of $-2x - 4$, which gives $x + 1 = 24$.\n\nChoice C is incorrect. This comes from multiplying only the $x$ terms in the numerators, which gives $3x - 1 - 2x - 2 = 24$, so $x - 3 = 24$."
     },
     {
+      "id": "M-0634",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "If $5(2x - 3) = 4(2x - 3) + 14$, what is the value of $4x - 6$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$8.5$"
+        },
+        {
+          "id": "B",
+          "text": "$14$"
+        },
+        {
+          "id": "C",
+          "text": "$28$"
+        },
+        {
+          "id": "D",
+          "text": "$34$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Subtracting $4(2x - 3)$ from both sides gives $2x - 3 = 14$. Since $4x - 6 = 2(2x - 3)$, its value is $2(14) = 28$.\n\nChoice A is incorrect. This is the value of $x$, not of $4x - 6$.\n\nChoice B is incorrect. This is the value of $2x - 3$. The expression $4x - 6$ is twice as large.\n\nChoice D is incorrect. This is the value of $4x$. The $6$ still has to be subtracted."
+    },
+    {
+      "id": "M-0640",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "Two candles are lit at the same time. One is $24$ centimeters tall and gets $1.5$ centimeters shorter each hour. The other is $18$ centimeters tall and gets $0.75$ centimeters shorter each hour. How many hours after they are lit will the two candles be the same height?",
+      "acceptedAnswers": {
+        "exactRational": "8",
+        "acceptedDecimals": [
+          "8"
+        ],
+        "displayAnswer": "8"
+      },
+      "explanation": "After $t$ hours the heights are $24 - 1.5t$ and $18 - 0.75t$ centimeters. Setting them equal gives $24 - 1.5t = 18 - 0.75t$, so $6 = 0.75t$ and $t = 8$. Both candles are then $12$ centimeters tall."
+    },
+    {
       "id": "M-0013",
       "section": "math",
       "domain": "Algebra",
@@ -788,6 +834,214 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is correct. A door ticket costs $25\\%$ more than $p$, which is $1.25p$ dollars. Total sales are $450p + 150(1.25p) = 20{,}400$. Since $150(1.25p) = 187.5p$, the equation becomes $637.5p = 20{,}400$, so $p = \\frac{20{,}400}{637.5} = 32$. Check: door tickets cost $40$ dollars, and $450(32) + 150(40) = 14{,}400 + 6{,}000 = 20{,}400$.\n\nChoice A is incorrect. This comes from treating $25\\%$ more as $25$ dollars more: $450p + 150(p + 25) = 20{,}400$ gives $600p = 16{,}650$.\n\nChoice C is incorrect. This is $\\frac{20{,}400}{600}$, the average price of all $600$ tickets, which ignores that door tickets cost more.\n\nChoice D is incorrect. This is the price of a door ticket, $1.25(32)$, not the price $p$ of an advance ticket."
+    },
+    {
+      "id": "M-0631",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "Printer A prints $45$ pages per minute, and Printer B prints $60$ pages per minute. Printer A starts a job of $2{,}520$ pages alone. Printer B joins it $7$ minutes later, and both print until the job is finished. For how many minutes does Printer A print?",
+      "acceptedAnswers": {
+        "exactRational": "28",
+        "acceptedDecimals": [
+          "28"
+        ],
+        "displayAnswer": "28"
+      },
+      "explanation": "Let $t$ be the number of minutes Printer A prints. Printer B starts $7$ minutes later, so it prints for $t - 7$ minutes. Together they print $45t + 60(t - 7) = 2{,}520$ pages. This gives $105t - 420 = 2{,}520$, so $105t = 2{,}940$ and $t = 28$."
+    },
+    {
+      "id": "M-0632",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A tank holds $30$ liters of a cleaning mix that is $12\\%$ concentrate by volume. How many liters of pure concentrate must be added to the tank so that the mix is $20\\%$ concentrate by volume?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2.4$"
+        },
+        {
+          "id": "B",
+          "text": "$3$"
+        },
+        {
+          "id": "C",
+          "text": "$3.6$"
+        },
+        {
+          "id": "D",
+          "text": "$6$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The tank starts with $0.12(30) = 3.6$ liters of concentrate. Adding $x$ liters of concentrate raises both the concentrate and the total, so $3.6 + x = 0.20(30 + x)$. This gives $3.6 + x = 6 + 0.2x$, so $0.8x = 2.4$ and $x = 3$.\n\nChoice A is incorrect. This is $20\\%$ of $30$ minus $3.6$. It forgets that adding concentrate also raises the total volume above $30$ liters.\n\nChoice C is incorrect. This is the amount of concentrate in the tank at the start.\n\nChoice D is incorrect. This is $20\\%$ of the original $30$ liters, not the amount added."
+    },
+    {
+      "id": "M-0633",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "$$\\frac{2x - c}{3} = x - 4$$ In the given equation, $c$ is a constant. If the solution to the equation is $x = 2c$, what is the value of $c$?",
+      "acceptedAnswers": {
+        "exactRational": "4",
+        "acceptedDecimals": [
+          "4"
+        ],
+        "displayAnswer": "4"
+      },
+      "explanation": "Since $x = 2c$ is the solution, substitute $2c$ for $x$: $\\frac{2(2c) - c}{3} = 2c - 4$. The left side is $\\frac{3c}{3} = c$, so $c = 2c - 4$ and $c = 4$. Check: with $c = 4$ and $x = 8$, the left side is $\\frac{16 - 4}{3} = 4$ and the right side is $8 - 4 = 4$."
+    },
+    {
+      "id": "M-0635",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "$$\\frac{x}{a} - 2 = \\frac{x}{3a}$$ In the given equation, $a$ is a nonzero constant. Which expression represents the solution to the equation in terms of $a$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$a$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{3a}{2}$"
+        },
+        {
+          "id": "C",
+          "text": "$6a$"
+        },
+        {
+          "id": "D",
+          "text": "$3a$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Multiplying both sides by $3a$ gives $3x - 6a = x$. Then $2x = 6a$, so $x = 3a$. Check: $\\frac{3a}{a} - 2 = 1$ and $\\frac{3a}{3a} = 1$.\n\nChoice A is incorrect. This multiplies only the fractions by $3a$ and turns the $2$ into $2a$: $3x - 2a = x$.\n\nChoice B is incorrect. This adds $x$ to $3x$ instead of subtracting it: $4x = 6a$.\n\nChoice C is incorrect. This is the value of $2x$, not of $x$."
+    },
+    {
+      "id": "M-0636",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The sum of three consecutive even integers is $6$ more than twice the greatest of the three integers. What is the least of the three integers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$6$"
+        },
+        {
+          "id": "B",
+          "text": "$8$"
+        },
+        {
+          "id": "C",
+          "text": "$10$"
+        },
+        {
+          "id": "D",
+          "text": "$12$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Let the integers be $n$, $n + 2$ and $n + 4$. Their sum is $3n + 6$, and $6$ more than twice the greatest is $2(n + 4) + 6 = 2n + 14$. Setting these equal gives $3n + 6 = 2n + 14$, so $n = 8$. Check: $8 + 10 + 12 = 30$, and $2(12) + 6 = 30$.\n\nChoice A is incorrect. The integers $6$, $8$ and $10$ add up to $24$, but $6$ more than twice $10$ is $26$.\n\nChoice C is incorrect. This is the middle integer, not the least.\n\nChoice D is incorrect. This is the greatest integer, not the least."
+    },
+    {
+      "id": "M-0637",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A cyclist rode from home to a lake at a constant speed of $18$ kilometers per hour and returned along the same route at a constant speed of $12$ kilometers per hour. The total riding time was $2.5$ hours. What is the distance, in kilometers, from home to the lake?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$15$"
+        },
+        {
+          "id": "B",
+          "text": "$18$"
+        },
+        {
+          "id": "C",
+          "text": "$18.75$"
+        },
+        {
+          "id": "D",
+          "text": "$36$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Let $d$ be the distance to the lake. The ride there took $\\frac{d}{18}$ hours and the ride back took $\\frac{d}{12}$ hours, so $\\frac{d}{18} + \\frac{d}{12} = 2.5$. Multiplying by $36$ gives $2d + 3d = 90$, so $d = 18$. Check: $1$ hour there and $1.5$ hours back is $2.5$ hours.\n\nChoice A is incorrect. This is the average of the two speeds, not a distance.\n\nChoice C is incorrect. This uses the average of the two speeds for the whole ride: $15(2.5) = 37.5$, and half of that is $18.75$. The cyclist spent more time at the slower speed, so the average speed was less than $15$.\n\nChoice D is incorrect. This is the distance for the whole round trip."
+    },
+    {
+      "id": "M-0638",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "$$ax + 7 = 4x + b$$ In the given equation, $a$ and $b$ are constants. If the equation has exactly one solution, which of the following must be true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$b \\ne 7$"
+        },
+        {
+          "id": "B",
+          "text": "$a \\ne 4$"
+        },
+        {
+          "id": "C",
+          "text": "$a = 4$ and $b \\ne 7$"
+        },
+        {
+          "id": "D",
+          "text": "$a \\ne 4$ and $b \\ne 7$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Subtracting $4x$ and $7$ from both sides gives $(a - 4)x = b - 7$. If $a \\ne 4$, dividing by $a - 4$ gives exactly one solution, whatever the value of $b$. If $a = 4$, there is either no solution or infinitely many.\n\nChoice A is incorrect. The value of $b$ doesn't matter. For example, if $a = 5$ and $b = 7$, the only solution is $x = 0$.\n\nChoice C is incorrect. In this case the equation becomes $7 = b$, which is false, so there is no solution.\n\nChoice D is incorrect. The first part is needed but the second isn't. If $a = 5$ and $b = 7$, there is still exactly one solution, $x = 0$."
+    },
+    {
+      "id": "M-0639",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A messaging service charges a business $\\$0.08$ for each of the first $250$ messages it sends in a month and $\\$0.05$ for each message after that. One month, the business was charged $\\$31.50$. How many messages did it send that month?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$230$"
+        },
+        {
+          "id": "B",
+          "text": "$380$"
+        },
+        {
+          "id": "C",
+          "text": "$480$"
+        },
+        {
+          "id": "D",
+          "text": "$630$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The first $250$ messages cost $250(0.08) = 20$ dollars, which leaves $31.50 - 20 = 11.50$ dollars. If $n$ is the total number of messages, then $0.05(n - 250) = 11.50$, so $n - 250 = 230$ and $n = 480$.\n\nChoice A is incorrect. This is the number of messages after the first $250$, not the total.\n\nChoice B is incorrect. This many messages would cost $20 + 0.05(130) = 26.50$ dollars.\n\nChoice D is incorrect. This charges $\\$0.05$ for every message: $\\frac{31.50}{0.05} = 630$."
     }
   ]
 }
