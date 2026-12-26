@@ -1195,6 +1195,190 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is correct. Suppose that the selling price is $\\$100$. Then the profit is $\\$40$ and the cost is $\\$60$. After an increase of $25\\%$, the cost is $1.25(60) = 75$ dollars, so the profit is $100 - 75 = 25$ dollars. The profit decreases by $\\frac{40 - 25}{40} = \\frac{15}{40} = 37.5\\%$.\n\nChoice A is incorrect. The profit decreases from $40\\%$ to $25\\%$ of the selling price. That is a decrease of $15\\%$ of the selling price, not of the profit.\n\nChoice B is incorrect. This is the percent by which the cost increases. The cost and the profit are different amounts, so they do not change by the same percent.\n\nChoice D is incorrect. The new profit is $62.5\\%$ of the old profit, so the decrease is $100\\% - 62.5\\% = 37.5\\%$."
+    },
+    {
+      "id": "M-1046",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In a theater, $40\\%$ of the seats are in the balcony, and the rest are on the main floor. At one performance, $75\\%$ of all the seats in the theater and $90\\%$ of the seats on the main floor were filled. What percent of the seats in the balcony were empty?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$21\\%$"
+        },
+        {
+          "id": "B",
+          "text": "$47.5\\%$"
+        },
+        {
+          "id": "C",
+          "text": "$52.5\\%$"
+        },
+        {
+          "id": "D",
+          "text": "$60\\%$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Suppose that the theater has $100$ seats. Then $40$ are in the balcony and $60$ are on the main floor. In all, $75$ seats were filled, and $0.90(60) = 54$ of them were on the main floor, so $75 - 54 = 21$ balcony seats were filled. That leaves $40 - 21 = 19$ empty balcony seats, and $\\frac{19}{40} = 47.5\\%$.\n\nChoice A is incorrect. The filled balcony seats were $21\\%$ of all the seats in the theater. The question asks about the empty seats, as a percent of the seats in the balcony.\n\nChoice C is incorrect. This is the percent of the balcony seats that were filled.\n\nChoice D is incorrect. This is the percent that makes the average of $90\\%$ and the balcony's percent equal to $75\\%$. That average treats the main floor and the balcony as if they had the same number of seats."
+    },
+    {
+      "id": "M-1047",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The number of members of a hiking club increased by $p\\%$ from 2022 to 2023 and then increased by $2p\\%$ from 2023 to 2024. The club had $32\\%$ more members in 2024 than in 2022. What is the value of $p$?",
+      "acceptedAnswers": {
+        "exactRational": "10",
+        "acceptedDecimals": [
+          "10"
+        ],
+        "displayAnswer": "10"
+      },
+      "explanation": "Let $x = \\frac{p}{100}$. The membership was multiplied by $1 + x$ and then by $1 + 2x$, so $(1 + x)(1 + 2x) = 1.32$. This gives $2x^2 + 3x - 0.32 = 0$, or $(2x + 3.2)(x - 0.1) = 0$. Since $x$ is positive, $x = 0.1$ and $p = 10$. To check, $(1.10)(1.20) = 1.32$."
+    },
+    {
+      "id": "M-1048",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "Every member of two teams, Team A and Team B, voted yes or no on a new schedule. Of the members of Team A, $35\\%$ voted yes. Of the members of Team B, $60\\%$ voted yes. Of all the members of the two teams, $45\\%$ voted yes. The number of members of Team B is what percent less than the number of members of Team A?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$25\\%$"
+        },
+        {
+          "id": "B",
+          "text": "$33\\frac{1}{3}\\%$"
+        },
+        {
+          "id": "C",
+          "text": "$40\\%$"
+        },
+        {
+          "id": "D",
+          "text": "$50\\%$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Let $a$ and $b$ be the numbers of members of Team A and Team B. Then $0.35a + 0.60b = 0.45(a + b)$, so $0.15b = 0.10a$ and $b = \\frac{2}{3}a$. The number of members of Team B is $\\frac{1}{3}$, or $33\\frac{1}{3}\\%$, less than the number of members of Team A.\n\nChoice A is incorrect. This is the difference between $60\\%$ and $35\\%$, the percents of the two teams that voted yes.\n\nChoice C is incorrect. This is the percent of all the members who are on Team B.\n\nChoice D is incorrect. The number of members of Team A is $50\\%$ greater than the number of members of Team B. The question asks how much less Team B's number is, as a percent of Team A's number."
+    },
+    {
+      "id": "M-1049",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A customer has a coupon that takes $c$ dollars off the price of a bicycle during a $20\\%$-off sale. If the store takes $20\\%$ off the regular price and then subtracts $c$ dollars, the customer will pay $\\$180$. If the store subtracts $c$ dollars from the regular price and then takes $20\\%$ off the result, the customer will pay $\\$192$. What is the regular price, in dollars, of the bicycle?",
+      "acceptedAnswers": {
+        "exactRational": "300",
+        "acceptedDecimals": [
+          "300"
+        ],
+        "displayAnswer": "300"
+      },
+      "explanation": "Let $r$ be the regular price, in dollars. The first way gives $0.8r - c = 180$. The second way gives $0.8(r - c) = 192$, or $0.8r - 0.8c = 192$. Subtracting the first equation from the second gives $0.2c = 12$, so $c = 60$. Then $0.8r = 180 + 60 = 240$, so $r = 300$."
+    },
+    {
+      "id": "M-1050",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "Last year, rent was $30\\%$ of a bakery's total expenses. From last year to this year, the bakery's rent increased by $5\\%$, and its total expenses increased by $12\\%$. By what percent did the bakery's expenses other than rent increase?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$7\\%$"
+        },
+        {
+          "id": "B",
+          "text": "$10.5\\%$"
+        },
+        {
+          "id": "C",
+          "text": "$15\\%$"
+        },
+        {
+          "id": "D",
+          "text": "$19\\%$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Suppose that last year's total expenses were $\\$100$. Then rent was $\\$30$ and the other expenses were $\\$70$. This year, the total is $\\$112$ and rent is $1.05(30) = 31.50$ dollars, so the other expenses are $112 - 31.50 = 80.50$ dollars. The increase is $\\frac{80.50 - 70}{70} = \\frac{10.50}{70} = 15\\%$.\n\nChoice A is incorrect. This is $12\\% - 5\\%$. The percents have different bases, so they cannot be subtracted.\n\nChoice B is incorrect. This is the increase in the other expenses as a percent of last year's total expenses, not as a percent of last year's other expenses.\n\nChoice D is incorrect. This is the percent that makes the average of $5\\%$ and the other percent equal to $12\\%$. That average treats rent and the other expenses as if they had been equal last year."
+    },
+    {
+      "id": "M-1051",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A tank contains $50$ liters of a mixture of antifreeze and water that is $40\\%$ antifreeze by volume. Some of the mixture is drained from the tank and replaced with an equal volume of pure antifreeze. The tank then contains $50$ liters of a mixture that is $52\\%$ antifreeze by volume. How many liters of the original mixture were drained?",
+      "acceptedAnswers": {
+        "exactRational": "10",
+        "acceptedDecimals": [
+          "10"
+        ],
+        "displayAnswer": "10"
+      },
+      "explanation": "Let $x$ be the number of liters drained. The tank starts with $0.40(50) = 20$ liters of antifreeze. Draining removes $0.40x$ liters of antifreeze, and the refill adds $x$ liters. The tank ends with $0.52(50) = 26$ liters of antifreeze, so $20 - 0.40x + x = 26$. Then $0.60x = 6$, so $x = 10$."
+    },
+    {
+      "id": "M-1052",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A company makes a cylindrical can. It designs a new cylindrical can with a radius that is $50\\%$ greater than the radius of the original can and a height that is $h\\%$ less than the height of the original can. The volume of the new can is $35\\%$ greater than the volume of the original can. What is the value of $h$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$10$"
+        },
+        {
+          "id": "B",
+          "text": "$15$"
+        },
+        {
+          "id": "C",
+          "text": "$40$"
+        },
+        {
+          "id": "D",
+          "text": "$60$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The volume of a cylinder is $\\pi r^2 h$. Making the radius $1.5$ times as great multiplies the volume by $1.5^2 = 2.25$. If the height is multiplied by $k$, then $2.25k = 1.35$, so $k = 0.6$. The new height is $60\\%$ of the original height, which is $40\\%$ less, so $h = 40$.\n\nChoice A is incorrect. This comes from multiplying the volume by $1.5$ for the change in radius. The volume depends on the square of the radius, so it is multiplied by $1.5^2$.\n\nChoice B is incorrect. This is $50 - 35$. Percent changes in the radius and the height cannot be added or subtracted to find the percent change in the volume.\n\nChoice D is incorrect. The new height is $60\\%$ of the original height, so it is $40\\%$ less than the original height."
+    },
+    {
+      "id": "M-1053",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "On Monday, a student read $30\\%$ of the pages of a book. On Tuesday, the student read $40\\%$ of the pages that were left. On Wednesday, the student read $12$ more pages than on Tuesday, which left $10\\%$ of the pages of the book unread. How many pages does the book have?",
+      "acceptedAnswers": {
+        "exactRational": "300",
+        "acceptedDecimals": [
+          "300"
+        ],
+        "displayAnswer": "300"
+      },
+      "explanation": "Let $n$ be the number of pages. On Monday, the student read $0.30n$ pages, which left $0.70n$. On Tuesday, the student read $0.40(0.70n) = 0.28n$ pages. On Wednesday, the student read $0.28n + 12$ pages. By then, $90\\%$ of the pages had been read, so $0.30n + 0.28n + 0.28n + 12 = 0.90n$. This gives $12 = 0.04n$, so $n = 300$."
     }
   ]
 }

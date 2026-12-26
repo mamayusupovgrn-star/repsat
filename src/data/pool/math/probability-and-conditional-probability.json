@@ -1508,6 +1508,231 @@
         "displayAnswer": "1/6 (or .1666, .1667, 0.166, 0.167)"
       },
       "explanation": "Let $b$ be the number of members who play both instruments. Since $b$ is $\\frac{1}{3}$ of the members who play the guitar, $3b$ members play the guitar. Since $b$ is $\\frac{1}{4}$ of the members who play the piano, $4b$ members play the piano. Adding $3b$ and $4b$ counts the members who play both twice, so the club has $3b + 4b - b = 6b$ members. The probability is $\\frac{b}{6b} = \\frac{1}{6}$."
+    },
+    {
+      "id": "M-1054",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "Of the cars in a parking lot, $30\\%$ are red, $20\\%$ are electric, and $58\\%$ are neither red nor electric. If a red car in the lot is selected at random, what is the probability that it is not electric?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{11}{50}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{4}{15}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{11}{21}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{11}{15}$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Suppose that there are $100$ cars. Then $100 - 58 = 42$ cars are red, electric, or both. Since $30 + 20 = 50$, there are $50 - 42 = 8$ cars that are both. So $30 - 8 = 22$ of the $30$ red cars are not electric, and the probability is $\\frac{22}{30} = \\frac{11}{15}$.\n\nChoice A is incorrect. This is the probability that a car selected from all the cars in the lot is red and not electric.\n\nChoice B is incorrect. This is the probability that a red car is electric.\n\nChoice C is incorrect. This is the probability that a car that is red, electric, or both is red and not electric."
+    },
+    {
+      "id": "M-1055",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A playlist contains $14$ jazz songs, $16$ rock songs, and no other songs. Some jazz songs and twice as many rock songs are added to the playlist. The probability that a song selected at random from the playlist is a jazz song is then $\\frac{2}{5}$. How many songs are in the playlist after the songs are added?",
+      "acceptedAnswers": {
+        "exactRational": "60",
+        "acceptedDecimals": [
+          "60"
+        ],
+        "displayAnswer": "60"
+      },
+      "explanation": "Let $n$ be the number of jazz songs added. Then $2n$ rock songs are added, so the playlist contains $14 + n$ jazz songs and $30 + 3n$ songs in all. Since $\\frac{14 + n}{30 + 3n} = \\frac{2}{5}$, $70 + 5n = 60 + 6n$, and $n = 10$. The playlist then contains $30 + 3(10) = 60$ songs."
+    },
+    {
+      "id": "M-1056",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A factory makes parts on two lines. Line 1 makes twice as many parts as Line 2. Of the parts made on Line 1, $2\\%$ are defective, and of all the parts made at the factory, $3\\%$ are defective. If a defective part is selected at random, what is the probability that it was made on Line 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{2}{7}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{4}{9}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{5}{9}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{2}{3}$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Suppose that the factory makes $300$ parts: $200$ on Line 1 and $100$ on Line 2. In all, $0.03(300) = 9$ parts are defective, and $0.02(200) = 4$ of them were made on Line 1. The probability is $\\frac{4}{9}$.\n\nChoice A is incorrect. This compares the defect rates, $2\\%$ and $5\\%$, without taking into account that Line 1 makes twice as many parts.\n\nChoice C is incorrect. This is the probability that the defective part was made on Line 2.\n\nChoice D is incorrect. This is the probability that a part selected from all the parts was made on Line 1."
+    },
+    {
+      "id": "M-1057",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The table shows the numbers of customers of a phone company who did and did not renew their plans, where $x$ is a constant. The probability that a customer selected at random from those with Plan A renewed is equal to the probability that a customer selected at random from those with Plan B renewed. What is the value of $x$?",
+      "assets": [
+        {
+          "id": "M-1057-T1",
+          "kind": "table",
+          "title": "Customers by plan and renewal",
+          "altText": "A table of customers. Plan A: 84 renewed and 36 did not renew. Plan B: x renewed and x minus 40 did not renew.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Customers by plan and renewal",
+            "headers": [
+              "Plan",
+              "Renewed",
+              "Did not renew"
+            ],
+            "rows": [
+              [
+                "Plan A",
+                "$84$",
+                "$36$"
+              ],
+              [
+                "Plan B",
+                "$x$",
+                "$x - 40$"
+              ]
+            ]
+          }
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "70",
+        "acceptedDecimals": [
+          "70"
+        ],
+        "displayAnswer": "70"
+      },
+      "explanation": "Of the $84 + 36 = 120$ customers with Plan A, $84$ renewed, so the probability is $\\frac{84}{120} = \\frac{7}{10}$. Of the $x + (x - 40) = 2x - 40$ customers with Plan B, $x$ renewed. So $\\frac{x}{2x - 40} = \\frac{7}{10}$, which gives $10x = 14x - 280$ and $x = 70$."
+    },
+    {
+      "id": "M-1058",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A bookstore has a shelf with $45$ fiction books, $18$ of which are signed, and $35$ nonfiction books, $7$ of which are signed. The owner replaces some unsigned nonfiction books with the same number of signed fiction books. The probability that a signed book selected at random from the shelf is fiction is then $\\frac{3}{4}$. After the replacement, what is the probability that a fiction book selected at random from the shelf is signed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{21}{80}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{2}{5}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{7}{16}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{7}{15}$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Let $n$ be the number of books replaced. The shelf then has $18 + n$ signed fiction books and still has $7$ signed nonfiction books, so $\\frac{18 + n}{25 + n} = \\frac{3}{4}$. This gives $72 + 4n = 75 + 3n$, so $n = 3$. The shelf then has $45 + 3 = 48$ fiction books, and $18 + 3 = 21$ of them are signed. The probability is $\\frac{21}{48} = \\frac{7}{16}$.\n\nChoice A is incorrect. This is the probability that a book selected from all the books on the shelf is a signed fiction book.\n\nChoice B is incorrect. This is the probability before any books are replaced.\n\nChoice D is incorrect. This is $\\frac{21}{45}$, which counts the new signed books but not the change in the number of fiction books."
+    },
+    {
+      "id": "M-1059",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "An integer is selected at random from the integers $100$ through $999$, inclusive. What is the probability that the hundreds digit and the units digit of the integer are the same?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{1}{100}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{9}{100}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{1}{10}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{1}{9}$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. There are $999 - 100 + 1 = 900$ integers. An integer with the same hundreds digit and units digit is determined by its hundreds digit ($9$ possibilities, $1$ through $9$) and its tens digit ($10$ possibilities, $0$ through $9$), so there are $9(10) = 90$ such integers. The probability is $\\frac{90}{900} = \\frac{1}{10}$.\n\nChoice A is incorrect. This is the probability that the hundreds digit and the units digit are both equal to one particular digit, chosen as if every digit from $0$ to $9$ were possible in both places.\n\nChoice B is incorrect. There are $90$ such integers, but they are selected from $900$ integers, not from $1{,}000$.\n\nChoice D is incorrect. The hundreds digit can be any of $9$ digits, but the units digit can be any of $10$, including $0$."
+    },
+    {
+      "id": "M-1060",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "On one day, each visitor to a museum was either a member or a nonmember. A lecture that day was attended by $40\\%$ of the members, $5\\%$ of the nonmembers, and $26\\%$ of all the visitors. If a visitor who did not attend the lecture is selected at random, what is the probability that the visitor was a member?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{9}{25}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{18}{37}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{3}{5}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{12}{13}$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Let $m$ be the fraction of the visitors who were members. Then $0.40m + 0.05(1 - m) = 0.26$, so $0.35m = 0.21$ and $m = 0.6$. Suppose that there were $100$ visitors: $60$ members and $40$ nonmembers. Of the members, $0.60(60) = 36$ did not attend. Of the nonmembers, $0.95(40) = 38$ did not attend. The probability is $\\frac{36}{36 + 38} = \\frac{36}{74} = \\frac{18}{37}$.\n\nChoice A is incorrect. This is the probability that a visitor selected from all the visitors was a member who did not attend the lecture.\n\nChoice C is incorrect. This is the probability that a visitor selected from all the visitors was a member. It is also the probability that a member did not attend the lecture.\n\nChoice D is incorrect. This is the probability that a visitor who attended the lecture was a member."
+    },
+    {
+      "id": "M-1061",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "Each ticket in a drawing wins a large prize, wins a small prize, or wins nothing. The probability that a ticket selected at random wins a prize is $\\frac{1}{12}$. The probability that a ticket selected at random from the winning tickets wins a large prize is $\\frac{1}{5}$. The number of tickets that win nothing is $510$ greater than the number of tickets that win a small prize. How many tickets win a large prize?",
+      "acceptedAnswers": {
+        "exactRational": "10",
+        "acceptedDecimals": [
+          "10"
+        ],
+        "displayAnswer": "10"
+      },
+      "explanation": "Let $n$ be the number of tickets. Then $\\frac{11}{12}n$ tickets win nothing. Of the $\\frac{1}{12}n$ winning tickets, $\\frac{4}{5}$ win a small prize, which is $\\frac{4}{5} \\cdot \\frac{1}{12}n = \\frac{1}{15}n$ tickets. So $\\frac{11}{12}n - \\frac{1}{15}n = 510$, or $\\frac{51}{60}n = 510$, and $n = 600$. The number of large prizes is $\\frac{1}{5} \\cdot \\frac{1}{12}(600) = 10$."
     }
   ]
 }

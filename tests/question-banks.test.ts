@@ -186,7 +186,7 @@ describe("Question Banks & Schema Validator", () => {
         expect(findQuestion(q.id)).toBe(q);
       }
     }
-    expect(seen.size).toBe(2267);
+    expect(seen.size).toBe(2290);
   });
 
   it("shows every question's math, dollar amounts included, without errors", () => {

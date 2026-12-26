@@ -1290,6 +1290,173 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is correct. Let $M$ be the midpoint of $\\overline{BC}$. Then $BM = 6$, and $\\overline{AM}$ is perpendicular to $\\overline{BC}$. In the $30^\\circ$-$60^\\circ$-$90^\\circ$ triangle $ABM$, $AM = 6\\sqrt{3}$. Since $BD = 4$, $DM = 6 - 4 = 2$. In right triangle $AMD$, $AD^2 = (6\\sqrt{3})^2 + 2^2 = 108 + 4 = 112$, so $AD = \\sqrt{112} = 4\\sqrt{7}$.\n\nChoice B is incorrect. This is the height of the triangle, which is the length of $\\overline{AD}$ only if $D$ is the midpoint of $\\overline{BC}$.\n\nChoice C is incorrect. This is $\\sqrt{12^2 - 4^2}$, which treats angle $ADB$ as a right angle.\n\nChoice D is incorrect. This is $\\sqrt{12^2 + 4^2}$, which treats angle $B$ as a right angle."
+    },
+    {
+      "id": "M-1062",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In right triangle $PQR$, angle $Q$ is the right angle, and $\\sin P + \\cos R = \\frac{16}{17}$. What is the value of $\\tan R$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{8}{17}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{8}{15}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{15}{17}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{15}{8}$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Angles $P$ and $R$ are complementary, so $\\sin P = \\cos R$. Each is half of $\\frac{16}{17}$, so $\\cos R = \\frac{8}{17}$. In a right triangle where the leg adjacent to angle $R$ is $8$ and the hypotenuse is $17$, the leg opposite angle $R$ is $\\sqrt{17^2 - 8^2} = 15$. So $\\tan R = \\frac{15}{8}$.\n\nChoice A is incorrect. This is $\\sin P$, which is equal to $\\cos R$.\n\nChoice B is incorrect. This is $\\tan P$, which is the reciprocal of $\\tan R$.\n\nChoice C is incorrect. This is $\\sin R$."
+    },
+    {
+      "id": "M-1063",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "Two vertical poles stand on level ground. The shorter pole is $15$ feet tall. A straight wire from the top of the shorter pole to the base of the taller pole is $25$ feet long, and a straight wire from the top of the shorter pole to the top of the taller pole is $29$ feet long. How tall, in feet, is the taller pole?",
+      "acceptedAnswers": {
+        "exactRational": "36",
+        "acceptedDecimals": [
+          "36"
+        ],
+        "displayAnswer": "36"
+      },
+      "explanation": "The first wire is the hypotenuse of a right triangle with a leg of $15$ feet, so the distance between the poles is $\\sqrt{25^2 - 15^2} = 20$ feet. The second wire is the hypotenuse of a right triangle with a horizontal leg of $20$ feet, so the difference between the heights of the poles is $\\sqrt{29^2 - 20^2} = 21$ feet. The taller pole is $15 + 21 = 36$ feet tall."
+    },
+    {
+      "id": "M-1064",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In quadrilateral $ABCD$, $\\overline{AB}$ is parallel to $\\overline{DC}$, angles $A$ and $D$ are right angles, and the measure of angle $C$ is $60^\\circ$. If $AB = 8$ and $DC = 14$, what is the area of quadrilateral $ABCD$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$66\\sqrt{3}$"
+        },
+        {
+          "id": "B",
+          "text": "$132$"
+        },
+        {
+          "id": "C",
+          "text": "$84\\sqrt{3}$"
+        },
+        {
+          "id": "D",
+          "text": "$132\\sqrt{3}$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Draw a perpendicular from $B$ to $\\overline{DC}$, meeting it at $E$. Then $DE = AB = 8$, so $EC = 14 - 8 = 6$. Triangle $BEC$ is a $30^\\circ$-$60^\\circ$-$90^\\circ$ triangle in which $\\overline{EC}$ is the shorter leg, so $BE = 6\\sqrt{3}$. The area of the trapezoid is $\\frac{1}{2}(8 + 14)(6\\sqrt{3}) = 66\\sqrt{3}$.\n\nChoice B is incorrect. This uses the length of $\\overline{BC}$, which is $12$, as the height of the trapezoid.\n\nChoice C is incorrect. This is the area of a rectangle with sides of $14$ and $6\\sqrt{3}$, which is larger than the quadrilateral.\n\nChoice D is incorrect. This is the sum of the parallel sides times the height, without the factor of $\\frac{1}{2}$."
+    },
+    {
+      "id": "M-1065",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In right triangle $ABC$, angle $C$ is the right angle, and $\\sin A = \\frac{20}{29}$. The area of the triangle is $840$ square units. What is the perimeter, in units, of the triangle?",
+      "acceptedAnswers": {
+        "exactRational": "140",
+        "acceptedDecimals": [
+          "140"
+        ],
+        "displayAnswer": "140"
+      },
+      "explanation": "Since $\\sin A = \\frac{BC}{AB} = \\frac{20}{29}$, let $BC = 20k$ and $AB = 29k$. Then $AC = \\sqrt{(29k)^2 - (20k)^2} = \\sqrt{441k^2} = 21k$. The area is $\\frac{1}{2}(20k)(21k) = 210k^2 = 840$, so $k^2 = 4$ and $k = 2$. The perimeter is $20k + 21k + 29k = 70k = 140$."
+    },
+    {
+      "id": "M-1066",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A regular hexagon has an area of $54\\sqrt{3}$ square centimeters. What is the distance, in centimeters, between two opposite sides of the hexagon?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$3\\sqrt{3}$"
+        },
+        {
+          "id": "B",
+          "text": "$6$"
+        },
+        {
+          "id": "C",
+          "text": "$6\\sqrt{3}$"
+        },
+        {
+          "id": "D",
+          "text": "$12$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Segments from the center to the vertices divide the hexagon into $6$ congruent equilateral triangles, each with an area of $\\frac{54\\sqrt{3}}{6} = 9\\sqrt{3}$. The area of an equilateral triangle with side $s$ is $\\frac{\\sqrt{3}}{4}s^2$, so $s^2 = 36$ and $s = 6$. The height of each triangle is $3\\sqrt{3}$, and the distance between two opposite sides is the sum of two of these heights, $6\\sqrt{3}$.\n\nChoice A is incorrect. This is the distance from the center of the hexagon to a side, which is half the distance between two opposite sides.\n\nChoice B is incorrect. This is the length of a side of the hexagon.\n\nChoice D is incorrect. This is the distance between two opposite vertices of the hexagon."
+    },
+    {
+      "id": "M-1067",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In right triangle $ABC$, angle $C$ is the right angle, and the measure of angle $A$ is $60^\\circ$. The bisector of angle $A$ intersects $\\overline{BC}$ at point $D$, and $AD = 8$. What is the length of $\\overline{AB}$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$4\\sqrt{3}$"
+        },
+        {
+          "id": "B",
+          "text": "$12$"
+        },
+        {
+          "id": "C",
+          "text": "$8\\sqrt{3}$"
+        },
+        {
+          "id": "D",
+          "text": "$16$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The bisector divides angle $A$ into two $30^\\circ$ angles, so triangle $ACD$ is a $30^\\circ$-$60^\\circ$-$90^\\circ$ triangle with hypotenuse $AD = 8$. Then $CD = 4$ and $AC = 4\\sqrt{3}$. Triangle $ABC$ is also a $30^\\circ$-$60^\\circ$-$90^\\circ$ triangle, and $\\overline{AC}$ is its shorter leg because it is opposite the $30^\\circ$ angle $B$. So $AB = 2(4\\sqrt{3}) = 8\\sqrt{3}$.\n\nChoice A is incorrect. This is the length of $\\overline{AC}$.\n\nChoice B is incorrect. This is the length of $\\overline{BC}$.\n\nChoice D is incorrect. This is twice $AD$. The side that $\\overline{AB}$ is twice as long as is $\\overline{AC}$, not $\\overline{AD}$."
+    },
+    {
+      "id": "M-1068",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In triangle $ABC$, angles $A$ and $B$ are acute, $\\tan A = \\frac{3}{4}$, $\\tan B = \\frac{12}{5}$, and $AB = 21$. What is the length of the altitude from $C$ to $\\overline{AB}$?",
+      "acceptedAnswers": {
+        "exactRational": "12",
+        "acceptedDecimals": [
+          "12"
+        ],
+        "displayAnswer": "12"
+      },
+      "explanation": "Let $D$ be the point where the altitude meets $\\overline{AB}$, and let $h = CD$. In right triangle $ACD$, $\\frac{h}{AD} = \\frac{3}{4}$, so $AD = \\frac{4}{3}h$. In right triangle $BCD$, $\\frac{h}{BD} = \\frac{12}{5}$, so $BD = \\frac{5}{12}h$. Since $AD + BD = 21$, $\\frac{4}{3}h + \\frac{5}{12}h = \\frac{21}{12}h = 21$, so $h = 12$."
     }
   ]
 }
