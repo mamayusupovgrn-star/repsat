@@ -495,6 +495,166 @@
       "explanation": "Choice D is correct. The total number of hours, $x + y$, can be at most $20$, so $x + y \\le 20$. The earnings are $12x$ dollars from the bakery and $15y$ dollars from tutoring, and they must be at least $\\$260$, so $12x + 15y \\ge 260$.\n\nChoice A is incorrect. This represents working at least $20$ hours and earning at most $\\$260$.\n\nChoice B is incorrect. This switches the two hourly rates.\n\nChoice C is incorrect. This represents earning at most $\\$260$ instead of at least $\\$260$."
     },
     {
+      "id": "M-1450",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "What is the greatest value of $x$ that satisfies the inequality $\\frac{x}{3} \\le 8$?",
+      "acceptedAnswers": {
+        "exactRational": "24",
+        "acceptedDecimals": [
+          "24"
+        ],
+        "displayAnswer": "24"
+      },
+      "explanation": "Multiplying both sides of the inequality by $3$ gives $x \\le 24$. The greatest value of $x$ that satisfies this is $24$."
+    },
+    {
+      "id": "M-1451",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The number line shows all the solutions to an inequality. Which of the following could be the inequality?",
+      "assets": [
+        {
+          "id": "M-1451-SVG1",
+          "kind": "svg",
+          "title": "Number line",
+          "altText": "A number line from negative 5 to 5. There is a filled circle at negative 2, and the part of the number line to the right of negative 2 is shaded, with an arrow at the right end.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 320 80\" width=\"320\" height=\"80\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"320\" height=\"80\" fill=\"#FAFAFA\"/><line x1=\"18\" y1=\"35\" x2=\"302\" y2=\"35\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"30\" y1=\"29\" x2=\"30\" y2=\"41\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"30\" y=\"60\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">−5</text><line x1=\"56\" y1=\"29\" x2=\"56\" y2=\"41\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"56\" y=\"60\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">−4</text><line x1=\"82\" y1=\"29\" x2=\"82\" y2=\"41\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"82\" y=\"60\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">−3</text><line x1=\"108\" y1=\"29\" x2=\"108\" y2=\"41\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"108\" y=\"60\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">−2</text><line x1=\"134\" y1=\"29\" x2=\"134\" y2=\"41\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"134\" y=\"60\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">−1</text><line x1=\"160\" y1=\"29\" x2=\"160\" y2=\"41\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"160\" y=\"60\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">0</text><line x1=\"186\" y1=\"29\" x2=\"186\" y2=\"41\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"186\" y=\"60\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">1</text><line x1=\"212\" y1=\"29\" x2=\"212\" y2=\"41\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"212\" y=\"60\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">2</text><line x1=\"238\" y1=\"29\" x2=\"238\" y2=\"41\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"238\" y=\"60\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">3</text><line x1=\"264\" y1=\"29\" x2=\"264\" y2=\"41\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"264\" y=\"60\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">4</text><line x1=\"290\" y1=\"29\" x2=\"290\" y2=\"41\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"290\" y=\"60\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">5</text><line x1=\"108\" y1=\"35\" x2=\"300\" y2=\"35\" stroke=\"#2F5FD0\" stroke-width=\"5\"/><polygon points=\"314,35 299,27 299,43\" fill=\"#2F5FD0\"/><circle cx=\"108\" cy=\"35\" r=\"6.5\" fill=\"#2F5FD0\" stroke=\"#1B2264\" stroke-width=\"2\"/></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$x < -2$"
+        },
+        {
+          "id": "B",
+          "text": "$x \\le -2$"
+        },
+        {
+          "id": "C",
+          "text": "$x > -2$"
+        },
+        {
+          "id": "D",
+          "text": "$x \\ge -2$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The shaded part of the number line shows the numbers greater than $-2$. The filled circle at $-2$ means that $-2$ is also a solution. So the solutions are all $x$ with $x \\ge -2$.\n\nChoice A is incorrect. This would be shown by shading to the left of $-2$ and an open circle at $-2$.\n\nChoice B is incorrect. This would be shown by shading to the left of $-2$.\n\nChoice C is incorrect. This would be shown by an open circle at $-2$, because $-2$ is not a solution to $x > -2$."
+    },
+    {
+      "id": "M-1452",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "When $5$ is subtracted from twice a number $n$, the result is less than $17$. Which inequality represents this situation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2(n - 5) < 17$"
+        },
+        {
+          "id": "B",
+          "text": "$2n - 5 < 17$"
+        },
+        {
+          "id": "C",
+          "text": "$5 - 2n < 17$"
+        },
+        {
+          "id": "D",
+          "text": "$2n - 5 > 17$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Twice the number is $2n$. Subtracting $5$ from it gives $2n - 5$. This result is less than $17$, so $2n - 5 < 17$.\n\nChoice A is incorrect. This subtracts $5$ from the number first and then multiplies by $2$.\n\nChoice C is incorrect. This subtracts twice the number from $5$ instead of subtracting $5$ from twice the number.\n\nChoice D is incorrect. This says that the result is greater than $17$, not less than $17$."
+    },
+    {
+      "id": "M-1453",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Lin has saved $\\$140$ and will save $\\$35$ more each week. Lin wants to have at least $\\$500$. Which inequality represents all possible numbers of weeks, $w$, after which Lin will have reached this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$140 + 35w \\ge 500$"
+        },
+        {
+          "id": "B",
+          "text": "$140 + 35w \\le 500$"
+        },
+        {
+          "id": "C",
+          "text": "$35 + 140w \\ge 500$"
+        },
+        {
+          "id": "D",
+          "text": "$35w \\ge 140 + 500$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. After $w$ weeks, Lin will have saved $140 + 35w$ dollars. This must be at least $500$ dollars, which means greater than or equal to $500$, so $140 + 35w \\ge 500$.\n\nChoice B is incorrect. This means that Lin will have at most $\\$500$, not at least $\\$500$.\n\nChoice C is incorrect. This switches the two amounts. It means that Lin starts with $\\$35$ and saves $\\$140$ each week.\n\nChoice D is incorrect. This adds the $\\$140$ to the goal. The $\\$140$ is already saved, so it belongs with the $35w$ dollars."
+    },
+    {
+      "id": "M-1454",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "If $x + 7 \\ge 20$, what is the least possible value of $x + 10$?",
+      "acceptedAnswers": {
+        "exactRational": "23",
+        "acceptedDecimals": [
+          "23"
+        ],
+        "displayAnswer": "23"
+      },
+      "explanation": "The expression $x + 10$ is $3$ more than $x + 7$. Adding $3$ to both sides of the inequality gives $x + 10 \\ge 23$, so the least possible value of $x + 10$ is $23$."
+    },
+    {
+      "id": "M-1455",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Which ordered pair $(x, y)$ is NOT a solution to the inequality $y \\ge x + 2$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$(-4, 0)$"
+        },
+        {
+          "id": "B",
+          "text": "$(0, 2)$"
+        },
+        {
+          "id": "C",
+          "text": "$(3, 4)$"
+        },
+        {
+          "id": "D",
+          "text": "$(1, 5)$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. For $(3, 4)$, the inequality becomes $4 \\ge 3 + 2$, or $4 \\ge 5$, which is false. So $(3, 4)$ is not a solution.\n\nChoice A is incorrect. This ordered pair is a solution, because $0 \\ge -4 + 2$, or $0 \\ge -2$, is true.\n\nChoice B is incorrect. This ordered pair is a solution, because $2 \\ge 0 + 2$, or $2 \\ge 2$, is true.\n\nChoice D is incorrect. This ordered pair is a solution, because $5 \\ge 1 + 2$, or $5 \\ge 3$, is true."
+    },
+    {
       "id": "M-0061",
       "section": "math",
       "domain": "Algebra",
@@ -1016,6 +1176,98 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is correct. Substituting $a$ for $x$ and $3$ for $y$ in the first inequality gives $3 \\le 2a - 5$, so $2a \\ge 8$ and $a \\ge 4$. Substituting in the second inequality gives $a + 3 < 12$, so $a < 9$. Both must be true, so $4 \\le a < 9$.\n\nChoice A is incorrect. This results from subtracting $5$ from $3$ instead of adding it in the first inequality.\n\nChoice B is incorrect. This results from adding $3$ to $12$ instead of subtracting it in the second inequality.\n\nChoice D is incorrect. This leaves out $a = 4$, for which $3 \\le 2(4) - 5$ is true, and includes $a = 9$, for which $9 + 3 < 12$ is not true."
+    },
+    {
+      "id": "M-1456",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "The sum of three consecutive integers is at least $100$. What is the least possible value of the smallest of the three integers?",
+      "acceptedAnswers": {
+        "exactRational": "33",
+        "acceptedDecimals": [
+          "33"
+        ],
+        "displayAnswer": "33"
+      },
+      "explanation": "If the smallest integer is $n$, the three integers are $n$, $n + 1$, and $n + 2$, and their sum is $3n + 3$. From $3n + 3 \\ge 100$, $3n \\ge 97$, so $n \\ge 32\\frac{1}{3}$. The least integer that satisfies this is $33$. The sum $33 + 34 + 35$ is $102$, and $32 + 33 + 34$ is only $99$."
+    },
+    {
+      "id": "M-1457",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Which of the following describes all solutions to the inequality $-1 \\le \\frac{5 - x}{2} < 3$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-7 \\le x < 1$"
+        },
+        {
+          "id": "B",
+          "text": "$-1 \\le x < 7$"
+        },
+        {
+          "id": "C",
+          "text": "$-1 < x \\le 7$"
+        },
+        {
+          "id": "D",
+          "text": "$1 < x \\le 7$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Multiplying all parts by $2$ gives $-2 \\le 5 - x < 6$. Subtracting $5$ from all parts gives $-7 \\le -x < 1$. Multiplying by $-1$ reverses the inequality signs: $7 \\ge x > -1$. This is the same as $-1 < x \\le 7$.\n\nChoice A is incorrect. These are the values of $-x$, not of $x$. All parts must still be multiplied by $-1$.\n\nChoice B is incorrect. This puts the “or equal to” sign at the wrong end. When $x = 7$, $\\frac{5 - 7}{2} = -1$, so $7$ is a solution. When $x = -1$, $\\frac{5 + 1}{2} = 3$, so $-1$ is not a solution.\n\nChoice D is incorrect. This does not change the sign of $1$ when $-x < 1$ is multiplied by $-1$. The result should be $x > -1$."
+    },
+    {
+      "id": "M-1458",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "It takes a potter $2$ hours and $3$ kilograms of clay to make a bowl, and $3$ hours and $5$ kilograms of clay to make a vase. This month, the potter can work at most $40$ hours and use at most $60$ kilograms of clay. Which system of inequalities represents the possible numbers of bowls, $b$, and vases, $v$, that the potter can make this month?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2b + 3v \\le 40$ and $3b + 5v \\le 60$"
+        },
+        {
+          "id": "B",
+          "text": "$2b + 3v \\le 60$ and $3b + 5v \\le 40$"
+        },
+        {
+          "id": "C",
+          "text": "$2b + 3b \\le 40$ and $3v + 5v \\le 60$"
+        },
+        {
+          "id": "D",
+          "text": "$2b + 3v \\ge 40$ and $3b + 5v \\ge 60$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The number of hours is $2$ for each bowl and $3$ for each vase, so $2b + 3v \\le 40$. The number of kilograms of clay is $3$ for each bowl and $5$ for each vase, so $3b + 5v \\le 60$.\n\nChoice B is incorrect. This switches the two limits. The limit for hours is $40$, and the limit for clay is $60$ kilograms.\n\nChoice C is incorrect. This adds the hours and the kilograms of clay for a bowl, and does the same for a vase. Hours and kilograms must be in separate inequalities.\n\nChoice D is incorrect. This means that the potter must work at least $40$ hours and use at least $60$ kilograms of clay."
+    },
+    {
+      "id": "M-1459",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "In the $xy$-plane, the point $(x, y)$ is a solution to the system of inequalities $y \\ge x + 2$ and $y \\le -2x + 11$. What is the greatest possible value of $x$?",
+      "acceptedAnswers": {
+        "exactRational": "3",
+        "acceptedDecimals": [
+          "3"
+        ],
+        "displayAnswer": "3"
+      },
+      "explanation": "For a value of $y$ to exist, $x + 2$ must be less than or equal to $-2x + 11$. From $x + 2 \\le -2x + 11$, $3x \\le 9$, so $x \\le 3$. When $x = 3$, both inequalities are satisfied by $y = 5$, so the greatest possible value of $x$ is $3$."
     },
     {
       "id": "M-0067",

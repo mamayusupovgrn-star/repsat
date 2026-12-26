@@ -468,6 +468,267 @@
       "explanation": "Choice D is correct. If the volunteers choose their own cream, the two groups may differ in other ways, such as how severe the rashes are. Assigning the creams at random makes the groups similar, on average, in everything except the cream, so a difference in healing time can be attributed to the cream.\n\nChoice A is incorrect. This would measure the healing time more precisely, but the two groups could still differ in ways other than the cream.\n\nChoice B is incorrect. A larger group does not fix the problem that the volunteers choose their own cream.\n\nChoice C is incorrect. This would make it harder to tell which cream affected the healing time."
     },
     {
+      "id": "M-1417",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Which of the following describes an experiment?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A scientist measures the heights of $50$ trees in each of two forests and compares them."
+        },
+        {
+          "id": "B",
+          "text": "A scientist assigns $50$ seedlings at random to get fertilizer or no fertilizer and compares their growth."
+        },
+        {
+          "id": "C",
+          "text": "A scientist asks $50$ gardeners which fertilizer they use and how well their plants grow."
+        },
+        {
+          "id": "D",
+          "text": "A scientist uses the records of $50$ farms to compare the harvests of two kinds of corn."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. In an experiment, the researcher decides which treatment each subject gets. Here, the scientist decides which seedlings get fertilizer and then compares the results.\n\nChoice A is incorrect. The scientist only measures trees that are already growing in the forests and does not assign any treatment, so this is an observational study.\n\nChoice C is incorrect. This is a survey. The gardeners chose their own fertilizers, so the scientist did not assign a treatment.\n\nChoice D is incorrect. The scientist only uses existing records and does not decide which farms grow which kind of corn, so this is an observational study."
+    },
+    {
+      "id": "M-1418",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "To find out whether a new stretch improves flexibility, a coach will have $20$ of a team’s $40$ runners do the stretch every day for a month. The other $20$ runners will not do it. The coach will assign the runners to the two groups at random. What is the main reason for assigning the runners at random?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To make the two groups similar, on average, before the study begins"
+        },
+        {
+          "id": "B",
+          "text": "To make the results apply to all runners, not only to those on this team"
+        },
+        {
+          "id": "C",
+          "text": "To make sure that the two groups have the same number of runners"
+        },
+        {
+          "id": "D",
+          "text": "To make sure that the group that does the stretch becomes more flexible"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. When the runners are assigned at random, differences such as age or starting flexibility tend to be spread evenly between the two groups. Then a significant difference in the results can be attributed to the stretch.\n\nChoice B is incorrect. To make the results apply to all runners, the coach would need to select the $40$ runners at random from all runners. Assigning them to groups at random does not do this.\n\nChoice C is incorrect. The coach could make two groups of $20$ runners without assigning them at random.\n\nChoice D is incorrect. Random assignment does not make the stretch work. It lets the coach find out fairly whether it works."
+    },
+    {
+      "id": "M-1419",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "An ice cream shop is next to a shop that sells sunglasses. The owner of the ice cream shop notices that on days when more sunglasses are sold, more ice cream is sold too. Which of the following is most likely to affect the sales of both products?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The number of ice cream flavors"
+        },
+        {
+          "id": "B",
+          "text": "The price of the sunglasses"
+        },
+        {
+          "id": "C",
+          "text": "The weather"
+        },
+        {
+          "id": "D",
+          "text": "The name of the ice cream shop"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. On sunny, warm days, people are more likely to buy sunglasses and more likely to buy ice cream. The weather can affect both, so one does not need to cause the other.\n\nChoice A is incorrect. The number of flavors may affect the sales of ice cream, but there is no clear reason for it to affect the sales of sunglasses.\n\nChoice B is incorrect. The price of the sunglasses may affect the sales of sunglasses, but there is no clear reason for it to affect the sales of ice cream.\n\nChoice D is incorrect. The name of the shop does not change from day to day, so it cannot explain why both sales are higher on some days."
+    },
+    {
+      "id": "M-1420",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A student wants to estimate the mean number of hours per week that all students at a college spend exercising. The student surveys $80$ students as they leave the college gym. Which of the following best describes the estimate that this survey will most likely give?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It will be too low, because not every student at the college was surveyed."
+        },
+        {
+          "id": "B",
+          "text": "It will be too low, because students who leave the gym have finished exercising."
+        },
+        {
+          "id": "C",
+          "text": "It will be too high, because students at the gym likely exercise more than other students."
+        },
+        {
+          "id": "D",
+          "text": "It will be accurate, because $80$ students is a large sample."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Students who are at the gym probably exercise more, on average, than students who never go there. Surveying only students at the gym will most likely give a mean that is greater than the mean for all students at the college.\n\nChoice A is incorrect. A sample does not have to include every student. The problem is how these students were chosen, and that makes the estimate too high, not too low.\n\nChoice B is incorrect. The survey asks about hours per week, so having just finished exercising does not make the answers lower.\n\nChoice D is incorrect. A large sample does not give an accurate estimate if the way it was chosen favors one kind of student."
+    },
+    {
+      "id": "M-1421",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A researcher surveyed a random sample of $1{,}000$ adults in a city. On average, the adults in the sample who own a dog walked significantly more each day than the adults in the sample who do not. Which of the following statements is NOT supported by the survey?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In the sample, dog owners walked more each day, on average, than the other adults."
+        },
+        {
+          "id": "B",
+          "text": "Something other than owning a dog might explain why the dog owners walked more, on average."
+        },
+        {
+          "id": "C",
+          "text": "Among the adults in the city, owning a dog is associated with walking more each day."
+        },
+        {
+          "id": "D",
+          "text": "Getting a dog would cause an adult in the city to walk more each day."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The adults decided for themselves whether to own a dog. The researcher did not assign them to groups, so the survey cannot show that owning a dog causes people to walk more. People who like to walk may be more likely to get a dog.\n\nChoice A is incorrect. This statement is supported. It is the result that the researcher found in the sample.\n\nChoice B is incorrect. This statement is supported. The adults were not assigned to the two groups at random, so the groups may differ in other ways that affect how much they walk.\n\nChoice C is incorrect. This statement is supported. The sample was selected at random from the adults in the city, so an association can be generalized to them."
+    },
+    {
+      "id": "M-1422",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Which of the following questions could be answered by surveying a random sample, without an experiment?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "What percent of the adults in a city own a bicycle?"
+        },
+        {
+          "id": "B",
+          "text": "Does a new medicine cause blood pressure to go down?"
+        },
+        {
+          "id": "C",
+          "text": "Does drinking coffee cause adults to sleep less?"
+        },
+        {
+          "id": "D",
+          "text": "Does a new fertilizer cause tomato plants to grow taller?"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. This question asks only for a percent of a group. A survey of a random sample of the adults in the city can give a good estimate of this percent.\n\nChoice B is incorrect. This question asks about cause and effect. An experiment with patients assigned at random to groups would be needed.\n\nChoice C is incorrect. This question asks about cause and effect. A survey could show only that coffee and sleep are associated.\n\nChoice D is incorrect. This question asks about cause and effect. An experiment with plants assigned at random to groups would be needed."
+    },
+    {
+      "id": "M-1423",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A student played music for $30$ bean plants for $8$ hours each day. After one month, the plants had grown $12$ centimeters, on average. The student concluded that the music made the plants grow faster. Which of the following would the student most need in order to test this conclusion?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Larger pots for the $30$ plants"
+        },
+        {
+          "id": "B",
+          "text": "A group of similar plants that grow without music"
+        },
+        {
+          "id": "C",
+          "text": "Music that is played for the whole day"
+        },
+        {
+          "id": "D",
+          "text": "A measurement of the mean height in inches"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Bean plants grow without music too. To find out whether the music made a difference, the student must compare the plants with similar plants that are treated the same way in everything except the music.\n\nChoice A is incorrect. Larger pots could change how the plants grow, but they would not show whether the music had an effect.\n\nChoice C is incorrect. Playing more music would still leave the student with no plants to compare with.\n\nChoice D is incorrect. Using a different unit does not give any new information about the effect of the music."
+    },
+    {
+      "id": "M-1424",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A farmer selected $200$ eggs at random from the $5{,}000$ eggs collected at the farm last week and found that $6$ of them were cracked. Which of the following conclusions is best supported by this sample?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Exactly $150$ of the $5{,}000$ eggs collected last week were cracked."
+        },
+        {
+          "id": "B",
+          "text": "About $3\\%$ of the $5{,}000$ eggs collected last week were cracked."
+        },
+        {
+          "id": "C",
+          "text": "About $3\\%$ of the eggs collected at the farm next year will be cracked."
+        },
+        {
+          "id": "D",
+          "text": "No more than $6$ of the $5{,}000$ eggs collected last week were cracked."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. In the sample, $\\frac{6}{200} = 3\\%$ of the eggs were cracked. The sample was selected at random from the eggs collected last week, so about $3\\%$ of those eggs were likely cracked.\n\nChoice A is incorrect. Three percent of $5{,}000$ is $150$, but a sample gives only an estimate. The exact number of cracked eggs cannot be known from it.\n\nChoice C is incorrect. The eggs were selected only from those collected last week, so the result cannot be generalized to eggs collected next year.\n\nChoice D is incorrect. There were $6$ cracked eggs in the sample alone. The other $4{,}800$ eggs likely include more cracked ones."
+    },
+    {
+      "id": "M-1425",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In a study of children ages $5$ to $12$, the children with larger feet read better, on average, than the children with smaller feet. Which of the following is the most reasonable explanation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Having larger feet causes children to read better."
+        },
+        {
+          "id": "B",
+          "text": "Reading more causes the feet of children to grow."
+        },
+        {
+          "id": "C",
+          "text": "The study must have been done incorrectly."
+        },
+        {
+          "id": "D",
+          "text": "Older children tend to have larger feet and to read better."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The children in the study have different ages. As children get older, their feet grow and their reading improves. Age affects both, so the two are associated even though neither one causes the other.\n\nChoice A is incorrect. An association does not show cause and effect. There is another explanation: age affects both foot size and reading.\n\nChoice B is incorrect. An association does not show cause and effect. There is no reason to think that reading makes feet grow.\n\nChoice C is incorrect. Two things can be associated without one causing the other, so this result does not mean that there was a mistake."
+    },
+    {
       "id": "M-0374",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -1020,6 +1281,277 @@
       ],
       "correctAnswer": "D",
       "explanation": "Choice D is correct. Most of the selected households did not reply. Households that feel strongly about a new recycling center may have been more likely to return the survey, so the $130$ replies may not represent all households in the town.\n\nChoice A is incorrect. Selecting the households at random is the better method. Choosing them by hand could make the sample less representative.\n\nChoice B is incorrect. A random sample does not have to include every household. A random sample of $1{,}000$ would be enough for a good estimate if most of the households replied.\n\nChoice C is incorrect. Assigning households to groups at random is needed to show cause and effect. This survey only estimates a percent."
+    },
+    {
+      "id": "M-1426",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A gym has $4{,}000$ members. A researcher wants to find out whether a new exercise plan lowers the mean resting heart rate of the gym’s members. Which study design is most appropriate?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Select $200$ members at random, and assign each of them at random to the new plan or to the usual plan."
+        },
+        {
+          "id": "B",
+          "text": "Ask for $200$ members to volunteer, and assign each of them at random to the new plan or to the usual plan."
+        },
+        {
+          "id": "C",
+          "text": "Select $200$ members at random, and let each of them choose the new plan or the usual plan."
+        },
+        {
+          "id": "D",
+          "text": "Find all the members who already follow the new plan, and compare them with $200$ other members."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Selecting the members at random allows the result to be generalized to all $4{,}000$ members. Assigning them to the two plans at random allows a significant difference in heart rates to be attributed to the plan.\n\nChoice B is incorrect. This design can show cause and effect for the volunteers. But volunteers may differ from the other members, so the result cannot be generalized to all members.\n\nChoice C is incorrect. The members who choose the new plan may differ from those who choose the usual plan, so this design cannot show cause and effect.\n\nChoice D is incorrect. The members chose their plans themselves, so the two groups may differ in other ways. This design cannot show cause and effect."
+    },
+    {
+      "id": "M-1427",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A newspaper article is titled “Eating Breakfast Raises Test Scores.” The article is about a survey of $800$ students who were selected at random from a school district. In the survey, the students who usually eat breakfast had significantly higher test scores, on average, than those who do not. Which statement best describes the title?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It is justified, because the students were selected at random."
+        },
+        {
+          "id": "B",
+          "text": "It is justified, because the difference in scores was significant."
+        },
+        {
+          "id": "C",
+          "text": "It is not justified, because the students were not assigned at random to eat breakfast or not."
+        },
+        {
+          "id": "D",
+          "text": "It is not justified, because not every student in the district was surveyed."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The title says that breakfast causes higher scores. The students decided for themselves whether to eat breakfast, so the two groups may differ in other ways, such as how much they sleep. The survey shows only an association.\n\nChoice A is incorrect. Selecting the students at random allows the result to be generalized to the district, but it does not show cause and effect.\n\nChoice B is incorrect. A significant difference is unlikely to be due to chance alone, but it does not show what caused the difference.\n\nChoice D is incorrect. A random sample can represent the district without including every student. This is not the reason that the title is not justified."
+    },
+    {
+      "id": "M-1428",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A gardener assigned $100$ seedlings of the same type at random to two groups of $50$. One group got a new plant food, and the other group got the usual plant food. After $6$ weeks, the seedlings that got the new food were taller, on average, but the difference was not statistically significant. Which conclusion is best supported by this study?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The study does not give convincing evidence that the new food affects the height of the seedlings."
+        },
+        {
+          "id": "B",
+          "text": "The study proves that the new food has no effect on the height of the seedlings."
+        },
+        {
+          "id": "C",
+          "text": "The new food caused the seedlings to grow taller, because the seedlings were assigned at random."
+        },
+        {
+          "id": "D",
+          "text": "The new food would work better for other types of plants than for this type."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. A difference that is not statistically significant could be due to chance alone. So the study does not give convincing evidence that the new food affects the height of the seedlings.\n\nChoice B is incorrect. A result that is not significant does not prove that there is no effect. A small effect might not be found in a study of this size.\n\nChoice C is incorrect. Random assignment allows a conclusion about cause and effect only when the difference is statistically significant.\n\nChoice D is incorrect. The study included only one type of plant, so it gives no information about other types."
+    },
+    {
+      "id": "M-1429",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A city council asked a random sample of $500$ of the city’s residents, “Do you agree that our old and dangerous bridge should finally be replaced?” Of the residents who were asked, $88\\%$ said yes. Which of the following is the best reason that the result may not show the true opinion of the city’s residents?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The residents were not assigned at random to two groups."
+        },
+        {
+          "id": "B",
+          "text": "The words used in the question may have led residents to say yes."
+        },
+        {
+          "id": "C",
+          "text": "The sample is too small to represent all the residents of a city."
+        },
+        {
+          "id": "D",
+          "text": "The residents who were asked were not selected at random."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The question calls the bridge “old and dangerous” and says “finally,” which suggests that yes is the right answer. A neutral question, such as “Should the bridge be replaced?”, might get different results.\n\nChoice A is incorrect. Random assignment to groups is needed to show cause and effect. This survey only estimates a percent.\n\nChoice C is incorrect. A random sample of $500$ residents is large enough to give a good estimate, even for a large city.\n\nChoice D is incorrect. The $500$ residents were a random sample, so they were selected at random."
+    },
+    {
+      "id": "M-1430",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A coach wanted to test a new sprint drill. The first $20$ runners to arrive at one practice were told to do the new drill for a month, and the last $20$ runners to arrive were told to do the usual drill for a month. The runners who did the new drill improved significantly more, on average. Which is the best reason that the coach cannot conclude that the new drill caused the greater improvement?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The two groups had the same number of runners."
+        },
+        {
+          "id": "B",
+          "text": "The coach should have chosen which runners do the new drill."
+        },
+        {
+          "id": "C",
+          "text": "The runners who did the usual drill also improved."
+        },
+        {
+          "id": "D",
+          "text": "The runners who arrive early may differ from those who arrive late in ways that affect improvement."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The runners were not assigned to the drills at random. For example, runners who arrive early may be more motivated and may improve more with any drill. The difference may be due to this and not to the drill.\n\nChoice A is incorrect. Having groups of the same size is not a problem. It makes the groups easy to compare.\n\nChoice B is incorrect. If the coach had chosen the runners, the groups could still differ in important ways. The runners should be assigned at random.\n\nChoice C is incorrect. The new drill can be better even if the runners in both groups improved. This does not explain why the conclusion is not justified."
+    },
+    {
+      "id": "M-1431",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In a study, $200$ adults were assigned at random to two groups of $100$. One group was asked to follow a strict diet, and the other group ate as usual. During the study, $70$ of the adults in the diet group stopped following the diet and left the study. No one left the other group. The $30$ adults who stayed in the diet group lost significantly more weight, on average, than the other group. The researchers claim that the diet caused the greater weight loss. Which of the following is the most serious problem with this claim?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The adults were assigned to the two groups at random."
+        },
+        {
+          "id": "B",
+          "text": "The two groups had the same number of adults at the start."
+        },
+        {
+          "id": "C",
+          "text": "The $30$ adults who stayed may differ from the $70$ adults who left."
+        },
+        {
+          "id": "D",
+          "text": "The adults in the other group did not follow any diet."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The random assignment made the two groups similar at the start. But the $30$ adults who stayed may be more motivated, or may be those for whom the diet worked best. After $70$ adults left, the groups may no longer be similar, so the difference may not be due to the diet alone.\n\nChoice A is incorrect. Random assignment is a strength of the study. It makes the two groups similar at the start.\n\nChoice B is incorrect. Starting with groups of the same size is not a problem.\n\nChoice D is incorrect. A group that eats as usual is needed so that the results of following the diet can be compared with the results of not following it."
+    },
+    {
+      "id": "M-1432",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The table describes four studies done at a university. In each study, one group of students used a new study method and another group used the usual method. In each study, the new-method group had significantly higher scores, on average. Which study supports the conclusion that the new method caused the higher scores, but only for the students in the study?",
+      "assets": [
+        {
+          "id": "M-1432-T1",
+          "kind": "table",
+          "title": "Four studies at a university",
+          "altText": "Table with columns study, students selected at random from all students, and students assigned at random to methods. W: yes, yes. X: yes, no. Y: no, yes. Z: no, no.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Four studies at a university",
+            "headers": [
+              "Study",
+              "Students selected at random from all students?",
+              "Students assigned at random to methods?"
+            ],
+            "rows": [
+              [
+                "W",
+                "Yes",
+                "Yes"
+              ],
+              [
+                "X",
+                "Yes",
+                "No"
+              ],
+              [
+                "Y",
+                "No",
+                "Yes"
+              ],
+              [
+                "Z",
+                "No",
+                "No"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Study W"
+        },
+        {
+          "id": "B",
+          "text": "Study X"
+        },
+        {
+          "id": "C",
+          "text": "Study Y"
+        },
+        {
+          "id": "D",
+          "text": "Study Z"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. In study Y, the students were assigned at random to the methods, so the higher scores can be attributed to the new method. The students were not selected at random from all students at the university, so the conclusion applies only to the students in the study.\n\nChoice A is incorrect. In study W, the students were also selected at random from all students at the university, so the conclusion can be generalized to all of them.\n\nChoice B is incorrect. In study X, the students were not assigned to the methods at random, so the study cannot show that the new method caused the higher scores.\n\nChoice D is incorrect. In study Z, the students were not assigned to the methods at random, so the study cannot show that the new method caused the higher scores."
+    },
+    {
+      "id": "M-1433",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A city put speed cameras on one of its main roads. In the year before the cameras were added, there were $24$ accidents on that road, and in the year after, there were $15$. On the city’s other main roads, which have no cameras, the total number of accidents went from $80$ to $50$ over the same two years. The city claims that the cameras caused the decrease on the road with cameras. Which statement best describes the evidence for this claim?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It is strong, because there were $9$ fewer accidents on the road with cameras."
+        },
+        {
+          "id": "B",
+          "text": "It is strong, because the number of accidents decreased on all the main roads."
+        },
+        {
+          "id": "C",
+          "text": "It is weak, because there were more accidents on the other roads than on the road with cameras."
+        },
+        {
+          "id": "D",
+          "text": "It is weak, because accidents decreased by the same percent on the roads without cameras."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. On the road with cameras, accidents decreased by $\\frac{24 - 15}{24} = 37.5\\%$. On the other roads, they decreased by $\\frac{80 - 50}{80} = 37.5\\%$. The same decrease happened without cameras, so something else, such as better weather, may explain it.\n\nChoice A is incorrect. The number of accidents did go down by $9$, but it went down by the same percent on the roads without cameras. The decrease alone does not show that the cameras caused it.\n\nChoice B is incorrect. A decrease on the roads without cameras makes the claim weaker, not stronger, because the cameras could not have caused it.\n\nChoice C is incorrect. The other roads are several roads together, so a greater total is expected. What matters is how the numbers changed."
     },
     {
       "id": "M-0381",

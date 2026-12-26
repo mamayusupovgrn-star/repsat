@@ -2,7 +2,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import App from "../src/App";
-import { getBankInfo } from "../src/data/questions";
+import { buildTestCount, getBankInfo } from "../src/data/questions";
 import type { Question } from "../src/data/schemas/question-schema";
 import { loadActivity } from "../src/progress/activity";
 import { addDays, toIsoDay } from "../src/progress/dates";
@@ -74,7 +74,7 @@ describe("short and module tests", () => {
   });
 
   it("still offer one when every test left shares questions", () => {
-    const runs = Array.from({ length: 28 }, (_, i) => took(`easy-short-${i + 1}`));
+    const runs = Array.from({ length: buildTestCount("math", "short") }, (_, i) => took(`easy-short-${i + 1}`));
     expect(nextTest([...runs, took("easy-module-2")], "math", "easy-module-2")).toMatchObject({ build: "easy-module-1" });
   });
 });

@@ -423,6 +423,278 @@
       "explanation": "Choice A is correct. The center of a circle is the midpoint of any diameter. The midpoint is $\\left(\\frac{-3 + 9}{2}, \\frac{4 + 4}{2}\\right) = (3, 4)$.\n\nChoice B is incorrect. This results from subtracting the coordinates before dividing by $2$ instead of adding them.\n\nChoice C is incorrect. This is the sum of the coordinates of the two points without dividing by $2$.\n\nChoice D is incorrect. This is the difference of the coordinates of the two points."
     },
     {
+      "id": "M-1434",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "A circle has a radius of $11$ inches. The circumference of the circle is $k\\pi$ inches. What is the value of $k$?",
+      "acceptedAnswers": {
+        "exactRational": "22",
+        "acceptedDecimals": [
+          "22"
+        ],
+        "displayAnswer": "22"
+      },
+      "explanation": "The circumference of a circle with radius $r$ is $2\\pi r$. Here, this is $2\\pi(11) = 22\\pi$ inches, so $k = 22$."
+    },
+    {
+      "id": "M-1435",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, the graph of $x^2 + y^2 = 25$ is a circle. Which of the following points lies on the circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$(0, 25)$"
+        },
+        {
+          "id": "B",
+          "text": "$(2, 3)$"
+        },
+        {
+          "id": "C",
+          "text": "$(3, 4)$"
+        },
+        {
+          "id": "D",
+          "text": "$(5, 5)$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. A point lies on the circle if its coordinates make the equation true. For $(3, 4)$, $3^2 + 4^2 = 9 + 16 = 25$, so this point lies on the circle.\n\nChoice A is incorrect. For this point, $0^2 + 25^2 = 625$, not $25$. The points where $x = 0$ are $(0, 5)$ and $(0, -5)$.\n\nChoice B is incorrect. For this point, $2 + 3 = 5$, but $2^2 + 3^2 = 13$, not $25$.\n\nChoice D is incorrect. For this point, $5^2 + 5^2 = 50$, not $25$."
+    },
+    {
+      "id": "M-1436",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "The length of an arc of a circle is $\\frac{1}{5}$ of the circumference of the circle. What is the measure, in degrees, of the central angle of the arc?",
+      "acceptedAnswers": {
+        "exactRational": "72",
+        "acceptedDecimals": [
+          "72"
+        ],
+        "displayAnswer": "72"
+      },
+      "explanation": "The central angle of an arc is the same fraction of $360^\\circ$ as the arc is of the circumference. So the central angle measures $\\frac{1}{5}(360^\\circ) = 72^\\circ$."
+    },
+    {
+      "id": "M-1437",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "What is the area, in square feet, of half of a circle with a radius of $6$ feet?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$6\\pi$"
+        },
+        {
+          "id": "B",
+          "text": "$12\\pi$"
+        },
+        {
+          "id": "C",
+          "text": "$18\\pi$"
+        },
+        {
+          "id": "D",
+          "text": "$36\\pi$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The area of the full circle is $\\pi(6)^2 = 36\\pi$ square feet. The area of half of the circle is $\\frac{1}{2}(36\\pi) = 18\\pi$ square feet.\n\nChoice A is incorrect. This is half of the circumference of the circle, in feet.\n\nChoice B is incorrect. This is $2\\pi(6)$, the circumference of the circle, in feet.\n\nChoice D is incorrect. This is the area of the full circle."
+    },
+    {
+      "id": "M-1438",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "In the figure, $O$ is the center of the circle. What is the value of $x$?",
+      "assets": [
+        {
+          "id": "M-1438-SVG1",
+          "kind": "svg",
+          "title": "Circle with center O and radii OA, OB, and OC",
+          "altText": "A circle with center O and three radii, OA to the left, OB to the upper right, and OC to the lower right. Angle AOB, at the top, is labeled 130 degrees. Angle BOC, on the right, is labeled 95 degrees. Angle COA, at the lower left, is labeled x degrees.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 285 250\" width=\"285\" height=\"250\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"285\" height=\"250\" fill=\"#FAFAFA\"/><circle cx=\"140\" cy=\"125\" r=\"95\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"140\" y1=\"125\" x2=\"50.7\" y2=\"92.5\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"140\" y1=\"125\" x2=\"222.3\" y2=\"77.5\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"140\" y1=\"125\" x2=\"180.1\" y2=\"211.1\" stroke=\"#1B2264\" stroke-width=\"2\"/><circle cx=\"140\" cy=\"125\" r=\"3\" fill=\"#1B2264\"/><text x=\"36.6\" y=\"92.4\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"235.3\" y=\"75\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"186.9\" y=\"230.6\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"130\" y=\"141.1\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">O</text><text x=\"137.2\" y=\"98.1\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">130°</text><text x=\"176.3\" y=\"141.1\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">95°</text><text x=\"107.9\" y=\"165.7\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\"><tspan font-style=\"italic\">x</tspan>°</text></svg>"
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "135",
+        "acceptedDecimals": [
+          "135"
+        ],
+        "displayAnswer": "135"
+      },
+      "explanation": "The three angles around the center of the circle add up to $360^\\circ$. So $130 + 95 + x = 360$, and $x = 360 - 225 = 135$."
+    },
+    {
+      "id": "M-1439",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In the figure, $\\overline{AB}$ is a diameter of the circle, and point $C$ lies on the circle. What is the measure of angle $ABC$?",
+      "assets": [
+        {
+          "id": "M-1439-SVG1",
+          "kind": "svg",
+          "title": "Triangle ABC in a circle with diameter AB",
+          "altText": "A circle with center O. Segment AB is a horizontal diameter through O, with A on the left and B on the right. Point C is on the upper part of the circle. Segments AC and BC form triangle ABC. Angle CAB is labeled 35 degrees.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 280 240\" width=\"280\" height=\"240\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"280\" height=\"240\" fill=\"#FAFAFA\"/><circle cx=\"140\" cy=\"125\" r=\"95\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><polygon points=\"45,125 235,125 172.5,35.7\" fill=\"#CFDAF2\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"140\" cy=\"125\" r=\"3\" fill=\"#1B2264\"/><text x=\"31\" y=\"130\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"250\" y=\"130\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"177.6\" y=\"26.6\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"140\" y=\"144\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">O</text><text x=\"92\" y=\"117\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">35°</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$35^\\circ$"
+        },
+        {
+          "id": "B",
+          "text": "$55^\\circ$"
+        },
+        {
+          "id": "C",
+          "text": "$70^\\circ$"
+        },
+        {
+          "id": "D",
+          "text": "$90^\\circ$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. An angle inscribed in a semicircle is a right angle, so angle $ACB$ measures $90^\\circ$. The angles of triangle $ABC$ add up to $180^\\circ$, so angle $ABC$ measures $180^\\circ - 90^\\circ - 35^\\circ = 55^\\circ$.\n\nChoice A is incorrect. This is the measure of angle $CAB$, which is given.\n\nChoice C is incorrect. This is $2(35^\\circ)$, the measure of the arc from $B$ to $C$, not of angle $ABC$.\n\nChoice D is incorrect. This is the measure of angle $ACB$, the angle opposite the diameter."
+    },
+    {
+      "id": "M-1440",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "In the $xy$-plane, a circle has its center at $(2, 1)$ and a radius of $5$. What is the greatest possible $y$-coordinate of a point on the circle?",
+      "acceptedAnswers": {
+        "exactRational": "6",
+        "acceptedDecimals": [
+          "6"
+        ],
+        "displayAnswer": "6"
+      },
+      "explanation": "The highest point on the circle is directly above the center, at a distance of one radius. Its $y$-coordinate is $1 + 5 = 6$."
+    },
+    {
+      "id": "M-1441",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The radius of circle A is $3$ times the radius of circle B. The circumference of circle A is how many times the circumference of circle B?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$3$"
+        },
+        {
+          "id": "B",
+          "text": "$6$"
+        },
+        {
+          "id": "C",
+          "text": "$9$"
+        },
+        {
+          "id": "D",
+          "text": "$6\\pi$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. If the radius of circle B is $r$, its circumference is $2\\pi r$. The radius of circle A is $3r$, so its circumference is $2\\pi(3r) = 3(2\\pi r)$. This is $3$ times the circumference of circle B.\n\nChoice B is incorrect. This is $2(3)$. The factor of $2$ in the formula $2\\pi r$ is part of both circumferences.\n\nChoice C is incorrect. This is $3^2$, which is how many times as great the area is.\n\nChoice D is incorrect. This is $2\\pi(3)$, the circumference of a circle with a radius of $3$, not how many times as great the circumference is."
+    },
+    {
+      "id": "M-1442",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In a circle with a radius of $10$, what is the length of an arc with a central angle of $2$ radians?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$5$"
+        },
+        {
+          "id": "B",
+          "text": "$10$"
+        },
+        {
+          "id": "C",
+          "text": "$20$"
+        },
+        {
+          "id": "D",
+          "text": "$20\\pi$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. When the central angle is measured in radians, the length of the arc is the radius times the angle. The length is $10(2) = 20$.\n\nChoice A is incorrect. This is $\\frac{10}{2}$. The radius must be multiplied by the angle, not divided by it.\n\nChoice B is incorrect. This is the length of an arc with a central angle of $1$ radian.\n\nChoice D is incorrect. This is $2\\pi(10)$, the circumference of the circle."
+    },
+    {
+      "id": "M-1443",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In the figure, line $PT$ is tangent to the circle with center $O$ at point $T$. What is the measure of angle $OPT$?",
+      "assets": [
+        {
+          "id": "M-1443-SVG1",
+          "kind": "svg",
+          "title": "Circle with center O and tangent line PT",
+          "altText": "A circle with center O. Point T is on the circle to the upper right of O, and point P is outside the circle, directly to the right of O. Segments OT, PT, and OP form a triangle. Line PT touches the circle at T. Angle TOP is labeled 58 degrees.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 255 215\" width=\"255\" height=\"215\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"255\" height=\"215\" fill=\"#FAFAFA\"/><circle cx=\"85\" cy=\"120\" r=\"70\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"85\" y1=\"120\" x2=\"122.1\" y2=\"60.6\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"122.1\" y1=\"60.6\" x2=\"217.1\" y2=\"120\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"85\" y1=\"120\" x2=\"217.1\" y2=\"120\" stroke=\"#1B2264\" stroke-width=\"2\"/><circle cx=\"85\" cy=\"120\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"122.1\" cy=\"60.6\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"217.1\" cy=\"120\" r=\"3\" fill=\"#1B2264\"/><text x=\"71\" y=\"125\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">O</text><text x=\"127.1\" y=\"51.6\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">T</text><text x=\"231.1\" y=\"125\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">P</text><text x=\"108\" y=\"112\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">58°</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$32^\\circ$"
+        },
+        {
+          "id": "B",
+          "text": "$58^\\circ$"
+        },
+        {
+          "id": "C",
+          "text": "$90^\\circ$"
+        },
+        {
+          "id": "D",
+          "text": "$122^\\circ$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. A tangent line is perpendicular to the radius at the point where it touches the circle, so angle $OTP$ measures $90^\\circ$. The angles of triangle $OTP$ add up to $180^\\circ$, so angle $OPT$ measures $180^\\circ - 90^\\circ - 58^\\circ = 32^\\circ$.\n\nChoice B is incorrect. This is the measure of angle $TOP$, which is given.\n\nChoice C is incorrect. This is the measure of angle $OTP$, where the tangent line meets the radius.\n\nChoice D is incorrect. This is $180^\\circ - 58^\\circ$, the sum of the measures of angles $OTP$ and $OPT$."
+    },
+    {
       "id": "M-0491",
       "section": "math",
       "domain": "Geometry and Trigonometry",
@@ -974,6 +1246,166 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is correct. The point where the circles touch lies on the segment between their centers, so the distance between the centers is the sum of the radii. The radius of the other circle is $25 - 9 = 16$, and its circumference is $2\\pi(16) = 32\\pi$.\n\nChoice A is incorrect. This is $\\pi$ times the radius of the other circle. The circumference is $\\pi$ times the diameter.\n\nChoice B is incorrect. This is the circumference of the circle with a radius of $9$.\n\nChoice D is incorrect. This results from adding $25$ and $9$ to find the radius of the other circle instead of subtracting."
+    },
+    {
+      "id": "M-1444",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "In the $xy$-plane, a circle has its center at $(1, 2)$ and passes through the point $(4, 6)$. The equation of the circle is $(x - 1)^2 + (y - 2)^2 = k$, where $k$ is a constant. What is the value of $k$?",
+      "acceptedAnswers": {
+        "exactRational": "25",
+        "acceptedDecimals": [
+          "25"
+        ],
+        "displayAnswer": "25"
+      },
+      "explanation": "The point $(4, 6)$ is on the circle, so its coordinates make the equation true: $k = (4 - 1)^2 + (6 - 2)^2 = 9 + 16 = 25$. The radius of the circle is $5$, and $k$ is the square of the radius."
+    },
+    {
+      "id": "M-1445",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A sector of a circle has a radius of $9$ centimeters and a central angle of $80^\\circ$. What is the perimeter, in centimeters, of the sector?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$4\\pi$"
+        },
+        {
+          "id": "B",
+          "text": "$9 + 4\\pi$"
+        },
+        {
+          "id": "C",
+          "text": "$18 + 4\\pi$"
+        },
+        {
+          "id": "D",
+          "text": "$18 + 18\\pi$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The length of the arc is $\\frac{80}{360}(2\\pi)(9) = 4\\pi$ centimeters. The perimeter of the sector is made of this arc and two radii, so it is $9 + 9 + 4\\pi = 18 + 4\\pi$ centimeters.\n\nChoice A is incorrect. This is the length of the arc only. The two radii are also part of the perimeter.\n\nChoice B is incorrect. This includes only one of the two radii.\n\nChoice D is incorrect. This adds the circumference of the whole circle, $18\\pi$, instead of the length of the arc."
+    },
+    {
+      "id": "M-1446",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In the figure, points $A$ and $B$ lie on the circle with center $O$. What is the measure of angle $AOB$?",
+      "assets": [
+        {
+          "id": "M-1446-SVG1",
+          "kind": "svg",
+          "title": "Triangle OAB in a circle with center O",
+          "altText": "A circle with center O. Points A and B are on the lower part of the circle, A on the left and B on the right. Radii OA and OB and chord AB form triangle OAB. Angle OAB is labeled 28 degrees.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 280 235\" width=\"280\" height=\"235\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"280\" height=\"235\" fill=\"#FAFAFA\"/><circle cx=\"140\" cy=\"120\" r=\"90\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><polygon points=\"140,120 60.5,162.3 219.5,162.3\" fill=\"#CFDAF2\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"140\" cy=\"120\" r=\"3\" fill=\"#1B2264\"/><text x=\"47.3\" y=\"174.3\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"232.7\" y=\"174.3\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"140\" y=\"109\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">O</text><text x=\"103.5\" y=\"157.3\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">28°</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$56^\\circ$"
+        },
+        {
+          "id": "B",
+          "text": "$62^\\circ$"
+        },
+        {
+          "id": "C",
+          "text": "$124^\\circ$"
+        },
+        {
+          "id": "D",
+          "text": "$152^\\circ$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Segments $OA$ and $OB$ are both radii, so $OA = OB$ and triangle $OAB$ is isosceles. Angle $OBA$ is equal to angle $OAB$, so it also measures $28^\\circ$. The measure of angle $AOB$ is $180^\\circ - 28^\\circ - 28^\\circ = 124^\\circ$.\n\nChoice A is incorrect. This is $28^\\circ + 28^\\circ$, the sum of the measures of angles $OAB$ and $OBA$.\n\nChoice B is incorrect. This is $90^\\circ - 28^\\circ$, which is half of the measure of angle $AOB$.\n\nChoice D is incorrect. This is $180^\\circ - 28^\\circ$. The measure of angle $OBA$ must also be subtracted."
+    },
+    {
+      "id": "M-1447",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A wheel with a diameter of $0.5$ meter rolls along a straight path without slipping. How many full rotations does the wheel make when it travels a distance of $100\\pi$ meters?",
+      "acceptedAnswers": {
+        "exactRational": "200",
+        "acceptedDecimals": [
+          "200"
+        ],
+        "displayAnswer": "200"
+      },
+      "explanation": "In one full rotation, the wheel travels a distance equal to its circumference, which is $\\pi(0.5) = 0.5\\pi$ meter. The number of rotations is $\\frac{100\\pi}{0.5\\pi} = 200$."
+    },
+    {
+      "id": "M-1448",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, the graph of $(x - 3)^2 + (y - 4)^2 = 25$ is a circle that passes through the origin. At what other point does the circle intersect the $y$-axis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$(0, 4)$"
+        },
+        {
+          "id": "B",
+          "text": "$(0, 5)$"
+        },
+        {
+          "id": "C",
+          "text": "$(0, 6)$"
+        },
+        {
+          "id": "D",
+          "text": "$(0, 8)$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Every point on the $y$-axis has an $x$-coordinate of $0$. Substituting $0$ for $x$ gives $9 + (y - 4)^2 = 25$, so $(y - 4)^2 = 16$. Then $y - 4 = 4$ or $y - 4 = -4$, so $y = 8$ or $y = 0$. The point $(0, 0)$ is the origin, so the other point is $(0, 8)$.\n\nChoice A is incorrect. This uses the $y$-coordinate of the center of the circle, $4$. The point $(0, 4)$ is inside the circle.\n\nChoice B is incorrect. This uses the radius of the circle, $5$, as the $y$-coordinate. For this point, $9 + (5 - 4)^2 = 10$, not $25$.\n\nChoice C is incorrect. This uses the $x$-coordinate of the other point where the circle intersects the $x$-axis, $(6, 0)$."
+    },
+    {
+      "id": "M-1449",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Lines $PA$ and $PB$ are tangent to a circle with center $O$ at points $A$ and $B$, respectively. The measure of angle $APB$ is $50^\\circ$. What is the measure of angle $AOP$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$25^\\circ$"
+        },
+        {
+          "id": "B",
+          "text": "$65^\\circ$"
+        },
+        {
+          "id": "C",
+          "text": "$90^\\circ$"
+        },
+        {
+          "id": "D",
+          "text": "$130^\\circ$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Right triangles $OAP$ and $OBP$ are congruent, because $OA = OB$ and they share the hypotenuse $\\overline{OP}$. So $\\overline{OP}$ divides angle $APB$ into two angles of $25^\\circ$. The radius $\\overline{OA}$ is perpendicular to the tangent line at $A$, so angle $AOP$ measures $180^\\circ - 90^\\circ - 25^\\circ = 65^\\circ$.\n\nChoice A is incorrect. This is the measure of angle $APO$, which is half of angle $APB$.\n\nChoice C is incorrect. This is the measure of angle $OAP$, where the radius meets the tangent line.\n\nChoice D is incorrect. This is the measure of angle $AOB$, which is $2$ times the measure of angle $AOP$."
     },
     {
       "id": "M-0501",

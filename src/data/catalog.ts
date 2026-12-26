@@ -4,21 +4,21 @@ import type { SectionType } from "./schemas/question-schema";
  * What the homepage says about the question bank, kept apart from the questions themselves
  * so the homepage downloads none of them. tests/catalog.test.ts fails if this drifts from the banks.
  */
-export const POOL_QUESTION_COUNT = 2638;
+export const POOL_QUESTION_COUNT = 2690;
 
 /** Topic questions plus the fixed R&W, Math and intro sets */
-export const TOTAL_QUESTION_COUNT = 2789;
+export const TOTAL_QUESTION_COUNT = 2841;
 
 export const CATALOG_TOPICS: { slug: string; skill: string; section: SectionType; count: number }[] = [
   { slug: "area-and-volume", skill: "Area and volume", section: "math", count: 74 },
-  { slug: "circles", skill: "Circles", section: "math", count: 58 },
+  { slug: "circles", skill: "Circles", section: "math", count: 74 },
   { slug: "equivalent-expressions", skill: "Equivalent expressions", section: "math", count: 94 },
-  { slug: "evaluating-statistical-claims-observational-studies-and-experiments", skill: "Evaluating statistical claims: observational studies and experiments", section: "math", count: 57 },
+  { slug: "evaluating-statistical-claims-observational-studies-and-experiments", skill: "Evaluating statistical claims: observational studies and experiments", section: "math", count: 74 },
   { slug: "inference-from-sample-statistics-and-margin-of-error", skill: "Inference from sample statistics and margin of error", section: "math", count: 74 },
   { slug: "linear-equations-in-one-variable", skill: "Linear equations in one variable", section: "math", count: 69 },
-  { slug: "linear-equations-in-two-variables", skill: "Linear equations in two variables", section: "math", count: 67 },
+  { slug: "linear-equations-in-two-variables", skill: "Linear equations in two variables", section: "math", count: 76 },
   { slug: "linear-functions", skill: "Linear functions", section: "math", count: 69 },
-  { slug: "linear-inequalities-in-one-or-two-variables", skill: "Linear inequalities in one or two variables", section: "math", count: 66 },
+  { slug: "linear-inequalities-in-one-or-two-variables", skill: "Linear inequalities in one or two variables", section: "math", count: 76 },
   { slug: "lines-angles-and-triangles", skill: "Lines, angles, and triangles", section: "math", count: 74 },
   { slug: "nonlinear-equations-in-one-variable-and-systems-of-equations-in-two-variables", skill: "Nonlinear equations in one variable and systems of equations in two variables", section: "math", count: 101 },
   { slug: "nonlinear-functions", skill: "Nonlinear functions", section: "math", count: 94 },
