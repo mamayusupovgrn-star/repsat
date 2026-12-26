@@ -2050,10 +2050,30 @@ a.a-topic:hover {
 .a-test-body {
   display: grid;
   height: 100%;
+  /* It moves aside for the calculator */
+  transition: margin 0.35s var(--move);
 }
 
 .a-test-body[data-split="true"] {
   grid-template-columns: minmax(320px, var(--left)) 16px minmax(320px, 1fr);
+}
+
+.a-test-body[data-stacked="true"] {
+  grid-template-columns: minmax(0, 1fr);
+  align-content: start;
+  overflow-y: auto;
+}
+
+.a-test-body[data-stacked="true"] > .a-test-pane {
+  overflow: visible;
+}
+
+.a-test-body[data-stacked="true"] > .a-test-pane:first-child {
+  padding-bottom: 0;
+}
+
+.a-test-body[data-stacked="true"] > .a-test-divider {
+  display: none;
 }
 
 .a-test-pane {

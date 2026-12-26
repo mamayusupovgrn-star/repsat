@@ -39,6 +39,7 @@ import {
   saveActiveRun,
   saveCompletedRun,
   findEarlierRuns,
+  getCompletedRunById,
 } from "../storage/storage-service";
 import { ExamHeader } from "../components/exam/ExamHeader";
 import { ExamFooter } from "../components/exam/ExamFooter";
@@ -48,6 +49,7 @@ import { PassagePane } from "../components/exam/PassagePane";
 import { QuestionPane } from "../components/exam/QuestionPane";
 import { DiagramZoomModal } from "../components/exam/DiagramZoomModal";
 import { INITIAL_CALCULATOR_STATE, type CalculatorState } from "../components/tools/calculator-state";
+import type { PanelPlace } from "../components/tools/FloatingPanel";
 import { GraphingCalculator } from "../components/tools/GraphingCalculator";
 import { ReferenceSheetModal } from "../components/tools/ReferenceSheetModal";
 import { CheckYourWorkScreen } from "../components/summary/CheckYourWorkScreen";
@@ -55,6 +57,7 @@ import { ModuleSummaryScreen } from "../components/summary/ModuleSummaryScreen";
 import { MiniRunCompleteScreen } from "../components/summary/MiniRunCompleteScreen";
 import { recordRunPractice } from "../progress/record";
 import { recordPracticeModule } from "../practice-test/store";
+import { useOtherTabs } from "./useOtherTabs";
 import { useQuestionTime, type QuestionSeconds } from "./useQuestionTime";
 
 export interface ExamRunPageProps {
@@ -317,7 +320,7 @@ export function ExamRunPage({
   const toolUsageRef = useRef(toolUsage);
   toolUsageRef.current = toolUsage;
 
-  const readTimes = useQuestionTime({
+  const { read: readTimes, adopt: adoptTimes } = useQuestionTime({
     runId,
     questionId: view === "question" ? bank.questions[currentIndex].id : null,
     deadline: deadlineEpochMs,
@@ -331,6 +334,34 @@ export function ExamRunPage({
   });
   const readTimesRef = useRef(readTimes);
 
+  // The answers as another tab saved them, which need no saving again
+  const fromOtherTabRef = useRef<Record<string, QuestionAttemptState> | null>(null);
+  const leavingRef = useRef<number | undefined>(undefined);
+  useEffect(() => () => window.clearTimeout(leavingRef.current), []);
+  useOtherTabs({
+    runId,
+    onSaved: (run) => {
+      if (submissionLockRef.current) return;
+      adoptTimes(run.questionSeconds);
+      lastSeenRef.current = Math.max(lastSeenRef.current, run.lastSavedAtEpochMs);
+      fromOtherTabRef.current = run.attempts;
+      setAttempts(run.attempts);
+      setHighlights(run.highlights);
+      setDismissedHints(run.dismissedHints);
+      setTipsSkipped(run.tipsSkipped);
+      setToolUsage(run.toolUsage);
+    },
+    onGone: () => {
+      if (submissionLockRef.current) return;
+      submissionLockRef.current = true;
+      // The other tab writes the result just after it removes the run, and that takes a moment to reach this one
+      leavingRef.current = window.setTimeout(() => {
+        const to = practiceStage !== null ? "/test" : getCompletedRunById(runId) ? `/review/${runId}` : "/practice";
+        navigate(to, { replace: true });
+      }, 400);
+    },
+  });
+
   const [calculatorOpen, setCalculatorOpen] = useState(false);
   const [referenceSheetOpen, setReferenceSheetOpen] = useState(false);
   const [calculatorState, setCalculatorState] = useState<CalculatorState>(
@@ -338,6 +369,7 @@ export function ExamRunPage({
   );
   // The Desmos graph, when that is the calculator: not React state, so drawing on it re-renders nothing here
   const graphRef = useRef<unknown>(null);
+  const [calculatorPlace, setCalculatorPlace] = useState<PanelPlace | null>(null);
   const [topPanel, setTopPanel] = useState<"calculator" | "reference">(
     "calculator",
   );
@@ -450,6 +482,10 @@ export function ExamRunPage({
       (deadlineEpochMs !== null &&
         computeRemainingSeconds(deadlineEpochMs, Date.now()) === 0)
     ) {
+      return;
+    }
+    if (fromOtherTabRef.current === attempts) {
+      fromOtherTabRef.current = null;
       return;
     }
 
@@ -1051,6 +1087,7 @@ export function ExamRunPage({
         <main {...mainProps} className="a-test-main">
           <SplitPane
             id={currentQuestionId}
+            beside={calculatorPlace}
             leftLabel={currentQuestion.section === "rw" ? "Passage" : "Figure"}
             left={
               isSplitLayout && (
@@ -1119,6 +1156,7 @@ export function ExamRunPage({
           onStateChange={setCalculatorState}
           graph={graphRef}
           onClose={handleCloseCalculator}
+          onPlace={setCalculatorPlace}
           zIndex={topPanel === "calculator" ? 41 : 40}
           onBringToFront={() => setTopPanel("calculator")}
         />

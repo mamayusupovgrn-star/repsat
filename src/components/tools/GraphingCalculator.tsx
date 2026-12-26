@@ -31,7 +31,7 @@ export interface GraphingCalculatorProps extends ScientificCalculatorProps {
  * Offline, or on a build with no Desmos key, it is the built-in scientific calculator instead.
  */
 export function GraphingCalculator({ graph, ...builtIn }: GraphingCalculatorProps) {
-  const { isOpen, zIndex, onBringToFront, onClose } = builtIn;
+  const { isOpen, zIndex, onBringToFront, onClose, onPlace } = builtIn;
   const [api, setApi] = useState<DesmosApi | null>(null);
   const [unreachable, setUnreachable] = useState(false);
   const [large, setLarge] = useState(false);
@@ -80,6 +80,7 @@ export function GraphingCalculator({ graph, ...builtIn }: GraphingCalculatorProp
       zIndex={zIndex}
       onBringToFront={onBringToFront}
       onClose={onClose}
+      onPlace={onPlace}
       headerActions={
         api && (
           <button
@@ -118,6 +119,9 @@ function DesmosSurface({ api, graph, large }: { api: DesmosApi; graph: { current
     calculator.observeEvent("change", () => {
       graph.current = calculator.getState();
     });
+    // Ready to type, unless there is a graph already, which typing would change, or the student has gone back to the question
+    const onPanel = surface.current.closest("section")?.contains(document.activeElement);
+    if (onPanel && !graph.current && !window.matchMedia?.("(pointer: coarse)").matches) calculator.focusFirstExpression();
     return () => calculator.destroy();
   }, [api, graph]);
 

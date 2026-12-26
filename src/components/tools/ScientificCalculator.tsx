@@ -4,7 +4,7 @@ import {
   evaluateCalculatorExpression,
   type AngleMode,
 } from "../../engine/calculator-engine";
-import { FloatingPanel } from "./FloatingPanel";
+import { FloatingPanel, type PanelPlace } from "./FloatingPanel";
 
 import type { CalculatorHistoryEntry, CalculatorState } from "./calculator-state";
 
@@ -17,6 +17,7 @@ export interface ScientificCalculatorProps {
   onClose: () => void;
   zIndex?: number;
   onBringToFront?: () => void;
+  onPlace?: (place: PanelPlace | null) => void;
   /** A line above the keys, for when this calculator is standing in for the graphing one */
   notice?: string;
 }
@@ -69,6 +70,7 @@ export function ScientificCalculator({
   onClose,
   zIndex,
   onBringToFront,
+  onPlace,
   notice,
 }: ScientificCalculatorProps) {
   const [historyOpen, setHistoryOpen] = useState(false);
@@ -166,6 +168,7 @@ export function ScientificCalculator({
       zIndex={zIndex}
       onBringToFront={onBringToFront}
       onClose={onClose}
+      onPlace={onPlace}
     >
       <div className="space-y-3 p-3.5">
         {notice && (
@@ -225,6 +228,7 @@ export function ScientificCalculator({
         {/* Expression Input + Result Display */}
         <div className="ui-input-well px-3 py-2.5">
           <input
+            data-first-field
             type="text"
             aria-label="Calculator expression"
             value={state.expression}

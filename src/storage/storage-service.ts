@@ -237,6 +237,30 @@ export function isValidCompletedRunRecord(raw: unknown): raw is CompletedRunReco
   return true;
 }
 
+/** The saved run's text as this tab last read or wrote it, to notice another tab's save */
+let knownActiveRun: string | null = null;
+
+/**
+ * What another tab did with the saved run since this one last read or wrote it: saved it, or removed it (null).
+ * Undefined when it did nothing, or left something unreadable.
+ */
+export function activeRunFromAnotherTab(): ActiveRunState | null | undefined {
+  try {
+    const rawText = getLocalStorageSafely()?.getItem(ACTIVE_RUN_STORAGE_KEY);
+    if (rawText === undefined || rawText === knownActiveRun) return undefined;
+    if (rawText === null) {
+      knownActiveRun = null;
+      return null;
+    }
+    const parsed: unknown = JSON.parse(rawText);
+    if (!isValidActiveRun(parsed)) return undefined;
+    knownActiveRun = rawText;
+    return parsed;
+  } catch {
+    return undefined;
+  }
+}
+
 /**
  * Loads the active in-progress run from localStorage, discarding and flagging
  * any corrupted JSON or mismatched schema versions without throwing.
@@ -256,6 +280,7 @@ export function loadActiveRun(): {
   } catch {
     return { run: null, corrupted: false };
   }
+  knownActiveRun = rawText;
 
   if (rawText === null) {
     return { run: null, corrupted: false };
@@ -287,7 +312,9 @@ export function saveActiveRun(state: ActiveRunState): boolean {
     return false;
   }
   try {
-    storage.setItem(ACTIVE_RUN_STORAGE_KEY, JSON.stringify(state));
+    const rawText = JSON.stringify(state);
+    storage.setItem(ACTIVE_RUN_STORAGE_KEY, rawText);
+    knownActiveRun = rawText;
     return true;
   } catch {
     return false;
@@ -302,6 +329,7 @@ export function clearActiveRun(): void {
   if (!storage) return;
   try {
     storage.removeItem(ACTIVE_RUN_STORAGE_KEY);
+    knownActiveRun = null;
   } catch {
     // Ignore storage removal errors
   }

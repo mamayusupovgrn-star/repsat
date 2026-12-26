@@ -27,6 +27,7 @@ function fakeDesmos() {
     observeEvent: vi.fn((_name: string, callback: () => void) => {
       calculator.onChange = callback;
     }),
+    focusFirstExpression: vi.fn(),
     destroy: vi.fn(),
   };
   const api = { GraphingCalculator: vi.fn(() => calculator) };
@@ -159,6 +160,57 @@ describe("the graphing calculator", () => {
     expect(await screen.findByLabelText("Calculator expression", {}, { timeout: 10000 })).toBeInTheDocument();
     expect(document.querySelector(SCRIPT)).toBeNull();
     expect(screen.queryByText(/needs an internet connection/)).toBeNull();
+  });
+
+  it("puts the cursor in an empty calculator, ready to type", async () => {
+    const { api, calculator } = fakeDesmos();
+    render(panel(true, { current: null }));
+    expect(screen.getByRole("region", { name: "Graphing Calculator" })).toHaveFocus();
+
+    await finishScript("load", api);
+
+    expect(calculator.focusFirstExpression).toHaveBeenCalledTimes(1);
+  });
+
+  it("leaves the cursor alone when the student went back to the question while it loaded", async () => {
+    const { api, calculator } = fakeDesmos();
+    render(
+      <>
+        <input aria-label="Your Answer" />
+        {panel(true, { current: null })}
+      </>,
+    );
+    screen.getByLabelText("Your Answer").focus();
+
+    await finishScript("load", api);
+
+    expect(calculator.focusFirstExpression).not.toHaveBeenCalled();
+    expect(screen.getByLabelText("Your Answer")).toHaveFocus();
+  });
+
+  it("does not put the cursor into a graph the student already made", async () => {
+    const { api, calculator } = fakeDesmos();
+    render(panel(true, { current: calculator.state }));
+
+    await finishScript("load", api);
+
+    expect(calculator.focusFirstExpression).not.toHaveBeenCalled();
+    expect(screen.getByRole("region", { name: "Graphing Calculator" })).toHaveFocus();
+  });
+
+  it("keeps its right edge in place when it is made larger and smaller again", async () => {
+    const { api } = fakeDesmos();
+    window.innerWidth = 1366;
+    render(panel(true, { current: null }));
+    await finishScript("load", api);
+    const region = screen.getByRole("region", { name: "Graphing Calculator" });
+    const before = region.style.left;
+
+    act(() => screen.getByRole("button", { name: "Make the calculator larger" }).click());
+    act(() => screen.getByRole("button", { name: "Make the calculator smaller" }).click());
+
+    expect(region.style.left).toBe(before);
+    window.innerWidth = 1024;
   });
 
   it("can be made larger and smaller", async () => {

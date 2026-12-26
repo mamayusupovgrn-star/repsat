@@ -74,5 +74,14 @@ export function useQuestionTime({
     };
   }, []);
 
-  return read;
+  /** Takes in the time spent in another tab, which counted on from what this one had saved */
+  const adopt = (other: QuestionSeconds | undefined) => {
+    const mine = read();
+    if (!mine || !other) return;
+    const merged = { ...mine };
+    for (const [id, seconds] of Object.entries(other)) merged[id] = Math.max(seconds, mine[id] ?? 0);
+    times.current = merged;
+  };
+
+  return { read, adopt };
 }

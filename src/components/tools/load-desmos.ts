@@ -3,6 +3,8 @@ export interface DesmosCalculator {
   getState(): unknown;
   setState(state: unknown): void;
   observeEvent(name: "change", callback: () => void): void;
+  /** Puts the cursor in the first line */
+  focusFirstExpression(): void;
   destroy(): void;
 }
 

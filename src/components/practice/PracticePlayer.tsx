@@ -17,6 +17,7 @@ import { Learned } from "./Learned";
 import { ReportQuestion } from "./ReportQuestion";
 import { TestFrame } from "./TestFrame";
 import { INITIAL_CALCULATOR_STATE } from "../tools/calculator-state";
+import type { PanelPlace } from "../tools/FloatingPanel";
 import { GraphingCalculator } from "../tools/GraphingCalculator";
 import { ReferenceSheetModal } from "../tools/ReferenceSheetModal";
 import { DIFFICULTY } from "./difficulty";
@@ -161,6 +162,7 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
   const [calculatorOpen, setCalculatorOpen] = useState(false);
   const [calculatorState, setCalculatorState] = useState(INITIAL_CALCULATOR_STATE);
   const graphRef = useRef<unknown>(null);
+  const [calculatorPlace, setCalculatorPlace] = useState<PanelPlace | null>(null);
   const [referenceOpen, setReferenceOpen] = useState(false);
   // The panel opened or touched last lies on top
   const [topPanel, setTopPanel] = useState<"calculator" | "reference">("calculator");
@@ -364,6 +366,7 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
       </p>
       <SplitPane
         id={question.id}
+        beside={calculatorPlace}
         leftLabel={isMath ? "Figure" : "Passage"}
         left={
           hasLeft && (
@@ -439,6 +442,7 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
         onStateChange={setCalculatorState}
         graph={graphRef}
         onClose={() => setCalculatorOpen(false)}
+        onPlace={setCalculatorPlace}
         zIndex={topPanel === "calculator" ? 41 : 40}
         onBringToFront={() => setTopPanel("calculator")}
       />

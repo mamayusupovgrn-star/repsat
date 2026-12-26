@@ -1,9 +1,16 @@
-import { useCallback, useEffect, useRef, useState } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { GripHorizontal, Minus, X } from "lucide-react";
 
 export interface FloatingPanelPosition {
   x: number;
   y: number;
+}
+
+/** Where an open panel lies across the window, for the page to make room beside it */
+export interface PanelPlace {
+  left: number;
+  right: number;
+  windowWidth: number;
 }
 
 export interface FloatingPanelProps {
@@ -14,6 +21,8 @@ export interface FloatingPanelProps {
   zIndex?: number;
   onBringToFront?: () => void;
   onClose: () => void;
+  /** Told where the panel is once it opens, stops moving or changes size; null when it is closed or a phone's sheet */
+  onPlace?: (place: PanelPlace | null) => void;
   /** Extra buttons for the title bar, shown before Minimize */
   headerActions?: React.ReactNode;
   children: React.ReactNode;
@@ -71,6 +80,7 @@ export function FloatingPanel({
   zIndex = 40,
   onBringToFront,
   onClose,
+  onPlace,
   headerActions,
   children,
 }: FloatingPanelProps) {
@@ -95,6 +105,43 @@ export function FloatingPanel({
   } | null>(null);
 
   const effectiveWidth = getClampedWidth(defaultWidth);
+  const windowWidth = window.innerWidth;
+
+  // A new size keeps the edge nearer the side of the window, so larger and smaller again ends where it began
+  const lastWidth = useRef(effectiveWidth);
+  useLayoutEffect(() => {
+    const change = effectiveWidth - lastWidth.current;
+    const oldWidth = lastWidth.current;
+    lastWidth.current = effectiveWidth;
+    if (change === 0) return;
+    setPosition((prev) => {
+      const onTheRight = prev.x + oldWidth / 2 > window.innerWidth / 2;
+      return clampPositionToViewport({ ...prev, x: onTheRight ? prev.x - change : prev.x }, effectiveWidth);
+    });
+  }, [effectiveWidth]);
+
+  useLayoutEffect(() => {
+    if (dragging) return;
+    onPlace?.(isOpen && isDesktop ? { left: position.x, right: position.x + effectiveWidth, windowWidth } : null);
+  }, [onPlace, isOpen, isDesktop, dragging, position.x, effectiveWidth, windowWidth]);
+  useLayoutEffect(() => () => onPlace?.(null), [onPlace]);
+
+  // The keyboard goes into the panel with it, and back to where it was when the panel closes
+  const sectionRef = useRef<HTMLElement>(null);
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    const opener = document.activeElement;
+    // It can open late, after a slow load: never take the cursor from an answer being typed
+    if (!isOpen || !section || opener?.matches("input, textarea")) return;
+    // On a touch screen the cursor would bring up the keyboard over the panel
+    const field = window.matchMedia?.("(pointer: coarse)").matches ? null : section.querySelector<HTMLElement>("[data-first-field]");
+    (field ?? section).focus({ preventScroll: true });
+    return () => {
+      const focused = document.activeElement;
+      const lost = !focused || focused === document.body || section.contains(focused);
+      if (lost && opener instanceof HTMLElement && opener !== document.body) opener.focus({ preventScroll: true });
+    };
+  }, [isOpen]);
 
   const syncViewport = useCallback(() => {
     const nextDesktop = getIsDesktopViewport();
@@ -205,6 +252,8 @@ export function FloatingPanel({
 
   return (
     <section
+      ref={sectionRef}
+      tabIndex={-1}
       aria-label={title}
       onPointerDown={() => onBringToFront?.()}
       style={desktopStyle}
