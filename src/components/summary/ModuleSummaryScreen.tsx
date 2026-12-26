@@ -34,7 +34,7 @@ export interface ModuleSummaryScreenProps {
   onSwitchModule?: () => void;
   /** Earlier saved runs of the same module, newest first: for "since your last run" and "new best". */
   earlierRuns?: Array<Pick<CompletedRunRecord, "correctCount" | "elapsedSeconds">>;
-  /** Shared with the Recent Tests row, so its score morphs into this one on navigation */
+  /** Shared with the Tests row on Progress, so its score morphs into this one on navigation */
   scoreTransitionName?: string;
   /** A built test or a practice test module, which gives no SAT score of its own */
   build?: string | null;

@@ -1,50 +1,44 @@
 import { CountUp } from "../app/CountUp";
 import { TEST_DAY_PACE, type PracticeStats } from "../../progress/stats";
 
-function PaceLine({ label, pace, target }: { label: string; pace: number | null; target: number }) {
+const NAMES = { rw: "Reading and Writing", math: "Math" } as const;
+
+/** Tests, hours, accuracy and streak, with the pace against the test-day clock under them */
+export function StatsRow({ stats, streak }: { stats: PracticeStats; streak: number }) {
+  const paces = (["rw", "math"] as const)
+    .filter((section) => stats.pace[section] !== null)
+    .map((section) => `${stats.pace[section]} s in ${NAMES[section]} (test day allows ${TEST_DAY_PACE[section]} s)`);
+
   return (
-    <span className="a-pace">
-      <span>{label}</span>
-      {pace === null ? (
-        <span className="a-sub">not yet</span>
+    <section className="a-card" aria-labelledby="practice-title">
+      <h2 id="practice-title" className="a-h2">
+        Your practice
+      </h2>
+      {stats.runs === 0 ? (
+        <p className="a-empty">No tests yet. Finish a Reading and Writing or Math module to fill these in.</p>
       ) : (
-        <strong className="a-num" data-fast={pace <= target}>
-          {pace} s <span className="a-sub">/ {target} s</span>
-        </strong>
+        <>
+          <div className="a-stats">
+            <p>
+              <b className="a-big"><CountUp value={stats.runs} /></b>
+              {stats.runs === 1 ? "test" : "tests"}
+            </p>
+            <p>
+              <b className="a-big"><CountUp value={stats.seconds / 3600} decimals={1} /></b>
+              hours
+            </p>
+            <p>
+              <b className="a-big">{stats.accuracy === null ? "—" : <CountUp value={stats.accuracy} suffix="%" />}</b>
+              right
+            </p>
+            <p>
+              <b className="a-big"><CountUp value={streak} /></b>
+              day streak
+            </p>
+          </div>
+          {paces.length > 0 && <p className="a-sub a-pace">Pace per question: {paces.join(", ")}.</p>}
+        </>
       )}
-    </span>
-  );
-}
-
-/** Runs, hours, accuracy and pace against the test-day clock */
-export function StatsRow({ stats }: { stats: PracticeStats }) {
-  if (stats.runs === 0) {
-    return (
-      <section className="a-card" aria-label="Practice totals">
-        <p className="a-empty">No tests yet. Finish a Reading &amp; Writing or Math module to fill these in.</p>
-      </section>
-    );
-  }
-
-  return (
-    <section className="a-stats" aria-label="Practice totals">
-      <div className="a-card a-stat">
-        <p className="a-stat-label">Tests finished</p>
-        <p className="a-big a-num"><CountUp value={stats.runs} /></p>
-      </div>
-      <div className="a-card a-stat">
-        <p className="a-stat-label">Hours practiced</p>
-        <p className="a-big a-num"><CountUp value={stats.seconds / 3600} decimals={1} /></p>
-      </div>
-      <div className="a-card a-stat">
-        <p className="a-stat-label">Accuracy</p>
-        <p className="a-big a-num">{stats.accuracy === null ? "—" : <CountUp value={stats.accuracy} suffix="%" />}</p>
-      </div>
-      <div className="a-card a-stat">
-        <p className="a-stat-label">Pace per question</p>
-        <PaceLine label="R&W" pace={stats.pace.rw} target={TEST_DAY_PACE.rw} />
-        <PaceLine label="Math" pace={stats.pace.math} target={TEST_DAY_PACE.math} />
-      </div>
     </section>
   );
 }

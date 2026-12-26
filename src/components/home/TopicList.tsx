@@ -2,19 +2,14 @@ import { Row } from "../app/Row";
 import { POOL_TOPICS } from "../../data/pool";
 import type { CompletedRunRecord } from "../../storage/storage-schema";
 import { loadTopicAnswers } from "../../progress/topic-answers";
-import { buildDomainStats, topicLink } from "../../progress/stats";
-
-const SECTIONS = [
-  { title: "Reading and Writing", domains: ["Craft and Structure", "Information and Ideas", "Standard English Conventions", "Expression of Ideas"] },
-  { title: "Math", domains: ["Algebra", "Advanced Math", "Problem-Solving and Data Analysis", "Geometry and Trigonometry"] },
-];
+import { buildDomainStats, SECTION_DOMAINS, topicLink } from "../../progress/stats";
 
 /** Every skill, grouped the way the SAT groups them */
 export function TopicList({ runs }: { runs: CompletedRunRecord[] }) {
   const stats = buildDomainStats(runs);
   const answers = loadTopicAnswers();
 
-  return SECTIONS.map(({ title, domains }) => (
+  return SECTION_DOMAINS.map(({ title, domains }) => (
     <section key={title} className="pr-section" aria-label={`${title} skills`}>
       <h2 className="a-section-title">{title}</h2>
       {domains.map((domain) => {

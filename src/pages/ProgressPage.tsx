@@ -6,7 +6,7 @@ import { ActivityCalendar } from "../components/progress/ActivityCalendar";
 import { DifficultySplit } from "../components/progress/DifficultySplit";
 import { ScoreCard } from "../components/progress/ScoreCard";
 import { StatsRow } from "../components/progress/StatsRow";
-import { TopicAccuracy } from "../components/progress/TopicAccuracy";
+import { TopicTanks } from "../components/progress/TopicTanks";
 import { loadPracticeTests } from "../practice-test/store";
 import { buildScoreHistory } from "../progress/score-history";
 import { computeStreak, loadActivity } from "../progress/activity";
@@ -27,6 +27,7 @@ export function ProgressPage() {
   const signedIn = savedToAccount(useSync());
   const [today] = useState(() => toIsoDay(new Date()));
   const [log] = useState(loadActivity);
+  const streak = computeStreak(log, today);
 
   return (
     <div className="a-page a-progress-page">
@@ -38,10 +39,12 @@ export function ProgressPage() {
       </div>
 
       <ScoreCard history={buildScoreHistory(runs, tests)} />
-      <StatsRow stats={buildPracticeStats(runs)} />
-      <TopicAccuracy stats={buildDomainStats(runs)} />
-      <DifficultySplit stats={buildDifficultyStats(runs)} />
-      <ActivityCalendar log={log} today={today} streak={computeStreak(log, today)} />
+      <TopicTanks stats={buildDomainStats(runs)} />
+      <StatsRow stats={buildPracticeStats(runs)} streak={streak.current} />
+      <div className="a-halves">
+        <ActivityCalendar log={log} today={today} longest={streak.longest} />
+        <DifficultySplit stats={buildDifficultyStats(runs)} />
+      </div>
       <RecentRunsList runs={runs} onRequestClear={() => setClearDialogOpen(true)} />
       <BackupCard />
 

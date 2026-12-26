@@ -194,20 +194,16 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
     // Navigate to /progress -> Recent Runs shows saved Math module
     renderApp("/progress");
     expect(
-      screen.getByRole("heading", { level: 2, name: "Recent Tests" }),
+      screen.getByRole("heading", { level: 2, name: "Tests" }),
     ).toBeInTheDocument();
     expect(
       screen.getByText("Saved only in this browser on this device."),
     ).toBeInTheDocument();
-    // Score sits in its own element (it morphs into the review page score)
-    // The Math card also shows "Last 1/22", so look inside Recent Runs
-    const recent = screen.getByRole("heading", { level: 2, name: "Recent Tests" }).closest("section")!;
-    expect(within(recent).getByText(/1\s*\/\s*22/).parentElement).toHaveTextContent(
-      /1\s*\/\s*22\s*·\s*4\.5%/,
-    );
+    const recent = screen.getByRole("heading", { level: 2, name: "Tests" }).closest("section")!;
+    expect(within(recent).getByRole("listitem")).toHaveTextContent("1 of 22 right");
 
     // Click Review -> opens /review/:runId with full ModuleSummaryScreen + its answer review
-    fireEvent.click(screen.getByRole("link", { name: "Review" }));
+    fireEvent.click(screen.getByRole("link", { name: /^Review / }));
     expect(
       screen.getByRole("heading", { level: 1, name: "Saved Test Review" }),
     ).toBeInTheDocument();
@@ -235,8 +231,8 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
       within(clearDialog).getByRole("button", { name: "Clear History" }),
     );
 
-    expect(screen.getByText(/your score starts this line/)).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: "Review" })).toBeNull();
+    expect(screen.getByText(/No tests yet/)).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /^Review / })).toBeNull();
   });
 
   it("excludes completed Intro Mini-Runs from Recent Runs history", () => {
@@ -256,8 +252,8 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
     introMount.unmount();
 
     renderApp("/progress");
-    expect(screen.getByText(/your score starts this line/)).toBeInTheDocument();
-    expect(screen.queryByRole("link", { name: "Review" })).toBeNull();
+    expect(screen.getByText(/No tests yet/)).toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /^Review / })).toBeNull();
   });
 
   it("persists, resumes, and reviews Set 2 R&W and Set 3 Math runs with exact set headings", () => {
@@ -302,7 +298,7 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
 
     renderApp("/progress");
     expect(screen.getByText(/Math Module 3/)).toBeInTheDocument();
-    fireEvent.click(screen.getAllByRole("link", { name: "Review" })[0]);
+    fireEvent.click(screen.getAllByRole("link", { name: /^Review / })[0]);
     expect(
       screen.getByRole("heading", { level: 1, name: "Saved Test Review" }),
     ).toBeInTheDocument();

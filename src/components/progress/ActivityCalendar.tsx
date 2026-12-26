@@ -9,19 +9,16 @@ function levelFor(count: number): number {
   return 4;
 }
 
-export function ActivityCalendar({ log, today, streak }: { log: ActivityLog; today: string; streak: { current: number; longest: number } }) {
+export function ActivityCalendar({ log, today, longest }: { log: ActivityLog; today: string; longest: number }) {
   const weeks = buildActivityWeeks(log, today, 12);
   const total = weeks.flat().reduce((sum, cell) => sum + cell.count, 0);
 
   return (
-    <section className="a-card" aria-labelledby="activity-title">
+    <section aria-labelledby="activity-title">
       <div className="a-card-head">
         <h2 id="activity-title" className="a-h2">
           Last 12 weeks
         </h2>
-        <span className="a-sub a-num">
-          {total} questions · streak {streak.current} · best {streak.longest}
-        </span>
       </div>
       <div className="a-cal" role="img" aria-label={`${total} questions answered in the last 12 weeks`}>
         <div className="a-cal-days" aria-hidden="true">
@@ -48,13 +45,9 @@ export function ActivityCalendar({ log, today, streak }: { log: ActivityLog; tod
           </div>
         ))}
       </div>
-      <div className="a-cal-legend" aria-hidden="true">
-        <span>Less</span>
-        {[0, 1, 2, 3, 4].map((level) => (
-          <span key={level} className="a-cal-cell" data-level={level} />
-        ))}
-        <span>More</span>
-      </div>
+      <p className="a-sub a-num a-cal-note">
+        {total} questions · best streak {longest} {longest === 1 ? "day" : "days"}
+      </p>
     </section>
   );
 }

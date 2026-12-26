@@ -9,17 +9,17 @@ const LEVELS = [
 
 export function DifficultySplit({ stats }: { stats: DifficultyStats }) {
   return (
-    <section className="a-card" aria-labelledby="difficulty-title">
+    <section aria-labelledby="difficulty-title">
       <div className="a-card-head">
         <h2 id="difficulty-title" className="a-h2">
           By difficulty
         </h2>
       </div>
-      <ul className="a-topics">
+      <ul className="a-levels">
         {LEVELS.map(({ level, label }, i) => {
           const { accuracy, attempted, correct } = stats[level];
           return (
-            <li key={level} className="a-topic">
+            <li key={level} className="a-topic a-level">
               <span className="a-topic-name">{label}</span>
               <span className="a-bar" data-tone={accuracy === null ? undefined : accuracyTone(accuracy)}>
                 <span style={{ "--pct": `${accuracy ?? 0}%`, "--i": i } as React.CSSProperties} />

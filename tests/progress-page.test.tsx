@@ -65,9 +65,46 @@ describe("Progress page", () => {
     const math = screen.getByRole("region", { name: "Math topics" });
     expect(within(math).getByText("Algebra")).toBeInTheDocument();
     expect(within(math).getAllByText(/\d+%/).length).toBeGreaterThan(0);
+    // One tank a topic, always in the same place, each opening its skills in Practice
+    expect(within(math).getAllByRole("link").map((tank) => tank.getAttribute("href"))).toEqual([
+      "/practice#algebra",
+      "/practice#advanced-math",
+      "/practice#problem-solving-and-data-analysis",
+      "/practice#geometry-and-trigonometry",
+    ]);
+    expect(within(math).getByRole("link", { name: /^Algebra \d+% \d+ of \d+ right$/ })).toBeInTheDocument();
+    // No Reading and Writing test yet: its four tanks are there, empty
+    const rw = screen.getByRole("region", { name: "Reading and Writing topics" });
+    expect(within(rw).getAllByText("Not tried yet")).toHaveLength(4);
+    expect(rw.querySelector(".a-liquid")).toBeNull();
     expect(container.querySelector(`[title^="${toIsoDay(new Date())}:"]`)).not.toBeNull();
-    expect(screen.getByText(/Pace/)).toBeInTheDocument();
+    const practice = screen.getByRole("region", { name: "Your practice" });
+    expect(practice).toHaveTextContent("day streak");
+    expect(practice).toHaveTextContent("Pace per question: 68 s in Math (test day allows 95 s).");
     expect(container.textContent).not.toMatch(/NaN/);
+  });
+
+  it("shows the newest three tests, and the rest when asked", () => {
+    for (let i = 1; i <= 5; i++) {
+      saveCompletedRun({ ...validRun(`r${i}`, new Date(2026, 11, i, 12).getTime()), moduleTitle: `Test ${i}`, build: i === 5 ? "hard-short-1" : undefined });
+    }
+    renderProgress();
+    const tests = screen.getByRole("region", { name: "Tests" });
+    const names = () => within(tests).getAllByRole("link").map((link) => link.textContent);
+    expect(names()).toEqual(["Test 5", "Test 4", "Test 3"]);
+
+    // A full module shows its score. A built test has none, so it shows how much was right
+    const [built, full] = within(tests).getAllByRole("listitem");
+    expect(built).toHaveTextContent("50%");
+    expect(built).toHaveTextContent("Dec 5");
+    expect(built).toHaveTextContent("1 of 2 right");
+    expect(full.querySelector(".m-tank")!.textContent).toMatch(/^\d{3}$/);
+    expect(within(tests).getByRole("link", { name: /^Review Test 5/ })).toHaveAttribute("href", "/review/r5");
+
+    fireEvent.click(within(tests).getByRole("button", { name: "See all 5" }));
+    expect(names()).toHaveLength(5);
+    fireEvent.click(within(tests).getByRole("button", { name: "Show fewer" }));
+    expect(names()).toHaveLength(3);
   });
 
   it("Clear History says it only affects this browser when signed out", () => {

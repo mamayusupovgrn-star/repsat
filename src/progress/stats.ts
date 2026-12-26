@@ -20,6 +20,12 @@ export function accuracyLabel(pct: number): (typeof TONE_LABELS)[AccuracyTone] {
 /** Test-day seconds per question: 32 min / 27 and 35 min / 22 */
 export const TEST_DAY_PACE = { rw: 71, math: 95 } as const;
 
+/** The eight topics, grouped the way the SAT groups them */
+export const SECTION_DOMAINS = [
+  { title: "Reading and Writing", domains: ["Craft and Structure", "Information and Ideas", "Standard English Conventions", "Expression of Ideas"] },
+  { title: "Math", domains: ["Algebra", "Advanced Math", "Problem-Solving and Data Analysis", "Geometry and Trigonometry"] },
+];
+
 /** The skills of one topic: its place in the Practice list */
 export const topicLink = (domain: string) => `/practice#${domain.toLowerCase().replace(/[^a-z]+/g, "-")}`;
 
