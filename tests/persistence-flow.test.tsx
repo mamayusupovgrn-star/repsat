@@ -160,7 +160,7 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
       name: "Replace unfinished test?",
     });
     expect(dialog).toHaveTextContent(
-      "Starting a new test will discard your unfinished Reading & Writing Module progress.",
+      "Starting a new test will discard your unfinished Reading & Writing · Set 1 progress.",
     );
 
     fireEvent.click(
@@ -170,7 +170,7 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
     pressStart();
 
     expect(
-      screen.getByRole("heading", { level: 1, name: "Math Module" }),
+      screen.getByRole("heading", { level: 1, name: "Math · Set 1" }),
     ).toBeInTheDocument();
   });
 
@@ -264,7 +264,7 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
   it("persists, resumes, and reviews Set 2 R&W and Set 3 Math runs with exact set headings", () => {
     const rw2Mount = renderApp("/run/rw?mode=untimed&module=2");
     expect(
-      screen.getByRole("heading", { level: 1, name: "Reading & Writing Module 2" }),
+      screen.getByRole("heading", { level: 1, name: "Reading & Writing · Set 2" }),
     ).toBeInTheDocument();
 
     fireEvent.click(screen.getAllByRole("radio")[1]);
@@ -272,11 +272,11 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
     rw2Mount.unmount();
 
     renderApp("/practice");
-    expect(screen.getByText("Reading & Writing Module 2")).toBeInTheDocument();
+    expect(screen.getByText("Reading & Writing · Set 2")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Resume" }));
 
     expect(
-      screen.getByRole("heading", { level: 1, name: "Reading & Writing Module 2" }),
+      screen.getByRole("heading", { level: 1, name: "Reading & Writing · Set 2" }),
     ).toBeInTheDocument();
     expect(
       screen.getByRole("button", { name: "Question 2 of 27" }),
@@ -287,7 +287,7 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
     const math3Mount = renderApp("/run/math?mode=untimed&module=3");
     fireEvent.click(screen.getByRole("button", { name: "Discard and start new" }));
     expect(
-      screen.getByRole("heading", { level: 1, name: "Math Module 3" }),
+      screen.getByRole("heading", { level: 1, name: "Math · Set 3" }),
     ).toBeInTheDocument();
 
     fireEvent.click(screen.getAllByRole("radio")[2]);
@@ -303,7 +303,7 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
     math3Mount.unmount();
 
     renderApp("/progress");
-    expect(screen.getByText(/Math Module 3/)).toBeInTheDocument();
+    expect(screen.getByText(/Math · Set 3/)).toBeInTheDocument();
     fireEvent.click(screen.getAllByRole("link", { name: /^Review / })[0]);
     expect(
       screen.getByRole("heading", { level: 1, name: "Saved Test Review" }),

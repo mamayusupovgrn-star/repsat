@@ -38,28 +38,31 @@ export interface GradedAnswer {
   correct: boolean;
 }
 
-export function gradeRun(run: Pick<CompletedRunRecord, "submittedAnswers"> & { correctCount?: number | null }): GradedAnswer[] {
-  const graded: GradedAnswer[] = [];
-  for (const [questionId, answer] of Object.entries(run.submittedAnswers)) {
-    const question = findQuestionInfo(questionId);
-    if (!question) continue;
-    // A blank in a test that was left was never tried
-    if (run.correctCount === null && !answer?.trim()) continue;
-    graded.push({
-      questionId,
-      section: question.section,
-      domain: question.domain,
-      difficulty: question.difficulty,
-      correct: gradeSingleQuestion(question, answer).outcome === "correct",
-    });
-  }
-  return graded;
+/** null when the question left the bank */
+export function gradeAnswer(questionId: string, answer: string | null): GradedAnswer | null {
+  const question = findQuestionInfo(questionId);
+  if (!question) return null;
+  return {
+    questionId,
+    section: question.section,
+    domain: question.domain,
+    difficulty: question.difficulty,
+    correct: gradeSingleQuestion(question, answer).outcome === "correct",
+  };
 }
 
-/** Every answer from the tests, and from topic practice once it was checked: until then it can still change */
-function gradeAll(runs: CompletedRunRecord[], practice: TopicAnswers): GradedAnswer[] {
+export function gradeRun(run: Pick<CompletedRunRecord, "submittedAnswers"> & { correctCount?: number | null }): GradedAnswer[] {
+  return Object.entries(run.submittedAnswers).flatMap(([questionId, answer]) => {
+    // A blank in a test that was left was never tried
+    if (run.correctCount === null && !answer?.trim()) return [];
+    return gradeAnswer(questionId, answer) ?? [];
+  });
+}
+
+/** Every answer from the tests, from topic practice once it was checked (until then it can still change), and from reviews */
+function gradeAll(runs: CompletedRunRecord[], practice: TopicAnswers, reviews: GradedAnswer[]): GradedAnswer[] {
   const checked = Object.entries(practice).flatMap(([id, { answer, checked }]) => (checked ? [[id, answer] as const] : []));
-  return [...runs.flatMap(gradeRun), ...gradeRun({ submittedAnswers: Object.fromEntries(checked) })];
+  return [...runs.flatMap(gradeRun), ...gradeRun({ submittedAnswers: Object.fromEntries(checked) }), ...reviews];
 }
 
 const percent = (correct: number, attempted: number) => Math.round((correct / attempted) * 100);
@@ -72,9 +75,9 @@ export interface DomainStat {
   accuracy: number;
 }
 
-export function buildDomainStats(runs: CompletedRunRecord[], practice: TopicAnswers): DomainStat[] {
+export function buildDomainStats(runs: CompletedRunRecord[], practice: TopicAnswers, reviews: GradedAnswer[] = []): DomainStat[] {
   const byDomain = new Map<string, DomainStat>();
-  for (const answer of gradeAll(runs, practice)) {
+  for (const answer of gradeAll(runs, practice, reviews)) {
     const stat = byDomain.get(answer.domain) ?? {
       section: answer.section,
       domain: answer.domain,
@@ -93,13 +96,13 @@ export function buildDomainStats(runs: CompletedRunRecord[], practice: TopicAnsw
 
 export type DifficultyStats = Record<DifficultyLevel, { attempted: number; correct: number; accuracy: number | null }>;
 
-export function buildDifficultyStats(runs: CompletedRunRecord[], practice: TopicAnswers): DifficultyStats {
+export function buildDifficultyStats(runs: CompletedRunRecord[], practice: TopicAnswers, reviews: GradedAnswer[] = []): DifficultyStats {
   const stats: DifficultyStats = {
     easy: { attempted: 0, correct: 0, accuracy: null },
     medium: { attempted: 0, correct: 0, accuracy: null },
     hard: { attempted: 0, correct: 0, accuracy: null },
   };
-  for (const answer of gradeAll(runs, practice)) {
+  for (const answer of gradeAll(runs, practice, reviews)) {
     stats[answer.difficulty].attempted += 1;
     if (answer.correct) stats[answer.difficulty].correct += 1;
   }

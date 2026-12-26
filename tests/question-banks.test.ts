@@ -58,12 +58,12 @@ describe("Question Banks & Schema Validator", () => {
       }
     }
     expect(seen.size).toBe(151);
-    expect(getQuestionBank("rw", 1).title).toBe("Reading & Writing Module");
-    expect(getQuestionBank("rw", 2).title).toBe("Reading & Writing Module 2");
-    expect(getQuestionBank("rw", 3).title).toBe("Reading & Writing Module 3");
-    expect(getQuestionBank("math", 1).title).toBe("Math Module");
-    expect(getQuestionBank("math", 2).title).toBe("Math Module 2");
-    expect(getQuestionBank("math", 3).title).toBe("Math Module 3");
+    expect(getQuestionBank("rw", 1).title).toBe("Reading & Writing · Set 1");
+    expect(getQuestionBank("rw", 2).title).toBe("Reading & Writing · Set 2");
+    expect(getQuestionBank("rw", 3).title).toBe("Reading & Writing · Set 3");
+    expect(getQuestionBank("math", 1).title).toBe("Math · Set 1");
+    expect(getQuestionBank("math", 2).title).toBe("Math · Set 2");
+    expect(getQuestionBank("math", 3).title).toBe("Math · Set 3");
   });
 
   it.each(RW_BANKS)("enforces exact R&W quotas for %s", (_, bank) => {

@@ -93,7 +93,7 @@ describe("Today after every set", () => {
 
   it("doesn't offer an old set after a result either", () => {
     show("/review/rw1-3");
-    expect(screen.queryByRole("button", { name: "Switch to Math Module" })).toBeNull();
+    expect(screen.queryByRole("button", { name: /^Switch to/ })).toBeNull();
   });
 });
 

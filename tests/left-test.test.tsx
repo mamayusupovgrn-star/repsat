@@ -7,7 +7,8 @@ import { currentPracticeTest, startPracticeTest } from "../src/practice-test/sto
 import { backfillActivity, loadActivity } from "../src/progress/activity";
 import { loadMistakes } from "../src/progress/mistakes";
 import { nextSet } from "../src/progress/next-test";
-import { runResult, runScore } from "../src/progress/score-history";
+import { runScore } from "../src/progress/score-history";
+import { listTests, testResult } from "../src/progress/test-list";
 import { buildDomainStats, buildPracticeStats } from "../src/progress/stats";
 import { testsThisWeek } from "../src/progress/today";
 import { loadActiveRun, loadRunHistory } from "../src/storage/storage-service";
@@ -89,7 +90,7 @@ describe("a timed test left while its clock ran out", () => {
     const { runs } = loadRunHistory();
     expect(runs).toHaveLength(1);
     expect(runScore(runs[0])).toBeNull();
-    expect(runResult(runs[0])).toBe("Not finished");
+    expect(testResult(listTests(runs, [])[0])).toBe("Not finished");
     expect(Object.keys(loadMistakes())).toEqual([questions[1].id]);
     expect(loadActivity()).toEqual({ "2027-01-09": 2 });
     expect(buildDomainStats(runs, {}).reduce((sum, stat) => sum + stat.attempted, 0)).toBe(2);

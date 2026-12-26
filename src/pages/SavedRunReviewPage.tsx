@@ -121,11 +121,7 @@ export function SavedRunReviewPage() {
           toolUsage={record.toolUsage}
           build={record.build}
           scoreTransitionName={`score-${record.runId}`}
-          earlierRuns={findEarlierRuns(
-            loadRunHistory().runs,
-            record.runId,
-            record.runType,
-          )}
+          earlierRuns={findEarlierRuns(loadRunHistory().runs, record.runId)}
           onStart={start}
           onOneMoreRun={() =>
             start(

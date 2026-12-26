@@ -58,7 +58,7 @@ describe("Today page", () => {
     expect(within(next).getByRole("link", { name: "Start Daily question" })).toHaveAttribute("href", "/daily");
     expect(within(next).getByText("One question, about two minutes")).toBeInTheDocument();
     expect(within(next).queryByText(/module/)).toBeNull();
-    expect(screen.getByRole("button", { name: /Reading & Writing module/ })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /Reading & Writing · Set 1/ })).toBeInTheDocument();
   });
 
   it("counts only real tasks, and counts one more after the daily question", () => {

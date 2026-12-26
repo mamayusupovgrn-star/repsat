@@ -1,13 +1,14 @@
 import { Row } from "../app/Row";
 import { POOL_TOPICS } from "../../data/pool";
 import type { CompletedRunRecord } from "../../storage/storage-schema";
+import { loadReviewAnswers } from "../../progress/review-answers";
 import { loadTopicAnswers } from "../../progress/topic-answers";
 import { buildDomainStats, SECTION_DOMAINS, topicLink } from "../../progress/stats";
 
 /** Every skill, grouped the way the SAT groups them */
 export function TopicList({ runs }: { runs: CompletedRunRecord[] }) {
   const answers = loadTopicAnswers();
-  const stats = buildDomainStats(runs, answers);
+  const stats = buildDomainStats(runs, answers, loadReviewAnswers());
 
   return SECTION_DOMAINS.map(({ title, domains }) => (
     <section key={title} className="pr-section" aria-label={`${title} skills`}>

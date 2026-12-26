@@ -9,6 +9,7 @@ import {
   nextStep,
   practiceTestResult,
   startPracticeTest,
+  testName,
 } from "../../practice-test/store";
 import type { TimingMode } from "../../storage/storage-schema";
 import { Choice } from "./TestBuilder";
@@ -63,7 +64,7 @@ export function PracticeTestCard({ onStart }: { onStart: (targetUrl: string) => 
           <div>
             <p className="a-sub">In progress</p>
             <p className="a-panel-title">
-              {current.sections.length === 2 ? "Full practice test" : `Practice test · ${SECTION_NAMES[current.sections[0]]}`}
+              {testName(current)}
             </p>
           </div>
           <div className="pr-ticket-body">

@@ -4,7 +4,7 @@ import { Feedback, PlayerFrame, PracticePlayer } from "../components/practice/Pr
 import { findQuestion, textOf } from "../data/question-store";
 import { recordActivity } from "../progress/activity";
 import { loadDailyAttempts, pickDailyQuestion, saveDailyAttempt } from "../progress/daily";
-import { toIsoDay } from "../progress/dates";
+import { addDays, toIsoDay } from "../progress/dates";
 import { addMistakes } from "../progress/mistakes";
 import { usePageMeta } from "../components/app/usePageMeta";
 
@@ -46,8 +46,8 @@ export function DailyPage() {
         saveDailyAttempt(day.today, { questionId: question.id, answer, correct });
         recordActivity(day.today, 1);
         if (!correct) {
-          addMistakes([question.id], day.today);
-          return "Added to your mistakes, so it comes back for another try. Your streak still counts.";
+          addMistakes([question.id], day.today, addDays(day.today, 1));
+          return "Added to your mistakes. It comes back tomorrow for another try. Your streak still counts.";
         }
         return "Today counts toward your streak.";
       }}

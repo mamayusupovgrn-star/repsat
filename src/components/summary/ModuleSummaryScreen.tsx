@@ -15,7 +15,7 @@ import type {
   CompletedRunRecord,
   ToolUsageStats,
 } from "../../storage/storage-schema";
-import { moduleRunUrl } from "../../data/questions";
+import { getBankInfo, moduleRunUrl, parseBuildId } from "../../data/questions";
 import { nextSet, nextTest } from "../../progress/next-test";
 import { estimateModuleScore } from "../../progress/sat-estimate";
 import { loadRunHistory } from "../../storage/storage-service";
@@ -36,7 +36,7 @@ export interface ModuleSummaryScreenProps {
   onOneMoreRun: () => void;
   /** Opens another test */
   onStart: (url: string) => void;
-  /** Earlier saved runs of the same module, newest first: for "since your last run" and "new best". */
+  /** Earlier saved runs of the same kind, newest first: for "since your last run" and "new best". */
   earlierRuns?: Array<Pick<CompletedRunRecord, "correctCount" | "elapsedSeconds">>;
   /** Shared with the Tests row on Progress, so its score morphs into this one on navigation */
   scoreTransitionName?: string;
@@ -132,6 +132,8 @@ export function ModuleSummaryScreen({
   const [showTimes, setShowTimes] = useState(false);
   const openQuestion = (start: number, opener: HTMLElement) => openReview({ start, view: "all", opener });
 
+  const kind = parseBuildId(section, build);
+
   const isRw = result.runType === "rw";
   // Read once: the finished test is in the history by now
   const [next] = useState(() => {
@@ -142,12 +144,10 @@ export function ModuleSummaryScreen({
     return {
       name: test?.name,
       url: test && moduleRunUrl(section, result.timingMode, test.moduleNumber, test.build),
+      otherName: otherSet && getBankInfo(other, otherSet).title,
       otherUrl: otherSet && moduleRunUrl(other, "timed", otherSet),
     };
   });
-  const otherModuleLabel = isRw
-    ? "Switch to Math Module"
-    : "Switch to Reading & Writing Module";
 
   return (
     <div className="r-results">
@@ -194,7 +194,7 @@ export function ModuleSummaryScreen({
           />
         )}
 
-        {isNewBest && <p className="r-best">New best on {result.moduleTitle.replace(/ Module$/, "")}</p>}
+        {isNewBest && <p className="r-best">New best in {result.moduleTitle.replace(/( · Set)? \d+$/, "")}</p>}
         <p className="r-fine">
           {lost
             ? "Questions you didn't get to stay out of your Mistakes. Take the test again when you have the time for all of it."
@@ -241,7 +241,7 @@ export function ModuleSummaryScreen({
           )}
           {previousRun && (
             <div>
-              <dt>Since your last test</dt>
+              <dt>Since your last {kind ? `${kind.level} ${kind.length === "short" ? "short test" : "module"}` : "set"}</dt>
               <dd>{describeChangeSinceLastRun(result, previousRun)}</dd>
             </div>
           )}
@@ -402,7 +402,7 @@ export function ModuleSummaryScreen({
             onClick={() => onStart(next.otherUrl!)}
             className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 ui-btn-secondary px-[18px] py-2.5 text-[15px] font-medium"
           >
-            <span>{otherModuleLabel}</span>
+            <span>Switch to {next.otherName}</span>
             <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
           </button>
         )}

@@ -1,6 +1,6 @@
 import type { SectionType } from "../data/schemas/question-schema";
 import { type PracticeTest, practiceTestResult } from "../practice-test/store";
-import { type CompletedRunRecord, isFinished } from "../storage/storage-schema";
+import type { CompletedRunRecord } from "../storage/storage-schema";
 import { estimateModuleScore, type ScoreEstimate } from "./sat-estimate";
 
 export interface ScorePoint extends ScoreEstimate {
@@ -15,10 +15,14 @@ export function runScore(run: CompletedRunRecord): ScoreEstimate | null {
   return estimateModuleScore(run.runType, run.correctCount, run.totalQuestions);
 }
 
-/** What to show beside a run: its score, or its right answers when it has none */
-export function runResult(run: CompletedRunRecord): string {
-  if (!isFinished(run)) return "Not finished";
-  return String(runScore(run)?.score ?? `${run.correctCount}/${run.totalQuestions}`);
+/** The finished full tests whose modules are all still in the history */
+export function scoredTests(runs: CompletedRunRecord[], tests: PracticeTest[]): PracticeTest[] {
+  const saved = new Set(runs.map((run) => run.runId));
+  return tests.filter(
+    (test) =>
+      test.completedAtEpochMs !== undefined &&
+      Object.values(test.modules).every((module) => module.runId && saved.has(module.runId)),
+  );
 }
 
 /**
@@ -27,16 +31,13 @@ export function runResult(run: CompletedRunRecord): string {
  * the history clears its score too.
  */
 export function buildScoreHistory(runs: CompletedRunRecord[], tests: PracticeTest[]): ScoreHistory {
-  const saved = new Set(runs.map((run) => run.runId));
   const events: Array<{ atEpochMs: number; sections: Array<{ section: SectionType } & ScoreEstimate> }> = [];
   for (const run of runs) {
     const estimate = runScore(run);
     if (estimate) events.push({ atEpochMs: run.completedAtEpochMs, sections: [{ section: run.runType as SectionType, ...estimate }] });
   }
-  for (const test of tests) {
-    if (test.completedAtEpochMs === undefined) continue;
-    if (!Object.values(test.modules).every((module) => module.runId && saved.has(module.runId))) continue;
-    events.push({ atEpochMs: test.completedAtEpochMs, sections: practiceTestResult(test).sections });
+  for (const test of scoredTests(runs, tests)) {
+    events.push({ atEpochMs: test.completedAtEpochMs!, sections: practiceTestResult(test).sections });
   }
   events.sort((a, b) => a.atEpochMs - b.atEpochMs);
 

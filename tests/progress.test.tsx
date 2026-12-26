@@ -49,9 +49,9 @@ describe("Test-day countdown and since-last-run", () => {
 
   it("finds earlier runs of the same module in newest-first history", () => {
     const runs = [run("r3", "rw"), run("m2", "math"), run("r2", "rw"), run("r1", "rw")];
-    expect(findEarlierRuns(runs, "r3", "rw").map((r) => r.runId)).toEqual(["r2", "r1"]);
-    expect(findEarlierRuns(runs, "r1", "rw")).toEqual([]);
-    expect(findEarlierRuns(runs, "missing", "rw")).toEqual([]);
+    expect(findEarlierRuns(runs, "r3").map((r) => r.runId)).toEqual(["r2", "r1"]);
+    expect(findEarlierRuns(runs, "r1")).toEqual([]);
+    expect(findEarlierRuns(runs, "missing")).toEqual([]);
   });
 
   it("describes the change since the last run", () => {

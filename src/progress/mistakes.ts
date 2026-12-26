@@ -1,6 +1,7 @@
 import { findQuestionInfo } from "../data/questions";
 import type { QuestionInfo } from "../data/schemas/question-schema";
 import { LEARNED_STORAGE_KEY, MISTAKES_STORAGE_KEY, type CompletedRunRecord } from "../storage/storage-schema";
+import { loadDailyAttempts } from "./daily";
 import { addDays, ISO_DAY } from "./dates";
 import { gradeRun } from "./stats";
 
@@ -79,10 +80,10 @@ export function learnedMistakes(): Array<{ question: QuestionInfo; learnedOn: st
     .sort((a, b) => b.learnedOn.localeCompare(a.learnedOn));
 }
 
-export function addMistakes(ids: string[], today: string): void {
+export function addMistakes(ids: string[], today: string, dueOn = today): void {
   const queue = loadMistakes();
   for (const id of ids) {
-    queue[id] = { box: 1, dueOn: today, addedOn: queue[id]?.addedOn ?? today };
+    queue[id] = { box: 1, dueOn, addedOn: queue[id]?.addedOn ?? today };
   }
   saveMistakes(queue);
   const learned = loadLearned();
@@ -139,8 +140,10 @@ export const DAILY_REVIEWS = 10;
 /** Today's reviews: at most ten with the ones already answered today, longest due first. The rest wait. */
 export function todaysReviews(queue: MistakeQueue, today: string): { ids: string[]; done: number; waiting: number } {
   // A right answer moves a question 3 or 7 days on, a wrong one to tomorrow: its date says it was answered today
+  const daily = loadDailyAttempts()[today];
+  const missed = daily?.correct === false ? daily.questionId : null; // also waits for tomorrow, but wasn't a review
   const next = { 1: addDays(today, 1), 2: addDays(today, NEXT_GAP[1]), 3: addDays(today, NEXT_GAP[2]) };
-  const answered = Object.entries(queue).filter(([id, { box, dueOn }]) => dueOn === next[box] && findQuestionInfo(id)).length;
+  const answered = Object.entries(queue).filter(([id, { box, dueOn }]) => dueOn === next[box] && id !== missed && findQuestionInfo(id)).length;
   const done = answered + learnedMistakes().filter(({ learnedOn }) => learnedOn === today).length;
   const due = dueMistakeIds(queue, today).filter((id) => findQuestionInfo(id));
   const ids = due.slice(0, Math.max(0, DAILY_REVIEWS - done));

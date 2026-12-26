@@ -39,6 +39,9 @@ const MAX_SAVED_TESTS = 20;
 
 export const SECTION_NAMES: Record<SectionType, string> = { rw: "Reading and Writing", math: "Math" };
 
+export const testName = ({ sections }: Pick<PracticeTest, "sections">): string =>
+  sections.length === 2 ? "Full practice test" : `Practice test · ${SECTION_NAMES[sections[0]]}`;
+
 /** Run ids for the two modules: /run/<section>?build=pt-1 */
 export const moduleBuild = (stage: ModuleStage) => `pt-${stage}`;
 

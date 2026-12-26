@@ -416,7 +416,7 @@ export function ExamRunPage({
           navigate("/test", { replace: true });
           return;
         }
-        setEarlierRuns(findEarlierRuns(savedRuns, runId, bank.bankId));
+        setEarlierRuns(findEarlierRuns(savedRuns, runId));
       }
 
       setSubmissionResult(result);

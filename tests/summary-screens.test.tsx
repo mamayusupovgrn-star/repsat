@@ -117,7 +117,7 @@ describe("Stage 8 Completion, Summary & answer review", () => {
     expect(screen.queryByRole("button", { name: "Exit Test" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Directions" })).toBeNull();
     expect(
-      screen.getByRole("heading", { level: 1, name: "Reading & Writing Module" }),
+      screen.getByRole("heading", { level: 1, name: "Reading & Writing · Set 1" }),
     ).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Close results" })).toBeInTheDocument();
 

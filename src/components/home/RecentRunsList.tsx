@@ -1,7 +1,6 @@
 import { useState, ViewTransition } from "react";
 import { Link } from "react-router";
-import { answeredIn, type CompletedRunRecord } from "../../storage/storage-schema";
-import { runScore } from "../../progress/score-history";
+import type { TestEntry } from "../../progress/test-list";
 import { savedToAccount } from "../../sync/status";
 import { useSync } from "../../sync/useSync";
 import { Liquid } from "../app/Liquid";
@@ -10,7 +9,7 @@ import { Liquid } from "../app/Liquid";
 const FIRST = 3;
 
 export interface RecentRunsListProps {
-  runs: CompletedRunRecord[];
+  tests: TestEntry[];
   onRequestClear: () => void;
 }
 
@@ -21,10 +20,10 @@ function formatSavedDate(epochMs: number): string {
 }
 
 /** Finished tests, newest first: the result as a small tank, and the whole row opens its review */
-export function RecentRunsList({ runs, onRequestClear }: RecentRunsListProps) {
+export function RecentRunsList({ tests, onRequestClear }: RecentRunsListProps) {
   const signedIn = savedToAccount(useSync());
   const [all, setAll] = useState(false);
-  if (runs.length === 0) return null;
+  if (tests.length === 0) return null;
 
   return (
     <section aria-labelledby="recent-runs-heading" className="a-card">
@@ -32,31 +31,30 @@ export function RecentRunsList({ runs, onRequestClear }: RecentRunsListProps) {
         <h2 id="recent-runs-heading" className="a-h2">
           Tests
         </h2>
-        {runs.length > FIRST && (
+        {tests.length > FIRST && (
           <button type="button" className="a-link" aria-expanded={all} onClick={() => setAll(!all)}>
-            {all ? "Show fewer" : `See all ${runs.length}`}
+            {all ? "Show fewer" : `See all ${tests.length}`}
           </button>
         )}
       </div>
       <ul className="m-list">
-        {(all ? runs : runs.slice(0, FIRST)).map((run) => {
-          const score = runScore(run)?.score;
-          const date = formatSavedDate(run.completedAtEpochMs);
+        {(all ? tests : tests.slice(0, FIRST)).map((test) => {
+          const date = formatSavedDate(test.atEpochMs);
           return (
-            <li key={run.runId} className="m-row">
+            <li key={test.id} className="m-row">
               <span className="m-tank a-num">
-                <Liquid level={score ? (score - 200) / 600 : (run.accuracyPercent ?? 0) / 100} />
-                <ViewTransition name={`score-${run.runId}`} share="auto" default="none">
-                  <span>{score ?? (run.accuracyPercent === null ? "–" : `${Math.round(run.accuracyPercent)}%`)}</span>
+                <Liquid level={test.level} />
+                <ViewTransition name={`score-${test.id}`} share="auto" default="none">
+                  <span>{test.score ?? (test.correct === null ? "–" : `${Math.round((test.correct / test.total) * 100)}%`)}</span>
                 </ViewTransition>
               </span>
               <div className="m-body">
-                <Link to={`/review/${run.runId}`} className="m-text" aria-label={`Review ${run.moduleTitle}, ${date}`}>
-                  {run.moduleTitle}
+                <Link to={test.url} className="m-text" aria-label={`Review ${test.title}, ${date}`}>
+                  {test.title}
                 </Link>
                 <p className="a-sub a-num">
-                  {date} · {run.timingMode === "timed" ? "Timed" : "Untimed"} · {Math.max(1, Math.round(run.elapsedSeconds / 60))} min ·{" "}
-                  {run.correctCount === null ? `Not finished · ${answeredIn(run.submittedAnswers)} of ${run.totalQuestions} answered` : `${run.correctCount} of ${run.totalQuestions} right`}
+                  {date} · {test.timingMode === "timed" ? "Timed" : "Untimed"} · {Math.max(1, Math.round(test.seconds / 60))} min ·{" "}
+                  {test.correct === null ? `Not finished · ${test.answered} of ${test.total} answered` : `${test.correct} of ${test.total} right`}
                 </p>
               </div>
               <span className="a-chev" aria-hidden="true" />

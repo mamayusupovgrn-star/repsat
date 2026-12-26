@@ -416,17 +416,17 @@ export function clearRunHistory(): void {
 }
 
 /**
- * Earlier finished runs of the same module, newest first, from history ordered newest
- * first. Empty if the run is not in history or has no predecessors.
+ * Earlier finished runs of the same kind, newest first, from history ordered newest first: sets with sets, easy
+ * short tests with easy short tests. A full test's modules have none, because their mix depends on the student.
  */
 export function findEarlierRuns(
   runs: CompletedRunRecord[],
   runId: string,
-  runType: CompletedRunRecord["runType"],
 ): CompletedRunRecord[] {
+  const kind = (run: CompletedRunRecord) => `${run.runType} ${(run.build ?? "set").replace(/-\d+$/, "")}`;
   const index = runs.findIndex((run) => run.runId === runId);
-  if (index === -1) return [];
-  return runs.slice(index + 1).filter((run) => run.runType === runType && isFinished(run));
+  if (index === -1 || runs[index].build?.startsWith("pt-")) return [];
+  return runs.slice(index + 1).filter((run) => kind(run) === kind(runs[index]) && isFinished(run));
 }
 
 const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;

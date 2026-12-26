@@ -70,7 +70,7 @@ describe("Stage 3 Exam Shell", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "Reading & Writing Module",
+        name: "Reading & Writing · Set 1",
       }),
     ).toBeInTheDocument();
     expect(screen.getByText("32:00")).toBeInTheDocument();
@@ -141,7 +141,7 @@ describe("Stage 3 Exam Shell", () => {
     renderRoute("/run/math?mode=untimed");
 
     expect(
-      screen.getByRole("heading", { level: 1, name: "Math Module" }),
+      screen.getByRole("heading", { level: 1, name: "Math · Set 1" }),
     ).toBeInTheDocument();
     expect(screen.getByText("Untimed")).toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Question 1 of 22" })).toBeInTheDocument();
@@ -217,7 +217,7 @@ describe("Stage 3 Exam Shell", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "Reading & Writing Module",
+        name: "Reading & Writing · Set 1",
       }),
     ).toBeInTheDocument();
 

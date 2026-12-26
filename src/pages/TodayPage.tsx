@@ -10,17 +10,16 @@ import { computeStreak, loadActivity } from "../progress/activity";
 import { loadDailyAttempts } from "../progress/daily";
 import { toIsoDay } from "../progress/dates";
 import { findQuestionInfo, getBankInfo, moduleRunUrl } from "../data/questions";
-import { loadPracticeTests, SECTION_NAMES as TEST_SECTIONS } from "../practice-test/store";
+import { loadPracticeTests, testName } from "../practice-test/store";
 import { loadMistakes, todaysReviews } from "../progress/mistakes";
 import { buildDomainStats } from "../progress/stats";
-import { runResult, runScore } from "../progress/score-history";
+import { loadReviewAnswers } from "../progress/review-answers";
+import { isTaken, listTests, testResult } from "../progress/test-list";
 import { loadTopicAnswers } from "../progress/topic-answers";
 import { nextUp } from "../progress/next-test";
 import { greetingFor, testsThisWeek } from "../progress/today";
-import { isFinished } from "../storage/storage-schema";
 import { usePageMeta } from "../components/app/usePageMeta";
 
-const SECTION_NAMES = { rw: "Reading & Writing", math: "Math" } as const;
 const SECTION_SIZES = { rw: "27 questions", math: "22 questions" } as const;
 const SECTION_TIMES = { rw: "32 minutes", math: "35 minutes" } as const;
 
@@ -34,6 +33,10 @@ export function TodayPage() {
     const log = loadActivity();
     const answers = loadTopicAnswers();
     const tests = loadPracticeTests();
+    const current = tests.find((test) => test.completedAtEpochMs === undefined);
+    const entries = listTests(runs, tests);
+    // A full test isn't done for today while it has modules left
+    const open = Object.values(current?.modules ?? {}).map((module) => module.runId);
     return {
       now,
       today,
@@ -42,12 +45,13 @@ export function TodayPage() {
       queued: Object.keys(queue).filter((id) => findQuestionInfo(id)).length,
       log,
       streak: computeStreak(log, today),
-      stats: buildDomainStats(runs, answers),
+      stats: buildDomainStats(runs, answers, loadReviewAnswers()),
       answers,
       next: nextUp(runs, tests, now),
-      current: tests.find((test) => test.completedAtEpochMs === undefined),
+      current,
+      last: entries.at(0),
       week: testsThisWeek(runs, now),
-      runToday: runs.find((run) => isFinished(run) && toIsoDay(new Date(run.completedAtEpochMs)) === today),
+      testToday: entries.find((test) => isTaken(test) && !open.includes(test.id) && toIsoDay(new Date(test.atEpochMs)) === today),
     };
   });
 
@@ -76,10 +80,9 @@ export function TodayPage() {
   const { next } = view;
   let nextTestItem: PlanItem;
   if (next.kind === "full") {
-    const only = view.current?.sections.length === 1 ? view.current.sections[0] : null;
     nextTestItem = {
       key: "module",
-      title: only ? `Practice test · ${TEST_SECTIONS[only]}` : "Full practice test",
+      title: view.current ? testName(view.current) : "Full practice test",
       note: next.underway ? "Go on where you stopped" : "98 questions · 2 h 14 min",
       done: false,
       to: next.underway ? "/test" : "/practice#test",
@@ -87,10 +90,9 @@ export function TodayPage() {
   } else {
     const { section, moduleNumber, build } = next;
     const least = view.week[section] < view.week[section === "rw" ? "math" : "rw"];
-    const set = moduleNumber === 1 ? "" : ` · Set ${moduleNumber}`;
     nextTestItem = {
       key: "module",
-      title: build ? getBankInfo(section, 1, build).title : `${SECTION_NAMES[section]} module${set}`,
+      title: getBankInfo(section, moduleNumber, build).title,
       note: least ? `Practiced least this week · ${SECTION_SIZES[section]}` : `${SECTION_SIZES[section]} · ${SECTION_TIMES[section]}`,
       done: false,
       onStart: () => start(moduleRunUrl(section, "timed", moduleNumber, build)),
@@ -104,7 +106,7 @@ export function TodayPage() {
       note: view.daily
         ? view.daily.correct
           ? "Done. You got it right"
-          : "Done. It's in your mistakes now"
+          : "Done. It comes back tomorrow"
         : "One question, about two minutes",
       done: Boolean(view.daily),
       to: "/daily",
@@ -122,18 +124,18 @@ export function TodayPage() {
           },
         ]
       : []),
-    view.runToday && view.runToday.runType !== "intro"
+    view.testToday
       ? {
           key: "module",
-          title: view.runToday.moduleTitle,
-          note: `Done today · ${runScore(view.runToday) ? "about " : ""}${runResult(view.runToday)}`,
+          title: view.testToday.title,
+          note: `Done today · ${view.testToday.score === null ? "" : "about "}${testResult(view.testToday)}`,
           done: true,
-          to: `/review/${view.runToday.runId}`,
+          to: view.testToday.url,
         }
       : nextTestItem,
   ];
 
-  const lastRun = runs[0];
+  const { last } = view;
 
   return (
     <>
@@ -154,12 +156,12 @@ export function TodayPage() {
           </h2>
           <ul className="a-list">
             <li>
-              {lastRun ? (
+              {last ? (
                 <Row
-                  title={lastRun.moduleTitle}
-                  note={new Date(lastRun.completedAtEpochMs).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
-                  side={runResult(lastRun)}
-                  to={`/review/${lastRun.runId}`}
+                  title={last.title}
+                  note={new Date(last.atEpochMs).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
+                  side={testResult(last)}
+                  to={last.url}
                 />
               ) : (
                 <Row title="Choose a module" note="No tests yet. A full module takes about 35 minutes." to="/practice#modules" />
