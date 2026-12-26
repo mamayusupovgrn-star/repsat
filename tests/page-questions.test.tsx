@@ -1,4 +1,4 @@
-import { act, cleanup, configure, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, configure, fireEvent, render, screen, waitFor } from "@testing-library/react";
 import { createMemoryRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -62,6 +62,7 @@ describe("a page loads only the questions it shows", () => {
   it("loads one full set for a module", async () => {
     const app = await freshApp();
     app.open("/run/rw?mode=timed");
+    fireEvent.click(await screen.findByRole("button", { name: "Start" }));
     await screen.findAllByRole("radio");
     expect(app.getQuestionBank("rw").questions).toHaveLength(27);
     expect(loadedCount(app)).toBe(27);
@@ -70,6 +71,7 @@ describe("a page loads only the questions it shows", () => {
   it("loads a small part of the pool for a built test", async () => {
     const app = await freshApp();
     app.open("/run/rw?mode=timed&build=medium-short-2");
+    fireEvent.click(await screen.findByRole("button", { name: "Start" }));
     await screen.findAllByRole("radio");
     expect(app.getQuestionBank("rw", 1, "medium-short-2").questions).toHaveLength(10);
     expect(loadedCount(app)).toBeLessThanOrEqual(100);

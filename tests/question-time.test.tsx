@@ -3,24 +3,27 @@ import { MemoryRouter, Route, Routes } from "react-router";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { getQuestionBank } from "../src/data/questions";
 import { timeLevel, timeSentence } from "../src/engine/question-time";
-import { ExamRunPage } from "../src/pages/ExamRunPage";
+import { RunPage } from "../src/pages/RunPage";
 import { SavedRunReviewPage } from "../src/pages/SavedRunReviewPage";
 import { isValidCompletedRunRecord, loadActiveRun, loadRunHistory, saveActiveRun } from "../src/storage/storage-service";
+import { pressStart } from "./press-start";
 
 const press = (name: string | RegExp) => fireEvent.click(screen.getByRole("button", { name }));
 const wait = (seconds: number) => act(() => void vi.advanceTimersByTime(seconds * 1000));
 const ids = getQuestionBank("rw").questions.map((question) => question.id);
 
 function open(address: string) {
-  return render(
+  const view = render(
     <MemoryRouter initialEntries={[address]}>
       <Routes>
-        <Route path="/run/rw" element={<ExamRunPage runType="rw" />} />
-        <Route path="/run/intro" element={<ExamRunPage runType="intro" />} />
+        <Route path="/run/rw" element={<RunPage runType="rw" />} />
+        <Route path="/run/intro" element={<RunPage runType="intro" />} />
         <Route path="/review/:runId" element={<SavedRunReviewPage />} />
       </Routes>
     </MemoryRouter>,
   );
+  pressStart();
+  return view;
 }
 
 function setVisible(state: "visible" | "hidden") {
@@ -104,6 +107,8 @@ describe("measuring the time on each question", () => {
     wait(90);
     submit();
     press(/Take this set again/);
+    wait(45); // reading the page before the test is not test time
+    pressStart();
     wait(12);
     submit();
     expect(saved()[ids[0]]).toBe(12);

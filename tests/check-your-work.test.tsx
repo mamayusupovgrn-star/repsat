@@ -8,20 +8,23 @@ import {
   within,
 } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router";
-import { ExamRunPage } from "../src/pages/ExamRunPage";
+import { RunPage } from "../src/pages/RunPage";
+import { pressStart } from "./press-start";
 
 function renderRun(initialEntry: string, runType: "intro" | "rw" | "math") {
-  return render(
+  const view = render(
     <MemoryRouter initialEntries={[initialEntry]}>
       <Routes>
         <Route
           path={`/run/${runType}`}
-          element={<ExamRunPage runType={runType} />}
+          element={<RunPage runType={runType} />}
         />
         <Route path="/app" element={<div>Home Screen</div>} />
       </Routes>
     </MemoryRouter>,
   );
+  pressStart();
+  return view;
 }
 
 describe("Stage 7 Check Your Work & Submission Flow", () => {

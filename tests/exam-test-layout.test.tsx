@@ -2,15 +2,18 @@ import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import App from "../src/App";
+import { pressStart } from "./press-start";
 
 afterEach(cleanup);
 
-const show = (path: string) =>
+const show = (path: string) => {
   render(
     <MemoryRouter initialEntries={[path]}>
-      <App />
-    </MemoryRouter>,
+        <App />
+      </MemoryRouter>,
   );
+  pressStart();
+};
 const button = (name: string | RegExp) => screen.getByRole("button", { name });
 const press = (name: string | RegExp) => fireEvent.click(button(name));
 

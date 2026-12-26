@@ -10,13 +10,16 @@ import { MemoryRouter } from "react-router";
 import App from "../src/App";
 import { MathText } from "../src/components/exam/MathText";
 import { SplitPane } from "../src/components/exam/SplitPane";
+import { pressStart } from "./press-start";
 
 function renderRoute(initialEntry: string) {
-  return render(
+  const view = render(
     <MemoryRouter initialEntries={[initialEntry]}>
       <App />
     </MemoryRouter>,
   );
+  pressStart();
+  return view;
 }
 
 describe("Stage 4 Question Rendering & SplitPane Layout", () => {

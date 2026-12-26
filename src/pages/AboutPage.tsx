@@ -1,5 +1,6 @@
 import { Link } from "react-router";
 import { Row } from "../components/app/Row";
+import { useRunStarter } from "../components/app/useRunStarter";
 import { DocLayout, DocSection } from "../components/layout/DocLayout";
 import { LegalDisclaimer } from "../components/layout/LegalDisclaimer";
 import { FaqSection } from "../components/home/FaqSection";
@@ -23,11 +24,13 @@ const TOOLS = [
 
 export function AboutPage() {
   usePageMeta("How it works", "How Repset works: original digital SAT questions, the test-day tools, and a mistakes list that brings every miss back until you get it right.");
+  const { start, notice, dialogs } = useRunStarter();
   return (
     <DocLayout
       title="About Repset & How It Works"
       lead="A free rehearsal room for the digital SAT: the timer, the split screen and the tools, so none of them is new on test day."
     >
+      {notice}
       <DocSection id="why-repsat-heading" heading="Why Repset Exists">
         <p>
           Repset means <strong>a set of reps</strong>: practice the
@@ -186,7 +189,16 @@ export function AboutPage() {
           Start with four questions.
         </h2>
         <div className="a-backup-actions">
-          <Link to="/run/intro" className="a-btn a-btn-primary">
+          <Link
+            to="/run/intro"
+            className="a-btn a-btn-primary"
+            onClick={(event) => {
+              // A new tab stays an ordinary link
+              if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+              event.preventDefault();
+              start("/run/intro");
+            }}
+          >
             Start the Intro Tour
           </Link>
           <Link to={feedbackPath()} className="a-btn a-btn-ghost">
@@ -194,6 +206,7 @@ export function AboutPage() {
           </Link>
         </div>
       </section>
+      {dialogs}
     </DocLayout>
   );
 }

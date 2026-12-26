@@ -30,6 +30,22 @@ async function load(screenName: string) {
   await screen.findByRole("main", { name: screenName });
 }
 
+/** Opens a module that isn't going on, and starts it */
+async function start(screenName: string) {
+  await open();
+  fireEvent.click(await screen.findByRole("button", { name: "Start" }));
+  const replace = screen.queryByRole("button", { name: "Discard and start new" });
+  if (replace) fireEvent.click(replace);
+  await screen.findByRole("main", { name: screenName });
+}
+
+/** Opens "Ready to start?" */
+async function reloadToReady() {
+  close();
+  await open();
+  await screen.findByRole("heading", { name: "Ready to start?" });
+}
+
 function close() {
   window.dispatchEvent(new Event("pagehide"));
   cleanup();
@@ -73,7 +89,7 @@ describe("where a reloaded test page opens", () => {
 
   it("keeps the place in a test that is still going", async () => {
     window.history.replaceState(null, "", "/run/rw?mode=timed");
-    await load("Question 1 of 27");
+    await start("Question 1 of 27");
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
     y = 120;
 
@@ -82,13 +98,13 @@ describe("where a reloaded test page opens", () => {
     expect(y).toBe(120);
   });
 
-  it("opens at the top when the results are reloaded, which starts a new test", async () => {
+  it("opens at the top when the results are reloaded, which asks to start a new test", async () => {
     window.history.replaceState(null, "", "/run/rw?mode=untimed");
-    await load("Question 1 of 27");
+    await start("Question 1 of 27");
     submit();
     y = 500;
 
-    await reload("Question 1 of 27");
+    await reloadToReady();
 
     expect(scrollTo).toHaveBeenCalled();
     expect(y).toBe(0);
@@ -96,7 +112,7 @@ describe("where a reloaded test page opens", () => {
 
   it("opens the results at the top when time ran out while the page was closed", async () => {
     window.history.replaceState(null, "", "/run/rw?mode=timed");
-    await load("Question 1 of 27");
+    await start("Question 1 of 27");
     y = 120;
 
     await reload("Results", () => {
@@ -111,15 +127,17 @@ describe("where a reloaded test page opens", () => {
   it("opens another test at the top, whichever test is still saved", async () => {
     // Addresses typed into the same tab: the router cannot tell their history entries apart
     window.history.replaceState(null, "", "/run/rw?mode=untimed");
-    await load("Question 1 of 27");
+    await start("Question 1 of 27");
     y = 120;
-    await reload("Question 1 of 27", () => window.history.replaceState(null, "", "/run/rw?mode=untimed&module=2"));
+    close();
+    window.history.replaceState(null, "", "/run/rw?mode=untimed&module=2");
+    await start("Question 1 of 27");
     expect(y).toBe(0);
 
     y = 120;
-    await reload("Question 1 of 10", () =>
-      window.history.replaceState(null, "", "/run/math?mode=untimed&build=easy-short-1"),
-    );
+    close();
+    window.history.replaceState(null, "", "/run/math?mode=untimed&build=easy-short-1");
+    await start("Question 1 of 10");
     expect(y).toBe(0);
 
     // A built set is resumed by its build, so it keeps its place like any other
@@ -128,26 +146,28 @@ describe("where a reloaded test page opens", () => {
     expect(y).toBe(120);
 
     y = 120;
-    await reload("Question 1 of 22", () => window.history.replaceState(null, "", "/run/math?mode=untimed"));
+    close();
+    window.history.replaceState(null, "", "/run/math?mode=untimed");
+    await start("Question 1 of 22");
     expect(y).toBe(0);
   });
 
   it("opens at the top when the results are reloaded while another tab has a test going", async () => {
     window.history.replaceState(null, "", "/run/rw?mode=untimed");
-    await load("Question 1 of 27");
+    await start("Question 1 of 27");
     const { run } = loadActiveRun();
     submit();
     y = 500;
     saveActiveRun({ ...run!, runId: "other-tab", runType: "math" });
 
-    await reload("Question 1 of 27");
+    await reloadToReady();
 
     expect(y).toBe(0);
   });
 
   it("keeps the place on Back to a test, and opens the same test at the top from a link", async () => {
     window.history.replaceState(null, "", "/run/rw?mode=untimed");
-    await load("Question 1 of 27");
+    await start("Question 1 of 27");
     y = 120;
     await act(() => router.navigate("/about"));
     await screen.findByRole("heading", { level: 1, name: /About/ });

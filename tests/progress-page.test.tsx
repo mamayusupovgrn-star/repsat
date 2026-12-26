@@ -31,7 +31,13 @@ describe("Progress page", () => {
     const { container } = renderProgress();
     expect(screen.getByRole("heading", { level: 1, name: "Progress" })).toBeInTheDocument();
     expect(screen.getByText(/No tests yet/)).toBeInTheDocument();
-    expect(screen.getByText("Finish a module or practice a topic to see how you do in each")).toBeInTheDocument();
+    // Something to press from the first day: where to begin, then a tank a topic
+    const first = screen.getByRole("region", { name: "Fill your first tank" });
+    expect(within(first).getByRole("link", { name: "Choose a skill" })).toHaveAttribute("href", "/practice#skills");
+    expect(within(first).getByRole("link", { name: "Take a module" })).toHaveAttribute("href", "/practice#modules");
+    const tanks = screen.getAllByRole("link", { name: /Not tried yet$/ });
+    expect(tanks).toHaveLength(8);
+    expect(tanks[0]).toHaveAttribute("href", "/practice#craft-and-structure");
     expect(container.textContent).not.toMatch(/NaN/);
   });
 
@@ -78,7 +84,7 @@ describe("Progress page", () => {
     // No Reading and Writing test yet: its four tanks are there, empty
     const rw = screen.getByRole("region", { name: "Reading and Writing topics" });
     expect(within(rw).getAllByText("Not tried yet")).toHaveLength(4);
-    expect(rw.querySelector(".a-liquid")).toBeNull();
+    expect(screen.queryByRole("region", { name: "Fill your first tank" })).toBeNull();
     expect(container.querySelector(`[title^="${toIsoDay(new Date())}:"]`)).not.toBeNull();
     const practice = screen.getByRole("region", { name: "Your practice" });
     expect(practice).toHaveTextContent("day streak");

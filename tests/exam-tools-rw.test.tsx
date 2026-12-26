@@ -2,13 +2,16 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import App from "../src/App";
+import { pressStart } from "./press-start";
 
 function renderRoute(initialEntry: string) {
-  return render(
+  const view = render(
     <MemoryRouter initialEntries={[initialEntry]}>
       <App />
     </MemoryRouter>,
   );
+  pressStart();
+  return view;
 }
 
 describe("Stage 5 Exam Tools (Highlights, Cross-Out, Flag, Navigator, Intro Hints)", () => {
@@ -221,6 +224,7 @@ describe("Stage 5 Exam Tools (Highlights, Cross-Out, Flag, Navigator, Intro Hint
     // Math questions do not mount highlight controls
     cleanup();
     const mathRun = renderRoute("/run/math?mode=untimed");
+    fireEvent.click(screen.getByRole("button", { name: "Discard and start new" }));
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
     fireEvent.click(screen.getByRole("button", { name: "Next" }));

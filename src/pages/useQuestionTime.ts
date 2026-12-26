@@ -46,12 +46,6 @@ export function useQuestionTime({
   };
   const readRef = useRef(read);
 
-  /** A new run: every question starts from nothing */
-  const reset = () => {
-    times.current = {};
-    open.current = null;
-  };
-
   useLayoutEffect(() => {
     const start = () => {
       open.current = questionId && document.visibilityState !== "hidden" ? { id: questionId, since: Date.now() } : null;
@@ -80,5 +74,5 @@ export function useQuestionTime({
     };
   }, []);
 
-  return { read, reset };
+  return read;
 }

@@ -3,8 +3,9 @@ import { cleanup, fireEvent, render, screen, within } from "@testing-library/rea
 import { MemoryRouter, useNavigate } from "react-router";
 import App from "../src/App";
 import { loadActiveRun } from "../src/storage/storage-service";
+import { pressStart } from "./press-start";
 
-// Jumping several pages back can swap a long set for a short one while the test page stays mounted
+// Jumping several pages back can swap a long set for a short one under the same path
 const LONG = "/run/math?mode=untimed";
 const SHORT = "/run/math?mode=untimed&build=easy-short-1";
 
@@ -24,6 +25,7 @@ function openLongSetOnQuestion15() {
       <App />
     </MemoryRouter>,
   );
+  pressStart();
   fireEvent.click(screen.getByRole("button", { name: "Question 1 of 22" }));
   fireEvent.click(screen.getByRole("button", { name: "Question 15, Unanswered" }));
   expect(screen.getByRole("button", { name: "Question 15 of 22" })).toBeInTheDocument();
@@ -50,6 +52,8 @@ describe("the address changing to a shorter set under the test page", () => {
     openLongSetOnQuestion15();
 
     fireEvent.click(screen.getByRole("button", { name: "Jump to the short set" }));
+    pressStart();
+    fireEvent.click(screen.getByRole("button", { name: "Discard and start new" }));
 
     expectShortSetFromTheStart();
   });
@@ -65,6 +69,7 @@ describe("the address changing to a shorter set under the test page", () => {
     expect(screen.getByRole("heading", { name: "Practice test complete" })).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: "Jump to the short set" }));
+    pressStart();
 
     expectShortSetFromTheStart();
   });

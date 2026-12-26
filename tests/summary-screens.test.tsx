@@ -8,28 +8,31 @@ import {
   within,
 } from "@testing-library/react";
 import { MemoryRouter, Route, Routes } from "react-router";
-import { ExamRunPage } from "../src/pages/ExamRunPage";
+import { RunPage } from "../src/pages/RunPage";
+import { pressStart } from "./press-start";
 
 function renderRun(initialEntry: string) {
-  return render(
+  const view = render(
     <MemoryRouter initialEntries={[initialEntry]}>
       <Routes>
         <Route
           path="/run/intro"
-          element={<ExamRunPage runType="intro" />}
+          element={<RunPage runType="intro" />}
         />
         <Route
           path="/run/rw"
-          element={<ExamRunPage runType="rw" />}
+          element={<RunPage runType="rw" />}
         />
         <Route
           path="/run/math"
-          element={<ExamRunPage runType="math" />}
+          element={<RunPage runType="math" />}
         />
         <Route path="/app" element={<div>Home Page</div>} />
       </Routes>
     </MemoryRouter>,
   );
+  pressStart();
+  return view;
 }
 
 describe("Stage 8 Completion, Summary & answer review", () => {
@@ -145,6 +148,7 @@ describe("Stage 8 Completion, Summary & answer review", () => {
 
     // 5. Clicking "Take this set again" resets cleanly to Question 1 with cleared answers
     fireEvent.click(screen.getByRole("button", { name: /Take this set again/ }));
+    pressStart();
     expect(
       screen.getByRole("button", { name: "Question 1 of 27" }),
     ).toBeInTheDocument();

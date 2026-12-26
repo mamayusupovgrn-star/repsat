@@ -1,6 +1,6 @@
 import { useState, type ReactNode } from "react";
 import { useNavigate } from "react-router";
-import { AlertTriangle, X } from "lucide-react";
+import { RecoveryNotice } from "./RecoveryNotice";
 import { ResumeRunBanner } from "../home/ResumeRunBanner";
 import { ConfirmDialog } from "../exam/ConfirmDialog";
 import { getBankInfo, moduleRunUrl } from "../../data/questions";
@@ -17,14 +17,17 @@ export interface RunStarter {
   runs: CompletedRunRecord[];
   /** Opens a run, asking first if an unfinished run would be replaced */
   start: (targetUrl: string) => void;
-  /** Corrupted-save notice and the resume strip for an unfinished run */
+  /** Corrupted-save notice, for a page without the resume strip */
+  notice: ReactNode;
+  /** The notice and the resume strip for an unfinished run */
   resumeBanner: ReactNode;
   dialogs: ReactNode;
 }
 
-/** The unfinished-run logic every page that starts a run shares */
-export function useRunStarter(): RunStarter {
-  const navigate = useNavigate();
+/** The unfinished-run logic every page that starts a run shares. `open` goes to a run once nothing stands in its way. */
+export function useRunStarter(open?: (url: string) => void): RunStarter {
+  const routerNavigate = useNavigate();
+  const navigate = open ?? routerNavigate;
   const [boot] = useState(() => ({ active: loadActiveRun(), history: loadRunHistory() }));
   const [activeRun, setActiveRun] = useState<ActiveRunState | null>(boot.active.run);
   const [recoveryVisible, setRecoveryVisible] = useState(
@@ -63,25 +66,17 @@ export function useRunStarter(): RunStarter {
     if (targetUrl) navigate(targetUrl);
   };
 
+  const notice = recoveryVisible && (
+    <RecoveryNotice
+      onDismiss={() => {
+        acknowledgeHistoryReset();
+        setRecoveryVisible(false);
+      }}
+    />
+  );
   const resumeBanner = (
     <>
-      {recoveryVisible && (
-        <div role="status" aria-live="polite" className="a-notice">
-          <AlertTriangle size={18} strokeWidth={2} aria-hidden="true" className="shrink-0" />
-          <span>We reset a corrupted browser save so Repset can continue normally.</span>
-          <button
-            type="button"
-            aria-label="Dismiss recovery notice"
-            onClick={() => {
-              acknowledgeHistoryReset();
-              setRecoveryVisible(false);
-            }}
-            className="a-notice-close"
-          >
-            <X size={18} strokeWidth={2} aria-hidden="true" />
-          </button>
-        </div>
-      )}
+      {notice}
       {activeRun && (
         <ResumeRunBanner
           activeRun={activeRun}
@@ -121,5 +116,5 @@ export function useRunStarter(): RunStarter {
     </>
   );
 
-  return { activeRun, runs: boot.history.runs, start, resumeBanner, dialogs };
+  return { activeRun, runs: boot.history.runs, start, notice, resumeBanner, dialogs };
 }

@@ -1,6 +1,6 @@
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type FocusEvent } from "react";
-import { useNavigate, useSearchParams } from "react-router";
-import { AlertTriangle, ArrowLeft, X } from "lucide-react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type FocusEvent, type ReactNode } from "react";
+import { useNavigate } from "react-router";
+import { ArrowLeft, X } from "lucide-react";
 import type { QuestionAsset, RunType } from "../data/schemas/question-schema";
 import {
   getQuestionBank,
@@ -28,6 +28,7 @@ import type {
   ActiveRunState,
   CompletedRunRecord,
   QuestionAttemptState,
+  TimingMode,
   ToolUsageStats,
 } from "../storage/storage-schema";
 import {
@@ -52,11 +53,19 @@ import { ModuleSummaryScreen } from "../components/summary/ModuleSummaryScreen";
 import { MiniRunCompleteScreen } from "../components/summary/MiniRunCompleteScreen";
 import { recordRunPractice } from "../progress/record";
 import { recordPracticeModule } from "../practice-test/store";
-import { usePageMeta } from "../components/app/usePageMeta";
 import { useQuestionTime, type QuestionSeconds } from "./useQuestionTime";
 
 export interface ExamRunPageProps {
   runType: RunType;
+  moduleNumber: ModuleNumber;
+  /** Of a built test, or of a practice test's module */
+  build: string | undefined;
+  /** For a new run. One picked up from a save keeps its own. */
+  timingMode: TimingMode;
+  /** Shown under the top bar */
+  notice?: ReactNode;
+  /** "Take this set again", on the results */
+  onAgain: () => void;
 }
 
 const DEFAULT_ATTEMPT: QuestionAttemptState = {
@@ -80,14 +89,6 @@ function generateRunId(): string {
   return `run-${Date.now()}-${Math.random().toString(36).slice(2, 8)}`;
 }
 
-function resolveInitialTimingMode(
-  runType: RunType,
-  modeParam: string | null,
-): "timed" | "untimed" {
-  if (runType === "intro") return "untimed";
-  return modeParam === "untimed" ? "untimed" : "timed";
-}
-
 interface HydratedBootSnapshot {
   runId: string;
   timingMode: "timed" | "untimed";
@@ -105,7 +106,6 @@ interface HydratedBootSnapshot {
   tipsSkipped: boolean;
   toolUsage: ToolUsageStats;
   questionSeconds: QuestionSeconds | undefined;
-  corruptedStorageRecovered: boolean;
   /** The run was picked up from a save, not started just now */
   resumed: boolean;
 }
@@ -114,11 +114,11 @@ function computeBootSnapshot(
   runType: RunType,
   moduleNumber: ModuleNumber,
   build: string | undefined,
-  modeParam: string | null,
+  nextMode: TimingMode,
   totalQuestions: number,
   defaultDurationSeconds: number | null,
 ): HydratedBootSnapshot {
-  const { run: savedRun, corrupted } = loadActiveRun();
+  const { run: savedRun } = loadActiveRun();
   const now = Date.now();
 
   if (
@@ -157,12 +157,10 @@ function computeBootSnapshot(
       tipsSkipped: savedRun.tipsSkipped,
       toolUsage: savedRun.toolUsage,
       questionSeconds: savedRun.questionSeconds,
-      corruptedStorageRecovered: corrupted,
       resumed: true,
     };
   }
 
-  const nextMode = resolveInitialTimingMode(runType, modeParam);
   const nextDeadline =
     nextMode === "timed" && defaultDurationSeconds !== null
       ? createDeadlineEpochMs(now, defaultDurationSeconds)
@@ -186,21 +184,20 @@ function computeBootSnapshot(
     tipsSkipped: false,
     toolUsage: INITIAL_TOOL_USAGE,
     questionSeconds: {},
-    corruptedStorageRecovered: corrupted,
     resumed: false,
   };
 }
 
-export function ExamRunPage({ runType }: ExamRunPageProps) {
+export function ExamRunPage({
+  runType,
+  moduleNumber,
+  build,
+  timingMode: askedTiming,
+  notice,
+  onAgain,
+}: ExamRunPageProps) {
   const navigate = useNavigate();
-  const [searchParams] = useSearchParams();
-  const moduleNumber: ModuleNumber =
-    runType === "intro" ? 1 : resolveModuleNumber(searchParams.get("module"));
-  const bank = getQuestionBank(runType, moduleNumber, searchParams.get("build"));
-  usePageMeta(bank.title);
-  // Only a build id that names a real test is kept, so a bad link runs (and saves) the plain set
-  const build =
-    bank.version === "built-1" || bank.version === "practice-test-1" ? (searchParams.get("build") ?? undefined) : undefined;
+  const bank = getQuestionBank(runType, moduleNumber, build);
   // A practice test module hands over to the test's own page when it ends or is left
   const practiceStage = bank.version === "practice-test-1" ? (build === "pt-2" ? 2 : 1) : null;
   const totalQuestions = bank.questions.length;
@@ -211,34 +208,15 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
       runType,
       moduleNumber,
       build,
-      searchParams.get("mode"),
+      askedTiming,
       totalQuestions,
       bank.defaultDurationSeconds,
     );
   }
   const boot = bootRef.current;
 
-  const [recoveryVisible, setRecoveryVisible] = useState<boolean>(
-    boot.corruptedStorageRecovered,
-  );
-  const [runId, setRunId] = useState<string>(boot.runId);
-  const runIdRef = useRef(runId);
-  runIdRef.current = runId;
-
-  // Capture launch timestamp once per run so elapsed time and deadline share the exact origin.
-  const [startedAtEpochMs, setStartedAtEpochMs] = useState<number>(
-    boot.startedAtEpochMs,
-  );
-
-  // Mode Lock: captured once on run launch so changing query params mid-run never switches modes.
-  const [timingMode, setTimingMode] = useState<"timed" | "untimed">(
-    boot.timingMode,
-  );
-
-  // Anti-pause deadline timestamp: stored once per run launch, never mutated or paused.
-  const [deadlineEpochMs, setDeadlineEpochMs] = useState<number | null>(
-    boot.deadlineEpochMs,
-  );
+  // Fixed for the whole run. The clock never pauses, and elapsed time shares its exact origin.
+  const { runId, startedAtEpochMs, timingMode, deadlineEpochMs } = boot;
 
   const [remainingSeconds, setRemainingSeconds] = useState<number | null>(
     boot.remainingSeconds,
@@ -266,9 +244,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
   const [directionsOpen, setDirectionsOpen] = useState(false);
   const [exitDialogOpen, setExitDialogOpen] = useState(false);
   const [navigatorOpen, setNavigatorOpen] = useState(false);
-  const [pickedIndex, setCurrentIndex] = useState(boot.currentIndex);
-  // Capped: when the address changes to a shorter set, the page draws once before the run is reset
-  const currentIndex = Math.min(pickedIndex, totalQuestions - 1);
+  const [currentIndex, setCurrentIndex] = useState(boot.currentIndex);
 
   // A new question, screen or run opens at its top. They are swapped by setting state, which the router's
   // scroll restoration never sees, so the window would keep the place of the screen before. A run picked
@@ -291,7 +267,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
     if (before === shownScreen) return;
     shownScreenRef.current = shownScreen;
     window.scrollTo({ top: 0, behavior: "instant" });
-    if (before === "" || !mainRef.current || !announcementRef.current) return;
+    if (!mainRef.current || !announcementRef.current) return;
 
     // The button that was pressed is often gone with the old screen, or switched off: focus then goes to
     // the start of the new one, and its name is read out. Next and Back keep the focus, so that they can
@@ -334,17 +310,17 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
   const toolUsageRef = useRef(toolUsage);
   toolUsageRef.current = toolUsage;
 
-  const { read: readTimes, reset: resetTimes } = useQuestionTime({
+  const readTimes = useQuestionTime({
     runId,
     questionId: view === "question" ? bank.questions[currentIndex].id : null,
     deadline: deadlineEpochMs,
     saved: boot.questionSeconds,
     onLeave: () => {
       const { run } = loadActiveRun();
-      if (run?.runId === runIdRef.current) saveActiveRun({ ...run, questionSeconds: readTimes() });
+      if (run?.runId === runId) saveActiveRun({ ...run, questionSeconds: readTimes() });
     },
   });
-  const timesRef = useRef({ read: readTimes, reset: resetTimes });
+  const readTimesRef = useRef(readTimes);
 
   const [calculatorOpen, setCalculatorOpen] = useState(false);
   const [referenceSheetOpen, setReferenceSheetOpen] = useState(false);
@@ -361,68 +337,6 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
     triggerEl: HTMLElement | null;
   } | null>(null);
 
-  const prevRunKeyRef = useRef<string>(`${runType}:${moduleNumber}:${build}`);
-
-  const resetRunState = useCallback(
-    (nextMode: "timed" | "untimed", durationSeconds: number | null) => {
-      clearActiveRun();
-      timesRef.current.reset();
-      const freshId = generateRunId();
-      const freshStart = Date.now();
-      const freshDeadline =
-        nextMode === "timed" && durationSeconds !== null
-          ? createDeadlineEpochMs(freshStart, durationSeconds)
-          : null;
-
-      submissionLockRef.current = false;
-      fiveMinAlertShownRef.current = false;
-      runIdRef.current = freshId;
-      setRunId(freshId);
-      setStartedAtEpochMs(freshStart);
-      setTimingMode(nextMode);
-      setDeadlineEpochMs(freshDeadline);
-      setRemainingSeconds(
-        freshDeadline === null
-          ? null
-          : computeRemainingSeconds(freshDeadline, freshStart),
-      );
-      setTimerHidden(false);
-      setFiveMinAlertShown(false);
-      setFiveMinAlertVisible(false);
-      setIsExpired(false);
-      setSubmissionResult(null);
-      setView("question");
-      setCurrentIndex(0);
-      setAttempts({});
-      setHighlights({});
-      setCrossOutMode(false);
-      setDirectionsOpen(false);
-      setNavigatorOpen(false);
-      setSubmitDialogOpen(false);
-      setExitDialogOpen(false);
-      setCalculatorOpen(false);
-      setReferenceSheetOpen(false);
-      setCalculatorState(INITIAL_CALCULATOR_STATE);
-      graphRef.current = null;
-      setZoomedAssetState(null);
-      setToolUsage(INITIAL_TOOL_USAGE);
-    },
-    [],
-  );
-
-  // When switching between /run/intro, /run/rw, /run/math, or module sets while mounted, reset cleanly
-  useEffect(() => {
-    const nextKey = `${runType}:${moduleNumber}:${build}`;
-    if (prevRunKeyRef.current === nextKey) return;
-    prevRunKeyRef.current = nextKey;
-    const nextMode = resolveInitialTimingMode(runType, searchParams.get("mode"));
-    resetRunState(nextMode, bank.defaultDurationSeconds);
-  }, [runType, moduleNumber, build, bank, searchParams, resetRunState]);
-
-  const handleOneMoreRun = useCallback(() => {
-    resetRunState(timingMode, bank.defaultDurationSeconds);
-  }, [resetRunState, timingMode, bank.defaultDurationSeconds]);
-
   const isLocked = isExpired || view === "submitted";
 
   const finalizeRun = useCallback(
@@ -435,7 +349,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
         bank,
         timingMode,
         attempts: attemptsRef.current,
-        questionSeconds: bank.bankId === "intro" ? undefined : timesRef.current.read(),
+        questionSeconds: bank.bankId === "intro" ? undefined : readTimesRef.current(),
         startedAtEpochMs,
         submittedAtEpochMs,
         expiredByTimer,
@@ -456,7 +370,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
         }
         const savedRuns = saveCompletedRun({
           schemaVersion: 1,
-          runId: runIdRef.current,
+          runId,
           runType: bank.bankId,
           moduleNumber,
           ...(build ? { build } : {}),
@@ -475,11 +389,11 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
         });
         recordRunPractice(result, new Date(submittedAtEpochMs));
         if (practiceStage !== null) {
-          recordPracticeModule(bank.bankId, practiceStage, submittedAnswers, submittedAtEpochMs, runIdRef.current);
+          recordPracticeModule(bank.bankId, practiceStage, submittedAnswers, submittedAtEpochMs, runId);
           navigate("/test", { replace: true });
           return;
         }
-        setEarlierRuns(findEarlierRuns(savedRuns, runIdRef.current, bank.bankId));
+        setEarlierRuns(findEarlierRuns(savedRuns, runId, bank.bankId));
       }
 
       setSubmissionResult(result);
@@ -533,7 +447,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
       dismissedHints,
       tipsSkipped,
       toolUsage,
-      questionSeconds: timesRef.current.read(),
+      questionSeconds: readTimesRef.current(),
       lastSavedAtEpochMs: Date.now(),
     };
 
@@ -1073,37 +987,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
         />
       )}
 
-      {recoveryVisible && (
-        <div
-          role="status"
-          aria-live="polite"
-          className="w-full bg-[var(--color-warning-bg)] px-4 py-2.5 md:px-6"
-        >
-          <div className="mx-auto flex w-full max-w-[1440px] items-center justify-between gap-3 text-[14px] font-medium text-[var(--color-warning-text)]">
-            <div className="flex items-center gap-2">
-              <AlertTriangle
-                size={18}
-                strokeWidth={2}
-                aria-hidden="true"
-                className="shrink-0"
-              />
-              <span>
-                We reset a corrupted browser save so Repset can continue
-                normally.
-              </span>
-            </div>
-
-            <button
-              type="button"
-              aria-label="Dismiss recovery notice"
-              onClick={() => setRecoveryVisible(false)}
-              className="inline-flex h-8 w-8 shrink-0 cursor-pointer items-center justify-center rounded-full text-[var(--color-warning-text)] transition-colors hover:bg-[var(--surface-2)]"
-            >
-              <X size={16} strokeWidth={2} aria-hidden="true" />
-            </button>
-          </div>
-        </div>
-      )}
+      {notice}
 
       {view === "submitted" && submissionResult ? (
         <main {...mainProps} className="flex w-full flex-1 flex-col bg-transparent">
@@ -1118,7 +1002,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
               result={submissionResult}
               questions={bank.questions}
               toolUsage={toolUsage}
-              onOneMoreRun={handleOneMoreRun}
+              onOneMoreRun={onAgain}
               onStart={navigate}
               earlierRuns={earlierRuns}
               build={build}

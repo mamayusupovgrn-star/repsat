@@ -205,20 +205,24 @@ export function PracticeTestPage() {
     questions: test.modules[`${section}-${stage}`]?.questionIds.length ?? MODULE_SPEC[section].questions,
     minutesAllowed: test.timingMode === "timed" ? MODULE_SPEC[section].seconds / 60 : null,
     onStart: () => startModule(section, stage),
-    onDiscard: () => setDiscardOpen(true),
     onExit: exit,
   };
 
   return (
     <>
       {stage === 2 && !underway ? (
-        <ModuleOver {...shared} />
+        <ModuleOver {...shared} onDiscard={() => setDiscardOpen(true)} />
       ) : (
         <ModuleStart
           {...shared}
           title={`${SECTION_NAMES[section]}, Module ${stage}`}
           section={section}
-          stage={stage}
+          action={`${underway ? "Resume" : "Start"} Module ${stage}`}
+          aside={
+            <button type="button" className="t-quiet" onClick={() => setDiscardOpen(true)}>
+              Discard test
+            </button>
+          }
           resuming={underway !== null}
           minutesLeft={underway?.deadlineEpochMs ? Math.max(0, Math.ceil((underway.deadlineEpochMs - now) / 60_000)) : null}
         />

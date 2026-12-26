@@ -14,11 +14,12 @@ vi.mock("../src/config/desmos", () => ({
 }));
 
 import { AboutPage } from "../src/pages/AboutPage";
-import { ExamRunPage } from "../src/pages/ExamRunPage";
+import { RunPage } from "../src/pages/RunPage";
 import { PrivacyPage } from "../src/pages/PrivacyPage";
+import { pressStart } from "./press-start";
 
 function page(element: React.ReactElement, path = "/") {
-  return render(
+  const view = render(
     <MemoryRouter initialEntries={[path]}>
       <Routes>
         <Route path={path.split("?")[0]} element={element} />
@@ -26,6 +27,8 @@ function page(element: React.ReactElement, path = "/") {
       </Routes>
     </MemoryRouter>,
   );
+  pressStart();
+  return view;
 }
 
 describe("what the site says about the Desmos calculator", () => {
@@ -72,7 +75,7 @@ describe("what the site says about the Desmos calculator", () => {
   });
 
   it("a Math test opens the graphing calculator and its directions name it", () => {
-    page(<ExamRunPage runType="math" />, "/run/math?mode=untimed");
+    page(<RunPage runType="math" />, "/run/math?mode=untimed");
 
     fireEvent.click(screen.getByRole("button", { name: "Calculator" }));
     expect(screen.getByRole("region", { name: "Graphing Calculator" })).toBeInTheDocument();

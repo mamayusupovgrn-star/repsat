@@ -2,13 +2,16 @@ import { afterEach, describe, expect, it, vi } from "vitest";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import App from "../src/App";
+import { pressStart } from "./press-start";
 
 function renderRun(address: string) {
-  return render(
+  const view = render(
     <MemoryRouter initialEntries={[address]}>
       <App />
     </MemoryRouter>,
   );
+  pressStart();
+  return view;
 }
 
 /** Presses a button the way a keyboard does: it has the focus when it is pressed */
@@ -44,7 +47,12 @@ describe("keyboard focus and announcements when the test changes screen", () => 
     vi.restoreAllMocks();
   });
 
-  it("takes no focus and announces nothing when the page opens", () => {
+  it("goes to question 1 on Start, and takes no focus when a saved test is opened again", () => {
+    renderRun("/run/rw?mode=untimed");
+    expect(screen.getByRole("main", { name: "Question 1 of 27" })).toHaveFocus();
+    expect(announced()).toBe("");
+    cleanup();
+
     renderRun("/run/rw?mode=untimed");
 
     expect(document.body).toHaveFocus();
@@ -101,6 +109,7 @@ describe("keyboard focus and announcements when the test changes screen", () => 
   it("lets the screen take focus only when it is sent there, so a click on its text does not", () => {
     // A focusable <main> would take the focus on any click inside it, and Tab would restart from its top
     renderRun("/run/rw?mode=untimed");
+    act(() => screen.getByRole("button", { name: "Next" }).focus());
     expect(screen.getByRole("main")).not.toHaveAttribute("tabindex");
 
     pressNamed("Question 1 of 27");
@@ -138,6 +147,8 @@ describe("keyboard focus and announcements when the test changes screen", () => 
     expect(screen.getByRole("main", { name: "Results" })).toHaveFocus();
 
     pressNamed(/Take this set again/);
+    expect(screen.getByRole("heading", { name: "Ready to start?" })).toHaveFocus();
+    pressNamed("Start");
     expect(screen.getByRole("main", { name: "Question 1 of 27" })).toHaveFocus();
   });
 

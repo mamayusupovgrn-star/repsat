@@ -8,13 +8,16 @@ import {
 } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import App from "../src/App";
+import { pressStart } from "./press-start";
 
 function renderRoute(initialEntry: string) {
-  return render(
+  const view = render(
     <MemoryRouter initialEntries={[initialEntry]}>
       <App />
     </MemoryRouter>,
   );
+  pressStart();
+  return view;
 }
 
 describe("Stage 3 Exam Shell", () => {

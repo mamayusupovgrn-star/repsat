@@ -13,13 +13,16 @@ import {
   RUN_HISTORY_STORAGE_KEY,
 } from "../src/storage/storage-schema";
 import { saveActiveRun } from "../src/storage/storage-service";
+import { pressStart } from "./press-start";
 
 function renderApp(initialEntry: string) {
-  return render(
+  const view = render(
     <MemoryRouter initialEntries={[initialEntry]}>
       <App />
     </MemoryRouter>,
   );
+  pressStart();
+  return view;
 }
 
 describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
@@ -163,6 +166,8 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
     fireEvent.click(
       within(dialog).getByRole("button", { name: "Discard and start new" }),
     );
+    // Asked once: the page before the module has nothing left to replace
+    pressStart();
 
     expect(
       screen.getByRole("heading", { level: 1, name: "Math Module" }),
@@ -280,6 +285,7 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
     // Start fresh Set 3 Math run, answer M3-01 (C), submit, and inspect Saved Run Review
     cleanup();
     const math3Mount = renderApp("/run/math?mode=untimed&module=3");
+    fireEvent.click(screen.getByRole("button", { name: "Discard and start new" }));
     expect(
       screen.getByRole("heading", { level: 1, name: "Math Module 3" }),
     ).toBeInTheDocument();

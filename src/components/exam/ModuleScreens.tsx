@@ -40,28 +40,35 @@ function Fact({ icon: Icon, title, children }: { icon: LucideIcon; title: string
 /** Before a module: what is in it and how long it takes, between the bars of the test itself */
 export function ModuleStart({
   title,
-  stage,
   section,
   questions,
   minutesAllowed,
-  resuming,
-  minutesLeft,
+  resuming = false,
+  minutesLeft = null,
+  action,
+  aside,
+  notice,
+  children,
   onStart,
-  onDiscard,
   onExit,
 }: {
   title: string;
-  stage: number;
   section: SectionType;
   questions: number;
   /** null when the test is untimed */
   minutesAllowed: number | null;
   /** The module was started and left */
-  resuming: boolean;
+  resuming?: boolean;
   /** Of a timed module that was started: its clock never stops */
-  minutesLeft: number | null;
+  minutesLeft?: number | null;
+  /** The button that starts the clock */
+  action: string;
+  /** The quiet button in the other corner */
+  aside?: ReactNode;
+  notice?: ReactNode;
+  /** Under the facts: what can still be chosen */
+  children?: ReactNode;
   onStart: () => void;
-  onDiscard: () => void;
   onExit: () => void;
 }) {
   const timed = minutesAllowed !== null;
@@ -83,6 +90,7 @@ export function ModuleStart({
           <Exit onExit={onExit} />
         </div>
       </header>
+      {notice}
       <main id="main" className="t-start">
         <div>
           <Heading>{resuming ? "Welcome back" : "Ready to start?"}</Heading>
@@ -98,15 +106,14 @@ export function ModuleStart({
               {TOOLS[section]}
             </Fact>
           </ul>
+          {children}
         </div>
       </main>
       <footer className="a-test-foot">
-        <button type="button" className="t-quiet" onClick={onDiscard}>
-          Discard test
-        </button>
+        {aside || <span />}
         <div className="a-test-actions">
           <button type="button" className="a-test-btn a-test-btn-main" onClick={onStart}>
-            {resuming ? "Resume" : "Start"} Module {stage}
+            {action}
           </button>
         </div>
       </footer>

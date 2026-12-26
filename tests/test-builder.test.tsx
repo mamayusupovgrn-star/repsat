@@ -4,13 +4,16 @@ import { MemoryRouter } from "react-router";
 import App from "../src/App";
 import { getBankInfo, savedRunBank } from "../src/data/questions";
 import { getCompletedRunById, saveCompletedRun } from "../src/storage/storage-service";
+import { pressStart } from "./press-start";
 
 function renderAt(path: string) {
-  return render(
+  const view = render(
     <MemoryRouter initialEntries={[path]}>
       <App />
     </MemoryRouter>,
   );
+  pressStart();
+  return view;
 }
 
 const pick = (group: string, option: string) =>

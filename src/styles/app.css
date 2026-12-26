@@ -2481,6 +2481,7 @@ a.a-topic:hover {
   color: var(--ink-soft);
   font-size: 15px;
   font-weight: 550;
+  text-align: left;
   cursor: pointer;
 }
 
@@ -2543,6 +2544,20 @@ a.a-topic:hover {
   margin-top: 2px;
   color: var(--ink-soft);
   font-size: 16px;
+}
+
+/* Between the test's bars, off the edges of the screen */
+.a-test > .a-notice {
+  margin: 14px 14px 0;
+}
+
+.t-start .pr-choice {
+  margin-top: 14px;
+}
+
+/* A short word still makes a pill, not a circle */
+.t-start ~ .a-test-foot .a-test-btn {
+  min-width: 96px;
 }
 
 /* Module over, and the break: no bars, just the mark and the way out */

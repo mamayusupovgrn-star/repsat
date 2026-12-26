@@ -3,20 +3,32 @@ import { SECTION_DOMAINS, topicLink, type DomainStat } from "../../progress/stat
 import { CountUp } from "../app/CountUp";
 import { Liquid } from "../app/Liquid";
 
+/** Progress before any topic was answered: where to begin */
+function FirstStep() {
+  return (
+    <section className="a-panel a-next" aria-labelledby="first-title">
+      <Liquid level={0} />
+      <div>
+        <h2 id="first-title" className="a-panel-title">
+          Fill your first tank
+        </h2>
+        <p className="a-sub">Practice any topic, or take a module to get an estimated SAT score too.</p>
+      </div>
+      <div className="a-due-actions">
+        <Link to="/practice#skills" className="a-btn a-btn-primary">
+          Choose a skill
+        </Link>
+        <Link to="/practice#modules" className="a-btn a-btn-ghost">
+          Take a module
+        </Link>
+      </div>
+    </section>
+  );
+}
+
 /** One tank a topic, filled as far as it was answered right in tests and topic practice. Each opens its skills in Practice. */
 export function TopicTanks({ stats }: { stats: DomainStat[] }) {
-  if (stats.length === 0) {
-    return (
-      <section className="a-card" aria-labelledby="topics-title">
-        <h2 id="topics-title" className="a-h2">
-          Topics
-        </h2>
-        <p className="a-empty">Finish a module or practice a topic to see how you do in each</p>
-      </section>
-    );
-  }
-
-  return SECTION_DOMAINS.map(({ title, domains }) => (
+  const sections = SECTION_DOMAINS.map(({ title, domains }) => (
     <section key={title} className="a-card" aria-label={`${title} topics`}>
       <h2 className="a-h2">{title}</h2>
       <ul className="a-tanks a-tanks-four">
@@ -29,7 +41,7 @@ export function TopicTanks({ stats }: { stats: DomainStat[] }) {
                 className="a-tank"
                 aria-label={stat ? `${domain} ${stat.accuracy}% ${stat.correct} of ${stat.attempted} right` : `${domain} Not tried yet`}
               >
-                {stat && <Liquid level={stat.accuracy / 100} />}
+                <Liquid level={stat ? stat.accuracy / 100 : 0} />
                 <strong>{domain}</strong>
                 {stat ? (
                   <span className="a-tank-foot a-num">
@@ -48,4 +60,11 @@ export function TopicTanks({ stats }: { stats: DomainStat[] }) {
       </ul>
     </section>
   ));
+
+  return (
+    <>
+      {stats.length === 0 && <FirstStep />}
+      {sections}
+    </>
+  );
 }

@@ -1,8 +1,9 @@
 import { afterEach, beforeEach, describe, expect, it, vi, type MockInstance } from "vitest";
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter, Route, Routes, useNavigate } from "react-router";
-import { ExamRunPage } from "../src/pages/ExamRunPage";
+import { RunPage } from "../src/pages/RunPage";
 import { loadActiveRun } from "../src/storage/storage-service";
+import { pressStart } from "./press-start";
 
 // The page swaps questions, screens and runs by setting state, which the router does not see, so it has
 // to send the window to the top itself. jsdom has no layout, so these check the call, not a position; the
@@ -21,15 +22,17 @@ function GoTo({ to }: { to: string }) {
 }
 
 function renderRun(initialEntry: string, runType: "rw" | "math", goTo = "/app") {
-  return render(
+  const view = render(
     <MemoryRouter initialEntries={[initialEntry]}>
       <GoTo to={goTo} />
       <Routes>
-        <Route path={`/run/${runType}`} element={<ExamRunPage runType={runType} />} />
+        <Route path={`/run/${runType}`} element={<RunPage runType={runType} />} />
         <Route path="/app" element={<div>Home Screen</div>} />
       </Routes>
     </MemoryRouter>,
   );
+  pressStart();
+  return view;
 }
 
 function openCheckYourWork() {
@@ -72,7 +75,8 @@ describe("where the test page's screens open", () => {
     renderRun("/run/math?mode=timed", "math");
 
     expect(screen.getByRole("button", { name: "Question 1 of 22" })).toBeInTheDocument();
-    expect(scrollTo).toHaveBeenCalledTimes(1);
+    // Once for "Ready to start?", once for question 1
+    expect(scrollTo).toHaveBeenCalledTimes(2);
     expect(scrollTo).toHaveBeenLastCalledWith(TOP);
   });
 
@@ -112,17 +116,21 @@ describe("where the test page's screens open", () => {
 
   it("opens the new run at the top when the address changes to another set under the page", () => {
     startRun("/run/rw?mode=untimed", "rw", "/run/rw?mode=untimed&module=2");
-    const footerButton = screen.getByRole("button", { name: "Question 1 of 27" });
     const firstRunId = loadActiveRun().run?.runId;
     expect(firstRunId).toBeTruthy();
 
     fireEvent.click(screen.getByRole("button", { name: "Change the address" }));
+    expect(screen.getByRole("heading", { name: "Ready to start?" })).toBeInTheDocument();
+    expect(scrollTo).toHaveBeenCalledTimes(1);
+    expect(scrollTo).toHaveBeenLastCalledWith(TOP);
+    expect(loadActiveRun().run?.runId).toBe(firstRunId); // still there until the new one starts
 
-    // The same mounted page, still on question 1, but another run
-    expect(screen.getByRole("button", { name: "Question 1 of 27" })).toBe(footerButton);
+    pressStart();
+    fireEvent.click(screen.getByRole("button", { name: "Discard and start new" }));
+    expect(screen.getByRole("button", { name: "Question 1 of 27" })).toBeInTheDocument();
     expect(loadActiveRun().run?.runId).toBeTruthy();
     expect(loadActiveRun().run?.runId).not.toBe(firstRunId);
-    expect(scrollTo).toHaveBeenCalledTimes(1);
+    expect(scrollTo).toHaveBeenCalledTimes(2);
     expect(scrollTo).toHaveBeenLastCalledWith(TOP);
   });
 
@@ -200,8 +208,10 @@ describe("where the test page's screens open", () => {
     expect(scrollTo).toHaveBeenCalledTimes(2);
 
     fireEvent.click(screen.getByRole("button", { name: /Take this set again/ }));
-    expect(screen.getByRole("button", { name: "Question 1 of 27" })).toBeInTheDocument();
     expect(scrollTo).toHaveBeenCalledTimes(3);
+    pressStart();
+    expect(screen.getByRole("button", { name: "Question 1 of 27" })).toBeInTheDocument();
+    expect(scrollTo).toHaveBeenCalledTimes(4);
     expect(scrollTo).toHaveBeenLastCalledWith(TOP);
   });
 

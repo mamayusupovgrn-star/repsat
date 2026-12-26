@@ -6,14 +6,17 @@ import { nextSet, nextTest } from "../src/progress/next-test";
 import { loadActiveRun, saveCompletedRun } from "../src/storage/storage-service";
 import type { CompletedRunRecord } from "../src/storage/storage-schema";
 import { validRun } from "./sync-helpers";
+import { pressStart } from "./press-start";
 
 const press = (name: string | RegExp) => fireEvent.click(screen.getByRole("button", { name }));
-const open = (path: string) =>
+const open = (path: string) => {
   render(
     <MemoryRouter initialEntries={[path]}>
-      <App />
-    </MemoryRouter>,
+        <App />
+      </MemoryRouter>,
   );
+  pressStart();
+};
 function submit() {
   fireEvent.click(screen.getByRole("button", { name: /^Question \d+ of/ }));
   press(/Go to Check Your Work|Check Your Work/);
@@ -45,14 +48,16 @@ describe("which test comes next", () => {
 });
 
 describe("after a test", () => {
-  it("offers the next set first, and opens it from its first question", () => {
+  it("offers the next set first, and opens it on its own page", () => {
     const errors = vi.spyOn(console, "error").mockImplementation(() => {});
     open("/run/math?mode=untimed");
     submit();
     press("Take this set again");
+    pressStart();
     expect(screen.getByRole("button", { name: "Question 1 of 22" })).toBeInTheDocument();
     submit();
     press("Start Set 2");
+    pressStart();
     expect(screen.getByRole("button", { name: "Question 1 of 22" })).toBeInTheDocument();
     expect(loadActiveRun().run).toMatchObject({ runType: "math", moduleNumber: 2, timingMode: "untimed" });
     expect(errors).not.toHaveBeenCalled();

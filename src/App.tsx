@@ -13,7 +13,7 @@ import { AboutPage } from "./pages/AboutPage";
 import { PrivacyPage } from "./pages/PrivacyPage";
 import { TermsPage } from "./pages/TermsPage";
 import { PracticeTestPage } from "./pages/PracticeTestPage";
-import { ExamRunPage } from "./pages/ExamRunPage";
+import { RunPage } from "./pages/RunPage";
 import { SavedRunReviewPage } from "./pages/SavedRunReviewPage";
 import { NotFoundPage } from "./pages/NotFoundPage";
 import { AccountPage } from "./pages/AccountPage";
@@ -129,7 +129,7 @@ export default function App() {
         path="/run/intro"
         element={
           <PageTransition>
-            <ExamRunPage key="intro" runType="intro" />
+            <RunPage key="intro" runType="intro" />
           </PageTransition>
         }
       />
@@ -137,7 +137,7 @@ export default function App() {
         path="/run/rw"
         element={
           <PageTransition>
-            <ExamRunPage key="rw" runType="rw" />
+            <RunPage key="rw" runType="rw" />
           </PageTransition>
         }
       />
@@ -145,7 +145,7 @@ export default function App() {
         path="/run/math"
         element={
           <PageTransition>
-            <ExamRunPage key="math" runType="math" />
+            <RunPage key="math" runType="math" />
           </PageTransition>
         }
       />
