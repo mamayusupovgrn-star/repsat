@@ -1,6 +1,6 @@
 import { useState, ViewTransition } from "react";
 import { Link } from "react-router";
-import type { CompletedRunRecord } from "../../storage/storage-schema";
+import { answeredIn, type CompletedRunRecord } from "../../storage/storage-schema";
 import { runScore } from "../../progress/score-history";
 import { savedToAccount } from "../../sync/status";
 import { useSync } from "../../sync/useSync";
@@ -47,7 +47,7 @@ export function RecentRunsList({ runs, onRequestClear }: RecentRunsListProps) {
               <span className="m-tank a-num">
                 <Liquid level={score ? (score - 200) / 600 : (run.accuracyPercent ?? 0) / 100} />
                 <ViewTransition name={`score-${run.runId}`} share="auto" default="none">
-                  <span>{score ?? `${Math.round(run.accuracyPercent ?? 0)}%`}</span>
+                  <span>{score ?? (run.accuracyPercent === null ? "–" : `${Math.round(run.accuracyPercent)}%`)}</span>
                 </ViewTransition>
               </span>
               <div className="m-body">
@@ -56,7 +56,7 @@ export function RecentRunsList({ runs, onRequestClear }: RecentRunsListProps) {
                 </Link>
                 <p className="a-sub a-num">
                   {date} · {run.timingMode === "timed" ? "Timed" : "Untimed"} · {Math.max(1, Math.round(run.elapsedSeconds / 60))} min ·{" "}
-                  {run.correctCount === null ? "Not scored" : `${run.correctCount} of ${run.totalQuestions} right`}
+                  {run.correctCount === null ? `Not finished · ${answeredIn(run.submittedAnswers)} of ${run.totalQuestions} answered` : `${run.correctCount} of ${run.totalQuestions} right`}
                 </p>
               </div>
               <span className="a-chev" aria-hidden="true" />

@@ -2,6 +2,7 @@ import { Link, useParams } from "react-router";
 import { ArrowLeft, FileQuestion } from "lucide-react";
 import { moduleRunUrl, savedRunBank, withText } from "../data/questions";
 import { scoreCompletedRun } from "../engine/scoring-engine";
+import { isFinished } from "../storage/storage-schema";
 import {
   findEarlierRuns,
   getCompletedRunById,
@@ -80,7 +81,7 @@ export function SavedRunReviewPage() {
 
   const startedAtEpochMs =
     record.completedAtEpochMs - record.elapsedSeconds * 1000;
-  const reconstructedResult = scoreCompletedRun({
+  const scored = scoreCompletedRun({
     bank,
     timingMode: record.timingMode,
     attempts: reconstructedAttempts,
@@ -89,6 +90,8 @@ export function SavedRunReviewPage() {
     submittedAtEpochMs: record.completedAtEpochMs,
     expiredByTimer: record.expiredByTimer,
   });
+  // A test left until its clock ran out was saved without a score, and stays without one
+  const reconstructedResult = isFinished(record) ? scored : { ...scored, correctCount: null, accuracyPercent: null };
 
   return (
     <div className="mx-auto w-full max-w-[1040px] px-4 pt-6 pb-10 md:px-6">
@@ -108,7 +111,7 @@ export function SavedRunReviewPage() {
           </div>
 
           <p className="text-[13px] font-normal text-[var(--ink-soft)]">
-            Completed {formatCompletionDateTime(record.completedAtEpochMs)}
+            {isFinished(record) ? "Completed" : "Time ran out"} {formatCompletionDateTime(record.completedAtEpochMs)}
           </p>
         </div>
 

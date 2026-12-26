@@ -1,3 +1,5 @@
+import type { ActiveRunState } from "../storage/storage-schema";
+
 export const RW_DURATION_SECONDS = 1920; // 32:00
 export const MATH_DURATION_SECONDS = 2100; // 35:00
 export const FIVE_MINUTE_WARNING_SECONDS = 300; // 05:00
@@ -67,6 +69,27 @@ export function isTimerExpired(
 ): boolean {
   return computeRemainingSeconds(deadlineEpochMs, nowEpochMs) === 0;
 }
+
+/** This long before the end, a student who left may still have been working up to it */
+const AWAY_MS = 2 * 60_000;
+
+/** Whether nobody was at a timed test when its clock ran out */
+export function wasAwayAtTheEnd(deadlineEpochMs: number, lastSeenEpochMs: number): boolean {
+  return deadlineEpochMs - lastSeenEpochMs > AWAY_MS;
+}
+
+/** Whether a saved test's clock ran out while the student was away with questions left: it gets no score */
+export function isLost(run: ActiveRunState, totalQuestions: number, nowEpochMs: number): boolean {
+  return (
+    run.deadlineEpochMs !== null &&
+    isTimerExpired(run.deadlineEpochMs, nowEpochMs) &&
+    wasAwayAtTheEnd(run.deadlineEpochMs, run.lastSavedAtEpochMs) &&
+    answeredSoFar(run) < totalQuestions
+  );
+}
+
+export const answeredSoFar = (run: ActiveRunState): number =>
+  Object.values(run.attempts).filter(({ answer }) => answer?.trim()).length;
 
 /**
  * Timer may only be hidden when strictly more than 5 minutes (300s) remain.

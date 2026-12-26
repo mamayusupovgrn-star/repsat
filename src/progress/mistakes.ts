@@ -133,6 +133,20 @@ export function dueMistakeIds(queue: MistakeQueue, today: string): string[] {
     .map(([id]) => id);
 }
 
+/** About as many reviews as a day has room for next to a test */
+export const DAILY_REVIEWS = 10;
+
+/** Today's reviews: at most ten with the ones already answered today, longest due first. The rest wait. */
+export function todaysReviews(queue: MistakeQueue, today: string): { ids: string[]; done: number; waiting: number } {
+  // A right answer moves a question 3 or 7 days on, a wrong one to tomorrow: its date says it was answered today
+  const next = { 1: addDays(today, 1), 2: addDays(today, NEXT_GAP[1]), 3: addDays(today, NEXT_GAP[2]) };
+  const answered = Object.entries(queue).filter(([id, { box, dueOn }]) => dueOn === next[box] && findQuestionInfo(id)).length;
+  const done = answered + learnedMistakes().filter(({ learnedOn }) => learnedOn === today).length;
+  const due = dueMistakeIds(queue, today).filter((id) => findQuestionInfo(id));
+  const ids = due.slice(0, Math.max(0, DAILY_REVIEWS - done));
+  return { ids, done, waiting: due.length - ids.length };
+}
+
 /** Seeds the queue from saved runs (newest first) the first time the app sees this browser */
 export function backfillMistakes(runs: CompletedRunRecord[], today: string): void {
   try {

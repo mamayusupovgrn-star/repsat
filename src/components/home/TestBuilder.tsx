@@ -9,7 +9,7 @@ import {
 } from "../../data/questions";
 import { POOL_TOPICS } from "../../data/pool";
 import type { DifficultyLevel, SectionType } from "../../data/schemas/question-schema";
-import type { CompletedRunRecord, TimingMode } from "../../storage/storage-schema";
+import { type CompletedRunRecord, isFinished, type TimingMode } from "../../storage/storage-schema";
 
 export interface ChoiceOption<T extends string> {
   value: T;
@@ -113,7 +113,7 @@ function finishedTests(runs: CompletedRunRecord[], section: SectionType, level: 
   const prefix = `${level}-${length}-`;
   return new Set(
     runs
-      .filter((run) => run.runType === section && run.build?.startsWith(prefix))
+      .filter((run) => isFinished(run) && run.runType === section && run.build?.startsWith(prefix))
       .map((run) => Number(run.build!.slice(prefix.length))),
   );
 }

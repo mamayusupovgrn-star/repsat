@@ -132,7 +132,7 @@ describe("Stage 3 Exam Shell", () => {
     });
 
     expect(screen.getByRole("alert")).toHaveTextContent(
-      "Time expired — your module was submitted automatically.",
+      "Time ran out while you were away, so this test has no score.",
     );
   });
 
@@ -202,7 +202,7 @@ describe("Stage 3 Exam Shell", () => {
     ).toBeInTheDocument();
     expect(
       screen.getByText(
-        "Timed tests cannot be paused. Exiting now will mark this test as incomplete and return you to the homepage.",
+        "The clock keeps running while you're away. If it runs out before you come back, this test won't get a score.",
       ),
     ).toBeInTheDocument();
 

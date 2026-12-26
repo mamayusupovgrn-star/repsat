@@ -100,11 +100,13 @@ export function ModuleSummaryScreen({
   build,
   fresh = false,
 }: ModuleSummaryScreenProps) {
-  const previousRun = earlierRuns[0] ?? null;
+  // Left until the clock ran out: only what was answered is shown, and nothing is scored
+  const lost = result.correctCount === null;
+  const previousRun = lost ? null : (earlierRuns[0] ?? null);
   const isNewBest = isNewPersonalBest(result, earlierRuns);
-  const correct = result.correctCount ?? 0;
+  const correct = result.questionResults.filter(({ outcome }) => outcome === "correct").length;
   const section = result.runType === "math" ? "math" : "rw";
-  const estimate = build ? null : estimateModuleScore(section, correct, result.totalQuestions);
+  const estimate = build || lost ? null : estimateModuleScore(section, correct, result.totalQuestions);
   const [shareState, setShareState] = useState<"idle" | "working" | "failed">("idle");
 
   const handleShare = async () => {
@@ -123,10 +125,10 @@ export function ModuleSummaryScreen({
     setShareState(ok ? "idle" : "failed");
   };
   const { review, open: openReview, close: closeReview } = useReviewStep<{ start: number; view: ReviewView; opener: HTMLElement }>();
-  const mistakes = missedIndexes(result.questionResults);
+  const mistakes = lost ? [] : missedIndexes(result.questionResults);
   // Older tests were saved without the time of each question
   const seconds = result.questionResults.flatMap((item) => item.seconds ?? []);
-  const hasTimes = seconds.length > 0;
+  const hasTimes = !lost && seconds.length > 0;
   const [showTimes, setShowTimes] = useState(false);
   const openQuestion = (start: number, opener: HTMLElement) => openReview({ start, view: "all", opener });
 
@@ -136,10 +138,11 @@ export function ModuleSummaryScreen({
     const { runs } = loadRunHistory();
     const other = isRw ? "math" : "rw";
     const test = nextTest(runs, section, build);
+    const otherSet = nextSet(runs, other);
     return {
       name: test?.name,
       url: test && moduleRunUrl(section, result.timingMode, test.moduleNumber, test.build),
-      otherUrl: moduleRunUrl(other, "timed", nextSet(runs, other) ?? 1),
+      otherUrl: otherSet && moduleRunUrl(other, "timed", otherSet),
     };
   });
   const otherModuleLabel = isRw
@@ -159,32 +162,44 @@ export function ModuleSummaryScreen({
             aria-hidden="true"
             className="shrink-0"
           />
-          <span>Time expired — your module was submitted automatically.</span>
+          <span>
+            {lost
+              ? "Time ran out while you were away, so this test has no score."
+              : "Time expired — your module was submitted automatically."}
+          </span>
         </div>
       )}
 
       {/* 1. The score: SAT points where the test can give them, right answers where it can't */}
       <section aria-labelledby="summary-eyebrow-heading" className="ui-reveal ui-stagger-0">
         <h2 id="summary-eyebrow-heading" className="r-soft">
-          Practice test complete
+          {lost ? "Practice test not finished" : "Practice test complete"}
         </h2>
         <p className="r-soft">
           {result.moduleTitle} · {result.timingMode === "timed" ? "Timed Mode" : "Untimed Mode"}
         </p>
 
-        <ScoreHero
-          label={estimate ? `Estimated SAT ${SECTION_NAMES[section]} score` : "Right answers"}
-          correct={correct}
-          total={result.totalQuestions}
-          estimate={estimate && { ...estimate, outOf: 800 }}
-          fresh={fresh}
-          scoreTransitionName={scoreTransitionName}
-        />
+        {lost ? (
+          <p className="r-best">
+            {result.answeredCount} of {result.totalQuestions} answered
+          </p>
+        ) : (
+          <ScoreHero
+            label={estimate ? `Estimated SAT ${SECTION_NAMES[section]} score` : "Right answers"}
+            correct={correct}
+            total={result.totalQuestions}
+            estimate={estimate && { ...estimate, outOf: 800 }}
+            fresh={fresh}
+            scoreTransitionName={scoreTransitionName}
+          />
+        )}
 
         {isNewBest && <p className="r-best">New best on {result.moduleTitle.replace(/ Module$/, "")}</p>}
         <p className="r-fine">
-          {estimate
-            ? "Estimated from how many you got right, using the score tables the College Board prints for its practice tests. The real SAT has two modules in each section and weighs every question, so your official score can differ."
+          {lost
+            ? "Questions you didn't get to stay out of your Mistakes. Take the test again when you have the time for all of it."
+            : estimate
+              ? "Estimated from how many you got right, using the score tables the College Board prints for its practice tests. The real SAT has two modules in each section and weighs every question, so your official score can differ."
             : build?.startsWith("pt-")
               ? "This module is part of a full practice test, and the full test has your score."
               : `This test has only ${questions[0]?.difficulty ?? "one kind of"} questions. The real SAT mixes levels, so take a full module to see an SAT score.`}
@@ -199,15 +214,26 @@ export function ModuleSummaryScreen({
               </dd>
             </div>
           )}
-          <div>
-            <dt>Accuracy</dt>
-            <dd>{result.accuracyPercent}%</dd>
-          </div>
+          {lost ? (
+            result.answeredCount > 0 && (
+              <div>
+                <dt>Right answers</dt>
+                <dd>
+                  {correct} of the {result.answeredCount} you answered
+                </dd>
+              </div>
+            )
+          ) : (
+            <div>
+              <dt>Accuracy</dt>
+              <dd>{result.accuracyPercent}%</dd>
+            </div>
+          )}
           <div>
             <dt>Time spent</dt>
             <dd>{formatDurationReadable(result.elapsedSeconds)}</dd>
           </div>
-          {!hasTimes && (
+          {!hasTimes && !lost && (
             <div>
               <dt>Average per question</dt>
               <dd>{formatDurationReadable(result.averageSecondsPerQuestion)}</dd>
@@ -270,7 +296,7 @@ export function ModuleSummaryScreen({
         </div>
       </section>
 
-      <PracticeNext answers={result.questionResults.map(({ domain, outcome }) => ({ domain, correct: outcome === "correct" }))} />
+      <PracticeNext answers={result.questionResults.filter(({ outcome }) => !lost || outcome !== "unanswered").map(({ domain, outcome }) => ({ domain, correct: outcome === "correct" }))} />
 
       <SyncNudge />
 
@@ -324,7 +350,7 @@ export function ModuleSummaryScreen({
 
       {/* 4. Action Row */}
       <div className="flex flex-wrap items-center gap-3 ui-reveal ui-stagger-3">
-        {next.url ? (
+        {lost ? null : next.url ? (
           <button
             type="button"
             onClick={() => onStart(next.url!)}
@@ -346,7 +372,7 @@ export function ModuleSummaryScreen({
         <button
           type="button"
           onClick={onOneMoreRun}
-          className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 ui-btn-secondary px-[18px] py-2.5 text-[15px] font-medium"
+          className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 ${lost ? "ui-btn-primary" : "ui-btn-secondary"} px-[18px] py-2.5 text-[15px] font-medium`}
         >
           <RotateCcw size={16} strokeWidth={2} aria-hidden="true" />
           <span>Take this {build ? "test" : "set"} again</span>
@@ -370,14 +396,16 @@ export function ModuleSummaryScreen({
           </button>
         )}
 
-        <button
-          type="button"
-          onClick={() => onStart(next.otherUrl)}
-          className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 ui-btn-secondary px-[18px] py-2.5 text-[15px] font-medium"
-        >
-          <span>{otherModuleLabel}</span>
-          <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
-        </button>
+        {next.otherUrl && (
+          <button
+            type="button"
+            onClick={() => onStart(next.otherUrl!)}
+            className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 ui-btn-secondary px-[18px] py-2.5 text-[15px] font-medium"
+          >
+            <span>{otherModuleLabel}</span>
+            <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+          </button>
+        )}
 
         <Link
           to="/app"

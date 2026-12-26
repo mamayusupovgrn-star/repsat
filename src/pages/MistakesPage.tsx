@@ -4,7 +4,7 @@ import { ChevronDown, X } from "lucide-react";
 import { findQuestion } from "../data/questions";
 import type { Question } from "../data/schemas/question-schema";
 import { toIsoDay } from "../progress/dates";
-import { learnedMistakes, loadMistakes, removeMistake, restoreMistake, type MistakeEntry } from "../progress/mistakes";
+import { DAILY_REVIEWS, learnedMistakes, loadMistakes, removeMistake, restoreMistake, type MistakeEntry } from "../progress/mistakes";
 import { Liquid } from "../components/app/Liquid";
 import { DIFFICULTY } from "../components/practice/difficulty";
 import { snippet } from "../components/practice/snippet";
@@ -75,7 +75,7 @@ export function MistakesPage() {
             <p className="a-panel-title a-num">{live.length > 0 ? `${due.length} due today` : "Nothing to review yet"}</p>
             <p className="a-sub a-num">
               {live.length > 0
-                ? `${live.length} in your queue`
+                ? `${live.length} in your queue${due.length > DAILY_REVIEWS ? ` · ${DAILY_REVIEWS} a day is enough` : ""}`
                 : "Questions you miss in tests, topic practice or the daily question come back here."}
               {due.length === 0 && next && ` · next review ${dayLabel(next, "short")}`}
             </p>

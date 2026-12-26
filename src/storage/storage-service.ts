@@ -1,6 +1,7 @@
 import type { HighlightRecord } from "../engine/highlight-engine";
 import {
   ACTIVE_RUN_STORAGE_KEY,
+  isFinished,
   MAX_SAVED_RUNS,
   RUN_HISTORY_STORAGE_KEY,
   TEST_DATE_STORAGE_KEY,
@@ -415,7 +416,7 @@ export function clearRunHistory(): void {
 }
 
 /**
- * Earlier runs of the same module, newest first, from history ordered newest
+ * Earlier finished runs of the same module, newest first, from history ordered newest
  * first. Empty if the run is not in history or has no predecessors.
  */
 export function findEarlierRuns(
@@ -425,7 +426,7 @@ export function findEarlierRuns(
 ): CompletedRunRecord[] {
   const index = runs.findIndex((run) => run.runId === runId);
   if (index === -1) return [];
-  return runs.slice(index + 1).filter((run) => run.runType === runType);
+  return runs.slice(index + 1).filter((run) => run.runType === runType && isFinished(run));
 }
 
 const ISO_DATE_PATTERN = /^\d{4}-\d{2}-\d{2}$/;

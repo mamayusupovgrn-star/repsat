@@ -1,6 +1,6 @@
 import type { SectionType } from "../data/schemas/question-schema";
 import { type PracticeTest, practiceTestResult } from "../practice-test/store";
-import type { CompletedRunRecord } from "../storage/storage-schema";
+import { type CompletedRunRecord, isFinished } from "../storage/storage-schema";
 import { estimateModuleScore, type ScoreEstimate } from "./sat-estimate";
 
 export interface ScorePoint extends ScoreEstimate {
@@ -17,6 +17,7 @@ export function runScore(run: CompletedRunRecord): ScoreEstimate | null {
 
 /** What to show beside a run: its score, or its right answers when it has none */
 export function runResult(run: CompletedRunRecord): string {
+  if (!isFinished(run)) return "Not finished";
   return String(runScore(run)?.score ?? `${run.correctCount}/${run.totalQuestions}`);
 }
 

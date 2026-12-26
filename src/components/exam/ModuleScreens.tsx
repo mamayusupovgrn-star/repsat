@@ -44,6 +44,7 @@ export function ModuleStart({
   questions,
   minutesAllowed,
   resuming = false,
+  lost = false,
   minutesLeft = null,
   action,
   aside,
@@ -59,6 +60,8 @@ export function ModuleStart({
   minutesAllowed: number | null;
   /** The module was started and left */
   resuming?: boolean;
+  /** The module was left until its clock ran out, and starts again */
+  lost?: boolean;
   /** Of a timed module that was started: its clock never stops */
   minutesLeft?: number | null;
   /** The button that starts the clock */
@@ -77,7 +80,8 @@ export function ModuleStart({
   else if (timed) time = minutes(minutesAllowed);
 
   let note = "Take as long as you need.";
-  if (resuming) note = timed ? "The clock kept running while you were away." : "Your answers are where you left them.";
+  if (lost) note = "Time ran out while you were away, so this module wasn't counted. The clock starts again when you press Start.";
+  else if (resuming) note = timed ? "The clock kept running while you were away." : "Your answers are where you left them.";
   else if (timed) note = "The clock starts when you press Start.";
 
   return (

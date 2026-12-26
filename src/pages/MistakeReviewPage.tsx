@@ -5,11 +5,12 @@ import { findQuestion } from "../data/questions";
 import type { Question } from "../data/schemas/question-schema";
 import { recordActivity } from "../progress/activity";
 import { toIsoDay } from "../progress/dates";
-import { answerMistake, dueMistakeIds, learnedMistakes, loadMistakes } from "../progress/mistakes";
+import { answerMistake, dueMistakeIds, learnedMistakes, loadMistakes, todaysReviews } from "../progress/mistakes";
 import { usePageMeta } from "../components/app/usePageMeta";
 
 /**
  * /mistakes/review            everything due (moves steps)
+ *   ?today=1                  only today's share of it
  *   ?section=rw|math          only that section's due questions
  *   ?early=1                  the whole queue, soonest first, practice only
  *   ?id=<question id>         one queued question, practice only
@@ -25,16 +26,17 @@ export function MistakeReviewPage() {
     const id = params.get("id");
     const section = params.get("section");
     const practiceOnly = id !== null || params.get("early") === "1";
+    const share = params.get("today") === "1" ? todaysReviews(queue, today) : null;
     const ids = id !== null
       ? (queue[id] ? [id] : [])
       : practiceOnly
         ? Object.keys(queue).sort((a, b) => queue[a].dueOn.localeCompare(queue[b].dueOn))
-        : dueMistakeIds(queue, today);
+        : (share?.ids ?? dueMistakeIds(queue, today));
     const questions = ids
       .map(findQuestion)
       .filter((question): question is Question => question !== undefined)
       .filter((question) => !section || question.section === section);
-    return { today, questions, practiceOnly };
+    return { today, questions, practiceOnly, waiting: share?.waiting ?? 0 };
   });
   const exit = () => navigate("/mistakes");
   const title = session.practiceOnly ? "Mistakes practice" : "Mistakes review";
@@ -44,9 +46,13 @@ export function MistakeReviewPage() {
       <PlayerFrame title={title} onExit={exit}>
         <section className="a-summary" aria-labelledby="review-empty">
           <h1 id="review-empty" className="a-h1">
-            Nothing due. Nice work.
+            {session.waiting > 0 ? "Done for today. Nice work." : "Nothing due. Nice work."}
           </h1>
-          <p className="a-lede">Missed questions come back the same day, 3 days later, then 7 days after that.</p>
+          <p className="a-lede">
+            {session.waiting > 0
+              ? `${session.waiting} more can wait until tomorrow.`
+              : "Missed questions come back the same day, 3 days later, then 7 days after that."}
+          </p>
           <Link to="/mistakes" className="a-btn a-btn-primary">
             Back to Mistakes
           </Link>

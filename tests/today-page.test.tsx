@@ -34,8 +34,12 @@ describe("Today helpers", () => {
     const now = new Date(2027, 0, 10, 12);
     expect(suggestSection([], now)).toBe("rw");
     expect(suggestSection([run("rw", now.getTime() - 86_400_000)], now)).toBe("math");
+    const ago = (days: number) => now.getTime() - days * 86_400_000;
     // a run older than 7 days does not count
-    expect(suggestSection([run("rw", now.getTime() - 8 * 86_400_000)], now)).toBe("rw");
+    expect(suggestSection([run("math", ago(1)), run("rw", ago(8)), run("rw", ago(9))], now)).toBe("rw");
+    // as many of each: the one taken longer ago
+    expect(suggestSection([run("rw", ago(1)), run("math", ago(6))], now)).toBe("math");
+    expect(suggestSection([run("math", ago(1)), run("rw", ago(6))], now)).toBe("rw");
   });
 });
 

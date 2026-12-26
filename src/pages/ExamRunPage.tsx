@@ -12,6 +12,7 @@ import {
   computeRemainingSeconds,
   createDeadlineEpochMs,
   FIVE_MINUTE_WARNING_SECONDS,
+  wasAwayAtTheEnd,
 } from "../engine/timer-engine";
 import {
   addOrReplaceHighlight,
@@ -106,6 +107,7 @@ interface HydratedBootSnapshot {
   tipsSkipped: boolean;
   toolUsage: ToolUsageStats;
   questionSeconds: QuestionSeconds | undefined;
+  lastSeenEpochMs: number;
   /** The run was picked up from a save, not started just now */
   resumed: boolean;
 }
@@ -157,6 +159,7 @@ function computeBootSnapshot(
       tipsSkipped: savedRun.tipsSkipped,
       toolUsage: savedRun.toolUsage,
       questionSeconds: savedRun.questionSeconds,
+      lastSeenEpochMs: savedRun.lastSavedAtEpochMs,
       resumed: true,
     };
   }
@@ -184,6 +187,7 @@ function computeBootSnapshot(
     tipsSkipped: false,
     toolUsage: INITIAL_TOOL_USAGE,
     questionSeconds: {},
+    lastSeenEpochMs: now,
     resumed: false,
   };
 }
@@ -240,6 +244,8 @@ export function ExamRunPage({
     useState<RunSubmissionResult | null>(null);
   const [earlierRuns, setEarlierRuns] = useState<CompletedRunRecord[]>([]);
   const submissionLockRef = useRef(false);
+  // The last moment a timed test was on the screen, to tell a student who ran out of time from one who had left
+  const lastSeenRef = useRef(boot.lastSeenEpochMs);
 
   const [directionsOpen, setDirectionsOpen] = useState(false);
   const [exitDialogOpen, setExitDialogOpen] = useState(false);
@@ -316,8 +322,10 @@ export function ExamRunPage({
     deadline: deadlineEpochMs,
     saved: boot.questionSeconds,
     onLeave: () => {
+      if (submissionLockRef.current) return;
       const { run } = loadActiveRun();
-      if (run?.runId === runId) saveActiveRun({ ...run, questionSeconds: readTimes() });
+      const lastSavedAtEpochMs = deadlineEpochMs === null ? Date.now() : lastSeenRef.current;
+      if (run?.runId === runId) saveActiveRun({ ...run, questionSeconds: readTimes(), lastSavedAtEpochMs });
     },
   });
   const readTimesRef = useRef(readTimes);
@@ -345,7 +353,7 @@ export function ExamRunPage({
       submissionLockRef.current = true;
 
       const submittedAtEpochMs = Date.now();
-      const result = scoreCompletedRun({
+      let result = scoreCompletedRun({
         bank,
         timingMode,
         attempts: attemptsRef.current,
@@ -354,6 +362,21 @@ export function ExamRunPage({
         submittedAtEpochMs,
         expiredByTimer,
       });
+
+      const lost =
+        expiredByTimer &&
+        deadlineEpochMs !== null &&
+        result.unansweredCount > 0 &&
+        wasAwayAtTheEnd(deadlineEpochMs, lastSeenRef.current);
+      if (lost && practiceStage !== null) {
+        // Not handed in: the test's own page sees the lost module, says so and starts it again
+        navigate("/test", { replace: true });
+        return;
+      }
+      if (lost) {
+        const onScreen = Object.values(readTimesRef.current() ?? {}).reduce((sum, s) => sum + s, 0);
+        result = { ...result, correctCount: null, accuracyPercent: null, elapsedSeconds: Math.round(onScreen) };
+      }
 
       clearActiveRun();
 
@@ -376,7 +399,7 @@ export function ExamRunPage({
           ...(build ? { build } : {}),
           moduleTitle: bank.title,
           timingMode,
-          completedAtEpochMs: submittedAtEpochMs,
+          completedAtEpochMs: lost ? deadlineEpochMs : submittedAtEpochMs,
           elapsedSeconds: result.elapsedSeconds,
           expiredByTimer: result.expiredByTimer,
           totalQuestions: result.totalQuestions,
@@ -387,7 +410,7 @@ export function ExamRunPage({
           flaggedQuestionIds,
           ...(result.questionResults.some((item) => item.seconds !== undefined) ? { questionSeconds } : {}),
         });
-        recordRunPractice(result, new Date(submittedAtEpochMs));
+        recordRunPractice(result, new Date(submittedAtEpochMs), new Date(startedAtEpochMs));
         if (practiceStage !== null) {
           recordPracticeModule(bank.bankId, practiceStage, submittedAnswers, submittedAtEpochMs, runId);
           navigate("/test", { replace: true });
@@ -411,7 +434,7 @@ export function ExamRunPage({
       setReferenceSheetOpen(false);
       setZoomedAssetState(null);
     },
-    [bank, moduleNumber, build, practiceStage, navigate, timingMode, startedAtEpochMs],
+    [bank, moduleNumber, build, practiceStage, navigate, timingMode, startedAtEpochMs, deadlineEpochMs],
   );
 
   const finalizeRunRef = useRef(finalizeRun);
@@ -491,6 +514,7 @@ export function ExamRunPage({
         finalizeRunRef.current(true);
         return true;
       }
+      if (document.visibilityState !== "hidden") lastSeenRef.current = Date.now();
 
       if (remaining <= FIVE_MINUTE_WARNING_SECONDS) {
         setTimerHidden(false);
@@ -900,10 +924,10 @@ export function ExamRunPage({
   const exitDialogBody =
     practiceStage !== null
       ? timingMode === "timed"
-        ? "The module's timer keeps running while you're away. You can come back to it from your practice test."
+        ? "The clock keeps running while you're away. If it runs out before you come back, you start this module again."
         : "You can come back to this module from your practice test."
       : timingMode === "timed"
-      ? "Timed tests cannot be paused. Exiting now will mark this test as incomplete and return you to the homepage."
+      ? "The clock keeps running while you're away. If it runs out before you come back, this test won't get a score."
       : "Leaving now will return you to the homepage.";
 
   const submitDialogTitle =

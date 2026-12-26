@@ -9,13 +9,15 @@ import { WeakTopicsCard } from "../components/today/WeakTopicsCard";
 import { computeStreak, loadActivity } from "../progress/activity";
 import { loadDailyAttempts } from "../progress/daily";
 import { toIsoDay } from "../progress/dates";
-import { findQuestionInfo, moduleRunUrl } from "../data/questions";
-import { dueMistakeIds, loadMistakes } from "../progress/mistakes";
+import { findQuestionInfo, getBankInfo, moduleRunUrl } from "../data/questions";
+import { loadPracticeTests, SECTION_NAMES as TEST_SECTIONS } from "../practice-test/store";
+import { loadMistakes, todaysReviews } from "../progress/mistakes";
 import { buildDomainStats } from "../progress/stats";
 import { runResult, runScore } from "../progress/score-history";
 import { loadTopicAnswers } from "../progress/topic-answers";
-import { nextSet } from "../progress/next-test";
-import { greetingFor, suggestSection, testsThisWeek } from "../progress/today";
+import { nextUp } from "../progress/next-test";
+import { greetingFor, testsThisWeek } from "../progress/today";
+import { isFinished } from "../storage/storage-schema";
 import { usePageMeta } from "../components/app/usePageMeta";
 
 const SECTION_NAMES = { rw: "Reading & Writing", math: "Math" } as const;
@@ -31,21 +33,69 @@ export function TodayPage() {
     const queue = loadMistakes();
     const log = loadActivity();
     const answers = loadTopicAnswers();
+    const tests = loadPracticeTests();
     return {
       now,
       today,
       daily: loadDailyAttempts()[today],
-      due: dueMistakeIds(queue, today).filter((id) => findQuestionInfo(id)).length,
+      reviews: todaysReviews(queue, today),
       queued: Object.keys(queue).filter((id) => findQuestionInfo(id)).length,
       log,
       streak: computeStreak(log, today),
       stats: buildDomainStats(runs, answers),
       answers,
-      section: suggestSection(runs, now),
+      next: nextUp(runs, tests, now),
+      current: tests.find((test) => test.completedAtEpochMs === undefined),
       week: testsThisWeek(runs, now),
-      runToday: runs.find((run) => toIsoDay(new Date(run.completedAtEpochMs)) === today),
+      runToday: runs.find((run) => isFinished(run) && toIsoDay(new Date(run.completedAtEpochMs)) === today),
     };
   });
+
+  const { ids, done, waiting } = view.reviews;
+  const wait = waiting > 0 ? `${waiting} more can wait until tomorrow` : null;
+  const mistakes = (count: number) => `${count} ${count === 1 ? "mistake" : "mistakes"}`;
+  let reviews: PlanItem = {
+    key: "mistakes",
+    title: "No mistakes due",
+    note: view.queued > 0 ? "The next review comes up soon" : "Questions you miss come back here",
+    done: view.queued > 0,
+    idle: true,
+  };
+  if (ids.length > 0) {
+    reviews = {
+      key: "mistakes",
+      title: `Review ${mistakes(ids.length)}`,
+      note: wait ?? "Questions you missed, back for another try",
+      done: false,
+      to: "/mistakes/review?today=1",
+    };
+  } else if (done > 0) {
+    reviews = { key: "mistakes", title: `${mistakes(done)} reviewed`, note: wait ?? "Nothing else is due today", done: true, to: "/mistakes" };
+  }
+
+  const { next } = view;
+  let nextTestItem: PlanItem;
+  if (next.kind === "full") {
+    const only = view.current?.sections.length === 1 ? view.current.sections[0] : null;
+    nextTestItem = {
+      key: "module",
+      title: only ? `Practice test · ${TEST_SECTIONS[only]}` : "Full practice test",
+      note: next.underway ? "Go on where you stopped" : "98 questions · 2 h 14 min",
+      done: false,
+      to: next.underway ? "/test" : "/practice#test",
+    };
+  } else {
+    const { section, moduleNumber, build } = next;
+    const least = view.week[section] < view.week[section === "rw" ? "math" : "rw"];
+    const set = moduleNumber === 1 ? "" : ` · Set ${moduleNumber}`;
+    nextTestItem = {
+      key: "module",
+      title: build ? getBankInfo(section, 1, build).title : `${SECTION_NAMES[section]} module${set}`,
+      note: least ? `Practiced least this week · ${SECTION_SIZES[section]}` : `${SECTION_SIZES[section]} · ${SECTION_TIMES[section]}`,
+      done: false,
+      onStart: () => start(moduleRunUrl(section, "timed", moduleNumber, build)),
+    };
+  }
 
   const items: PlanItem[] = [
     {
@@ -59,21 +109,7 @@ export function TodayPage() {
       done: Boolean(view.daily),
       to: "/daily",
     },
-    view.due > 0
-      ? {
-          key: "mistakes",
-          title: `Review ${view.due} ${view.due === 1 ? "mistake" : "mistakes"}`,
-          note: "Questions you missed, back for another try",
-          done: false,
-          to: "/mistakes/review",
-        }
-      : {
-          key: "mistakes",
-          title: "No mistakes due",
-          note: view.queued > 0 ? "The next review comes up soon" : "Questions you miss come back here",
-          done: view.queued > 0,
-          idle: true,
-        },
+    reviews,
     ...(runs.length === 0
       ? [
           {
@@ -94,23 +130,7 @@ export function TodayPage() {
           done: true,
           to: `/review/${view.runToday.runId}`,
         }
-      : (() => {
-          const set = nextSet(runs, view.section) ?? 1;
-          const other = view.section === "rw" ? "math" : "rw";
-          const least = view.week[view.section] < view.week[other];
-          return {
-            key: "module" as const,
-            title:
-              set === 1
-                ? `${SECTION_NAMES[view.section]} module`
-                : `${SECTION_NAMES[view.section]} module · Set ${set}`,
-            note: least
-              ? `Practiced least this week · ${SECTION_SIZES[view.section]}`
-              : `${SECTION_SIZES[view.section]} · ${SECTION_TIMES[view.section]}`,
-            done: false,
-            onStart: () => start(moduleRunUrl(view.section, "timed", set)),
-          };
-        })(),
+      : nextTestItem,
   ];
 
   const lastRun = runs[0];

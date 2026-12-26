@@ -1,7 +1,9 @@
 import { useEffect, useState } from "react";
 import {
+  answeredSoFar,
   computeRemainingSeconds,
   formatSecondsMMSS,
+  isLost,
 } from "../../engine/timer-engine";
 import { getBankInfo } from "../../data/questions";
 import type { ActiveRunState } from "../../storage/storage-schema";
@@ -10,10 +12,6 @@ export interface ResumeRunBannerProps {
   activeRun: ActiveRunState;
   onResume: () => void;
   onRequestDiscard: () => void;
-}
-
-function getModuleDisplayTitle(run: ActiveRunState): string {
-  return getBankInfo(run.runType, run.moduleNumber, run.build).title;
 }
 
 export function ResumeRunBanner({
@@ -57,11 +55,19 @@ export function ResumeRunBanner({
     };
   }, [activeRun.timingMode, activeRun.deadlineEpochMs]);
 
-  const moduleTitle = getModuleDisplayTitle(activeRun);
+  const { title: moduleTitle, questions } = getBankInfo(activeRun.runType, activeRun.moduleNumber, activeRun.build);
   const isExpiredTimed =
     activeRun.timingMode === "timed" &&
     remainingSeconds !== null &&
     remainingSeconds === 0;
+  const answered = answeredSoFar(activeRun);
+  let outcome = answered === questions.length ? "Every question was answered, so it still counts" : "Open it to see how you did";
+  let open = isExpiredTimed ? "See your results" : "Resume";
+  if (isLost(activeRun, questions.length, Date.now())) {
+    const partOfTest = activeRun.build?.startsWith("pt-");
+    outcome = partOfTest ? "It wasn't counted, and you can start it again" : `${answered} of ${questions.length} answered, so it won't get a score`;
+    open = partOfTest ? "Back to your test" : "See your answers";
+  }
 
   return (
     <section aria-labelledby="resume-run-heading" className="h-resume">
@@ -71,7 +77,7 @@ export function ResumeRunBanner({
             id="resume-run-heading"
             className="h-resume-title"
           >
-            You have an unfinished practice test.
+            {isExpiredTimed ? "Time ran out on this test." : "You have an unfinished practice test."}
           </h2>
 
           <p className="h-resume-meta">
@@ -88,7 +94,7 @@ export function ResumeRunBanner({
             {activeRun.timingMode === "timed" && remainingSeconds !== null ? (
               isExpiredTimed ? (
                 <span className="h-resume-strong">
-                  Time expired — open to view submitted summary
+                  {outcome}
                 </span>
               ) : (
                 <span>
@@ -112,7 +118,7 @@ export function ResumeRunBanner({
             onClick={onResume}
             className="rs-btn rs-btn-primary rs-btn-sm"
           >
-            Resume
+            {open}
           </button>
 
           <button

@@ -1,7 +1,7 @@
 import { useId, useState } from "react";
 import { CalendarDays, ChevronDown } from "lucide-react";
 import { SAT_TEST_DATES } from "../../config/sat-dates";
-import type { CompletedRunRecord } from "../../storage/storage-schema";
+import { type CompletedRunRecord, isFinished } from "../../storage/storage-schema";
 import {
   daysUntilTestDate,
   loadTestDate,
@@ -73,7 +73,7 @@ export function TestDateCard({ runs }: TestDateCardProps) {
   const now = new Date();
   const days = testDate === null ? null : daysUntilTestDate(testDate, now);
   const hasUpcomingDate = testDate !== null && days !== null && days >= 0;
-  const plan = hasUpcomingDate ? buildPracticePlan(days, runs, now) : null;
+  const plan = hasUpcomingDate ? buildPracticePlan(days, runs.filter(isFinished), now) : null;
 
   const choose = (iso: string) => {
     saveTestDate(iso);

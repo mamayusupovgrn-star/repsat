@@ -1,4 +1,4 @@
-import { ACTIVITY_STORAGE_KEY, type CompletedRunRecord } from "../storage/storage-schema";
+import { ACTIVITY_STORAGE_KEY, answeredIn, type CompletedRunRecord, isFinished } from "../storage/storage-schema";
 import { addDays, ISO_DAY, toIsoDay } from "./dates";
 
 /** Questions answered per local day */
@@ -42,7 +42,7 @@ export function backfillActivity(runs: CompletedRunRecord[]): void {
   const log: ActivityLog = {};
   for (const run of runs) {
     const day = toIsoDay(new Date(run.completedAtEpochMs));
-    log[day] = (log[day] ?? 0) + run.totalQuestions;
+    log[day] = (log[day] ?? 0) + (isFinished(run) ? run.totalQuestions : answeredIn(run.submittedAnswers));
   }
   saveActivity(log);
 }

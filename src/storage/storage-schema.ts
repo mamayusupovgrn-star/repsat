@@ -60,6 +60,10 @@ export interface ActiveRunState {
   lastSavedAtEpochMs: number;
 }
 
+/**
+ * A finished test. One whose time ran out while the student was away, with questions left, is saved without a
+ * score (`correctCount` null): it shows what was answered, and counts as a test not taken yet.
+ */
 export interface CompletedRunRecord {
   schemaVersion: 1;
   runId: string;
@@ -82,3 +86,10 @@ export interface CompletedRunRecord {
   /** Whole seconds on each question; omitted on older saves */
   questionSeconds?: Record<string, number>;
 }
+
+/** False for a test left while its clock ran out */
+export const isFinished = (run: Pick<CompletedRunRecord, "correctCount">): boolean => run.correctCount !== null;
+
+/** How many questions got an answer */
+export const answeredIn = (answers: Record<string, string | null>): number =>
+  Object.values(answers).filter((answer) => answer?.trim()).length;

@@ -1,7 +1,7 @@
 import { findQuestionInfo } from "../data/questions";
 import type { DifficultyLevel, SectionType } from "../data/schemas/question-schema";
 import { gradeSingleQuestion } from "../engine/scoring-engine";
-import type { CompletedRunRecord } from "../storage/storage-schema";
+import { type CompletedRunRecord, isFinished } from "../storage/storage-schema";
 import type { TopicAnswers } from "./topic-answers";
 
 export type AccuracyTone = "low" | "mid" | "high";
@@ -38,11 +38,13 @@ export interface GradedAnswer {
   correct: boolean;
 }
 
-export function gradeRun(run: Pick<CompletedRunRecord, "submittedAnswers">): GradedAnswer[] {
+export function gradeRun(run: Pick<CompletedRunRecord, "submittedAnswers"> & { correctCount?: number | null }): GradedAnswer[] {
   const graded: GradedAnswer[] = [];
   for (const [questionId, answer] of Object.entries(run.submittedAnswers)) {
     const question = findQuestionInfo(questionId);
     if (!question) continue;
+    // A blank in a test that was left was never tried
+    if (run.correctCount === null && !answer?.trim()) continue;
     graded.push({
       questionId,
       section: question.section,
@@ -114,15 +116,15 @@ export interface PracticeStats {
   pace: { rw: number | null; math: number | null };
 }
 
-export function buildPracticeStats(runs: CompletedRunRecord[]): PracticeStats {
+export function buildPracticeStats(all: CompletedRunRecord[]): PracticeStats {
+  const runs = all.filter(isFinished);
   const pace = (section: SectionType) => {
     const own = runs.filter((run) => run.runType === section);
     const questions = own.reduce((sum, run) => sum + run.totalQuestions, 0);
     return questions > 0 ? Math.round(own.reduce((sum, run) => sum + run.elapsedSeconds, 0) / questions) : null;
   };
-  const scored = runs.filter((run) => run.correctCount !== null);
-  const totalQuestions = scored.reduce((sum, run) => sum + run.totalQuestions, 0);
-  const totalCorrect = scored.reduce((sum, run) => sum + (run.correctCount ?? 0), 0);
+  const totalQuestions = runs.reduce((sum, run) => sum + run.totalQuestions, 0);
+  const totalCorrect = runs.reduce((sum, run) => sum + (run.correctCount ?? 0), 0);
   return {
     runs: runs.length,
     seconds: runs.reduce((sum, run) => sum + run.elapsedSeconds, 0),

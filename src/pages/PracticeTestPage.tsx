@@ -9,6 +9,7 @@ import { ScoreHero } from "../components/summary/ScoreHero";
 import { usePageMeta } from "../components/app/usePageMeta";
 import { useRunStarter } from "../components/app/useRunStarter";
 import { moduleRunUrl } from "../data/questions";
+import { isLost } from "../engine/timer-engine";
 import type { SectionType } from "../data/schemas/question-schema";
 import { MODULE_SPEC, type ModuleStage } from "../practice-test/assemble";
 import {
@@ -147,8 +148,11 @@ export function PracticeTestPage() {
     if (!test) return;
     const url = moduleRunUrl(section, test.timingMode, 1, moduleBuild(stage));
     const active = runStarter.activeRun;
-    // This module already underway: go straight back in
-    if (active && active.runType === section && active.build === moduleBuild(stage)) navigate(url);
+    // This module already underway: go straight back in, or start it again when its clock ran out
+    if (active && active.runType === section && active.build === moduleBuild(stage)) {
+      if (isLost(active, test.modules[`${section}-${stage}`]?.questionIds.length ?? 0, Date.now())) clearActiveRun();
+      navigate(url);
+    }
     else runStarter.start(url);
   };
 
@@ -200,9 +204,12 @@ export function PracticeTestPage() {
 
   const { section, stage } = step;
   const active = runStarter.activeRun;
-  const underway = active?.runType === section && active.build === moduleBuild(stage) ? active : null;
+  const questions = test.modules[`${section}-${stage}`]?.questionIds.length ?? MODULE_SPEC[section].questions;
+  const saved = active?.runType === section && active.build === moduleBuild(stage) ? active : null;
+  const lost = saved !== null && isLost(saved, questions, now);
+  const underway = lost ? null : saved;
   const shared = {
-    questions: test.modules[`${section}-${stage}`]?.questionIds.length ?? MODULE_SPEC[section].questions,
+    questions,
     minutesAllowed: test.timingMode === "timed" ? MODULE_SPEC[section].seconds / 60 : null,
     onStart: () => startModule(section, stage),
     onExit: exit,
@@ -210,7 +217,7 @@ export function PracticeTestPage() {
 
   return (
     <>
-      {stage === 2 && !underway ? (
+      {stage === 2 && !saved ? (
         <ModuleOver {...shared} onDiscard={() => setDiscardOpen(true)} />
       ) : (
         <ModuleStart
@@ -224,6 +231,7 @@ export function PracticeTestPage() {
             </button>
           }
           resuming={underway !== null}
+          lost={lost}
           minutesLeft={underway?.deadlineEpochMs ? Math.max(0, Math.ceil((underway.deadlineEpochMs - now) / 60_000)) : null}
         />
       )}
