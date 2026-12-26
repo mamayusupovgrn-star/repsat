@@ -437,6 +437,231 @@
       "explanation": "The mean number of thistles in the selected plots is $\\frac{84}{30} = 2.8$ per plot. The best estimate for the field is $900(2.8) = 2{,}520$ thistles."
     },
     {
+      "id": "M-1242",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "Based on a random sample of the oranges picked at a grove one day, the mean mass of all the oranges picked that day is estimated to be $182$ grams, with an associated margin of error of $6$ grams. What is the least plausible value, in grams, for the mean mass of all the oranges picked that day?",
+      "acceptedAnswers": {
+        "exactRational": "176",
+        "acceptedDecimals": [
+          "176"
+        ],
+        "displayAnswer": "176"
+      },
+      "explanation": "The plausible values are within one margin of error of the estimate. The least of them is the estimate minus the margin of error: $182 - 6 = 176$."
+    },
+    {
+      "id": "M-1243",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In a random sample of the households in a town, $35\\%$ have a vegetable garden. There are $4{,}800$ households in the town. Based on the sample, which of the following is the best estimate of the number of households in the town that have a vegetable garden?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$168$"
+        },
+        {
+          "id": "B",
+          "text": "$1{,}680$"
+        },
+        {
+          "id": "C",
+          "text": "$3{,}120$"
+        },
+        {
+          "id": "D",
+          "text": "$4{,}765$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Because the sample was random, about $35\\%$ of all the households in the town are expected to have a vegetable garden. The estimate is $0.35(4{,}800) = 1{,}680$.\n\nChoice A is incorrect. This is $3.5\\%$ of $4{,}800$, not $35\\%$.\n\nChoice C is incorrect. This is $65\\%$ of $4{,}800$, which estimates the number of households that do not have a vegetable garden.\n\nChoice D is incorrect. This is $4{,}800 - 35$. It treats $35\\%$ as $35$ households and subtracts them."
+    },
+    {
+      "id": "M-1244",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Four students each asked a random sample of the adults in the same city the same yes-or-no question. The numbers of adults in the four samples were $100$, $250$, $400$, and $900$. Which sample is most likely to give the smallest margin of error?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The sample of $100$ adults"
+        },
+        {
+          "id": "B",
+          "text": "The sample of $250$ adults"
+        },
+        {
+          "id": "C",
+          "text": "The sample of $400$ adults"
+        },
+        {
+          "id": "D",
+          "text": "The sample of $900$ adults"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. When random samples are taken from the same population in the same way, a larger sample generally gives a smaller margin of error. The largest sample has $900$ adults.\n\nChoice A is incorrect. This is the smallest sample, so it is most likely to give the largest margin of error.\n\nChoice B is incorrect. Two of the other samples are larger, and a larger random sample generally gives a smaller margin of error.\n\nChoice C is incorrect. The sample of $900$ adults is larger, so it is more likely to give the smallest margin of error."
+    },
+    {
+      "id": "M-1245",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "A shop had $1{,}000$ customers last week. A random sample of $40$ of these customers spent a total of $\\$620$. Based on the sample, what is the best estimate of the mean amount, in dollars, spent by each of the shop's customers last week?",
+      "acceptedAnswers": {
+        "exactRational": "31/2",
+        "acceptedDecimals": [
+          "15.5"
+        ],
+        "displayAnswer": "31/2 (or 15.5)"
+      },
+      "explanation": "The mean of a random sample is the best estimate of the mean of the whole population. The mean amount spent by the customers in the sample was $\\frac{620}{40} = 15.5$ dollars."
+    },
+    {
+      "id": "M-1246",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "Based on a random sample of the packages a store shipped in May, the mean weight of all the packages it shipped in May is estimated to be $3.2$ pounds. When the margin of error is included, the greatest plausible value for this mean is $3.6$ pounds. What is the margin of error, in pounds?",
+      "acceptedAnswers": {
+        "exactRational": "2/5",
+        "acceptedDecimals": [
+          "0.4"
+        ],
+        "displayAnswer": "2/5 (or 0.4)"
+      },
+      "explanation": "The greatest plausible value is the estimate plus the margin of error. So the margin of error is $3.6 - 3.2 = 0.4$ pound."
+    },
+    {
+      "id": "M-1247",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In a survey of a random sample of the members of a large gym, $48\\%$ said that they usually exercise in the morning. The margin of error for this result is $4$ percentage points. Which of the following is a plausible value for the percent of all the members of the gym who usually exercise in the morning?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$42\\%$"
+        },
+        {
+          "id": "B",
+          "text": "$45\\%$"
+        },
+        {
+          "id": "C",
+          "text": "$53\\%$"
+        },
+        {
+          "id": "D",
+          "text": "$56\\%$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The plausible values are from $48 - 4 = 44$ percent to $48 + 4 = 52$ percent. Of the choices, only $45\\%$ is in this range.\n\nChoice A is incorrect. This is less than the least plausible value, $44\\%$.\n\nChoice C is incorrect. This is greater than the greatest plausible value, $52\\%$.\n\nChoice D is incorrect. This is $48 + 2(4)$ percent. It adds the margin of error twice."
+    },
+    {
+      "id": "M-1248",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A teacher wants to estimate the mean number of minutes per week that all the students at a school spend exercising. The teacher asks the $30$ members of the track team and finds the mean of their answers. Which of the following best explains why this mean is likely NOT a good estimate for all the students at the school?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The members of the track team were not chosen at random from all the students and probably exercise more than most students do."
+        },
+        {
+          "id": "B",
+          "text": "The members of the track team probably exercise less than most students do."
+        },
+        {
+          "id": "C",
+          "text": "A mean can never be estimated from a sample."
+        },
+        {
+          "id": "D",
+          "text": "The teacher should have asked for the number of hours instead of the number of minutes."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. A sample gives a good estimate for a population when it is chosen at random from that population. Here, only members of the track team were asked. They train for their sport, so their mean is probably greater than the mean for all the students at the school.\n\nChoice B is incorrect. Members of a track team train regularly, so they are likely to exercise more than most students, not less.\n\nChoice C is incorrect. The mean of a random sample is commonly used to estimate the mean of a population. The problem is how this sample was chosen.\n\nChoice D is incorrect. Using hours instead of minutes only changes the unit. It does not change who was asked."
+    },
+    {
+      "id": "M-1249",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A gardener planted a random sample of the seeds from a bag, and $3$ out of every $4$ of the planted seeds sprouted. The bag originally held $600$ seeds. Based on the sample, which of the following is the best estimate of the number of the $600$ seeds that would NOT sprout if all of them were planted?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$75$"
+        },
+        {
+          "id": "B",
+          "text": "$150$"
+        },
+        {
+          "id": "C",
+          "text": "$200$"
+        },
+        {
+          "id": "D",
+          "text": "$450$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. If $3$ out of every $4$ seeds sprout, then $1$ out of every $4$ does not. The estimate is $\\frac{1}{4}(600) = 150$ seeds.\n\nChoice A is incorrect. This is $\\frac{1}{8}$ of $600$, which is half of the correct estimate.\n\nChoice C is incorrect. This is $\\frac{600}{3}$. It divides by the number of seeds that sprout out of every $4$, instead of finding the fraction that do not sprout.\n\nChoice D is incorrect. This is $\\frac{3}{4}(600)$, which estimates the number of seeds that would sprout."
+    },
+    {
+      "id": "M-1250",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Based on a random sample of the tomato plants in a greenhouse, the mean height of all the tomato plants in the greenhouse is estimated to be $64$ centimeters, with an associated margin of error of $2$ centimeters. A worker claims that the mean height of all the tomato plants in the greenhouse is $67$ centimeters. Which of the following is true about the claim?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It is plausible, because $67$ is close to $64$."
+        },
+        {
+          "id": "B",
+          "text": "It is plausible, because at least one plant in the greenhouse could be $67$ centimeters tall."
+        },
+        {
+          "id": "C",
+          "text": "It is not plausible, because $67$ is greater than $66$."
+        },
+        {
+          "id": "D",
+          "text": "It is not plausible, because the mean height must be exactly $64$ centimeters."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The plausible values for the mean height are from $64 - 2 = 62$ centimeters to $64 + 2 = 66$ centimeters. Since $67$ is greater than $66$, the claim is not plausible based on the sample.\n\nChoice A is incorrect. A value is plausible when it is within the margin of error, $2$, of the estimate. The difference between $67$ and $64$ is $3$.\n\nChoice B is incorrect. The claim is about the mean height of all the plants, not about the height of one plant.\n\nChoice D is incorrect. The estimate from a sample is not exact. Any value from $62$ to $66$ centimeters is plausible for the mean."
+    },
+    {
       "id": "M-0341",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -898,6 +1123,352 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is correct. The plausible values for a mean are within the margin of error of the estimate. For Model Y, they are from $51.6 - 1.9 = 49.7$ hours to $51.6 + 1.9 = 53.5$ hours. This range includes $50$ hours.\n\nChoice A is incorrect. The greatest plausible value for Model W is $47.2 + 1.5 = 48.7$ hours, which is less than $50$ hours.\n\nChoice B is incorrect. The estimate for Model X is closest to $50$ hours, but its margin of error is small. The greatest plausible value is $48.9 + 0.8 = 49.7$ hours.\n\nChoice D is incorrect. The least plausible value for Model Z is $52.4 - 2.1 = 50.3$ hours, which is greater than $50$ hours."
+    },
+    {
+      "id": "M-1251",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A city has $40{,}000$ registered voters. In a random sample of these voters, $45\\%$ said that they support building a new bridge. The margin of error for this result is $3$ percentage points. Based on the survey, what is the greatest plausible number of the $40{,}000$ registered voters who support building the bridge?",
+      "acceptedAnswers": {
+        "exactRational": "19200",
+        "acceptedDecimals": [
+          "19200"
+        ],
+        "displayAnswer": "19200"
+      },
+      "explanation": "The greatest plausible percent is $45 + 3 = 48$ percent. Since $0.48(40{,}000) = 19{,}200$, the greatest plausible number of registered voters who support building the bridge is $19{,}200$."
+    },
+    {
+      "id": "M-1252",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "An agricultural scientist measured the yields of a random sample of plots of each of two varieties of wheat grown on a large farm. The table shows the estimated mean yield for all the plots of each variety on the farm and the associated margin of error. Which conclusion is best supported by the data?",
+      "assets": [
+        {
+          "id": "M-1252-T1",
+          "kind": "table",
+          "title": "Mean yield of two varieties of wheat",
+          "altText": "Table with columns variety, estimated mean yield in bushels per acre, and margin of error in bushels per acre. P: 62, 3. Q: 54, 2.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Mean yield of two varieties of wheat",
+            "headers": [
+              "Variety",
+              "Estimated mean yield (bushels per acre)",
+              "Margin of error (bushels per acre)"
+            ],
+            "rows": [
+              [
+                "P",
+                "$62$",
+                "$3$"
+              ],
+              [
+                "Q",
+                "$54$",
+                "$2$"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every plot of variety P has a greater yield than every plot of variety Q."
+        },
+        {
+          "id": "B",
+          "text": "The mean yield for all the plots of variety P is greater than the mean yield for all the plots of variety Q."
+        },
+        {
+          "id": "C",
+          "text": "The mean yield for all the plots of variety Q could plausibly be greater than the mean yield for all the plots of variety P."
+        },
+        {
+          "id": "D",
+          "text": "The mean yields for all the plots of the two varieties are plausibly equal."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The plausible values for the mean yield are from $59$ to $65$ bushels per acre for variety P and from $52$ to $56$ bushels per acre for variety Q. Every plausible value for variety P is greater than every plausible value for variety Q, so the data support the conclusion that the mean yield is greater for variety P.\n\nChoice A is incorrect. The estimates are about the mean yields. They do not show that every single plot of variety P has a greater yield.\n\nChoice C is incorrect. The greatest plausible mean for variety Q is $56$, which is less than the least plausible mean for variety P, $59$.\n\nChoice D is incorrect. The two ranges of plausible values, $59$ to $65$ and $52$ to $56$, do not overlap, so it is not plausible that the means are equal."
+    },
+    {
+      "id": "M-1253",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A polling group took three random samples of different sizes from the same population and asked the same question each time. The table shows the size of each sample and the margin of error for two of the samples. Which of the following is most likely the margin of error, in percentage points, for sample 3?",
+      "assets": [
+        {
+          "id": "M-1253-T1",
+          "kind": "table",
+          "title": "Sample sizes and margins of error",
+          "altText": "Table with columns sample, number of people, and margin of error in percentage points. Sample 1: 150 people, 8. Sample 2: 600 people, 4. Sample 3: 2,400 people, margin of error not given, shown as a question mark.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Sample sizes and margins of error",
+            "headers": [
+              "Sample",
+              "Number of people",
+              "Margin of error (percentage points)"
+            ],
+            "rows": [
+              [
+                "1",
+                "$150$",
+                "$8$"
+              ],
+              [
+                "2",
+                "$600$",
+                "$4$"
+              ],
+              [
+                "3",
+                "$2{,}400$",
+                "?"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2$"
+        },
+        {
+          "id": "B",
+          "text": "$4$"
+        },
+        {
+          "id": "C",
+          "text": "$8$"
+        },
+        {
+          "id": "D",
+          "text": "$16$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. For random samples from the same population, the margin of error generally gets smaller as the sample size gets larger. Sample 3 is larger than sample 2, so its margin of error is most likely less than $4$ percentage points. Of the choices, only $2$ is less than $4$.\n\nChoice B is incorrect. This is the margin of error for sample 2. Sample 3 is $4$ times as large, so its margin of error is most likely smaller.\n\nChoice C is incorrect. This is the margin of error for sample 1, which is the smallest of the three samples.\n\nChoice D is incorrect. This is $4(4)$. Sample 3 is $4$ times as large as sample 2, but that does not multiply the margin of error by $4$. The margin of error generally decreases as the sample size increases."
+    },
+    {
+      "id": "M-1254",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "To estimate how many turtles live on an island, a researcher marked the shells of $60$ of the turtles and released them. A month later, the researcher found marks on $12$ of the turtles in a random sample of $150$ turtles on the island. Assuming that the number of turtles and the number of marked turtles did not change during the month, what is the best estimate of the total number of turtles on the island?",
+      "acceptedAnswers": {
+        "exactRational": "750",
+        "acceptedDecimals": [
+          "750"
+        ],
+        "displayAnswer": "750"
+      },
+      "explanation": "In the random sample, $\\frac{12}{150} = 0.08$ of the turtles had marks, so about $8\\%$ of all the turtles on the island have marks. Since $60$ turtles have marks, $0.08N = 60$, where $N$ is the total number of turtles. So $N = \\frac{60}{0.08} = 750$."
+    },
+    {
+      "id": "M-1255",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A company has $300$ full-time employees and $200$ part-time employees. A manager selected $40$ of the full-time employees at random and recorded how long each one takes to travel to work. Based on this sample, the mean travel time is estimated to be $28$ minutes, with an associated margin of error of $3$ minutes. Which conclusion is best supported by these results?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The mean travel time for all $500$ of the company's employees is between $25$ and $31$ minutes, because the sample was selected at random."
+        },
+        {
+          "id": "B",
+          "text": "Each of the $300$ full-time employees takes between $25$ and $31$ minutes to travel to work."
+        },
+        {
+          "id": "C",
+          "text": "The mean travel time for the $40$ employees in the sample is between $25$ and $31$ minutes, but nothing can be concluded about other employees."
+        },
+        {
+          "id": "D",
+          "text": "It is plausible that the mean travel time for all $300$ full-time employees is $26$ minutes."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The sample was selected at random from the full-time employees, so the result can be generalized to all $300$ full-time employees. The plausible values for their mean travel time are from $28 - 3 = 25$ minutes to $28 + 3 = 31$ minutes, and $26$ is in this range.\n\nChoice A is incorrect. The part-time employees had no chance of being selected, so the result cannot be generalized to all $500$ employees.\n\nChoice B is incorrect. The margin of error is about the mean travel time. Single employees can have much shorter or much longer travel times.\n\nChoice C is incorrect. Because the $40$ employees were selected at random from the full-time employees, the result can be generalized to all the full-time employees."
+    },
+    {
+      "id": "M-1256",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "In a survey, a random sample of $200$ customers of a bank was asked whether they use its phone app. Based on the percent of the sample who said yes and the margin of error, the plausible values for the percent of all the customers of the bank who use the app are from $38\\%$ to $52\\%$. How many of the $200$ customers in the sample said yes?",
+      "acceptedAnswers": {
+        "exactRational": "90",
+        "acceptedDecimals": [
+          "90"
+        ],
+        "displayAnswer": "90"
+      },
+      "explanation": "The percent of the sample who said yes is halfway between the least and the greatest plausible values: $\\frac{38 + 52}{2} = 45$ percent. So $0.45(200) = 90$ customers in the sample said yes."
+    },
+    {
+      "id": "M-1257",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Based on a random sample of the flights that arrived at an airport last year, the mean time passengers waited for their bags is estimated to be $35$ minutes for all the flights that arrived last year, with an associated margin of error of $4$ minutes. If $t$ is the mean waiting time, in minutes, for all these flights, which inequality represents all the plausible values of $t$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$|t - 35| \\le 4$"
+        },
+        {
+          "id": "B",
+          "text": "$|t - 35| \\ge 4$"
+        },
+        {
+          "id": "C",
+          "text": "$|t - 4| \\le 35$"
+        },
+        {
+          "id": "D",
+          "text": "$|t + 35| \\le 4$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The plausible values of $t$ are at most $4$ away from the estimate, $35$. The distance between $t$ and $35$ is $|t - 35|$, so $|t - 35| \\le 4$. This is the same as $31 \\le t \\le 39$.\n\nChoice B is incorrect. This represents the values that are at least $4$ away from $35$, such as $20$ or $50$.\n\nChoice C is incorrect. This switches the estimate and the margin of error. It is the same as $-31 \\le t \\le 39$.\n\nChoice D is incorrect. This represents the values within $4$ of $-35$, which are all negative."
+    },
+    {
+      "id": "M-1258",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A school has $480$ juniors and $200$ seniors. In a random sample of $60$ juniors, $15$ said that they plan to join a club next year. In a random sample of $50$ seniors, $30$ said that they plan to join a club next year. Based on the two samples, what is the best estimate of the total number of juniors and seniors at the school who plan to join a club next year?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$45$"
+        },
+        {
+          "id": "B",
+          "text": "$120$"
+        },
+        {
+          "id": "C",
+          "text": "$240$"
+        },
+        {
+          "id": "D",
+          "text": "$440$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. For the juniors, the estimate is $\\frac{15}{60}(480) = 120$. For the seniors, the estimate is $\\frac{30}{50}(200) = 120$. The estimated total is $120 + 120 = 240$.\n\nChoice A is incorrect. This is $15 + 30$, the number of students in the two samples who plan to join a club, not an estimate for the whole school.\n\nChoice B is incorrect. This is the estimate for only one of the two groups.\n\nChoice D is incorrect. This is the estimated number of juniors and seniors who do not plan to join a club: $680 - 240 = 440$."
+    },
+    {
+      "id": "M-1259",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A company says that the mean battery life of all its headlamps is at least $20$ hours. A magazine tested a random sample of the headlamps. Based on the sample, the mean battery life of all the headlamps is estimated to be $18.6$ hours, with an associated margin of error of $0.9$ hour. Which statement is best supported by the results of the test?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The results do not support what the company says, because every plausible value for the mean battery life is less than $20$ hours."
+        },
+        {
+          "id": "B",
+          "text": "The results do not support what the company says, because no headlamp has a battery life of $20$ hours or more."
+        },
+        {
+          "id": "C",
+          "text": "The results support what the company says, because $20$ hours is within the margin of error of the estimate."
+        },
+        {
+          "id": "D",
+          "text": "The results support what the company says, because the mean battery life is at least $17.7$ hours."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The plausible values for the mean battery life are from $18.6 - 0.9 = 17.7$ hours to $18.6 + 0.9 = 19.5$ hours. All of these values are less than $20$ hours, so the results do not support a mean battery life of at least $20$ hours.\n\nChoice B is incorrect. The estimate is about the mean battery life. Some headlamps could still have a battery life of $20$ hours or more.\n\nChoice C is incorrect. The greatest plausible value is $19.5$ hours, so $20$ hours is not within the margin of error of the estimate.\n\nChoice D is incorrect. A mean of at least $17.7$ hours does not show that the mean is at least $20$ hours. The greatest plausible value is $19.5$ hours."
+    },
+    {
+      "id": "M-1260",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Based on a random sample of the steel cables made at a factory, the mean length of all the cables made there is estimated to be $2.5$ meters, with an associated margin of error of $0.2$ meter. Which of the following gives the range of plausible values for the mean length, in centimeters, of all the cables? ($1$ meter is equal to $100$ centimeters.)",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From $210$ to $290$"
+        },
+        {
+          "id": "B",
+          "text": "From $230$ to $270$"
+        },
+        {
+          "id": "C",
+          "text": "From $248$ to $252$"
+        },
+        {
+          "id": "D",
+          "text": "From $249.8$ to $250.2$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. In centimeters, the estimate is $2.5(100) = 250$ and the margin of error is $0.2(100) = 20$. The plausible values are from $250 - 20 = 230$ centimeters to $250 + 20 = 270$ centimeters.\n\nChoice A is incorrect. This uses a margin of error of $40$ centimeters, which is twice the actual margin of error.\n\nChoice C is incorrect. This uses a margin of error of $2$ centimeters. A margin of error of $0.2$ meter is $20$ centimeters.\n\nChoice D is incorrect. This changes the estimate to centimeters but leaves the margin of error as $0.2$."
+    },
+    {
+      "id": "M-1261",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A farm has $800$ apple trees. In a random sample of these trees, the mean amount of fruit picked per tree was $45$ kilograms, with an associated margin of error of $2$ kilograms. Which of the following gives the range of plausible values for the total amount of fruit, in kilograms, picked from all $800$ trees?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From $34{,}400$ to $37{,}600$"
+        },
+        {
+          "id": "B",
+          "text": "From $35{,}200$ to $36{,}800$"
+        },
+        {
+          "id": "C",
+          "text": "From $35{,}998$ to $36{,}002$"
+        },
+        {
+          "id": "D",
+          "text": "From $36{,}000$ to $37{,}600$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The plausible values for the mean amount per tree are from $43$ to $47$ kilograms. Multiplying by $800$ trees gives a total from $800(43) = 34{,}400$ kilograms to $800(47) = 37{,}600$ kilograms.\n\nChoice B is incorrect. This uses a margin of error of $1$ kilogram per tree instead of $2$ kilograms per tree.\n\nChoice C is incorrect. This adds and subtracts $2$ kilograms from the total. The margin of error is $2$ kilograms for the mean amount per tree, so it must also be multiplied by $800$.\n\nChoice D is incorrect. This starts at the estimate, $800(45) = 36{,}000$. Values less than the estimate are also plausible."
     },
     {
       "id": "M-0351",

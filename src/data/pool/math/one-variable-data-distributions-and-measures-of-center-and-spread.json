@@ -521,6 +521,322 @@
       "explanation": "Choice A is correct. There are $20$ values, so the median is the mean of the 10th and 11th values in order. The first $6$ values are $0$, and the next $9$ values, the 7th through the 15th, are $1$. The 10th and 11th values are both $1$, so the median is $1$.\n\nChoice B is incorrect. This is the mean number of pets: $\\frac{21}{20} = 1.05$.\n\nChoice C is incorrect. This is the median of the four numbers of pets listed in the table, $0$, $1$, $2$, and $3$. It does not count how many students have each number.\n\nChoice D is incorrect. This is the median of the four numbers of students, not of the numbers of pets."
     },
     {
+      "id": "M-1262",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "A dentist recorded the number of minutes that each of $7$ patients waited: $14$, $9$, $21$, $9$, $17$, $30$, and $12$. What is the median waiting time, in minutes, for these patients?",
+      "acceptedAnswers": {
+        "exactRational": "14",
+        "acceptedDecimals": [
+          "14"
+        ],
+        "displayAnswer": "14"
+      },
+      "explanation": "In order from least to greatest, the times are $9$, $9$, $12$, $14$, $17$, $21$, $30$. There are $7$ values, so the median is the fourth one, $14$."
+    },
+    {
+      "id": "M-1263",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "The dot plot shows the number of eggs a small farm collected on each of $15$ days. What is the range of the number of eggs collected per day?",
+      "assets": [
+        {
+          "id": "M-1263-SVG1",
+          "kind": "svg",
+          "title": "Eggs Collected per Day",
+          "altText": "Dot plot titled Eggs Collected per Day. The horizontal axis is labeled Number of eggs, with tick marks from 1 to 9. Each dot is one day. Number of dots: 2 eggs, 2; 3 eggs, 3; 4 eggs, 4; 5 eggs, 3; 6 eggs, 1; 7 eggs, 0; 8 eggs, 2.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 420 198\" width=\"420\" height=\"198\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"420\" height=\"198\" fill=\"#FAFAFA\"/><text x=\"210\" y=\"28\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\">Eggs Collected per Day</text><line x1=\"30\" y1=\"142\" x2=\"390\" y2=\"142\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"50\" y1=\"142\" x2=\"50\" y2=\"148\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"50\" y=\"164\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">1</text><line x1=\"90\" y1=\"142\" x2=\"90\" y2=\"148\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"90\" y=\"164\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">2</text><line x1=\"130\" y1=\"142\" x2=\"130\" y2=\"148\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"130\" y=\"164\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">3</text><line x1=\"170\" y1=\"142\" x2=\"170\" y2=\"148\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"170\" y=\"164\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">4</text><line x1=\"210\" y1=\"142\" x2=\"210\" y2=\"148\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"210\" y=\"164\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">5</text><line x1=\"250\" y1=\"142\" x2=\"250\" y2=\"148\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"250\" y=\"164\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">6</text><line x1=\"290\" y1=\"142\" x2=\"290\" y2=\"148\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"290\" y=\"164\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">7</text><line x1=\"330\" y1=\"142\" x2=\"330\" y2=\"148\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"330\" y=\"164\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">8</text><line x1=\"370\" y1=\"142\" x2=\"370\" y2=\"148\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"370\" y=\"164\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">9</text><circle cx=\"90\" cy=\"130\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"90\" cy=\"112\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"130\" cy=\"130\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"130\" cy=\"112\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"130\" cy=\"94\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"170\" cy=\"130\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"170\" cy=\"112\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"170\" cy=\"94\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"170\" cy=\"76\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"210\" cy=\"130\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"210\" cy=\"112\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"210\" cy=\"94\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"250\" cy=\"130\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"330\" cy=\"130\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"330\" cy=\"112\" r=\"7\" fill=\"#324DC7\"/><text x=\"210\" y=\"186\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">Number of eggs</text></svg>"
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "6",
+        "acceptedDecimals": [
+          "6"
+        ],
+        "displayAnswer": "6"
+      },
+      "explanation": "The range is the greatest value minus the least value. The greatest number of eggs collected in a day was $8$, and the least was $2$, so the range is $8 - 2 = 6$."
+    },
+    {
+      "id": "M-1264",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The mean of a list of $9$ numbers is $8$. Each number in the list is multiplied by $3$ to make a new list. What is the mean of the $9$ numbers in the new list?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$8$"
+        },
+        {
+          "id": "B",
+          "text": "$11$"
+        },
+        {
+          "id": "C",
+          "text": "$24$"
+        },
+        {
+          "id": "D",
+          "text": "$72$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The sum of the original numbers is $9(8) = 72$. Multiplying each number by $3$ multiplies the sum by $3$, so the new sum is $216$. The new mean is $\\frac{216}{9} = 24$, which is $3$ times the original mean.\n\nChoice A is incorrect. This is the mean of the original list. Multiplying every number by $3$ changes the mean.\n\nChoice B is incorrect. This is $8 + 3$. It would be the new mean if $3$ were added to each number instead of multiplied.\n\nChoice D is incorrect. This is the sum of the original numbers, $9(8)$, not the mean of the new list."
+    },
+    {
+      "id": "M-1265",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Each of the following data sets has a mean of $5$. Which data set has the smallest standard deviation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$1, 1, 9, 9$"
+        },
+        {
+          "id": "B",
+          "text": "$4, 5, 5, 6$"
+        },
+        {
+          "id": "C",
+          "text": "$2, 4, 6, 8$"
+        },
+        {
+          "id": "D",
+          "text": "$0, 5, 5, 10$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The standard deviation measures how far the values are from the mean. In the data set $4, 5, 5, 6$, every value is at most $1$ away from the mean, $5$. Each of the other data sets has values that are at least $3$ away from the mean, so this data set has the smallest standard deviation.\n\nChoice A is incorrect. Every value in this data set is $4$ away from the mean, so its standard deviation is much greater.\n\nChoice C is incorrect. The values $2$ and $8$ are each $3$ away from the mean, so the values are more spread out than in choice B.\n\nChoice D is incorrect. Two of the values equal the mean, but $0$ and $10$ are each $5$ away from it, so the values are more spread out than in choice B."
+    },
+    {
+      "id": "M-1266",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "The histogram shows the lengths, in minutes, of the $29$ phone calls a help center received one morning. How many of the calls lasted at least $15$ minutes?",
+      "assets": [
+        {
+          "id": "M-1266-SVG1",
+          "kind": "svg",
+          "title": "Lengths of Phone Calls",
+          "altText": "Histogram titled Lengths of Phone Calls. The horizontal axis is labeled Length of call (minutes) and has tick marks at 0, 5, 10, 15, 20, and 25. The vertical axis is labeled Number of calls and runs from 0 to 10 with grid lines every 1. Bar heights: 0 to 5 minutes, 3 calls; 5 to 10 minutes, 7 calls; 10 to 15 minutes, 9 calls; 15 to 20 minutes, 6 calls; 20 to 25 minutes, 4 calls. Note: Each interval includes its left endpoint but not its right.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 440 330\" width=\"440\" height=\"330\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"440\" height=\"330\" fill=\"#FAFAFA\"/><text x=\"220\" y=\"28\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\">Lengths of Phone Calls</text><line x1=\"70\" y1=\"250\" x2=\"400\" y2=\"250\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"61\" y=\"254\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">0</text><line x1=\"70\" y1=\"230\" x2=\"400\" y2=\"230\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"61\" y=\"234\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">1</text><line x1=\"70\" y1=\"210\" x2=\"400\" y2=\"210\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"61\" y=\"214\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">2</text><line x1=\"70\" y1=\"190\" x2=\"400\" y2=\"190\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"61\" y=\"194\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">3</text><line x1=\"70\" y1=\"170\" x2=\"400\" y2=\"170\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"61\" y=\"174\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">4</text><line x1=\"70\" y1=\"150\" x2=\"400\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"61\" y=\"154\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">5</text><line x1=\"70\" y1=\"130\" x2=\"400\" y2=\"130\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"61\" y=\"134\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">6</text><line x1=\"70\" y1=\"110\" x2=\"400\" y2=\"110\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"61\" y=\"114\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">7</text><line x1=\"70\" y1=\"90\" x2=\"400\" y2=\"90\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"61\" y=\"94\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">8</text><line x1=\"70\" y1=\"70\" x2=\"400\" y2=\"70\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"61\" y=\"74\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">9</text><line x1=\"70\" y1=\"50\" x2=\"400\" y2=\"50\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"61\" y=\"54\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">10</text><rect x=\"70\" y=\"190\" width=\"66\" height=\"60\" fill=\"#E6EDF8\" stroke=\"#324DC7\" stroke-width=\"2\"/><rect x=\"136\" y=\"110\" width=\"66\" height=\"140\" fill=\"#E6EDF8\" stroke=\"#324DC7\" stroke-width=\"2\"/><rect x=\"202\" y=\"70\" width=\"66\" height=\"180\" fill=\"#E6EDF8\" stroke=\"#324DC7\" stroke-width=\"2\"/><rect x=\"268\" y=\"130\" width=\"66\" height=\"120\" fill=\"#E6EDF8\" stroke=\"#324DC7\" stroke-width=\"2\"/><rect x=\"334\" y=\"170\" width=\"66\" height=\"80\" fill=\"#E6EDF8\" stroke=\"#324DC7\" stroke-width=\"2\"/><line x1=\"70\" y1=\"250\" x2=\"400\" y2=\"250\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"70\" y1=\"250\" x2=\"70\" y2=\"50\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"70\" y=\"268\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">0</text><text x=\"136\" y=\"268\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">5</text><text x=\"202\" y=\"268\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">10</text><text x=\"268\" y=\"268\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">15</text><text x=\"334\" y=\"268\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">20</text><text x=\"400\" y=\"268\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">25</text><text x=\"235\" y=\"292\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">Length of call (minutes)</text><text x=\"235\" y=\"314\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"middle\">Each interval includes its left endpoint but not its right.</text><text x=\"24\" y=\"150\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\" transform=\"rotate(-90 24 150)\">Number of calls</text></svg>"
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "10",
+        "acceptedDecimals": [
+          "10"
+        ],
+        "displayAnswer": "10"
+      },
+      "explanation": "The calls that lasted at least $15$ minutes are in the last two intervals, $15$ to $20$ minutes and $20$ to $25$ minutes. These bars have heights of $6$ and $4$, so $6 + 4 = 10$ calls lasted at least $15$ minutes."
+    },
+    {
+      "id": "M-1267",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The box plot summarizes the ages, in years, of the $60$ members of a chess club. What is the median age, in years, of the members?",
+      "assets": [
+        {
+          "id": "M-1267-SVG1",
+          "kind": "svg",
+          "title": "Ages of Chess Club Members",
+          "altText": "Box plot titled Ages of Chess Club Members. The horizontal axis is labeled Age (years) and runs from 0 to 80 with tick marks every 5, labeled every 10. The left whisker starts at the minimum, 10. The box starts at the first quartile, 20. The line inside the box is at the median, 35. The box ends at the third quartile, 50. The right whisker ends at the maximum, 70.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 440 178\" width=\"440\" height=\"178\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"440\" height=\"178\" fill=\"#FAFAFA\"/><text x=\"220\" y=\"28\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\">Ages of Chess Club Members</text><line x1=\"40\" y1=\"48\" x2=\"40\" y2=\"122\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"40\" y1=\"122\" x2=\"40\" y2=\"128\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"40\" y=\"144\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">0</text><line x1=\"62.8\" y1=\"48\" x2=\"62.8\" y2=\"122\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"62.8\" y1=\"122\" x2=\"62.8\" y2=\"128\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"62.8\" y=\"144\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">5</text><line x1=\"85.6\" y1=\"48\" x2=\"85.6\" y2=\"122\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"85.6\" y1=\"122\" x2=\"85.6\" y2=\"128\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"85.6\" y=\"144\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">10</text><line x1=\"108.4\" y1=\"48\" x2=\"108.4\" y2=\"122\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"108.4\" y1=\"122\" x2=\"108.4\" y2=\"128\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"108.4\" y=\"144\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">15</text><line x1=\"131.2\" y1=\"48\" x2=\"131.2\" y2=\"122\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"131.2\" y1=\"122\" x2=\"131.2\" y2=\"128\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"131.2\" y=\"144\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">20</text><line x1=\"154.1\" y1=\"48\" x2=\"154.1\" y2=\"122\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"154.1\" y1=\"122\" x2=\"154.1\" y2=\"128\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"154.1\" y=\"144\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">25</text><line x1=\"176.9\" y1=\"48\" x2=\"176.9\" y2=\"122\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"176.9\" y1=\"122\" x2=\"176.9\" y2=\"128\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"176.9\" y=\"144\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">30</text><line x1=\"199.7\" y1=\"48\" x2=\"199.7\" y2=\"122\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"199.7\" y1=\"122\" x2=\"199.7\" y2=\"128\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"199.7\" y=\"144\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">35</text><line x1=\"222.5\" y1=\"48\" x2=\"222.5\" y2=\"122\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"222.5\" y1=\"122\" x2=\"222.5\" y2=\"128\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"222.5\" y=\"144\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">40</text><line x1=\"245.3\" y1=\"48\" x2=\"245.3\" y2=\"122\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"245.3\" y1=\"122\" x2=\"245.3\" y2=\"128\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"245.3\" y=\"144\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">45</text><line x1=\"268.1\" y1=\"48\" x2=\"268.1\" y2=\"122\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"268.1\" y1=\"122\" x2=\"268.1\" y2=\"128\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"268.1\" y=\"144\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">50</text><line x1=\"290.9\" y1=\"48\" x2=\"290.9\" y2=\"122\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"290.9\" y1=\"122\" x2=\"290.9\" y2=\"128\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"290.9\" y=\"144\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">55</text><line x1=\"313.8\" y1=\"48\" x2=\"313.8\" y2=\"122\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"313.8\" y1=\"122\" x2=\"313.8\" y2=\"128\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"313.8\" y=\"144\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">60</text><line x1=\"336.6\" y1=\"48\" x2=\"336.6\" y2=\"122\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"336.6\" y1=\"122\" x2=\"336.6\" y2=\"128\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"336.6\" y=\"144\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">65</text><line x1=\"359.4\" y1=\"48\" x2=\"359.4\" y2=\"122\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"359.4\" y1=\"122\" x2=\"359.4\" y2=\"128\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"359.4\" y=\"144\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">70</text><line x1=\"382.2\" y1=\"48\" x2=\"382.2\" y2=\"122\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"382.2\" y1=\"122\" x2=\"382.2\" y2=\"128\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"382.2\" y=\"144\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">75</text><line x1=\"405\" y1=\"48\" x2=\"405\" y2=\"122\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"405\" y1=\"122\" x2=\"405\" y2=\"128\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"405\" y=\"144\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">80</text><line x1=\"40\" y1=\"122\" x2=\"405\" y2=\"122\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"85.6\" y1=\"82\" x2=\"131.2\" y2=\"82\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"268.1\" y1=\"82\" x2=\"359.4\" y2=\"82\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"85.6\" y1=\"74\" x2=\"85.6\" y2=\"90\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"359.4\" y1=\"74\" x2=\"359.4\" y2=\"90\" stroke=\"#1B2264\" stroke-width=\"2\"/><rect x=\"131.2\" y=\"66\" width=\"136.9\" height=\"32\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"199.7\" y1=\"66\" x2=\"199.7\" y2=\"98\" stroke=\"#1B2264\" stroke-width=\"2\"/><text x=\"222.5\" y=\"166\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">Age (years)</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$20$"
+        },
+        {
+          "id": "B",
+          "text": "$35$"
+        },
+        {
+          "id": "C",
+          "text": "$40$"
+        },
+        {
+          "id": "D",
+          "text": "$50$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. In a box plot, the line inside the box shows the median. Here, that line is at $35$, so the median age is $35$ years.\n\nChoice A is incorrect. This is the first quartile, which is the left end of the box.\n\nChoice C is incorrect. This is halfway between the least and the greatest ages, $10$ and $70$. The median is shown by the line inside the box.\n\nChoice D is incorrect. This is the third quartile, which is the right end of the box."
+    },
+    {
+      "id": "M-1268",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The mean of the three numbers $5$, $11$, and $k$ is $12$. What is the value of $k$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$8$"
+        },
+        {
+          "id": "B",
+          "text": "$12$"
+        },
+        {
+          "id": "C",
+          "text": "$20$"
+        },
+        {
+          "id": "D",
+          "text": "$36$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The sum of the three numbers is $3(12) = 36$. So $5 + 11 + k = 36$, which means that $k = 36 - 16 = 20$.\n\nChoice A is incorrect. This is the mean of $5$ and $11$. If $k$ were $8$, the mean of the three numbers would also be $8$.\n\nChoice B is incorrect. This is the mean of the three numbers, not the value of $k$. If $k$ were $12$, the sum would be $28$, not $36$.\n\nChoice D is incorrect. This is the sum of all three numbers. The numbers $5$ and $11$ still need to be subtracted."
+    },
+    {
+      "id": "M-1269",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Data set A consists of the values $2$, $4$, $6$, $8$, and $10$. Data set B consists of the values $4$, $5$, $6$, $7$, and $8$. Which of the following is NOT the same for the two data sets?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The mean"
+        },
+        {
+          "id": "B",
+          "text": "The median"
+        },
+        {
+          "id": "C",
+          "text": "The number of values"
+        },
+        {
+          "id": "D",
+          "text": "The range"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The range of data set A is $10 - 2 = 8$, and the range of data set B is $8 - 4 = 4$. The ranges are different. Both data sets have $5$ values, a mean of $6$, and a median of $6$.\n\nChoice A is incorrect. Both data sets have a sum of $30$ and $5$ values, so both means are $6$.\n\nChoice B is incorrect. The third value in order is $6$ in each data set, so both medians are $6$.\n\nChoice C is incorrect. Each data set has $5$ values."
+    },
+    {
+      "id": "M-1270",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "The table shows the number of points that two players scored in each of $5$ games. How much greater is the mean number of points per game for player A than the mean number of points per game for player B?",
+      "assets": [
+        {
+          "id": "M-1270-T1",
+          "kind": "table",
+          "title": "Points scored in five games",
+          "altText": "Table with columns game, player A, and player B. Game 1: 12, 8. Game 2: 15, 11. Game 3: 9, 10. Game 4: 14, 9. Game 5: 10, 12.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Points scored in five games",
+            "headers": [
+              "Game",
+              "Player A",
+              "Player B"
+            ],
+            "rows": [
+              [
+                "$1$",
+                "$12$",
+                "$8$"
+              ],
+              [
+                "$2$",
+                "$15$",
+                "$11$"
+              ],
+              [
+                "$3$",
+                "$9$",
+                "$10$"
+              ],
+              [
+                "$4$",
+                "$14$",
+                "$9$"
+              ],
+              [
+                "$5$",
+                "$10$",
+                "$12$"
+              ]
+            ]
+          }
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "2",
+        "acceptedDecimals": [
+          "2"
+        ],
+        "displayAnswer": "2"
+      },
+      "explanation": "Player A scored $12 + 15 + 9 + 14 + 10 = 60$ points, for a mean of $\\frac{60}{5} = 12$ points per game. Player B scored $8 + 11 + 10 + 9 + 12 = 50$ points, for a mean of $\\frac{50}{5} = 10$ points per game. The difference is $12 - 10 = 2$."
+    },
+    {
+      "id": "M-1271",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A data set consists of the values $20$, $21$, $22$, $23$, and $24$. One more value will be added to the data set. Which of the following values would increase the standard deviation of the data set the most?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$19$"
+        },
+        {
+          "id": "B",
+          "text": "$22$"
+        },
+        {
+          "id": "C",
+          "text": "$25$"
+        },
+        {
+          "id": "D",
+          "text": "$40$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The standard deviation measures how spread out the values are from the mean. The mean of the five values is $22$, and $40$ is much farther from it than any of the other choices are. Adding $40$ spreads out the data the most, so it increases the standard deviation the most.\n\nChoice A is incorrect. This value is only $3$ away from the mean, $22$, so it changes the spread much less than $40$ does.\n\nChoice B is incorrect. This value is equal to the mean. Adding it makes the standard deviation smaller, not greater.\n\nChoice C is incorrect. This value is only $3$ away from the mean, $22$, so it changes the spread much less than $40$ does."
+    },
+    {
       "id": "M-0251",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -1108,6 +1424,302 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is correct. The median time for Route B is $26$ minutes. At least half of the values in a data set are greater than or equal to the median, so at least half of the trips on Route B took $26$ minutes or longer.\n\nChoice B is incorrect. The range is $45 - 12 = 33$ minutes for Route A and $38 - 15 = 23$ minutes for Route B, so it is less for Route B.\n\nChoice C is incorrect. The interquartile range is $30 - 18 = 12$ minutes for Route A and $29 - 20 = 9$ minutes for Route B, so it is greater for Route A.\n\nChoice D is incorrect. The mean times cannot be found from the values in the table, so this statement might not be true."
+    },
+    {
+      "id": "M-1272",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A class of $20$ students took a test, and the mean score for the class was $83$ points. The mean score for $12$ of the students was $80$ points. What was the mean score, in points, for the other $8$ students?",
+      "acceptedAnswers": {
+        "exactRational": "175/2",
+        "acceptedDecimals": [
+          "87.5"
+        ],
+        "displayAnswer": "175/2 (or 87.5)"
+      },
+      "explanation": "The sum of all $20$ scores is $20(83) = 1{,}660$. The sum of the scores for the $12$ students is $12(80) = 960$. The other $8$ students have a total of $1{,}660 - 960 = 700$ points, so their mean score is $\\frac{700}{8} = 87.5$ points."
+    },
+    {
+      "id": "M-1273",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The box plots summarize the numbers of minutes that the members of two running clubs ran last Sunday. Which of the following correctly compares the medians and the ranges of the two data sets?",
+      "assets": [
+        {
+          "id": "M-1273-SVG1",
+          "kind": "svg",
+          "title": "Minutes Run Last Sunday",
+          "altText": "Two box plots titled Minutes Run Last Sunday, on one horizontal axis labeled Time (minutes) that runs from 0 to 60 with tick marks every 5. Club A: minimum 10, first quartile 20, median 30, third quartile 35, maximum 50. Club B: minimum 15, first quartile 25, median 30, third quartile 40, maximum 45.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 440 240\" width=\"440\" height=\"240\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"440\" height=\"240\" fill=\"#FAFAFA\"/><text x=\"220\" y=\"28\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\">Minutes Run Last Sunday</text><line x1=\"90\" y1=\"48\" x2=\"90\" y2=\"184\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"90\" y1=\"184\" x2=\"90\" y2=\"190\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"90\" y=\"206\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">0</text><line x1=\"116.2\" y1=\"48\" x2=\"116.2\" y2=\"184\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"116.2\" y1=\"184\" x2=\"116.2\" y2=\"190\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"116.2\" y=\"206\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">5</text><line x1=\"142.5\" y1=\"48\" x2=\"142.5\" y2=\"184\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"142.5\" y1=\"184\" x2=\"142.5\" y2=\"190\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"142.5\" y=\"206\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">10</text><line x1=\"168.8\" y1=\"48\" x2=\"168.8\" y2=\"184\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"168.8\" y1=\"184\" x2=\"168.8\" y2=\"190\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"168.8\" y=\"206\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">15</text><line x1=\"195\" y1=\"48\" x2=\"195\" y2=\"184\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"195\" y1=\"184\" x2=\"195\" y2=\"190\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"195\" y=\"206\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">20</text><line x1=\"221.2\" y1=\"48\" x2=\"221.2\" y2=\"184\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"221.2\" y1=\"184\" x2=\"221.2\" y2=\"190\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"221.2\" y=\"206\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">25</text><line x1=\"247.5\" y1=\"48\" x2=\"247.5\" y2=\"184\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"247.5\" y1=\"184\" x2=\"247.5\" y2=\"190\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"247.5\" y=\"206\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">30</text><line x1=\"273.8\" y1=\"48\" x2=\"273.8\" y2=\"184\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"273.8\" y1=\"184\" x2=\"273.8\" y2=\"190\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"273.8\" y=\"206\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">35</text><line x1=\"300\" y1=\"48\" x2=\"300\" y2=\"184\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"300\" y1=\"184\" x2=\"300\" y2=\"190\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"300\" y=\"206\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">40</text><line x1=\"326.2\" y1=\"48\" x2=\"326.2\" y2=\"184\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"326.2\" y1=\"184\" x2=\"326.2\" y2=\"190\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"326.2\" y=\"206\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">45</text><line x1=\"352.5\" y1=\"48\" x2=\"352.5\" y2=\"184\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"352.5\" y1=\"184\" x2=\"352.5\" y2=\"190\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"352.5\" y=\"206\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">50</text><line x1=\"378.8\" y1=\"48\" x2=\"378.8\" y2=\"184\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"378.8\" y1=\"184\" x2=\"378.8\" y2=\"190\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"378.8\" y=\"206\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">55</text><line x1=\"405\" y1=\"48\" x2=\"405\" y2=\"184\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"405\" y1=\"184\" x2=\"405\" y2=\"190\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"405\" y=\"206\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">60</text><line x1=\"90\" y1=\"184\" x2=\"405\" y2=\"184\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"142.5\" y1=\"82\" x2=\"195\" y2=\"82\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"273.8\" y1=\"82\" x2=\"352.5\" y2=\"82\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"142.5\" y1=\"74\" x2=\"142.5\" y2=\"90\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"352.5\" y1=\"74\" x2=\"352.5\" y2=\"90\" stroke=\"#1B2264\" stroke-width=\"2\"/><rect x=\"195\" y=\"66\" width=\"78.8\" height=\"32\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"247.5\" y1=\"66\" x2=\"247.5\" y2=\"98\" stroke=\"#1B2264\" stroke-width=\"2\"/><text x=\"78\" y=\"87\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">Club A</text><line x1=\"168.8\" y1=\"144\" x2=\"221.2\" y2=\"144\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"300\" y1=\"144\" x2=\"326.2\" y2=\"144\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"168.8\" y1=\"136\" x2=\"168.8\" y2=\"152\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"326.2\" y1=\"136\" x2=\"326.2\" y2=\"152\" stroke=\"#1B2264\" stroke-width=\"2\"/><rect x=\"221.2\" y=\"128\" width=\"78.8\" height=\"32\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"247.5\" y1=\"128\" x2=\"247.5\" y2=\"160\" stroke=\"#1B2264\" stroke-width=\"2\"/><text x=\"78\" y=\"149\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">Club B</text><text x=\"247.5\" y=\"228\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">Time (minutes)</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "The medians are equal, and the ranges are equal."
+        },
+        {
+          "id": "B",
+          "text": "The medians are equal, and the range is greater for club A."
+        },
+        {
+          "id": "C",
+          "text": "The median is greater for club B, and the ranges are equal."
+        },
+        {
+          "id": "D",
+          "text": "The median is greater for club B, and the range is greater for club A."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The line inside each box is at $30$, so the medians are equal. The range for club A is $50 - 10 = 40$ minutes, and the range for club B is $45 - 15 = 30$ minutes, so the range is greater for club A.\n\nChoice A is incorrect. The interquartile ranges are equal, since $35 - 20 = 15$ and $40 - 25 = 15$. The ranges are $40$ and $30$, which are not equal.\n\nChoice C is incorrect. The box for club B is farther to the right, but both medians are $30$. The ranges are also not equal.\n\nChoice D is incorrect. The range is greater for club A, but both medians are $30$."
+    },
+    {
+      "id": "M-1274",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "The table shows the number of movies that a group of students watched last month. The number of students who watched $3$ movies is $n$. If the mean number of movies watched per student is $2.3$, what is the value of $n$?",
+      "assets": [
+        {
+          "id": "M-1274-T1",
+          "kind": "table",
+          "title": "Movies watched last month",
+          "altText": "Table with columns number of movies and number of students. 1 movie: 5 students. 2 movies: 8 students. 3 movies: n students. 4 movies: 4 students.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Movies watched last month",
+            "headers": [
+              "Number of movies",
+              "Number of students"
+            ],
+            "rows": [
+              [
+                "$1$",
+                "$5$"
+              ],
+              [
+                "$2$",
+                "$8$"
+              ],
+              [
+                "$3$",
+                "$n$"
+              ],
+              [
+                "$4$",
+                "$4$"
+              ]
+            ]
+          }
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "3",
+        "acceptedDecimals": [
+          "3"
+        ],
+        "displayAnswer": "3"
+      },
+      "explanation": "The total number of movies is $1(5) + 2(8) + 3n + 4(4) = 37 + 3n$, and the number of students is $5 + 8 + n + 4 = 17 + n$. So $37 + 3n = 2.3(17 + n)$, or $37 + 3n = 39.1 + 2.3n$. Then $0.7n = 2.1$, and $n = 3$."
+    },
+    {
+      "id": "M-1275",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The dot plot shows the number of emails that each of $15$ employees sent before noon. Which of the following correctly compares the mean and the median of the data?",
+      "assets": [
+        {
+          "id": "M-1275-SVG1",
+          "kind": "svg",
+          "title": "Emails Sent Before Noon",
+          "altText": "Dot plot titled Emails Sent Before Noon. The horizontal axis is labeled Number of emails, with tick marks from 1 to 9. Each dot is one employee. Number of dots: 1 email, 6; 2 emails, 4; 3 emails, 2; 4 emails, 1; 5 emails, 0; 6 emails, 0; 7 emails, 1; 8 emails, 0; 9 emails, 1.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 420 234\" width=\"420\" height=\"234\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"420\" height=\"234\" fill=\"#FAFAFA\"/><text x=\"210\" y=\"28\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\">Emails Sent Before Noon</text><line x1=\"30\" y1=\"178\" x2=\"390\" y2=\"178\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"50\" y1=\"178\" x2=\"50\" y2=\"184\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"50\" y=\"200\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">1</text><line x1=\"90\" y1=\"178\" x2=\"90\" y2=\"184\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"90\" y=\"200\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">2</text><line x1=\"130\" y1=\"178\" x2=\"130\" y2=\"184\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"130\" y=\"200\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">3</text><line x1=\"170\" y1=\"178\" x2=\"170\" y2=\"184\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"170\" y=\"200\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">4</text><line x1=\"210\" y1=\"178\" x2=\"210\" y2=\"184\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"210\" y=\"200\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">5</text><line x1=\"250\" y1=\"178\" x2=\"250\" y2=\"184\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"250\" y=\"200\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">6</text><line x1=\"290\" y1=\"178\" x2=\"290\" y2=\"184\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"290\" y=\"200\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">7</text><line x1=\"330\" y1=\"178\" x2=\"330\" y2=\"184\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"330\" y=\"200\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">8</text><line x1=\"370\" y1=\"178\" x2=\"370\" y2=\"184\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"370\" y=\"200\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">9</text><circle cx=\"50\" cy=\"166\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"50\" cy=\"148\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"50\" cy=\"130\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"50\" cy=\"112\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"50\" cy=\"94\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"50\" cy=\"76\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"90\" cy=\"166\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"90\" cy=\"148\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"90\" cy=\"130\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"90\" cy=\"112\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"130\" cy=\"166\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"130\" cy=\"148\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"170\" cy=\"166\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"290\" cy=\"166\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"370\" cy=\"166\" r=\"7\" fill=\"#324DC7\"/><text x=\"210\" y=\"222\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">Number of emails</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "The mean is less than the median."
+        },
+        {
+          "id": "B",
+          "text": "The mean is equal to the median."
+        },
+        {
+          "id": "C",
+          "text": "The mean is greater than the median."
+        },
+        {
+          "id": "D",
+          "text": "There is not enough information to compare the mean and the median."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. There are $15$ values, so the median is the eighth value in order, which is $2$. The sum of the values is $6(1) + 4(2) + 2(3) + 4 + 7 + 9 = 40$, so the mean is $\\frac{40}{15}$, or about $2.7$. The mean is greater than the median because the values $7$ and $9$ are much larger than the rest.\n\nChoice A is incorrect. The large values $7$ and $9$ pull the mean up, not down. The mean is about $2.7$, and the median is $2$.\n\nChoice B is incorrect. The mean and the median are equal when a data set is perfectly symmetric. This one is not, because a few values are much larger than the rest.\n\nChoice D is incorrect. The dot plot shows every value in the data set, so both the mean and the median can be found."
+    },
+    {
+      "id": "M-1276",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The daily high temperatures in a town last month had a standard deviation of $5$ degrees Celsius. Each temperature is converted from $C$ degrees Celsius to $F$ degrees Fahrenheit using the equation $F = 1.8C + 32$. What is the standard deviation, in degrees Fahrenheit, of the converted temperatures?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$5$"
+        },
+        {
+          "id": "B",
+          "text": "$9$"
+        },
+        {
+          "id": "C",
+          "text": "$37$"
+        },
+        {
+          "id": "D",
+          "text": "$41$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Multiplying every value by $1.8$ multiplies the distance of each value from the mean by $1.8$, so it multiplies the standard deviation by $1.8$. Adding $32$ to every value moves all the values and the mean by the same amount, so it does not change the standard deviation. The new standard deviation is $1.8(5) = 9$.\n\nChoice A is incorrect. Adding $32$ does not change the standard deviation, but multiplying by $1.8$ does.\n\nChoice C is incorrect. This is $5 + 32$. Adding the same number to every value does not change the standard deviation.\n\nChoice D is incorrect. This is $1.8(5) + 32$, which converts $5$ as if it were a single temperature. A standard deviation is not changed by adding $32$."
+    },
+    {
+      "id": "M-1277",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "The numbers in the list $3, 7, x, 12, 18$ are in order from least to greatest. The mean of the list is equal to its median. What is the value of $x$?",
+      "acceptedAnswers": {
+        "exactRational": "10",
+        "acceptedDecimals": [
+          "10"
+        ],
+        "displayAnswer": "10"
+      },
+      "explanation": "The median of the five numbers is the third one, $x$. The mean is $\\frac{3 + 7 + x + 12 + 18}{5} = \\frac{40 + x}{5}$. Setting this equal to $x$ gives $40 + x = 5x$, so $4x = 40$ and $x = 10$. This value is between $7$ and $12$, so the list is in order."
+    },
+    {
+      "id": "M-1278",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The mean of $15$ numbers is $40$. When one of the numbers is removed, the mean of the $14$ numbers that are left is $38$. Which number was removed?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2$"
+        },
+        {
+          "id": "B",
+          "text": "$38$"
+        },
+        {
+          "id": "C",
+          "text": "$42$"
+        },
+        {
+          "id": "D",
+          "text": "$68$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The sum of the $15$ numbers is $15(40) = 600$. The sum of the $14$ numbers that are left is $14(38) = 532$. The number that was removed is $600 - 532 = 68$.\n\nChoice A is incorrect. This is the difference between the two means, not the number that was removed.\n\nChoice B is incorrect. This is the mean of the numbers that are left. If $38$ were removed, the mean of the other $14$ numbers would be greater than $40$.\n\nChoice C is incorrect. This is $40 + 2$. Removing $42$ would lower the mean by only about $0.1$."
+    },
+    {
+      "id": "M-1279",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Data set P consists of the values $4$, $6$, $14$, and $16$. Data set Q consists of the four values in data set P and two more values, $10$ and $10$. Which of the following correctly compares data set Q with data set P?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The mean and the standard deviation are the same for both data sets."
+        },
+        {
+          "id": "B",
+          "text": "The mean is the same, and the standard deviation is greater for data set Q."
+        },
+        {
+          "id": "C",
+          "text": "The mean is the same, and the standard deviation is less for data set Q."
+        },
+        {
+          "id": "D",
+          "text": "The mean is greater for data set Q, and the standard deviation is the same."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The mean of data set P is $\\frac{40}{4} = 10$, and the mean of data set Q is $\\frac{60}{6} = 10$, so the means are the same. The two values that are added are equal to the mean, so data set Q has more of its values close to the mean. This makes its standard deviation less than that of data set P.\n\nChoice A is incorrect. The means are the same, but the two values that are added have a distance of $0$ from the mean, which lowers the standard deviation.\n\nChoice B is incorrect. The standard deviation is greater when values are farther from the mean. The two values that are added are exactly at the mean.\n\nChoice D is incorrect. The sum is greater for data set Q, but it also has more values. Both means are $10$."
+    },
+    {
+      "id": "M-1280",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "In a survey of $30$ households, the mean number of pets per household was $1.5$. Of these households, $12$ have no pets. What is the mean number of pets per household for the households that have at least one pet?",
+      "acceptedAnswers": {
+        "exactRational": "5/2",
+        "acceptedDecimals": [
+          "2.5"
+        ],
+        "displayAnswer": "5/2 (or 2.5)"
+      },
+      "explanation": "The total number of pets is $30(1.5) = 45$. The number of households that have at least one pet is $30 - 12 = 18$, and all $45$ pets belong to them. The mean for these households is $\\frac{45}{18} = 2.5$."
+    },
+    {
+      "id": "M-1281",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A swimmer's times, in seconds, in the first $5$ races of a season were $26$, $25$, $23$, $24$, and $25$. The swimmer wants the mean time for the first $6$ races to be at most $24$ seconds. What is the greatest time, in seconds, that the swimmer can have in the sixth race to reach this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$18$"
+        },
+        {
+          "id": "B",
+          "text": "$21$"
+        },
+        {
+          "id": "C",
+          "text": "$23$"
+        },
+        {
+          "id": "D",
+          "text": "$24$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. For a mean of at most $24$ seconds, the sum of the $6$ times can be at most $6(24) = 144$ seconds. The sum of the first $5$ times is $26 + 25 + 23 + 24 + 25 = 123$ seconds. The greatest time for the sixth race is $144 - 123 = 21$ seconds.\n\nChoice A is incorrect. A time of $18$ seconds would reach the goal, but it is not the greatest time that does.\n\nChoice C is incorrect. With a time of $23$ seconds, the mean would be $\\frac{146}{6}$, which is greater than $24$ seconds.\n\nChoice D is incorrect. This is the goal for the mean. With a time of $24$ seconds, the mean would be $\\frac{147}{6} = 24.5$ seconds, which is greater than $24$ seconds."
     },
     {
       "id": "M-0261",
