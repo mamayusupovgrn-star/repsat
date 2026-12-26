@@ -2376,6 +2376,11 @@ a.a-topic:hover {
   margin-top: 40px;
 }
 
+.p-results > .t-quiet {
+  display: block;
+  margin: 24px auto 0;
+}
+
 .p-level {
   margin-top: 32px;
 }

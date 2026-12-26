@@ -8,6 +8,7 @@ import {
   PRACTICE_TESTS_STORAGE_KEY,
   RUN_HISTORY_STORAGE_KEY,
   TEST_DATE_STORAGE_KEY,
+  TOPIC_ANSWERS_STORAGE_KEY,
 } from "../storage/storage-schema";
 import { type Bundle, isValidValue, MAX_SYNCED_TESTS, SYNC_KEYS, type SyncKey } from "./keys";
 
@@ -67,6 +68,16 @@ function combineLearned(local: Dict, remote: Dict): string {
   return JSON.stringify(out);
 }
 
+/** The newer answer to each question; an emptied one is an answer too, so starting over isn't undone */
+function combineTopicAnswers(local: Dict, remote: Dict): string {
+  const at = (entry: unknown) => (isDict(entry) ? num(entry.at) : -1);
+  const out: Dict = { ...remote, ...local };
+  for (const id of Object.keys(local)) {
+    if (at(remote[id]) > at(local[id])) out[id] = remote[id];
+  }
+  return JSON.stringify(out);
+}
+
 function combineActivity(local: Dict, remote: Dict): string {
   const out: Dict = { ...remote, ...local };
   for (const day of Object.keys(local)) {
@@ -89,6 +100,8 @@ export function combine(key: SyncKey, local: string, remote: string): string {
       return combineMistakes(JSON.parse(local), JSON.parse(remote));
     case LEARNED_STORAGE_KEY:
       return combineLearned(JSON.parse(local), JSON.parse(remote));
+    case TOPIC_ANSWERS_STORAGE_KEY:
+      return combineTopicAnswers(JSON.parse(local), JSON.parse(remote));
     case ACTIVITY_STORAGE_KEY:
       return combineActivity(JSON.parse(local), JSON.parse(remote));
     case DAILY_STORAGE_KEY:
@@ -102,6 +115,7 @@ const EMPTY: Partial<Record<SyncKey, string>> = {
   [PRACTICE_TESTS_STORAGE_KEY]: "[]",
   [MISTAKES_STORAGE_KEY]: "{}",
   [LEARNED_STORAGE_KEY]: "{}",
+  [TOPIC_ANSWERS_STORAGE_KEY]: "{}",
   [ACTIVITY_STORAGE_KEY]: "{}",
   [DAILY_STORAGE_KEY]: "{}",
   [GOAL_STORAGE_KEY]: "{}",

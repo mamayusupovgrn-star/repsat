@@ -1,14 +1,22 @@
-import type { ReactNode } from "react";
+import { useState, type ReactNode } from "react";
 import type { Question } from "../../data/schemas/question-schema";
 import type { GradedQuestionResult } from "../../engine/scoring-engine";
 import { Liquid } from "../app/Liquid";
 import { AnswerReview } from "../summary/AnswerReview";
 import { useReviewStep } from "../summary/useReviewStep";
+import { ConfirmDialog } from "../exam/ConfirmDialog";
 import { SyncNudge } from "../sync/SyncNudge";
 import { DIFFICULTY } from "./difficulty";
 
 const LEVELS = ["easy", "medium", "hard"] as const;
 const WORDS = { correct: "Correct", incorrect: "Incorrect", unanswered: "Not done" } as const;
+
+/** Where to go on: after the last answer, or back to the first question left out when the end was reached */
+export function nextLeft(done: boolean[]): number | undefined {
+  const after = done.lastIndexOf(true) + 1;
+  const next = after < done.length ? after : done.indexOf(false);
+  return next < 0 ? undefined : next;
+}
 
 export interface PracticeResultsProps {
   title: string;
@@ -18,11 +26,13 @@ export interface PracticeResultsProps {
   /** Shown when this set finished a mistake */
   learned?: ReactNode;
   onOpen: (index: number) => void;
+  /** Clears the answers of a set that remembers them */
+  onStartOver?: () => void;
   onExit: () => void;
 }
 
 /** After a practice set: the score of what was answered, the next step, and every question on a map by level */
-export function PracticeResults({ title, questions, results, learned, onOpen, onExit }: PracticeResultsProps) {
+export function PracticeResults({ title, questions, results, learned, onOpen, onStartOver, onExit }: PracticeResultsProps) {
   const { review, open: openReview, close: closeReview } = useReviewStep<{ opener: HTMLElement }>();
   const indexesOf = (outcome: GradedQuestionResult["outcome"]) => results.flatMap((r, i) => (r.outcome === outcome ? [i] : []));
   const right = indexesOf("correct").length;
@@ -30,9 +40,14 @@ export function PracticeResults({ title, questions, results, learned, onOpen, on
   const left = indexesOf("unanswered");
   const answered = right + missed.length;
 
-  // On from the last answer; past the end, back to the first one left out
-  const lastAnswered = results.reduce((last, r, i) => (r.outcome === "unanswered" ? last : i), -1);
-  const next = left.find((i) => i > lastAnswered) ?? left[0];
+  const next = nextLeft(results.map((r) => r.outcome !== "unanswered"));
+
+  const [asking, setAsking] = useState(false);
+  const startOver = onStartOver && answered > 0 && (
+    <button type="button" className="t-quiet" onClick={() => setAsking(true)}>
+      Start over
+    </button>
+  );
 
   // A topic goes from easy to hard. The mistakes come in any order, so they stay one map.
   const byLevel = questions.every((q, i) => i === 0 || LEVELS.indexOf(questions[i - 1].difficulty) <= LEVELS.indexOf(q.difficulty));
@@ -82,6 +97,7 @@ export function PracticeResults({ title, questions, results, learned, onOpen, on
               Done
             </button>
           )}
+          {next === undefined && startOver}
         </div>
         <p className="v-legend">
           {legend.map(([outcome, word, count]) => (
@@ -111,8 +127,18 @@ export function PracticeResults({ title, questions, results, learned, onOpen, on
             </ol>
           </div>
         ))}
+        {next !== undefined && startOver}
         <SyncNudge />
       </section>
+      <ConfirmDialog
+        isOpen={asking}
+        title={`Start ${title} over?`}
+        body="This clears your answers here and begins at question 1. Your mistakes and your streak stay."
+        cancelLabel="Keep my answers"
+        confirmLabel="Start over"
+        onCancel={() => setAsking(false)}
+        onConfirm={() => onStartOver?.()}
+      />
       {review && (
         <AnswerReview
           title={title}

@@ -3,6 +3,7 @@ import { ArrowLeft, X } from "lucide-react";
 import type { Question, QuestionAsset } from "../../data/schemas/question-schema";
 import { addOrReplaceHighlight, deleteHighlight, updateHighlight, type HighlightRecord } from "../../engine/highlight-engine";
 import { gradeSingleQuestion } from "../../engine/scoring-engine";
+import type { TopicAnswers } from "../../progress/topic-answers";
 import { DiagramZoomModal } from "../exam/DiagramZoomModal";
 import { GridInInput } from "../exam/GridInInput";
 import { MathText } from "../exam/MathText";
@@ -17,7 +18,7 @@ import { INITIAL_CALCULATOR_STATE } from "../tools/calculator-state";
 import { GraphingCalculator } from "../tools/GraphingCalculator";
 import { ReferenceSheetModal } from "../tools/ReferenceSheetModal";
 import { DIFFICULTY } from "./difficulty";
-import { PracticeResults } from "./PracticeResults";
+import { nextLeft, PracticeResults } from "./PracticeResults";
 
 type Choice = "A" | "B" | "C" | "D";
 
@@ -101,6 +102,13 @@ export interface PracticePlayerProps {
   onResult: (question: Question, answer: string | null, correct: boolean) => string | { note: string; learned: number } | void;
   onExit: () => void;
   finishLabel: string;
+  /** Keeps the answers for the next visit. The set then opens where it was left, or on the results when all is done. */
+  memory?: {
+    load: () => TopicAnswers;
+    /** Gets only the answers that changed */
+    save: (answers: TopicAnswers) => void;
+    startOver: () => void;
+  };
 }
 
 interface Graded {
@@ -116,15 +124,25 @@ const isAnswered = (answer: string | null | undefined) => Boolean(answer && answ
  * unchecked are graded when the set ends, and unanswered ones are skipped.
  * A one-question set (the daily question) is Check, then finish.
  */
-export function PracticePlayer({ title, questions, onResult, onExit, finishLabel }: PracticePlayerProps) {
-  const [index, setIndex] = useState(0);
-  const [answers, setAnswers] = useState<Array<string | null>>(() => questions.map(() => null));
-  const [graded, setGraded] = useState<Array<Graded | undefined>>(() => questions.map(() => undefined));
+export function PracticePlayer({ title, questions, onResult, onExit, finishLabel, memory }: PracticePlayerProps) {
+  const [remembered] = useState(() => {
+    const saved = memory?.load() ?? {};
+    return questions.map(({ id }) => saved[id]);
+  });
+  const [index, setIndex] = useState(
+    () => nextLeft(remembered.map(Boolean)) ?? Math.max(0, remembered.findIndex((entry) => !entry.checked)),
+  );
+  const [answers, setAnswers] = useState<Array<string | null>>(() => remembered.map((entry) => entry?.answer ?? null));
+  const [graded, setGraded] = useState<Array<Graded | undefined>>(() =>
+    remembered.map((entry, i) =>
+      entry?.checked ? { correct: gradeSingleQuestion(questions[i], entry.answer).outcome === "correct" } : undefined,
+    ),
+  );
   const [crossedOut, setCrossedOut] = useState<Choice[][]>(() => questions.map(() => []));
   const [bookmarked, setBookmarked] = useState<boolean[]>(() => questions.map(() => false));
-  const [seconds, setSeconds] = useState<number[]>(() => questions.map(() => 0));
+  const [seconds, setSeconds] = useState<number[]>(() => remembered.map((entry) => entry?.seconds ?? 0));
   const [crossOutMode, setCrossOutMode] = useState(false);
-  const [finished, setFinished] = useState(false);
+  const [finished, setFinished] = useState(() => remembered.every((entry) => entry?.checked));
   // Where a mistake was just learned: its animation plays there once
   const [justLearned, setJustLearned] = useState<number | "end" | null>(null);
   const resultRef = useRef<HTMLDivElement>(null);
@@ -154,6 +172,23 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
     }, 1000);
     return () => window.clearInterval(timer);
   }, [index, finished, result]);
+
+  // Every answer is kept as it is given, so closing the page at any moment loses nothing
+  const kept = useRef(remembered);
+  const keep = memory?.save;
+  useEffect(() => {
+    if (!keep) return;
+    const changed: TopicAnswers = {};
+    kept.current = questions.map(({ id }, i) => {
+      const before = kept.current[i];
+      const now = { answer: answers[i] ?? "", checked: Boolean(graded[i]), seconds: seconds[i] };
+      if (now.answer === (before?.answer ?? "") && now.checked === Boolean(before?.checked)) return before;
+      return (changed[id] = now);
+    });
+    if (Object.keys(changed).length > 0) keep(changed);
+    // The clock alone is no reason to save
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [answers, graded]);
 
   const update = <T,>(list: T[], at: number, value: T) => list.map((item, i) => (i === at ? value : item));
 
@@ -221,6 +256,7 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
             setFinished(false);
             goTo(at);
           }}
+          onStartOver={memory?.startOver}
           onExit={onExit}
         />
       </PlayerFrame>
