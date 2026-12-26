@@ -16,12 +16,10 @@ import { TestFrame } from "./TestFrame";
 import { INITIAL_CALCULATOR_STATE } from "../tools/calculator-state";
 import { GraphingCalculator } from "../tools/GraphingCalculator";
 import { ReferenceSheetModal } from "../tools/ReferenceSheetModal";
-import { SyncNudge } from "../sync/SyncNudge";
-import { snippet } from "./snippet";
+import { DIFFICULTY } from "./difficulty";
+import { PracticeResults } from "./PracticeResults";
 
 type Choice = "A" | "B" | "C" | "D";
-
-export const DIFFICULTY = { easy: "Easy", medium: "Medium", hard: "Hard" } as const;
 
 /** Full-screen frame for the screens around the questions: close button and title */
 export function PlayerFrame({
@@ -196,51 +194,35 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
   };
 
   if (finished) {
-    const right = graded.filter((g) => g?.correct).length;
     const learned = graded.flatMap((g) => g?.learned ?? []);
     return (
       <PlayerFrame title={title} onExit={onExit}>
-        <section className="a-summary" aria-labelledby="summary-title">
-          <h1 id="summary-title" className="a-h1 a-num">
-            {right} of {questions.length} correct
-          </h1>
-          {learned.length > 0 && <Learned count={learned.length} total={Math.max(...learned)} fresh={justLearned === "end"} />}
-          <ol className="a-summary-list">
-            {questions.map((q, i) => {
-              const g = graded[i];
-              const state = g ? (g.correct ? "correct" : "wrong") : "skipped";
-              return (
-                <li key={q.id}>
-                  <button
-                    type="button"
-                    className="a-summary-row"
-                    data-state={state}
-                    onClick={() => {
-                      setFinished(false);
-                      goTo(i);
-                    }}
-                  >
-                    <span className="a-summary-num a-num">{i + 1}</span>
-                    <span className="a-summary-topic">
-                      {snippet(q)}
-                      <span className="a-sub">
-                        {q.domain}
-                        {g?.note && ` · ${g.note}`}
-                      </span>
-                    </span>
-                    <span className="a-summary-state">
-                      {state === "correct" ? "Correct" : state === "wrong" ? "Incorrect" : "Skipped"}
-                    </span>
-                  </button>
-                </li>
-              );
-            })}
-          </ol>
-          <button type="button" className="a-btn a-btn-primary" onClick={onExit}>
-            Done
-          </button>
-          <SyncNudge />
-        </section>
+        <PracticeResults
+          title={title}
+          questions={questions}
+          results={questions.map((q, i) => {
+            const submittedAnswer = isAnswered(answers[i]) ? answers[i] : null;
+            return {
+              ...gradeSingleQuestion(q, submittedAnswer),
+              questionId: q.id,
+              questionNumber: i + 1,
+              section: q.section,
+              domain: q.domain,
+              type: q.type,
+              submittedAnswer,
+              flagged: bookmarked[i],
+              seconds: seconds[i],
+            };
+          })}
+          learned={
+            learned.length > 0 && <Learned count={learned.length} total={Math.max(...learned)} fresh={justLearned === "end"} />
+          }
+          onOpen={(at) => {
+            setFinished(false);
+            goTo(at);
+          }}
+          onExit={onExit}
+        />
       </PlayerFrame>
     );
   }

@@ -1785,27 +1785,6 @@ a.a-topic:hover {
   white-space: nowrap;
 }
 
-.a-summary-num {
-  display: grid;
-  flex-shrink: 0;
-  place-items: center;
-  width: 32px;
-  height: 32px;
-  border-radius: 50%;
-  color: var(--ink-soft);
-  font-size: 13px;
-}
-
-.a-summary-row[data-state="correct"] .a-summary-num {
-  background-color: var(--color-success-bg);
-  color: var(--color-success-text);
-}
-
-.a-summary-row[data-state="wrong"] .a-summary-num {
-  background-color: var(--color-error-bg);
-  color: var(--color-error-text);
-}
-
 .a-player-main {
   flex: 1;
   width: min(1168px, 100%);
@@ -2369,45 +2348,63 @@ a.a-topic:hover {
   margin-top: 28px;
 }
 
-.a-summary-list {
-  margin: 36px 0 32px;
+/* After a practice set: the score, the next step, and every question by level */
+.p-results .r-hero {
+  margin-top: 0;
+  justify-items: center;
+  text-align: center;
 }
 
-.a-summary-row {
+.p-results h1 > span {
+  display: block;
+}
+
+.p-results .r-score-num[data-words] {
+  font-size: clamp(36px, 6vw, 56px);
+}
+
+.p-actions {
   display: flex;
-  align-items: center;
-  gap: 16px;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.p-results > .v-legend {
+  justify-content: center;
+  margin-top: 40px;
+}
+
+.p-level {
+  margin-top: 32px;
+}
+
+.p-level .v-map {
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  gap: 8px;
+  max-width: none;
+  margin-top: 14px;
+}
+
+.p-level .v-tile {
   width: 100%;
-  min-height: 68px;
-  padding: 12px 4px 12px 0;
-  border-top: 1px solid var(--line);
-  text-align: left;
-  cursor: pointer;
-  transition: padding 0.4s var(--move);
+  height: 40px;
+  border-radius: 10px;
+  font-size: 14px;
 }
 
-.a-summary-row:hover {
-  padding-left: 8px;
+/* Lighter than after a test: a topic can have 140 of them */
+.p-results .v-tile[data-outcome="incorrect"] {
+  background-color: var(--color-error-bg);
+  color: var(--color-error-text);
+  box-shadow: inset 0 0 0 1.5px var(--color-error-text);
 }
 
-.a-summary-num {
+.p-results .v-tile[data-outcome="unanswered"] {
+  border: 0;
   background-color: var(--surface-2);
 }
-
-.a-summary-topic {
-  display: grid;
-  flex: 1;
-  min-width: 0;
-  line-height: 1.35;
-}
-
-.a-summary-state {
-  color: var(--ink-soft);
-  font-size: 15px;
-}
-
-.a-summary-row[data-state="correct"] .a-summary-state { color: var(--color-success-text); }
-.a-summary-row[data-state="wrong"] .a-summary-state { color: var(--color-error-text); }
 
 /* ---------- Full practice test: around the modules, in the test's own light look ---------- */
 #pt-heading:focus {

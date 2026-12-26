@@ -6,7 +6,7 @@ import type { Question } from "../data/schemas/question-schema";
 import { toIsoDay } from "../progress/dates";
 import { learnedMistakes, loadMistakes, removeMistake, restoreMistake, type MistakeEntry } from "../progress/mistakes";
 import { Liquid } from "../components/app/Liquid";
-import { DIFFICULTY } from "../components/practice/PracticePlayer";
+import { DIFFICULTY } from "../components/practice/difficulty";
 import { snippet } from "../components/practice/snippet";
 import { usePageMeta } from "../components/app/usePageMeta";
 

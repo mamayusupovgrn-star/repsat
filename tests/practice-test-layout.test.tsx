@@ -1,5 +1,6 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
 import { PracticePlayer } from "../src/components/practice/PracticePlayer";
 import { FULL_TOPICS } from "./full-topics";
 import type { Question } from "../src/data/schemas/question-schema";
@@ -9,7 +10,11 @@ const math = mathTopic.questions.filter((q) => q.type === "mcq" && !q.assets?.le
 const paired = FULL_TOPICS.find((topic) => topic.slug === "cross-text-connections")!.questions.slice(0, 3);
 
 function practise(questions: Question[]) {
-  render(<PracticePlayer title="Skill" questions={questions} finishLabel="See results" onExit={() => {}} onResult={() => {}} />);
+  render(
+    <MemoryRouter>
+      <PracticePlayer title="Skill" questions={questions} finishLabel="See results" onExit={() => {}} onResult={() => {}} />
+    </MemoryRouter>,
+  );
 }
 
 const press = (name: string | RegExp) => fireEvent.click(screen.getByRole("button", { name }));
@@ -58,7 +63,7 @@ describe("practice in the real test's layout", () => {
     choose(math[0], true);
     press("Question 1 of 3");
     fireEvent.click(within(list()).getByRole("button", { name: "See results" }));
-    expect(screen.getByRole("heading", { level: 1, name: "1 of 3 correct" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "1 of 1 right so far, 2 questions left" })).toBeInTheDocument();
   });
 
   it("has no list for a single question", () => {

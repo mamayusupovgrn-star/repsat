@@ -13,7 +13,7 @@ import { PassagePane } from "../exam/PassagePane";
 import { QUESTION_TITLE_ID } from "../exam/QuestionStrip";
 import { SplitPane } from "../exam/SplitPane";
 import { ToolButton } from "../exam/ToolButton";
-import { DIFFICULTY } from "../practice/PracticePlayer";
+import { DIFFICULTY } from "../practice/difficulty";
 import { ReportQuestion } from "../practice/ReportQuestion";
 import { AnswerMap, OUTCOME_WORDS } from "./AnswerMap";
 
@@ -28,6 +28,8 @@ export interface AnswerReviewProps {
   startView?: ReviewView;
   /** The intro is not graded: no verdicts, and no mistakes to go through */
   graded?: boolean;
+  /** Only missed questions were given, so there is no "All" to switch to */
+  mistakesOnly?: boolean;
   /** Gets the focus back at the end */
   opener: HTMLElement | null;
   onClose: () => void;
@@ -42,7 +44,7 @@ export const missedIndexes = (results: GradedQuestionResult[]) =>
  * The answers after a test, over the whole screen. "All" is the test's own layout with the answers shown;
  * "Mistakes" goes through the missed questions one at a time, the reason first.
  */
-export function AnswerReview({ title, questions, results, start, startView = "all", graded = true, opener, onClose }: AnswerReviewProps) {
+export function AnswerReview({ title, questions, results, start, startView = "all", graded = true, mistakesOnly = false, opener, onClose }: AnswerReviewProps) {
   const [index, setIndex] = useState(start);
   const [view, setView] = useState<ReviewView>(startView);
   const [mapOpen, setMapOpen] = useState(false);
@@ -164,7 +166,7 @@ export function AnswerReview({ title, questions, results, start, startView = "al
           <p>{title}</p>
           <span className="v-sub">Answer review</span>
         </div>
-        {graded && mistakes.length > 0 ? (
+        {graded && !mistakesOnly && mistakes.length > 0 ? (
           <div className="v-switch" role="group" aria-label="Questions to review">
             <button type="button" aria-pressed={!inMistakes} onClick={() => show("all")}>
               All {questions.length}

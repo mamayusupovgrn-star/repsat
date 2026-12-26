@@ -215,7 +215,7 @@ describe("Mistakes", () => {
     answer(second, true);
     fireEvent.click(screen.getByRole("button", { name: /Finish review/ }));
 
-    expect(screen.getByRole("heading", { level: 1, name: "1 of 2 correct" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "1 of 2 right" })).toBeInTheDocument();
     expect(loadMistakes()[first.id]).toMatchObject({ box: 1, dueOn: addDays(today, 1) });
     expect(loadMistakes()[second.id]).toMatchObject({ box: 2 });
   });
@@ -243,7 +243,7 @@ describe("Mistakes", () => {
     answer(second, true);
     fireEvent.click(screen.getByRole("button", { name: /Finish review/ }));
 
-    expect(screen.getByText("Skipped")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Question 1, Not done" })).toBeInTheDocument();
     expect(loadMistakes()[first.id]).toMatchObject({ box: 1, dueOn: today });
   });
 

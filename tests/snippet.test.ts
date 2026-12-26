@@ -24,6 +24,10 @@ describe("the one-line preview of a question", () => {
     expect(short("A ticket costs $5 for $x$ riders and $\\$2$ more later")).toBe("A ticket costs $5 for x riders and $2 more later");
   });
 
+  it("keeps the blank of a question, but no marks around words", () => {
+    expect(short("began in the early ______ across the *United* States")).toBe("began in the early ____ across the United States");
+  });
+
   it("leaves no code in any question's preview", () => {
     const withCode = ALL.map(snippet).filter((text) => /[\\{}]|sqrt|overline/.test(text));
     expect(withCode).toEqual([]);
