@@ -1324,6 +1324,23 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is correct. Let $n$ be the number of workers on the night shift. Then $24(900) + 36n = 28(900 + n)$, so $8n = 4(900) = 3{,}600$ and $n = 450$.\n\nChoice A is incorrect. This is one third of $900$. The night shift is one third of all the workers, not one third of the number of workers on the day shift.\n\nChoice C is incorrect. If the two shifts had equal numbers of workers, the mean would be $30$ minutes.\n\nChoice D is incorrect. This reverses the two shifts. The mean, $28$, is closer to $24$ than to $36$, so there are more workers on the day shift."
+    },
+    {
+      "id": "M-1107",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In a survey, a random sample of $150$ of the $1{,}200$ students at a school were asked whether they ride a bicycle to school. Based on the results, the number of all the school's students who ride a bicycle to school was estimated, with an associated margin of error. The estimate and its margin of error give a range from $312$ to $408$ students. How many of the students in the sample said that they ride a bicycle to school?",
+      "acceptedAnswers": {
+        "exactRational": "45",
+        "acceptedDecimals": [
+          "45"
+        ],
+        "displayAnswer": "45"
+      },
+      "explanation": "The estimate is the middle of the range, $\\frac{312 + 408}{2} = 360$ students. This is $\\frac{360}{1{,}200} = 30\\%$ of the students at the school. The estimate was based on the percent of the sample who ride a bicycle to school, so $30\\%$ of the $150$ students in the sample, or $45$ students, said that they do."
     }
   ]
 }

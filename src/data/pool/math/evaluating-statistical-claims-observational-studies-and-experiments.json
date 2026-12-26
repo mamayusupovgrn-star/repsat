@@ -1465,6 +1465,98 @@
       ],
       "correctAnswer": "D",
       "explanation": "Choice D is correct. Within each age group, taking the vitamin made no difference. The overall difference must come from the ages of the two sets of adults: those who took the vitamin were more often in age groups in which blood pressure is lower. Age is a confounding variable in this study.\n\nChoice A is incorrect. If this were true, the adults who took the vitamin would have had a lower mean blood pressure within each age group.\n\nChoice B is incorrect. If this were true, there would have been no difference within the age groups and no difference between them, so the overall means would have been about the same.\n\nChoice C is incorrect. If this were true, the adults who took the vitamin and those who did not would have had the same mix of ages, and their mean blood pressures would have been about the same overall."
+    },
+    {
+      "id": "M-1103",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In a study, $300$ patients with the same illness were randomly assigned to two groups. The $200$ patients in Group 1 were given a new medicine, and $150$ of them recovered within a week. The $100$ patients in Group 2 were not given the medicine, and $60$ of them recovered within a week. Based on the results, what is the best estimate of the number of patients in Group 1 who recovered within a week because of the medicine?",
+      "acceptedAnswers": {
+        "exactRational": "30",
+        "acceptedDecimals": [
+          "30"
+        ],
+        "displayAnswer": "30"
+      },
+      "explanation": "The patients were randomly assigned, so the two groups were likely similar, and Group 2 shows what would have happened without the medicine. In Group 2, $\\frac{60}{100} = 60\\%$ of the patients recovered within a week. Without the medicine, about $60\\%$ of the $200$ patients in Group 1, or $120$ patients, would have recovered within a week. Because $150$ of them did, the best estimate of the number who recovered because of the medicine is $150 - 120 = 30$."
+    },
+    {
+      "id": "M-1104",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A teacher has a morning class of $28$ students and an afternoon class of $28$ students. The teacher tossed a coin to decide which class would use a new study app, and the morning class was chosen. After one month, the morning class had a much higher mean score on the same test. Which statement best explains why the results do not show that the app caused the higher mean score?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The coin toss should have been repeated until each of the classes had been chosen once."
+        },
+        {
+          "id": "B",
+          "text": "The two classes took the same test, so the scores of the two classes cannot be compared."
+        },
+        {
+          "id": "C",
+          "text": "The students in the two classes were not chosen at random from all of the school's students."
+        },
+        {
+          "id": "D",
+          "text": "The coin toss kept each class together, and the two classes may already have been different."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. To show cause and effect, individual students should be randomly assigned to the two groups, so that the groups are likely to be similar at the start. Here one coin toss moved whole classes. The morning class may have had stronger students or may have been taught at a better time of day, and either difference could explain the higher mean score.\n\nChoice A is incorrect. If each class had been chosen once, both classes would have used the app, and there would have been no group to compare with.\n\nChoice B is incorrect. Giving both classes the same test makes their scores easier to compare, not harder.\n\nChoice C is incorrect. Random selection is needed to apply results to a larger group. It is not needed to show cause and effect for the students in the study."
+    },
+    {
+      "id": "M-1105",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "One morning, a company ran two buses, one with $10$ passengers and the other with $40$ passengers. To estimate the mean number of passengers per bus, a manager asked each of the $50$ passengers how many passengers were on that passenger's bus. All of the passengers answered correctly. The mean of the $50$ answers is how much greater than the actual mean number of passengers per bus?",
+      "acceptedAnswers": {
+        "exactRational": "9",
+        "acceptedDecimals": [
+          "9"
+        ],
+        "displayAnswer": "9"
+      },
+      "explanation": "The actual mean number of passengers per bus is $\\frac{10 + 40}{2} = 25$. In the survey, $10$ passengers answered $10$, and $40$ passengers answered $40$, so the mean of the answers is $\\frac{10(10) + 40(40)}{50} = \\frac{1{,}700}{50} = 34$. The mean of the answers is $34 - 25 = 9$ greater. The survey gives an estimate that is too high because more of the answers come from the bus with more passengers."
+    },
+    {
+      "id": "M-1106",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In a random sample of $400$ students from a large university, $250$ play a sport. Of the $240$ students in the sample who usually sleep at least $8$ hours a night, $150$ play a sport. A reporter claims that the sample shows that students who play a sport are more likely to sleep at least $8$ hours a night than students who do not. Which statement about the claim is most accurate?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It is supported, because most of the students who sleep at least $8$ hours a night play a sport."
+        },
+        {
+          "id": "B",
+          "text": "It is not supported, because an equal percent of each group sleeps at least $8$ hours a night."
+        },
+        {
+          "id": "C",
+          "text": "It is supported, because $150$ students who play a sport sleep that long and only $90$ others do."
+        },
+        {
+          "id": "D",
+          "text": "It is not supported, because the $400$ students in the sample are not all of the students there."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Of the $250$ students who play a sport, $\\frac{150}{250} = 60\\%$ sleep at least $8$ hours a night. Of the $400 - 250 = 150$ students who do not play a sport, $240 - 150 = 90$ sleep at least $8$ hours a night, which is $\\frac{90}{150} = 60\\%$. The percents are equal, so the sample does not support the claim.\n\nChoice A is incorrect. In the sample, $\\frac{150}{240} = 62.5\\%$ of the students who sleep at least $8$ hours play a sport. But $\\frac{250}{400} = 62.5\\%$ of all the students in the sample play a sport, so this does not show a difference.\n\nChoice C is incorrect. The two groups are not the same size, so the numbers of students cannot be compared directly. The percents must be compared.\n\nChoice D is incorrect. A random sample can support a claim about a larger group. The problem is that the results do not show a difference."
     }
   ]
 }

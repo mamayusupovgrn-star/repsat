@@ -1253,6 +1253,86 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is correct. Increasing the radius by $50\\%$ multiplies it by $1.5$. The volume of a sphere is $V = \\frac{4}{3}\\pi r^3$, so the new volume is $\\frac{4}{3}\\pi(1.5r)^3 = 1.5^3 \\cdot \\frac{4}{3}\\pi r^3 = 3.375 \\cdot \\frac{4}{3}\\pi r^3$. The new volume is $3.375$ times the original volume, which is an increase of $3.375 - 1 = 2.375$, or $237.5\\%$.\n\nChoice A is incorrect. This assumes the volume increases by the same percent as the radius. Volume depends on the cube of the radius, so it grows much faster.\n\nChoice B is incorrect. This uses $1.5^2 = 2.25$, an increase of $125\\%$. That is how an area changes when lengths are multiplied by $1.5$, not how a volume changes.\n\nChoice D is incorrect. The new volume is $337.5\\%$ of the original volume, but the increase is $337.5\\% - 100\\% = 237.5\\%$."
+    },
+    {
+      "id": "M-1095",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A metal pipe has the shape of a right circular cylinder with a cylindrical hole through its center. The pipe is $40$ centimeters long and has an outer diameter of $10$ centimeters, and the metal is $1$ centimeter thick everywhere. The pipe is melted, and all of the metal is used to make solid spheres, each with a radius of $3$ centimeters. How many spheres are made?",
+      "acceptedAnswers": {
+        "exactRational": "10",
+        "acceptedDecimals": [
+          "10"
+        ],
+        "displayAnswer": "10"
+      },
+      "explanation": "The outer radius of the pipe is $5$ centimeters, and the radius of the hole is $5 - 1 = 4$ centimeters. The volume of the metal is $\\pi(5)^2(40) - \\pi(4)^2(40) = 360\\pi$ cubic centimeters. The volume of each sphere is $\\frac{4}{3}\\pi(3)^3 = 36\\pi$ cubic centimeters. The number of spheres is $\\frac{360\\pi}{36\\pi} = 10$."
+    },
+    {
+      "id": "M-1096",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "An equilateral triangle and a regular hexagon have equal perimeters. The area of the triangle is $36$ square units. What is the area, in square units, of the hexagon?",
+      "acceptedAnswers": {
+        "exactRational": "54",
+        "acceptedDecimals": [
+          "54"
+        ],
+        "displayAnswer": "54"
+      },
+      "explanation": "Let $s$ be the side length of the hexagon. Its perimeter is $6s$, so each side of the triangle is $2s$. The triangle can be divided into $4$ equilateral triangles with side length $s$, so each of these has an area of $\\frac{36}{4} = 9$. The hexagon can be divided into $6$ equilateral triangles with side length $s$, so its area is $6(9) = 54$ square units."
+    },
+    {
+      "id": "M-1097",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A solid cube is cut completely into $64$ identical smaller cubes, with no material left over. The sum of the surface areas of all $64$ smaller cubes is how many times the surface area of the original cube?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$4$"
+        },
+        {
+          "id": "B",
+          "text": "$8$"
+        },
+        {
+          "id": "C",
+          "text": "$16$"
+        },
+        {
+          "id": "D",
+          "text": "$64$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Because $4^3 = 64$, the edge of the original cube is $4$ times the edge of a smaller cube. If the smaller edge is $e$, the original surface area is $6(4e)^2 = 96e^2$. The sum of the surface areas of the smaller cubes is $64(6e^2) = 384e^2$. The sum is $\\frac{384e^2}{96e^2} = 4$ times the original surface area.\n\nChoice B is incorrect. This is the square root of $64$. The number of small cubes along each edge is the cube root of $64$, not the square root.\n\nChoice C is incorrect. This is the number of times that the surface area of the original cube is as great as the surface area of one smaller cube. The question asks about all $64$ smaller cubes.\n\nChoice D is incorrect. This would be true only if each smaller cube had the same surface area as the original cube."
+    },
+    {
+      "id": "M-1098",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A right pyramid has a square base with a side length of $10$ inches. The total surface area of the pyramid, including the base, is $360$ square inches. What is the volume, in cubic inches, of the pyramid?",
+      "acceptedAnswers": {
+        "exactRational": "400",
+        "acceptedDecimals": [
+          "400"
+        ],
+        "displayAnswer": "400"
+      },
+      "explanation": "The base has an area of $100$ square inches, so the four triangular faces have a total area of $360 - 100 = 260$ square inches, or $65$ square inches each. If $s$ is the height of one of these faces, then $\\frac{1}{2}(10)s = 65$, so $s = 13$. The height $h$ of the pyramid, half of the side of the base, and $s$ form a right triangle, so $h = \\sqrt{13^2 - 5^2} = 12$. The volume is $\\frac{1}{3}(100)(12) = 400$ cubic inches."
     }
   ]
 }

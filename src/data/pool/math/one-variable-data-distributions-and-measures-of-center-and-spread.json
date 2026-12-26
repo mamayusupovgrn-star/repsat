@@ -1559,6 +1559,40 @@
         "displayAnswer": "44"
       },
       "explanation": "The sum of the $10$ numbers is $10(50) = 500$. The $3$ numbers greater than $50$ have a sum of $3(62) = 186$, and one number is $50$. The other $10 - 3 - 1 = 6$ numbers have a sum of $500 - 186 - 50 = 264$, so their mean is $\\frac{264}{6} = 44$."
+    },
+    {
+      "id": "M-1108",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The range of data set A is $20$, and the range of data set B is $12$. The least value in data set B is $5$ less than the least value in data set A. The values in the two data sets are combined to form data set C. What is the range of data set C?",
+      "acceptedAnswers": {
+        "exactRational": "25",
+        "acceptedDecimals": [
+          "25"
+        ],
+        "displayAnswer": "25"
+      },
+      "explanation": "Let $a$ be the least value in data set A. The greatest value in data set A is $a + 20$. The least value in data set B is $a - 5$, and the greatest is $a - 5 + 12 = a + 7$. In data set C, the least value is $a - 5$ and the greatest value is $a + 20$, so the range is $(a + 20) - (a - 5) = 25$."
+    },
+    {
+      "id": "M-1109",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A data set consists of three numbers, $a$, $b$, and $c$. The mean of $a$ and $b$ is $10$, the mean of $b$ and $c$ is $14$, and the mean of $a$ and $c$ is $15$. What is the median of the data set?",
+      "acceptedAnswers": {
+        "exactRational": "11",
+        "acceptedDecimals": [
+          "11"
+        ],
+        "displayAnswer": "11"
+      },
+      "explanation": "The three means give $a + b = 20$, $b + c = 28$, and $a + c = 30$. Adding these equations gives $2(a + b + c) = 78$, so $a + b + c = 39$. Then $c = 39 - 20 = 19$, $a = 39 - 28 = 11$, and $b = 39 - 30 = 9$. In order, the numbers are $9$, $11$, and $19$, so the median is $11$."
     }
   ]
 }

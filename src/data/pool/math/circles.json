@@ -1390,6 +1390,86 @@
         "displayAnswer": "5"
       },
       "explanation": "A tangent line is perpendicular to the radius drawn to the point of tangency, so angle $OTP$ is a right angle and triangle $OTP$ is a right triangle with hypotenuse $OP$. Let $r$ be the radius. Then $OT = r$, and since $OQ$ is also a radius, $OP = OQ + QP = r + 8$.\n\nBy the Pythagorean theorem, $r^2 + 12^2 = (r + 8)^2$. Expanding the right side gives $r^2 + 144 = r^2 + 16r + 64$. Subtracting $r^2$ and $64$ from both sides gives $80 = 16r$, so $r = 5$.\n\nCheck: $OP = 5 + 8 = 13$, and $5^2 + 12^2 = 25 + 144 = 169 = 13^2$."
+    },
+    {
+      "id": "M-1099",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In the $xy$-plane, a circle is tangent to both the $x$-axis and the $y$-axis and passes through the point $(2, 1)$. What is the greatest possible radius of the circle?",
+      "acceptedAnswers": {
+        "exactRational": "5",
+        "acceptedDecimals": [
+          "5"
+        ],
+        "displayAnswer": "5"
+      },
+      "explanation": "The circle passes through a point in the first quadrant and is tangent to both axes, so its center is $(r, r)$, where $r$ is its radius. The distance from $(r, r)$ to $(2, 1)$ is $r$, so $(2 - r)^2 + (1 - r)^2 = r^2$. This simplifies to $r^2 - 6r + 5 = 0$, or $(r - 1)(r - 5) = 0$. The possible radii are $1$ and $5$, and the greatest is $5$."
+    },
+    {
+      "id": "M-1100",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In the $xy$-plane, the points $(1, 2)$ and $(7, 10)$ are the endpoints of a diameter of a circle. An equation of the circle is $x^2 + y^2 + ax + by + c = 0$, where $a$, $b$, and $c$ are constants. What is the value of $c$?",
+      "acceptedAnswers": {
+        "exactRational": "27",
+        "acceptedDecimals": [
+          "27"
+        ],
+        "displayAnswer": "27"
+      },
+      "explanation": "The center is the midpoint of the diameter, $(4, 6)$. The square of the radius is the square of the distance from $(4, 6)$ to $(1, 2)$, which is $3^2 + 4^2 = 25$. The circle has the equation $(x - 4)^2 + (y - 6)^2 = 25$. Expanding gives $x^2 + y^2 - 8x - 12y + 16 + 36 - 25 = 0$, so $c = 27$."
+    },
+    {
+      "id": "M-1101",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The lengths of the two legs of a right triangle are $8$ and $15$. A circle inside the triangle is tangent to all three sides of the triangle. What is the radius of the circle?",
+      "acceptedAnswers": {
+        "exactRational": "3",
+        "acceptedDecimals": [
+          "3"
+        ],
+        "displayAnswer": "3"
+      },
+      "explanation": "The hypotenuse is $\\sqrt{8^2 + 15^2} = 17$, and the area of the triangle is $\\frac{1}{2}(8)(15) = 60$. Segments from the center of the circle to the three vertices divide the triangle into three smaller triangles. Their bases are the sides of the original triangle, and the height of each is the radius $r$, because a radius is perpendicular to a tangent side. So $\\frac{1}{2}r(8 + 15 + 17) = 60$, which gives $20r = 60$ and $r = 3$."
+    },
+    {
+      "id": "M-1102",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "Points $A$ and $B$ lie on a circle with a radius of $6$, and the length of chord $\\overline{AB}$ is $6\\sqrt{3}$. What is the area of the region bounded by chord $\\overline{AB}$ and minor arc $AB$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$6\\pi - 9\\sqrt{3}$"
+        },
+        {
+          "id": "B",
+          "text": "$12\\pi - 9\\sqrt{3}$"
+        },
+        {
+          "id": "C",
+          "text": "$12\\pi - 18\\sqrt{3}$"
+        },
+        {
+          "id": "D",
+          "text": "$24\\pi + 9\\sqrt{3}$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Let $O$ be the center. The perpendicular from $O$ divides the chord into two segments of length $3\\sqrt{3}$, so its length is $\\sqrt{6^2 - (3\\sqrt{3})^2} = 3$. Each half of triangle $AOB$ is a $30^\\circ$-$60^\\circ$-$90^\\circ$ triangle, so angle $AOB$ is $120^\\circ$. The sector has an area of $\\frac{120}{360}\\pi(6)^2 = 12\\pi$, and the triangle has an area of $\\frac{1}{2}(6\\sqrt{3})(3) = 9\\sqrt{3}$. The area of the region is $12\\pi - 9\\sqrt{3}$.\n\nChoice A is incorrect. This uses a central angle of $60^\\circ$ for the sector. The central angle is $120^\\circ$, because half of the chord is opposite a $60^\\circ$ angle.\n\nChoice C is incorrect. This subtracts twice the area of triangle $AOB$, where $O$ is the center of the circle. The area of the triangle is $\\frac{1}{2}(6\\sqrt{3})(3) = 9\\sqrt{3}$.\n\nChoice D is incorrect. This is the area of the region bounded by the chord and the major arc $AB$, not the minor arc."
     }
   ]
 }
