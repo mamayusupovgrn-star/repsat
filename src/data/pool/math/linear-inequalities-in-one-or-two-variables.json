@@ -345,6 +345,156 @@
       "explanation": "In $0.75p + 1.20m$, the term $1.20m$ is the cost of the ingredients for $m$ muffins, so $1.20$ is the ingredient cost, in dollars, of each muffin. Choice B is correct. Choice A is incorrect; the total daily muffin cost is $1.20m$, not $1.20$. Choice C is incorrect; $1.20$ is multiplied by $m$, so it is a cost per muffin, not a number of muffins. Choice D is incorrect; the cost per pretzel is $0.75$."
     },
     {
+      "id": "M-1143",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Which of the following describes all solutions to the inequality $3x + 5 \\le 26$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$x \\ge 7$"
+        },
+        {
+          "id": "B",
+          "text": "$x \\le 7$"
+        },
+        {
+          "id": "C",
+          "text": "$x \\le \\frac{31}{3}$"
+        },
+        {
+          "id": "D",
+          "text": "$x \\le 63$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Subtracting $5$ from both sides gives $3x \\le 21$. Dividing both sides by $3$ gives $x \\le 7$.\n\nChoice A is incorrect. This reverses the inequality sign. The sign is reversed only when both sides are multiplied or divided by a negative number.\n\nChoice C is incorrect. This results from adding $5$ to the right side instead of subtracting it.\n\nChoice D is incorrect. This results from multiplying $21$ by $3$ instead of dividing it by $3$."
+    },
+    {
+      "id": "M-1144",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "In a trivia league, a team earns $4$ points for each game that it wins and no points for any other game. A team has $58$ points and needs at least $90$ points to qualify for the finals. What is the least number of additional games that the team must win to qualify?",
+      "acceptedAnswers": {
+        "exactRational": "8",
+        "acceptedDecimals": [
+          "8"
+        ],
+        "displayAnswer": "8"
+      },
+      "explanation": "If the team wins $g$ more games, it has $58 + 4g$ points. Solving $58 + 4g \\ge 90$ gives $4g \\ge 32$, so $g \\ge 8$. The team must win at least $8$ more games."
+    },
+    {
+      "id": "M-1145",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Which of the following values of $x$ is NOT a solution to the inequality $x + 9 > 4$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-6$"
+        },
+        {
+          "id": "B",
+          "text": "$-4$"
+        },
+        {
+          "id": "C",
+          "text": "$0$"
+        },
+        {
+          "id": "D",
+          "text": "$5$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Subtracting $9$ from both sides gives $x > -5$. Because $-6$ is less than $-5$, it is not a solution.\n\nChoice B is incorrect. Because $-4 + 9 = 5$ and $5 > 4$, $-4$ is a solution.\n\nChoice C is incorrect. Because $0 + 9 = 9$ and $9 > 4$, $0$ is a solution.\n\nChoice D is incorrect. Because $5 + 9 = 14$ and $14 > 4$, $5$ is a solution."
+    },
+    {
+      "id": "M-1146",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "To go on a water slide, a visitor must be more than $110$ centimeters tall. Which inequality represents the height $h$, in centimeters, of a visitor who can go on the water slide?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$h < 110$"
+        },
+        {
+          "id": "B",
+          "text": "$h \\le 110$"
+        },
+        {
+          "id": "C",
+          "text": "$h \\ge 110$"
+        },
+        {
+          "id": "D",
+          "text": "$h > 110$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The height must be more than $110$ centimeters, so $h$ must be greater than $110$: $h > 110$.\n\nChoice A is incorrect. This represents heights less than $110$ centimeters, which are too short.\n\nChoice B is incorrect. This represents all the heights that are not allowed.\n\nChoice C is incorrect. This includes a height of exactly $110$ centimeters, which is not more than $110$ centimeters."
+    },
+    {
+      "id": "M-1147",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "In the $xy$-plane, the point $(4, y)$ is a solution to the inequality $y \\le 3x - 5$. What is the greatest possible value of $y$?",
+      "acceptedAnswers": {
+        "exactRational": "7",
+        "acceptedDecimals": [
+          "7"
+        ],
+        "displayAnswer": "7"
+      },
+      "explanation": "Substituting $4$ for $x$ gives $y \\le 3(4) - 5$, or $y \\le 7$. The greatest possible value of $y$ is $7$."
+    },
+    {
+      "id": "M-1149",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Yusuf earns $\\$12$ per hour at a bakery and $\\$15$ per hour as a tutor. Each week, Yusuf wants to work at most $20$ hours in total and earn at least $\\$260$. If $x$ is the number of hours at the bakery and $y$ is the number of hours as a tutor, which system of inequalities represents this situation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$$x + y \\ge 20$$ $$12x + 15y \\le 260$$"
+        },
+        {
+          "id": "B",
+          "text": "$$x + y \\le 20$$ $$15x + 12y \\ge 260$$"
+        },
+        {
+          "id": "C",
+          "text": "$$x + y \\le 20$$ $$12x + 15y \\le 260$$"
+        },
+        {
+          "id": "D",
+          "text": "$$x + y \\le 20$$ $$12x + 15y \\ge 260$$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The total number of hours, $x + y$, can be at most $20$, so $x + y \\le 20$. The earnings are $12x$ dollars from the bakery and $15y$ dollars from tutoring, and they must be at least $\\$260$, so $12x + 15y \\ge 260$.\n\nChoice A is incorrect. This represents working at least $20$ hours and earning at most $\\$260$.\n\nChoice B is incorrect. This switches the two hourly rates.\n\nChoice C is incorrect. This represents earning at most $\\$260$ instead of at least $\\$260$."
+    },
+    {
       "id": "M-0061",
       "section": "math",
       "domain": "Algebra",
@@ -774,6 +924,98 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is correct. Multiplying each part of $-4 < x < 3$ by $-3$ reverses the inequality signs and gives $-9 < -3x < 12$. Adding $2$ gives $-7 < 2 - 3x < 14$. Of the choices, only $-6$ is between $-7$ and $14$.\n\nChoice A is incorrect. This is the value of $-3x$ when $x = 3$. The value of $2 - 3x$ must be greater than $-7$.\n\nChoice C is incorrect. This is the value of $2 - 3x$ when $x = -4$, but $x$ must be greater than $-4$.\n\nChoice D is incorrect. This is greater than $14$, and $2 - 3x$ must be less than $14$."
+    },
+    {
+      "id": "M-1148",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A farmer has $100$ meters of fencing to put around a rectangular garden. The length of the garden will be $8$ meters greater than its width. What is the greatest possible width, in meters, of the garden?",
+      "acceptedAnswers": {
+        "exactRational": "21",
+        "acceptedDecimals": [
+          "21"
+        ],
+        "displayAnswer": "21"
+      },
+      "explanation": "If the width is $w$ meters, the length is $w + 8$ meters, and the perimeter is $2(w + w + 8) = 4w + 16$ meters. The perimeter can be at most $100$ meters, so $4w + 16 \\le 100$. This gives $4w \\le 84$, so $w \\le 21$. The greatest possible width is $21$ meters."
+    },
+    {
+      "id": "M-1150",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Which of the following describes all solutions to the inequality $-3(x - 2) < 2x - 9$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$x > 3$"
+        },
+        {
+          "id": "B",
+          "text": "$x < 3$"
+        },
+        {
+          "id": "C",
+          "text": "$x > \\frac{3}{5}$"
+        },
+        {
+          "id": "D",
+          "text": "$x < \\frac{3}{5}$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Distributing on the left side gives $-3x + 6 < 2x - 9$. Adding $3x$ and $9$ to both sides gives $15 < 5x$, so $3 < x$, or $x > 3$.\n\nChoice B is incorrect. This reverses the inequality sign. For example, $x = 0$ gives $6 < -9$, which is not true.\n\nChoice C is incorrect. This results from distributing $-3$ incorrectly as $-3x - 6$.\n\nChoice D is incorrect. This results from distributing $-3$ incorrectly as $-3x - 6$ and also reversing the inequality sign."
+    },
+    {
+      "id": "M-1151",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "How many integers $x$ satisfy the inequality $2 \\le \\frac{x + 1}{3} < 5$?",
+      "acceptedAnswers": {
+        "exactRational": "9",
+        "acceptedDecimals": [
+          "9"
+        ],
+        "displayAnswer": "9"
+      },
+      "explanation": "Multiplying all three parts by $3$ gives $6 \\le x + 1 < 15$. Subtracting $1$ from all three parts gives $5 \\le x < 14$. The integers from $5$ through $13$ satisfy this inequality, and there are $13 - 5 + 1 = 9$ of them."
+    },
+    {
+      "id": "M-1152",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "$$y \\le 2x - 5$$ $$x + y < 12$$ In the $xy$-plane, the point $(a, 3)$ is a solution to the given system of inequalities, where $a$ is a constant. Which of the following describes all possible values of $a$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-1 \\le a < 9$"
+        },
+        {
+          "id": "B",
+          "text": "$4 \\le a < 15$"
+        },
+        {
+          "id": "C",
+          "text": "$4 \\le a < 9$"
+        },
+        {
+          "id": "D",
+          "text": "$4 < a \\le 9$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Substituting $a$ for $x$ and $3$ for $y$ in the first inequality gives $3 \\le 2a - 5$, so $2a \\ge 8$ and $a \\ge 4$. Substituting in the second inequality gives $a + 3 < 12$, so $a < 9$. Both must be true, so $4 \\le a < 9$.\n\nChoice A is incorrect. This results from subtracting $5$ from $3$ instead of adding it in the first inequality.\n\nChoice B is incorrect. This results from adding $3$ to $12$ instead of subtracting it in the second inequality.\n\nChoice D is incorrect. This leaves out $a = 4$, for which $3 \\le 2(4) - 5$ is true, and includes $a = 9$, for which $9 + 3 < 12$ is not true."
     },
     {
       "id": "M-0067",

@@ -583,6 +583,157 @@
       "explanation": "Choice C is correct. The graph passes through $(0, 240)$, so the flow rate at the peak was $240$ cubic meters per second, and $240$ is the constant term. The graph also passes through $(4, 180)$, so the slope is $\\frac{180 - 240}{4 - 0} = \\frac{-60}{4} = -15$. That gives $F(h) = 240 - 15h$. Check with another marked point: $F(12) = 240 - 180 = 60$, which matches the graph.\n\nChoice A is incorrect. The flow rate drops $60$ cubic meters per second between marked points, but the marked points are $4$ hours apart, so $60$ is the drop over $4$ hours, not $1$ hour.\n\nChoice B is incorrect. This has the right size of slope but the wrong sign; it describes a flow rate that increases over time, but the graph goes down.\n\nChoice D is incorrect. This slope is the change in $h$ divided by the change in $F$, which is upside down. Slope is the change in output divided by the change in input."
     },
     {
+      "id": "M-1131",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The function $f$ is defined by $f(x) = 10 - 2x$. What is the value of $f(4)$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2$"
+        },
+        {
+          "id": "B",
+          "text": "$12$"
+        },
+        {
+          "id": "C",
+          "text": "$18$"
+        },
+        {
+          "id": "D",
+          "text": "$32$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Substituting $4$ for $x$ gives $f(4) = 10 - 2(4) = 10 - 8 = 2$.\n\nChoice B is incorrect. This results from adding $4$ to $10 - 2$ instead of multiplying $2$ by $4$.\n\nChoice C is incorrect. This results from adding $8$ to $10$ instead of subtracting it.\n\nChoice D is incorrect. This results from subtracting $2$ from $10$ first and then multiplying by $4$."
+    },
+    {
+      "id": "M-1132",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "The function $c(m) = 2.50m + 4$ gives the total cost, in dollars, of a taxi ride that is $m$ miles long. What is the total cost, in dollars, of a taxi ride that is $6$ miles long?",
+      "acceptedAnswers": {
+        "exactRational": "19",
+        "acceptedDecimals": [
+          "19"
+        ],
+        "displayAnswer": "19"
+      },
+      "explanation": "Substituting $6$ for $m$ gives $c(6) = 2.50(6) + 4 = 15 + 4 = 19$. The ride costs $19$ dollars."
+    },
+    {
+      "id": "M-1133",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The table shows three values of $x$ and their corresponding values of $f(x)$ for the linear function $f$. What is the value of $f(8)$?",
+      "assets": [
+        {
+          "id": "M-1133-T1",
+          "kind": "table",
+          "title": "Values of the Linear Function f",
+          "altText": "Table with x values 2, 4, 6 and f(x) values 9, 15, 21.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Values of $x$ and $f(x)$",
+            "headers": [
+              "$x$",
+              "$f(x)$"
+            ],
+            "rows": [
+              [
+                "2",
+                "9"
+              ],
+              [
+                "4",
+                "15"
+              ],
+              [
+                "6",
+                "21"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$24$"
+        },
+        {
+          "id": "B",
+          "text": "$27$"
+        },
+        {
+          "id": "C",
+          "text": "$28$"
+        },
+        {
+          "id": "D",
+          "text": "$30$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Each time $x$ increases by $2$, $f(x)$ increases by $6$. Increasing $x$ from $6$ to $8$ therefore increases $f(x)$ from $21$ to $27$.\n\nChoice A is incorrect. This results from adding $3$ to $21$, but $f(x)$ increases by $3$ when $x$ increases by $1$, not by $2$.\n\nChoice C is incorrect. This treats $f(x)$ as proportional to $x$ and multiplies $f(6)$ by $\\frac{8}{6}$.\n\nChoice D is incorrect. This results from doubling $f(4)$. The value of $f(x)$ is not proportional to $x$."
+    },
+    {
+      "id": "M-1134",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "The function $B(h) = 140 - 20h$ gives the number of books left on a library cart after a worker has been putting books away for $h$ hours. After how many hours will no books be left on the cart?",
+      "acceptedAnswers": {
+        "exactRational": "7",
+        "acceptedDecimals": [
+          "7"
+        ],
+        "displayAnswer": "7"
+      },
+      "explanation": "No books are left when $B(h) = 0$. Setting $140 - 20h = 0$ gives $20h = 140$, so $h = 7$."
+    },
+    {
+      "id": "M-1135",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, the graph of the linear function $f$ has a slope of $6$ and passes through the point $(0, -5)$. What is the value of $f(2)$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-17$"
+        },
+        {
+          "id": "B",
+          "text": "$1$"
+        },
+        {
+          "id": "C",
+          "text": "$7$"
+        },
+        {
+          "id": "D",
+          "text": "$17$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The slope is $6$ and the $y$-intercept is $(0, -5)$, so $f(x) = 6x - 5$. Therefore, $f(2) = 6(2) - 5 = 7$.\n\nChoice A is incorrect. This results from using a slope of $-6$ instead of $6$.\n\nChoice B is incorrect. This is $f(1)$, not $f(2)$.\n\nChoice D is incorrect. This results from adding $5$ instead of subtracting it."
+    },
+    {
       "id": "M-0044",
       "section": "math",
       "domain": "Algebra",
@@ -925,6 +1076,215 @@
         "displayAnswer": "12"
       },
       "explanation": "After $t$ hours, the heights are $30 - 2t$ and $24 - t$ centimeters. Candle A is half as tall as Candle B when $30 - 2t = \\frac{1}{2}(24 - t)$. Multiplying by $2$ gives $60 - 4t = 24 - t$, so $36 = 3t$ and $t = 12$. At that time, the heights are $6$ and $12$ centimeters."
+    },
+    {
+      "id": "M-1136",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "For the linear function $f$, $f(3) = 10$ and $f(7) = -2$. What is the value of $f(0)$?",
+      "acceptedAnswers": {
+        "exactRational": "19",
+        "acceptedDecimals": [
+          "19"
+        ],
+        "displayAnswer": "19"
+      },
+      "explanation": "The value of $f(x)$ changes by $-2 - 10 = -12$ when $x$ increases by $4$, so the slope is $\\frac{-12}{4} = -3$. Going from $x = 3$ back to $x = 0$ changes $f(x)$ by $-3(-3) = 9$, so $f(0) = 10 + 9 = 19$."
+    },
+    {
+      "id": "M-1137",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The function $V(t) = 500 + 35t$ gives the volume of water in a tank, in liters, $t$ minutes after a pump is turned on. How many seconds does it take for the volume of water in the tank to increase by $14$ liters?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$0.4$"
+        },
+        {
+          "id": "B",
+          "text": "$2.5$"
+        },
+        {
+          "id": "C",
+          "text": "$24$"
+        },
+        {
+          "id": "D",
+          "text": "$150$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The volume increases by $35$ liters each minute. An increase of $14$ liters takes $\\frac{14}{35} = 0.4$ minute. There are $60$ seconds in a minute, so this is $0.4(60) = 24$ seconds.\n\nChoice A is incorrect. This is the time in minutes, not in seconds.\n\nChoice B is incorrect. This results from dividing $35$ by $14$ instead of $14$ by $35$.\n\nChoice D is incorrect. This results from dividing $35$ by $14$ and then multiplying by $60$."
+    },
+    {
+      "id": "M-1138",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The linear function $f$ is defined by $f(x) = ax + b$, where $a$ and $b$ are constants. For all values of $x$, $f(x + 2) = f(x) + 10$. If $f(1) = 3$, what is the value of $b$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-7$"
+        },
+        {
+          "id": "B",
+          "text": "$-2$"
+        },
+        {
+          "id": "C",
+          "text": "$3$"
+        },
+        {
+          "id": "D",
+          "text": "$5$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The value of $f(x)$ increases by $10$ each time $x$ increases by $2$, so the slope is $a = \\frac{10}{2} = 5$. Then $f(1) = 5(1) + b = 3$, which gives $b = -2$.\n\nChoice A is incorrect. This results from using $10$ as the slope. The value of $f(x)$ increases by $10$ when $x$ increases by $2$, not by $1$.\n\nChoice C is incorrect. This is $f(1)$. The value of $b$ is $f(0)$.\n\nChoice D is incorrect. This is the value of $a$, not of $b$."
+    },
+    {
+      "id": "M-1139",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A print shop charges $\\$0.30$ for each of the first $50$ copies in an order and $\\$0.20$ for each additional copy. Which function gives the total charge $C(n)$, in dollars, for an order of $n$ copies, where $n \\ge 50$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$C(n) = 0.30n - 5$"
+        },
+        {
+          "id": "B",
+          "text": "$C(n) = 0.30n + 5$"
+        },
+        {
+          "id": "C",
+          "text": "$C(n) = 0.20n + 15$"
+        },
+        {
+          "id": "D",
+          "text": "$C(n) = 0.20n + 5$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The first $50$ copies cost $0.30(50) = 15$ dollars. The other $n - 50$ copies cost $0.20(n - 50)$ dollars. The total is $15 + 0.20(n - 50) = 15 + 0.20n - 10 = 0.20n + 5$.\n\nChoice A is incorrect. This takes $\\$0.10$ off the price of only $50$ copies: $0.30n - 0.10(50) = 0.30n - 5$. The lower price applies to the $n - 50$ copies after the first $50$.\n\nChoice B is incorrect. This has the correct constant but charges $\\$0.30$ for each copy after the first $50$.\n\nChoice C is incorrect. This charges $\\$0.20$ for all $n$ copies in addition to the $\\$15$ for the first $50$, so it counts those copies twice."
+    },
+    {
+      "id": "M-1140",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "The table shows three values of $x$ and their corresponding values of $f(x)$ for the linear function $f$, where $k$ is a constant. What is the value of $k$?",
+      "assets": [
+        {
+          "id": "M-1140-T1",
+          "kind": "table",
+          "title": "Values of the Linear Function f",
+          "altText": "Table with x values -1, 3, k and f(x) values 8, 0, -14.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Values of $x$ and $f(x)$",
+            "headers": [
+              "$x$",
+              "$f(x)$"
+            ],
+            "rows": [
+              [
+                "$-1$",
+                "8"
+              ],
+              [
+                "3",
+                "0"
+              ],
+              [
+                "$k$",
+                "$-14$"
+              ]
+            ]
+          }
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "10",
+        "acceptedDecimals": [
+          "10"
+        ],
+        "displayAnswer": "10"
+      },
+      "explanation": "When $x$ increases from $-1$ to $3$, $f(x)$ decreases from $8$ to $0$, so the slope is $\\frac{0 - 8}{3 - (-1)} = -2$. The value of $f(x)$ then decreases by $14$ from $0$ to $-14$, so $x$ increases by $\\frac{14}{2} = 7$. Therefore, $k = 3 + 7 = 10$."
+    },
+    {
+      "id": "M-1141",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The functions $f$ and $g$ are defined by $f(x) = 3x - 7$ and $g(x) = -x + 5$. For what value of $x$ is $f(x)$ equal to twice $g(x)$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{12}{5}$"
+        },
+        {
+          "id": "B",
+          "text": "$3$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{17}{5}$"
+        },
+        {
+          "id": "D",
+          "text": "$17$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Setting $f(x) = 2g(x)$ gives $3x - 7 = 2(-x + 5) = -2x + 10$. Adding $2x$ and $7$ to both sides gives $5x = 17$, so $x = \\frac{17}{5}$.\n\nChoice A is incorrect. This results from multiplying only $-x$ by $2$ and leaving $5$ as it is: $3x - 7 = -2x + 5$.\n\nChoice B is incorrect. This is the value of $x$ for which $f(x) = g(x)$.\n\nChoice D is incorrect. This results from subtracting $2x$ from $3x$ instead of adding it: $x = 17$."
+    },
+    {
+      "id": "M-1142",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The cost of sending a package is a linear function of its mass. It costs $\\$9.50$ to send a package with a mass of $2$ kilograms and $\\$14.00$ to send a package with a mass of $5$ kilograms. How much does it cost to send a package with a mass of $9$ kilograms?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\$13.50$"
+        },
+        {
+          "id": "B",
+          "text": "$\\$20.00$"
+        },
+        {
+          "id": "C",
+          "text": "$\\$25.20$"
+        },
+        {
+          "id": "D",
+          "text": "$\\$42.75$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The cost increases by $14.00 - 9.50 = 4.50$ dollars when the mass increases by $3$ kilograms, or $\\$1.50$ for each kilogram. A mass of $9$ kilograms is $4$ kilograms more than $5$ kilograms, so the cost is $14.00 + 4(1.50) = 20.00$ dollars.\n\nChoice A is incorrect. This is $9(1.50)$. It leaves out the part of the cost that does not depend on the mass.\n\nChoice C is incorrect. This treats the cost as proportional to the mass and multiplies the cost for $5$ kilograms by $\\frac{9}{5}$.\n\nChoice D is incorrect. This treats the cost as proportional to the mass and multiplies the cost for $2$ kilograms by $\\frac{9}{2}$."
     },
     {
       "id": "M-0049",

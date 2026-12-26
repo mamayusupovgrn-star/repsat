@@ -338,6 +338,110 @@
       "explanation": "Choice D is correct. Squaring both sides gives $x - 4 = 25$, and adding $4$ to both sides gives $x = 29$. Check: $\\sqrt{29 - 4} = \\sqrt{25} = 5$.\n\nChoice A is incorrect. This adds $4$ to $5$ without first squaring both sides. When $x = 9$, the left side is $\\sqrt{5}$.\n\nChoice B is incorrect. This doubles $5$ instead of squaring it, then adds $4$.\n\nChoice C is incorrect. This subtracts $4$ from $25$ instead of adding it."
     },
     {
+      "id": "M-1166",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "What are all the solutions to the equation $x^2 - 7x = 0$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-7$ and $0$"
+        },
+        {
+          "id": "B",
+          "text": "$0$ and $7$"
+        },
+        {
+          "id": "C",
+          "text": "$-7$ and $7$"
+        },
+        {
+          "id": "D",
+          "text": "$7$ only"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Factoring the left side gives $x(x - 7) = 0$. A product is $0$ when one of its factors is $0$, so $x = 0$ or $x = 7$.\n\nChoice A is incorrect. This has the wrong sign: if $x = -7$, then $x^2 - 7x = 49 + 49 = 98$.\n\nChoice C is incorrect. These are the solutions to $x^2 = 49$, not to $x^2 = 7x$.\n\nChoice D is incorrect. This results from dividing both sides by $x$, which loses the solution $x = 0$."
+    },
+    {
+      "id": "M-1167",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "What is the solution to the equation $\\frac{20}{x - 1} = 4$?",
+      "acceptedAnswers": {
+        "exactRational": "6",
+        "acceptedDecimals": [
+          "6"
+        ],
+        "displayAnswer": "6"
+      },
+      "explanation": "Multiplying both sides by $x - 1$ gives $20 = 4(x - 1)$. Dividing both sides by $4$ gives $5 = x - 1$, so $x = 6$."
+    },
+    {
+      "id": "M-1168",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "What is the positive solution to the equation $(x - 3)^2 = 49$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$4$"
+        },
+        {
+          "id": "B",
+          "text": "$7$"
+        },
+        {
+          "id": "C",
+          "text": "$10$"
+        },
+        {
+          "id": "D",
+          "text": "$52$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Taking the square root of both sides gives $x - 3 = 7$ or $x - 3 = -7$. The solutions are $x = 10$ and $x = -4$, so the positive solution is $10$.\n\nChoice A is incorrect. This results from subtracting $3$ from $7$ instead of adding it.\n\nChoice B is incorrect. This is the value of $x - 3$, not of $x$.\n\nChoice D is incorrect. This results from adding $3$ to $49$ without taking the square root."
+    },
+    {
+      "id": "M-1169",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "How many distinct real solutions does the equation $x^2 + 9 = 0$ have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Exactly one"
+        },
+        {
+          "id": "B",
+          "text": "Exactly two"
+        },
+        {
+          "id": "C",
+          "text": "Infinitely many"
+        },
+        {
+          "id": "D",
+          "text": "Zero"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Subtracting $9$ from both sides gives $x^2 = -9$. The square of a real number cannot be negative, so the equation has no real solutions.\n\nChoice A is incorrect. An equation of the form $x^2 = c$ has exactly one real solution only when $c = 0$.\n\nChoice B is incorrect. The equation $x^2 - 9 = 0$ has exactly two real solutions, $-3$ and $3$, but $x^2 + 9 = 0$ does not.\n\nChoice C is incorrect. The left side is not equal to $0$ for every value of $x$. For example, it equals $9$ when $x = 0$."
+    },
+    {
       "id": "M-0131",
       "section": "math",
       "domain": "Advanced Math",
@@ -1245,6 +1349,23 @@
         "displayAnswer": "1/2 (or .5, 0.5)"
       },
       "explanation": "Set $h = 11$: $-16t^2 + 24t + 3 = 11$. Subtract $11$ from both sides: $-16t^2 + 24t - 8 = 0$. Divide every term by $-8$: $2t^2 - 3t + 1 = 0$. Factor: $(2t - 1)(t - 1) = 0$, so $t = \\frac{1}{2}$ or $t = 1$. The ball is at a height of $11$ feet once on the way up and once on the way down, so it first reaches $11$ feet at the smaller time, $\\frac{1}{2}$ second (or $0.5$ second)."
+    },
+    {
+      "id": "M-1170",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "$$y = x^2$$ $$y = 2x + 3$$ If $(x, y)$ is a solution to the given system of equations and $x > 0$, what is the value of $x$?",
+      "acceptedAnswers": {
+        "exactRational": "3",
+        "acceptedDecimals": [
+          "3"
+        ],
+        "displayAnswer": "3"
+      },
+      "explanation": "Both expressions are equal to $y$, so $x^2 = 2x + 3$, or $x^2 - 2x - 3 = 0$. Factoring gives $(x - 3)(x + 1) = 0$, so $x = 3$ or $x = -1$. Because $x > 0$, the value of $x$ is $3$."
     },
     {
       "id": "M-0141",

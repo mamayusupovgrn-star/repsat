@@ -425,6 +425,139 @@
       "explanation": "Choice B is correct. The $y$-intercept $(0, 10)$ means $x = 0$ and $y = 10$: when Marisol buys $0$ muffins, she can buy $10$ smoothies, since $6(10) = 60$. Choice A is incorrect because it describes the $x$-intercept, $(24, 0)$. Choice C is incorrect because, although each smoothie does cost $6$ dollars, that is the coefficient of $y$, not the meaning of the $y$-intercept. Choice D is incorrect because it reverses the coordinates; $10$ muffins cost $25$ dollars, which leaves $35$ dollars for smoothies."
     },
     {
+      "id": "M-1120",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, a line has a slope of $4$ and passes through the point $(0, -3)$. Which equation represents the line?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$y = 4x - 3$"
+        },
+        {
+          "id": "B",
+          "text": "$y = 4x + 3$"
+        },
+        {
+          "id": "C",
+          "text": "$y = -3x + 4$"
+        },
+        {
+          "id": "D",
+          "text": "$y = -4x - 3$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. A line with slope $m$ and $y$-intercept $(0, b)$ has the equation $y = mx + b$. Here $m = 4$ and $b = -3$, so the equation is $y = 4x - 3$.\n\nChoice B is incorrect. This line passes through $(0, 3)$, not $(0, -3)$.\n\nChoice C is incorrect. This switches the slope and the $y$-intercept.\n\nChoice D is incorrect. This line has a slope of $-4$, not $4$."
+    },
+    {
+      "id": "M-1121",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "The equation $y = \\frac{1}{2}x + 6$ relates the variables $x$ and $y$. When the value of $x$ increases by $8$, by how much does the value of $y$ increase?",
+      "acceptedAnswers": {
+        "exactRational": "4",
+        "acceptedDecimals": [
+          "4"
+        ],
+        "displayAnswer": "4"
+      },
+      "explanation": "The slope of the line is $\\frac{1}{2}$, so $y$ increases by $\\frac{1}{2}$ each time $x$ increases by $1$. When $x$ increases by $8$, $y$ increases by $\\frac{1}{2}(8) = 4$."
+    },
+    {
+      "id": "M-1122",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A truck driver is on a trip of $520$ miles. The equation $65h + d = 520$ relates the number of hours $h$ since the trip began and the distance $d$, in miles, that is left to drive. According to the equation, how many miles are left after $3$ hours?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$195$"
+        },
+        {
+          "id": "B",
+          "text": "$325$"
+        },
+        {
+          "id": "C",
+          "text": "$455$"
+        },
+        {
+          "id": "D",
+          "text": "$715$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Substituting $3$ for $h$ gives $65(3) + d = 520$, or $195 + d = 520$. Subtracting $195$ from both sides gives $d = 325$.\n\nChoice A is incorrect. This is the distance driven in $3$ hours, not the distance that is left.\n\nChoice C is incorrect. This is the distance left after $1$ hour: $520 - 65 = 455$.\n\nChoice D is incorrect. This results from adding $195$ to $520$ instead of subtracting it."
+    },
+    {
+      "id": "M-1123",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, a line passes through the points $(0, 0)$ and $(3, 12)$. Which equation represents the line?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$y = \\frac{1}{4}x$"
+        },
+        {
+          "id": "B",
+          "text": "$y = 3x$"
+        },
+        {
+          "id": "C",
+          "text": "$y = 4x$"
+        },
+        {
+          "id": "D",
+          "text": "$y = 12x$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The slope of the line is $\\frac{12 - 0}{3 - 0} = 4$. The line passes through the origin, so its $y$-intercept is $0$ and its equation is $y = 4x$.\n\nChoice A is incorrect. This results from dividing the change in $x$ by the change in $y$.\n\nChoice B is incorrect. This uses the $x$-coordinate $3$ as the slope. It gives $y = 9$ when $x = 3$, not $12$.\n\nChoice D is incorrect. This uses the $y$-coordinate $12$ as the slope. It gives $y = 36$ when $x = 3$, not $12$."
+    },
+    {
+      "id": "M-1124",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Which equation has a graph in the $xy$-plane that is a horizontal line passing through the point $(2, -5)$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$x = 2$"
+        },
+        {
+          "id": "B",
+          "text": "$x = -5$"
+        },
+        {
+          "id": "C",
+          "text": "$y = 2$"
+        },
+        {
+          "id": "D",
+          "text": "$y = -5$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Every point on a horizontal line has the same $y$-coordinate. The line passes through $(2, -5)$, so its equation is $y = -5$.\n\nChoice A is incorrect. This is the vertical line that passes through $(2, -5)$.\n\nChoice B is incorrect. This is a vertical line, and it does not pass through $(2, -5)$.\n\nChoice C is incorrect. This line is horizontal, but it uses the $x$-coordinate of the point. It does not pass through $(2, -5)$."
+    },
+    {
       "id": "M-0027",
       "section": "math",
       "domain": "Algebra",
@@ -848,6 +981,156 @@
         "displayAnswer": "12"
       },
       "explanation": "The line passes through $(0, 6)$ and $(4, 3)$, so its slope is $\\frac{3 - 6}{4 - 0} = -\\frac{3}{4}$ and its equation is $y = -\\frac{3}{4}x + 6$. After the translation, the equation is $y = -\\frac{3}{4}x + 9$. When $y = 0$, $\\frac{3}{4}x = 9$, so $x = 12$."
+    },
+    {
+      "id": "M-1125",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "In the $xy$-plane, a line passes through the points $(2, 11)$ and $(8, -1)$. The line crosses the $x$-axis at the point $(a, 0)$. What is the value of $a$?",
+      "acceptedAnswers": {
+        "exactRational": "15/2",
+        "acceptedDecimals": [
+          "7.5"
+        ],
+        "displayAnswer": "15/2 (or 7.5)"
+      },
+      "explanation": "The slope of the line is $\\frac{-1 - 11}{8 - 2} = -2$. Using the point $(2, 11)$, the equation of the line is $y - 11 = -2(x - 2)$, or $y = -2x + 15$. Setting $y = 0$ gives $2x = 15$, so $a = \\frac{15}{2}$."
+    },
+    {
+      "id": "M-1126",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A baker has exactly $45$ kilograms of dough. The equation $0.9x + 0.6y = 45$ represents using all of the dough to make $x$ large loaves and $y$ small loaves. If the baker makes the same number of large loaves as small loaves, how many loaves does the baker make in all?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$30$"
+        },
+        {
+          "id": "B",
+          "text": "$50$"
+        },
+        {
+          "id": "C",
+          "text": "$60$"
+        },
+        {
+          "id": "D",
+          "text": "$75$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. If the numbers of loaves are equal, then $y = x$, and the equation becomes $0.9x + 0.6x = 45$, or $1.5x = 45$. This gives $x = 30$, so the baker makes $30$ large loaves and $30$ small loaves, or $60$ loaves in all.\n\nChoice A is incorrect. This is the number of large loaves only. The baker also makes $30$ small loaves.\n\nChoice B is incorrect. This is the number of loaves if all of them are large: $\\frac{45}{0.9} = 50$.\n\nChoice D is incorrect. This is the number of loaves if all of them are small: $\\frac{45}{0.6} = 75$."
+    },
+    {
+      "id": "M-1127",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, a line with a slope of $-2$ passes through the points $(k, 5)$ and $(2, -1)$, where $k$ is a constant. What is the value of $k$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-10$"
+        },
+        {
+          "id": "B",
+          "text": "$-1$"
+        },
+        {
+          "id": "C",
+          "text": "$1$"
+        },
+        {
+          "id": "D",
+          "text": "$5$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The slope is the change in $y$ divided by the change in $x$, so $\\frac{5 - (-1)}{k - 2} = -2$. This gives $6 = -2(k - 2)$, so $k - 2 = -3$ and $k = -1$.\n\nChoice A is incorrect. This results from dividing the change in $x$ by the change in $y$: $\\frac{k - 2}{6} = -2$.\n\nChoice C is incorrect. This has the wrong sign. If $k = 1$, the slope is $\\frac{6}{-1} = -6$.\n\nChoice D is incorrect. This results from using a slope of $2$ instead of $-2$."
+    },
+    {
+      "id": "M-1128",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A chemist has an old thermometer that shows temperatures on a scale called W. There is a linear relationship between a temperature on the W scale and the same temperature in degrees Celsius. A temperature of $0$ degrees Celsius is $12$ degrees W, and a temperature of $100$ degrees Celsius is $172$ degrees W. What temperature, in degrees Celsius, is $60$ degrees W?",
+      "acceptedAnswers": {
+        "exactRational": "30",
+        "acceptedDecimals": [
+          "30"
+        ],
+        "displayAnswer": "30"
+      },
+      "explanation": "When the Celsius temperature rises by $100$ degrees, the W temperature rises by $172 - 12 = 160$ degrees, or $1.6$ degrees W for each degree Celsius. If $c$ is the temperature in degrees Celsius and $w$ is the temperature in degrees W, then $w = 1.6c + 12$. Setting $w = 60$ gives $1.6c = 48$, so $c = 30$."
+    },
+    {
+      "id": "M-1129",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, the graph of $y = mx + b$, where $m$ and $b$ are constants, passes through the point $(4, 0)$ and has a positive $y$-intercept. Which of the following must be true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$m < 0$"
+        },
+        {
+          "id": "B",
+          "text": "$m > 0$"
+        },
+        {
+          "id": "C",
+          "text": "$b < m$"
+        },
+        {
+          "id": "D",
+          "text": "$b = 4$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Because the graph passes through $(4, 0)$, $0 = 4m + b$, so $m = -\\frac{b}{4}$. The $y$-intercept is positive, so $b > 0$, which means that $m$ is negative.\n\nChoice B is incorrect. If $m$ were positive, $b = -4m$ would be negative.\n\nChoice C is incorrect. Because $b$ is positive and $m$ is negative, $b$ is greater than $m$.\n\nChoice D is incorrect. This confuses the $x$-intercept with the $y$-intercept. For example, $y = -2x + 8$ meets both conditions, and $b = 8$."
+    },
+    {
+      "id": "M-1130",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, the graph of $4x + cy = 20$, where $c$ is a constant, is parallel to the graph of $3x + 6y = 7$. What is the value of $c$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2$"
+        },
+        {
+          "id": "B",
+          "text": "$6$"
+        },
+        {
+          "id": "C",
+          "text": "$8$"
+        },
+        {
+          "id": "D",
+          "text": "$12$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Solving $3x + 6y = 7$ for $y$ gives $y = -\\frac{1}{2}x + \\frac{7}{6}$, so its slope is $-\\frac{1}{2}$. The slope of the graph of $4x + cy = 20$ is $-\\frac{4}{c}$. Parallel lines have equal slopes, so $\\frac{4}{c} = \\frac{1}{2}$ and $c = 8$.\n\nChoice A is incorrect. This makes the slope $-2$, which results from dividing the coefficients in the wrong order.\n\nChoice B is incorrect. This is the coefficient of $y$ in the other equation. The coefficients of $x$ are different, so the coefficients of $y$ must be different too.\n\nChoice D is incorrect. If $c = 12$, the slope is $-\\frac{1}{3}$, not $-\\frac{1}{2}$."
     },
     {
       "id": "M-0031",

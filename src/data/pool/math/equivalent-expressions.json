@@ -357,6 +357,139 @@
       "explanation": "Choice D is correct. The area of the park is $(3x + 2)(x + 5) = 3x^2 + 15x + 2x + 10 = 3x^2 + 17x + 10$ square meters, and the area of the pond is $x^2$ square meters. Subtracting gives $3x^2 + 17x + 10 - x^2 = 2x^2 + 17x + 10$.\n\nChoice A is incorrect. This multiplies only the first terms and the last terms of $(3x + 2)(x + 5)$ and leaves out the middle terms $15x$ and $2x$.\n\nChoice B is incorrect. This adds the constants $2$ and $5$ instead of multiplying them.\n\nChoice C is incorrect. This adds the area of the pond instead of subtracting it."
     },
     {
+      "id": "M-1161",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Which expression is equivalent to $4(2x - 3) - 5(x - 6)$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$3x - 42$"
+        },
+        {
+          "id": "B",
+          "text": "$3x - 9$"
+        },
+        {
+          "id": "C",
+          "text": "$3x + 18$"
+        },
+        {
+          "id": "D",
+          "text": "$13x + 18$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Distributing gives $8x - 12 - 5x + 30$. Combining like terms gives $3x + 18$.\n\nChoice A is incorrect. This results from subtracting $30$ instead of adding it. The product of $-5$ and $-6$ is $30$.\n\nChoice B is incorrect. This results from leaving $-3$ and $-6$ unmultiplied and adding them.\n\nChoice D is incorrect. This results from adding $5x$ to $8x$ instead of subtracting it."
+    },
+    {
+      "id": "M-1162",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "The expression $x^2 + 9x + 20$ is equivalent to $(x + 4)(x + k)$, where $k$ is a constant. What is the value of $k$?",
+      "acceptedAnswers": {
+        "exactRational": "5",
+        "acceptedDecimals": [
+          "5"
+        ],
+        "displayAnswer": "5"
+      },
+      "explanation": "Expanding $(x + 4)(x + k)$ gives $x^2 + (4 + k)x + 4k$. The coefficients of $x$ must be equal, so $4 + k = 9$ and $k = 5$. The constants are then also equal, because $4(5) = 20$."
+    },
+    {
+      "id": "M-1163",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Which expression is equivalent to $\\frac{6x^2 + 9x}{3x}$, where $x > 0$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2x + 3$"
+        },
+        {
+          "id": "B",
+          "text": "$2x + 9$"
+        },
+        {
+          "id": "C",
+          "text": "$2x^2 + 3$"
+        },
+        {
+          "id": "D",
+          "text": "$5x$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Dividing each term of the numerator by $3x$ gives $\\frac{6x^2}{3x} + \\frac{9x}{3x} = 2x + 3$.\n\nChoice B is incorrect. This divides $9x$ by $x$ but not by $3$.\n\nChoice C is incorrect. This divides $6x^2$ by $3$ but not by $x$.\n\nChoice D is incorrect. This combines $2x$ and $3$, which are not like terms."
+    },
+    {
+      "id": "M-1164",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Which expression is equivalent to $x(x + 6) - 2(x + 6)$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-2x(x + 6)$"
+        },
+        {
+          "id": "B",
+          "text": "$(x - 6)(x + 2)$"
+        },
+        {
+          "id": "C",
+          "text": "$(x + 2)(x + 6)$"
+        },
+        {
+          "id": "D",
+          "text": "$(x - 2)(x + 6)$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Both terms have the factor $x + 6$. Factoring it out gives $(x - 2)(x + 6)$.\n\nChoice A is incorrect. This multiplies $x$ by $-2$. The two terms are subtracted, not multiplied.\n\nChoice B is incorrect. This switches the signs of the constants.\n\nChoice C is incorrect. This adds $2(x + 6)$ instead of subtracting it."
+    },
+    {
+      "id": "M-1165",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Which expression is equivalent to $\\sqrt{36x^{10}}$, where $x > 0$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$6x^5$"
+        },
+        {
+          "id": "B",
+          "text": "$6x^8$"
+        },
+        {
+          "id": "C",
+          "text": "$18x^5$"
+        },
+        {
+          "id": "D",
+          "text": "$18x^8$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The square root of a product is the product of the square roots. Here $\\sqrt{36} = 6$, and $\\sqrt{x^{10}} = x^5$ because $(x^5)^2 = x^{10}$. The expression is equivalent to $6x^5$.\n\nChoice B is incorrect. This results from subtracting $2$ from the exponent instead of dividing it by $2$.\n\nChoice C is incorrect. This results from dividing $36$ by $2$ instead of taking its square root.\n\nChoice D is incorrect. This divides $36$ by $2$ instead of taking its square root and subtracts $2$ from the exponent instead of dividing it by $2$."
+    },
+    {
       "id": "M-0102",
       "section": "math",
       "domain": "Advanced Math",
