@@ -201,6 +201,15 @@ describe("the Back button of the phone or the browser", () => {
 });
 
 describe("going through the mistakes", () => {
+  it("starts the next mistake at its top", () => {
+    show("rw", { wrong: [2, 9] });
+    press("Review 2 mistakes");
+    const main = document.querySelector<HTMLElement>(".v-review > .a-test-main")!;
+    main.scrollTop = 300;
+    press("Next mistake");
+    expect(main.scrollTop).toBe(0);
+  });
+
   it("shows only the missed ones, with the answer in words and the reason", () => {
     const questions = show("rw", { wrong: [2, 9], skipped: [5] });
     press("Review 3 mistakes");

@@ -4008,18 +4008,13 @@ button.v-tile:active {
     justify-content: flex-start;
   }
 
-  /* The review scrolls as one page inside itself, between its two bars */
+  /* The review scrolls as one page between its two bars */
   .v-review {
     min-height: 0;
+  }
+
+  .v-review > .a-test-main {
     overflow-y: auto;
-  }
-
-  .v-review > * {
-    flex-shrink: 0;
-  }
-
-  .v-review > .a-test-main:has(> .v-steps) {
-    overflow-y: visible;
   }
 
   .v-review .a-test-name p {

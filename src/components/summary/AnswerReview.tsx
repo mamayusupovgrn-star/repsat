@@ -52,6 +52,7 @@ export function AnswerReview({ title, questions, results, start, startView = "al
   const [finished, setFinished] = useState(false);
   const [zoomed, setZoomed] = useState<{ asset: QuestionAsset; from: HTMLElement | null } | null>(null);
   const pageRef = useRef<HTMLDivElement>(null);
+  const mainRef = useRef<HTMLDivElement>(null);
   const pillRef = useRef<HTMLButtonElement>(null);
   const currentTileRef = useRef<HTMLButtonElement>(null);
   const mapRef = useRef<HTMLDivElement>(null);
@@ -112,7 +113,7 @@ export function AnswerReview({ title, questions, results, start, startView = "al
   useEffect(() => {
     const page = pageRef.current;
     if (!page) return;
-    page.scrollTop = 0;
+    mainRef.current!.scrollTop = 0;
     if (finished) endRef.current?.focus();
     else if (!page.contains(document.activeElement)) page.focus({ preventScroll: true });
   }, [index, view, finished]);
@@ -184,7 +185,7 @@ export function AnswerReview({ title, questions, results, start, startView = "al
         </div>
       </header>
 
-      <div className="a-test-main">
+      <div ref={mainRef} className="a-test-main">
         {inMistakes && (
           <div className="v-steps" aria-hidden="true">
             {mistakes.map((at, i) => (
