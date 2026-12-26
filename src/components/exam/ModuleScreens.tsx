@@ -81,6 +81,7 @@ export function ModuleStart({
 
   let note = "Take as long as you need.";
   if (lost) note = "Time ran out while you were away, so this module wasn't counted. The clock starts again when you press Start.";
+  else if (minutesLeft === 0) note = "Time ran out while you were away. Your answers are saved and count.";
   else if (resuming) note = timed ? "The clock kept running while you were away." : "Your answers are where you left them.";
   else if (timed) note = "The clock starts when you press Start.";
 

@@ -61,10 +61,11 @@ export function ResumeRunBanner({
     remainingSeconds !== null &&
     remainingSeconds === 0;
   const answered = answeredSoFar(activeRun);
+  const partOfTest = activeRun.build?.startsWith("pt-");
   let outcome = answered === questions.length ? "Every question was answered, so it still counts" : "Open it to see how you did";
-  let open = isExpiredTimed ? "See your results" : "Resume";
+  if (partOfTest) outcome = "Your answers are saved and count";
+  let open = isExpiredTimed ? (partOfTest ? "Back to your test" : "See your results") : "Resume";
   if (isLost(activeRun, questions.length, Date.now())) {
-    const partOfTest = activeRun.build?.startsWith("pt-");
     outcome = partOfTest ? "It wasn't counted, and you can start it again" : `${answered} of ${questions.length} answered, so it won't get a score`;
     open = partOfTest ? "Back to your test" : "See your answers";
   }

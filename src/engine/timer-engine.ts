@@ -78,13 +78,21 @@ export function wasAwayAtTheEnd(deadlineEpochMs: number, lastSeenEpochMs: number
   return deadlineEpochMs - lastSeenEpochMs > AWAY_MS;
 }
 
-/** Whether a saved test's clock ran out while the student was away with questions left: it gets no score */
+/**
+ * Whether a test whose student left has too much blank to count. A full test's module is handed in with half
+ * of it answered, as it would otherwise start again and lose those answers. Any other test keeps them, without a score.
+ */
+export function leftUnfinished(answered: number, totalQuestions: number, inFullTest: boolean): boolean {
+  return inFullTest ? answered * 2 < totalQuestions : answered < totalQuestions;
+}
+
+/** Whether a saved test's clock ran out while the student was away with too much blank: it gets no score */
 export function isLost(run: ActiveRunState, totalQuestions: number, nowEpochMs: number): boolean {
   return (
     run.deadlineEpochMs !== null &&
     isTimerExpired(run.deadlineEpochMs, nowEpochMs) &&
     wasAwayAtTheEnd(run.deadlineEpochMs, run.lastSavedAtEpochMs) &&
-    answeredSoFar(run) < totalQuestions
+    leftUnfinished(answeredSoFar(run), totalQuestions, run.build?.startsWith("pt-") ?? false)
   );
 }
 

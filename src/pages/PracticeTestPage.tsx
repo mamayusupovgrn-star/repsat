@@ -127,12 +127,13 @@ export function PracticeTestPage() {
   const step = test ? nextStep(test, now) : null;
   const onBreak = step?.kind === "break";
 
-  // The break counts down live and ends on its own
+  // The break counts down live and ends on its own, and so does a module that was left with its clock running
+  const counting = onBreak || (runStarter.activeRun?.deadlineEpochMs ?? null) !== null;
   useEffect(() => {
-    if (!onBreak) return;
+    if (!counting) return;
     const id = setInterval(() => setNow(Date.now()), 1000);
     return () => clearInterval(id);
-  }, [onBreak]);
+  }, [counting]);
 
   // Handing in a module, or the break ending by itself, swaps the whole screen: open the new one at its
   // top, with the focus on its name. The results have no such heading, and keep their place.
@@ -150,7 +151,12 @@ export function PracticeTestPage() {
     const active = runStarter.activeRun;
     // This module already underway: go straight back in, or start it again when its clock ran out
     if (active && active.runType === section && active.build === moduleBuild(stage)) {
-      if (isLost(active, test.modules[`${section}-${stage}`]?.questionIds.length ?? 0, Date.now())) clearActiveRun();
+      const questions = test.modules[`${section}-${stage}`]?.questionIds.length ?? 0;
+      if (isLost(active, questions, Date.now())) {
+        // Lost since the page last looked at the clock: say so first, the answers go only on the next press
+        if (!isLost(active, questions, now)) return setNow(Date.now());
+        clearActiveRun();
+      }
       navigate(url);
     }
     else runStarter.start(url);
@@ -208,6 +214,7 @@ export function PracticeTestPage() {
   const saved = active?.runType === section && active.build === moduleBuild(stage) ? active : null;
   const lost = saved !== null && isLost(saved, questions, now);
   const underway = lost ? null : saved;
+  const minutesLeft = underway?.deadlineEpochMs ? Math.max(0, Math.ceil((underway.deadlineEpochMs - now) / 60_000)) : null;
   const shared = {
     questions,
     minutesAllowed: test.timingMode === "timed" ? MODULE_SPEC[section].seconds / 60 : null,
@@ -224,7 +231,7 @@ export function PracticeTestPage() {
           {...shared}
           title={`${SECTION_NAMES[section]}, Module ${stage}`}
           section={section}
-          action={`${underway ? "Resume" : "Start"} Module ${stage}`}
+          action={`${minutesLeft === 0 ? "Hand in" : underway ? "Resume" : "Start"} Module ${stage}`}
           aside={
             <button type="button" className="t-quiet" onClick={() => setDiscardOpen(true)}>
               Discard test
@@ -232,7 +239,7 @@ export function PracticeTestPage() {
           }
           resuming={underway !== null}
           lost={lost}
-          minutesLeft={underway?.deadlineEpochMs ? Math.max(0, Math.ceil((underway.deadlineEpochMs - now) / 60_000)) : null}
+          minutesLeft={minutesLeft}
         />
       )}
 

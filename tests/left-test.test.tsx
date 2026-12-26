@@ -3,7 +3,7 @@ import { act, cleanup, fireEvent, render, screen, within } from "@testing-librar
 import { MemoryRouter } from "react-router";
 import App from "../src/App";
 import { getBankInfo } from "../src/data/questions";
-import { currentPracticeTest, startPracticeTest } from "../src/practice-test/store";
+import { currentPracticeTest, loadPracticeTests, recordPracticeModule, startPracticeTest } from "../src/practice-test/store";
 import { backfillActivity, loadActivity } from "../src/progress/activity";
 import { loadMistakes } from "../src/progress/mistakes";
 import { nextSet } from "../src/progress/next-test";
@@ -11,7 +11,7 @@ import { runScore } from "../src/progress/score-history";
 import { listTests, testResult } from "../src/progress/test-list";
 import { buildDomainStats, buildPracticeStats } from "../src/progress/stats";
 import { testsThisWeek } from "../src/progress/today";
-import { loadActiveRun, loadRunHistory } from "../src/storage/storage-service";
+import { loadActiveRun, loadRunHistory, saveCompletedRun } from "../src/storage/storage-service";
 import { pressStart } from "./press-start";
 
 const MINUTE = 60_000;
@@ -197,6 +197,128 @@ it("starts a full test's module again instead of handing in what was never seen"
   press("Start Module 1");
   expect(screen.getByRole("button", { name: "Question 1 of 27" })).toBeInTheDocument();
   expect(screen.getAllByRole("radio").every((radio) => radio.getAttribute("aria-checked") === "false")).toBe(true);
+});
+
+describe("a full test's module left with most of it answered", () => {
+  /** Starts the module, answers the first questions and leaves it, or stays with the phone locked */
+  function answer(count: number) {
+    startPracticeTest(["rw", "math"], "timed");
+    show("/test");
+    press("Start Module 1");
+    for (let i = 0; i < count; i++) {
+      fireEvent.click(screen.getAllByRole("radio")[0]);
+      press("Next");
+    }
+  }
+  const handedIn = () => Object.values(currentPracticeTest()?.modules["rw-1"]?.answers ?? {}).filter(Boolean).length;
+
+  it("is handed in when the phone was locked past the end", () => {
+    answer(26);
+    act(() => vi.advanceTimersByTime(29 * MINUTE + 40_000));
+    later(3);
+    act(() => vi.advanceTimersByTime(1000));
+    expect(screen.getByRole("heading", { level: 1, name: "Module 1 is over" })).toBeInTheDocument();
+    expect(handedIn()).toBe(26);
+    expect(loadRunHistory().runs).toHaveLength(1);
+  });
+
+  it("counts from half of the questions on", () => {
+    answer(14);
+    later(600);
+    act(() => vi.advanceTimersByTime(1000));
+    expect(handedIn()).toBe(14);
+  });
+
+  it("starts again with less than half of them", () => {
+    answer(13);
+    later(600);
+    act(() => vi.advanceTimersByTime(1000));
+    expect(screen.getByText(/so this module wasn't counted/)).toBeInTheDocument();
+    expect(handedIn()).toBe(0);
+  });
+
+  it("can be handed in later, from the test's page or from Today", () => {
+    answer(26);
+    leave();
+    later(600);
+    show("/app");
+    const strip = screen.getByRole("region", { name: "Time ran out on this test." });
+    expect(strip).toHaveTextContent("Your answers are saved and count");
+    expect(within(strip).getByRole("button", { name: "Back to your test" })).toBeInTheDocument();
+    cleanup();
+
+    show("/test");
+    expect(screen.getByText("Time ran out while you were away. Your answers are saved and count.")).toBeInTheDocument();
+    press("Hand in Module 1");
+    expect(screen.getByRole("heading", { level: 1, name: "Module 1 is over" })).toBeInTheDocument();
+    expect(handedIn()).toBe(26);
+  });
+
+  it("is what the student hears before leaving", () => {
+    answer(1);
+    press("Exit Test");
+    expect(screen.getByRole("dialog")).toHaveTextContent(
+      "The clock keeps running while you're away. If it runs out, your answers are handed in, or the module starts again if you answered less than half.",
+    );
+  });
+});
+
+describe("the page that welcomes a student back", () => {
+  beforeEach(() => {
+    startPracticeTest(["rw", "math"], "timed");
+    show("/test");
+    press("Start Module 1");
+    fireEvent.click(screen.getAllByRole("radio")[0]);
+    press("Next");
+    leave();
+    show("/test");
+  });
+
+  it("keeps the time left up to date", () => {
+    expect(screen.getByText("About 32 minutes left")).toBeInTheDocument();
+    act(() => vi.advanceTimersByTime(5 * MINUTE));
+    expect(screen.getByText("About 27 minutes left")).toBeInTheDocument();
+    act(() => vi.advanceTimersByTime(30 * MINUTE));
+    expect(screen.getByText(/so this module wasn't counted/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Start Module 1" })).toBeInTheDocument();
+  });
+
+  it("says that time ran out before it starts the module again", () => {
+    later(600);
+    press("Resume Module 1");
+    expect(screen.getByText(/so this module wasn't counted/)).toBeInTheDocument();
+    expect(loadActiveRun().run).not.toBeNull();
+    press("Start Module 1");
+    expect(screen.getByRole("button", { name: "Question 1 of 27" })).toBeInTheDocument();
+  });
+});
+
+it("offers another full test, not the same module again, on the review of a full test's module", () => {
+  startPracticeTest(["rw"], "timed");
+  for (const stage of [1, 2] as const) recordPracticeModule("rw", stage, {}, Date.now(), `run-${stage}`);
+  const [test] = loadPracticeTests();
+  const ids = test.modules["rw-1"]!.questionIds;
+  saveCompletedRun({
+    schemaVersion: 1,
+    runId: "run-1",
+    runType: "rw",
+    moduleNumber: 1,
+    build: "pt-1",
+    moduleTitle: "Practice test · Reading and Writing · Module 1",
+    timingMode: "timed",
+    completedAtEpochMs: Date.now(),
+    elapsedSeconds: 900,
+    expiredByTimer: false,
+    totalQuestions: 27,
+    correctCount: 0,
+    accuracyPercent: 0,
+    toolUsage: { usedNavigation: true, gridInEntered: false, highlightsCreated: 0, crossOutsUsed: 0, questionsFlagged: 0, calculatorOpened: false, referenceSheetOpened: false },
+    submittedAnswers: Object.fromEntries(ids.map((id) => [id, null])),
+    flaggedQuestionIds: [],
+  });
+  show("/review/run-1");
+  expect(screen.queryByRole("button", { name: /again$/ })).toBeNull();
+  expect(screen.getByRole("link", { name: "Take another full test" })).toHaveAttribute("href", "/practice#test");
 });
 
 it("warns about it before a timed test is left", () => {

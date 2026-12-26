@@ -12,6 +12,7 @@ import {
   computeRemainingSeconds,
   createDeadlineEpochMs,
   FIVE_MINUTE_WARNING_SECONDS,
+  leftUnfinished,
   wasAwayAtTheEnd,
 } from "../engine/timer-engine";
 import {
@@ -366,7 +367,7 @@ export function ExamRunPage({
       const lost =
         expiredByTimer &&
         deadlineEpochMs !== null &&
-        result.unansweredCount > 0 &&
+        leftUnfinished(result.totalQuestions - result.unansweredCount, result.totalQuestions, practiceStage !== null) &&
         wasAwayAtTheEnd(deadlineEpochMs, lastSeenRef.current);
       if (lost && practiceStage !== null) {
         // Not handed in: the test's own page sees the lost module, says so and starts it again
@@ -924,7 +925,7 @@ export function ExamRunPage({
   const exitDialogBody =
     practiceStage !== null
       ? timingMode === "timed"
-        ? "The clock keeps running while you're away. If it runs out before you come back, you start this module again."
+        ? "The clock keeps running while you're away. If it runs out, your answers are handed in, or the module starts again if you answered less than half."
         : "You can come back to this module from your practice test."
       : timingMode === "timed"
       ? "The clock keeps running while you're away. If it runs out before you come back, this test won't get a score."

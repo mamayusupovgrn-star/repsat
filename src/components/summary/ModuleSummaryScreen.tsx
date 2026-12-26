@@ -134,6 +134,7 @@ export function ModuleSummaryScreen({
 
   const kind = parseBuildId(section, build);
 
+  const inFullTest = build?.startsWith("pt-") ?? false;
   const isRw = result.runType === "rw";
   // Read once: the finished test is in the history by now
   const [next] = useState(() => {
@@ -200,7 +201,7 @@ export function ModuleSummaryScreen({
             ? "Questions you didn't get to stay out of your Mistakes. Take the test again when you have the time for all of it."
             : estimate
               ? "Estimated from how many you got right, using the score tables the College Board prints for its practice tests. The real SAT has two modules in each section and weighs every question, so your official score can differ."
-            : build?.startsWith("pt-")
+            : inFullTest
               ? "This module is part of a full practice test, and the full test has your score."
               : `This test has only ${questions[0]?.difficulty ?? "one kind of"} questions. The real SAT mixes levels, so take a full module to see an SAT score.`}
         </p>
@@ -369,14 +370,25 @@ export function ModuleSummaryScreen({
           </Link>
         )}
 
-        <button
-          type="button"
-          onClick={onOneMoreRun}
-          className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 ${lost ? "ui-btn-primary" : "ui-btn-secondary"} px-[18px] py-2.5 text-[15px] font-medium`}
-        >
-          <RotateCcw size={16} strokeWidth={2} aria-hidden="true" />
-          <span>Take this {build ? "test" : "set"} again</span>
-        </button>
+        {inFullTest ? (
+          // One module of a full test can't be taken by itself
+          <Link
+            to="/practice#test"
+            className="inline-flex min-h-[44px] items-center gap-2 ui-btn-secondary px-[18px] py-2.5 text-[15px] font-medium no-underline"
+          >
+            <RotateCcw size={16} strokeWidth={2} aria-hidden="true" />
+            <span>Take another full test</span>
+          </Link>
+        ) : (
+          <button
+            type="button"
+            onClick={onOneMoreRun}
+            className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 ${lost ? "ui-btn-primary" : "ui-btn-secondary"} px-[18px] py-2.5 text-[15px] font-medium`}
+          >
+            <RotateCcw size={16} strokeWidth={2} aria-hidden="true" />
+            <span>Take this {build ? "test" : "set"} again</span>
+          </button>
+        )}
 
         {result.correctCount !== null && (
           <button
