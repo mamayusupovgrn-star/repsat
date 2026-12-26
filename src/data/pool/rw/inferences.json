@@ -3092,7 +3092,7 @@
       "choices": [
         {
           "id": "A",
-          "text": "most of the novels that people borrow from the library are returned on time."
+          "text": "the library lends too few books other than novels for the figures to be compared."
         },
         {
           "id": "B",
@@ -3108,7 +3108,7 @@
         }
       ],
       "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. If novels and other books were returned late equally often, novels would make up 95 percent of the late books, just as they do of all borrowed books. They make up only 90 percent, so they are returned late less often than other books are. Choice A is incorrect because the two figures compare novels with other books. They do not say what share of all borrowed novels are returned late. Choice B is incorrect because the share of novels is smaller among the late books than among all borrowed books, so novels are less likely to be late, not more. Choice C is incorrect because the two figures look close, but they mean that other books, only 5 percent of those lent, make up 10 percent of the late ones, twice their share."
+      "explanation": "Choice D is the best answer. If novels and other books were returned late equally often, novels would make up 95 percent of the late books, just as they do of all borrowed books. They make up only 90 percent, so they are returned late less often than other books are. Choice A is incorrect because the second figure is just what makes a comparison possible. Other books are only 5 percent of those lent, but they are 10 percent of those returned late. Choice B is incorrect because the share of novels is smaller among the late books than among all borrowed books, so novels are less likely to be late, not more. Choice C is incorrect because the two figures look close, but they mean that other books, only 5 percent of those lent, make up 10 percent of the late ones, twice their share."
     },
     {
       "id": "RW-0920",
@@ -3139,6 +3139,336 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is the best answer. The barnacles are the same size on all of the turtles, so all had spent about as long in warm water. The thick layer of cold-water algae suggests that a few of the turtles had been in the cold water longer. Choice A is incorrect because trips to warm water would have allowed the barnacles to grow, but they were no larger than those on the other turtles. Choice B is incorrect because the barnacles do not grow in cold water, so barnacles three centimeters wide must have grown before the turtles arrived. Choice D is incorrect because the barnacles grow only in warm water, and they were about the same size on all of the turtles."
+    },
+    {
+      "id": "RW-1164",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "To find out how many voles live in Hatcher's Field, ecologist Iris Colville caught two hundred of them, marked them, and let them go. A month later, she again caught two hundred voles, and twenty of them had marks. The two hundred that she had marked, she reasoned, must therefore be about a tenth of all the voles in the field, which would make two thousand in all. She has since learned that a vole that has been caught once is harder to catch again than other voles are. This suggests that the true number of voles in the field is ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "more than two thousand, since many of the voles were never caught at all."
+        },
+        {
+          "id": "B",
+          "text": "more than two thousand, since some of the marked voles were not caught again."
+        },
+        {
+          "id": "C",
+          "text": "about two thousand, since two hundred voles were caught on both occasions."
+        },
+        {
+          "id": "D",
+          "text": "less than two thousand, since more than a tenth of the voles had been marked."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Marked voles were harder to catch, so they made up a larger share of the voles in the field than of those that were caught the second time. If the two hundred marked voles were more than a tenth of the total, the total must be less than two thousand. Choice A is incorrect because her method already allows for voles that were never caught. What matters is that marked voles were harder to catch than others. Choice B is incorrect because if marked voles were missed, then the two hundred marked voles are more than a tenth of the total, which makes the total smaller, not larger. Choice C is incorrect because catching the same number each time doesn't make up for the fact that marked voles were harder to catch."
+    },
+    {
+      "id": "RW-1165",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "At Trellick School, the pupils with the lowest scores on the autumn test were given extra lessons, and on the spring test, their average was nine points higher. The principal praised the lessons. Statistician Omari Wellard is not so sure. A score on any one test is partly a matter of luck, he says, and pupils who come last have usually had bad luck, which is unlikely to be repeated. If luck explains the change, he adds, then the pupils with the highest scores in the autumn, who were given no extra lessons, should be found to have ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "a lower average in the spring than they had in the autumn."
+        },
+        {
+          "id": "B",
+          "text": "an average in the spring that was the same as it had been in the autumn."
+        },
+        {
+          "id": "C",
+          "text": "a higher average in the spring, though not by as much as nine points."
+        },
+        {
+          "id": "D",
+          "text": "a rise in their average of about nine points, just as the others had."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. If scores depend partly on luck, the pupils who came first in the autumn had probably had good luck. That is no more likely to be repeated than bad luck is, so their average should fall. Choice B is incorrect because this would be expected only if the highest scores owed nothing to luck, but Wellard says that every score is partly a matter of luck. Choice C is incorrect because luck gives no reason to expect the highest scores to rise. Pupils who came first had probably been lucky already. Choice D is incorrect because the pupils who came last rose because their bad luck was not repeated. The pupils who came first had not had bad luck."
+    },
+    {
+      "id": "RW-1166",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "In 1842, surveyors measured every field in the district of Orlay with an iron rod. They laid it end over end along each side of a field, counted how many times it fit, and multiplied by five, since the rod was supposed to be five meters long. The results were entered in a book that is still used to settle quarrels over land. The rod has now been found. It is in perfect condition, but its maker had made a small mistake: it is six centimeters shorter than it was supposed to be. The lengths given in the book must therefore be ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "less than the true lengths, since the rod was shorter than five meters."
+        },
+        {
+          "id": "B",
+          "text": "less than the true lengths for long fields but about right for short ones."
+        },
+        {
+          "id": "C",
+          "text": "greater than the true lengths, since the rod fit more times than it should have."
+        },
+        {
+          "id": "D",
+          "text": "greater than the true lengths for short fields but less than them for long ones."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Because the rod was too short, it had to be laid down more often to cover the same distance. The surveyors counted each time as five meters, so their results were greater than the true lengths. Choice A is incorrect because a short rod doesn't make the results too small. It fits along a field more times than a rod of the right length would, and each time was counted as a full five meters. Choice B is incorrect because every time the rod was laid down, a little less than five meters was counted as five. This makes every result too great, and the mistake is largest for long fields. Choice D is incorrect because the mistake is made in the same direction each time the rod is laid down, so it can't make some results too great and others too small."
+    },
+    {
+      "id": "RW-1167",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Sixty-six million years ago, an asteroid struck Earth. The dust that it threw up can still be seen as a thin layer in the cliffs at Zumel. Shells of the commonest sea creatures are found right up to this layer. Those of rarer creatures stop short of it, and the rarer the creature, the farther below the layer its last shell lies. But a creature that left one shell in every three meters of rock, paleontologist Kofi Lindahl points out, is unlikely to have left one in the last few centimeters. The shells at Zumel, he concludes, ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "suggest that the asteroid did more harm to common creatures than to rare ones."
+        },
+        {
+          "id": "B",
+          "text": "are what one would expect to find even if all the creatures died out at once."
+        },
+        {
+          "id": "C",
+          "text": "show that the rare creatures had begun to die out before the asteroid struck."
+        },
+        {
+          "id": "D",
+          "text": "cannot show whether even the commonest creatures lived until the asteroid struck."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Shells of a rare creature are far apart in the rock, so its last shell will probably lie well below the layer even if the creature was alive when the asteroid struck. The pattern doesn't show that rare creatures died out earlier. Choice A is incorrect because the shells show how close to the layer each creature has been found, not how much harm the asteroid did to it. Choice C is incorrect because this is the conclusion that Lindahl warns against. Rare creatures would leave a gap below the layer even if they had not begun to die out. Choice D is incorrect because shells of the commonest creatures are found right up to the layer, which suggests that they did live until then."
+    },
+    {
+      "id": "RW-1168",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "The signs of Haver fever appear between ten and fourteen days after a person catches it. On May 1, the ship Alcyone left port with two hundred people on board, and it did not stop again until June. On May 8, three of them fell ill with the fever. No one else did until May 17, when thirty people fell ill on the same day. The three, Dr. Lior Amadi reasoned, must have caught the fever on land, but the thirty must have caught it on the ship. It follows that the fever can be passed on ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "only by people who caught it at least two weeks earlier."
+        },
+        {
+          "id": "B",
+          "text": "by people who once had it but have since recovered from it."
+        },
+        {
+          "id": "C",
+          "text": "more easily among people on a ship than among people on land."
+        },
+        {
+          "id": "D",
+          "text": "by people who have caught it but do not yet show signs of it."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The thirty fell ill on May 17, so they caught the fever between May 3 and May 7. The three did not fall ill until May 8. They must therefore have passed the fever on before they showed any signs of it. Choice A is incorrect because the three fell ill on May 8, so they had caught the fever no earlier than April 24. The thirty caught it no later than May 7, which is less than two weeks after that. Choice B is incorrect because the thirty had caught the fever by May 7, before the three had even fallen ill. Choice C is incorrect because the text says nothing about how easily the fever is passed on among people on land."
+    },
+    {
+      "id": "RW-1169",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Stone from the ancient quarry at Ashby was taken to the town in heavy carts, which then went back to the quarry empty. The road that they used has been uncovered, and their wheels have left ruts along both sides of it. To a person who stands in the town and looks toward the quarry, the ruts on the right side of the road are far deeper than those on the left. Engineer Marguerite Solano concluded that when two carts met on the road, each driver ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "kept to the left."
+        },
+        {
+          "id": "B",
+          "text": "kept to the right."
+        },
+        {
+          "id": "C",
+          "text": "kept to the side with the deeper ruts."
+        },
+        {
+          "id": "D",
+          "text": "kept to whichever side was empty."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Full carts were heavier, so they made the deeper ruts. They traveled from the quarry to the town, toward a person looking at the quarry. The right side of the road for that person was the left side for the drivers of the full carts. The empty carts, which traveled the other way, used the other side, which was also on their left. Choice B is incorrect because the deeper ruts are on the right only for a person who is looking toward the quarry. The full carts that made them were traveling the other way, so for their drivers, that side was the left. Choice C is incorrect because if carts going in both directions had used the same side, there would not be ruts of different depths on both sides. Choice D is incorrect because in that case, full carts would have used both sides, and the ruts on one side would not be far deeper than those on the other."
+    },
+    {
+      "id": "RW-1170",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "When a bird snaps at a butterfly and misses, its beak often leaves a mark on the butterfly's wing. In the Sarre valley, such marks are common on one kind of butterfly, the amberwing, and rare on another, the duskwing. A local guidebook explains that the birds of the valley prefer amberwings. Zoologist Itziar Boylan is not convinced. The only butterflies on which one can find these marks, she points out, are those that got away. One would find the very same thing, she says, if the birds preferred duskwings and ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "attacked them only when no amberwings were nearby."
+        },
+        {
+          "id": "B",
+          "text": "caught nearly every one of them that they attacked."
+        },
+        {
+          "id": "C",
+          "text": "missed nearly every one of them that they attacked."
+        },
+        {
+          "id": "D",
+          "text": "attacked amberwings only when no duskwings were nearby."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. A butterfly that is caught is eaten, so the mark of a beak can be found only on one that got away. If hardly any duskwings got away, marks would be rare on them even if birds attacked them more often than they attacked amberwings. Choice A is incorrect because birds that behaved in this way would be showing that they preferred amberwings. Choice C is incorrect because duskwings that birds had attacked and missed would have marks on their wings, so marks would be common on duskwings and not rare. Choice D is incorrect because this would make attacks on amberwings less common. It doesn't explain why marks are common on amberwings and rare on duskwings."
+    },
+    {
+      "id": "RW-1171",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "When forecaster Abel Quincey says that there is a 70 percent chance of rain, it stays dry about three times in ten. A newspaper recently printed a list of these dry days under the headline \"Wrong Again.\" Mathematician Sunita Vollmer wrote in to defend him. The list, she said, was a sign that Quincey was doing his job well. If it had rained on every single day for which he gave a 70 percent chance, then ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "his forecasts for those days would have been as good as forecasts can be."
+        },
+        {
+          "id": "B",
+          "text": "the days for which he gave a lower chance of rain would all have been dry."
+        },
+        {
+          "id": "C",
+          "text": "it would have been only by luck that he was right about the rain so often."
+        },
+        {
+          "id": "D",
+          "text": "he would have been telling people that rain was less likely than it really was."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. A 70 percent chance means that it should rain about seven times in ten. If it rained every time, the real chance on those days would have been far higher than 70 percent, so the forecasts would have been too low. Choice A is incorrect because a forecaster who says 70 percent when rain is certain is not telling people all that they need to know. Vollmer says that the dry days are a sign of good work. Choice B is incorrect because what happens on days with a 70 percent chance says nothing about what happens on other days. Choice C is incorrect because Vollmer's point is that rain on every one of these days would show a fault in the forecasts, not that it would show luck."
+    },
+    {
+      "id": "RW-1172",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "The languages Tavi and Moru come from a single older language. Each has changed in regular ways: where an old word has a t in Tavi, for example, it has an s in Moru. Corn reached the region in about 1550 and horses in about 1700. The word for corn is tiku in Tavi and siku in Moru, which is just the kind of difference found in the oldest words that the two languages share. Their words for \"horse,\" however, have nothing in common. Linguist Paloma Reyburn infers that Tavi and Moru probably ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "took their words for corn from each other but not their words for \"horse.\""
+        },
+        {
+          "id": "B",
+          "text": "were already separate languages by the time that corn reached the region."
+        },
+        {
+          "id": "C",
+          "text": "became separate languages after corn reached the region but before horses did."
+        },
+        {
+          "id": "D",
+          "text": "were still a single language at the time that horses reached the region."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The words for corn differ just as the oldest shared words do, so there was probably one word for corn before the languages separated. The words for \"horse\" have nothing in common, which suggests that each language found its own word after they had separated. Choice A is incorrect because a word that one language had taken from the other would not show the regular difference between t and s that is found in the oldest words. Choice B is incorrect because in that case, their words for corn would not be expected to match in the way that their oldest shared words do. Choice D is incorrect because a single language would probably have had one word for \"horse,\" and traces of it would be expected in both Tavi and Moru."
+    },
+    {
+      "id": "RW-1173",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "The harmless Orra snake has red and yellow bands like those of the deadly Cass snake, and hawks, which fear the Cass snake, tend to leave it alone. One might expect the likeness to be closest where Cass snakes are common. Biologist Thabo Renwick found the reverse. Where they are common, many Orra snakes have bands of the wrong width or color; where they are rare, the likeness is almost perfect. Renwick reasons that a hawk that often meets Cass snakes will not risk attacking any snake with bands, whereas a hawk that seldom meets them ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "will be put off only by a snake that looks exactly like a Cass snake."
+        },
+        {
+          "id": "B",
+          "text": "will never learn that a snake with red and yellow bands can be deadly."
+        },
+        {
+          "id": "C",
+          "text": "will attack a Cass snake just as readily as it attacks an Orra snake."
+        },
+        {
+          "id": "D",
+          "text": "will be more easily fooled by an Orra snake whose bands are the wrong color."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Where Cass snakes are rare, Orra snakes with bands of the wrong width or color are seldom found. This makes sense if hawks there attack snakes with imperfect bands, so that only those with a nearly perfect likeness survive. Choice B is incorrect because if hawks there did not avoid bands at all, a close likeness would give Orra snakes no protection, and there would be no reason for it to be almost perfect. Choice C is incorrect because in that case, looking like a Cass snake would not protect an Orra snake, and the almost perfect likeness would be unexplained. Choice D is incorrect because Orra snakes with bands of the wrong color would then be common where Cass snakes are rare, but Renwick found the reverse."
+    },
+    {
+      "id": "RW-1174",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "The mud at the bottom of Lake Ister has built up year by year, and pollen from the trees around the lake is trapped in it. In mud that is 4,000 years old, a fifth of the pollen comes from pines. In mud that is 3,000 years old, more than half of it does. The obvious conclusion is that the pine forests spread. Botanist Hanneke Sorrell, however, worked out how much pine pollen had fallen into the lake in each year, and she found that the amount had hardly changed. What had probably happened between 4,000 and 3,000 years ago, she concluded, was that ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "the pines had spread but had begun to give off less pollen than before."
+        },
+        {
+          "id": "B",
+          "text": "trees of other kinds had become fewer in the area around the lake."
+        },
+        {
+          "id": "C",
+          "text": "the pines had spread to land that was farther away from the lake."
+        },
+        {
+          "id": "D",
+          "text": "more pollen of all kinds had begun to fall into the lake each year."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The amount of pine pollen stayed about the same, but it came to make up a larger share of the total. So the amount of other pollen must have fallen, which suggests that there were fewer trees of other kinds. Choice A is incorrect because if the pines gave off the same amount of pollen in all, their share could have grown only because there was less pollen from other trees, which this does not explain. Choice C is incorrect because this would not explain why pine pollen came to make up a larger share of the pollen in the lake. Choice D is incorrect because if the total had grown while the amount of pine pollen stayed the same, the share that came from pines would have become smaller."
     }
   ]
 }

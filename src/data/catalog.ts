@@ -4,10 +4,10 @@ import type { SectionType } from "./schemas/question-schema";
  * What the homepage says about the question bank, kept apart from the questions themselves
  * so the homepage downloads none of them. tests/catalog.test.ts fails if this drifts from the banks.
  */
-export const POOL_QUESTION_COUNT = 2208;
+export const POOL_QUESTION_COUNT = 2219;
 
 /** Topic questions plus the fixed R&W, Math and intro sets */
-export const TOTAL_QUESTION_COUNT = 2359;
+export const TOTAL_QUESTION_COUNT = 2370;
 
 export const CATALOG_TOPICS: { slug: string; skill: string; section: SectionType; count: number }[] = [
   { slug: "area-and-volume", skill: "Area and volume", section: "math", count: 44 },
@@ -34,7 +34,7 @@ export const CATALOG_TOPICS: { slug: string; skill: string; section: SectionType
   { slug: "command-of-evidence", skill: "Command of Evidence", section: "rw", count: 99 },
   { slug: "cross-text-connections", skill: "Cross-Text Connections", section: "rw", count: 118 },
   { slug: "form-structure-and-sense", skill: "Form, Structure, and Sense", section: "rw", count: 151 },
-  { slug: "inferences", skill: "Inferences", section: "rw", count: 102 },
+  { slug: "inferences", skill: "Inferences", section: "rw", count: 113 },
   { slug: "rhetorical-synthesis", skill: "Rhetorical Synthesis", section: "rw", count: 105 },
   { slug: "text-structure-and-purpose", skill: "Text Structure and Purpose", section: "rw", count: 105 },
   { slug: "transitions", skill: "Transitions", section: "rw", count: 116 },
