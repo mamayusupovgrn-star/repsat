@@ -28,8 +28,12 @@ function load(): Stored {
 function put(changes: Record<string, Partial<TopicAnswer>>): void {
   const at = Date.now();
   const stamped = Object.fromEntries(Object.entries(changes).map(([id, change]) => [id, { ...change, at }]));
+  write({ ...load(), ...stamped });
+}
+
+function write(stored: Stored): void {
   try {
-    localStorage.setItem(TOPIC_ANSWERS_STORAGE_KEY, JSON.stringify({ ...load(), ...stamped }));
+    localStorage.setItem(TOPIC_ANSWERS_STORAGE_KEY, JSON.stringify(stored));
   } catch {
     // storage full or blocked: the topic starts from the last answer that was saved
   }
@@ -54,5 +58,12 @@ export function nextLeft(done: boolean[]): number | undefined {
 
 /** Adds these answers to the saved ones, or replaces them */
 export const saveTopicAnswers = (answers: TopicAnswers): void => put(answers);
+
+/** Keeps when each answer was given; one step later, so that it wins over the unchecked copy on another device */
+export function markTopicAnswersChecked(ids: string[]): void {
+  const stored = load();
+  for (const id of ids) stored[id] = { ...stored[id], checked: true, at: stored[id].at + 1 };
+  write(stored);
+}
 
 export const forgetTopicAnswers = (ids: string[]): void => put(Object.fromEntries(ids.map((id) => [id, {}])));

@@ -85,8 +85,11 @@ export function GridInInput({
         <input
           id={inputId}
           type="text"
-          inputMode="decimal"
+          // Not "decimal": the number keypads of phones have no minus, and no slash for a fraction
+          inputMode="text"
           autoComplete="off"
+          autoCorrect="off"
+          spellCheck={false}
           value={currentString}
           disabled={disabled}
           aria-invalid={rejectedReason !== null}

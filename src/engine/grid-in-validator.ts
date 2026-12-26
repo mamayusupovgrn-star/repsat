@@ -91,9 +91,11 @@ function normalizeAcceptedDecimal(raw: string): string | null {
  * rules and character limits, returning structured feedback when rejected.
  */
 export function sanitizeGridInInput(
-  rawCandidate: string,
+  typed: string,
   previousValidValue: string,
 ): GridInSanitizeResult {
+  // Phone keyboards and copied text also have longer minus signs
+  const rawCandidate = typed.replace(/[\u2212\u2013\u2014]/g, "-");
   if (rawCandidate === "") {
     return { value: "", rejectedReason: null };
   }

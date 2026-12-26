@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useState } from "react";
-import { Route, Routes, useLocation } from "react-router";
+import { matchPath, Route, Routes, useLocation } from "react-router";
 import { PageTransition } from "./components/app/PageTransition";
 import { AppShell } from "./components/app/AppShell";
 import { TodayPage } from "./pages/TodayPage";
@@ -23,6 +23,7 @@ import { loadRunHistory } from "./storage/storage-service";
 import { backfillActivity } from "./progress/activity";
 import { backfillMistakes } from "./progress/mistakes";
 import { toIsoDay } from "./progress/dates";
+import { settleTopicAnswers } from "./progress/settle";
 import { setPath, start } from "./sync/runtime";
 import { useSync } from "./sync/useSync";
 import { loadPageQuestions } from "./page-questions";
@@ -41,7 +42,10 @@ let backfilled = false;
 export function loader({ request }: { request: Request }): Promise<unknown> | null {
   // First, so the mistakes of older runs are in the queue when their text is picked
   if (!backfilled) backfilled = backfillFromHistory();
-  return loadPageQuestions(new URL(request.url)) ?? null;
+  const url = new URL(request.url);
+  // Inside a topic, an answer that wasn't checked can still be changed
+  if (!matchPath("/practice/topic/:slug", url.pathname)) settleTopicAnswers();
+  return loadPageQuestions(url) ?? null;
 }
 
 /** A sync that changed this browser's progress redraws the page, once the text of any new questions is here */

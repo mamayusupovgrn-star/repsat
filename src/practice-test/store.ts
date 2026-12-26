@@ -1,5 +1,7 @@
 import type { BankInfo, SectionType } from "../data/schemas/question-schema";
-import { MISTAKES_STORAGE_KEY, PRACTICE_TESTS_STORAGE_KEY, type CompletedRunRecord, type TimingMode } from "../storage/storage-schema";
+import { loadDailyAttempts } from "../progress/daily";
+import { loadTopicAnswers } from "../progress/topic-answers";
+import { LEARNED_STORAGE_KEY, MISTAKES_STORAGE_KEY, PRACTICE_TESTS_STORAGE_KEY, type CompletedRunRecord, type TimingMode } from "../storage/storage-schema";
 import { loadRunHistory } from "../storage/storage-service";
 import {
   MODULE_SPEC,
@@ -76,16 +78,20 @@ function saveCurrent(test: PracticeTest): void {
   saveTests([test, ...loadPracticeTests().filter((t) => t.id !== test.id)]);
 }
 
-/** Every question this student has met in a test, a practice test, or their mistakes list */
+/** Every question this student has met: in a test, a topic, a daily question or their mistakes, learned ones too */
 function seenQuestionIds(): Set<string> {
   // Read directly: importing the mistakes module would loop back to the question index through its stats
   const seen = new Set<string>();
-  try {
-    const mistakes: unknown = JSON.parse(localStorage.getItem(MISTAKES_STORAGE_KEY) ?? "{}");
-    if (mistakes && typeof mistakes === "object") Object.keys(mistakes).forEach((id) => seen.add(id));
-  } catch {
-    // A broken mistakes list just means nothing is skipped for it
+  for (const key of [MISTAKES_STORAGE_KEY, LEARNED_STORAGE_KEY]) {
+    try {
+      const list: unknown = JSON.parse(localStorage.getItem(key) ?? "{}");
+      if (list && typeof list === "object") Object.keys(list).forEach((id) => seen.add(id));
+    } catch {
+      // A broken list just means nothing is skipped for it
+    }
   }
+  Object.keys(loadTopicAnswers()).forEach((id) => seen.add(id));
+  Object.values(loadDailyAttempts()).forEach(({ questionId }) => seen.add(questionId));
   for (const run of loadRunHistory().runs) Object.keys(run.submittedAnswers).forEach((id) => seen.add(id));
   for (const test of loadPracticeTests()) {
     Object.values(test.modules).forEach((m) => m?.questionIds.forEach((id) => seen.add(id)));

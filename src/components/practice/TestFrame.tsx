@@ -132,7 +132,7 @@ export function TestFrame({
             </p>
             <p>
               Press Check to see if you were right, and why.
-              {!single && " You can also go on with Next: answers you didn't check are graded at the end."}
+              {!single && " You can also go on with Next: answers you didn't check are graded when you finish or leave."}
             </p>
             {section === "rw" && <p>Select words in the passage to highlight them or add a note.</p>}
           </section>

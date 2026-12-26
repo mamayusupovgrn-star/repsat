@@ -122,7 +122,7 @@ const isAnswered = (answer: string | null | undefined) => Boolean(answer && answ
 
 /**
  * Questions one at a time with Back, Check and Next. Check is optional: answers left
- * unchecked are graded when the set ends, and unanswered ones are skipped.
+ * unchecked are graded when the set ends or is left, and unanswered ones are skipped.
  * A one-question set (the daily question) is Check, then finish.
  */
 export function PracticePlayer({ title, questions, onResult, onExit, finishLabel, memory }: PracticePlayerProps) {
@@ -223,6 +223,12 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
     window.scrollTo?.({ top: 0 });
   };
 
+  const leave = () => {
+    // A set with a memory keeps its answers, and the next page grades them
+    if (!memory && !single) graded.forEach((g, i) => !g && isAnswered(answers[i]) && grade(i));
+    onExit();
+  };
+
   const next = () => {
     if (single) onExit();
     else if (isLast) finish();
@@ -304,7 +310,7 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
         pillRef.current?.focus();
       }}
       onFinish={finish}
-      onExit={onExit}
+      onExit={leave}
       actions={
         <>
           {!result && (

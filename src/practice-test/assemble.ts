@@ -68,7 +68,7 @@ function levelCounts(n: number, shares: [number, number, number]): number[] {
 
 /**
  * Picks one module's question ids. Every domain gets its share and every level its share;
- * unseen questions come first, and seen ones fill in only once a domain runs out.
+ * unseen questions come first, and seen ones fill in only once a level of a domain runs out.
  */
 export function pickModule(
   section: SectionType,
@@ -94,8 +94,9 @@ export function pickModule(
     const level = levels[i];
     const tiers = [
       candidates.filter((q) => q.difficulty === level && !seen.has(q.id)),
-      candidates.filter((q) => !seen.has(q.id) && Math.abs(LEVELS.indexOf(q.difficulty) - LEVELS.indexOf(level)) === 1),
+      // The level comes before being new: the score is counted for this mix of levels
       candidates.filter((q) => q.difficulty === level),
+      candidates.filter((q) => !seen.has(q.id) && Math.abs(LEVELS.indexOf(q.difficulty) - LEVELS.indexOf(level)) === 1),
       candidates,
     ];
     const tier = tiers.find((list) => list.length > 0);
