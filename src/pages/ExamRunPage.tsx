@@ -52,6 +52,7 @@ import { INITIAL_CALCULATOR_STATE, type CalculatorState } from "../components/to
 import type { PanelPlace } from "../components/tools/FloatingPanel";
 import { GraphingCalculator } from "../components/tools/GraphingCalculator";
 import { ReferenceSheetModal } from "../components/tools/ReferenceSheetModal";
+import { useKeptGraph } from "../components/tools/useKeptGraph";
 import { CheckYourWorkScreen } from "../components/summary/CheckYourWorkScreen";
 import { ModuleSummaryScreen } from "../components/summary/ModuleSummaryScreen";
 import { MiniRunCompleteScreen } from "../components/summary/MiniRunCompleteScreen";
@@ -368,7 +369,7 @@ export function ExamRunPage({
     INITIAL_CALCULATOR_STATE,
   );
   // The Desmos graph, when that is the calculator: not React state, so drawing on it re-renders nothing here
-  const graphRef = useRef<unknown>(null);
+  const graphRef = useKeptGraph(runId);
   const [calculatorPlace, setCalculatorPlace] = useState<PanelPlace | null>(null);
   const [topPanel, setTopPanel] = useState<"calculator" | "reference">(
     "calculator",
@@ -1123,7 +1124,8 @@ export function ExamRunPage({
           onGoToCheckYourWork={handleGoToCheckYourWork}
           onBack={handleBack}
           onNext={handleNext}
-          about={currentQuestion.domain}
+          // The real test doesn't name the topic, which would be a hint
+          about={practiceStage === null ? currentQuestion.domain : undefined}
         />
       )}
 

@@ -21,7 +21,7 @@ export function CheckYourWorkScreen({ runType, questions, attempts, disabled, on
   return (
     <section aria-labelledby="check-your-work-heading" className="c-check ui-reveal ui-stagger-0">
       <h2 id="check-your-work-heading">Check Your Work</h2>
-      <p>You can still change any answer. Tap a number to go back to that question.</p>
+      <p>You can still change any answer. Choose a number to go back to that question.</p>
 
       <div className="c-card">
         <div className="c-head">

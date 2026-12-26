@@ -270,7 +270,7 @@ export function ModuleSummaryScreen({
         <p className="r-soft">
           {showTimes && result.paceSeconds !== null
             ? `To finish on time you have about ${formatClock(result.paceSeconds)} for each question.`
-            : "Tap a number to open that question."}
+            : "Choose a number to open that question."}
         </p>
         {showTimes ? (
           <TimeMap results={result.questionResults} seconds={seconds} pace={result.paceSeconds} onSelect={openQuestion} />
@@ -350,12 +350,12 @@ export function ModuleSummaryScreen({
       </section>
 
       {/* 4. Action Row */}
-      <div className="flex flex-wrap items-center gap-3 ui-reveal ui-stagger-3">
+      <div className="r-actions ui-reveal ui-stagger-3">
         {lost ? null : next.url ? (
           <button
             type="button"
             onClick={() => onStart(next.url!)}
-            className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 ui-btn-primary px-5 py-2.5 text-[15px] font-medium"
+            className="a-btn a-btn-primary"
           >
             <span>Start {next.name}</span>
             <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
@@ -363,7 +363,7 @@ export function ModuleSummaryScreen({
         ) : (
           <Link
             to="/practice#build"
-            className="inline-flex min-h-[44px] items-center gap-2 ui-btn-primary px-5 py-2.5 text-[15px] font-medium no-underline"
+            className="a-btn a-btn-primary"
           >
             <span>Choose another test</span>
             <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
@@ -374,7 +374,7 @@ export function ModuleSummaryScreen({
           // One module of a full test can't be taken by itself
           <Link
             to="/practice#test"
-            className="inline-flex min-h-[44px] items-center gap-2 ui-btn-secondary px-[18px] py-2.5 text-[15px] font-medium no-underline"
+            className="a-btn a-btn-ghost"
           >
             <RotateCcw size={16} strokeWidth={2} aria-hidden="true" />
             <span>Take another full test</span>
@@ -383,7 +383,7 @@ export function ModuleSummaryScreen({
           <button
             type="button"
             onClick={onOneMoreRun}
-            className={`inline-flex min-h-[44px] cursor-pointer items-center gap-2 ${lost ? "ui-btn-primary" : "ui-btn-secondary"} px-[18px] py-2.5 text-[15px] font-medium`}
+            className={`a-btn ${lost ? "a-btn-primary" : "a-btn-ghost"}`}
           >
             <RotateCcw size={16} strokeWidth={2} aria-hidden="true" />
             <span>Take this {build ? "test" : "set"} again</span>
@@ -395,7 +395,7 @@ export function ModuleSummaryScreen({
             type="button"
             onClick={handleShare}
             disabled={shareState === "working"}
-            className="ui-btn-secondary inline-flex min-h-[44px] cursor-pointer items-center gap-2 px-5 py-2.5 text-[15px] font-semibold"
+            className="a-btn a-btn-ghost"
           >
             <Share2 size={16} strokeWidth={2} aria-hidden="true" />
             <span>
@@ -412,7 +412,7 @@ export function ModuleSummaryScreen({
           <button
             type="button"
             onClick={() => onStart(next.otherUrl!)}
-            className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 ui-btn-secondary px-[18px] py-2.5 text-[15px] font-medium"
+            className="a-btn a-btn-ghost"
           >
             <span>Switch to {next.otherName}</span>
             <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
@@ -421,15 +421,15 @@ export function ModuleSummaryScreen({
 
         <Link
           to="/app"
-          className="inline-flex min-h-[44px] items-center gap-2 ui-btn-secondary px-[18px] py-2.5 text-[15px] font-medium no-underline"
+          className="a-btn a-btn-ghost"
         >
           <Home size={16} strokeWidth={2} aria-hidden="true" />
           <span>Back to Home</span>
         </Link>
       </div>
 
-      {/* 5. Legal Notice */}
-      <LegalDisclaimer variant="inline" />
+      {/* 5. Legal Notice, which a saved test's page has in its footer */}
+      {fresh && <LegalDisclaimer variant="inline" />}
 
       {review && (
         <AnswerReview

@@ -2078,7 +2078,8 @@ a.a-topic:hover {
 
 .a-test-pane {
   min-width: 0;
-  padding: 36px clamp(24px, 3.4vw, 56px) 56px;
+  /* Low, so that a question which fits a laptop does not scroll for its empty edges */
+  padding: 28px clamp(24px, 3.4vw, 56px) 16px;
   overflow-y: auto;
   outline-offset: -3px;
   animation: uiFade 0.3s var(--move) backwards;
@@ -2421,7 +2422,7 @@ a.a-topic:hover {
   flex-wrap: wrap;
   align-items: center;
   gap: 0 16px;
-  margin-top: 14px;
+  margin-top: 4px;
   color: var(--ink-soft);
   font-size: 13px;
 }
@@ -2830,6 +2831,34 @@ html:has(.t-break) {
   max-width: 808px;
   margin: 0 auto;
   padding: clamp(40px, 8vh, 88px) 24px 96px;
+}
+
+.r-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+/* The names of tests can be long: on a phone they take two lines */
+.r-actions .a-btn {
+  max-width: 100%;
+  min-height: 44px;
+  padding: 10px 20px;
+  font-size: 15px;
+  white-space: normal;
+}
+
+/* Above the results of a saved test, at their width */
+.r-head {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  width: 100%;
+  max-width: 808px;
+  margin: 0 auto 8px;
+  padding: 0 24px;
 }
 
 .a-page .r-results {

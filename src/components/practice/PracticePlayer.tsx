@@ -20,6 +20,7 @@ import { INITIAL_CALCULATOR_STATE } from "../tools/calculator-state";
 import type { PanelPlace } from "../tools/FloatingPanel";
 import { GraphingCalculator } from "../tools/GraphingCalculator";
 import { ReferenceSheetModal } from "../tools/ReferenceSheetModal";
+import { useKeptGraph } from "../tools/useKeptGraph";
 import { DIFFICULTY } from "./difficulty";
 import { PracticeResults, type PracticeResultsProps } from "./PracticeResults";
 
@@ -161,7 +162,7 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
   // One calculator for the whole set, as on the test: what the student typed or graphed stays between questions
   const [calculatorOpen, setCalculatorOpen] = useState(false);
   const [calculatorState, setCalculatorState] = useState(INITIAL_CALCULATOR_STATE);
-  const graphRef = useRef<unknown>(null);
+  const graphRef = useKeptGraph(`${title}:${questions[0]?.id}`);
   const [calculatorPlace, setCalculatorPlace] = useState<PanelPlace | null>(null);
   const [referenceOpen, setReferenceOpen] = useState(false);
   // The panel opened or touched last lies on top

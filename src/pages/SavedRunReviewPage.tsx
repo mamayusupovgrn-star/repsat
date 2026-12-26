@@ -102,7 +102,7 @@ export function SavedRunReviewPage() {
 
   return (
     <div className="mx-auto w-full max-w-[1040px] px-4 pt-6 pb-10 md:px-6">
-        <div className="relative z-[1] mx-auto mb-2 flex w-[calc(100%-32px)] max-w-[880px] flex-wrap items-center justify-between gap-3 md:w-full">
+        <div className="r-head">
           <div className="space-y-1">
             <Link
               to={fullTest ? `/test?id=${fullTest.id}` : "/progress"}

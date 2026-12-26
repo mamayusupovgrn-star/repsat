@@ -116,8 +116,8 @@ export function PrivacyPage() {
             <li>
               <strong>Desmos:</strong> The graphing calculator for Math questions is made by Desmos and is loaded from
               desmos.com, only when you open the calculator. Desmos sees your IP address while it delivers the
-              calculator, as any web service does. Repset sends Desmos nothing about you or your answers, and does
-              not store what you type into the calculator.
+              calculator, as any web service does. Repset sends Desmos nothing about you or your answers. Your
+              graph is kept only in the browser tab you drew it in, so that a reload doesn&apos;t clear it.
             </li>
           )}
           <li>

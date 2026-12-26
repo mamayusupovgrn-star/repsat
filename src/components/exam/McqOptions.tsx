@@ -1,3 +1,4 @@
+import type { KeyboardEvent } from "react";
 import { Check, RotateCcw, Strikethrough } from "lucide-react";
 import type { McqQuestion } from "../../data/schemas/question-schema";
 import { MathText } from "./MathText";
@@ -15,6 +16,20 @@ export interface McqOptionsProps {
   reveal?: { correctId: string };
 }
 
+/** The arrow keys move between the choices and pick them, as in any group of radio buttons */
+function moveWithArrows(event: KeyboardEvent<HTMLDivElement>) {
+  const step = { ArrowDown: 1, ArrowRight: 1, ArrowUp: -1, ArrowLeft: -1 }[event.key];
+  if (!step || event.altKey || event.ctrlKey || event.metaKey || event.shiftKey) return;
+  const radios = [...event.currentTarget.querySelectorAll<HTMLButtonElement>('[role="radio"]')];
+  const from = radios.indexOf(event.target as HTMLButtonElement);
+  if (from < 0) return;
+  event.preventDefault();
+  const to = radios[(from + step + radios.length) % radios.length];
+  to.focus();
+  // A crossed-out choice takes the focus, so it is read out, but its button does nothing
+  to.click();
+}
+
 export function McqOptions({
   questionId,
   choices,
@@ -26,10 +41,14 @@ export function McqOptions({
   onToggleCrossOut,
   reveal,
 }: McqOptionsProps) {
+  // One stop for the Tab key: the picked choice, or the first
+  const tabStop = selectedChoiceId ?? choices[0]?.id;
+
   return (
     <div
       role="radiogroup"
       aria-label="Answer choices"
+      onKeyDown={moveWithArrows}
       className="mt-5 flex flex-col gap-3"
     >
       {choices.map((choice) => {
@@ -79,6 +98,7 @@ export function McqOptions({
               aria-checked={isSelected}
               aria-disabled={disabled || isCrossedOut ? "true" : undefined}
               disabled={disabled}
+              tabIndex={choice.id === tabStop ? 0 : -1}
               onClick={(event) => {
                 if (!disabled && !isCrossedOut) {
                   // The color spreads from where it was pressed; a key press has no place, so from the middle

@@ -18,7 +18,7 @@ export interface ExamFooterProps {
   onBack: () => void;
   onNext: () => void;
   /** The topic, on the left */
-  about: string;
+  about?: string;
 }
 
 const NAVIGATOR_POPOVER_ID = "question-navigator-popover";
