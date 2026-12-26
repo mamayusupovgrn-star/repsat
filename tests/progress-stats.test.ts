@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
 import { getQuestionBank } from "../src/data/questions";
+import { FULL_TOPICS } from "./full-topics";
 import type { CompletedRunRecord } from "../src/storage/storage-schema";
 import {
   accuracyLabel,
@@ -53,7 +54,7 @@ function onlyFirstCorrect(): Record<string, string | null> {
 
 describe("buildDomainStats", () => {
   it("grades saved answers per domain, sorted weakest first", () => {
-    const stats = buildDomainStats([mathRun(onlyFirstCorrect())]);
+    const stats = buildDomainStats([mathRun(onlyFirstCorrect())], {});
     const firstDomain = mathQuestions[0].domain;
     expect(stats.find((s) => s.domain === firstDomain)?.correct).toBe(1);
     stats.filter((s) => s.domain !== firstDomain).forEach((s) => expect(s.correct).toBe(0));
@@ -63,8 +64,28 @@ describe("buildDomainStats", () => {
   });
 
   it("skips question ids that are no longer in the bank", () => {
-    const stats = buildDomainStats([mathRun({ ...onlyFirstCorrect(), "ZZ-99": "A" })]);
+    const stats = buildDomainStats([mathRun({ ...onlyFirstCorrect(), "ZZ-99": "A" })], {});
     expect(stats.reduce((sum, s) => sum + s.attempted, 0)).toBe(22);
+  });
+});
+
+describe("topic practice", () => {
+  const [right, wrong, unchecked] = FULL_TOPICS.find((topic) => topic.domain === "Algebra")!.questions;
+  const answer = (value: string, checked = true) => ({ answer: value, checked, seconds: 30, at: 1 });
+  const keyOf = (q: typeof right) => (q.type === "mcq" ? q.correctAnswer : q.acceptedAnswers.displayAnswer.split(" ")[0]);
+  const practiced = { [right.id]: answer(keyOf(right)), [wrong.id]: answer("999"), [unchecked.id]: answer(keyOf(unchecked), false) };
+
+  it("counts with the tests, once an answer was checked", () => {
+    expect(buildDomainStats([], practiced)).toEqual([{ section: "math", domain: "Algebra", attempted: 2, correct: 1, accuracy: 50 }]);
+    const algebra = (answers: typeof practiced | Record<string, never>) =>
+      buildDomainStats([mathRun(onlyFirstCorrect())], answers).find((s) => s.domain === "Algebra")!;
+    expect(algebra(practiced).attempted).toBe(algebra({}).attempted + 2);
+    expect(algebra(practiced).correct).toBe(algebra({}).correct + 1);
+  });
+
+  it("counts for its level", () => {
+    const levels = Object.values(buildDifficultyStats([], practiced));
+    expect(levels.reduce((sum, level) => sum + level.attempted, 0)).toBe(2);
   });
 });
 
@@ -95,7 +116,7 @@ describe("buildPracticeStats", () => {
 
 describe("buildDifficultyStats", () => {
   it("has null accuracy for every level with no history", () => {
-    const stats = buildDifficultyStats([]);
+    const stats = buildDifficultyStats([], {});
     expect(stats.easy.accuracy).toBeNull();
     expect(stats.medium.accuracy).toBeNull();
     expect(stats.hard.accuracy).toBeNull();

@@ -5,6 +5,8 @@ import App from "../src/App";
 import { getQuestionBank } from "../src/data/questions";
 import { toIsoDay } from "../src/progress/dates";
 import { saveCompletedRun } from "../src/storage/storage-service";
+import { FULL_TOPICS } from "./full-topics";
+import { saveTopicAnswers } from "../src/progress/topic-answers";
 import { RUN_HISTORY_STORAGE_KEY } from "../src/storage/storage-schema";
 import { validRun } from "./sync-helpers";
 import { resetSync, runtimeMock, setSync, SIGNED_IN } from "./sync-mock";
@@ -29,7 +31,7 @@ describe("Progress page", () => {
     const { container } = renderProgress();
     expect(screen.getByRole("heading", { level: 1, name: "Progress" })).toBeInTheDocument();
     expect(screen.getByText(/No tests yet/)).toBeInTheDocument();
-    expect(screen.getByText("Finish a module to see your accuracy by topic")).toBeInTheDocument();
+    expect(screen.getByText("Finish a module or practice a topic to see how you do in each")).toBeInTheDocument();
     expect(container.textContent).not.toMatch(/NaN/);
   });
 
@@ -84,6 +86,19 @@ describe("Progress page", () => {
     expect(container.textContent).not.toMatch(/NaN/);
   });
 
+  it("fills a tank from topic practice alone, the same on Progress, Practice and Today", () => {
+    const [question] = FULL_TOPICS.find((topic) => topic.domain === "Algebra")!.questions;
+    const answer = question.type === "mcq" ? question.correctAnswer : question.acceptedAnswers.displayAnswer.split(" ")[0];
+    saveTopicAnswers({ [question.id]: { answer, checked: true, seconds: 20 } });
+    renderProgress();
+    expect(screen.getByRole("link", { name: "Algebra 100% 1 of 1 right" })).toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Tests" })).toBeNull();
+    fireEvent.click(screen.getByRole("link", { name: /^Algebra / }));
+    expect(screen.getByRole("heading", { level: 3, name: "Algebra" }).parentElement).toHaveTextContent("100% right");
+    fireEvent.click(screen.getAllByRole("link", { name: "Today" })[0]);
+    expect(screen.getByRole("region", { name: "Focus next" })).toHaveTextContent("1 of 1 right");
+  });
+
   it("shows the newest three tests, and the rest when asked", () => {
     for (let i = 1; i <= 5; i++) {
       saveCompletedRun({ ...validRun(`r${i}`, new Date(2026, 11, i, 12).getTime()), moduleTitle: `Test ${i}`, build: i === 5 ? "hard-short-1" : undefined });
@@ -111,7 +126,7 @@ describe("Progress page", () => {
     saveCompletedRun(validRun("r1", Date.now()));
     renderProgress();
     fireEvent.click(screen.getByRole("button", { name: "Clear History" }));
-    expect(screen.getByRole("dialog")).toHaveTextContent("from this browser");
+    expect(screen.getByRole("dialog")).toHaveTextContent("from this browser. Your topic practice stays.");
     fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Clear History" }));
     expect(localStorage.getItem(RUN_HISTORY_STORAGE_KEY)).toBeNull();
   });
@@ -120,7 +135,7 @@ describe("Progress page", () => {
     saveCompletedRun(validRun("r1", Date.now()));
     setSync({ ...SIGNED_IN, question: "is-it-yours" });
     renderProgress();
-    expect(screen.getByText("Built from the tests saved in this browser.")).toBeInTheDocument();
+    expect(screen.getByText("Built from the tests and practice saved in this browser.")).toBeInTheDocument();
     expect(screen.getByText("Saved only in this browser on this device.")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Clear History" }));
     expect(screen.getByRole("dialog")).toHaveTextContent("from this browser.");
@@ -143,7 +158,7 @@ describe("Progress page", () => {
     saveCompletedRun(validRun("r1", Date.now()));
     setSync(SIGNED_IN);
     renderProgress();
-    expect(screen.getByText("Built from the tests saved to your account.")).toBeInTheDocument();
+    expect(screen.getByText("Built from the tests and practice saved to your account.")).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Clear History" }));
     expect(screen.getByRole("dialog")).toHaveTextContent("from your account and every device");
     fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Clear History" }));

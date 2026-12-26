@@ -29,7 +29,7 @@ export function StatsRow({ stats, streak }: { stats: PracticeStats; streak: numb
             </p>
             <p>
               <b className="a-big">{stats.accuracy === null ? "—" : <CountUp value={stats.accuracy} suffix="%" />}</b>
-              right
+              right in tests
             </p>
             <p>
               <b className="a-big"><CountUp value={streak} /></b>

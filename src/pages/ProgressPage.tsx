@@ -14,6 +14,7 @@ import { toIsoDay } from "../progress/dates";
 import { buildDifficultyStats, buildDomainStats, buildPracticeStats } from "../progress/stats";
 import { type CompletedRunRecord, RUN_HISTORY_STORAGE_KEY } from "../storage/storage-schema";
 import { clearRunHistory, loadRunHistory } from "../storage/storage-service";
+import { loadTopicAnswers } from "../progress/topic-answers";
 import { usePageMeta } from "../components/app/usePageMeta";
 import { forceKeys } from "../sync/runtime";
 import { savedToAccount } from "../sync/status";
@@ -27,6 +28,7 @@ export function ProgressPage() {
   const signedIn = savedToAccount(useSync());
   const [today] = useState(() => toIsoDay(new Date()));
   const [log] = useState(loadActivity);
+  const [practice] = useState(loadTopicAnswers);
   const streak = computeStreak(log, today);
 
   return (
@@ -34,16 +36,16 @@ export function ProgressPage() {
       <div className="a-page-head">
         <div>
           <h1 className="a-h1">Progress</h1>
-          <p className="a-lede">Built from the tests saved {signedIn ? "to your account" : "in this browser"}.</p>
+          <p className="a-lede">Built from the tests and practice saved {signedIn ? "to your account" : "in this browser"}.</p>
         </div>
       </div>
 
       <ScoreCard history={buildScoreHistory(runs, tests)} />
-      <TopicTanks stats={buildDomainStats(runs)} />
+      <TopicTanks stats={buildDomainStats(runs, practice)} />
       <StatsRow stats={buildPracticeStats(runs)} streak={streak.current} />
       <div className="a-halves">
         <ActivityCalendar log={log} today={today} longest={streak.longest} />
-        <DifficultySplit stats={buildDifficultyStats(runs)} />
+        <DifficultySplit stats={buildDifficultyStats(runs, practice)} />
       </div>
       <RecentRunsList runs={runs} onRequestClear={() => setClearDialogOpen(true)} />
       <BackupCard />
@@ -51,9 +53,9 @@ export function ProgressPage() {
       <ConfirmDialog
         isOpen={clearDialogOpen}
         title="Clear all recent tests?"
-        body={`This will permanently remove your saved practice history from ${
+        body={`This will permanently remove your saved tests from ${
           signedIn ? "your account and every device" : "this browser"
-        }.`}
+        }. Your topic practice stays.`}
         cancelLabel="Cancel"
         confirmLabel="Clear History"
         confirmVariant="destructive"

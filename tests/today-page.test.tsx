@@ -68,7 +68,7 @@ describe("Today page", () => {
 
   it("shows the weak-topic empty state with no history", () => {
     renderAt("/app");
-    expect(screen.getByText("Finish a module to see your weak spots")).toBeInTheDocument();
+    expect(screen.getByText("Finish a module or practice a topic to see your weak spots")).toBeInTheDocument();
   });
 });
 

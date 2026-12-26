@@ -6,8 +6,8 @@ import { buildDomainStats, SECTION_DOMAINS, topicLink } from "../../progress/sta
 
 /** Every skill, grouped the way the SAT groups them */
 export function TopicList({ runs }: { runs: CompletedRunRecord[] }) {
-  const stats = buildDomainStats(runs);
   const answers = loadTopicAnswers();
+  const stats = buildDomainStats(runs, answers);
 
   return SECTION_DOMAINS.map(({ title, domains }) => (
     <section key={title} className="pr-section" aria-label={`${title} skills`}>
@@ -18,7 +18,7 @@ export function TopicList({ runs }: { runs: CompletedRunRecord[] }) {
           <div key={domain} id={topicLink(domain).split("#")[1]} className="pr-group">
             <div className="a-card-head">
               <h3 className="a-h2">{domain}</h3>
-              {stat && <span className="a-sub a-num">{stat.accuracy}% in modules</span>}
+              {stat && <span className="a-sub a-num">{stat.accuracy}% right</span>}
             </div>
             <ul className="a-list">
               {POOL_TOPICS.filter((topic) => topic.domain === domain).map((topic) => {

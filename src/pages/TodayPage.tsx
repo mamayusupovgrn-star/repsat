@@ -28,6 +28,7 @@ export function TodayPage() {
     const today = toIsoDay(now);
     const queue = loadMistakes();
     const log = loadActivity();
+    const answers = loadTopicAnswers();
     return {
       now,
       today,
@@ -36,8 +37,8 @@ export function TodayPage() {
       queued: Object.keys(queue).filter((id) => findQuestionInfo(id)).length,
       log,
       streak: computeStreak(log, today),
-      stats: buildDomainStats(runs),
-      answers: loadTopicAnswers(),
+      stats: buildDomainStats(runs, answers),
+      answers,
       section: suggestSection(runs, now),
       runToday: runs.find((run) => toIsoDay(new Date(run.completedAtEpochMs)) === today),
     };

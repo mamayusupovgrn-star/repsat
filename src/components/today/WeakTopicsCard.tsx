@@ -19,7 +19,7 @@ export function WeakTopicsCard({ stats }: { stats: DomainStat[] }) {
         )}
       </div>
       {weakest.length === 0 ? (
-        <p className="a-empty">Finish a module to see your weak spots</p>
+        <p className="a-empty">Finish a module or practice a topic to see your weak spots</p>
       ) : (
         <ul className="a-topics">
           {weakest.map((stat, i) => (

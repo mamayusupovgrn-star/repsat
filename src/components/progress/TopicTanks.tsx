@@ -3,7 +3,7 @@ import { SECTION_DOMAINS, topicLink, type DomainStat } from "../../progress/stat
 import { CountUp } from "../app/CountUp";
 import { Liquid } from "../app/Liquid";
 
-/** One tank a topic, filled as far as it was answered right. Each opens its skills in Practice. */
+/** One tank a topic, filled as far as it was answered right in tests and topic practice. Each opens its skills in Practice. */
 export function TopicTanks({ stats }: { stats: DomainStat[] }) {
   if (stats.length === 0) {
     return (
@@ -11,7 +11,7 @@ export function TopicTanks({ stats }: { stats: DomainStat[] }) {
         <h2 id="topics-title" className="a-h2">
           Topics
         </h2>
-        <p className="a-empty">Finish a module to see your accuracy by topic</p>
+        <p className="a-empty">Finish a module or practice a topic to see how you do in each</p>
       </section>
     );
   }

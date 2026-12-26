@@ -2,6 +2,7 @@ import { findQuestionInfo } from "../data/questions";
 import type { DifficultyLevel, SectionType } from "../data/schemas/question-schema";
 import { gradeSingleQuestion } from "../engine/scoring-engine";
 import type { CompletedRunRecord } from "../storage/storage-schema";
+import type { TopicAnswers } from "./topic-answers";
 
 export type AccuracyTone = "low" | "mid" | "high";
 
@@ -53,6 +54,12 @@ export function gradeRun(run: Pick<CompletedRunRecord, "submittedAnswers">): Gra
   return graded;
 }
 
+/** Every answer from the tests, and from topic practice once it was checked: until then it can still change */
+function gradeAll(runs: CompletedRunRecord[], practice: TopicAnswers): GradedAnswer[] {
+  const checked = Object.entries(practice).flatMap(([id, { answer, checked }]) => (checked ? [[id, answer] as const] : []));
+  return [...runs.flatMap(gradeRun), ...gradeRun({ submittedAnswers: Object.fromEntries(checked) })];
+}
+
 const percent = (correct: number, attempted: number) => Math.round((correct / attempted) * 100);
 
 export interface DomainStat {
@@ -63,9 +70,9 @@ export interface DomainStat {
   accuracy: number;
 }
 
-export function buildDomainStats(runs: CompletedRunRecord[]): DomainStat[] {
+export function buildDomainStats(runs: CompletedRunRecord[], practice: TopicAnswers): DomainStat[] {
   const byDomain = new Map<string, DomainStat>();
-  for (const answer of runs.flatMap(gradeRun)) {
+  for (const answer of gradeAll(runs, practice)) {
     const stat = byDomain.get(answer.domain) ?? {
       section: answer.section,
       domain: answer.domain,
@@ -84,13 +91,13 @@ export function buildDomainStats(runs: CompletedRunRecord[]): DomainStat[] {
 
 export type DifficultyStats = Record<DifficultyLevel, { attempted: number; correct: number; accuracy: number | null }>;
 
-export function buildDifficultyStats(runs: CompletedRunRecord[]): DifficultyStats {
+export function buildDifficultyStats(runs: CompletedRunRecord[], practice: TopicAnswers): DifficultyStats {
   const stats: DifficultyStats = {
     easy: { attempted: 0, correct: 0, accuracy: null },
     medium: { attempted: 0, correct: 0, accuracy: null },
     hard: { attempted: 0, correct: 0, accuracy: null },
   };
-  for (const answer of runs.flatMap(gradeRun)) {
+  for (const answer of gradeAll(runs, practice)) {
     stats[answer.difficulty].attempted += 1;
     if (answer.correct) stats[answer.difficulty].correct += 1;
   }
