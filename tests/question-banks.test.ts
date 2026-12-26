@@ -186,7 +186,7 @@ describe("Question Banks & Schema Validator", () => {
         expect(findQuestion(q.id)).toBe(q);
       }
     }
-    expect(seen.size).toBe(2582);
+    expect(seen.size).toBe(2638);
   });
 
   it("shows every question's math, dollar amounts included, without errors", () => {
@@ -197,7 +197,7 @@ describe("Question Banks & Schema Validator", () => {
       return texts.some((text) => renderToStaticMarkup(createElement(MathText, { text })).includes("katex-error"));
     });
     expect(broken.map((q) => q.id)).toEqual([]);
-  });
+  }, 30_000); // about 3 s alone, twice that when the whole suite runs beside it
 
   it("never repeats a word on either side of a filled blank", () => {
     const banks = [miniRunBank, ...RW_BANKS.map(([, b]) => b), ...FULL_TOPICS];

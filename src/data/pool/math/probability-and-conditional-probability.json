@@ -574,6 +574,270 @@
       "explanation": "Choice D is correct. There were $30$ rainy days, and $18$ of them were windy. The probability is $\\frac{18}{30} = \\frac{3}{5}$.\n\nChoice A is incorrect. This is $\\frac{18}{120}$, the probability that a day selected from all $120$ days was both rainy and windy.\n\nChoice B is incorrect. This is $\\frac{30}{120}$, the probability that a day selected from all $120$ days was rainy.\n\nChoice C is incorrect. This is $\\frac{18}{42}$, the probability that a day selected from the windy days was rainy."
     },
     {
+      "id": "M-1361",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "A jar contains $5$ red buttons, $7$ green buttons, and $8$ yellow buttons, and no other buttons. If one button is selected at random from the jar, what is the probability that it is NOT green?",
+      "acceptedAnswers": {
+        "exactRational": "13/20",
+        "acceptedDecimals": [
+          "0.65"
+        ],
+        "displayAnswer": "13/20 (or 0.65)"
+      },
+      "explanation": "The jar contains $5 + 7 + 8 = 20$ buttons, and $5 + 8 = 13$ of them are not green. The probability is $\\frac{13}{20}$, which is equal to $0.65$."
+    },
+    {
+      "id": "M-1362",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Each of the $10$ letters in the word STATISTICS is written on a separate card. If one of the $10$ cards is selected at random, what is the probability that the letter on it is T?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{1}{10}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{1}{5}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{3}{10}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{3}{5}$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The letter T appears $3$ times in STATISTICS, so $3$ of the $10$ cards have a T. The probability is $\\frac{3}{10}$.\n\nChoice A is incorrect. This counts the letter T only once. It is written on $3$ of the cards.\n\nChoice B is incorrect. This is the probability that the letter is I, which appears $2$ times: $\\frac{2}{10} = \\frac{1}{5}$.\n\nChoice D is incorrect. This is the probability that the letter is S or T: $\\frac{3 + 3}{10} = \\frac{3}{5}$."
+    },
+    {
+      "id": "M-1363",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A spinner has three sections: red, blue, and green. On any spin, the probability that the arrow stops on red is $0.25$, and the probability that it stops on blue is $0.4$. The arrow always stops on one of the three sections. What is the probability that it stops on green?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$0.15$"
+        },
+        {
+          "id": "B",
+          "text": "$0.35$"
+        },
+        {
+          "id": "C",
+          "text": "$0.6$"
+        },
+        {
+          "id": "D",
+          "text": "$0.65$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The probabilities of the three possible results add up to $1$. The probability of green is $1 - 0.25 - 0.4 = 0.35$.\n\nChoice A is incorrect. This is $0.4 - 0.25$, the difference between the two given probabilities.\n\nChoice C is incorrect. This is $1 - 0.4$, the probability that the arrow does not stop on blue. The probability of red must also be subtracted.\n\nChoice D is incorrect. This is $0.25 + 0.4$, the probability that the arrow stops on red or blue."
+    },
+    {
+      "id": "M-1364",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "Each time a certain game is played, the probability of winning is $\\frac{1}{6}$. If the game is played $90$ times, what is the expected number of times the game is NOT won?",
+      "acceptedAnswers": {
+        "exactRational": "75",
+        "acceptedDecimals": [
+          "75"
+        ],
+        "displayAnswer": "75"
+      },
+      "explanation": "The probability of not winning is $1 - \\frac{1}{6} = \\frac{5}{6}$. In $90$ games, the expected number of games that are not won is $\\frac{5}{6}(90) = 75$."
+    },
+    {
+      "id": "M-1365",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The table shows how the students in two grades get lunch at school. If one of the students who bring lunch is selected at random, what is the probability that this student is in grade 11?",
+      "assets": [
+        {
+          "id": "M-1365-T1",
+          "kind": "table",
+          "title": "How students get lunch",
+          "altText": "Table with columns grade, bring lunch, and buy lunch. Grade 10: 24 bring, 36 buy. Grade 11: 16 bring, 44 buy.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Students by grade and by how they get lunch",
+            "headers": [
+              "Grade",
+              "Bring lunch",
+              "Buy lunch"
+            ],
+            "rows": [
+              [
+                "Grade 10",
+                "$24$",
+                "$36$"
+              ],
+              [
+                "Grade 11",
+                "$16$",
+                "$44$"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{2}{15}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{4}{15}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{2}{5}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{3}{5}$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The number of students who bring lunch is $24 + 16 = 40$, and $16$ of them are in grade 11. The probability is $\\frac{16}{40} = \\frac{2}{5}$.\n\nChoice A is incorrect. This is $\\frac{16}{120}$. It divides by the number of all students, not by the number who bring lunch.\n\nChoice B is incorrect. This is $\\frac{16}{60}$, the probability that a student selected at random from grade 11 brings lunch.\n\nChoice D is incorrect. This is $\\frac{24}{40}$, the probability that a student who brings lunch is in grade 10."
+    },
+    {
+      "id": "M-1366",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A whole number from $1$ through $25$, inclusive, is selected at random. What is the probability that the number is a perfect square?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{4}{25}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{1}{5}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{6}{25}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{12}{25}$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The perfect squares from $1$ through $25$ are $1$, $4$, $9$, $16$, and $25$. There are $5$ of them, so the probability is $\\frac{5}{25} = \\frac{1}{5}$.\n\nChoice A is incorrect. This counts only $4$ perfect squares. The number $1$ is also a perfect square, since $1 = 1^2$.\n\nChoice C is incorrect. This counts $6$ perfect squares. The sixth perfect square is $36$, which is greater than $25$.\n\nChoice D is incorrect. This is the probability that the number is even, since $12$ of the numbers are even."
+    },
+    {
+      "id": "M-1367",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Which of the following could NOT be the probability of an event?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$0$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{3}{8}$"
+        },
+        {
+          "id": "C",
+          "text": "$0.97$"
+        },
+        {
+          "id": "D",
+          "text": "$1.2$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. A probability is always a number from $0$ through $1$. Since $1.2$ is greater than $1$, it could not be the probability of an event.\n\nChoice A is incorrect. An event that cannot happen has a probability of $0$.\n\nChoice B is incorrect. This number is between $0$ and $1$, so it could be a probability.\n\nChoice C is incorrect. This number is between $0$ and $1$, so it could be a probability. An event with this probability is very likely to happen."
+    },
+    {
+      "id": "M-1368",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "The bar graph shows the number of books that each of $20$ students read last month. If one of these students is selected at random, what is the probability that the student read at least $2$ books?",
+      "assets": [
+        {
+          "id": "M-1368-SVG1",
+          "kind": "svg",
+          "title": "Books read last month",
+          "altText": "Bar graph with the number of books on the horizontal axis and the number of students on the vertical axis. 0 books: 3 students. 1 book: 7 students. 2 books: 6 students. 3 books: 4 students.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 320 245\" width=\"320\" height=\"245\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"320\" height=\"245\" fill=\"#FAFAFA\"/><line x1=\"55\" y1=\"190\" x2=\"295\" y2=\"190\" stroke=\"#D5D9E2\" stroke-width=\"1\"/><text x=\"46\" y=\"195\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"end\">0</text><line x1=\"55\" y1=\"150\" x2=\"295\" y2=\"150\" stroke=\"#D5D9E2\" stroke-width=\"1\"/><text x=\"46\" y=\"155\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"end\">2</text><line x1=\"55\" y1=\"110\" x2=\"295\" y2=\"110\" stroke=\"#D5D9E2\" stroke-width=\"1\"/><text x=\"46\" y=\"115\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"end\">4</text><line x1=\"55\" y1=\"70\" x2=\"295\" y2=\"70\" stroke=\"#D5D9E2\" stroke-width=\"1\"/><text x=\"46\" y=\"75\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"end\">6</text><line x1=\"55\" y1=\"30\" x2=\"295\" y2=\"30\" stroke=\"#D5D9E2\" stroke-width=\"1\"/><text x=\"46\" y=\"35\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"end\">8</text><rect x=\"70\" y=\"130\" width=\"36\" height=\"60\" fill=\"#B9C8EC\" stroke=\"#1B2264\" stroke-width=\"2\"/><text x=\"88\" y=\"209\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">0</text><rect x=\"128\" y=\"50\" width=\"36\" height=\"140\" fill=\"#B9C8EC\" stroke=\"#1B2264\" stroke-width=\"2\"/><text x=\"146\" y=\"209\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">1</text><rect x=\"186\" y=\"70\" width=\"36\" height=\"120\" fill=\"#B9C8EC\" stroke=\"#1B2264\" stroke-width=\"2\"/><text x=\"204\" y=\"209\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">2</text><rect x=\"244\" y=\"110\" width=\"36\" height=\"80\" fill=\"#B9C8EC\" stroke=\"#1B2264\" stroke-width=\"2\"/><text x=\"262\" y=\"209\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">3</text><line x1=\"55\" y1=\"190\" x2=\"295\" y2=\"190\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"55\" y1=\"22\" x2=\"55\" y2=\"190\" stroke=\"#1B2264\" stroke-width=\"2\"/><text x=\"175\" y=\"234\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">Number of books</text><text x=\"18\" y=\"108\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\" transform=\"rotate(-90 18 108)\">Number of students</text></svg>"
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "1/2",
+        "acceptedDecimals": [
+          "0.5"
+        ],
+        "displayAnswer": "1/2 (or 0.5)"
+      },
+      "explanation": "The students who read at least $2$ books are those who read $2$ books or $3$ books. There are $6 + 4 = 10$ of them, so the probability is $\\frac{10}{20} = \\frac{1}{2}$, which is equal to $0.5$."
+    },
+    {
+      "id": "M-1369",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A weather service studied many days that all had the same conditions. It found that on a day with these conditions, the probability of rain is $0.3$. Which of the following is the best interpretation of this probability?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "On a day with these conditions, it rains for $30\\%$ of the day."
+        },
+        {
+          "id": "B",
+          "text": "It rains on about $30\\%$ of days with these conditions."
+        },
+        {
+          "id": "C",
+          "text": "It rains on exactly $3$ of every $10$ days in a row with these conditions."
+        },
+        {
+          "id": "D",
+          "text": "On a day with these conditions, rain falls on $30\\%$ of the area."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. A probability of $0.3$ means that over a large number of days with these conditions, it rains on about $0.3$, or $30\\%$, of the days.\n\nChoice A is incorrect. The probability is about whether it rains on a day, not about how long the rain lasts.\n\nChoice C is incorrect. A probability describes what happens over a large number of days. It does not say that exactly $3$ days in every group of $10$ will have rain.\n\nChoice D is incorrect. The probability is about whether it rains on a day, not about how much of the area gets rain."
+    },
+    {
       "id": "M-0311",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -1150,6 +1414,350 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is correct. The T-shirts that are large, blue, or both are the $10$ small blue ones, the $12$ large blue ones, and the $24$ large white ones. That is $46$ T-shirts, so the probability is $\\frac{46}{80} = \\frac{23}{40}$.\n\nChoice A is incorrect. This is $\\frac{12}{80}$, the probability that the T-shirt is both large and blue.\n\nChoice B is incorrect. This is $\\frac{34}{80}$, the probability that the T-shirt is neither large nor blue.\n\nChoice D is incorrect. This is $\\frac{36 + 22}{80}$. It counts the $12$ large blue T-shirts twice."
+    },
+    {
+      "id": "M-1370",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A box contained $10$ red tickets and $14$ blue tickets, and no other tickets. Then $2$ red tickets and $4$ blue tickets were taken out of the box and not put back. If one of the remaining tickets is selected at random, what is the probability that it is blue?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{5}{12}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{4}{9}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{5}{9}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{7}{12}$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. After the tickets are taken out, the box contains $10 - 2 = 8$ red tickets and $14 - 4 = 10$ blue tickets, for a total of $18$ tickets. The probability is $\\frac{10}{18} = \\frac{5}{9}$.\n\nChoice A is incorrect. This is $\\frac{10}{24}$. It uses the number of tickets that were in the box before any were taken out.\n\nChoice B is incorrect. This is $\\frac{8}{18}$, the probability that the ticket is red.\n\nChoice D is incorrect. This is $\\frac{14}{24}$, the probability of selecting a blue ticket before any were taken out."
+    },
+    {
+      "id": "M-1371",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A box contains $12$ green balls and $18$ white balls. Some green balls will be added to the box, and no balls will be removed. How many green balls must be added so that the probability of selecting a green ball at random from the box is $\\frac{3}{5}$?",
+      "acceptedAnswers": {
+        "exactRational": "15",
+        "acceptedDecimals": [
+          "15"
+        ],
+        "displayAnswer": "15"
+      },
+      "explanation": "If $n$ green balls are added, there are $12 + n$ green balls and $30 + n$ balls in total. So $\\frac{12 + n}{30 + n} = \\frac{3}{5}$. This gives $5(12 + n) = 3(30 + n)$, or $60 + 5n = 90 + 3n$. Then $2n = 30$, and $n = 15$."
+    },
+    {
+      "id": "M-1372",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "The table shows the numbers of flights of three airlines that arrived at an airport on time and late last month. If one of the late flights is selected at random, what is the probability that it was NOT a flight of airline B?",
+      "assets": [
+        {
+          "id": "M-1372-T1",
+          "kind": "table",
+          "title": "Flight arrivals last month",
+          "altText": "Table with columns airline, on time, and late. Airline A: 180 on time, 20 late. Airline B: 135 on time, 45 late. Airline C: 85 on time, 35 late.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Flight arrivals last month",
+            "headers": [
+              "Airline",
+              "On time",
+              "Late"
+            ],
+            "rows": [
+              [
+                "A",
+                "$180$",
+                "$20$"
+              ],
+              [
+                "B",
+                "$135$",
+                "$45$"
+              ],
+              [
+                "C",
+                "$85$",
+                "$35$"
+              ]
+            ]
+          }
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "11/20",
+        "acceptedDecimals": [
+          "0.55"
+        ],
+        "displayAnswer": "11/20 (or 0.55)"
+      },
+      "explanation": "The number of late flights is $20 + 45 + 35 = 100$. Of these, $20 + 35 = 55$ were not flights of airline B. The probability is $\\frac{55}{100} = \\frac{11}{20}$, which is equal to $0.55$."
+    },
+    {
+      "id": "M-1373",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Two smoke alarms, alarm 1 and alarm 2, were tested together $200$ times. The table shows the results of the tests. If one of the tests in which exactly one of the two alarms sounded is selected at random, what is the probability that alarm 1 was the one that sounded?",
+      "assets": [
+        {
+          "id": "M-1373-T1",
+          "kind": "table",
+          "title": "Results of smoke alarm tests",
+          "altText": "Table with rows for alarm 1 and columns for alarm 2. Alarm 1 sounded: alarm 2 sounded 150, alarm 2 did not sound 30. Alarm 1 did not sound: alarm 2 sounded 10, alarm 2 did not sound 10.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Results of $200$ smoke alarm tests",
+            "headers": [
+              "",
+              "Alarm 2 sounded",
+              "Alarm 2 did not sound"
+            ],
+            "rows": [
+              [
+                "Alarm 1 sounded",
+                "$150$",
+                "$30$"
+              ],
+              [
+                "Alarm 1 did not sound",
+                "$10$",
+                "$10$"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{3}{20}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{1}{4}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{3}{4}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{5}{6}$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Only alarm 1 sounded in $30$ tests, and only alarm 2 sounded in $10$ tests. So exactly one alarm sounded in $30 + 10 = 40$ tests. The probability that alarm 1 was the one that sounded is $\\frac{30}{40} = \\frac{3}{4}$.\n\nChoice A is incorrect. This is $\\frac{30}{200}$. It divides by the number of all the tests, not by the number of tests in which exactly one alarm sounded.\n\nChoice B is incorrect. This is $\\frac{10}{40}$, the probability that alarm 2 was the one that sounded.\n\nChoice D is incorrect. This is $\\frac{150}{180}$, the probability that alarm 2 sounded in a test selected at random from those in which alarm 1 sounded."
+    },
+    {
+      "id": "M-1374",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A small library has $300$ books. Of these, $40\\%$ are nonfiction and the rest are fiction. Of the nonfiction books, $25\\%$ are large-print books, and of the fiction books, $10\\%$ are large-print books. If one of the large-print books is selected at random, what is the probability that it is a nonfiction book?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{1}{10}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{1}{4}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{3}{8}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{5}{8}$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. There are $0.4(300) = 120$ nonfiction books and $180$ fiction books. The large-print books are $0.25(120) = 30$ nonfiction books and $0.1(180) = 18$ fiction books, for a total of $48$. The probability is $\\frac{30}{48} = \\frac{5}{8}$.\n\nChoice A is incorrect. This is $\\frac{30}{300}$, the probability that a book selected from all the books is a large-print nonfiction book.\n\nChoice B is incorrect. This is the probability that a nonfiction book selected at random is a large-print book, which reverses the condition.\n\nChoice C is incorrect. This is $\\frac{18}{48}$, the probability that a large-print book is a fiction book."
+    },
+    {
+      "id": "M-1375",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A bag contains $r$ red marbles and $5$ blue marbles, and no other marbles. Then $3$ more red marbles are put in the bag. If one marble is now selected at random from the bag, which expression represents the probability that it is blue?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{5}{r + 5}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{5}{r + 8}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{8}{r + 8}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{r + 3}{r + 8}$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. After $3$ red marbles are added, the bag contains $r + 3$ red marbles and $5$ blue marbles, for a total of $r + 8$ marbles. The probability that the marble is blue is $\\frac{5}{r + 8}$.\n\nChoice A is incorrect. This is the probability before the $3$ red marbles are added.\n\nChoice C is incorrect. This is the probability if the $3$ added marbles are blue instead of red.\n\nChoice D is incorrect. This is the probability that the marble is red."
+    },
+    {
+      "id": "M-1376",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "Of $80$ people in a survey, $50$ like tea, $45$ like coffee, and $5$ like neither tea nor coffee. If one of the people who like tea is selected at random, what is the probability that this person also likes coffee?",
+      "acceptedAnswers": {
+        "exactRational": "2/5",
+        "acceptedDecimals": [
+          "0.4"
+        ],
+        "displayAnswer": "2/5 (or 0.4)"
+      },
+      "explanation": "The number of people who like tea, coffee, or both is $80 - 5 = 75$. Since $50 + 45 = 95$ counts the people who like both twice, $95 - 75 = 20$ people like both. Of the $50$ people who like tea, $20$ also like coffee, so the probability is $\\frac{20}{50} = \\frac{2}{5}$, which is equal to $0.4$."
+    },
+    {
+      "id": "M-1377",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Two fair number cubes, each with faces numbered $1$ through $6$, are rolled. What is the probability that the sum of the two numbers rolled is $4$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{1}{18}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{1}{12}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{1}{11}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{1}{9}$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. There are $6(6) = 36$ equally likely results. The sum is $4$ for $3$ of them: $1$ and $3$, $2$ and $2$, and $3$ and $1$. The probability is $\\frac{3}{36} = \\frac{1}{12}$.\n\nChoice A is incorrect. This is $\\frac{2}{36}$. It counts $1$ and $3$ only once, but $1$ on the first cube with $3$ on the second is different from $3$ on the first cube with $1$ on the second.\n\nChoice C is incorrect. There are $11$ possible sums, from $2$ through $12$, but they are not equally likely.\n\nChoice D is incorrect. This is $\\frac{4}{36}$, the probability that the sum is $5$."
+    },
+    {
+      "id": "M-1378",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The table shows the number of parts made on each of four lines at a factory in one day and the number of those parts that were defective. For which line is the probability that a part selected at random from that line is defective the greatest?",
+      "assets": [
+        {
+          "id": "M-1378-T1",
+          "kind": "table",
+          "title": "Parts made in one day",
+          "altText": "Table with columns line, parts made, and defective parts. A: 300 made, 15 defective. B: 400 made, 12 defective. C: 250 made, 10 defective. D: 600 made, 21 defective.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Parts made in one day",
+            "headers": [
+              "Line",
+              "Parts made",
+              "Defective parts"
+            ],
+            "rows": [
+              [
+                "A",
+                "$300$",
+                "$15$"
+              ],
+              [
+                "B",
+                "$400$",
+                "$12$"
+              ],
+              [
+                "C",
+                "$250$",
+                "$10$"
+              ],
+              [
+                "D",
+                "$600$",
+                "$21$"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Line A"
+        },
+        {
+          "id": "B",
+          "text": "Line B"
+        },
+        {
+          "id": "C",
+          "text": "Line C"
+        },
+        {
+          "id": "D",
+          "text": "Line D"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. For each line, divide the number of defective parts by the number of parts made. For line A, the probability is $\\frac{15}{300} = 0.05$. This is greater than the probabilities for lines B, C, and D, which are $0.03$, $0.04$, and $0.035$.\n\nChoice B is incorrect. For line B, the probability is $\\frac{12}{400} = 0.03$, which is the least of the four.\n\nChoice C is incorrect. Line C made the fewest parts, but its probability is $\\frac{10}{250} = 0.04$, which is less than $0.05$.\n\nChoice D is incorrect. Line D had the greatest number of defective parts, but it also made the most parts. Its probability is $\\frac{21}{600} = 0.035$."
+    },
+    {
+      "id": "M-1379",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A drawer contains only red, blue, and green socks. If one sock is selected at random, the probability that it is green is $0.4$, and the probability that it is red is twice the probability that it is blue. There are $9$ blue socks in the drawer. How many socks are in the drawer?",
+      "acceptedAnswers": {
+        "exactRational": "45",
+        "acceptedDecimals": [
+          "45"
+        ],
+        "displayAnswer": "45"
+      },
+      "explanation": "The probability that the sock is red or blue is $1 - 0.4 = 0.6$. If the probability of blue is $p$, then the probability of red is $2p$, so $3p = 0.6$ and $p = 0.2$. The $9$ blue socks are $0.2$ of all the socks, so there are $\\frac{9}{0.2} = 45$ socks."
     },
     {
       "id": "M-0321",

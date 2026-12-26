@@ -443,6 +443,280 @@
       "explanation": "Choice A is correct. Angles $A$ and $B$ are the two acute angles of a right triangle, so their measures add up to $90^\\circ$. The sine of an acute angle equals the cosine of the angle that completes it to $90^\\circ$. Therefore, $\\cos B = \\sin A = 0.28$.\n\nChoice B is incorrect. This is $1 - 0.28$. The two values are equal; they do not add up to $1$.\n\nChoice C is incorrect. This is the value of $\\cos A$, not of $\\cos B$.\n\nChoice D is incorrect. This is approximately $\\frac{1}{0.28}$. The cosine of an angle cannot be greater than $1$."
     },
     {
+      "id": "M-1399",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "A kite is at the end of a straight string that is $50$ feet long. The other end of the string is held at ground level. The point on the level ground directly below the kite is $30$ feet from that end of the string. How many feet above the ground is the kite?",
+      "acceptedAnswers": {
+        "exactRational": "40",
+        "acceptedDecimals": [
+          "40"
+        ],
+        "displayAnswer": "40"
+      },
+      "explanation": "The string is the hypotenuse of a right triangle. One leg is the $30$-foot distance along the ground, and the other leg is the height $h$ of the kite. By the Pythagorean theorem, $h^2 + 30^2 = 50^2$, so $h^2 = 2{,}500 - 900 = 1{,}600$ and $h = 40$."
+    },
+    {
+      "id": "M-1400",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In the right triangle shown, what is the value of $\\cos B$?",
+      "assets": [
+        {
+          "id": "M-1400-SVG1",
+          "kind": "svg",
+          "title": "Right triangle ABC",
+          "altText": "Right triangle ABC with the right angle at C. A is at the bottom left, C at the bottom right, and B directly above C. AC is labeled 15, BC is labeled 8, and AB is labeled 17.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 310 210\" width=\"310\" height=\"210\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"310\" height=\"210\" fill=\"#FAFAFA\"/><polygon points=\"40,170 265,170 265,50\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polyline points=\"254,170 254,159 265,159\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"27\" y=\"175\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"279\" y=\"180\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"279\" y=\"49\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"152\" y=\"191\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">15</text><text x=\"280\" y=\"115\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">8</text><text x=\"142\" y=\"101\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">17</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{8}{17}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{8}{15}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{15}{17}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{17}{8}$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The cosine of an acute angle in a right triangle is the length of the adjacent leg divided by the length of the hypotenuse. The leg adjacent to angle $B$ is $\\overline{BC}$, with length $8$, and the hypotenuse has length $17$. So $\\cos B = \\frac{8}{17}$.\n\nChoice B is incorrect. This is $\\frac{BC}{AC}$, the value of $\\tan A$.\n\nChoice C is incorrect. This is $\\frac{AC}{AB}$, the value of $\\sin B$ and of $\\cos A$.\n\nChoice D is incorrect. This is the hypotenuse divided by the adjacent leg. The cosine of an angle cannot be greater than $1$."
+    },
+    {
+      "id": "M-1401",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "The hypotenuse of an isosceles right triangle has a length of $6\\sqrt{2}$. What is the length of each leg of the triangle?",
+      "acceptedAnswers": {
+        "exactRational": "6",
+        "acceptedDecimals": [
+          "6"
+        ],
+        "displayAnswer": "6"
+      },
+      "explanation": "In an isosceles right triangle, the length of the hypotenuse is $\\sqrt{2}$ times the length of each leg. Since the hypotenuse is $6\\sqrt{2}$, each leg has a length of $6$."
+    },
+    {
+      "id": "M-1402",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In a right triangle, one of the angles measures $30^\\circ$, and the side opposite this angle has a length of $5$. What is the length of the hypotenuse?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$5\\sqrt{2}$"
+        },
+        {
+          "id": "B",
+          "text": "$5\\sqrt{3}$"
+        },
+        {
+          "id": "C",
+          "text": "$10$"
+        },
+        {
+          "id": "D",
+          "text": "$10\\sqrt{3}$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. In a right triangle with angles of $30^\\circ$, $60^\\circ$, and $90^\\circ$, the hypotenuse is $2$ times as long as the side opposite the $30^\\circ$ angle. The length of the hypotenuse is $2(5) = 10$.\n\nChoice A is incorrect. This would be the length of the hypotenuse if the angles were $45^\\circ$, $45^\\circ$, and $90^\\circ$.\n\nChoice B is incorrect. This is the length of the side opposite the $60^\\circ$ angle.\n\nChoice D is incorrect. This is $2$ times the length of the side opposite the $60^\\circ$ angle. The hypotenuse is $2$ times the shortest side."
+    },
+    {
+      "id": "M-1403",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In right triangle $ABC$, angle $C$ is the right angle, $AB = 24$, and $\\sin A = \\frac{5}{8}$. What is the length of $\\overline{BC}$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$3$"
+        },
+        {
+          "id": "B",
+          "text": "$9$"
+        },
+        {
+          "id": "C",
+          "text": "$15$"
+        },
+        {
+          "id": "D",
+          "text": "$38.4$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The sine of angle $A$ is the length of the opposite leg divided by the length of the hypotenuse, so $\\sin A = \\frac{BC}{AB}$. This gives $\\frac{BC}{24} = \\frac{5}{8}$, so $BC = 24\\left(\\frac{5}{8}\\right) = 15$.\n\nChoice A is incorrect. This is $\\frac{24}{8}$. It must be multiplied by $5$.\n\nChoice B is incorrect. This is $24\\left(\\frac{3}{8}\\right)$, or $24 - 15$, which is not the length of $\\overline{BC}$.\n\nChoice D is incorrect. This is $24 \\div \\frac{5}{8}$. A leg cannot be longer than the hypotenuse."
+    },
+    {
+      "id": "M-1404",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In the right triangle shown, which expression represents the length of $\\overline{BC}$?",
+      "assets": [
+        {
+          "id": "M-1404-SVG1",
+          "kind": "svg",
+          "title": "Right triangle ABC with a 40 degree angle",
+          "altText": "Right triangle ABC with the right angle at C. A is at the bottom left, C at the bottom right, and B directly above C. Angle A is labeled 40 degrees, and AC is labeled 10.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 265 225\" width=\"265\" height=\"225\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"265\" height=\"225\" fill=\"#FAFAFA\"/><polygon points=\"45,185 220,185 220,38.2\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polyline points=\"209,185 209,174 220,174\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"32\" y=\"190\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"234\" y=\"195\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"234\" y=\"42.2\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"132\" y=\"206\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">10</text><text x=\"82\" y=\"178\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">40°</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$10\\sin 40^\\circ$"
+        },
+        {
+          "id": "B",
+          "text": "$10\\cos 40^\\circ$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{10}{\\tan 40^\\circ}$"
+        },
+        {
+          "id": "D",
+          "text": "$10\\tan 40^\\circ$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Side $\\overline{BC}$ is opposite the $40^\\circ$ angle, and the side of length $10$ is the leg adjacent to it. So $\\tan 40^\\circ = \\frac{BC}{10}$, and $BC = 10\\tan 40^\\circ$.\n\nChoice A is incorrect. This would be the length of $\\overline{BC}$ if the hypotenuse, and not $\\overline{AC}$, had a length of $10$.\n\nChoice B is incorrect. Cosine relates the adjacent leg and the hypotenuse. This would be the length of $\\overline{AC}$ if the hypotenuse had a length of $10$.\n\nChoice C is incorrect. This would be the length of $\\overline{AC}$ if $\\overline{BC}$ had a length of $10$."
+    },
+    {
+      "id": "M-1405",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A boat travels $9$ kilometers due east and then $12$ kilometers due north. What is the straight-line distance, in kilometers, from the starting point of the boat to its ending point?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$15$"
+        },
+        {
+          "id": "B",
+          "text": "$21$"
+        },
+        {
+          "id": "C",
+          "text": "$54$"
+        },
+        {
+          "id": "D",
+          "text": "$225$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The two parts of the trip are the legs of a right triangle, and the straight-line distance $d$ is the hypotenuse. By the Pythagorean theorem, $d^2 = 9^2 + 12^2 = 81 + 144 = 225$, so $d = 15$.\n\nChoice B is incorrect. This is $9 + 12$, the distance that the boat traveled along its path.\n\nChoice C is incorrect. This is $\\frac{1}{2}(9)(12)$, the area of the right triangle.\n\nChoice D is incorrect. This is the square of the distance. The square root of $225$ is $15$."
+    },
+    {
+      "id": "M-1406",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In triangle $ABC$, $AB = 7$, $BC = 24$, and $AC = 25$. Which of the following is the measure of angle $B$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$16^\\circ$"
+        },
+        {
+          "id": "B",
+          "text": "$45^\\circ$"
+        },
+        {
+          "id": "C",
+          "text": "$74^\\circ$"
+        },
+        {
+          "id": "D",
+          "text": "$90^\\circ$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Since $7^2 + 24^2 = 49 + 576 = 625 = 25^2$, the triangle is a right triangle. The right angle is opposite the longest side, $\\overline{AC}$, so it is angle $B$, which measures $90^\\circ$.\n\nChoice A is incorrect. This is close to the measure of angle $C$, which is opposite the shortest side.\n\nChoice B is incorrect. Since $7^2 + 24^2 = 25^2$, the angle opposite the side of length $25$ is a right angle.\n\nChoice C is incorrect. This is close to the measure of angle $A$, which is opposite the side of length $24$."
+    },
+    {
+      "id": "M-1407",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "A rectangular picture is $10$ inches wide, and its diagonal is $26$ inches long. What is the length, in inches, of the picture?",
+      "acceptedAnswers": {
+        "exactRational": "24",
+        "acceptedDecimals": [
+          "24"
+        ],
+        "displayAnswer": "24"
+      },
+      "explanation": "The width, the length, and the diagonal form a right triangle whose hypotenuse is the diagonal. If the length is $\\ell$ inches, then $10^2 + \\ell^2 = 26^2$, so $\\ell^2 = 676 - 100 = 576$ and $\\ell = 24$."
+    },
+    {
+      "id": "M-1408",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Right triangle $ABC$ is similar to right triangle $DEF$, where $A$, $B$, and $C$ correspond to $D$, $E$, and $F$, respectively. Each side of triangle $DEF$ is $3$ times as long as the corresponding side of triangle $ABC$. If $\\sin A = 0.6$, what is the value of $\\sin D$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$0.2$"
+        },
+        {
+          "id": "B",
+          "text": "$0.6$"
+        },
+        {
+          "id": "C",
+          "text": "$0.8$"
+        },
+        {
+          "id": "D",
+          "text": "$1.8$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Angles $A$ and $D$ are corresponding angles of similar triangles, so they have equal measures. Angles with equal measures have equal sines, so $\\sin D = \\sin A = 0.6$.\n\nChoice A is incorrect. This is $\\frac{0.6}{3}$. The sine depends only on the measure of the angle, not on the size of the triangle.\n\nChoice C is incorrect. This is the value of $\\cos A$ and of $\\cos D$, since $0.6^2 + 0.8^2 = 1$.\n\nChoice D is incorrect. This is $3(0.6)$. The sine of an angle does not become $3$ times as great when the sides do, and it cannot be greater than $1$."
+    },
+    {
       "id": "M-0461",
       "section": "math",
       "domain": "Geometry and Trigonometry",
@@ -913,6 +1187,222 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is correct. Triangle $ABD$ has angles of $45^\\circ$, $45^\\circ$, and $90^\\circ$, so its hypotenuse is $\\sqrt{2}$ times as long as each leg. Since $AB = 8\\sqrt{2}$, $BD = 8$. In right triangle $BDC$, $BC^2 = 8^2 + 15^2 = 289$, so $BC = 17$.\n\nChoice A is incorrect. This results from subtracting $8^2$ from $15^2$. $\\overline{BC}$ is the hypotenuse of triangle $BDC$, so the squares are added.\n\nChoice C is incorrect. This results from using $AB$, or $8\\sqrt{2}$, as the length of $\\overline{BD}$.\n\nChoice D is incorrect. This is the length of $\\overline{AC}$: $AD + DC = 8 + 15$."
+    },
+    {
+      "id": "M-1409",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "In right triangle $ABC$, angle $C$ is the right angle, $\\tan A = \\frac{8}{15}$, and $AB = 34$. What is the perimeter of triangle $ABC$?",
+      "acceptedAnswers": {
+        "exactRational": "80",
+        "acceptedDecimals": [
+          "80"
+        ],
+        "displayAnswer": "80"
+      },
+      "explanation": "Since $\\tan A = \\frac{8}{15}$, the legs are $BC = 8k$ and $AC = 15k$ for some number $k$. The hypotenuse is $\\sqrt{(8k)^2 + (15k)^2} = 17k$. From $17k = 34$, $k = 2$, so $BC = 16$ and $AC = 30$. The perimeter is $16 + 30 + 34 = 80$."
+    },
+    {
+      "id": "M-1410",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A tree stands straight up on level ground. From a point on the ground $20$ feet from the base of the tree, the angle of elevation to the top of the tree is $60^\\circ$. What is the height, in feet, of the tree?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{20\\sqrt{3}}{3}$"
+        },
+        {
+          "id": "B",
+          "text": "$20\\sqrt{2}$"
+        },
+        {
+          "id": "C",
+          "text": "$20\\sqrt{3}$"
+        },
+        {
+          "id": "D",
+          "text": "$40$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The height $h$ of the tree is opposite the $60^\\circ$ angle, and the $20$-foot distance is adjacent to it. So $\\tan 60^\\circ = \\frac{h}{20}$. Since $\\tan 60^\\circ = \\sqrt{3}$, $h = 20\\sqrt{3}$.\n\nChoice A is incorrect. This is $20\\tan 30^\\circ$, the height if the angle of elevation were $30^\\circ$.\n\nChoice B is incorrect. This is the hypotenuse of a right triangle with two legs of length $20$, not the height of the tree.\n\nChoice D is incorrect. This is the distance from the point on the ground to the top of the tree, which is the hypotenuse."
+    },
+    {
+      "id": "M-1411",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In right triangle $ABC$, angle $C$ is the right angle, and $\\cos A = \\frac{12}{13}$. What is the value of $\\tan B$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{5}{13}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{5}{12}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{12}{13}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{12}{5}$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Since $\\cos A = \\frac{AC}{AB} = \\frac{12}{13}$, let $AC = 12$ and $AB = 13$. Then $BC = \\sqrt{13^2 - 12^2} = 5$. The leg opposite angle $B$ is $\\overline{AC}$, and the leg adjacent to it is $\\overline{BC}$, so $\\tan B = \\frac{12}{5}$.\n\nChoice A is incorrect. This is the value of $\\sin A$ and of $\\cos B$.\n\nChoice B is incorrect. This is the value of $\\tan A$. For angle $B$, the opposite and adjacent legs are switched.\n\nChoice C is incorrect. This is the value of $\\cos A$ and of $\\sin B$."
+    },
+    {
+      "id": "M-1412",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "In quadrilateral $ABCD$ shown, angle $ABC$ and angle $ACD$ are right angles. What is the length of $\\overline{AD}$?",
+      "assets": [
+        {
+          "id": "M-1412-SVG1",
+          "kind": "svg",
+          "title": "Quadrilateral ABCD with diagonal AC",
+          "altText": "Quadrilateral ABCD with A at the top left, B at the bottom left, C at the bottom, and D on the right. Diagonal AC is drawn. Angle ABC and angle ACD are marked as right angles. AB is labeled 12, BC is labeled 9, and CD is labeled 8.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 285 245\" width=\"285\" height=\"245\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"285\" height=\"245\" fill=\"#FAFAFA\"/><polygon points=\"45,67 45,205 148.5,205 222.1,149.8\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"45\" y1=\"67\" x2=\"148.5\" y2=\"205\" stroke=\"#1B2264\" stroke-width=\"2\"/><polyline points=\"45,194 56,194 56,205\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><polyline points=\"141.9,196.2 150.7,189.6 157.3,198.4\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"33\" y=\"67\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"33\" y=\"217\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"152.5\" y=\"225\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"235.1\" y=\"154.8\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">D</text><text x=\"31\" y=\"141\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">12</text><text x=\"96.8\" y=\"225\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">9</text><text x=\"194.3\" y=\"193.4\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">8</text></svg>"
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "17",
+        "acceptedDecimals": [
+          "17"
+        ],
+        "displayAnswer": "17"
+      },
+      "explanation": "In right triangle $ABC$, $AC = \\sqrt{12^2 + 9^2} = \\sqrt{225} = 15$. In right triangle $ACD$, the legs are $AC = 15$ and $CD = 8$, so the hypotenuse is $AD = \\sqrt{15^2 + 8^2} = \\sqrt{289} = 17$."
+    },
+    {
+      "id": "M-1413",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In rectangle $ABCD$, diagonal $\\overline{AC}$ has a length of $16$ and makes an angle of $30^\\circ$ with side $\\overline{AB}$. What is the area of the rectangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$64$"
+        },
+        {
+          "id": "B",
+          "text": "$64\\sqrt{2}$"
+        },
+        {
+          "id": "C",
+          "text": "$64\\sqrt{3}$"
+        },
+        {
+          "id": "D",
+          "text": "$128\\sqrt{3}$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The diagonal and two sides form a right triangle with angles of $30^\\circ$, $60^\\circ$, and $90^\\circ$. The side opposite the $30^\\circ$ angle is $BC = \\frac{16}{2} = 8$, and $AB = 8\\sqrt{3}$. The area is $8(8\\sqrt{3}) = 64\\sqrt{3}$.\n\nChoice A is incorrect. This is $8^2$. Only one side of the rectangle has a length of $8$.\n\nChoice B is incorrect. This is $8(8\\sqrt{2})$. In a right triangle with a $30^\\circ$ angle, the longer leg is $\\sqrt{3}$ times the shorter leg, not $\\sqrt{2}$ times.\n\nChoice D is incorrect. This is $16(8\\sqrt{3})$. It multiplies the diagonal by a side instead of multiplying the two sides."
+    },
+    {
+      "id": "M-1414",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "In right triangle $ABC$, angle $C$ is the right angle. If $\\sin A = \\frac{x}{15}$ and $\\cos B = \\frac{2}{5}$, what is the value of $x$?",
+      "acceptedAnswers": {
+        "exactRational": "6",
+        "acceptedDecimals": [
+          "6"
+        ],
+        "displayAnswer": "6"
+      },
+      "explanation": "Angles $A$ and $B$ are the acute angles of a right triangle, so their measures add up to $90^\\circ$ and $\\sin A = \\cos B$. This gives $\\frac{x}{15} = \\frac{2}{5}$, so $x = 15\\left(\\frac{2}{5}\\right) = 6$."
+    },
+    {
+      "id": "M-1415",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The area of an isosceles right triangle is $50$ square inches. What is the length, in inches, of the hypotenuse of the triangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$10$"
+        },
+        {
+          "id": "B",
+          "text": "$10\\sqrt{2}$"
+        },
+        {
+          "id": "C",
+          "text": "$20$"
+        },
+        {
+          "id": "D",
+          "text": "$100$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The two legs have equal lengths and are perpendicular. If each leg is $s$ inches long, then $\\frac{1}{2}s^2 = 50$, so $s^2 = 100$ and $s = 10$. The hypotenuse is $\\sqrt{10^2 + 10^2} = 10\\sqrt{2}$ inches long.\n\nChoice A is incorrect. This is the length of each leg, not of the hypotenuse.\n\nChoice C is incorrect. This is $10 + 10$, the sum of the lengths of the legs.\n\nChoice D is incorrect. This is the value of $s^2$, the square of the length of a leg."
+    },
+    {
+      "id": "M-1416",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In the figure, $\\overline{BD}$ is perpendicular to $\\overline{AC}$, and $\\sin A = \\frac{3}{5}$. What is the length of $\\overline{AC}$?",
+      "assets": [
+        {
+          "id": "M-1416-SVG1",
+          "kind": "svg",
+          "title": "Triangle ABC with segment BD",
+          "altText": "Triangle ABC with side AC horizontal at the bottom, A at the left, C at the right, and B above. Point D is on AC, and segment BD is perpendicular to AC. AB is labeled 10, and angle C is labeled 45 degrees.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 285 195\" width=\"285\" height=\"195\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"285\" height=\"195\" fill=\"#FAFAFA\"/><polygon points=\"35,150 245,150 155,60\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"155\" y1=\"60\" x2=\"155\" y2=\"150\" stroke=\"#1B2264\" stroke-width=\"2\"/><polyline points=\"144,150 144,139 155,139\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"22\" y=\"155\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"258\" y=\"155\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"155\" y=\"51\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"155\" y=\"170\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">D</text><text x=\"84\" y=\"96\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">10</text><text x=\"211\" y=\"143\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">45°</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$6$"
+        },
+        {
+          "id": "B",
+          "text": "$8$"
+        },
+        {
+          "id": "C",
+          "text": "$12$"
+        },
+        {
+          "id": "D",
+          "text": "$14$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. In right triangle $ABD$, $\\sin A = \\frac{BD}{AB}$, so $BD = 10\\left(\\frac{3}{5}\\right) = 6$. Then $AD = \\sqrt{10^2 - 6^2} = 8$. Triangle $BDC$ is a right triangle with a $45^\\circ$ angle at $C$, so $DC = BD = 6$. The length of $\\overline{AC}$ is $8 + 6 = 14$.\n\nChoice A is incorrect. This is the length of $\\overline{BD}$ and of $\\overline{DC}$.\n\nChoice B is incorrect. This is the length of $\\overline{AD}$. The length of $\\overline{DC}$ must be added.\n\nChoice C is incorrect. This is $6 + 6$. The length of $\\overline{AD}$ is $8$, not $6$."
     },
     {
       "id": "M-0471",

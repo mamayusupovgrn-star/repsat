@@ -421,6 +421,294 @@
       "explanation": "Choice D is correct. Each yard is $36$ inches, so $4.5$ yards is $4.5(36) = 162$ inches.\n\nChoice A is incorrect. This results from dividing $36$ by $4.5$ instead of multiplying.\n\nChoice B is incorrect. This results from adding $36$ and $4.5$.\n\nChoice C is incorrect. This results from multiplying $4.5$ by $12$, the number of inches in a foot, instead of by $36$."
     },
     {
+      "id": "M-1380",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "A recipe uses $\\frac{3}{4}$ cup of sugar to make $12$ cookies. At this rate, how many cups of sugar are needed to make $40$ cookies?",
+      "acceptedAnswers": {
+        "exactRational": "5/2",
+        "acceptedDecimals": [
+          "2.5"
+        ],
+        "displayAnswer": "5/2 (or 2.5)"
+      },
+      "explanation": "The recipe uses $\\frac{3}{4} \\div 12 = \\frac{1}{16}$ cup of sugar for each cookie. For $40$ cookies, it needs $40\\left(\\frac{1}{16}\\right) = \\frac{5}{2}$ cups, which is equal to $2.5$ cups."
+    },
+    {
+      "id": "M-1381",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A movie is $135$ minutes long. What is the length of the movie, in hours? ($1$ hour is equal to $60$ minutes.)",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$1.35$"
+        },
+        {
+          "id": "B",
+          "text": "$2.15$"
+        },
+        {
+          "id": "C",
+          "text": "$2.25$"
+        },
+        {
+          "id": "D",
+          "text": "$8{,}100$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Divide the number of minutes by $60$: $\\frac{135}{60} = 2.25$. The movie is $2.25$ hours long.\n\nChoice A is incorrect. This divides $135$ by $100$. There are $60$ minutes in an hour, not $100$.\n\nChoice B is incorrect. The movie is $2$ hours and $15$ minutes long. Since $15$ minutes is $0.25$ hour, this is $2.25$ hours, not $2.15$ hours.\n\nChoice D is incorrect. This multiplies $135$ by $60$, which gives the length of the movie in seconds."
+    },
+    {
+      "id": "M-1382",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A store sells the same olive oil in four bottle sizes, as shown in the table. Which size has the lowest price per ounce?",
+      "assets": [
+        {
+          "id": "M-1382-T1",
+          "kind": "table",
+          "title": "Olive oil prices",
+          "altText": "Table with columns size in ounces and price in dollars. 8 ounces: 2.00. 12 ounces: 2.76. 20 ounces: 4.80. 32 ounces: 7.68.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Olive oil prices",
+            "headers": [
+              "Size (ounces)",
+              "Price (dollars)"
+            ],
+            "rows": [
+              [
+                "$8$",
+                "$2.00$"
+              ],
+              [
+                "$12$",
+                "$2.76$"
+              ],
+              [
+                "$20$",
+                "$4.80$"
+              ],
+              [
+                "$32$",
+                "$7.68$"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$8$ ounces"
+        },
+        {
+          "id": "B",
+          "text": "$12$ ounces"
+        },
+        {
+          "id": "C",
+          "text": "$20$ ounces"
+        },
+        {
+          "id": "D",
+          "text": "$32$ ounces"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Divide each price by the number of ounces. For the $12$-ounce bottle, the price per ounce is $\\frac{2.76}{12} = 0.23$ dollar. This is lower than the prices per ounce of the other sizes, which are $\\$0.25$, $\\$0.24$, and $\\$0.24$.\n\nChoice A is incorrect. This bottle has the lowest price, but its price per ounce is $\\frac{2.00}{8} = 0.25$ dollar, which is the highest of the four.\n\nChoice C is incorrect. The price per ounce of this bottle is $\\frac{4.80}{20} = 0.24$ dollar, which is higher than $0.23$ dollar.\n\nChoice D is incorrect. This is the largest bottle, but its price per ounce is $\\frac{7.68}{32} = 0.24$ dollar, which is higher than $0.23$ dollar."
+    },
+    {
+      "id": "M-1383",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "At a school, the ratio of teachers to students is $1$ to $14$. There are $182$ students at the school. How many teachers are at the school?",
+      "acceptedAnswers": {
+        "exactRational": "13",
+        "acceptedDecimals": [
+          "13"
+        ],
+        "displayAnswer": "13"
+      },
+      "explanation": "There is $1$ teacher for every $14$ students. The number of teachers is $\\frac{182}{14} = 13$."
+    },
+    {
+      "id": "M-1384",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The quantity $y$ is proportional to the quantity $x$. When $x = 4$, $y = 18$. What is the value of $y$ when $x = 10$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$24$"
+        },
+        {
+          "id": "B",
+          "text": "$28$"
+        },
+        {
+          "id": "C",
+          "text": "$45$"
+        },
+        {
+          "id": "D",
+          "text": "$180$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Since $y$ is proportional to $x$, $y = kx$ for some constant $k$. From $18 = 4k$, $k = 4.5$. When $x = 10$, $y = 4.5(10) = 45$.\n\nChoice A is incorrect. This adds $10 - 4 = 6$ to $18$. In a proportional relationship, $y$ is multiplied by the same number as $x$.\n\nChoice B is incorrect. This is $18 + 10$. The values must be related by multiplying, not adding.\n\nChoice D is incorrect. This is $18(10)$. Since $18$ is the value of $y$ when $x = 4$, it must first be divided by $4$."
+    },
+    {
+      "id": "M-1385",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "On a certain day, $1$ euro could be exchanged for $1.10$ dollars, with no fee. On that day, how many euros could be received in exchange for $44$ dollars?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$40$"
+        },
+        {
+          "id": "B",
+          "text": "$42.90$"
+        },
+        {
+          "id": "C",
+          "text": "$45.10$"
+        },
+        {
+          "id": "D",
+          "text": "$48.40$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Each euro costs $1.10$ dollars, so the number of euros is $\\frac{44}{1.10} = 40$.\n\nChoice B is incorrect. This is $44 - 1.10$. The number of dollars must be divided by $1.10$.\n\nChoice C is incorrect. This is $44 + 1.10$. The number of dollars must be divided by $1.10$.\n\nChoice D is incorrect. This is $44(1.10)$, the number of dollars that could be received for $44$ euros."
+    },
+    {
+      "id": "M-1386",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A town has a population of $8{,}400$ people and an area of $24$ square miles. What is the population density of the town, in people per square mile?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$35$"
+        },
+        {
+          "id": "B",
+          "text": "$350$"
+        },
+        {
+          "id": "C",
+          "text": "$8{,}376$"
+        },
+        {
+          "id": "D",
+          "text": "$201{,}600$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The population density is the number of people divided by the area: $\\frac{8{,}400}{24} = 350$ people per square mile.\n\nChoice A is incorrect. This is $\\frac{8{,}400}{240}$. The area is $24$ square miles, not $240$.\n\nChoice C is incorrect. This subtracts the area from the population. The population must be divided by the area.\n\nChoice D is incorrect. This multiplies the population by the area. The population must be divided by the area."
+    },
+    {
+      "id": "M-1387",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "A nurse counted $17$ heartbeats of a patient in $15$ seconds. At this rate, how many times does the patient's heart beat in $1$ minute?",
+      "acceptedAnswers": {
+        "exactRational": "68",
+        "acceptedDecimals": [
+          "68"
+        ],
+        "displayAnswer": "68"
+      },
+      "explanation": "There are $60$ seconds in $1$ minute, and $\\frac{60}{15} = 4$. The heart beats $17(4) = 68$ times in $1$ minute."
+    },
+    {
+      "id": "M-1388",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In a class, $12$ students play a musical instrument and $18$ students do not. What is the ratio of the number of students who play a musical instrument to the total number of students in the class?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2$ to $5$"
+        },
+        {
+          "id": "B",
+          "text": "$3$ to $5$"
+        },
+        {
+          "id": "C",
+          "text": "$2$ to $3$"
+        },
+        {
+          "id": "D",
+          "text": "$3$ to $2$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The total number of students is $12 + 18 = 30$. The ratio is $12$ to $30$. Dividing both numbers by $6$ gives $2$ to $5$.\n\nChoice B is incorrect. This is $18$ to $30$, the ratio of the number of students who do not play an instrument to the total number of students.\n\nChoice C is incorrect. This is $12$ to $18$, the ratio of the number who play an instrument to the number who do not.\n\nChoice D is incorrect. This is $18$ to $12$, the ratio of the number who do not play an instrument to the number who do."
+    },
+    {
+      "id": "M-1389",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A machine fills bottles at a constant rate of $45$ bottles per minute. Which expression represents the number of minutes it takes the machine to fill $b$ bottles?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$45b$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{b}{45}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{45}{b}$"
+        },
+        {
+          "id": "D",
+          "text": "$b - 45$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The number of minutes is the number of bottles divided by the number of bottles filled each minute, which is $\\frac{b}{45}$. For example, it takes $\\frac{90}{45} = 2$ minutes to fill $90$ bottles.\n\nChoice A is incorrect. This is the number of bottles the machine fills in $b$ minutes.\n\nChoice C is incorrect. This divides in the wrong order. It would mean that filling more bottles takes less time.\n\nChoice D is incorrect. This is the number of bottles left to fill after the first minute, not a number of minutes."
+    },
+    {
       "id": "M-0191",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -887,6 +1175,231 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is correct. In small jars, the cook needs $\\frac{120}{8} = 15$ jars, which cost $15(2.00) = 30.00$ dollars. In large jars, the cook needs $\\frac{120}{24} = 5$ jars, which cost $5(4.56) = 22.80$ dollars. The difference is $30.00 - 22.80 = 7.20$ dollars.\n\nChoice A is incorrect. This is the difference in cost between the small jars and the medium jars, and also the difference between the medium jars and the large jars.\n\nChoice C is incorrect. This is the cost of $120$ ounces in large jars, not the difference.\n\nChoice D is incorrect. This is the cost of $120$ ounces in small jars, not the difference."
+    },
+    {
+      "id": "M-1390",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A car travels at a constant speed of $54$ kilometers per hour. What is this speed, in meters per second? ($1$ kilometer is equal to $1{,}000$ meters.)",
+      "acceptedAnswers": {
+        "exactRational": "15",
+        "acceptedDecimals": [
+          "15"
+        ],
+        "displayAnswer": "15"
+      },
+      "explanation": "In $1$ hour, the car travels $54(1{,}000) = 54{,}000$ meters. One hour is $60(60) = 3{,}600$ seconds, so the speed is $\\frac{54{,}000}{3{,}600} = 15$ meters per second."
+    },
+    {
+      "id": "M-1391",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In a scale model of an airplane, $1$ inch on the model represents $48$ inches on the actual airplane. The actual airplane is $36$ feet long. What is the length, in inches, of the model? ($1$ foot is equal to $12$ inches.)",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$0.75$"
+        },
+        {
+          "id": "B",
+          "text": "$4$"
+        },
+        {
+          "id": "C",
+          "text": "$9$"
+        },
+        {
+          "id": "D",
+          "text": "$144$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The actual airplane is $36(12) = 432$ inches long. The length of the model is $\\frac{432}{48} = 9$ inches.\n\nChoice A is incorrect. This is $\\frac{36}{48}$, the length of the model in feet. It must be changed to inches.\n\nChoice B is incorrect. This is $\\frac{48}{12}$, the number of feet on the actual airplane that $1$ inch on the model represents.\n\nChoice D is incorrect. This is $\\frac{36(48)}{12}$. It multiplies by $48$ and divides by $12$ instead of the other way around."
+    },
+    {
+      "id": "M-1392",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A leaking faucet drips at a constant rate of $2$ drops per second. Each drop has a volume of $0.05$ milliliter. How many liters of water drip from the faucet in $24$ hours? ($1$ liter is equal to $1{,}000$ milliliters.)",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$0.36$"
+        },
+        {
+          "id": "B",
+          "text": "$4.32$"
+        },
+        {
+          "id": "C",
+          "text": "$8.64$"
+        },
+        {
+          "id": "D",
+          "text": "$86.4$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The faucet leaks $2(0.05) = 0.1$ milliliter per second. In $24$ hours there are $24(60)(60) = 86{,}400$ seconds, so $0.1(86{,}400) = 8{,}640$ milliliters drip from the faucet. This is $\\frac{8{,}640}{1{,}000} = 8.64$ liters.\n\nChoice A is incorrect. This is the number of liters that drip from the faucet in $1$ hour.\n\nChoice B is incorrect. This is the number of liters for $1$ drop per second. The faucet drips $2$ drops per second.\n\nChoice D is incorrect. This is $\\frac{8{,}640}{100}$. There are $1{,}000$ milliliters in a liter, not $100$."
+    },
+    {
+      "id": "M-1393",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "Three friends share a prize of $\\$480$ in the ratio $2$ to $3$ to $5$. How many dollars greater is the largest share than the smallest share?",
+      "acceptedAnswers": {
+        "exactRational": "144",
+        "acceptedDecimals": [
+          "144"
+        ],
+        "displayAnswer": "144"
+      },
+      "explanation": "The prize is divided into $2 + 3 + 5 = 10$ equal parts, so each part is $\\frac{480}{10} = 48$ dollars. The largest share is $5$ parts and the smallest is $2$ parts. The difference is $3$ parts, which is $3(48) = 144$ dollars."
+    },
+    {
+      "id": "M-1394",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A driver traveled at an average speed of $60$ miles per hour for $2$ hours and then at an average speed of $45$ miles per hour for $1$ hour. What was the average speed, in miles per hour, for the entire $3$-hour trip?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$50$"
+        },
+        {
+          "id": "B",
+          "text": "$52.5$"
+        },
+        {
+          "id": "C",
+          "text": "$55$"
+        },
+        {
+          "id": "D",
+          "text": "$165$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The total distance was $60(2) + 45(1) = 165$ miles. The average speed is the total distance divided by the total time: $\\frac{165}{3} = 55$ miles per hour.\n\nChoice A is incorrect. This switches the two times: $\\frac{60(1) + 45(2)}{3} = 50$.\n\nChoice B is incorrect. This is the average of $60$ and $45$. It would be correct only if the driver had traveled for the same amount of time at each speed.\n\nChoice D is incorrect. This is the total distance, in miles. It must be divided by the total time."
+    },
+    {
+      "id": "M-1395",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "At a factory, $4$ identical machines working together make $360$ parts in $3$ hours. At this rate, how many parts do $6$ of these machines make in $5$ hours?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$900$"
+        },
+        {
+          "id": "B",
+          "text": "$1{,}800$"
+        },
+        {
+          "id": "C",
+          "text": "$2{,}700$"
+        },
+        {
+          "id": "D",
+          "text": "$10{,}800$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. In $1$ hour, $4$ machines make $\\frac{360}{3} = 120$ parts, so each machine makes $\\frac{120}{4} = 30$ parts per hour. In $5$ hours, $6$ machines make $30(6)(5) = 900$ parts.\n\nChoice B is incorrect. This is $360(5)$. It treats $360$ as the number of parts made in $1$ hour and does not change the number of machines.\n\nChoice C is incorrect. This is $\\frac{360}{4}(6)(5)$. It does not divide by the $3$ hours that it takes to make the $360$ parts.\n\nChoice D is incorrect. This is $360(6)(5)$. It treats $360$ as the number of parts that $1$ machine makes in $1$ hour."
+    },
+    {
+      "id": "M-1396",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A type of carpet costs $\\$27$ per square yard. What is the cost of the carpet, in dollars per square foot? ($1$ yard is equal to $3$ feet.)",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$3$"
+        },
+        {
+          "id": "B",
+          "text": "$9$"
+        },
+        {
+          "id": "C",
+          "text": "$81$"
+        },
+        {
+          "id": "D",
+          "text": "$243$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. One square yard is $3(3) = 9$ square feet. The cost of $9$ square feet is $\\$27$, so the cost per square foot is $\\frac{27}{9} = 3$ dollars.\n\nChoice B is incorrect. This divides $27$ by $3$. One square yard is $9$ square feet, not $3$ square feet.\n\nChoice C is incorrect. This multiplies $27$ by $3$. A square foot is smaller than a square yard, so it must cost less than $\\$27$.\n\nChoice D is incorrect. This multiplies $27$ by $9$ instead of dividing by $9$. It is the cost of $9$ square yards."
+    },
+    {
+      "id": "M-1397",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A computer downloads a file with a size of $2.4$ gigabytes at a constant rate of $8$ megabytes per second. How many minutes does the download take? ($1$ gigabyte is equal to $1{,}000$ megabytes.)",
+      "acceptedAnswers": {
+        "exactRational": "5",
+        "acceptedDecimals": [
+          "5"
+        ],
+        "displayAnswer": "5"
+      },
+      "explanation": "The size of the file is $2.4(1{,}000) = 2{,}400$ megabytes. The download takes $\\frac{2{,}400}{8} = 300$ seconds, which is $\\frac{300}{60} = 5$ minutes."
+    },
+    {
+      "id": "M-1398",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In a fish tank, the ratio of red fish to blue fish was $3$ to $5$. Then $6$ red fish were added to the tank, and the number of red fish became equal to the number of blue fish. How many blue fish are in the tank?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$9$"
+        },
+        {
+          "id": "B",
+          "text": "$15$"
+        },
+        {
+          "id": "C",
+          "text": "$24$"
+        },
+        {
+          "id": "D",
+          "text": "$30$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. At first, there were $3k$ red fish and $5k$ blue fish for some number $k$. After $6$ red fish were added, $3k + 6 = 5k$, so $2k = 6$ and $k = 3$. The number of blue fish is $5(3) = 15$.\n\nChoice A is incorrect. This is the number of red fish before the $6$ fish were added.\n\nChoice C is incorrect. This is the total number of fish before the $6$ red fish were added: $9 + 15$.\n\nChoice D is incorrect. This is the total number of fish after the $6$ red fish were added: $15 + 15$."
     },
     {
       "id": "M-0201",
