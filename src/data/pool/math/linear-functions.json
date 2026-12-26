@@ -734,6 +734,81 @@
       "explanation": "Choice C is correct. The slope is $6$ and the $y$-intercept is $(0, -5)$, so $f(x) = 6x - 5$. Therefore, $f(2) = 6(2) - 5 = 7$.\n\nChoice A is incorrect. This results from using a slope of $-6$ instead of $6$.\n\nChoice B is incorrect. This is $f(1)$, not $f(2)$.\n\nChoice D is incorrect. This results from adding $5$ instead of subtracting it."
     },
     {
+      "id": "M-1498",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A collector who already had some stamps began to buy the same number of stamps each week. The function $S(w) = 40w + 120$ gives the number of stamps in the collection after $w$ weeks. What is the best interpretation of $S(5) = 320$ in this context?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The collection has $5$ stamps after $320$ weeks."
+        },
+        {
+          "id": "B",
+          "text": "The collection increases by $320$ stamps each week."
+        },
+        {
+          "id": "C",
+          "text": "The collection increases by $320$ stamps in the first $5$ weeks."
+        },
+        {
+          "id": "D",
+          "text": "The collection has $320$ stamps after $5$ weeks."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. In $S(5) = 320$, the number $5$ is the value of $w$, the number of weeks, and $320$ is the number of stamps in the collection at that time. So the collection has $320$ stamps after $5$ weeks.\n\nChoice A is incorrect. This switches the two numbers. The number of weeks is $5$, and the number of stamps is $320$.\n\nChoice B is incorrect. The collection increases by $40$ stamps each week, which is the coefficient of $w$.\n\nChoice C is incorrect. In the first $5$ weeks, the collection increases by $40(5) = 200$ stamps, from $120$ to $320$."
+    },
+    {
+      "id": "M-1499",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The function $f$ is defined by $f(x) = 2(x - 5)$. What is the $y$-intercept of the graph of $y = f(x)$ in the $xy$-plane?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$(0, -10)$"
+        },
+        {
+          "id": "B",
+          "text": "$(0, -5)$"
+        },
+        {
+          "id": "C",
+          "text": "$(0, 2)$"
+        },
+        {
+          "id": "D",
+          "text": "$(5, 0)$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The $y$-intercept is the point where $x = 0$. Since $f(0) = 2(0 - 5) = -10$, the $y$-intercept is $(0, -10)$.\n\nChoice B is incorrect. This uses the $-5$ inside the parentheses without multiplying it by $2$.\n\nChoice C is incorrect. This uses the slope of the graph, $2$, as the $y$-coordinate.\n\nChoice D is incorrect. This is the $x$-intercept of the graph, because $f(5) = 0$."
+    },
+    {
+      "id": "M-1500",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "The function $f$ is defined by $f(x) = kx$, where $k$ is a constant. If $f(4) = 30$, what is the value of $f(10)$?",
+      "acceptedAnswers": {
+        "exactRational": "75",
+        "acceptedDecimals": [
+          "75"
+        ],
+        "displayAnswer": "75"
+      },
+      "explanation": "Since $f(4) = 4k = 30$, $k = \\frac{30}{4} = 7.5$. So $f(10) = 7.5(10) = 75$."
+    },
+    {
       "id": "M-0044",
       "section": "math",
       "domain": "Algebra",
@@ -1285,6 +1360,110 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is correct. The cost increases by $14.00 - 9.50 = 4.50$ dollars when the mass increases by $3$ kilograms, or $\\$1.50$ for each kilogram. A mass of $9$ kilograms is $4$ kilograms more than $5$ kilograms, so the cost is $14.00 + 4(1.50) = 20.00$ dollars.\n\nChoice A is incorrect. This is $9(1.50)$. It leaves out the part of the cost that does not depend on the mass.\n\nChoice C is incorrect. This treats the cost as proportional to the mass and multiplies the cost for $5$ kilograms by $\\frac{9}{5}$.\n\nChoice D is incorrect. This treats the cost as proportional to the mass and multiplies the cost for $2$ kilograms by $\\frac{9}{2}$."
+    },
+    {
+      "id": "M-1501",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A pool was being filled with water, and the depth of the water increased at a constant rate all morning. The depth was $18$ centimeters at 9:20 a.m. and $45$ centimeters at 10:05 a.m. What was the depth of the water, in centimeters, at 9:05 a.m.?",
+      "acceptedAnswers": {
+        "exactRational": "9",
+        "acceptedDecimals": [
+          "9"
+        ],
+        "displayAnswer": "9"
+      },
+      "explanation": "From 9:20 a.m. to 10:05 a.m. is $45$ minutes, and the depth increased by $45 - 18 = 27$ centimeters. The rate was $\\frac{27}{45} = 0.6$ centimeter per minute. The time 9:05 a.m. was $15$ minutes before 9:20 a.m., so the depth was $18 - 0.6(15) = 9$ centimeters."
+    },
+    {
+      "id": "M-1502",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A shop charges a setup fee of $\\$30$ plus $\\$8$ for each T-shirt that it prints. A school gets a $10\\%$ discount on the total charge. Which function gives the amount $T(n)$, in dollars, that the school pays for $n$ T-shirts?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$T(n) = 0.8n + 3$"
+        },
+        {
+          "id": "B",
+          "text": "$T(n) = 7.2n + 27$"
+        },
+        {
+          "id": "C",
+          "text": "$T(n) = 7.2n + 30$"
+        },
+        {
+          "id": "D",
+          "text": "$T(n) = 8n + 27$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Without the discount, the total charge is $8n + 30$ dollars. The school pays $90\\%$ of this total, so $T(n) = 0.9(8n + 30) = 7.2n + 27$.\n\nChoice A is incorrect. This is $0.1(8n + 30)$, the amount of the discount, not the amount that the school pays.\n\nChoice C is incorrect. This takes the discount only on the charge for the T-shirts. The discount is on the total charge, so it applies to the setup fee too.\n\nChoice D is incorrect. This takes the discount only on the setup fee. The discount is on the total charge, so it applies to the T-shirts too."
+    },
+    {
+      "id": "M-1503",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The function $f$ is defined by $f(x) = 17 - 3x$. For $-2 \\le x \\le 4$, what is the greatest value of $f(x)$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$5$"
+        },
+        {
+          "id": "B",
+          "text": "$11$"
+        },
+        {
+          "id": "C",
+          "text": "$17$"
+        },
+        {
+          "id": "D",
+          "text": "$23$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The slope of the graph of $y = f(x)$ is $-3$, so $f(x)$ decreases as $x$ increases. The greatest value of $f(x)$ is at the least value of $x$, which is $-2$. So the greatest value is $f(-2) = 17 - 3(-2) = 17 + 6 = 23$.\n\nChoice A is incorrect. This is $f(4)$, which is the least value of $f(x)$ for $-2 \\le x \\le 4$.\n\nChoice B is incorrect. This is $17 - 6$. Since $x = -2$, $-3x$ is $6$, not $-6$.\n\nChoice C is incorrect. This is $f(0)$. When $x$ is less than $0$, $f(x)$ is greater than $17$."
+    },
+    {
+      "id": "M-1504",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear functions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The function $V(h) = 90h + 400$ gives the volume of water in a tank, in gallons, $h$ hours after a pump is turned on. Which function gives the volume $W(m)$, in gallons, of water in the tank $m$ minutes after the pump is turned on?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$W(m) = 1.5m + 400$"
+        },
+        {
+          "id": "B",
+          "text": "$W(m) = 1.5m + \\frac{20}{3}$"
+        },
+        {
+          "id": "C",
+          "text": "$W(m) = 90m + 400$"
+        },
+        {
+          "id": "D",
+          "text": "$W(m) = 5{,}400m + 400$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. There are $60$ minutes in an hour, so $m$ minutes is $\\frac{m}{60}$ hour. Substituting $\\frac{m}{60}$ for $h$ gives $W(m) = 90\\left(\\frac{m}{60}\\right) + 400 = 1.5m + 400$.\n\nChoice B is incorrect. This divides $400$ by $60$ too. The tank has $400$ gallons when the pump is turned on, whether the time is measured in hours or in minutes.\n\nChoice C is incorrect. This uses the rate of $90$ gallons per hour as if it were $90$ gallons per minute.\n\nChoice D is incorrect. This multiplies the rate by $60$ instead of dividing it by $60$."
     },
     {
       "id": "M-0049",

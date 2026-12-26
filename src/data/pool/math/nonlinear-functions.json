@@ -545,6 +545,166 @@
       "explanation": "Choice C is correct. Substituting $1$ for $x$ gives $g(1) = |1 - 6| + 2 = |-5| + 2 = 5 + 2 = 7$.\n\nChoice A is incorrect. This results from leaving out the absolute value: $-5 + 2 = -3$.\n\nChoice B is incorrect. This results from subtracting $2$ instead of adding it.\n\nChoice D is incorrect. This results from adding $1$ and $6$ instead of subtracting $6$ from $1$: $|1 + 6| + 2 = 9$."
     },
     {
+      "id": "M-1485",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "The function $f$ is defined by $f(x) = \\frac{48}{x + 2}$. What is the value of $f(10)$?",
+      "acceptedAnswers": {
+        "exactRational": "4",
+        "acceptedDecimals": [
+          "4"
+        ],
+        "displayAnswer": "4"
+      },
+      "explanation": "Substituting $10$ for $x$ gives $f(10) = \\frac{48}{10 + 2} = \\frac{48}{12} = 4$."
+    },
+    {
+      "id": "M-1486",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The graph of $y = f(x)$ is shown, where $f$ is a quadratic function. What are all the values of $x$ for which $f(x) = 0$?",
+      "assets": [
+        {
+          "id": "M-1486-SVG1",
+          "kind": "svg",
+          "title": "Graph of y = f(x)",
+          "altText": "A parabola in the xy-plane that opens upward. It crosses the x-axis at negative 1 and at 3, crosses the y-axis at negative 3, and has its lowest point at (1, negative 4).",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 320 250\" width=\"320\" height=\"250\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"320\" height=\"250\" fill=\"#FAFAFA\"/><line x1=\"20\" y1=\"10\" x2=\"20\" y2=\"230\" stroke=\"#D9DEEA\" stroke-width=\"1\"/><line x1=\"48\" y1=\"10\" x2=\"48\" y2=\"230\" stroke=\"#D9DEEA\" stroke-width=\"1\"/><line x1=\"76\" y1=\"10\" x2=\"76\" y2=\"230\" stroke=\"#D9DEEA\" stroke-width=\"1\"/><line x1=\"104\" y1=\"10\" x2=\"104\" y2=\"230\" stroke=\"#D9DEEA\" stroke-width=\"1\"/><line x1=\"132\" y1=\"10\" x2=\"132\" y2=\"230\" stroke=\"#D9DEEA\" stroke-width=\"1\"/><line x1=\"160\" y1=\"10\" x2=\"160\" y2=\"230\" stroke=\"#D9DEEA\" stroke-width=\"1\"/><line x1=\"188\" y1=\"10\" x2=\"188\" y2=\"230\" stroke=\"#D9DEEA\" stroke-width=\"1\"/><line x1=\"216\" y1=\"10\" x2=\"216\" y2=\"230\" stroke=\"#D9DEEA\" stroke-width=\"1\"/><line x1=\"244\" y1=\"10\" x2=\"244\" y2=\"230\" stroke=\"#D9DEEA\" stroke-width=\"1\"/><line x1=\"272\" y1=\"10\" x2=\"272\" y2=\"230\" stroke=\"#D9DEEA\" stroke-width=\"1\"/><line x1=\"300\" y1=\"10\" x2=\"300\" y2=\"230\" stroke=\"#D9DEEA\" stroke-width=\"1\"/><line x1=\"20\" y1=\"230\" x2=\"300\" y2=\"230\" stroke=\"#D9DEEA\" stroke-width=\"1\"/><line x1=\"20\" y1=\"208\" x2=\"300\" y2=\"208\" stroke=\"#D9DEEA\" stroke-width=\"1\"/><line x1=\"20\" y1=\"186\" x2=\"300\" y2=\"186\" stroke=\"#D9DEEA\" stroke-width=\"1\"/><line x1=\"20\" y1=\"164\" x2=\"300\" y2=\"164\" stroke=\"#D9DEEA\" stroke-width=\"1\"/><line x1=\"20\" y1=\"142\" x2=\"300\" y2=\"142\" stroke=\"#D9DEEA\" stroke-width=\"1\"/><line x1=\"20\" y1=\"120\" x2=\"300\" y2=\"120\" stroke=\"#D9DEEA\" stroke-width=\"1\"/><line x1=\"20\" y1=\"98\" x2=\"300\" y2=\"98\" stroke=\"#D9DEEA\" stroke-width=\"1\"/><line x1=\"20\" y1=\"76\" x2=\"300\" y2=\"76\" stroke=\"#D9DEEA\" stroke-width=\"1\"/><line x1=\"20\" y1=\"54\" x2=\"300\" y2=\"54\" stroke=\"#D9DEEA\" stroke-width=\"1\"/><line x1=\"20\" y1=\"32\" x2=\"300\" y2=\"32\" stroke=\"#D9DEEA\" stroke-width=\"1\"/><line x1=\"20\" y1=\"10\" x2=\"300\" y2=\"10\" stroke=\"#D9DEEA\" stroke-width=\"1\"/><line x1=\"12\" y1=\"120\" x2=\"308\" y2=\"120\" stroke=\"#444\" stroke-width=\"1.5\"/><line x1=\"160\" y1=\"2\" x2=\"160\" y2=\"238\" stroke=\"#444\" stroke-width=\"1.5\"/><text x=\"48\" y=\"136\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">−4</text><text x=\"104\" y=\"136\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">−2</text><text x=\"216\" y=\"136\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">2</text><text x=\"272\" y=\"136\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">4</text><text x=\"147\" y=\"212\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">−4</text><text x=\"174\" y=\"168\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">−2</text><text x=\"147\" y=\"80\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">2</text><text x=\"147\" y=\"36\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">4</text><text x=\"151\" y=\"136\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">0</text><polyline points=\"104.0,10.0 105.4,16.5 106.8,23.0 108.2,29.3 109.6,35.5 111.0,41.6 112.4,47.6 113.8,53.5 115.2,59.3 116.6,64.9 118.0,70.5 119.4,75.9 120.8,81.3 122.2,86.5 123.6,91.6 125.0,96.6 126.4,101.5 127.8,106.3 129.2,111.0 130.6,115.5 132.0,120.0 133.4,124.3 134.8,128.6 136.2,132.7 137.6,136.7 139.0,140.6 140.4,144.4 141.8,148.1 143.2,151.7 144.6,155.1 146.0,158.5 147.4,161.7 148.8,164.9 150.2,167.9 151.6,170.8 153.0,173.6 154.4,176.3 155.8,178.9 157.2,181.4 158.6,183.7 160.0,186.0 161.4,188.1 162.8,190.2 164.2,192.1 165.6,193.9 167.0,195.6 168.4,197.2 169.8,198.7 171.2,200.1 172.6,201.3 174.0,202.5 175.4,203.5 176.8,204.5 178.2,205.3 179.6,206.0 181.0,206.6 182.4,207.1 183.8,207.5 185.2,207.8 186.6,207.9 188.0,208.0 189.4,207.9 190.8,207.8 192.2,207.5 193.6,207.1 195.0,206.6 196.4,206.0 197.8,205.3 199.2,204.5 200.6,203.5 202.0,202.5 203.4,201.3 204.8,200.1 206.2,198.7 207.6,197.2 209.0,195.6 210.4,193.9 211.8,192.1 213.2,190.2 214.6,188.1 216.0,186.0 217.4,183.7 218.8,181.4 220.2,178.9 221.6,176.3 223.0,173.6 224.4,170.8 225.8,167.9 227.2,164.9 228.6,161.7 230.0,158.5 231.4,155.1 232.8,151.7 234.2,148.1 235.6,144.4 237.0,140.6 238.4,136.7 239.8,132.7 241.2,128.6 242.6,124.3 244.0,120.0 245.4,115.5 246.8,111.0 248.2,106.3 249.6,101.5 251.0,96.6 252.4,91.6 253.8,86.5 255.2,81.3 256.6,75.9 258.0,70.5 259.4,64.9 260.8,59.3 262.2,53.5 263.6,47.6 265.0,41.6 266.4,35.5 267.8,29.3 269.2,23.0 270.6,16.5 272.0,10.0\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"2.5\"/><text x=\"314\" y=\"125\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\"><tspan font-style=\"italic\">x</tspan></text><text x=\"172\" y=\"8\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\"><tspan font-style=\"italic\">y</tspan></text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-4$ only"
+        },
+        {
+          "id": "B",
+          "text": "$-3$ only"
+        },
+        {
+          "id": "C",
+          "text": "$-1$ and $3$"
+        },
+        {
+          "id": "D",
+          "text": "$-3$ and $1$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The value of $f(x)$ is $0$ where the graph crosses the $x$-axis. The graph crosses the $x$-axis at $(-1, 0)$ and $(3, 0)$, so $f(x) = 0$ when $x = -1$ and when $x = 3$.\n\nChoice A is incorrect. This is the least value of $f(x)$, which is the $y$-coordinate of the lowest point of the graph.\n\nChoice B is incorrect. This is the $y$-coordinate of the $y$-intercept, $f(0)$. The question asks where $f(x)$ is $0$, not for the value of $f(0)$.\n\nChoice D is incorrect. These have the wrong signs. The graph crosses the $x$-axis at $-1$ and $3$, not at $1$ and $-3$."
+    },
+    {
+      "id": "M-1487",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "An experiment starts with $50$ bacteria, and the number of bacteria triples every hour. Which function gives the number of bacteria, $N(t)$, $t$ hours after the experiment starts?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$N(t) = 50(3)^t$"
+        },
+        {
+          "id": "B",
+          "text": "$N(t) = 3(50)^t$"
+        },
+        {
+          "id": "C",
+          "text": "$N(t) = 50 + 3t$"
+        },
+        {
+          "id": "D",
+          "text": "$N(t) = 150t$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The number starts at $50$ and is multiplied by $3$ each hour. After $t$ hours, it has been multiplied by $3$ a total of $t$ times, so $N(t) = 50(3)^t$.\n\nChoice B is incorrect. This switches the two numbers. It starts with $3$ bacteria and multiplies the number by $50$ each hour.\n\nChoice C is incorrect. This adds $3$ bacteria each hour instead of multiplying the number by $3$.\n\nChoice D is incorrect. This gives $150$ after $1$ hour, which is correct, but it gives $0$ bacteria at the start and adds the same number each hour."
+    },
+    {
+      "id": "M-1488",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The functions $f$ and $g$ are defined by $f(x) = \\sqrt{x}$ and $g(x) = \\sqrt{x} - 5$. In the $xy$-plane, which translation of the graph of $y = f(x)$ results in the graph of $y = g(x)$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$5$ units left"
+        },
+        {
+          "id": "B",
+          "text": "$5$ units right"
+        },
+        {
+          "id": "C",
+          "text": "$5$ units up"
+        },
+        {
+          "id": "D",
+          "text": "$5$ units down"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. For every value of $x$, $g(x)$ is $5$ less than $f(x)$. So each point on the graph of $y = g(x)$ is $5$ units below the point on the graph of $y = f(x)$ with the same $x$-coordinate.\n\nChoice A is incorrect. A translation $5$ units left would result in the graph of $y = \\sqrt{x + 5}$.\n\nChoice B is incorrect. A translation $5$ units right would result in the graph of $y = \\sqrt{x - 5}$. In $g(x)$, the $5$ is subtracted from $\\sqrt{x}$, not from $x$.\n\nChoice C is incorrect. A translation $5$ units up would result in the graph of $y = \\sqrt{x} + 5$."
+    },
+    {
+      "id": "M-1489",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "The function $f$ is defined by $f(x) = x^2 - 9$. For what positive value of $x$ is $f(x) = 40$?",
+      "acceptedAnswers": {
+        "exactRational": "7",
+        "acceptedDecimals": [
+          "7"
+        ],
+        "displayAnswer": "7"
+      },
+      "explanation": "Substituting $40$ for $f(x)$ gives $x^2 - 9 = 40$, so $x^2 = 49$. The positive value of $x$ is $7$."
+    },
+    {
+      "id": "M-1490",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The function $A(t) = 300(1.04)^t$ gives the amount of money, in dollars, in a savings account $t$ years after the account was opened. What is the best interpretation of $300$ in this context?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The amount, in dollars, by which the account increases each year"
+        },
+        {
+          "id": "B",
+          "text": "The amount, in dollars, in the account when it was opened"
+        },
+        {
+          "id": "C",
+          "text": "The amount, in dollars, in the account $1$ year after it was opened"
+        },
+        {
+          "id": "D",
+          "text": "The percent by which the account increases each year"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The account was opened when $t = 0$. Since $(1.04)^0 = 1$, $A(0) = 300(1) = 300$. So $300$ is the amount, in dollars, in the account when it was opened.\n\nChoice A is incorrect. The increase is not the same amount each year. In the first year, the account increases by $300(0.04) = 12$ dollars.\n\nChoice C is incorrect. The amount after $1$ year is $300(1.04) = 312$ dollars.\n\nChoice D is incorrect. The account increases by $4\\%$ each year, which is shown by the factor $1.04$."
+    },
+    {
       "id": "M-0161",
       "section": "math",
       "domain": "Advanced Math",

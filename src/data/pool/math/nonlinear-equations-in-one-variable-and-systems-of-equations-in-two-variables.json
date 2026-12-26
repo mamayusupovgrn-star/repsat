@@ -442,6 +442,219 @@
       "explanation": "Choice D is correct. Subtracting $9$ from both sides gives $x^2 = -9$. The square of a real number cannot be negative, so the equation has no real solutions.\n\nChoice A is incorrect. An equation of the form $x^2 = c$ has exactly one real solution only when $c = 0$.\n\nChoice B is incorrect. The equation $x^2 - 9 = 0$ has exactly two real solutions, $-3$ and $3$, but $x^2 + 9 = 0$ does not.\n\nChoice C is incorrect. The left side is not equal to $0$ for every value of $x$. For example, it equals $9$ when $x = 0$."
     },
     {
+      "id": "M-1476",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Which of the following equations has no solution?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$|x - 4| = -3$"
+        },
+        {
+          "id": "B",
+          "text": "$|x - 4| = 0$"
+        },
+        {
+          "id": "C",
+          "text": "$|x - 4| = 3$"
+        },
+        {
+          "id": "D",
+          "text": "$|x - 4| = 4$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The absolute value of a number is never negative. So $|x - 4|$ cannot equal $-3$, and this equation has no solution.\n\nChoice B is incorrect. This equation has one solution, $x = 4$, because $|4 - 4| = 0$.\n\nChoice C is incorrect. This equation has two solutions, $x = 1$ and $x = 7$.\n\nChoice D is incorrect. This equation has two solutions, $x = 0$ and $x = 8$."
+    },
+    {
+      "id": "M-1477",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "What is the real solution to the equation $2x^3 = 250$?",
+      "acceptedAnswers": {
+        "exactRational": "5",
+        "acceptedDecimals": [
+          "5"
+        ],
+        "displayAnswer": "5"
+      },
+      "explanation": "Dividing both sides by $2$ gives $x^3 = 125$. Since $5^3 = 125$, the solution is $x = 5$."
+    },
+    {
+      "id": "M-1478",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "What are all the solutions to the equation $x^2 = 20$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\pm\\sqrt{10}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\pm 2\\sqrt{5}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\pm 4\\sqrt{5}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\pm 10$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Taking the square root of both sides gives $x = \\pm\\sqrt{20}$. Since $\\sqrt{20} = \\sqrt{4 \\cdot 5} = 2\\sqrt{5}$, the solutions are $\\pm 2\\sqrt{5}$.\n\nChoice A is incorrect. This divides $20$ by $2$ and then takes the square root. The square of $\\sqrt{10}$ is $10$, not $20$.\n\nChoice C is incorrect. This writes $4\\sqrt{5}$ for $\\sqrt{4 \\cdot 5}$, but the square root of $4$ is $2$. The square of $4\\sqrt{5}$ is $80$, not $20$.\n\nChoice D is incorrect. This divides $20$ by $2$ instead of taking the square root. The square of $10$ is $100$, not $20$."
+    },
+    {
+      "id": "M-1479",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "What are the solutions to the equation $x^2 + 11x + 24 = 0$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$x = -8$ and $x = -3$"
+        },
+        {
+          "id": "B",
+          "text": "$x = -8$ and $x = 3$"
+        },
+        {
+          "id": "C",
+          "text": "$x = -3$ and $x = 8$"
+        },
+        {
+          "id": "D",
+          "text": "$x = 3$ and $x = 8$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Two numbers with a product of $24$ and a sum of $11$ are $3$ and $8$, so the equation can be written as $(x + 3)(x + 8) = 0$. Then $x + 3 = 0$ or $x + 8 = 0$, so $x = -3$ or $x = -8$.\n\nChoice B is incorrect. When $x = 3$, the left side is $9 + 33 + 24 = 66$, not $0$.\n\nChoice C is incorrect. When $x = 8$, the left side is $64 + 88 + 24 = 176$, not $0$.\n\nChoice D is incorrect. These are the numbers in the factors $x + 3$ and $x + 8$. The solutions are the opposites of these numbers."
+    },
+    {
+      "id": "M-1480",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "What is the solution to the equation $3\\sqrt{x} = 21$?",
+      "acceptedAnswers": {
+        "exactRational": "49",
+        "acceptedDecimals": [
+          "49"
+        ],
+        "displayAnswer": "49"
+      },
+      "explanation": "Dividing both sides by $3$ gives $\\sqrt{x} = 7$. Squaring both sides gives $x = 49$."
+    },
+    {
+      "id": "M-1481",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "When a stone is dropped from a bridge, the distance $d$, in feet, that it falls in $t$ seconds is given by $d = 16t^2$. How many seconds does it take the stone to fall $144$ feet?",
+      "acceptedAnswers": {
+        "exactRational": "3",
+        "acceptedDecimals": [
+          "3"
+        ],
+        "displayAnswer": "3"
+      },
+      "explanation": "Substituting $144$ for $d$ gives $144 = 16t^2$. Dividing both sides by $16$ gives $t^2 = 9$. The time cannot be negative, so $t = 3$."
+    },
+    {
+      "id": "M-1482",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "$$y = x^2 - 3$$\n\n$$y = 2x$$\n\nWhich ordered pair $(x, y)$ is a solution to the given system of equations?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$(1, 2)$"
+        },
+        {
+          "id": "B",
+          "text": "$(2, 1)$"
+        },
+        {
+          "id": "C",
+          "text": "$(3, 6)$"
+        },
+        {
+          "id": "D",
+          "text": "$(4, 8)$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. A solution must make both equations true. For $(3, 6)$, $3^2 - 3 = 6$ and $2(3) = 6$, so this ordered pair is a solution to the system.\n\nChoice A is incorrect. This ordered pair makes the second equation true, but not the first: $1^2 - 3 = -2$, not $2$.\n\nChoice B is incorrect. This ordered pair makes the first equation true, but not the second: $2(2) = 4$, not $1$.\n\nChoice D is incorrect. This ordered pair makes the second equation true, but not the first: $4^2 - 3 = 13$, not $8$."
+    },
+    {
+      "id": "M-1483",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "If $\\frac{x}{4} = \\frac{9}{x}$ and $x > 0$, what is the value of $x$?",
+      "acceptedAnswers": {
+        "exactRational": "6",
+        "acceptedDecimals": [
+          "6"
+        ],
+        "displayAnswer": "6"
+      },
+      "explanation": "Multiplying both sides by $4x$ gives $x^2 = 36$. So $x = 6$ or $x = -6$. Since $x > 0$, $x = 6$."
+    },
+    {
+      "id": "M-1484",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The product of two consecutive positive integers is $72$. If $n$ is the smaller integer, which equation represents this situation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$n + (n + 1) = 72$"
+        },
+        {
+          "id": "B",
+          "text": "$n^2 + 1 = 72$"
+        },
+        {
+          "id": "C",
+          "text": "$n(n + 2) = 72$"
+        },
+        {
+          "id": "D",
+          "text": "$n(n + 1) = 72$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Consecutive integers differ by $1$, so the greater integer is $n + 1$. The product of the two integers is $n(n + 1)$, so $n(n + 1) = 72$.\n\nChoice A is incorrect. This says that the sum of the two integers is $72$, not the product.\n\nChoice B is incorrect. This adds $1$ to the square of $n$. The factor $n$ must be multiplied by $n + 1$, which gives $n^2 + n$.\n\nChoice C is incorrect. The integers $n$ and $n + 2$ differ by $2$, so they are not consecutive."
+    },
+    {
       "id": "M-0131",
       "section": "math",
       "domain": "Advanced Math",
