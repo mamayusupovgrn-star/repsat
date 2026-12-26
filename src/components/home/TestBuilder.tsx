@@ -9,6 +9,7 @@ import {
 } from "../../data/questions";
 import { POOL_TOPICS } from "../../data/pool";
 import type { DifficultyLevel, SectionType } from "../../data/schemas/question-schema";
+import { nextBuilt } from "../../progress/next-test";
 import { type CompletedRunRecord, isFinished, type TimingMode } from "../../storage/storage-schema";
 
 export interface ChoiceOption<T extends string> {
@@ -133,8 +134,7 @@ export function TestBuilder({ runs, onStart }: TestBuilderProps) {
 
   const count = buildTestCount(section, length, level);
   const done = finishedTests(runs, section, level, length);
-  const firstOpen = Array.from({ length: count }, (_, i) => i + 1).find((n) => !done.has(n)) ?? 1;
-  const number = picked !== null && picked <= count ? picked : firstOpen;
+  const number = picked !== null && picked <= count ? picked : (nextBuilt(runs, section, level, length) ?? 1);
 
   const build = `${level}-${length}-${number}`;
   const bank = getBankInfo(section, 1, build);

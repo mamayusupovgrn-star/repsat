@@ -1,6 +1,8 @@
 import { useState, type ReactNode } from "react";
+import { Link } from "react-router";
 import type { Question } from "../../data/schemas/question-schema";
 import type { GradedQuestionResult } from "../../engine/scoring-engine";
+import { fixedMistakeIds } from "../../progress/mistakes";
 import { nextLeft } from "../../progress/topic-answers";
 import { Liquid } from "../app/Liquid";
 import { AnswerReview } from "../summary/AnswerReview";
@@ -10,7 +12,7 @@ import { SyncNudge } from "../sync/SyncNudge";
 import { DIFFICULTY } from "./difficulty";
 
 const LEVELS = ["easy", "medium", "hard"] as const;
-const WORDS = { correct: "Correct", incorrect: "Incorrect", unanswered: "Not done" } as const;
+const WORDS = { correct: "Correct", incorrect: "Incorrect", fixed: "Fixed", unanswered: "Not done" } as const;
 
 export interface PracticeResultsProps {
   title: string;
@@ -22,17 +24,25 @@ export interface PracticeResultsProps {
   onOpen: (index: number) => void;
   /** Clears the answers of a set that remembers them */
   onStartOver?: () => void;
+  /** Lets the student try the missed ones again. Without it, their answers are shown. */
+  onFix?: () => void;
+  /** Where to go on once the set is done */
+  nextSkill?: { skill: string; slug: string };
   onExit: () => void;
 }
 
 /** After a practice set: the score of what was answered, the next step, and every question on a map by level */
-export function PracticeResults({ title, questions, results, learned, onOpen, onStartOver, onExit }: PracticeResultsProps) {
+export function PracticeResults({ title, questions, results, learned, onOpen, onStartOver, onFix, nextSkill, onExit }: PracticeResultsProps) {
   const { review, open: openReview, close: closeReview } = useReviewStep<{ opener: HTMLElement }>();
-  const indexesOf = (outcome: GradedQuestionResult["outcome"]) => results.flatMap((r, i) => (r.outcome === outcome ? [i] : []));
+  // A missed question that was answered right in a review since
+  const [fixed] = useState(() => (onFix ? fixedMistakeIds() : new Set<string>()));
+  const outcomes = results.map((r) => (r.outcome === "incorrect" && fixed.has(r.questionId) ? "fixed" : r.outcome));
+  const indexesOf = (outcome: (typeof outcomes)[number]) => outcomes.flatMap((o, i) => (o === outcome ? [i] : []));
   const right = indexesOf("correct").length;
   const missed = indexesOf("incorrect");
   const left = indexesOf("unanswered");
-  const answered = right + missed.length;
+  const fixedCount = indexesOf("fixed").length;
+  const answered = right + missed.length + fixedCount;
 
   const next = nextLeft(results.map((r) => r.outcome !== "unanswered"));
 
@@ -52,7 +62,12 @@ export function PracticeResults({ title, questions, results, learned, onOpen, on
     }))
     .filter(({ indexes }) => indexes.length > 0);
 
-  const legend = [["correct", "Right", right], ["incorrect", "Missed", missed.length], ["unanswered", "Not done", left.length]] as const;
+  const legend = [
+    ["correct", "Right", right] as const,
+    ...(fixedCount > 0 ? [["fixed", "Fixed", fixedCount] as const] : []),
+    ["incorrect", "Missed", missed.length] as const,
+    ["unanswered", "Not done", left.length] as const,
+  ];
 
   return (
     <>
@@ -81,13 +96,18 @@ export function PracticeResults({ title, questions, results, learned, onOpen, on
             <button
               type="button"
               className={next === undefined ? "a-btn a-btn-primary" : "a-btn a-btn-ghost"}
-              onClick={(event) => openReview({ opener: event.currentTarget })}
+              onClick={(event) => (onFix ? onFix() : openReview({ opener: event.currentTarget }))}
             >
               Fix {missed.length} missed
             </button>
           )}
+          {next === undefined && nextSkill && (
+            <Link to={`/practice/topic/${nextSkill.slug}`} className={missed.length > 0 ? "a-btn a-btn-ghost" : "a-btn a-btn-primary"}>
+              Next skill: {nextSkill.skill}
+            </Link>
+          )}
           {next === undefined && (
-            <button type="button" className={missed.length > 0 ? "a-btn a-btn-ghost" : "a-btn a-btn-primary"} onClick={onExit}>
+            <button type="button" className={missed.length > 0 || nextSkill ? "a-btn a-btn-ghost" : "a-btn a-btn-primary"} onClick={onExit}>
               Done
             </button>
           )}
@@ -110,8 +130,8 @@ export function PracticeResults({ title, questions, results, learned, onOpen, on
                   <button
                     type="button"
                     className="v-tile a-num"
-                    data-outcome={results[i].outcome}
-                    aria-label={`Question ${i + 1}, ${WORDS[results[i].outcome]}`}
+                    data-outcome={outcomes[i]}
+                    aria-label={`Question ${i + 1}, ${WORDS[outcomes[i]]}`}
                     onClick={() => onOpen(i)}
                   >
                     {i + 1}

@@ -9,6 +9,7 @@ import {
   RUN_HISTORY_STORAGE_KEY,
   TEST_DATE_STORAGE_KEY,
   TOPIC_ANSWERS_STORAGE_KEY,
+  TOPIC_MARKS_STORAGE_KEY,
 } from "../storage/storage-schema";
 import { type Bundle, isValidValue, MAX_SYNCED_TESTS, SYNC_KEYS, type SyncKey } from "./keys";
 
@@ -54,7 +55,13 @@ function combineMistakes(local: Dict, remote: Dict): string {
     // If either device saw the question missed more recently, review it sooner
     const sooner =
       num(theirs.box) < num(mine.box) || (num(theirs.box) === num(mine.box) && text(theirs.dueOn) < text(mine.dueOn)) ? theirs : mine;
-    out[id] = { box: sooner.box, dueOn: sooner.dueOn, addedOn: earlier(text(mine.addedOn), text(theirs.addedOn)) };
+    const reviewedOn = [text(mine.reviewedOn), text(theirs.reviewedOn)].sort()[1];
+    out[id] = {
+      box: sooner.box,
+      dueOn: sooner.dueOn,
+      addedOn: earlier(text(mine.addedOn), text(theirs.addedOn)),
+      ...(reviewedOn && { reviewedOn }),
+    };
   }
   return JSON.stringify(out);
 }
@@ -68,8 +75,8 @@ function combineLearned(local: Dict, remote: Dict): string {
   return JSON.stringify(out);
 }
 
-/** The newer answer to each question; an emptied one is an answer too, so starting over isn't undone */
-function combineTopicAnswers(local: Dict, remote: Dict): string {
+/** The newer answer to each question, or its newer marks; an emptied one counts too, so starting over isn't undone */
+function combineNewest(local: Dict, remote: Dict): string {
   const at = (entry: unknown) => (isDict(entry) ? num(entry.at) : -1);
   const out: Dict = { ...remote, ...local };
   for (const id of Object.keys(local)) {
@@ -101,7 +108,8 @@ export function combine(key: SyncKey, local: string, remote: string): string {
     case LEARNED_STORAGE_KEY:
       return combineLearned(JSON.parse(local), JSON.parse(remote));
     case TOPIC_ANSWERS_STORAGE_KEY:
-      return combineTopicAnswers(JSON.parse(local), JSON.parse(remote));
+    case TOPIC_MARKS_STORAGE_KEY:
+      return combineNewest(JSON.parse(local), JSON.parse(remote));
     case ACTIVITY_STORAGE_KEY:
       return combineActivity(JSON.parse(local), JSON.parse(remote));
     case DAILY_STORAGE_KEY:
@@ -116,6 +124,7 @@ const EMPTY: Partial<Record<SyncKey, string>> = {
   [MISTAKES_STORAGE_KEY]: "{}",
   [LEARNED_STORAGE_KEY]: "{}",
   [TOPIC_ANSWERS_STORAGE_KEY]: "{}",
+  [TOPIC_MARKS_STORAGE_KEY]: "{}",
   [ACTIVITY_STORAGE_KEY]: "{}",
   [DAILY_STORAGE_KEY]: "{}",
   [GOAL_STORAGE_KEY]: "{}",

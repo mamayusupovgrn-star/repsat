@@ -157,27 +157,28 @@ describe("the topic tanks", () => {
   });
 
   it("fill up as mistakes are answered right, the same on Progress, Practice and Today", () => {
-    // One question missed in a test, then right three times: learned
+    // One question missed in a test, then right three times: learned. Another was missed and stays so.
     const [question] = getBankInfo("math").questions;
-    saveCompletedRun({ ...validRun("m", Date.now()), runType: "math", moduleNumber: 1, submittedAnswers: { [question.id]: null } });
+    const other = getBankInfo("math").questions.find((q) => q.domain === question.domain && q !== question)!;
+    saveCompletedRun({ ...validRun("m", Date.now()), runType: "math", moduleNumber: 1, submittedAnswers: { [question.id]: null, [other.id]: null } });
     addMistakes([question.id], "2027-01-01");
     const tank = () => {
       cleanup();
       show("/progress");
       return screen.getByRole("link", { name: new RegExp(`^${question.domain}`) }).getAttribute("aria-label");
     };
-    expect(tank()).toBe(`${question.domain} 0% 0 of 1 right`);
+    expect(tank()).toBe(`${question.domain} 0% 0 of 2 right`);
     answerMistake(question.id, true, "2027-01-01");
-    expect(tank()).toBe(`${question.domain} 50% 1 of 2 right`);
+    expect(tank()).toBe(`${question.domain} 33% 1 of 3 right`);
     answerMistake(question.id, true, "2027-01-04");
     answerMistake(question.id, true, "2027-01-11");
-    expect(tank()).toBe(`${question.domain} 75% 3 of 4 right`);
+    expect(tank()).toBe(`${question.domain} 60% 3 of 5 right`);
     cleanup();
     show("/practice#skills");
-    expect(screen.getByRole("heading", { level: 3, name: question.domain }).parentElement).toHaveTextContent("75% right");
+    expect(screen.getByRole("heading", { level: 3, name: question.domain }).parentElement).toHaveTextContent("60% right");
     cleanup();
     show("/app");
-    expect(region("Focus next")).toHaveTextContent("3 of 4 right");
+    expect(region("Focus next")).toHaveTextContent("3 of 5 right");
   });
 });
 

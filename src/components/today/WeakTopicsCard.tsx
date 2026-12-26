@@ -2,9 +2,12 @@ import { Link } from "react-router";
 import { CountUp } from "../app/CountUp";
 import { accuracyLabel, accuracyTone, topicLink, type DomainStat } from "../../progress/stats";
 
+/** With fewer answers than this, a percentage says little about a topic */
+const MIN_ANSWERS = 5;
+
 /** The three lowest-accuracy topics, each opening its skills */
 export function WeakTopicsCard({ stats }: { stats: DomainStat[] }) {
-  const weakest = stats.slice(0, 3);
+  const weakest = stats.filter(({ attempted }) => attempted >= MIN_ANSWERS).slice(0, 3);
 
   return (
     <section className="a-card" aria-labelledby="weak-title">
@@ -19,7 +22,11 @@ export function WeakTopicsCard({ stats }: { stats: DomainStat[] }) {
         )}
       </div>
       {weakest.length === 0 ? (
-        <p className="a-empty">Finish a module or practice a topic to see your weak spots</p>
+        <p className="a-empty">
+          {stats.length > 0
+            ? `Answer at least ${MIN_ANSWERS} questions in a topic to see how it's going`
+            : "Finish a module or practice a topic to see your weak spots"}
+        </p>
       ) : (
         <ul className="a-topics">
           {weakest.map((stat, i) => (

@@ -4,6 +4,7 @@ import type { Question, QuestionAsset } from "../../data/schemas/question-schema
 import { addOrReplaceHighlight, deleteHighlight, updateHighlight, type HighlightRecord } from "../../engine/highlight-engine";
 import { gradeSingleQuestion } from "../../engine/scoring-engine";
 import { nextLeft, type TopicAnswers } from "../../progress/topic-answers";
+import type { CrossedOut, TopicMarks } from "../../progress/topic-marks";
 import { DiagramZoomModal } from "../exam/DiagramZoomModal";
 import { GridInInput } from "../exam/GridInInput";
 import { Explanation } from "../exam/Explanation";
@@ -19,9 +20,7 @@ import { INITIAL_CALCULATOR_STATE } from "../tools/calculator-state";
 import { GraphingCalculator } from "../tools/GraphingCalculator";
 import { ReferenceSheetModal } from "../tools/ReferenceSheetModal";
 import { DIFFICULTY } from "./difficulty";
-import { PracticeResults } from "./PracticeResults";
-
-type Choice = "A" | "B" | "C" | "D";
+import { PracticeResults, type PracticeResultsProps } from "./PracticeResults";
 
 /** Full-screen frame for the screens around the questions: close button and title */
 export function PlayerFrame({
@@ -108,8 +107,15 @@ export interface PracticePlayerProps {
     load: () => TopicAnswers;
     /** Gets only the answers that changed */
     save: (answers: TopicAnswers) => void;
+    loadMarks: () => Record<string, TopicMarks>;
+    /** Gets only the marks that changed */
+    saveMarks: (marks: Record<string, TopicMarks>) => void;
     startOver: () => void;
+    /** Opens on the results, also when questions are left */
+    atResults?: boolean;
   };
+  onFix?: PracticeResultsProps["onFix"];
+  nextSkill?: PracticeResultsProps["nextSkill"];
 }
 
 interface Graded {
@@ -125,10 +131,14 @@ const isAnswered = (answer: string | null | undefined) => Boolean(answer && answ
  * unchecked are graded when the set ends or is left, and unanswered ones are skipped.
  * A one-question set (the daily question) is Check, then finish.
  */
-export function PracticePlayer({ title, questions, onResult, onExit, finishLabel, memory }: PracticePlayerProps) {
+export function PracticePlayer({ title, questions, onResult, onExit, finishLabel, memory, onFix, nextSkill }: PracticePlayerProps) {
   const [remembered] = useState(() => {
     const saved = memory?.load() ?? {};
     return questions.map(({ id }) => saved[id]);
+  });
+  const [rememberedMarks] = useState(() => {
+    const saved = memory?.loadMarks() ?? {};
+    return questions.map(({ id }): TopicMarks => saved[id] ?? { flagged: false, crossedOut: [], highlights: [] });
   });
   const [index, setIndex] = useState(
     () => nextLeft(remembered.map(Boolean)) ?? Math.max(0, remembered.findIndex((entry) => !entry.checked)),
@@ -139,11 +149,11 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
       entry?.checked ? { correct: gradeSingleQuestion(questions[i], entry.answer).outcome === "correct" } : undefined,
     ),
   );
-  const [crossedOut, setCrossedOut] = useState<Choice[][]>(() => questions.map(() => []));
-  const [bookmarked, setBookmarked] = useState<boolean[]>(() => questions.map(() => false));
+  const [crossedOut, setCrossedOut] = useState<CrossedOut[]>(() => rememberedMarks.map((marks) => marks.crossedOut));
+  const [bookmarked, setBookmarked] = useState<boolean[]>(() => rememberedMarks.map((marks) => marks.flagged));
   const [seconds, setSeconds] = useState<number[]>(() => remembered.map((entry) => entry?.seconds ?? 0));
   const [crossOutMode, setCrossOutMode] = useState(false);
-  const [finished, setFinished] = useState(() => remembered.every((entry) => entry?.checked));
+  const [finished, setFinished] = useState(() => remembered.every((entry) => (entry ? entry.checked : memory?.atResults)));
   // Where a mistake was just learned: its animation plays there once
   const [justLearned, setJustLearned] = useState<number | "end" | null>(null);
   const resultRef = useRef<HTMLDivElement>(null);
@@ -154,7 +164,7 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
   const [referenceOpen, setReferenceOpen] = useState(false);
   // The panel opened or touched last lies on top
   const [topPanel, setTopPanel] = useState<"calculator" | "reference">("calculator");
-  const [highlights, setHighlights] = useState<HighlightRecord[][]>(() => questions.map(() => []));
+  const [highlights, setHighlights] = useState<HighlightRecord[][]>(() => rememberedMarks.map((marks) => marks.highlights));
   const [highlighting, setHighlighting] = useState(true);
   const [zoomed, setZoomed] = useState<{ asset: QuestionAsset; from: HTMLElement | null } | null>(null);
   const pillRef = useRef<HTMLButtonElement>(null);
@@ -190,6 +200,21 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
     // The clock alone is no reason to save
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [answers, graded]);
+
+  const keptMarks = useRef(rememberedMarks);
+  const keepMarks = memory?.saveMarks;
+  useEffect(() => {
+    if (!keepMarks) return;
+    const changed: Record<string, TopicMarks> = {};
+    keptMarks.current = questions.map(({ id }, i) => {
+      const before = keptMarks.current[i];
+      const now = { flagged: bookmarked[i], crossedOut: crossedOut[i], highlights: highlights[i] };
+      const same = now.flagged === before.flagged && now.crossedOut === before.crossedOut && now.highlights === before.highlights;
+      return same ? before : (changed[id] = now);
+    });
+    if (Object.keys(changed).length > 0) keepMarks(changed);
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [bookmarked, crossedOut, highlights]);
 
   const update = <T,>(list: T[], at: number, value: T) => list.map((item, i) => (i === at ? value : item));
 
@@ -264,6 +289,8 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
             goTo(at);
           }}
           onStartOver={memory?.startOver}
+          onFix={onFix}
+          nextSkill={nextSkill}
           onExit={onExit}
         />
       </PlayerFrame>

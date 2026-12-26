@@ -50,7 +50,7 @@ export function HomePage() {
           </h2>
           <div>
             <h3>Today</h3>
-            <p>Miss a question and it waits for you the same day.</p>
+            <p>Miss a question in a test and it waits for you the same day.</p>
           </div>
           <div>
             <h3>3 days later</h3>

@@ -1,7 +1,6 @@
 import { findQuestionInfo } from "../data/questions";
 import type { QuestionInfo } from "../data/schemas/question-schema";
 import { LEARNED_STORAGE_KEY, MISTAKES_STORAGE_KEY, type CompletedRunRecord } from "../storage/storage-schema";
-import { loadDailyAttempts } from "./daily";
 import { addDays, ISO_DAY } from "./dates";
 import { gradeRun } from "./stats";
 
@@ -9,6 +8,8 @@ export interface MistakeEntry {
   box: 1 | 2 | 3;
   dueOn: string;
   addedOn: string;
+  /** The last day it was answered in a review */
+  reviewedOn?: string;
 }
 
 export type MistakeQueue = Record<string, MistakeEntry>;
@@ -34,7 +35,9 @@ export function loadMistakes(): MistakeQueue {
     if (typeof raw !== "object" || raw === null || Array.isArray(raw)) return {};
     const queue: MistakeQueue = {};
     for (const [id, entry] of Object.entries(raw)) {
-      if (isEntry(entry)) queue[id] = { box: entry.box, dueOn: entry.dueOn, addedOn: entry.addedOn };
+      if (!isEntry(entry)) continue;
+      const { box, dueOn, addedOn, reviewedOn } = entry;
+      queue[id] = { box, dueOn, addedOn, ...(typeof reviewedOn === "string" && { reviewedOn }) };
     }
     return queue;
   } catch {
@@ -83,7 +86,7 @@ export function learnedMistakes(): Array<{ question: QuestionInfo; learnedOn: st
 export function addMistakes(ids: string[], today: string, dueOn = today): void {
   const queue = loadMistakes();
   for (const id of ids) {
-    queue[id] = { box: 1, dueOn, addedOn: queue[id]?.addedOn ?? today };
+    queue[id] = { ...queue[id], box: 1, dueOn, addedOn: queue[id]?.addedOn ?? today };
   }
   saveMistakes(queue);
   const learned = loadLearned();
@@ -99,18 +102,33 @@ export function answerMistake(id: string, correct: boolean, today: string): "pro
   const entry = queue[id];
   let outcome: "promoted" | "mastered" | "reset";
   if (!entry || !correct) {
-    queue[id] = { box: 1, dueOn: addDays(today, 1), addedOn: entry?.addedOn ?? today };
+    queue[id] = { box: 1, dueOn: addDays(today, 1), addedOn: entry?.addedOn ?? today, reviewedOn: today };
     outcome = "reset";
   } else if (entry.box === 3) {
     delete queue[id];
     saveLearned({ ...loadLearned(), [id]: today });
     outcome = "mastered";
   } else {
-    queue[id] = { ...entry, box: (entry.box + 1) as 2 | 3, dueOn: addDays(today, NEXT_GAP[entry.box]) };
+    queue[id] = { ...entry, box: (entry.box + 1) as 2 | 3, dueOn: addDays(today, NEXT_GAP[entry.box]), reviewedOn: today };
     outcome = "promoted";
   }
   saveMistakes(queue);
   return outcome;
+}
+
+/** answerMistake, and what to tell the student about it */
+export function reviewMistake(id: string, correct: boolean, today: string): string | { note: string; learned: number } {
+  const outcome = answerMistake(id, correct, today);
+  if (outcome === "mastered") return { note: "Learned", learned: learnedMistakes().length };
+  if (outcome === "reset") return "Back to step 1. It returns tomorrow.";
+  const box = loadMistakes()[id]?.box;
+  return `Moved to step ${box} of 3. Next review in ${box === 2 ? 3 : 7} days.`;
+}
+
+/** The mistakes answered right at least once since they were last missed */
+export function fixedMistakeIds(): Set<string> {
+  const queue = Object.entries(loadMistakes()).filter(([, { box }]) => box > 1);
+  return new Set([...queue.map(([id]) => id), ...learnedMistakes().map(({ question }) => question.id)]);
 }
 
 /** Takes a question out of the queue; returns its entry so it can be put back */
@@ -139,11 +157,7 @@ export const DAILY_REVIEWS = 10;
 
 /** Today's reviews: at most ten with the ones already answered today, longest due first. The rest wait. */
 export function todaysReviews(queue: MistakeQueue, today: string): { ids: string[]; done: number; waiting: number } {
-  // A right answer moves a question 3 or 7 days on, a wrong one to tomorrow: its date says it was answered today
-  const daily = loadDailyAttempts()[today];
-  const missed = daily?.correct === false ? daily.questionId : null; // also waits for tomorrow, but wasn't a review
-  const next = { 1: addDays(today, 1), 2: addDays(today, NEXT_GAP[1]), 3: addDays(today, NEXT_GAP[2]) };
-  const answered = Object.entries(queue).filter(([id, { box, dueOn }]) => dueOn === next[box] && id !== missed && findQuestionInfo(id)).length;
+  const answered = Object.entries(queue).filter(([id, { reviewedOn }]) => reviewedOn === today && findQuestionInfo(id)).length;
   const done = answered + learnedMistakes().filter(({ learnedOn }) => learnedOn === today).length;
   const due = dueMistakeIds(queue, today).filter((id) => findQuestionInfo(id));
   const ids = due.slice(0, Math.max(0, DAILY_REVIEWS - done));

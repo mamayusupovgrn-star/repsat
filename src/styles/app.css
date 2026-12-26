@@ -2461,6 +2461,13 @@ a.a-topic:hover {
   box-shadow: inset 0 0 0 1.5px var(--color-error-text);
 }
 
+/* Missed, then right in a review: between right and missed */
+.p-results .v-tile[data-outcome="fixed"] {
+  background-color: var(--surface);
+  color: var(--color-success-text);
+  box-shadow: inset 0 0 0 1.5px var(--color-success-text);
+}
+
 .p-results .v-tile[data-outcome="unanswered"] {
   border: 0;
   background-color: var(--surface-2);

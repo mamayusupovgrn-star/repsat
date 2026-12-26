@@ -65,7 +65,7 @@ export function MistakesPage() {
       <div className="a-page-head">
         <div>
           <h1 className="a-h1">Mistakes</h1>
-          <p className="a-lede">A miss comes back the same day, 3 days later, then 7 days after that. Get it right all three times and it's learned.</p>
+          <p className="a-lede">A miss comes back the same day or the next, 3 days later, then 7 days after that. Get it right all three times and it's learned.</p>
         </div>
       </div>
 

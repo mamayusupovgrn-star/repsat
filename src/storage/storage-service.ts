@@ -77,7 +77,7 @@ function isValidAttemptState(raw: unknown): raw is QuestionAttemptState {
   return true;
 }
 
-function isValidHighlightRecord(raw: unknown): raw is HighlightRecord {
+export function isValidHighlightRecord(raw: unknown): raw is HighlightRecord {
   if (!isPlainObject(raw)) return false;
   return (
     typeof raw.id === "string" &&

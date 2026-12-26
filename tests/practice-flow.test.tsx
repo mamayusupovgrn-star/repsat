@@ -80,7 +80,7 @@ describe("Practice by topic", () => {
     fireEvent.click(screen.getByRole("button", { name: "Check" }));
 
     expect(screen.getByText("Incorrect.")).toBeInTheDocument();
-    expect(screen.getByText("Added to your mistakes for another try.")).toBeInTheDocument();
+    expect(screen.getByText("Added to your mistakes. It comes back tomorrow.")).toBeInTheDocument();
     expect(loadMistakes()[first.id]).toMatchObject({ box: 1 });
     expect(computeStreak(loadActivity(), today).current).toBe(1);
   });

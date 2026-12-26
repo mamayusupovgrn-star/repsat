@@ -122,7 +122,7 @@ describe("a topic remembers your place", () => {
     choose(first, false);
     press("Check");
     const before = localStorage.getItem(KEY);
-    visit("/mistakes/review");
+    visit("/mistakes/review?early=1");
     choose(first, true);
     press("Check");
     expect(localStorage.getItem(KEY)).toBe(before);

@@ -1,5 +1,5 @@
 import { recordActivity } from "./activity";
-import { toIsoDay } from "./dates";
+import { addDays, toIsoDay } from "./dates";
 import { addMistakes } from "./mistakes";
 import { gradeAnswer } from "./stats";
 import { loadTopicAnswers, markTopicAnswersChecked } from "./topic-answers";
@@ -14,6 +14,6 @@ export function settleTopicAnswers(): void {
     if (!graded) continue; // the question left the bank
     const day = toIsoDay(new Date(at));
     recordActivity(day, 1);
-    if (!graded.correct) addMistakes([id], day);
+    if (!graded.correct) addMistakes([id], day, addDays(day, 1));
   }
 }

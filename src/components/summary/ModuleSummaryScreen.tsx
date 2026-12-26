@@ -139,7 +139,7 @@ export function ModuleSummaryScreen({
   const [next] = useState(() => {
     const { runs } = loadRunHistory();
     const other = isRw ? "math" : "rw";
-    const test = nextTest(runs, section, build);
+    const test = nextTest(runs, section, build, result.accuracyPercent);
     const otherSet = nextSet(runs, other);
     return {
       name: test?.name,
@@ -296,7 +296,7 @@ export function ModuleSummaryScreen({
         </div>
       </section>
 
-      <PracticeNext answers={result.questionResults.filter(({ outcome }) => !lost || outcome !== "unanswered").map(({ domain, outcome }) => ({ domain, correct: outcome === "correct" }))} />
+      <PracticeNext answers={result.questionResults.filter(({ outcome }) => !lost || outcome !== "unanswered").map(({ questionId, domain, outcome }) => ({ questionId, domain, correct: outcome === "correct" }))} />
 
       <SyncNudge />
 

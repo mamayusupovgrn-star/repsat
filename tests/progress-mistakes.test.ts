@@ -11,7 +11,7 @@ describe("mistake boxes", () => {
     addMistakes(["A", "B"], "2027-01-10");
     answerMistake("A", true, "2027-01-10");
     const entry = removeMistake("A");
-    expect(entry).toEqual({ box: 2, dueOn: "2027-01-13", addedOn: "2027-01-10" });
+    expect(entry).toEqual({ box: 2, dueOn: "2027-01-13", addedOn: "2027-01-10", reviewedOn: "2027-01-10" });
     expect(loadMistakes().A).toBeUndefined();
     expect(loadMistakes().B).toBeDefined();
     restoreMistake("A", entry!);
@@ -51,7 +51,7 @@ describe("mistake boxes", () => {
     answerMistake("A", true, "2027-01-10");
     answerMistake("A", true, "2027-01-13");
     addMistakes(["A"], "2027-01-15");
-    expect(loadMistakes().A).toEqual({ box: 1, dueOn: "2027-01-15", addedOn: "2027-01-10" });
+    expect(loadMistakes().A).toEqual({ box: 1, dueOn: "2027-01-15", addedOn: "2027-01-10", reviewedOn: "2027-01-13" });
   });
 
   it("orders due ids by due date, then added date", () => {
