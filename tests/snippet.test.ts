@@ -28,6 +28,22 @@ describe("the one-line preview of a question", () => {
     expect(short("began in the early ______ across the *United* States")).toBe("began in the early ____ across the United States");
   });
 
+  it("starts a pair of texts with the first sentence, not with its label", () => {
+    expect(short("Text 1\nMany city planners like trees.\n\nText 2\nOthers do not.")).toBe("Many city planners like trees. Text 2 Others do not.");
+  });
+
+  it("ends a long one after a whole word", () => {
+    const text = short(`${"seven77 ".repeat(20)}end`);
+    expect(text).toMatch(/seven77…$/);
+    expect(text.length).toBeLessThanOrEqual(91);
+    expect(snippet({ prompt: "seven77 ".repeat(20) } as Question, 130).length).toBeGreaterThan(120);
+  });
+
+  it("does not put the dots after a full stop or a comma", () => {
+    expect(snippet({ prompt: "Trees cool streets. Others disagree." } as Question, 22)).toBe("Trees cool streets…");
+    expect(snippet({ prompt: "Trees, streets, and other things" } as Question, 17)).toBe("Trees, streets…");
+  });
+
   it("leaves no code in any question's preview", () => {
     const withCode = ALL.map(snippet).filter((text) => /[\\{}]|sqrt|overline/.test(text));
     expect(withCode).toEqual([]);

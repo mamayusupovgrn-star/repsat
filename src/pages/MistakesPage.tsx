@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { ArrowRight, ChevronDown } from "lucide-react";
+import { ArrowRight, ChevronDown, X } from "lucide-react";
 import { findQuestion } from "../data/questions";
 import type { Question } from "../data/schemas/question-schema";
 import { toIsoDay } from "../progress/dates";
@@ -13,10 +13,6 @@ import { usePageMeta } from "../components/app/usePageMeta";
 function dayLabel(day: string, weekday?: "short"): string {
   const [y, m, d] = day.split("-").map(Number);
   return new Date(y, m - 1, d).toLocaleDateString("en-US", { weekday, month: "short", day: "numeric" });
-}
-
-function dueLabel(dueOn: string, today: string): string {
-  return dueOn <= today ? "Due today" : `Due ${dayLabel(dueOn, "short")}`;
 }
 
 const SECTIONS = [
@@ -38,9 +34,7 @@ export function MistakesPage() {
       .map(([id, entry]) => ({ id, entry, question: findQuestion(id) }))
       .filter((row): row is Row => row.question !== undefined)
       .sort((a, b) => a.entry.dueOn.localeCompare(b.entry.dueOn));
-    const byDomain = new Map<string, Row[]>();
-    for (const row of rows) byDomain.set(row.question.domain, [...(byDomain.get(row.question.domain) ?? []), row]);
-    return { today, rows, byDomain: [...byDomain], learned: learnedMistakes().flatMap(({ question, learnedOn }) => {
+    return { today, rows, learned: learnedMistakes().flatMap(({ question, learnedOn }) => {
       const full = findQuestion(question.id);
       return full ? [{ question: full, learnedOn }] : [];
     }) };
@@ -51,6 +45,10 @@ export function MistakesPage() {
   const live = view.rows.filter((row) => !removed[row.id]);
   const due = live.filter((row) => row.entry.dueOn <= view.today);
   const next = live.find((row) => row.entry.dueOn > view.today)?.entry.dueOn;
+  const parts = [
+    { title: "Today", rows: view.rows.filter((row) => row.entry.dueOn <= view.today) },
+    { title: "Coming back", rows: view.rows.filter((row) => row.entry.dueOn > view.today) },
+  ].filter(({ rows }) => rows.length > 0);
   const dueIn = (section: string) => due.filter((row) => row.question.section === section).length;
 
   const remove = (id: string) => {
@@ -77,7 +75,7 @@ export function MistakesPage() {
             <p className="a-panel-title a-num">{due.length} due today</p>
             <p className="a-sub a-num">
               {live.length} in your queue
-              {due.length === 0 && next && ` · next review ${dueLabel(next, view.today).replace("Due ", "")}`}
+              {due.length === 0 && next && ` · next review ${dayLabel(next, "short")}`}
             </p>
             {due.length === 0 && live.length > 0 && (
               <p className="a-sub">Practicing early doesn't change when a question comes back.</p>
@@ -140,50 +138,51 @@ export function MistakesPage() {
         </section>
       ) : (
         <div>
-          {view.byDomain.map(([domain, rows]) => (
-            <section
-              key={domain}
-              className="a-card"
-              aria-label={domain}
-            >
+          {parts.map(({ title, rows }) => (
+            <section key={title} className="a-card" aria-label={title}>
               <div className="a-card-head">
-                <h2 className="a-h2">{domain}</h2>
+                <h2 className="a-h2">{title}</h2>
                 <span className="a-sub a-num">{rows.filter((row) => !removed[row.id]).length}</span>
               </div>
-              <ul className="a-mistakes">
+              <ul className="m-list">
                 {rows.map(({ id, question, entry }) => {
                   const text = snippet(question);
+                  const right = entry.box - 1;
+                  if (removed[id]) {
+                    return (
+                      <li key={id} className="m-row">
+                        <span className="m-body a-sub">Removed</span>
+                        <button type="button" className="a-mistake-action" aria-label={`Undo remove: ${text}`} onClick={() => undo(id)}>
+                          Undo
+                        </button>
+                      </li>
+                    );
+                  }
                   return (
-                    <li key={id} className="a-mistake" data-removed={Boolean(removed[id])}>
-                      {removed[id] ? (
-                        <p className="a-mistake-meta a-mistake-removed">
-                          <span className="a-sub">Removed</span>
-                          <button type="button" className="a-mistake-action" aria-label={`Undo remove: ${text}`} onClick={() => undo(id)}>
-                            Undo
-                          </button>
+                    <li key={id} className="m-row">
+                      <span className="m-tank a-num" role="img" aria-label={`Right ${right} of 3 times`}>
+                        {right > 0 && <Liquid level={right / 3} />}
+                        {right}/3
+                      </span>
+                      <div className="m-body">
+                        <Link to={`/mistakes/review?id=${encodeURIComponent(id)}`} className="m-text" aria-label={`Practice this question: ${text}`}>
+                          {snippet(question, 140)}
+                        </Link>
+                        <p className="a-sub">
+                          {question.domain} · {DIFFICULTY[question.difficulty]}
+                          {entry.dueOn > view.today && <> · <span className="m-day">{dayLabel(entry.dueOn, "short")}</span></>}
                         </p>
-                      ) : (
-                        <>
-                          <Link to={`/mistakes/review?id=${encodeURIComponent(id)}`} className="a-mistake-text" aria-label={`Practice this question: ${text}`}>
-                            {text}
-                          </Link>
-                          <p className="a-mistake-meta">
-                            <span className="a-sub">{DIFFICULTY[question.difficulty]}</span>
-                            <span className="a-steps" aria-label={`Step ${entry.box} of 3`}>
-                              {[1, 2, 3].map((step) => (
-                                <span key={step} data-on={step <= entry.box} />
-                              ))}
-                            </span>
-                            <span className="a-sub">Step {entry.box} of 3</span>
-                            <span className="a-sub" data-due={entry.dueOn <= view.today}>
-                              {dueLabel(entry.dueOn, view.today)}
-                            </span>
-                            <button type="button" className="a-mistake-action" aria-label={`Remove from mistakes: ${text}`} onClick={() => remove(id)}>
-                              Remove
-                            </button>
-                          </p>
-                        </>
-                      )}
+                      </div>
+                      <button
+                        type="button"
+                        className="a-icon-btn m-remove"
+                        aria-label={`Remove from mistakes: ${text}`}
+                        title="Remove"
+                        onClick={() => remove(id)}
+                      >
+                        <X size={18} strokeWidth={2} aria-hidden="true" />
+                      </button>
+                      <span className="a-chev" aria-hidden="true" />
                     </li>
                   );
                 })}

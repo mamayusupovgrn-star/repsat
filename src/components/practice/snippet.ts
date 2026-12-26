@@ -29,13 +29,15 @@ function plainMath(code: string): string {
 }
 
 /** The start of a question on one line, for lists and labels */
-export function snippet(question: Question): string {
+export function snippet(question: Question, most = 90): string {
   // A blank to fill in is a row of underscores: ＿ holds its place while the marks around words are taken out.
   // \$ is a real dollar sign: ＄ holds its place while the $ marks around math are taken out. The $ of a price stays
   const raw = (question.passage ?? question.prompt)
+    .replace(/^Text 1\s+/, "") // every pair of texts starts with this label
     .replace(/_{3,}/g, "＿")
     .replaceAll("\\$", "＄")
     .replace(/\$\$([^$]+)\$\$|\$([^$]*[^$\s])\$(?!\d)/g, "$1$2");
   const text = plainMath(raw).replace(/[*_]/g, "").replaceAll("＄", "$").replaceAll("＿", "____").replace(/\s+/g, " ").trim();
-  return text.length > 90 ? `${text.slice(0, 90).trimEnd()}…` : text;
+  // Cut after a whole word
+  return text.length > most ? `${text.slice(0, most + 1).replace(/\s+\S*$/, "").slice(0, most).replace(/[\s.,;:]+$/, "")}…` : text;
 }

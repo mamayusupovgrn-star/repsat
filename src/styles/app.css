@@ -1554,36 +1554,9 @@ a.a-topic:hover {
 }
 
 /* ---------- Mistakes ---------- */
-.a-mistakes {
-  margin-top: 14px;
-}
-
 .a-mistake {
   padding: 14px 0 6px;
   border-top: 1px solid var(--line);
-}
-
-.a-mistake-text {
-  display: block;
-  text-wrap: pretty;
-}
-
-.a-mistake-text:hover {
-  text-decoration: underline;
-  text-decoration-color: var(--line-strong);
-  text-underline-offset: 4px;
-}
-
-.a-mistake-meta {
-  display: flex;
-  flex-wrap: wrap;
-  align-items: center;
-  gap: 0 14px;
-}
-
-.a-mistake-meta [data-due="true"] {
-  color: var(--ink);
-  font-weight: 550;
 }
 
 .a-mistake-action {
@@ -1591,20 +1564,78 @@ a.a-topic:hover {
   color: var(--ink-soft);
 }
 
-.a-steps {
-  display: inline-flex;
-  gap: 4px;
+/* Mistakes to review: how often each was right as a small tank, and the whole row opens it */
+.m-list {
+  margin-top: 14px;
 }
 
-.a-steps span {
-  width: 14px;
-  height: 4px;
-  border-radius: 999px;
-  background-color: var(--track);
+.m-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 88px;
+  padding: 14px 0;
+  border-top: 1px solid var(--line);
 }
 
-.a-steps span[data-on="true"] {
-  background-color: var(--go);
+.m-tank {
+  position: relative;
+  display: grid;
+  flex: none;
+  place-items: center;
+  width: 52px;
+  height: 52px;
+  overflow: hidden;
+  border-radius: 50%;
+  background-color: var(--tint);
+  font-size: 14px;
+  font-weight: 600;
+  isolation: isolate;
+}
+
+.m-tank .a-liquid svg {
+  top: -5px;
+}
+
+.m-body {
+  flex: 1;
+  min-width: 0;
+}
+
+.m-text {
+  display: -webkit-box;
+  overflow: hidden;
+  -webkit-box-orient: vertical;
+  -webkit-line-clamp: 2;
+  line-height: 1.4;
+}
+
+.m-text::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.m-text:hover {
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+}
+
+.m-body .a-sub {
+  margin-top: 4px;
+}
+
+.m-day {
+  white-space: nowrap;
+}
+
+/* Over the link that covers the row */
+.m-remove {
+  z-index: 1;
+  flex: none;
+  color: var(--ink-soft);
 }
 
 /* A mistake learned: three filled steps slide together and become one check */
@@ -3699,6 +3730,14 @@ button.v-tile:active {
 
 /* ---------- Phones: the menu moves under the thumb ---------- */
 @media (max-width: 760px) {
+  .m-row {
+    gap: 12px;
+  }
+
+  .m-row > .a-chev {
+    display: none;
+  }
+
   .a-tanks {
     flex-direction: column;
     gap: 12px;
