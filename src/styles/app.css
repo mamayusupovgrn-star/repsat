@@ -560,6 +560,63 @@
   margin-top: 20px;
 }
 
+/* Topics to go on with: one tank takes the whole width, two or three share it */
+.a-tanks {
+  display: flex;
+  gap: 16px;
+  margin-top: 18px;
+}
+
+.a-tanks > li {
+  flex: 1 1 0;
+  min-width: 0;
+}
+
+.a-tank {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  min-height: 190px;
+  padding: 22px;
+  overflow: hidden;
+  border-radius: 24px;
+  background-color: var(--tint);
+  isolation: isolate;
+  transition: transform 0.4s var(--move);
+}
+
+.a-tank:hover {
+  transform: translateY(-3px);
+}
+
+.a-tank:active {
+  transform: scale(0.98);
+}
+
+.a-tank strong {
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.02em;
+}
+
+.a-tank > .a-num {
+  margin-top: 4px;
+  color: color-mix(in srgb, var(--ink) 82%, var(--wave));
+  font-size: 15px;
+}
+
+.a-tank > .a-tank-next.a-num {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-top: auto;
+  padding-top: 20px;
+  color: var(--ink);
+  font-weight: 550;
+}
+
 .a-due-actions,
 .a-backup-actions,
 .pt-actions {
@@ -3642,6 +3699,16 @@ button.v-tile:active {
 
 /* ---------- Phones: the menu moves under the thumb ---------- */
 @media (max-width: 760px) {
+  .a-tanks {
+    flex-direction: column;
+    gap: 12px;
+  }
+
+  .a-tank {
+    min-height: 128px;
+    padding: 18px 20px;
+  }
+
   /* A blurred bar would hold the fixed menu inside itself */
   .a-top {
     grid-template-columns: 1fr auto;

@@ -1,6 +1,7 @@
 import { useState, type ReactNode } from "react";
 import type { Question } from "../../data/schemas/question-schema";
 import type { GradedQuestionResult } from "../../engine/scoring-engine";
+import { nextLeft } from "../../progress/topic-answers";
 import { Liquid } from "../app/Liquid";
 import { AnswerReview } from "../summary/AnswerReview";
 import { useReviewStep } from "../summary/useReviewStep";
@@ -10,13 +11,6 @@ import { DIFFICULTY } from "./difficulty";
 
 const LEVELS = ["easy", "medium", "hard"] as const;
 const WORDS = { correct: "Correct", incorrect: "Incorrect", unanswered: "Not done" } as const;
-
-/** Where to go on: after the last answer, or back to the first question left out when the end was reached */
-export function nextLeft(done: boolean[]): number | undefined {
-  const after = done.lastIndexOf(true) + 1;
-  const next = after < done.length ? after : done.indexOf(false);
-  return next < 0 ? undefined : next;
-}
 
 export interface PracticeResultsProps {
   title: string;

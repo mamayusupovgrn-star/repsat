@@ -10,7 +10,10 @@ export interface TopicAnswer {
 /** Question id → the last answer given in topic practice */
 export type TopicAnswers = Record<string, TopicAnswer>;
 
-/** `at` is when it was saved. An entry without an answer was cleared: it keeps an older answer from another device away. */
+/** `at` is when it was saved */
+export type SavedTopicAnswers = Record<string, TopicAnswer & { at: number }>;
+
+/** An entry without an answer was cleared: it keeps an older answer from another device away. */
 type Stored = Record<string, Partial<TopicAnswer> & { at: number }>;
 
 function load(): Stored {
@@ -32,14 +35,21 @@ function put(changes: Record<string, Partial<TopicAnswer>>): void {
   }
 }
 
-export function loadTopicAnswers(): TopicAnswers {
+export function loadTopicAnswers(): SavedTopicAnswers {
   return Object.fromEntries(
     Object.entries(load()).flatMap(([id, entry]) =>
       typeof entry?.answer === "string" && entry.answer.trim() !== ""
-        ? [[id, { answer: entry.answer, checked: entry.checked === true, seconds: Number(entry.seconds) || 0 }]]
+        ? [[id, { answer: entry.answer, checked: entry.checked === true, seconds: Number(entry.seconds) || 0, at: Number(entry.at) || 0 }]]
         : [],
     ),
   );
+}
+
+/** Where to go on: after the last answer, or back to the first question left out when the end was reached */
+export function nextLeft(done: boolean[]): number | undefined {
+  const after = done.lastIndexOf(true) + 1;
+  const next = after < done.length ? after : done.indexOf(false);
+  return next < 0 ? undefined : next;
 }
 
 /** Adds these answers to the saved ones, or replaces them */

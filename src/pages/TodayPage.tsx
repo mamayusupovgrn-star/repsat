@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Row } from "../components/app/Row";
 import { useRunStarter } from "../components/app/useRunStarter";
 import { TestDateCard } from "../components/home/TestDateCard";
+import { KeepGoingCard } from "../components/today/KeepGoingCard";
 import { TodayPlan, type PlanItem } from "../components/today/TodayPlan";
 import { StreakCard } from "../components/today/StreakCard";
 import { WeakTopicsCard } from "../components/today/WeakTopicsCard";
@@ -12,6 +13,7 @@ import { findQuestionInfo, MODULE_NUMBERS, moduleRunUrl, type ModuleNumber } fro
 import { dueMistakeIds, loadMistakes } from "../progress/mistakes";
 import { buildDomainStats } from "../progress/stats";
 import { runResult, runScore } from "../progress/score-history";
+import { loadTopicAnswers } from "../progress/topic-answers";
 import { greetingFor, suggestSection } from "../progress/today";
 import { usePageMeta } from "../components/app/usePageMeta";
 
@@ -35,6 +37,7 @@ export function TodayPage() {
       log,
       streak: computeStreak(log, today),
       stats: buildDomainStats(runs),
+      answers: loadTopicAnswers(),
       section: suggestSection(runs, now),
       runToday: runs.find((run) => toIsoDay(new Date(run.completedAtEpochMs)) === today),
     };
@@ -108,6 +111,7 @@ export function TodayPage() {
         </header>
         {resumeBanner}
         <TodayPlan items={items} />
+        <KeepGoingCard answers={view.answers} />
         <StreakCard log={view.log} today={view.today} current={view.streak.current} longest={view.streak.longest} />
         <WeakTopicsCard stats={view.stats} />
         <section className="a-card" aria-labelledby="last-run">

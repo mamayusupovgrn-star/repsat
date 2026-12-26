@@ -3,7 +3,7 @@ import { ArrowLeft, X } from "lucide-react";
 import type { Question, QuestionAsset } from "../../data/schemas/question-schema";
 import { addOrReplaceHighlight, deleteHighlight, updateHighlight, type HighlightRecord } from "../../engine/highlight-engine";
 import { gradeSingleQuestion } from "../../engine/scoring-engine";
-import type { TopicAnswers } from "../../progress/topic-answers";
+import { nextLeft, type TopicAnswers } from "../../progress/topic-answers";
 import { DiagramZoomModal } from "../exam/DiagramZoomModal";
 import { GridInInput } from "../exam/GridInInput";
 import { MathText } from "../exam/MathText";
@@ -18,7 +18,7 @@ import { INITIAL_CALCULATOR_STATE } from "../tools/calculator-state";
 import { GraphingCalculator } from "../tools/GraphingCalculator";
 import { ReferenceSheetModal } from "../tools/ReferenceSheetModal";
 import { DIFFICULTY } from "./difficulty";
-import { nextLeft, PracticeResults } from "./PracticeResults";
+import { PracticeResults } from "./PracticeResults";
 
 type Choice = "A" | "B" | "C" | "D";
 
