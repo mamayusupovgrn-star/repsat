@@ -7,6 +7,7 @@ import { formatClock } from "../../engine/timer-engine";
 import { toIsoDay } from "../../progress/dates";
 import { dueMistakeIds, loadMistakes } from "../../progress/mistakes";
 import { DiagramZoomModal } from "../exam/DiagramZoomModal";
+import { Explanation } from "../exam/Explanation";
 import { MathText } from "../exam/MathText";
 import { McqOptions } from "../exam/McqOptions";
 import { PassagePane } from "../exam/PassagePane";
@@ -299,7 +300,7 @@ function Why({ question }: { question: Question }) {
     <>
       <h3>{question.type === "mcq" ? `Why ${question.correctAnswer} is right` : "How to solve it"}</h3>
       <div>
-        <MathText text={question.explanation} />
+        <Explanation text={question.explanation} />
       </div>
     </>
   );

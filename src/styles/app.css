@@ -2404,6 +2404,10 @@ a.a-topic:hover {
   line-height: 1.6;
 }
 
+.explain-part + .explain-part {
+  margin-top: 12px;
+}
+
 .a-report {
   display: flex;
   flex-wrap: wrap;

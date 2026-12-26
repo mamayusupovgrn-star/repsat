@@ -1,6 +1,7 @@
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { createMemoryRouter, MemoryRouter, RouterProvider } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
+import { explanationParts } from "../src/components/exam/Explanation";
 import { ModuleSummaryScreen } from "../src/components/summary/ModuleSummaryScreen";
 import { getQuestionBank } from "../src/data/questions";
 import { scoreCompletedRun } from "../src/engine/scoring-engine";
@@ -84,7 +85,7 @@ describe("looking through all the questions", () => {
     expect(page.getByText("Your answer")).toBeInTheDocument();
     expect(page.getByText("Correct answer")).toBeInTheDocument();
     expect(page.getAllByRole("radio")).toHaveLength(4);
-    expect(page.getByText(questions[1].explanation)).toBeInTheDocument();
+    for (const part of explanationParts(questions[1].explanation)) expect(page.getByText(part)).toBeInTheDocument();
     expect(document.documentElement.style.overflow).toBe("hidden");
 
     fireEvent.click(page.getByRole("button", { name: "Next" }));
@@ -208,7 +209,7 @@ describe("going through the mistakes", () => {
       within(review(2)).getByRole("heading", { name: `You chose ${WRONG_PICK[right(2)]}. The answer is ${right(2)}.` }),
     ).toBeInTheDocument();
     expect(within(review(2)).getByText(/Mistake 1 of 3/)).toBeInTheDocument();
-    expect(within(review(2)).getByText(questions[1].explanation)).toBeInTheDocument();
+    for (const part of explanationParts(questions[1].explanation)) expect(within(review(2)).getByText(part)).toBeInTheDocument();
     // The two answers that matter, and the rest on request: the reason often names them
     expect(within(review(2)).getAllByRole("radio")).toHaveLength(2);
     press("Show all choices");

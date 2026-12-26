@@ -6,6 +6,7 @@ import { gradeSingleQuestion } from "../../engine/scoring-engine";
 import { nextLeft, type TopicAnswers } from "../../progress/topic-answers";
 import { DiagramZoomModal } from "../exam/DiagramZoomModal";
 import { GridInInput } from "../exam/GridInInput";
+import { Explanation } from "../exam/Explanation";
 import { MathText } from "../exam/MathText";
 import { McqOptions } from "../exam/McqOptions";
 import { PassagePane } from "../exam/PassagePane";
@@ -84,7 +85,7 @@ export function Feedback({
           Explanation
         </h3>
         <div className="a-explain-text">
-          <MathText text={question.explanation} />
+          <Explanation text={question.explanation} />
         </div>
       </section>
       <ReportQuestion questionId={question.id} />
