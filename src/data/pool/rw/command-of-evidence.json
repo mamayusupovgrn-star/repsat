@@ -4634,6 +4634,385 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is the best answer. The share of smokers ages 15 to 24 fell from 30 to 14 percent, so fewer young people were starting. The people who were 15 to 24 in 2000 were 25 to 34 in 2010, and their share stayed at 30 percent, so few had stopped. Choice A is incorrect because this shows that the difference between age groups grew, but it does not show whether the older people who smoked had stopped. Choice C is incorrect because these figures compare different people. They do not show whether anyone who smoked in 2000 had stopped by 2010. Choice D is incorrect because this supports the point about young people, but the drop among those ages 25 to 34 makes it seem that some smokers did stop, which the argument denies."
+    },
+    {
+      "id": "RW-1197",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Wrens in the city of Dorn sing at a higher pitch than wrens in the forest do. The usual explanation is that a high song is easier to hear over traffic, which makes a low sound. Biologist Mireille Santos hypothesizes instead that the wrens are only trying to sing loudly and that a wren cannot raise its voice without also raising its pitch.",
+      "prompt": "Which finding, if true, would most directly support Santos's hypothesis over the other explanation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Wrens in the city sing at a higher pitch in the early morning, when traffic is heavy, than they do later in the day."
+        },
+        {
+          "id": "B",
+          "text": "Wrens in the city that sing at an especially high pitch can be heard from farther away than other wrens there can."
+        },
+        {
+          "id": "C",
+          "text": "Wrens in the forest sing at a higher pitch when they are near a waterfall, which makes a low sound much like that of traffic."
+        },
+        {
+          "id": "D",
+          "text": "Wrens in the forest sing at a higher pitch when a high whistling sound is played near them, although a low song would then be easier to hear."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. If the wrens chose the pitch that was easiest to hear, they would sing lower here. That they sing higher suggests that they are trying to be loud and that the pitch rises along with the loudness. Choice A is incorrect because both explanations predict this. Heavy traffic would give the wrens a reason to sing higher or to sing louder. Choice B is incorrect because this fits the usual explanation, that a high song is easier to hear over traffic. Choice C is incorrect because both explanations predict this. A waterfall, like traffic, would give the wrens a reason to sing higher or to sing louder."
+    },
+    {
+      "id": "RW-1198",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Cookbooks written in the land of Vessin in the 1600s call for about three times as much salt as modern ones do. Most historians suppose that people there used to like very salty food. Food historian Ingrid Farouk hypothesizes instead that the salt sold in Vessin at the time was so impure that it took three times as much of it to give the same taste.",
+      "prompt": "Which finding, if true, would most directly support Farouk's hypothesis over the other explanation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Modern cooks who have carefully followed recipes from the old cookbooks say that the dishes are much too salty."
+        },
+        {
+          "id": "B",
+          "text": "The old cookbooks also call for about twice as much pepper and twice as much vinegar as modern ones do."
+        },
+        {
+          "id": "C",
+          "text": "Settlers from Vessin in lands with pure salt wrote cookbooks that call for about as much salt as modern ones do."
+        },
+        {
+          "id": "D",
+          "text": "In the 1600s, salt was cheaper in Vessin than in nearby lands, where cookbooks call for less of it."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. These settlers would have brought their tastes with them. That they used so much less salt when it was pure suggests that the salt of Vessin, not the taste of its people, explains the old recipes. Choice A is incorrect because both explanations predict this. Modern salt is pure, so the dishes would be too salty for modern cooks whether the old salt was impure or people used to like salty food. Choice B is incorrect because this fits the other explanation, since it suggests that people in Vessin used to like food with a strong taste. Choice D is incorrect because people might have used more salt because it was cheap, which fits the other explanation. A low price does not show that the salt was impure."
+    },
+    {
+      "id": "RW-1199",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "In the Tarn Valley, owls feed their young mainly on voles. Ornithologist Birgit Amari argues that the number of owl nests in the valley depends on how many voles there were in the previous spring, not on how many there are in the spring when the nests are built.",
+      "prompt": "Which choice best describes data from the table that support Amari's argument?",
+      "assets": [
+        {
+          "id": "RW-1199-T1",
+          "kind": "table",
+          "title": "Voles and Owl Nests in the Tarn Valley Each Spring",
+          "altText": "2015: 38 voles per hectare and 21 owl nests. 2016: 85 and 20. 2017: 80 and 41. 2018: 35 and 43. 2019: 30 and 19. 2020: 90 and 18.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Voles and Owl Nests in the Tarn Valley Each Spring",
+            "headers": [
+              "Year",
+              "Voles per hectare",
+              "Owl nests"
+            ],
+            "rows": [
+              [
+                "2015",
+                "38",
+                "21"
+              ],
+              [
+                "2016",
+                "85",
+                "20"
+              ],
+              [
+                "2017",
+                "80",
+                "41"
+              ],
+              [
+                "2018",
+                "35",
+                "43"
+              ],
+              [
+                "2019",
+                "30",
+                "19"
+              ],
+              [
+                "2020",
+                "90",
+                "18"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "In 2020, there were more voles than in any of the other years, but there were fewer owl nests than in any of the other years."
+        },
+        {
+          "id": "B",
+          "text": "The number of voles more than doubled from 2015 to 2016, but the number of owl nests did not rise until 2017, when it more than doubled."
+        },
+        {
+          "id": "C",
+          "text": "The number of owl nests fell by more than half from 2018 to 2019, while the number of voles fell from 35 to 30 per hectare."
+        },
+        {
+          "id": "D",
+          "text": "There were many voles and many owl nests in 2017, and there were few voles and few owl nests in 2019."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The number of nests did not rise in the same spring as the number of voles. It rose one year later, as Amari's argument predicts. Choice A is incorrect because this shows that the number of nests does not depend on the voles in the same spring, but it does not show that it depends on the voles in the previous spring. Choice C is incorrect because this describes changes in the same spring. It leaves out the sharp drop in voles a year earlier, which is what would support Amari's argument. Choice D is incorrect because this makes it seem that the number of nests depends on the voles in the same spring, which Amari denies."
+    },
+    {
+      "id": "RW-1200",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Harbor Street is a novel by Ruben Ashdown. The narrator suggests that her father regrets a decision that he continues to defend: ______",
+      "prompt": "Which quotation from Harbor Street most effectively illustrates the claim?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "\"My father told us that he ought to have kept the boat. Then he asked us, very politely, never to speak of it in his house again.\""
+        },
+        {
+          "id": "B",
+          "text": "\"My father told us that selling the boat had been the only sensible thing to do. Then he sat down and ate a better supper than any of us.\""
+        },
+        {
+          "id": "C",
+          "text": "\"My father told us nothing about the boat. When my brother asked what had become of it, he put down his fork and went out to look at the sea.\""
+        },
+        {
+          "id": "D",
+          "text": "\"My father told us that selling the boat had been the only sensible thing to do. He told us so whenever there was a good wind.\""
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The father defends the decision by calling it \"the only sensible thing to do.\" That he says so whenever there is a good wind for sailing suggests that he is thinking of the boat and wishes that he still had it. Choice A is incorrect because here the father admits that the decision was wrong. He does not defend it. Choice B is incorrect because the father defends the decision, but his good appetite suggests that he does not regret it. Choice C is incorrect because this suggests that the father regrets the decision, but he does not defend it."
+    },
+    {
+      "id": "RW-1201",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Around the year 900, pots in the style of the city of Hask began to be made in villages all along the coast. Some archaeologists think that local potters were copying pots that they had bought from Hask. Archaeologist Nuno Berglund hypothesizes instead that potters from Hask had moved to the villages.",
+      "prompt": "Which finding, if true, would most directly support Berglund's hypothesis over the other explanation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "X-rays show that the pots were built up from coils of clay laid in the same unusual pattern as in Hask, though no trace of the coils can be seen on a finished pot."
+        },
+        {
+          "id": "B",
+          "text": "The pots were made of clay from riverbanks near the villages, but they are so much like the pots of Hask that experts cannot tell them apart by eye."
+        },
+        {
+          "id": "C",
+          "text": "The villages that are nearest to Hask have many more pots in the style of the city than the villages that are farther away do."
+        },
+        {
+          "id": "D",
+          "text": "The villages have pots that were made in Hask itself, and most of these are older than the pots that were made in the villages."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Someone copying a finished pot could not have known about the pattern. The potters must have learned it from the potters of Hask, which suggests that potters from Hask were working in the villages. Choice B is incorrect because both explanations hold that the pots were made in the villages, and a skilled local potter might also have made a very good copy. Choice C is incorrect because this fits both explanations. Pots to copy and potters looking for a new home would both have been more likely to reach the nearest villages. Choice D is incorrect because this fits the other explanation, since it shows that local potters had pots from Hask to copy."
+    },
+    {
+      "id": "RW-1202",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "In 2018, the city of Calder made its trains free on Fridays. In the following year, shops in the center of the city sold a fifth more on Fridays than they had before. City official Ramon Tisdale concludes that the free trains have been good for these shops because they bring in customers who would otherwise not have come.",
+      "prompt": "Which finding, if true, would most directly weaken Tisdale's conclusion?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Fewer than half of the people who rode the trains to the center of the city on Fridays that year went into a shop."
+        },
+        {
+          "id": "B",
+          "text": "Shops in the center of the city sold no more in an average week that year than they had sold in an average week before 2018."
+        },
+        {
+          "id": "C",
+          "text": "People who shopped in the center of the city that year spent less, on average, on Fridays than they did on other days."
+        },
+        {
+          "id": "D",
+          "text": "Shops outside the center of the city sold slightly less on Fridays that year than they had sold on Fridays before 2018."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. If sales rose on Fridays but not for the week, they must have fallen on other days. This suggests that people who would have come anyway simply came on Fridays instead. Choice A is incorrect because the trains could still have brought in enough new customers to raise sales, even if many riders did not shop. Choice C is incorrect because sales on Fridays rose by a fifth even so, which would be possible if the trains had brought in many new customers. Choice D is incorrect because this fits the conclusion, since it suggests that the trains brought the shops in the center customers who would otherwise have shopped elsewhere."
+    },
+    {
+      "id": "RW-1203",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "\"Two Graves\" is a poem by Emeric Vale. In the poem, the speaker suggests that a rosebush honors her grandmother better than a gravestone does because the rosebush does not stay the same: ______",
+      "prompt": "Which quotation from \"Two Graves\" most effectively illustrates the claim?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "\"The stone is cold, and no one comes to it. / The roses bring the neighbors to the gate.\""
+        },
+        {
+          "id": "B",
+          "text": "\"Each June the roses open where she knelt, / as red as in the year she set them there.\""
+        },
+        {
+          "id": "C",
+          "text": "\"The stone has said its one thing, and is done. / The roses have not finished speaking yet.\""
+        },
+        {
+          "id": "D",
+          "text": "\"The roses drop their petals on the stone / and cover up the year in which she died.\""
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The stone will never say anything more, but the roses go on \"speaking.\" The speaker prefers the rosebush because it keeps offering something new. Choice A is incorrect because here the rosebush is better because it draws people to it, not because it does not stay the same. Choice B is incorrect because this suggests that the rosebush is the same every year, which is the opposite of the claim. Choice D is incorrect because this describes how the roses hide part of the stone. It does not suggest that they honor her grandmother better because they change."
+    },
+    {
+      "id": "RW-1204",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "After 1894, nearly all of the music that composer Ilse Varga published was sad. Her biographers have linked the change to the death of her sister that year. Music historian Theo Brandvold hypothesizes instead that Varga was trying to please a wealthy new patron, who bought most of her work from 1894 on and was known to be fond of sad music.",
+      "prompt": "Which finding, if true, would most directly support Brandvold's hypothesis over the other explanation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In the late 1890s, the patron also bought a number of sad pieces from other composers, some of whom had seldom written such music before."
+        },
+        {
+          "id": "B",
+          "text": "A box found in Varga's house holds many cheerful pieces dated 1895 to 1899, none of which she published or seems to have shown to the patron."
+        },
+        {
+          "id": "C",
+          "text": "In the many letters that Varga wrote between 1895 and 1899, she hardly ever mentions her sister or says that she is unhappy."
+        },
+        {
+          "id": "D",
+          "text": "Varga had written a few sad pieces before 1894, and critics had thought them the best of her work."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. If grief had been the cause, the pieces that she kept to herself should have been sad too. That they were cheerful suggests that she was writing to please the patron. Choice A is incorrect because this shows that other composers may have written to please the patron, but it does not show that Varga did. Her music might still have been sad because of her sister's death. Choice C is incorrect because this gives some reason to doubt that grief was the cause, but people do not always write about their grief, and it does not suggest that the patron was the cause. Choice D is incorrect because this suggests another reason that she might have turned to sad music, the praise of critics, and does not involve the patron."
+    },
+    {
+      "id": "RW-1205",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "The Long Bench is a novel by Philippa Garrow. The narrator suggests that her teacher, Miss Orde, praises students mainly in order to get more work out of them: ______",
+      "prompt": "Which quotation from The Long Bench most effectively illustrates the claim?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "\"'Splendid,' said Miss Orde, and she laid my page on the pile with the others. It was some time before I noticed that she had not turned it over.\""
+        },
+        {
+          "id": "B",
+          "text": "\"'Splendid,' said Miss Orde, and she read my page aloud to the class. For the rest of that week, no one would sit beside me.\""
+        },
+        {
+          "id": "C",
+          "text": "\"'Splendid,' said Miss Orde, and she wrote the word at the top of my page. She had worked on that page nearly as hard as I had.\""
+        },
+        {
+          "id": "D",
+          "text": "\"'Splendid,' said Miss Orde, and she gave my page back to me. There were three clean ones underneath it.\""
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The three clean pages are for the narrator to fill. That they come along with the praise suggests that the praise is meant to lead to more work. Choice A is incorrect because this suggests that Miss Orde praises work that she has not read, but not that she wants more of it. Choice B is incorrect because this shows what the praise cost the narrator, not that Miss Orde wanted more work. Choice C is incorrect because this suggests that Miss Orde has helped the narrator a great deal, not that she wants the narrator to do more."
+    },
+    {
+      "id": "RW-1206",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Until 1700, the bridge at Averley was broken by floods every few years. It was rebuilt that year with thicker supports and has hardly ever been damaged since. Most engineers credit the supports. Historian Dara Quill hypothesizes instead that the bridge has been protected by the bridges that were built upstream after 1700, which catch the fallen trees that floods carry down the river.",
+      "prompt": "Which finding, if true, would most directly support Quill's hypothesis over the other explanation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "During a flood in 1890, when the nearest bridge upstream had been taken down for repairs, a fallen tree cracked two of the thick supports."
+        },
+        {
+          "id": "B",
+          "text": "The bridges upstream have thinner supports than the bridge at Averley, and fallen trees have damaged them many times since 1700."
+        },
+        {
+          "id": "C",
+          "text": "Written records show that there have been as many large floods at Averley since 1700 as there were in the century before."
+        },
+        {
+          "id": "D",
+          "text": "Another bridge, on a river with no other bridges, was rebuilt with thick supports in 1710 and has not been damaged since."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Without a bridge upstream to catch the trees, the thick supports did not keep the bridge from harm. This suggests that it was the other bridges that had been protecting it. Choice B is incorrect because this shows that trees strike the bridges upstream, but their thin supports may be the reason that they are damaged. It leaves open the possibility that thick supports would have protected the bridge at Averley anyway. Choice C is incorrect because this shows that a lack of floods is not the reason that the bridge has lasted, but it does not help to decide between the two explanations. Choice D is incorrect because this supports the engineers' explanation, since thick supports seem to have been enough to protect that bridge."
+    },
+    {
+      "id": "RW-1207",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "When a chain of bakeries began to list the number of calories in everything that it sold, the average number of calories in a purchase fell by a tenth. Officials concluded that customers were choosing lighter foods. Economist Hiro Bellamy hypothesizes instead that few customers changed what they bought: the lists drew in new customers who already preferred light foods and drove away some who did not.",
+      "prompt": "Which finding, if true, would most directly support Bellamy's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Sales of the bakeries' heaviest pastries fell by almost a third, while sales of the lightest foods rose."
+        },
+        {
+          "id": "B",
+          "text": "The bakeries had about as many customers each day after the lists were put up as they had had before."
+        },
+        {
+          "id": "C",
+          "text": "People who bought food at the bakeries both before and after the lists were put up bought as many calories as ever."
+        },
+        {
+          "id": "D",
+          "text": "People who said that they had read the lists bought fewer calories, on average, than people who said that they had not."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The customers who stayed did not change what they bought. The average must have fallen because the bakeries now had different customers, as Bellamy proposes. Choice A is incorrect because this would happen whether customers changed what they bought or were replaced by other customers. Choice B is incorrect because this is consistent with the hypothesis, but it is also what one would expect if the same customers had kept coming and had chosen lighter foods. Choice D is incorrect because this makes it seem that the lists led customers to choose lighter foods, which is the officials' view."
     }
   ]
 }
