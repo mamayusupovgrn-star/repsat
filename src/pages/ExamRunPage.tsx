@@ -595,7 +595,9 @@ export function ExamRunPage({
 
   const handleConfirmExit = useCallback(() => {
     setExitDialogOpen(false);
-    navigate(practiceStage !== null ? "/test" : "/app");
+    // The test's page takes the module's place: Back from it must not open the module again
+    if (practiceStage !== null) navigate("/test", { replace: true });
+    else navigate("/app");
   }, [navigate, practiceStage]);
 
   const handleBack = useCallback(() => {

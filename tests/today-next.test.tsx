@@ -80,7 +80,7 @@ describe("Today after every set", () => {
     startPracticeTest(["rw", "math"], "timed");
     show("/app");
     expect(screen.getByRole("link", { name: /Full practice test/ })).toHaveAttribute("href", "/test");
-    expect(screen.getByRole("link", { name: /Full practice test/ })).toHaveTextContent("Go on where you stopped");
+    expect(screen.getByRole("region", { name: "Full practice test" })).toHaveTextContent("Go on where you stopped");
   });
 
   it("opens a new test in the week after it", () => {

@@ -81,7 +81,7 @@ function Results({ test, fresh }: { test: PracticeTest; fresh: boolean }) {
               {([1, 2] as const).map((stage) => {
                 const runId = test.modules[`${s.section}-${stage}`]?.runId;
                 return runId ? (
-                  <Link key={stage} to={`/review/${runId}`} className="a-btn a-btn-ghost">
+                  <Link key={stage} to={`/review/${runId}`} state={{ fromScore: true }} className="a-btn a-btn-ghost">
                     Review Module {stage}
                   </Link>
                 ) : null;
@@ -114,7 +114,9 @@ export function PracticeTestPage() {
   usePageMeta("Practice test");
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
-  const runStarter = useRunStarter();
+  // A module takes this page's place in the history and gives it back at its end, so Back leaves the results at once
+  const open = (url: string) => navigate(url, { replace: true });
+  const runStarter = useRunStarter(open);
   const [now, setNow] = useState(() => Date.now());
   const [test] = useState<PracticeTest | null>(() => {
     const id = searchParams.get("id");
@@ -157,7 +159,7 @@ export function PracticeTestPage() {
         if (!isLost(active, questions, now)) return setNow(Date.now());
         clearActiveRun();
       }
-      navigate(url);
+      open(url);
     }
     else runStarter.start(url);
   };

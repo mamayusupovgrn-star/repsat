@@ -213,7 +213,7 @@ export function FloatingPanel({
       {/* Draggable header bar */}
       <div
         onPointerDown={handleHeaderPointerDown}
-        className={`flex select-none items-center justify-between gap-2 x-bar px-3.5 py-2.5 text-[var(--ink)] ${
+        className={`flex select-none items-center justify-between gap-2 x-bar px-3.5 py-2.5 pointer-coarse:py-1 pointer-coarse:pr-1.5 text-[var(--ink)] ${
           isDesktop
             ? dragging
               ? "cursor-grabbing"
@@ -242,7 +242,7 @@ export function FloatingPanel({
             aria-label={minimized ? `Expand ${title}` : `Minimize ${title}`}
             aria-expanded={!minimized}
             onClick={() => setMinimized((prev) => !prev)}
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[var(--ink)] transition-colors hover:bg-[var(--surface-2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--ink)]"
+            className="inline-flex h-8 w-8 pointer-coarse:h-11 pointer-coarse:w-11 cursor-pointer items-center justify-center rounded-full text-[var(--ink)] transition-colors hover:bg-[var(--surface-2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--ink)]"
           >
             <Minus size={16} strokeWidth={2} aria-hidden="true" />
           </button>
@@ -251,7 +251,7 @@ export function FloatingPanel({
             type="button"
             aria-label={`Close ${title}`}
             onClick={onClose}
-            className="inline-flex h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[var(--ink)] transition-colors hover:bg-[var(--surface-2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--ink)]"
+            className="inline-flex h-8 w-8 pointer-coarse:h-11 pointer-coarse:w-11 cursor-pointer items-center justify-center rounded-full text-[var(--ink)] transition-colors hover:bg-[var(--surface-2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--ink)]"
           >
             <X size={16} strokeWidth={2} aria-hidden="true" />
           </button>

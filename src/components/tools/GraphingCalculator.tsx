@@ -86,7 +86,7 @@ export function GraphingCalculator({ graph, ...builtIn }: GraphingCalculatorProp
             type="button"
             aria-label={large ? "Make the calculator smaller" : "Make the calculator larger"}
             onClick={() => setLarge((prev) => !prev)}
-            className="hidden h-8 w-8 cursor-pointer items-center justify-center rounded-full text-[var(--ink)] transition-colors hover:bg-[var(--surface-2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--ink)] md:inline-flex"
+            className="hidden h-8 w-8 pointer-coarse:h-11 pointer-coarse:w-11 cursor-pointer items-center justify-center rounded-full text-[var(--ink)] transition-colors hover:bg-[var(--surface-2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--ink)] md:inline-flex"
           >
             <SizeIcon size={15} strokeWidth={2} aria-hidden="true" />
           </button>

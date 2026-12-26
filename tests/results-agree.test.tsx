@@ -75,9 +75,10 @@ describe("a finished full practice test", () => {
     startPracticeTest(["rw", "math"], "timed");
     handIn(ALL.slice(0, 1));
     show("/app");
-    const item = within(screen.getByRole("list", { name: "The rest of today" })).getByRole("link", { name: /Full practice test/ });
-    expect(item).toHaveTextContent("Go on where you stopped");
-    expect(item).toHaveAttribute("href", "/test");
+    expect(screen.getByRole("list", { name: "The rest of today" })).not.toHaveTextContent("Done today");
+    const upNext = screen.getByRole("region", { name: "Full practice test" });
+    expect(upNext).toHaveTextContent("Go on where you stopped");
+    expect(within(upNext).getByRole("link")).toHaveAttribute("href", "/test");
   });
 
   it("is named by its section when it had only one", () => {

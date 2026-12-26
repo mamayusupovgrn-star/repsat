@@ -1,7 +1,8 @@
-import { Link, useParams } from "react-router";
+import { Link, useLocation, useNavigate, useParams } from "react-router";
 import { ArrowLeft, FileQuestion } from "lucide-react";
 import { moduleRunUrl, savedRunBank, withText } from "../data/questions";
 import { scoreCompletedRun } from "../engine/scoring-engine";
+import { loadPracticeTests } from "../practice-test/store";
 import { isFinished } from "../storage/storage-schema";
 import {
   findEarlierRuns,
@@ -30,6 +31,12 @@ export function SavedRunReviewPage() {
   const { runId } = useParams();
   const { start, dialogs } = useRunStarter();
   const record = runId ? getCompletedRunById(runId) : null;
+  const navigate = useNavigate();
+  const { state } = useLocation();
+  // The finished full test that this run was a module of
+  const fullTest = loadPracticeTests().find(
+    (test) => test.completedAtEpochMs !== undefined && Object.values(test.modules).some((module) => module.runId === runId),
+  );
 
   if (!record || record.runType === "intro") {
     return (
@@ -98,11 +105,17 @@ export function SavedRunReviewPage() {
         <div className="relative z-[1] mx-auto mb-2 flex w-[calc(100%-32px)] max-w-[880px] flex-wrap items-center justify-between gap-3 md:w-full">
           <div className="space-y-1">
             <Link
-              to="/progress"
+              to={fullTest ? `/test?id=${fullTest.id}` : "/progress"}
+              onClick={(event) => {
+                // Opened from the score: go back to it, where it was left, instead of opening it once more
+                if (!fullTest || !state?.fromScore) return;
+                event.preventDefault();
+                navigate(-1);
+              }}
               className="inline-flex items-center gap-1.5 text-[14px] font-medium text-[var(--accent)] no-underline hover:underline"
             >
               <ArrowLeft size={16} strokeWidth={2} aria-hidden="true" />
-              <span>Back to Progress</span>
+              <span>{fullTest ? "Back to your score" : "Back to Progress"}</span>
             </Link>
 
             <h1 className="x-title">

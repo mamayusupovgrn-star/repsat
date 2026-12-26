@@ -25,7 +25,7 @@ const SECTION_TIMES = { rw: "32 minutes", math: "35 minutes" } as const;
 
 export function TodayPage() {
   usePageMeta("Today");
-  const { runs, start, resumeBanner, dialogs } = useRunStarter();
+  const { activeRun, runs, start, resumeBanner, dialogs } = useRunStarter();
   const [view] = useState(() => {
     const now = new Date();
     const today = toIsoDay(now);
@@ -99,7 +99,10 @@ export function TodayPage() {
     };
   }
 
+  // A full test is taken in one go, so it comes first, unless the strip above already offers its open module
+  const goOn = view.current && !activeRun?.build?.startsWith("pt-");
   const items: PlanItem[] = [
+    ...(goOn ? [{ ...nextTestItem, key: "underway" }] : []),
     {
       key: "daily",
       title: "Daily question",
@@ -124,15 +127,17 @@ export function TodayPage() {
           },
         ]
       : []),
-    view.testToday
-      ? {
+    ...(view.testToday
+      ? [{
           key: "module",
           title: view.testToday.title,
           note: `Done today · ${view.testToday.score === null ? "" : "about "}${testResult(view.testToday)}`,
           done: true,
           to: view.testToday.url,
-        }
-      : nextTestItem,
+        }]
+      : goOn
+        ? []
+        : [nextTestItem]),
   ];
 
   const { last } = view;

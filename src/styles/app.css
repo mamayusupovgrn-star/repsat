@@ -4431,3 +4431,39 @@ button.v-tile:active {
     animation: none !important;
   }
 }
+
+/* On a low screen the whole list scrolls: with only the numbers scrolling, one thin strip of them was left */
+@media (max-height: 520px) {
+  .q-list {
+    display: block;
+    bottom: calc(100% + 6px);
+    width: min(720px, 100% - 24px);
+    max-height: calc(100svh - 146px);
+    padding: 0 20px 14px;
+  }
+
+  .q-list .c-head {
+    position: sticky;
+    z-index: 1;
+    top: 0;
+    flex-wrap: nowrap;
+    padding-block: 2px;
+    background-color: var(--surface);
+  }
+
+  .q-list .v-legend {
+    order: 0;
+    flex-basis: auto;
+    justify-content: flex-end;
+    margin-top: 0;
+  }
+
+  .q-list .v-map {
+    margin-top: 4px;
+    overflow: visible;
+  }
+
+  .q-list > .a-test-btn {
+    width: 100%;
+  }
+}
