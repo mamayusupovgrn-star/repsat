@@ -1834,6 +1834,96 @@
       "explanation": "Choice D is the best answer. The text presents the usual view that the paintings record successful hunts, describes Hartley's finding that antelope bones were rare at nearby campsites, and then explains that she has modified rather than discarded the hunting interpretation, proposing that the paintings show hoped-for or especially memorable hunts. Choice A is incorrect because the bone evidence does not support the common interpretation, and Hartley revises it rather than rejecting it. Choice B is incorrect because the text begins with one interpretation, and Hartley's proposal is a revision of it, not a choice in favor of an older view. Choice C is incorrect because the text does not describe excavation methods, and the list of remains serves only as evidence about the paintings."
     },
     {
+      "id": "RW-0035",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Survey researchers commonly assume that respondents who skip a question do so because they find it sensitive. Analyzing data from a large regional health survey, however, sociologist Dalia Haddad found that skipped items clustered not around sensitive topics but around questions placed immediately after long grids of rating scales. Haddad suggests that fatigue from completing the grids, rather than discomfort, may account for many omissions. If confirmed, this would imply that survey designers could reduce missing data simply by reordering questions.",
+      "prompt": "Which choice best describes the main purpose of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To report a finding that calls into question a common explanation for skipped survey questions and to note what the finding could mean for survey design"
+        },
+        {
+          "id": "B",
+          "text": "To explain why respondents may tire while completing long rating-scale grids and to propose that survey designers shorten those grids to reduce missing data"
+        },
+        {
+          "id": "C",
+          "text": "To weigh two possible explanations for skipped survey questions and to suggest that each may account for a roughly equal share of the omissions"
+        },
+        {
+          "id": "D",
+          "text": "To describe how a sociologist tested a common assumption about skipped questions and to suggest that the assumption may hold for health surveys but not for others"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The text states a common explanation for skipped questions (respondents find them sensitive), reports Haddad's finding that skipped items instead clustered after long rating grids, gives Haddad's fatigue explanation, and ends with what the finding could mean for survey design: reordering questions might reduce missing data. Choice B is incorrect because the text never explains why the grids are tiring; fatigue is offered as a possible reason for skipping, and the design implication is to reorder questions, not to shorten grids. Choice C is incorrect because, although the text does mention two explanations (sensitivity and fatigue), Haddad's finding favors fatigue \"rather than discomfort\" for many omissions instead of dividing them equally. Choice D is incorrect because Haddad analyzed only a health survey, and the finding undercuts the assumption in that survey; the text draws no contrast between health surveys and other surveys."
+    },
+    {
+      "id": "RW-1028",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Pandas digest bamboo badly. Their gut is that of a meat eater, and most of what they swallow passes through them unused. It would be easy to conclude that they are poorly suited to the life they lead, and more than one biologist has said so. But an animal that wastes most of its food can still thrive if the food is everywhere and nothing else wants it. A panda eats for fourteen hours a day because it must. It is able to because almost no one else in the forest is eating what it eats.",
+      "prompt": "Which choice best describes the function of the third sentence in the overall structure of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It points out a disagreement among biologists that the text leaves unresolved."
+        },
+        {
+          "id": "B",
+          "text": "It presents a judgment that the text goes on to challenge."
+        },
+        {
+          "id": "C",
+          "text": "It draws the conclusion that the rest of the text supports."
+        },
+        {
+          "id": "D",
+          "text": "It offers a reason for the fact stated in the first sentence."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The third sentence gives the conclusion that pandas are poorly suited to their life. The next sentence, which begins with \"But,\" explains how such an animal \"can still thrive.\" Choice A is incorrect because the sentence says that several biologists share a view, and the text then argues against that view. Choice C is incorrect because the rest of the text argues against the idea that pandas are poorly suited to their life. Choice D is incorrect because the second sentence gives the reason that pandas digest bamboo badly; the third gives a conclusion that some draw from it."
+    },
+    {
+      "id": "RW-1029",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "The following text is from a novel. The narrator works in her uncle's hotel.\n\nMy uncle had a rule for everything, and the rule for the piano was that it must be kept locked. Guests asked, of course. He told them that the key was lost. He told one persistent lady that it had been lost at sea. But on the first of March every year, with the hotel empty and the shutters closed, I would hear from the back stairs the same eleven notes, and then the lid, and then the small sound of the lock.",
+      "prompt": "Which choice best describes the main purpose of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To hint that the uncle has a private reason for keeping the piano locked"
+        },
+        {
+          "id": "B",
+          "text": "To suggest that the uncle has forgotten where he keeps the key to the piano"
+        },
+        {
+          "id": "C",
+          "text": "To describe how the narrator discovers that her uncle once worked as a musician"
+        },
+        {
+          "id": "D",
+          "text": "To show that the uncle is too strict to let his guests enjoy themselves"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The uncle says that the key is lost, yet he unlocks the piano on the same day each year, when the hotel is empty, to play the same few notes. The text suggests that the piano has a meaning that he keeps to himself. Choice B is incorrect because the narrator hears him open and lock the piano every year, so he has the key. Choice C is incorrect because the uncle plays eleven notes once a year, and nothing in the text says that he was ever a musician. Choice D is incorrect because the uncle puts guests off with stories about a lost key, and the scene in March suggests a reason other than strictness."
+    },
+    {
       "id": "RW-0031",
       "section": "rw",
       "domain": "Craft and Structure",
@@ -1954,36 +2044,6 @@
       "explanation": "Choice C is the best answer. The last sentence (the final stanza) says the speaker has heard hope in \"the chillest land\" and \"on the strangest sea,\" yet \"never, in extremity,\" did it ask the speaker for \"a crumb.\" The sentence adds that hope gives freely, even in the hardest conditions. Choice A is incorrect because, although the sentence does turn to the speaker's own experience, it says the speaker has heard hope in those harsh places, not that hope is hard to hear there. Choice B is incorrect because \"never, in extremity\" describes what hope never did (ask for anything), not a moment when hope failed. Choice D is incorrect because, although the sentence raises the question of what hope might ask for, it says hope asked for nothing, so it reveals no cost."
     },
     {
-      "id": "RW-0035",
-      "section": "rw",
-      "domain": "Craft and Structure",
-      "skill": "Text Structure and Purpose",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "Survey researchers commonly assume that respondents who skip a question do so because they find it sensitive. Analyzing data from a large regional health survey, however, sociologist Dalia Haddad found that skipped items clustered not around sensitive topics but around questions placed immediately after long grids of rating scales. Haddad suggests that fatigue from completing the grids, rather than discomfort, may account for many omissions. If confirmed, this would imply that survey designers could reduce missing data simply by reordering questions.",
-      "prompt": "Which choice best describes the main purpose of the text?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "To report a finding that calls into question a common explanation for skipped survey questions and to note what the finding could mean for survey design"
-        },
-        {
-          "id": "B",
-          "text": "To explain why respondents may tire while completing long rating-scale grids and to propose that survey designers shorten those grids to reduce missing data"
-        },
-        {
-          "id": "C",
-          "text": "To weigh two possible explanations for skipped survey questions and to suggest that each may account for a roughly equal share of the omissions"
-        },
-        {
-          "id": "D",
-          "text": "To describe how a sociologist tested a common assumption about skipped questions and to suggest that the assumption may hold for health surveys but not for others"
-        }
-      ],
-      "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. The text states a common explanation for skipped questions (respondents find them sensitive), reports Haddad's finding that skipped items instead clustered after long rating grids, gives Haddad's fatigue explanation, and ends with what the finding could mean for survey design: reordering questions might reduce missing data. Choice B is incorrect because the text never explains why the grids are tiring; fatigue is offered as a possible reason for skipping, and the design implication is to reorder questions, not to shorten grids. Choice C is incorrect because, although the text does mention two explanations (sensitivity and fatigue), Haddad's finding favors fatigue \"rather than discomfort\" for many omissions instead of dividing them equally. Choice D is incorrect because Haddad analyzed only a health survey, and the finding undercuts the assumption in that survey; the text draws no contrast between health surveys and other surveys."
-    },
-    {
       "id": "RW-0036",
       "section": "rw",
       "domain": "Craft and Structure",
@@ -2012,36 +2072,6 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is the best answer. The first sentence describes the transit method, the second identifies its bias toward large, close-orbiting planets, and the third presents Solberg's caution that this bias may explain why \"hot Jupiters\" seemed so common among planets found by early transit surveys. Choice A is incorrect because the second sentence explains which planets the method favors, not why it has found so many. Choice C is incorrect because it describes only the first two sentences; the explanation of why large, close planets are easy to detect is in the second sentence, and the text goes on to draw a consequence from it. Choice D is incorrect because it reverses the order: the text describes the method first and reaches the pattern in early survey results only in the last sentence."
-    },
-    {
-      "id": "RW-1028",
-      "section": "rw",
-      "domain": "Craft and Structure",
-      "skill": "Text Structure and Purpose",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "Pandas digest bamboo badly. Their gut is that of a meat eater, and most of what they swallow passes through them unused. It would be easy to conclude that they are poorly suited to the life they lead, and more than one biologist has said so. But an animal that wastes most of its food can still thrive if the food is everywhere and nothing else wants it. A panda eats for fourteen hours a day because it must. It is able to because almost no one else in the forest is eating what it eats.",
-      "prompt": "Which choice best describes the function of the third sentence in the overall structure of the text?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "It points out a disagreement among biologists that the text leaves unresolved."
-        },
-        {
-          "id": "B",
-          "text": "It presents a judgment that the text goes on to challenge."
-        },
-        {
-          "id": "C",
-          "text": "It draws the conclusion that the rest of the text supports."
-        },
-        {
-          "id": "D",
-          "text": "It offers a reason for the fact stated in the first sentence."
-        }
-      ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. The third sentence gives the conclusion that pandas are poorly suited to their life. The next sentence, which begins with \"But,\" explains how such an animal \"can still thrive.\" Choice A is incorrect because the sentence says that several biologists share a view, and the text then argues against that view. Choice C is incorrect because the rest of the text argues against the idea that pandas are poorly suited to their life. Choice D is incorrect because the second sentence gives the reason that pandas digest bamboo badly; the third gives a conclusion that some draw from it."
     },
     {
       "id": "RW-0286",
@@ -2102,36 +2132,6 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is the best answer. The second sentence says the common view of bleaching as a death sentence overstates the case, and the third sentence supports that point by noting that many corals survive if the water cools within a few weeks. It qualifies, or limits, the common view rather than overturning it. Choice B is incorrect because the text goes on to say recovery is far less certain when heat persists, so it does not claim bleaching seldom causes lasting harm. Choice C is incorrect because the replacement of dead corals by new colonies is described in the fourth sentence, not the third. Choice D is incorrect because the causes of bleaching are given in the first sentence."
-    },
-    {
-      "id": "RW-1029",
-      "section": "rw",
-      "domain": "Craft and Structure",
-      "skill": "Text Structure and Purpose",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "The following text is from a novel. The narrator works in her uncle's hotel.\n\nMy uncle had a rule for everything, and the rule for the piano was that it must be kept locked. Guests asked, of course. He told them that the key was lost. He told one persistent lady that it had been lost at sea. But on the first of March every year, with the hotel empty and the shutters closed, I would hear from the back stairs the same eleven notes, and then the lid, and then the small sound of the lock.",
-      "prompt": "Which choice best describes the main purpose of the text?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "To hint that the uncle has a private reason for keeping the piano locked"
-        },
-        {
-          "id": "B",
-          "text": "To suggest that the uncle has forgotten where he keeps the key to the piano"
-        },
-        {
-          "id": "C",
-          "text": "To describe how the narrator discovers that her uncle once worked as a musician"
-        },
-        {
-          "id": "D",
-          "text": "To show that the uncle is too strict to let his guests enjoy themselves"
-        }
-      ],
-      "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. The uncle says that the key is lost, yet he unlocks the piano on the same day each year, when the hotel is empty, to play the same few notes. The text suggests that the piano has a meaning that he keeps to himself. Choice B is incorrect because the narrator hears him open and lock the piano every year, so he has the key. Choice C is incorrect because the uncle plays eleven notes once a year, and nothing in the text says that he was ever a musician. Choice D is incorrect because the uncle puts guests off with stories about a lost key, and the scene in March suggests a reason other than strictness."
     },
     {
       "id": "RW-1030",

@@ -2344,6 +2344,96 @@
       "explanation": "Choice D is the best answer. The name \"Olympus Mons\" is a nonessential appositive that renames \"this giant volcano.\" Because it opens with a dash, it must close with a dash before the verb \"stands.\" Choice A is incorrect because it closes with a comma an element that opened with a dash; the same mark must be used on both sides. Choice B is incorrect because it leaves the dash interruption unclosed. Choice C is incorrect because a semicolon must join two independent clauses, and here it would separate the subject from its verb."
     },
     {
+      "id": "RW-0083",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Permafrost is ground that has stayed frozen for at least two years in a row, and it underlies a large share of the land in the Arctic. Much of it holds the remains of plants that froze before they could fully decay. Climate scientist Mateus Ferreira-Lund warns that the thawing of this frozen ground ______ land that slumps and buckles beneath roads and buildings, and the microbial breakdown of long-frozen plant matter, which releases carbon dioxide and methane into the atmosphere.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "poses two distinct threats:"
+        },
+        {
+          "id": "B",
+          "text": "poses: two distinct threats"
+        },
+        {
+          "id": "C",
+          "text": "poses two distinct threats;"
+        },
+        {
+          "id": "D",
+          "text": "poses two distinct threats"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. \"The thawing of this frozen ground poses two distinct threats\" is a complete independent clause, so a colon can follow it to introduce the two threats it announces. Choice B is incorrect because the colon comes between the verb \"poses\" and its object, \"two distinct threats\"; a colon must come after a complete independent clause, not in the middle of one. Choice C is incorrect because a semicolon must join two independent clauses, but what follows it is a list of two noun phrases, not a clause. Choice D is incorrect because, with no punctuation, \"threats\" runs straight into \"land,\" and nothing marks where the announcement ends and the list of threats begins."
+    },
+    {
+      "id": "RW-0787",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Violin maker Oskar Lindgard buys maple long before he plans to use it. He stacks the planks in an open shed, where they dry for as long as ten ______ the wood while it is still damp would leave the finished violin likely to shrink and crack.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "years and carving"
+        },
+        {
+          "id": "B",
+          "text": "years carving"
+        },
+        {
+          "id": "C",
+          "text": "years, carving"
+        },
+        {
+          "id": "D",
+          "text": "years. Carving"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. \"Carving the wood while it is still damp\" is the subject of the verb \"would leave,\" so these words begin a new independent clause. The period correctly separates the two sentences. Choice A is incorrect because joining two long independent clauses with \"and\" requires a comma before the conjunction, and without it Lindgard's planks seem to be doing the carving. Choice B is incorrect because two independent clauses can't be joined without any punctuation. Choice C is incorrect because \"carving the wood\" is the subject of a second independent clause, and a comma alone can't join two independent clauses."
+    },
+    {
+      "id": "RW-0788",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "The Merrin Reservoir hides more than water. When it is full, its surface lies just a meter below the coast road; when it is nearly ______ stone walls of a village that was flooded in 1936 rise out of the mud.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "empty. The"
+        },
+        {
+          "id": "B",
+          "text": "empty, the"
+        },
+        {
+          "id": "C",
+          "text": "empty: the"
+        },
+        {
+          "id": "D",
+          "text": "empty; the"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The comma correctly separates the introductory dependent clause \"when it is nearly empty\" from the independent clause that follows it. Choice A is incorrect because a period leaves the dependent clause \"when it is nearly empty\" without a main clause to complete it. Choice C is incorrect because a colon can't follow the dependent clause \"when it is nearly empty.\" Choice D is incorrect because a semicolon can't join an introductory dependent clause to the independent clause that follows it."
+    },
+    {
       "id": "RW-1000",
       "section": "rw",
       "domain": "Standard English Conventions",
@@ -2582,36 +2672,6 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is the best answer. The phrase beginning \"scholars who often relied\" is a supplementary element that describes \"Their makers,\" and it opens with a dash. A supplementary element has to be closed with the same mark that opened it, so a second dash is needed after \"observation\" before the sentence continues with its verb, \"arranged.\" Choice A is incorrect because it mixes punctuation, opening the supplementary element with a dash but closing it with a comma. Choice C is incorrect because it never closes the supplementary element, so \"observation\" runs straight into \"arranged.\" Choice D is incorrect because a semicolon can't close a supplementary element, and here it would cut the subject, \"Their makers,\" off from its verb, \"arranged.\""
-    },
-    {
-      "id": "RW-0083",
-      "section": "rw",
-      "domain": "Standard English Conventions",
-      "skill": "Boundaries",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "Permafrost is ground that has stayed frozen for at least two years in a row, and it underlies a large share of the land in the Arctic. Much of it holds the remains of plants that froze before they could fully decay. Climate scientist Mateus Ferreira-Lund warns that the thawing of this frozen ground ______ land that slumps and buckles beneath roads and buildings, and the microbial breakdown of long-frozen plant matter, which releases carbon dioxide and methane into the atmosphere.",
-      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "poses two distinct threats:"
-        },
-        {
-          "id": "B",
-          "text": "poses: two distinct threats"
-        },
-        {
-          "id": "C",
-          "text": "poses two distinct threats;"
-        },
-        {
-          "id": "D",
-          "text": "poses two distinct threats"
-        }
-      ],
-      "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. \"The thawing of this frozen ground poses two distinct threats\" is a complete independent clause, so a colon can follow it to introduce the two threats it announces. Choice B is incorrect because the colon comes between the verb \"poses\" and its object, \"two distinct threats\"; a colon must come after a complete independent clause, not in the middle of one. Choice C is incorrect because a semicolon must join two independent clauses, but what follows it is a list of two noun phrases, not a clause. Choice D is incorrect because, with no punctuation, \"threats\" runs straight into \"land,\" and nothing marks where the announcement ends and the list of threats begins."
     },
     {
       "id": "RW-0084",
@@ -3574,66 +3634,6 @@
       "explanation": "Choice A is the best answer. The sentence opens with a dependent clause: \"Had either of them climbed down\" means \"If either of them had climbed down.\" A comma separates this clause from the main clause and also closes the phrase \"as the engineer who built it had advised.\" Choice B is incorrect because a comma must close the phrase \"as the engineer who built it had advised\" and separate the opening clause from the main clause. Choice C is incorrect because a semicolon must join two independent clauses, and the clause that begins with \"Had\" is dependent. Choice D is incorrect because the period leaves the clause that begins with \"Had\" as a fragment, since it means \"If either of them had climbed down.\""
     },
     {
-      "id": "RW-0787",
-      "section": "rw",
-      "domain": "Standard English Conventions",
-      "skill": "Boundaries",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "Violin maker Oskar Lindgard buys maple long before he plans to use it. He stacks the planks in an open shed, where they dry for as long as ten ______ the wood while it is still damp would leave the finished violin likely to shrink and crack.",
-      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "years and carving"
-        },
-        {
-          "id": "B",
-          "text": "years carving"
-        },
-        {
-          "id": "C",
-          "text": "years, carving"
-        },
-        {
-          "id": "D",
-          "text": "years. Carving"
-        }
-      ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. \"Carving the wood while it is still damp\" is the subject of the verb \"would leave,\" so these words begin a new independent clause. The period correctly separates the two sentences. Choice A is incorrect because joining two long independent clauses with \"and\" requires a comma before the conjunction, and without it Lindgard's planks seem to be doing the carving. Choice B is incorrect because two independent clauses can't be joined without any punctuation. Choice C is incorrect because \"carving the wood\" is the subject of a second independent clause, and a comma alone can't join two independent clauses."
-    },
-    {
-      "id": "RW-0788",
-      "section": "rw",
-      "domain": "Standard English Conventions",
-      "skill": "Boundaries",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "The Merrin Reservoir hides more than water. When it is full, its surface lies just a meter below the coast road; when it is nearly ______ stone walls of a village that was flooded in 1936 rise out of the mud.",
-      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "empty. The"
-        },
-        {
-          "id": "B",
-          "text": "empty, the"
-        },
-        {
-          "id": "C",
-          "text": "empty: the"
-        },
-        {
-          "id": "D",
-          "text": "empty; the"
-        }
-      ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. The comma correctly separates the introductory dependent clause \"when it is nearly empty\" from the independent clause that follows it. Choice A is incorrect because a period leaves the dependent clause \"when it is nearly empty\" without a main clause to complete it. Choice C is incorrect because a colon can't follow the dependent clause \"when it is nearly empty.\" Choice D is incorrect because a semicolon can't join an introductory dependent clause to the independent clause that follows it."
-    },
-    {
       "id": "RW-0789",
       "section": "rw",
       "domain": "Standard English Conventions",
@@ -3765,7 +3765,7 @@
       "choices": [
         {
           "id": "A",
-          "text": "quality, and, when"
+          "text": "quality, and"
         },
         {
           "id": "B",
@@ -3781,7 +3781,7 @@
         }
       ],
       "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. The colon correctly follows an independent clause and introduces an explanation of the \"less obvious quality\" that the clause mentions. Choice A is incorrect because the commas around \"and\" wrongly set it off as an interruption, when it should join the two independent clauses. Choice B is incorrect because a comma alone can't join two independent clauses. The second one is \"it hardly bulges at the sides.\" Choice D is incorrect because two independent clauses can't be joined without any punctuation."
+      "explanation": "Choice C is the best answer. The colon correctly follows an independent clause and introduces an explanation of the \"less obvious quality\" that the clause mentions. Choice A is incorrect because, without \"when,\" the words \"it is squeezed from its ends\" become an independent clause, which a comma alone can't join to the clause that follows it. Choice B is incorrect because a comma alone can't join two independent clauses. The second one is \"it hardly bulges at the sides.\" Choice D is incorrect because two independent clauses can't be joined without any punctuation."
     },
     {
       "id": "RW-0794",

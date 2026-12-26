@@ -2014,6 +2014,216 @@
       "explanation": "Choice C is the best answer. Adeleke says that people judge a loss by \"the abundance they themselves first knew.\" Each generation had seen only part of the decline, so to each it seemed modest. Choice A is incorrect because each group said that fishing had become worse since they started. Choice B is incorrect because the text does not say what the generations told one another, and even the oldest fishers did not call the sea ruined. Choice D is incorrect because the text says nothing about what the fishers expected to happen in the future."
     },
     {
+      "id": "RW-0136",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Because dark matter neither emits nor absorbs light, astronomers map it indirectly, by measuring how its gravity slightly distorts the apparent shapes of distant galaxies. One galaxy's shape reveals almost nothing, since galaxies vary naturally in shape; only by averaging the distortions of millions of galaxies can a survey detect dark matter's pattern. Astrophysicist Priya Ramanathan notes that this creates a tradeoff. A survey covering a wide area of sky captures many galaxies but spends less time on each patch, so it measures faint galaxies poorly. A deep, narrow survey measures faint galaxies precisely but may sample a patch of sky that happens to be unusual. Ramanathan's team favors wide surveys, arguing that errors from poorly measured galaxies can be corrected statistically, whereas an unrepresentative sample of sky cannot.",
+      "prompt": "According to the text, why does Ramanathan's team prefer wide surveys to deep, narrow ones?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Wide surveys spend more time on each patch of sky, so they measure faint galaxies more precisely."
+        },
+        {
+          "id": "B",
+          "text": "Wide surveys make it unnecessary to average the distortions of many galaxies."
+        },
+        {
+          "id": "C",
+          "text": "Errors from measuring galaxies poorly can be corrected, but those from sampling an unusual patch of sky cannot."
+        },
+        {
+          "id": "D",
+          "text": "The team thinks that faint galaxies are less affected by the gravity of dark matter than bright galaxies are."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The text says the team favors wide surveys because errors from poorly measured galaxies \"can be corrected statistically,\" while an unrepresentative sample of sky cannot be fixed. Choice C restates that reason. Choice A is incorrect because it reverses the text: wide surveys spend less time on each patch and measure faint galaxies poorly. Choice B is incorrect because the text says every survey must average the distortions of millions of galaxies to detect dark matter. Choice D is incorrect because the text never compares how strongly dark matter affects faint and bright galaxies."
+    },
+    {
+      "id": "RW-0348",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Large volcanic eruptions can cool global temperatures for a year or two, but the cooling is not caused mainly by the towering clouds of ash that make eruptions so dramatic. Ash particles are relatively heavy and fall out of the atmosphere within days or weeks. The longer-lasting effect comes from sulfur dioxide gas. When an eruption is powerful enough to carry this gas into the stratosphere, it reacts to form tiny droplets of sulfuric acid that reflect incoming sunlight back to space. Because the stratosphere lies above the level where weather occurs, no rain washes these droplets out, and they can linger for many months. Volcanologist Teodora Ilieva notes that this explains why two eruptions of similar size can affect the climate very differently: what matters is how much sulfur each releases and how high it is carried.",
+      "prompt": "According to the text, why does Ilieva think two eruptions of similar size can have very different effects on climate?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The eruptions may differ in how much sulfur they release and in whether that sulfur reaches a height where it can remain for months."
+        },
+        {
+          "id": "B",
+          "text": "One eruption may produce far more ash than the other, and the ash can block sunlight for many months."
+        },
+        {
+          "id": "C",
+          "text": "Rain may wash the sulfuric acid droplets out of the stratosphere after one eruption but not after the other."
+        },
+        {
+          "id": "D",
+          "text": "Only one of the eruptions may release sulfur dioxide into the lower atmosphere, where it reflects sunlight back to space."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Ilieva says what matters is how much sulfur each eruption releases and how high it is carried, and the text explains that sulfur carried into the stratosphere forms droplets that linger for many months because no rain washes them out. Choice B is incorrect because the text says ash falls out of the atmosphere within days or weeks and is not the main cause of cooling. Choice C is incorrect because the text says the stratosphere lies above the weather, so no rain washes the droplets out after any eruption. Choice D is incorrect because the text says the cooling droplets form in the stratosphere, not in the lower atmosphere."
+    },
+    {
+      "id": "RW-0349",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Restaurant owners often assume that customers judge a wait mainly by its length. Behavioral researcher Farid Haddadi tested a different idea at three cafés in the city of Linmouth. Customers in one group were told on arrival that their wait for a table would be about fifteen minutes; those in a second group were given no estimate. Actual waits averaged about twelve minutes in both groups, yet customers who had received an estimate rated their wait as shorter and more acceptable. In a third group, Haddadi had staff quote eight minutes for waits that again averaged about twelve, and these customers gave lower ratings than either of the other groups. Haddadi concludes that what customers judge is not so much the wait itself as the gap between the wait and what they were led to expect.",
+      "prompt": "Based on the text, what is true about the customers who were told their wait would be about eight minutes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They waited a shorter time, on average, than customers in the other two groups did."
+        },
+        {
+          "id": "B",
+          "text": "They rated their waits more favorably than customers who were told to expect fifteen minutes did."
+        },
+        {
+          "id": "C",
+          "text": "They rated their waits less favorably than customers who were given no estimate did."
+        },
+        {
+          "id": "D",
+          "text": "They were more likely than other customers to leave the café before being seated."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The text says waits averaged about twelve minutes in all three groups, and the customers quoted eight minutes gave lower ratings than either of the other groups, which includes the group that received no estimate. Choice A is incorrect because the text says their waits again averaged about twelve minutes, the same as the other groups. Choice B is incorrect because their ratings were lower than those of every other group, including the group told fifteen minutes. Choice D is incorrect because the text never mentions any customers leaving before being seated."
+    },
+    {
+      "id": "RW-0966",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "In Hallam Bay, oysters are farmed in cages that hang from floats. When a storm is expected, farmers lower the cages to the seabed, where the water is calm. Economist Dagmar Yeo examined twelve years of records and found that farms that lowered their cages most often lost the fewest oysters to storms but earned the least. An oyster on the seabed is safe, but it does not feed. The most profitable farms, she found, were not the ones that never lowered their cages, either. They were the ones that left their cages up during small storms and lost a few oysters every year.",
+      "prompt": "Based on the text, what is true about the most profitable oyster farms in Hallam Bay?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "They lose fewer oysters to storms than other farms in the bay do."
+        },
+        {
+          "id": "B",
+          "text": "They never move their cages, so their oysters feed all year."
+        },
+        {
+          "id": "C",
+          "text": "They accept some storm losses as the price of letting their oysters feed."
+        },
+        {
+          "id": "D",
+          "text": "They lower their cages before every storm that is expected."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The most profitable farms leave the cages up in small storms and lose a few oysters each year. Lowered cages keep oysters safe but stop them from feeding, so avoiding every loss costs more than it saves. Choice A is incorrect because the farms that lost the fewest oysters were those that lowered their cages most often, and those earned the least. Choice B is incorrect because the text says that the most profitable farms weren't the ones that never lowered their cages. Choice D is incorrect because farms that lowered their cages most often earned the least."
+    },
+    {
+      "id": "RW-0742",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "The following text is from a short story.\n\nMr. Dunmore did not dislike the new tenant upstairs. He told his sister so each Thursday, before he read to her from the list: a chair dragged at eleven, singing on Tuesday, boots. \"You might simply ask her to stop,\" said his sister. Mr. Dunmore looked alarmed. The rooms above him had been empty for two years, and in all that time he had had nothing to read to anyone on Thursdays. \"I shouldn't like to trouble her,\" he said.",
+      "prompt": "Based on the text, why does Mr. Dunmore most likely choose not to speak to the tenant?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The noises give him something to talk about with his sister."
+        },
+        {
+          "id": "B",
+          "text": "He believes that a good neighbor should put up with a little noise."
+        },
+        {
+          "id": "C",
+          "text": "He wants to write down more of the noises before he complains."
+        },
+        {
+          "id": "D",
+          "text": "He thinks that his sister would consider it unkind of him."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The thought of the noises' stopping alarms Mr. Dunmore, and the text explains why: while the rooms were empty, \"he had had nothing to read to anyone on Thursdays.\" The list has become a welcome part of his visits with his sister. Choice B is incorrect because he does say that he would not like to trouble her, but he complains of the noises every week, and what alarms him is the thought that they might stop. Choice C is incorrect because he looks alarmed at the idea of asking her to stop, which suggests that he does not intend to complain at all. Choice D is incorrect because it is his sister who suggests that he ask the tenant to stop."
+    },
+    {
+      "id": "RW-0743",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "When lace-making machines came to the town of Dreve in the 1830s, the price of lace fell by two-thirds, and most of the town's lace makers gave up the trade. Those who remained, historian Odile Renaud notes, were not the ones who worked most cheaply. They were the ones whose patterns had small irregularities that no machine of the time could imitate, and they sold their work to buyers who wanted proof that it had been made by hand. Renaud argues that the machines did not simply destroy the craft; they changed what people prized in it.",
+      "prompt": "Which choice best states the main idea of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Renaud argues that lace-making machines had little effect on how many people made lace by hand."
+        },
+        {
+          "id": "B",
+          "text": "Renaud argues that buyers learned to overlook the irregularities in lace that was made by hand."
+        },
+        {
+          "id": "C",
+          "text": "Renaud argues that machines led buyers to value qualities that only handmade lace had at the time."
+        },
+        {
+          "id": "D",
+          "text": "Renaud argues that the lace makers of Dreve survived by selling their work for less than machine-made lace."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Renaud points out that the lace makers who stayed in business sold patterns with irregularities that machines could not imitate, to buyers who wanted proof of handwork. In Renaud's view, the machines \"changed what people prized\" in lace. Choice A is incorrect because the text says that most of the town's lace makers gave up the trade. Choice B is incorrect because the buyers did not overlook the irregularities; they wanted them as proof that the lace was handmade. Choice D is incorrect because the text says that the lace makers who remained \"were not the ones who worked most cheaply.\""
+    },
+    {
+      "id": "RW-0892",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Central Ideas and Details",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "The following text is from a short story. Bexley, a music critic, has been asked to judge a singing contest in a small village.\n\nBexley had expected to be bored and had brought a book. By the fourth singer, the book was on the floor. It was not that they sang well: the miller's wife was flat from first to last, and the schoolmaster forgot a verse and supplied another of his own. But no one in the hall seemed to be listening for mistakes, and after a time Bexley, who had made his living by hearing them, found that he was not listening for them either.",
+      "prompt": "Which choice best states the main idea of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Bexley is surprised to find that the villagers sing better than he had expected."
+        },
+        {
+          "id": "B",
+          "text": "Bexley hides his low opinion of the singers so that he will not offend the village."
+        },
+        {
+          "id": "C",
+          "text": "Bexley is drawn into the contest and stops judging the singers as he usually would."
+        },
+        {
+          "id": "D",
+          "text": "Bexley realizes that the people in the hall cannot tell good singing from bad."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Bexley drops his book and, though he has made his living by hearing mistakes, stops listening for them. Choice A is incorrect because the text says plainly that it was not that they sang well. Choice B is incorrect because his change is a real one: he finds that he has stopped listening for mistakes. Choice D is incorrect because the villagers are not listening for mistakes, but nothing suggests that they are unable to hear them."
+    },
+    {
       "id": "RW-0953",
       "section": "rw",
       "domain": "Information and Ideas",
@@ -2042,36 +2252,6 @@
       ],
       "correctAnswer": "D",
       "explanation": "Choice D is the best answer. Bram praises the changes, but when he reaches for the salt out of habit, he finds that the house he remembers is gone. Afterward he keeps his hands still and asks for things, as a guest would. Choice A is incorrect because Bram says that the shelf is better where it is, and his quiet care for the rest of the meal suggests unease, not annoyance. Choice B is incorrect because Bram looks at the well, the roof, and the road, but nothing suggests that he wishes he had helped with them. Choice C is incorrect because Bram admires the changes aloud, but his behavior after he reaches for the salt shows a feeling that his praise doesn't express."
-    },
-    {
-      "id": "RW-0136",
-      "section": "rw",
-      "domain": "Information and Ideas",
-      "skill": "Central Ideas and Details",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "Because dark matter neither emits nor absorbs light, astronomers map it indirectly, by measuring how its gravity slightly distorts the apparent shapes of distant galaxies. One galaxy's shape reveals almost nothing, since galaxies vary naturally in shape; only by averaging the distortions of millions of galaxies can a survey detect dark matter's pattern. Astrophysicist Priya Ramanathan notes that this creates a tradeoff. A survey covering a wide area of sky captures many galaxies but spends less time on each patch, so it measures faint galaxies poorly. A deep, narrow survey measures faint galaxies precisely but may sample a patch of sky that happens to be unusual. Ramanathan's team favors wide surveys, arguing that errors from poorly measured galaxies can be corrected statistically, whereas an unrepresentative sample of sky cannot.",
-      "prompt": "According to the text, why does Ramanathan's team prefer wide surveys to deep, narrow ones?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Wide surveys spend more time on each patch of sky, so they measure faint galaxies more precisely."
-        },
-        {
-          "id": "B",
-          "text": "Wide surveys make it unnecessary to average the distortions of many galaxies."
-        },
-        {
-          "id": "C",
-          "text": "Errors from measuring galaxies poorly can be corrected, but those from sampling an unusual patch of sky cannot."
-        },
-        {
-          "id": "D",
-          "text": "The team thinks that faint galaxies are less affected by the gravity of dark matter than bright galaxies are."
-        }
-      ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. The text says the team favors wide surveys because errors from poorly measured galaxies \"can be corrected statistically,\" while an unrepresentative sample of sky cannot be fixed. Choice C restates that reason. Choice A is incorrect because it reverses the text: wide surveys spend less time on each patch and measure faint galaxies poorly. Choice B is incorrect because the text says every survey must average the distortions of millions of galaxies to detect dark matter. Choice D is incorrect because the text never compares how strongly dark matter affects faint and bright galaxies."
     },
     {
       "id": "RW-0954",
@@ -2374,66 +2554,6 @@
       "explanation": "Choice D is the best answer. There are over two thousand examples, but nearly all are grain tags with the same few signs. Falk would trade them all for one letter because a letter would contain more varied language. Choice A is incorrect because the text describes the examples that survive, and it doesn't claim that the script had no other use. Choice B is incorrect because the text presents this as a common belief and rejects it: more than two thousand examples exist. Choice C is incorrect because Falk describes how much such a letter would be worth, not a belief that one will turn up."
     },
     {
-      "id": "RW-0348",
-      "section": "rw",
-      "domain": "Information and Ideas",
-      "skill": "Central Ideas and Details",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "Large volcanic eruptions can cool global temperatures for a year or two, but the cooling is not caused mainly by the towering clouds of ash that make eruptions so dramatic. Ash particles are relatively heavy and fall out of the atmosphere within days or weeks. The longer-lasting effect comes from sulfur dioxide gas. When an eruption is powerful enough to carry this gas into the stratosphere, it reacts to form tiny droplets of sulfuric acid that reflect incoming sunlight back to space. Because the stratosphere lies above the level where weather occurs, no rain washes these droplets out, and they can linger for many months. Volcanologist Teodora Ilieva notes that this explains why two eruptions of similar size can affect the climate very differently: what matters is how much sulfur each releases and how high it is carried.",
-      "prompt": "According to the text, why does Ilieva think two eruptions of similar size can have very different effects on climate?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "The eruptions may differ in how much sulfur they release and in whether that sulfur reaches a height where it can remain for months."
-        },
-        {
-          "id": "B",
-          "text": "One eruption may produce far more ash than the other, and the ash can block sunlight for many months."
-        },
-        {
-          "id": "C",
-          "text": "Rain may wash the sulfuric acid droplets out of the stratosphere after one eruption but not after the other."
-        },
-        {
-          "id": "D",
-          "text": "Only one of the eruptions may release sulfur dioxide into the lower atmosphere, where it reflects sunlight back to space."
-        }
-      ],
-      "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. Ilieva says what matters is how much sulfur each eruption releases and how high it is carried, and the text explains that sulfur carried into the stratosphere forms droplets that linger for many months because no rain washes them out. Choice B is incorrect because the text says ash falls out of the atmosphere within days or weeks and is not the main cause of cooling. Choice C is incorrect because the text says the stratosphere lies above the weather, so no rain washes the droplets out after any eruption. Choice D is incorrect because the text says the cooling droplets form in the stratosphere, not in the lower atmosphere."
-    },
-    {
-      "id": "RW-0349",
-      "section": "rw",
-      "domain": "Information and Ideas",
-      "skill": "Central Ideas and Details",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "Restaurant owners often assume that customers judge a wait mainly by its length. Behavioral researcher Farid Haddadi tested a different idea at three cafés in the city of Linmouth. Customers in one group were told on arrival that their wait for a table would be about fifteen minutes; those in a second group were given no estimate. Actual waits averaged about twelve minutes in both groups, yet customers who had received an estimate rated their wait as shorter and more acceptable. In a third group, Haddadi had staff quote eight minutes for waits that again averaged about twelve, and these customers gave lower ratings than either of the other groups. Haddadi concludes that what customers judge is not so much the wait itself as the gap between the wait and what they were led to expect.",
-      "prompt": "Based on the text, what is true about the customers who were told their wait would be about eight minutes?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "They waited a shorter time, on average, than customers in the other two groups did."
-        },
-        {
-          "id": "B",
-          "text": "They rated their waits more favorably than customers who were told to expect fifteen minutes did."
-        },
-        {
-          "id": "C",
-          "text": "They rated their waits less favorably than customers who were given no estimate did."
-        },
-        {
-          "id": "D",
-          "text": "They were more likely than other customers to leave the café before being seated."
-        }
-      ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. The text says waits averaged about twelve minutes in all three groups, and the customers quoted eight minutes gave lower ratings than either of the other groups, which includes the group that received no estimate. Choice A is incorrect because the text says their waits again averaged about twelve minutes, the same as the other groups. Choice B is incorrect because their ratings were lower than those of every other group, including the group told fifteen minutes. Choice D is incorrect because the text never mentions any customers leaving before being seated."
-    },
-    {
       "id": "RW-0961",
       "section": "rw",
       "domain": "Information and Ideas",
@@ -2734,36 +2854,6 @@
       "explanation": "Choice A is the best answer. The father sets the clock by the train until it stops running, then by birds, rain, and cows. The last line, \"we were never, that I know of, late,\" shows that he managed just as well. Choice B is incorrect because the last line says that the family was never late, so their days stayed orderly. Choice C is incorrect because the poem does not say how he felt about losing the train; it tells what he did afterward. Choice D is incorrect because the father sets the clock in this way himself; the poem does not say that he taught the speaker to do so."
     },
     {
-      "id": "RW-0966",
-      "section": "rw",
-      "domain": "Information and Ideas",
-      "skill": "Central Ideas and Details",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "In Hallam Bay, oysters are farmed in cages that hang from floats. When a storm is expected, farmers lower the cages to the seabed, where the water is calm. Economist Dagmar Yeo examined twelve years of records and found that farms that lowered their cages most often lost the fewest oysters to storms but earned the least. An oyster on the seabed is safe, but it does not feed. The most profitable farms, she found, were not the ones that never lowered their cages, either. They were the ones that left their cages up during small storms and lost a few oysters every year.",
-      "prompt": "Based on the text, what is true about the most profitable oyster farms in Hallam Bay?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "They lose fewer oysters to storms than other farms in the bay do."
-        },
-        {
-          "id": "B",
-          "text": "They never move their cages, so their oysters feed all year."
-        },
-        {
-          "id": "C",
-          "text": "They accept some storm losses as the price of letting their oysters feed."
-        },
-        {
-          "id": "D",
-          "text": "They lower their cages before every storm that is expected."
-        }
-      ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. The most profitable farms leave the cages up in small storms and lose a few oysters each year. Lowered cages keep oysters safe but stop them from feeding, so avoiding every loss costs more than it saves. Choice A is incorrect because the farms that lost the fewest oysters were those that lowered their cages most often, and those earned the least. Choice B is incorrect because the text says that the most profitable farms weren't the ones that never lowered their cages. Choice D is incorrect because farms that lowered their cages most often earned the least."
-    },
-    {
       "id": "RW-0739",
       "section": "rw",
       "domain": "Information and Ideas",
@@ -2854,66 +2944,6 @@
       "explanation": "Choice B is the best answer. Amadi objects that admirers who point to hidden intricacies accept the critics' idea that a quartet must be intricate to be good. He notes that Sandoz chose plain passages on purpose, which suggests that he sees the plainness itself as a merit. Choice A is incorrect because the text says that Amadi \"does not dispute these discoveries.\" Choice C is incorrect because this is the argument of the admirers, which Amadi thinks \"give[s] away too much.\" Choice D is incorrect because the critics complain that the quartets are simple, and the text does not say that Sandoz was responding to anyone."
     },
     {
-      "id": "RW-0742",
-      "section": "rw",
-      "domain": "Information and Ideas",
-      "skill": "Central Ideas and Details",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "The following text is from a short story.\n\nMr. Dunmore did not dislike the new tenant upstairs. He told his sister so each Thursday, before he read to her from the list: a chair dragged at eleven, singing on Tuesday, boots. \"You might simply ask her to stop,\" said his sister. Mr. Dunmore looked alarmed. The rooms above him had been empty for two years, and in all that time he had had nothing to read to anyone on Thursdays. \"I shouldn't like to trouble her,\" he said.",
-      "prompt": "Based on the text, why does Mr. Dunmore most likely choose not to speak to the tenant?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "The noises give him something to talk about with his sister."
-        },
-        {
-          "id": "B",
-          "text": "He believes that a good neighbor should put up with a little noise."
-        },
-        {
-          "id": "C",
-          "text": "He wants to write down more of the noises before he complains."
-        },
-        {
-          "id": "D",
-          "text": "He thinks that his sister would consider it unkind of him."
-        }
-      ],
-      "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. The thought of the noises' stopping alarms Mr. Dunmore, and the text explains why: while the rooms were empty, \"he had had nothing to read to anyone on Thursdays.\" The list has become a welcome part of his visits with his sister. Choice B is incorrect because he does say that he would not like to trouble her, but he complains of the noises every week, and what alarms him is the thought that they might stop. Choice C is incorrect because he looks alarmed at the idea of asking her to stop, which suggests that he does not intend to complain at all. Choice D is incorrect because it is his sister who suggests that he ask the tenant to stop."
-    },
-    {
-      "id": "RW-0743",
-      "section": "rw",
-      "domain": "Information and Ideas",
-      "skill": "Central Ideas and Details",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "When lace-making machines came to the town of Dreve in the 1830s, the price of lace fell by two-thirds, and most of the town's lace makers gave up the trade. Those who remained, historian Odile Renaud notes, were not the ones who worked most cheaply. They were the ones whose patterns had small irregularities that no machine of the time could imitate, and they sold their work to buyers who wanted proof that it had been made by hand. Renaud argues that the machines did not simply destroy the craft; they changed what people prized in it.",
-      "prompt": "Which choice best states the main idea of the text?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Renaud argues that lace-making machines had little effect on how many people made lace by hand."
-        },
-        {
-          "id": "B",
-          "text": "Renaud argues that buyers learned to overlook the irregularities in lace that was made by hand."
-        },
-        {
-          "id": "C",
-          "text": "Renaud argues that machines led buyers to value qualities that only handmade lace had at the time."
-        },
-        {
-          "id": "D",
-          "text": "Renaud argues that the lace makers of Dreve survived by selling their work for less than machine-made lace."
-        }
-      ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. Renaud points out that the lace makers who stayed in business sold patterns with irregularities that machines could not imitate, to buyers who wanted proof of handwork. In Renaud's view, the machines \"changed what people prized\" in lace. Choice A is incorrect because the text says that most of the town's lace makers gave up the trade. Choice B is incorrect because the buyers did not overlook the irregularities; they wanted them as proof that the lace was handmade. Choice D is incorrect because the text says that the lace makers who remained \"were not the ones who worked most cheaply.\""
-    },
-    {
       "id": "RW-0746",
       "section": "rw",
       "domain": "Information and Ideas",
@@ -2972,36 +3002,6 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is the best answer. The bread is as good as ever, and Agathe says that she is glad. But she takes the long way home and gives the whole loaf away, which suggests that the bakery's success without her hurts. Choice B is incorrect because she says that she is glad, but feeding the whole loaf to the ducks suggests that she does not feel so. Choice C is incorrect because the text says that the bread was good and that the loaf gave the right sound. Choice D is incorrect because the text mentions the broken promise lightly, and what troubles Agathe comes after she has tried the bread."
-    },
-    {
-      "id": "RW-0892",
-      "section": "rw",
-      "domain": "Information and Ideas",
-      "skill": "Central Ideas and Details",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "The following text is from a short story. Bexley, a music critic, has been asked to judge a singing contest in a small village.\n\nBexley had expected to be bored and had brought a book. By the fourth singer, the book was on the floor. It was not that they sang well: the miller's wife was flat from first to last, and the schoolmaster forgot a verse and supplied another of his own. But no one in the hall seemed to be listening for mistakes, and after a time Bexley, who had made his living by hearing them, found that he was not listening for them either.",
-      "prompt": "Which choice best states the main idea of the text?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Bexley is surprised to find that the villagers sing better than he had expected."
-        },
-        {
-          "id": "B",
-          "text": "Bexley hides his low opinion of the singers so that he will not offend the village."
-        },
-        {
-          "id": "C",
-          "text": "Bexley is drawn into the contest and stops judging the singers as he usually would."
-        },
-        {
-          "id": "D",
-          "text": "Bexley realizes that the people in the hall cannot tell good singing from bad."
-        }
-      ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. Bexley drops his book and, though he has made his living by hearing mistakes, stops listening for them. Choice A is incorrect because the text says plainly that it was not that they sang well. Choice B is incorrect because his change is a real one: he finds that he has stopped listening for mistakes. Choice D is incorrect because the villagers are not listening for mistakes, but nothing suggests that they are unable to hear them."
     },
     {
       "id": "RW-0893",

@@ -1787,7 +1787,7 @@
       "section": "rw",
       "domain": "Information and Ideas",
       "skill": "Inferences",
-      "difficulty": "hard",
+      "difficulty": "medium",
       "type": "mcq",
       "passage": "Researchers have long debated whether woolly mammoths disappeared mainly because of human hunting or because the warming climate at the end of the last ice age shrank the cold, open grasslands on which they fed. Paleontologist Ayaan Ghosh dated mammoth remains, plant pollen, and traces of human settlement from two study areas. In the first area, people arrived roughly 2,000 years before the mammoths vanished, and the mammoths persisted alongside them until the grasslands contracted. In the second area, the grasslands also contracted and mammoths vanished soon afterward, yet Ghosh found no sign of people until long after the mammoths were gone. Ghosh's findings suggest that, in these two areas, ______",
       "prompt": "Which choice most logically completes the text?",
@@ -1811,6 +1811,96 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is the best answer. In the first area, mammoths lived alongside people for about 2,000 years and vanished only after the grasslands shrank. In the second area, they vanished after the grasslands shrank even though no people were there. In both areas, grassland loss lines up with the mammoths' disappearance, while the presence of people does not. Choice B is incorrect because Ghosh studied only two areas, so the findings can't rule out a role for hunting everywhere in the world. Choice C is incorrect because the text gives no dates that let us compare when mammoths vanished in one area versus the other. Choice D is incorrect because the text never says why people moved into the first area."
+    },
+    {
+      "id": "RW-0454",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "In a hilly farming region, ecologist Ruth Abernathy-Osei noticed that meadows grazed by goats contained more kinds of wildflowers than meadows that were not grazed. One explanation is that goats feed heavily on tall grasses that would otherwise shade out small flowering plants. Another is that farmers simply choose to graze goats on meadows with richer soil, which can support more plant species. To test these ideas, Abernathy-Osei fenced goats out of one half of each of several grazed meadows. After four years, the fenced halves had taller grass and fewer wildflower species than the grazed halves, even though soil tests showed that the two halves of each meadow had nearly identical soil. These results suggest that ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "goats in the region prefer to eat wildflowers rather than tall grasses."
+        },
+        {
+          "id": "B",
+          "text": "goat grazing, not just a difference in soil, helps maintain the variety of wildflowers."
+        },
+        {
+          "id": "C",
+          "text": "soil quality has no effect on how many wildflower species a meadow can support."
+        },
+        {
+          "id": "D",
+          "text": "fencing goats out of a meadow would increase the number of wildflower species it contains."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. By splitting each meadow in half, Abernathy-Osei compared areas with nearly identical soil that differed only in whether goats grazed there. The grazed halves kept more wildflower species, while the fenced halves grew taller grass and lost species, so grazing itself seems to matter, and differences in soil can't explain the result. Choice A is incorrect because the grazed halves had more wildflower species, which would be unlikely if goats mainly ate wildflowers; the taller grass in the fenced halves instead fits goats eating grass. Choice C is incorrect because the study kept soil the same within each meadow, so it never tested whether soil quality matters. Choice D is incorrect because it reverses the result: the fenced halves had fewer wildflower species."
+    },
+    {
+      "id": "RW-0749",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "In 1848, about 600 people in the town of Wexcombe signed a petition. Half of the signers made only a cross, and a clerk who knew them filled in their names later that day. Because a cross was the usual mark of someone who could not write, scholars have concluded that half of the signers could not write their names. Historian Callum Roth looked up some of these people in the town's marriage records and found that many had signed their full names there. He also learned that the petition was signed on a single afternoon, by people standing in long lines to use one pen. Roth's research suggests that ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "more than half of the people of Wexcombe were unable to write their names."
+        },
+        {
+          "id": "B",
+          "text": "marriage records are a poor guide to whether people in the past could write."
+        },
+        {
+          "id": "C",
+          "text": "some people who could write made a cross on the petition to save time."
+        },
+        {
+          "id": "D",
+          "text": "the clerk added to the petition the names of people who had not come to sign it."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Many of the people who made a cross had signed their full names in the marriage records, so they could write. The long lines and the single pen suggest why they made a cross instead: it was quicker. Choice A is incorrect because Roth's findings point the other way: some people who made a cross could write. Choice B is incorrect because Roth uses the marriage records as evidence that people could write, and nothing in the text casts doubt on them. Choice D is incorrect because nothing suggests that any signer was absent; the clerk only filled in the names of people who had made a cross."
+    },
+    {
+      "id": "RW-0760",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "The painter Anselm Roux died in 1889. X-rays of his best-known work, The Ferry, show a child standing in the boat where a viewer now sees only gray water. A letter from the first owner complains that the child spoils the picture, and scholars have assumed that Roux painted over the figure to please him. But the gray paint that covers the child, unlike the paint in the rest of the picture, contains titanium white, a pigment that was not sold to artists until around 1920. It follows that ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Roux added the child to the picture at the first owner's request."
+        },
+        {
+          "id": "B",
+          "text": "someone other than Roux covered the figure of the child."
+        },
+        {
+          "id": "C",
+          "text": "the first owner never told Roux what he disliked about the picture."
+        },
+        {
+          "id": "D",
+          "text": "The Ferry was painted by another artist after Roux's death."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The paint over the child contains a pigment that did not exist for artists until about three decades after Roux's death, so he can't have been the one who applied it. Choice A is incorrect because the first owner complained about the child, so it is unlikely that he had asked for it. Choice C is incorrect because the date of the gray paint does not show whether Roux knew of the owner's complaint. Choice D is incorrect because only the gray paint over the child contains the later pigment; the rest of the picture does not."
     },
     {
       "id": "RW-0196",
@@ -2121,36 +2211,6 @@
       "explanation": "Choice A is the best answer. The text says massive stars push gas away, and the area near the cluster now has little dense gas and no new stars forming, so the cluster may have stopped star formation nearby. The outer clumps, though, started collapsing before the cluster even existed, so the cluster can't have set them off. Choice B is incorrect because it reverses the timeline: the outer clumps began collapsing before the massive stars formed, so the stars' radiation could not have started that collapse. Choice C is incorrect because the text describes outer clumps that are still forming stars and gives no evidence about when star formation will end across the whole nebula. Choice D is incorrect because the text describes only one nebula and never says massive stars can form only at a nebula's center."
     },
     {
-      "id": "RW-0454",
-      "section": "rw",
-      "domain": "Information and Ideas",
-      "skill": "Inferences",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "In a hilly farming region, ecologist Ruth Abernathy-Osei noticed that meadows grazed by goats contained more kinds of wildflowers than meadows that were not grazed. One explanation is that goats feed heavily on tall grasses that would otherwise shade out small flowering plants. Another is that farmers simply choose to graze goats on meadows with richer soil, which can support more plant species. To test these ideas, Abernathy-Osei fenced goats out of one half of each of several grazed meadows. After four years, the fenced halves had taller grass and fewer wildflower species than the grazed halves, even though soil tests showed that the two halves of each meadow had nearly identical soil. These results suggest that ______",
-      "prompt": "Which choice most logically completes the text?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "goats in the region prefer to eat wildflowers rather than tall grasses."
-        },
-        {
-          "id": "B",
-          "text": "goat grazing, not just a difference in soil, helps maintain the variety of wildflowers."
-        },
-        {
-          "id": "C",
-          "text": "soil quality has no effect on how many wildflower species a meadow can support."
-        },
-        {
-          "id": "D",
-          "text": "fencing goats out of a meadow would increase the number of wildflower species it contains."
-        }
-      ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. By splitting each meadow in half, Abernathy-Osei compared areas with nearly identical soil that differed only in whether goats grazed there. The grazed halves kept more wildflower species, while the fenced halves grew taller grass and lost species, so grazing itself seems to matter, and differences in soil can't explain the result. Choice A is incorrect because the grazed halves had more wildflower species, which would be unlikely if goats mainly ate wildflowers; the taller grass in the fenced halves instead fits goats eating grass. Choice C is incorrect because the study kept soil the same within each meadow, so it never tested whether soil quality matters. Choice D is incorrect because it reverses the result: the fenced halves had fewer wildflower species."
-    },
-    {
       "id": "RW-0969",
       "section": "rw",
       "domain": "Information and Ideas",
@@ -2421,36 +2481,6 @@
       "explanation": "Choice A is the best answer. If clay had been scarce, the storage jars would probably have become thinner too, but they did not. The shift from trees to brush suggests that good firewood was getting harder to find, so saving fuel is the better explanation. Choice B is incorrect because nothing in the text concerns how often the pots cracked. Choice C is incorrect because the storage jars stayed thick, which would be surprising if clay had been scarce. Choice D is incorrect because the storage jars are said to have stayed thick during this period, not to have disappeared."
     },
     {
-      "id": "RW-0749",
-      "section": "rw",
-      "domain": "Information and Ideas",
-      "skill": "Inferences",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "In 1848, about 600 people in the town of Wexcombe signed a petition. Half of the signers made only a cross, and a clerk who knew them filled in their names later that day. Because a cross was the usual mark of someone who could not write, scholars have concluded that half of the signers could not write their names. Historian Callum Roth looked up some of these people in the town's marriage records and found that many had signed their full names there. He also learned that the petition was signed on a single afternoon, by people standing in long lines to use one pen. Roth's research suggests that ______",
-      "prompt": "Which choice most logically completes the text?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "more than half of the people of Wexcombe were unable to write their names."
-        },
-        {
-          "id": "B",
-          "text": "marriage records are a poor guide to whether people in the past could write."
-        },
-        {
-          "id": "C",
-          "text": "some people who could write made a cross on the petition to save time."
-        },
-        {
-          "id": "D",
-          "text": "the clerk added to the petition the names of people who had not come to sign it."
-        }
-      ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. Many of the people who made a cross had signed their full names in the marriage records, so they could write. The long lines and the single pen suggest why they made a cross instead: it was quicker. Choice A is incorrect because Roth's findings point the other way: some people who made a cross could write. Choice B is incorrect because Roth uses the marriage records as evidence that people could write, and nothing in the text casts doubt on them. Choice D is incorrect because nothing suggests that any signer was absent; the clerk only filled in the names of people who had made a cross."
-    },
-    {
       "id": "RW-0751",
       "section": "rw",
       "domain": "Information and Ideas",
@@ -2689,36 +2719,6 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is the best answer. The same song was ignored on one side and attacked on the other, so the male was not reacting to the song alone. He seems to know that this neighbor belongs in the east and that his song in the west is out of place. Choice B is incorrect because he ignored the western neighbor's song at the western border, so he does not attack every song that he hears there. Choice C is incorrect because at the western border, he attacked one neighbor's song and ignored the other's, so he can tell them apart. Choice D is incorrect because he ignored recordings of each neighbor when they were played at that neighbor's border."
-    },
-    {
-      "id": "RW-0760",
-      "section": "rw",
-      "domain": "Information and Ideas",
-      "skill": "Inferences",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "The painter Anselm Roux died in 1889. X-rays of his best-known work, The Ferry, show a child standing in the boat where a viewer now sees only gray water. A letter from the first owner complains that the child spoils the picture, and scholars have assumed that Roux painted over the figure to please him. But the gray paint that covers the child, unlike the paint in the rest of the picture, contains titanium white, a pigment that was not sold to artists until around 1920. It follows that ______",
-      "prompt": "Which choice most logically completes the text?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Roux added the child to the picture at the first owner's request."
-        },
-        {
-          "id": "B",
-          "text": "someone other than Roux covered the figure of the child."
-        },
-        {
-          "id": "C",
-          "text": "the first owner never told Roux what he disliked about the picture."
-        },
-        {
-          "id": "D",
-          "text": "The Ferry was painted by another artist after Roux's death."
-        }
-      ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. The paint over the child contains a pigment that did not exist for artists until about three decades after Roux's death, so he can't have been the one who applied it. Choice A is incorrect because the first owner complained about the child, so it is unlikely that he had asked for it. Choice C is incorrect because the date of the gray paint does not show whether Roux knew of the owner's complaint. Choice D is incorrect because only the gray paint over the child contains the later pigment; the rest of the picture does not."
     },
     {
       "id": "RW-0761",

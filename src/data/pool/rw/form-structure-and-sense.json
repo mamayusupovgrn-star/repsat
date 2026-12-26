@@ -2614,6 +2614,36 @@
       "explanation": "Choice D is the best answer. The subject of the sentence is the plural noun \"paintings,\" so the plural verb \"show\" is correct. Choice A is incorrect because \"is showing\" is singular, but the subject, \"paintings,\" is plural. Choice B is incorrect because \"shows\" is singular, but the subject, \"paintings,\" is plural. The nouns \"ceiling\" and \"hall\" are not the subject. Choice C is incorrect because \"has shown\" is singular, but the subject, \"paintings,\" is plural."
     },
     {
+      "id": "RW-0114",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Form, Structure, and Sense",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Labanotation, a system for recording dance that was developed in the early twentieth century, places symbols on a vertical staff that is read from bottom to top. Choreographer Teodora Vasquez-Lind records her own works with this system, ______ the length of each symbol to show how long a movement lasts and its shading to show whether the movement is performed at a high, middle, or low level.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "she adjusts"
+        },
+        {
+          "id": "B",
+          "text": "adjusting"
+        },
+        {
+          "id": "C",
+          "text": "adjusts"
+        },
+        {
+          "id": "D",
+          "text": "she adjusted"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The sentence already has a main clause with the subject \"Choreographer Teodora Vasquez-Lind\" and the verb \"records,\" so the part after the comma should be a modifying phrase. The -ing form \"adjusting\" creates that phrase, describing how she records her works. Choice A is incorrect because \"she adjusts\" creates a second independent clause joined to the first with only a comma, which is a comma splice. Choice C is incorrect because \"adjusts\" is a second main verb attached with only a comma and no conjunction such as \"and.\" Choice D is incorrect because \"she adjusted\" also creates a comma splice, and its past tense doesn't match the present-tense \"records.\""
+    },
+    {
       "id": "RW-0105",
       "section": "rw",
       "domain": "Standard English Conventions",
@@ -2882,36 +2912,6 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is the best answer. The subject of the verb is the singular pronoun \"one\" in \"one of whose grandchildren,\" so the singular verb \"has agreed\" is needed. Choice A is incorrect because the subject is the singular pronoun \"one,\" not the plural \"grandchildren.\" Choice B is incorrect because the subject is the singular pronoun \"one,\" not the plural \"grandchildren.\" Choice D is incorrect because the clause \"one of whose grandchildren\" needs a finite verb."
-    },
-    {
-      "id": "RW-0114",
-      "section": "rw",
-      "domain": "Standard English Conventions",
-      "skill": "Form, Structure, and Sense",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "Labanotation, a system for recording dance that was developed in the early twentieth century, places symbols on a vertical staff that is read from bottom to top. Choreographer Teodora Vasquez-Lind records her own works with this system, ______ the length of each symbol to show how long a movement lasts and its shading to show whether the movement is performed at a high, middle, or low level.",
-      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "she adjusts"
-        },
-        {
-          "id": "B",
-          "text": "adjusting"
-        },
-        {
-          "id": "C",
-          "text": "adjusts"
-        },
-        {
-          "id": "D",
-          "text": "she adjusted"
-        }
-      ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. The sentence already has a main clause with the subject \"Choreographer Teodora Vasquez-Lind\" and the verb \"records,\" so the part after the comma should be a modifying phrase. The -ing form \"adjusting\" creates that phrase, describing how she records her works. Choice A is incorrect because \"she adjusts\" creates a second independent clause joined to the first with only a comma, which is a comma splice. Choice C is incorrect because \"adjusts\" is a second main verb attached with only a comma and no conjunction such as \"and.\" Choice D is incorrect because \"she adjusted\" also creates a comma splice, and its past tense doesn't match the present-tense \"records.\""
     },
     {
       "id": "RW-1011",

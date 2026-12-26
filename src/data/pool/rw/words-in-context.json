@@ -1714,6 +1714,96 @@
       "explanation": "Choice B is the best answer. The second sentence explains the historians' frustration: the maps disagree about the river's length and its source. Maps that contradict one another are \"inconsistent.\" Choice A is incorrect because the historians want the maps precisely because they show the river before the dam; their problem is disagreement, not that the maps are outdated. Choice C is incorrect because detail would not frustrate the historians, and the text emphasizes conflicts, not level of detail. Choice D is incorrect because the text refers to several maps (\"some,\" \"others,\" \"no two\"), so the problem is not a lack of maps."
     },
     {
+      "id": "RW-0563",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Visitors admiring the formal garden at Hollins Court rarely appreciate how little of it dates from the eighteenth century. Landscape historian Mei-Lin Ashworth notes that nearly every hedge and flowerbed was replanted in the 1990s from a single surviving estate map, making the garden less a survival from that era than a careful reconstruction of it.",
+      "prompt": "As used in the text, what does the word \"appreciate\" most nearly mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Value"
+        },
+        {
+          "id": "B",
+          "text": "Recognize"
+        },
+        {
+          "id": "C",
+          "text": "Increase in worth"
+        },
+        {
+          "id": "D",
+          "text": "Welcome"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. What visitors \"rarely appreciate\" is a fact (\"how little of it dates from the eighteenth century\"), which Ashworth goes on to explain. Visitors fail to realize, or \"recognize,\" that the garden is mostly a modern reconstruction. Choice A is incorrect because the visitors already admire the garden; the issue is whether they understand its history, not whether they value it. Choice C is incorrect because it reflects the financial sense of \"appreciate,\" and the text is not about the garden's monetary worth. Choice D is incorrect because one does not welcome a fact like \"how little\" of a garden is old; the text concerns what visitors know, not what they are glad to receive."
+    },
+    {
+      "id": "RW-0567",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "In her published letters, painter Ilse Marenholtz repeatedly insisted that she cared nothing for the opinions of critics. Yet the drafts of those same letters betray a different attitude: in them, she rewrites her replies to unfavorable reviews again and again, sometimes producing a dozen versions before settling on the casual tone of the final letter.",
+      "prompt": "As used in the text, what does the word \"betray\" most nearly mean?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Deceive"
+        },
+        {
+          "id": "B",
+          "text": "Reveal"
+        },
+        {
+          "id": "C",
+          "text": "Abandon"
+        },
+        {
+          "id": "D",
+          "text": "Oppose"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The drafts, with their many anxious rewrites, show an attitude that Marenholtz's published letters hide: she did care about critics. The drafts unintentionally make this attitude visible, so \"betray\" means \"reveal.\" Choice A is incorrect because the drafts expose the truth about Marenholtz's feelings rather than misleading anyone; it is the polished final letters that give a false impression. Choice C is incorrect because the drafts do not desert or give up an attitude; they display one. Choice D is incorrect because the drafts express the different attitude, so they do not oppose it."
+    },
+    {
+      "id": "RW-0569",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Words in Context",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Sociologist Nkechi Obi-Lund interviewed residents of a fishing village about the new ferry that now brings tourists there daily. Most said they thought about the ferry often and had strong feelings about it, but those feelings were notably ______: the same residents who welcomed the money visitors spent in local shops also resented the crowds that filled the harbor every summer.",
+      "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "indifferent"
+        },
+        {
+          "id": "B",
+          "text": "hostile"
+        },
+        {
+          "id": "C",
+          "text": "credulous"
+        },
+        {
+          "id": "D",
+          "text": "ambivalent"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Residents both welcomed the tourists' money and resented the crowds, so each person held conflicting feelings at once. Having mixed, opposing feelings about something is being \"ambivalent.\" Choice A is incorrect because the residents thought about the ferry often and had strong feelings about it, so they were not indifferent. Choice B is incorrect because the residents also welcomed the visitors' spending, so their feelings were not purely hostile. Choice C is incorrect because \"credulous\" means too ready to believe things, and the text concerns the residents' feelings, not their willingness to believe claims."
+    },
+    {
       "id": "RW-0049",
       "section": "rw",
       "domain": "Craft and Structure",
@@ -2044,36 +2134,6 @@
       "explanation": "Choice A is the best answer. The archaeologists hoped the tokens would answer their question, but the markings match both coastal and inland sites, so the tokens can be read either way. Evidence that is open to more than one interpretation is \"equivocal.\" Choice B is incorrect because \"damning\" describes evidence that strongly proves guilt or a fault, whereas these tokens fail to establish anything. Choice C is incorrect because nothing suggests the tokens are fake or that their markings were misread; the problem is that genuine evidence points two ways. Choice D is incorrect because the tokens' markings closely match those found at other sites, so they are not out of the ordinary."
     },
     {
-      "id": "RW-0563",
-      "section": "rw",
-      "domain": "Craft and Structure",
-      "skill": "Words in Context",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "Visitors admiring the formal garden at Hollins Court rarely appreciate how little of it dates from the eighteenth century. Landscape historian Mei-Lin Ashworth notes that nearly every hedge and flowerbed was replanted in the 1990s from a single surviving estate map, making the garden less a survival from that era than a careful reconstruction of it.",
-      "prompt": "As used in the text, what does the word \"appreciate\" most nearly mean?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Value"
-        },
-        {
-          "id": "B",
-          "text": "Recognize"
-        },
-        {
-          "id": "C",
-          "text": "Increase in worth"
-        },
-        {
-          "id": "D",
-          "text": "Welcome"
-        }
-      ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. What visitors \"rarely appreciate\" is a fact (\"how little of it dates from the eighteenth century\"), which Ashworth goes on to explain. Visitors fail to realize, or \"recognize,\" that the garden is mostly a modern reconstruction. Choice A is incorrect because the visitors already admire the garden; the issue is whether they understand its history, not whether they value it. Choice C is incorrect because it reflects the financial sense of \"appreciate,\" and the text is not about the garden's monetary worth. Choice D is incorrect because one does not welcome a fact like \"how little\" of a garden is old; the text concerns what visitors know, not what they are glad to receive."
-    },
-    {
       "id": "RW-0564",
       "section": "rw",
       "domain": "Craft and Structure",
@@ -2164,36 +2224,6 @@
       "explanation": "Choice A is the best answer. The mangroves slow water and reduce wave height but cannot stop a large surge completely, so they lessen the damage without eliminating it. To make something less severe is to \"mitigate\" it. Choice B is incorrect because \"exacerbate\" means to make worse, but the roots reduce the force of the water. Choice C is incorrect because \"forestall\" means to prevent something from happening in advance, and the text states that mangroves cannot fully hold back a large surge. Choice D is incorrect because the trees physically reduce damage; they do not record it."
     },
     {
-      "id": "RW-0567",
-      "section": "rw",
-      "domain": "Craft and Structure",
-      "skill": "Words in Context",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "In her published letters, painter Ilse Marenholtz repeatedly insisted that she cared nothing for the opinions of critics. Yet the drafts of those same letters betray a different attitude: in them, she rewrites her replies to unfavorable reviews again and again, sometimes producing a dozen versions before settling on the casual tone of the final letter.",
-      "prompt": "As used in the text, what does the word \"betray\" most nearly mean?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Deceive"
-        },
-        {
-          "id": "B",
-          "text": "Reveal"
-        },
-        {
-          "id": "C",
-          "text": "Abandon"
-        },
-        {
-          "id": "D",
-          "text": "Oppose"
-        }
-      ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. The drafts, with their many anxious rewrites, show an attitude that Marenholtz's published letters hide: she did care about critics. The drafts unintentionally make this attitude visible, so \"betray\" means \"reveal.\" Choice A is incorrect because the drafts expose the truth about Marenholtz's feelings rather than misleading anyone; it is the polished final letters that give a false impression. Choice C is incorrect because the drafts do not desert or give up an attitude; they display one. Choice D is incorrect because the drafts express the different attitude, so they do not oppose it."
-    },
-    {
       "id": "RW-0568",
       "section": "rw",
       "domain": "Craft and Structure",
@@ -2222,36 +2252,6 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is the best answer. The text explains that the island's isolation allowed its dialect to keep old vowel sounds that other dialects lost. A language variety that preserves older features and resists change is described as \"conservative.\" Choice A is incorrect because the dialect is notable for keeping old features, not for developing new ones. Choice B is incorrect because \"eclectic\" means drawing from many different sources, but the dialect was shaped by isolation from outside influence. Choice D is incorrect because, although a remote island's dialect may be little known, the text's explanation concerns how the dialect preserved old sounds, not how familiar it is to outsiders."
-    },
-    {
-      "id": "RW-0569",
-      "section": "rw",
-      "domain": "Craft and Structure",
-      "skill": "Words in Context",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "Sociologist Nkechi Obi-Lund interviewed residents of a fishing village about the new ferry that now brings tourists there daily. Most said they thought about the ferry often and had strong feelings about it, but those feelings were notably ______: the same residents who welcomed the money visitors spent in local shops also resented the crowds that filled the harbor every summer.",
-      "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "indifferent"
-        },
-        {
-          "id": "B",
-          "text": "hostile"
-        },
-        {
-          "id": "C",
-          "text": "credulous"
-        },
-        {
-          "id": "D",
-          "text": "ambivalent"
-        }
-      ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. Residents both welcomed the tourists' money and resented the crowds, so each person held conflicting feelings at once. Having mixed, opposing feelings about something is being \"ambivalent.\" Choice A is incorrect because the residents thought about the ferry often and had strong feelings about it, so they were not indifferent. Choice B is incorrect because the residents also welcomed the visitors' spending, so their feelings were not purely hostile. Choice C is incorrect because \"credulous\" means too ready to believe things, and the text concerns the residents' feelings, not their willingness to believe claims."
     },
     {
       "id": "RW-0570",

@@ -2044,6 +2044,96 @@
       "explanation": "Choice C is the best answer. The first sentence stresses how small the bookstore is, which would make it seem a poor place for events. The second sentence says it hosts popular weekly readings anyway. \"Even so\" signals that something happens despite what was just said. Choice A is incorrect because a small store would not cause big events; the events happen in spite of the small space. Choice B is incorrect because the readings are not an example of the store being small. Choice D is incorrect because hosting crowded events is not similar to having little room; it is surprising given the store's size."
     },
     {
+      "id": "RW-0540",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Every known population of the Kelso cave beetle lives in total darkness, and the species has no working eyes. Biologist Amara Venkataraman-Hollis found, however, that the beetle still carries a functioning version of a gene that, in its sighted relatives, helps build the light-sensing cells of the eye. When she examined where in the cave beetle's body the gene is active, she found it switched on not in the head but in the beetle's legs, which are covered in tiny hairs that detect vibrations. ______ the gene appears to have been put to a new use after the beetle's ancestors moved underground and lost their sight.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Thus,"
+        },
+        {
+          "id": "B",
+          "text": "Nevertheless,"
+        },
+        {
+          "id": "C",
+          "text": "For instance,"
+        },
+        {
+          "id": "D",
+          "text": "Previously,"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The text explains that a gene used for eyes in related beetles is active in the cave beetle's vibration-sensing legs instead. The last sentence draws a conclusion from this evidence: the gene has taken on a new job. \"Thus\" signals a conclusion based on what came before. Choice B is incorrect because \"Nevertheless\" signals an idea that goes against the previous sentence, but the finding about the legs supports the conclusion rather than conflicting with it. Choice C is incorrect because the last sentence is a general conclusion about the gene, not a specific example of the findings. Choice D is incorrect because \"Previously\" signals an earlier time, but the last sentence interprets Venkataraman-Hollis's findings rather than describing what happened before her research or before the gene appeared in the legs."
+    },
+    {
+      "id": "RW-0690",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "The fungus that attacks grapes in the Estrel region spreads only when leaves stay wet for more than nine hours at a time. ______ growers there prune their vines far more heavily than growers elsewhere do, so that the wind can dry the leaves by midmorning.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Similarly,"
+        },
+        {
+          "id": "B",
+          "text": "In other words,"
+        },
+        {
+          "id": "C",
+          "text": "Nevertheless,"
+        },
+        {
+          "id": "D",
+          "text": "Accordingly,"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The growers prune heavily because the fungus needs wet leaves. \"Accordingly\" introduces an action that suits the circumstances just described. Choice A is incorrect because the growers' pruning is not being compared to the spread of the fungus. Choice B is incorrect because the growers' practice is a response to the fact about the fungus, not a restatement of it. Choice C is incorrect because the heavy pruning is a sensible response to the way the fungus spreads, not something done in spite of it."
+    },
+    {
+      "id": "RW-0989",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Visitors to the greenhouse at Elvery are often told that its giant agave blooms once every hundred years. ______ it blooms once in its life, which may last anywhere from ten to thirty years, and then dies.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "For instance,"
+        },
+        {
+          "id": "B",
+          "text": "Consequently,"
+        },
+        {
+          "id": "C",
+          "text": "More accurately,"
+        },
+        {
+          "id": "D",
+          "text": "Likewise,"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The first sentence gives a popular but mistaken statement, and the second corrects it. \"More accurately\" introduces a corrected version of what was just said. Choice A is incorrect because the second sentence corrects the statement in the first instead of giving an example of it. Choice B is incorrect because the plant's real life cycle isn't a result of what visitors are told. Choice D is incorrect because the second sentence differs from what visitors are told, so it isn't a similar point."
+    },
+    {
       "id": "RW-0255",
       "section": "rw",
       "domain": "Expression of Ideas",
@@ -2494,36 +2584,6 @@
       "explanation": "Choice A is the best answer. The first sentence gives evidence, and the second offers a likely explanation of it. \"Presumably\" marks a conclusion that is probable but not certain. Choice B is incorrect because the scribe left the spaces before, not after, writing the dates that the first sentence describes. Choice C is incorrect because the second sentence interprets the evidence instead of adding to it. Choice D is incorrect because the second sentence explains the odd ink and spacing instead of contrasting with them."
     },
     {
-      "id": "RW-0540",
-      "section": "rw",
-      "domain": "Expression of Ideas",
-      "skill": "Transitions",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "Every known population of the Kelso cave beetle lives in total darkness, and the species has no working eyes. Biologist Amara Venkataraman-Hollis found, however, that the beetle still carries a functioning version of a gene that, in its sighted relatives, helps build the light-sensing cells of the eye. When she examined where in the cave beetle's body the gene is active, she found it switched on not in the head but in the beetle's legs, which are covered in tiny hairs that detect vibrations. ______ the gene appears to have been put to a new use after the beetle's ancestors moved underground and lost their sight.",
-      "prompt": "Which choice completes the text with the most logical transition?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Thus,"
-        },
-        {
-          "id": "B",
-          "text": "Nevertheless,"
-        },
-        {
-          "id": "C",
-          "text": "For instance,"
-        },
-        {
-          "id": "D",
-          "text": "Previously,"
-        }
-      ],
-      "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. The text explains that a gene used for eyes in related beetles is active in the cave beetle's vibration-sensing legs instead. The last sentence draws a conclusion from this evidence: the gene has taken on a new job. \"Thus\" signals a conclusion based on what came before. Choice B is incorrect because \"Nevertheless\" signals an idea that goes against the previous sentence, but the finding about the legs supports the conclusion rather than conflicting with it. Choice C is incorrect because the last sentence is a general conclusion about the gene, not a specific example of the findings. Choice D is incorrect because \"Previously\" signals an earlier time, but the last sentence interprets Venkataraman-Hollis's findings rather than describing what happened before her research or before the gene appeared in the legs."
-    },
-    {
       "id": "RW-0984",
       "section": "rw",
       "domain": "Expression of Ideas",
@@ -2824,36 +2884,6 @@
       "explanation": "Choice C is the best answer. The same principle, that ring width reflects rainfall, leads to both conclusions. \"By the same token\" introduces a second conclusion that rests on the reasoning just used for the first. Choice A is incorrect because wide rings in wet years are not caused by narrow rings in dry ones; both follow from the principle about rainfall. Choice B is incorrect because the second conclusion follows from the same principle as the first and does not go against it. Choice D is incorrect because wide rings are not an example of narrow rings marking a drought."
     },
     {
-      "id": "RW-0690",
-      "section": "rw",
-      "domain": "Expression of Ideas",
-      "skill": "Transitions",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "The fungus that attacks grapes in the Estrel region spreads only when leaves stay wet for more than nine hours at a time. ______ growers there prune their vines far more heavily than growers elsewhere do, so that the wind can dry the leaves by midmorning.",
-      "prompt": "Which choice completes the text with the most logical transition?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Similarly,"
-        },
-        {
-          "id": "B",
-          "text": "In other words,"
-        },
-        {
-          "id": "C",
-          "text": "Nevertheless,"
-        },
-        {
-          "id": "D",
-          "text": "Accordingly,"
-        }
-      ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. The growers prune heavily because the fungus needs wet leaves. \"Accordingly\" introduces an action that suits the circumstances just described. Choice A is incorrect because the growers' pruning is not being compared to the spread of the fungus. Choice B is incorrect because the growers' practice is a response to the fact about the fungus, not a restatement of it. Choice C is incorrect because the heavy pruning is a sensible response to the way the fungus spreads, not something done in spite of it."
-    },
-    {
       "id": "RW-0691",
       "section": "rw",
       "domain": "Expression of Ideas",
@@ -2942,36 +2972,6 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is the best answer. The second sentence adds one more thing that isn't known about the bridge. \"For that matter\" introduces a further point to which the same statement applies. Choice B is incorrect because people's ignorance of the bridge's age isn't caused by their ignorance of its designer. Choice C is incorrect because the second sentence agrees with the first that little is known about the bridge. Choice D is incorrect because the second sentence adds to the first instead of contrasting with it."
-    },
-    {
-      "id": "RW-0989",
-      "section": "rw",
-      "domain": "Expression of Ideas",
-      "skill": "Transitions",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "Visitors to the greenhouse at Elvery are often told that its giant agave blooms once every hundred years. ______ it blooms once in its life, which may last anywhere from ten to thirty years, and then dies.",
-      "prompt": "Which choice completes the text with the most logical transition?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "For instance,"
-        },
-        {
-          "id": "B",
-          "text": "Consequently,"
-        },
-        {
-          "id": "C",
-          "text": "More accurately,"
-        },
-        {
-          "id": "D",
-          "text": "Likewise,"
-        }
-      ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. The first sentence gives a popular but mistaken statement, and the second corrects it. \"More accurately\" introduces a corrected version of what was just said. Choice A is incorrect because the second sentence corrects the statement in the first instead of giving an example of it. Choice B is incorrect because the plant's real life cycle isn't a result of what visitors are told. Choice D is incorrect because the second sentence differs from what visitors are told, so it isn't a similar point."
     },
     {
       "id": "RW-0695",

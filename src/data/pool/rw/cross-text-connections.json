@@ -1804,6 +1804,156 @@
       "explanation": "Choice B is the best answer. Text 1 states that letters \"rose dramatically\" after the penny rate, and Hale explains the growth by pointing to businesses. Osei argues that cheap postage changed how working families communicated. Both accept that the rate increased letter writing; they differ about who drove the increase. Choice A is incorrect because Osei says only that \"a large share\" came from workers, and Hale credits businesses with most of the growth. Choice C is incorrect because this is Hale's view, which Osei disputes. Choice D is incorrect because Osei examined \"thousands of surviving letters\" written largely by working people."
     },
     {
+      "id": "RW-0273",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\nAfter a wildfire swept across the Calder Ridge forest, forester Mateus Brandt-Oyelaran urged that the entire burned area be replanted at once with seedlings of the pine that had dominated it before. Bare slopes erode quickly, he warned, and because the fire killed many of the trees that would have dropped seeds, waiting for the forest to regrow by itself could take decades.\n\nText 2\nEcologist Leilani Vasquez-Ito grants that erosion is a genuine danger on the steepest, most severely burned slopes, where planting may well be warranted. Across most of Calder Ridge, however, surviving trees and seeds stored in the soil are likely to restore the forest unaided. Planting a single species everywhere, she adds, would yield uniform stands more vulnerable to the next fire than the mixed forest that would otherwise return.",
+      "prompt": "Based on the texts, how would Vasquez-Ito (Text 2) most likely respond to Brandt-Oyelaran's proposal in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "She would support replanting where the burn was most severe but oppose replanting the entire area."
+        },
+        {
+          "id": "B",
+          "text": "She would reject replanting anywhere on Calder Ridge, arguing that natural regrowth will be faster than planting in every part of the forest."
+        },
+        {
+          "id": "C",
+          "text": "She would endorse replanting the entire burned area as long as several tree species are planted instead of only one."
+        },
+        {
+          "id": "D",
+          "text": "She would dismiss his concern about erosion, arguing that burned slopes generally recover without losing much soil."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Brandt-Oyelaran wants the \"entire burned area\" replanted at once. Vasquez-Ito grants that planting \"may well be warranted\" on the steepest, most severely burned slopes, but she argues that most of the forest will recover on its own and that planting one species everywhere would make the forest more vulnerable to fire. She would therefore accept limited replanting but not replanting the whole area. Choice B is incorrect because she explicitly allows planting on the most severely burned slopes and never claims natural regrowth is faster everywhere. Choice C is incorrect because her main objection is that most of the forest does not need planting at all; she never suggests planting everywhere would be acceptable with more species. Choice D is incorrect because she calls erosion \"a genuine danger\" on the steepest, most severely burned slopes, so she does not dismiss the concern."
+    },
+    {
+      "id": "RW-0274",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\nIn The Salt Orchard, novelist Kemal Arslanbek retells the seventeenth-century tragedy The Widow of Corrano. Critic Mireille Achterberg argues that the novel improves on its source by moving into the characters' private thoughts, which a play can convey only through dialogue. The widow's sudden decision to burn her husband's letters, baffling on stage, becomes fully understandable once readers follow her reasoning.\n\nText 2\nCritic Tendai Moyo-Fairweather agrees that Arslanbek writes with great skill and that the novel makes the widow's reasoning clear. But the play's power, he contends, depended partly on that very suddenness: audiences left the theater arguing about why she acted. By explaining her motives, the novel closes a question the play deliberately left open.",
+      "prompt": "Which choice best describes a difference in how Achterberg (Text 1) and Moyo-Fairweather (Text 2) view the novel's handling of the widow's decision?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Achterberg believes the novel makes the decision understandable, whereas Moyo-Fairweather believes the novel leaves the decision just as puzzling as the play did."
+        },
+        {
+          "id": "B",
+          "text": "Achterberg treats explaining the decision as a gain, while Moyo-Fairweather sees it as giving up an uncertainty that made the play powerful."
+        },
+        {
+          "id": "C",
+          "text": "Achterberg thinks a novel conveys characters' thoughts less effectively than a play, whereas Moyo-Fairweather thinks a novel conveys them more effectively."
+        },
+        {
+          "id": "D",
+          "text": "Achterberg admires the skill of Arslanbek's writing, whereas Moyo-Fairweather regards the novel as clumsily written despite its interesting subject."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Achterberg says the novel \"improves on its source\" by making the widow's decision \"fully understandable.\" Moyo-Fairweather agrees the novel explains her reasoning, but he argues that the play's power came partly from the decision's suddenness, which left audiences arguing, so explaining it \"closes a question the play deliberately left open.\" Both agree the decision is explained; they differ on whether that is a gain or a loss. Choice A is incorrect because Moyo-Fairweather agrees that the novel \"makes the widow's reasoning clear,\" so he does not think it leaves the decision puzzling. Choice C is incorrect because Achterberg says a play can convey thoughts \"only through dialogue,\" suggesting the novel does this better, and Moyo-Fairweather never compares the two forms this way. Choice D is incorrect because Moyo-Fairweather agrees that Arslanbek \"writes with great skill.\""
+    },
+    {
+      "id": "RW-0406",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\nLarge rounded boulders lie scattered across the Hallam Plain, far from any similar bedrock. Geologist Imani Sorensen has shown that their rock matches outcrops some 200 kilometers to the north, and she argues that glaciers advancing south during the last ice age carried the boulders to the plain and left them behind as the ice melted.\n\nText 2\nGeologist Tobias Mwangi-Ruiz accepts that the boulders came from the northern outcrops. But he notes that they lie in long ridges lined up with ancient channels cut into the plain, a pattern that melting glaciers rarely leave. He argues that the boulders were swept south by an enormous flood released when a glacier that had dammed a lake to the north suddenly gave way.",
+      "prompt": "Which choice best describes a difference in how Sorensen (Text 1) and Mwangi-Ruiz (Text 2) explain the presence of the boulders on the Hallam Plain?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Sorensen thinks the boulders came from outcrops to the north, whereas Mwangi-Ruiz thinks they came from bedrock beneath the plain."
+        },
+        {
+          "id": "B",
+          "text": "Sorensen thinks ice was involved in bringing the boulders to the plain, whereas Mwangi-Ruiz thinks ice played no part in it."
+        },
+        {
+          "id": "C",
+          "text": "Sorensen thinks glaciers carried the boulders to the plain, whereas Mwangi-Ruiz thinks a flood from a glacial lake did."
+        },
+        {
+          "id": "D",
+          "text": "Sorensen bases her view on how the boulders are arranged, whereas Mwangi-Ruiz bases his view on the type of rock they are made of."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Sorensen argues that advancing glaciers \"carried the boulders to the plain and left them behind as the ice melted.\" Mwangi-Ruiz argues instead that the boulders \"were swept south by an enormous flood\" released when a glacier damming a lake gave way. The two agree on where the boulders came from but disagree about what moved them. Choice A is incorrect because Mwangi-Ruiz \"accepts that the boulders came from the northern outcrops.\" Choice B is incorrect because Mwangi-Ruiz's account still involves ice: the flood was released when a glacier that dammed a lake failed. Choice D is incorrect because it reverses the evidence: Sorensen relies on matching the rock type, and Mwangi-Ruiz relies on the boulders' arrangement in ridges."
+    },
+    {
+      "id": "RW-0408",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\nBiologist Kai Osterberg found that Tarran finches living in the city of Holm let people come much closer before flying away than finches in the surrounding forests do. Chicks hatched in his laboratory from eggs collected in Holm also grew up bolder than chicks hatched there from forest eggs, even though all the chicks were raised the same way. Osterberg concludes that city finches have evolved a genetic tendency toward boldness.\n\nText 2\nBiologist Nadia Wexler accepts that Holm's finches are bolder than their forest relatives. She points out, however, that a mother bird passes hormones into her eggs and that the levels of these hormones can depend on the conditions she lives in. Such effects can shape a chick's temperament within a single generation, without any change in the birds' genes.",
+      "prompt": "Based on the texts, Osterberg (Text 1) and Wexler (Text 2) would most likely agree with which statement?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The boldness of Holm's finches results from genetic changes in the city population."
+        },
+        {
+          "id": "B",
+          "text": "Raising chicks in a laboratory removes any differences in boldness between city and forest finches."
+        },
+        {
+          "id": "C",
+          "text": "Finches in Holm tend to let people approach more closely than forest finches do."
+        },
+        {
+          "id": "D",
+          "text": "Hormones passed from mothers into eggs explain why Holm's finches are bold."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Osterberg found that Holm's finches \"let people come much closer before flying away\" than forest finches, and Wexler \"accepts that Holm's finches are bolder than their forest relatives.\" Their disagreement concerns the cause of the boldness, not whether it exists. Choice A is incorrect because Wexler offers a way the boldness could arise \"without any change in the birds' genes.\" Choice B is incorrect because Osterberg found that lab-raised chicks from city eggs were still bolder, and Wexler does not dispute this result. Choice D is incorrect because Wexler says only that maternal hormones can shape temperament, offering a possible explanation rather than a proven one, and Osterberg attributes the boldness to genes."
+    },
+    {
+      "id": "RW-0677",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Text 1\nAn animal that sees itself in a mirror with a spot of paint on its face may reach for the spot on its own body, as chimpanzees do. Dogs ignore such spots. Psychologist Lorcan Pruitt therefore concludes that dogs, unlike chimpanzees, cannot recognize themselves as individuals.\n\nText 2\nDogs, observes biologist Samira Holt, care much less about how things look than about how they smell. In her study, dogs were offered samples of their own scent, some unaltered and some with another odor added. The dogs lingered far longer over the altered samples of their own scent than over the unaltered ones, and longer than over the added odor by itself.",
+      "prompt": "Based on the texts, how would Holt (Text 2) most likely respond to Pruitt's conclusion in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "She would argue that dogs were more interested in the added odor than in their own scent."
+        },
+        {
+          "id": "B",
+          "text": "She would agree that dogs cannot recognize themselves but add that they can recognize familiar odors."
+        },
+        {
+          "id": "C",
+          "text": "She would argue that dogs ignore the paint because their eyesight is too weak for them to see it."
+        },
+        {
+          "id": "D",
+          "text": "She would argue that a test of sight is a poor one for an animal that relies on smell."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Pruitt's conclusion rests on a mirror test. Holt notes that dogs care far more about smell than sight, and in her test, dogs did react to a change in their own scent, much as chimpanzees react to a change in their reflection. Choice A is incorrect because the dogs lingered longer over altered samples of their own scent than over the added odor by itself. Choice B is incorrect because the dogs' special interest in changes to their own scent suggests that they may recognize themselves, so she would not simply agree. Choice C is incorrect because Holt says that dogs \"care much less\" about how things look, not that they are unable to see a spot of paint."
+    },
+    {
       "id": "RW-0013",
       "section": "rw",
       "domain": "Craft and Structure",
@@ -1935,7 +2085,7 @@
       "choices": [
         {
           "id": "A",
-          "text": "She would reject it, since her simulations show that ice is not needed to build a giant planet's core."
+          "text": "She would reject it for every hot Jupiter, since her simulations show that ice is not needed to build a core."
         },
         {
           "id": "B",
@@ -1951,7 +2101,7 @@
         }
       ],
       "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. Text 1 says hot Jupiters \"must\" have formed far out and migrated. Haddadi agrees that migration is \"the likeliest history for most of them,\" so she accepts the claim for the typical case, but her simulations lead her to conclude that \"some\" probably formed close to their stars, so the claim does not hold for every hot Jupiter. Choice A is incorrect because, although her simulations did build a core without ice, she still agrees that most hot Jupiters migrated; calling her response a rejection overstates the disagreement. Choice B is incorrect because, although it correctly says she accepts the claim for most hot Jupiters, the exceptions she identifies come from disks rich in dust, where cores formed without ice. Choice C is incorrect because it reverses her proportions: she thinks only some hot Jupiters formed near their stars."
+      "explanation": "Choice D is the best answer. Text 1 says hot Jupiters \"must\" have formed far out and migrated. Haddadi agrees that migration is \"the likeliest history for most of them,\" so she accepts the claim for the typical case, but her simulations lead her to conclude that \"some\" probably formed close to their stars, so the claim does not hold for every hot Jupiter. Choice A is incorrect because, although her simulations did build a core without ice, she still agrees that most hot Jupiters migrated, so she would not reject the claim for every one of them. Choice B is incorrect because, although it correctly says she accepts the claim for most hot Jupiters, the exceptions she identifies come from disks rich in dust, where cores formed without ice. Choice C is incorrect because it reverses her proportions: she thinks only some hot Jupiters formed near their stars."
     },
     {
       "id": "RW-0018",
@@ -1982,66 +2132,6 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is the best answer. Engel and Qureshi credit \"chance encounters\" with exposing colleagues to ideas they would not have sought out, and Han argues that remote teams lose \"the unplanned contact\" that leads people to combine knowledge from distant fields. Both see unplanned contact as exposing colleagues to ideas they would not otherwise meet. Choice A is incorrect because, although it matches Text 1's finding, Han measured how many patents were filed and which fields they drew on, not how often they were cited. Choice C is incorrect because this is Han's finding alone; Engel and Qureshi compare citations, not the number of patents filed. Choice D is incorrect because it applies the benefit of shared workplaces to the wrong kind of work: Han says remote teams \"remain effective\" at refining ideas within their expertise."
-    },
-    {
-      "id": "RW-0273",
-      "section": "rw",
-      "domain": "Craft and Structure",
-      "skill": "Cross-Text Connections",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "Text 1\nAfter a wildfire swept across the Calder Ridge forest, forester Mateus Brandt-Oyelaran urged that the entire burned area be replanted at once with seedlings of the pine that had dominated it before. Bare slopes erode quickly, he warned, and because the fire killed many of the trees that would have dropped seeds, waiting for the forest to regrow by itself could take decades.\n\nText 2\nEcologist Leilani Vasquez-Ito grants that erosion is a genuine danger on the steepest, most severely burned slopes, where planting may well be warranted. Across most of Calder Ridge, however, surviving trees and seeds stored in the soil are likely to restore the forest unaided. Planting a single species everywhere, she adds, would yield uniform stands more vulnerable to the next fire than the mixed forest that would otherwise return.",
-      "prompt": "Based on the texts, how would Vasquez-Ito (Text 2) most likely respond to Brandt-Oyelaran's proposal in Text 1?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "She would support replanting where the burn was most severe but oppose replanting the entire area."
-        },
-        {
-          "id": "B",
-          "text": "She would reject replanting anywhere on Calder Ridge, arguing that natural regrowth will be faster than planting in every part of the forest."
-        },
-        {
-          "id": "C",
-          "text": "She would endorse replanting the entire burned area as long as several tree species are planted instead of only one."
-        },
-        {
-          "id": "D",
-          "text": "She would dismiss his concern about erosion, arguing that burned slopes generally recover without losing much soil."
-        }
-      ],
-      "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. Brandt-Oyelaran wants the \"entire burned area\" replanted at once. Vasquez-Ito grants that planting \"may well be warranted\" on the steepest, most severely burned slopes, but she argues that most of the forest will recover on its own and that planting one species everywhere would make the forest more vulnerable to fire. She would therefore accept limited replanting but not replanting the whole area. Choice B is incorrect because she explicitly allows planting on the most severely burned slopes and never claims natural regrowth is faster everywhere. Choice C is incorrect because her main objection is that most of the forest does not need planting at all; she never suggests planting everywhere would be acceptable with more species. Choice D is incorrect because she calls erosion \"a genuine danger\" on the steepest, most severely burned slopes, so she does not dismiss the concern."
-    },
-    {
-      "id": "RW-0274",
-      "section": "rw",
-      "domain": "Craft and Structure",
-      "skill": "Cross-Text Connections",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "Text 1\nIn The Salt Orchard, novelist Kemal Arslanbek retells the seventeenth-century tragedy The Widow of Corrano. Critic Mireille Achterberg argues that the novel improves on its source by moving into the characters' private thoughts, which a play can convey only through dialogue. The widow's sudden decision to burn her husband's letters, baffling on stage, becomes fully understandable once readers follow her reasoning.\n\nText 2\nCritic Tendai Moyo-Fairweather agrees that Arslanbek writes with great skill and that the novel makes the widow's reasoning clear. But the play's power, he contends, depended partly on that very suddenness: audiences left the theater arguing about why she acted. By explaining her motives, the novel closes a question the play deliberately left open.",
-      "prompt": "Which choice best describes a difference in how Achterberg (Text 1) and Moyo-Fairweather (Text 2) view the novel's handling of the widow's decision?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Achterberg believes the novel makes the decision understandable, whereas Moyo-Fairweather believes the novel leaves the decision just as puzzling as the play did."
-        },
-        {
-          "id": "B",
-          "text": "Achterberg treats explaining the decision as a gain, while Moyo-Fairweather sees it as giving up an uncertainty that made the play powerful."
-        },
-        {
-          "id": "C",
-          "text": "Achterberg thinks a novel conveys characters' thoughts less effectively than a play, whereas Moyo-Fairweather thinks a novel conveys them more effectively."
-        },
-        {
-          "id": "D",
-          "text": "Achterberg admires the skill of Arslanbek's writing, whereas Moyo-Fairweather regards the novel as clumsily written despite its interesting subject."
-        }
-      ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. Achterberg says the novel \"improves on its source\" by making the widow's decision \"fully understandable.\" Moyo-Fairweather agrees the novel explains her reasoning, but he argues that the play's power came partly from the decision's suddenness, which left audiences arguing, so explaining it \"closes a question the play deliberately left open.\" Both agree the decision is explained; they differ on whether that is a gain or a loss. Choice A is incorrect because Moyo-Fairweather agrees that the novel \"makes the widow's reasoning clear,\" so he does not think it leaves the decision puzzling. Choice C is incorrect because Achterberg says a play can convey thoughts \"only through dialogue,\" suggesting the novel does this better, and Moyo-Fairweather never compares the two forms this way. Choice D is incorrect because Moyo-Fairweather agrees that Arslanbek \"writes with great skill.\""
     },
     {
       "id": "RW-0275",
@@ -2284,36 +2374,6 @@
       "explanation": "Choice D is the best answer. Marchetti points to the diaries' \"frank admissions of fear,\" and Thorsen \"does not deny that the diaries contain candid confessions of fear.\" They disagree about why the admissions are there, not about whether they are there. Choice A is incorrect because Thorsen's evidence, an advance payment and entries read aloud to subscribers, suggests Venn expected an audience. Choice B is incorrect because only Marchetti mentions the crossed-out passages, and she treats them as signs of private writing; Thorsen never connects them to the publisher. Choice C is incorrect because Thorsen says Venn included his confessions \"deliberately,\" not that he made them up, and Marchetti treats them as sincere."
     },
     {
-      "id": "RW-0406",
-      "section": "rw",
-      "domain": "Craft and Structure",
-      "skill": "Cross-Text Connections",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "Text 1\nLarge rounded boulders lie scattered across the Hallam Plain, far from any similar bedrock. Geologist Imani Sorensen has shown that their rock matches outcrops some 200 kilometers to the north, and she argues that glaciers advancing south during the last ice age carried the boulders to the plain and left them behind as the ice melted.\n\nText 2\nGeologist Tobias Mwangi-Ruiz accepts that the boulders came from the northern outcrops. But he notes that they lie in long ridges lined up with ancient channels cut into the plain, a pattern that melting glaciers rarely leave. He argues that the boulders were swept south by an enormous flood released when a glacier that had dammed a lake to the north suddenly gave way.",
-      "prompt": "Which choice best describes a difference in how Sorensen (Text 1) and Mwangi-Ruiz (Text 2) explain the presence of the boulders on the Hallam Plain?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Sorensen thinks the boulders came from outcrops to the north, whereas Mwangi-Ruiz thinks they came from bedrock beneath the plain."
-        },
-        {
-          "id": "B",
-          "text": "Sorensen thinks ice was involved in bringing the boulders to the plain, whereas Mwangi-Ruiz thinks ice played no part in it."
-        },
-        {
-          "id": "C",
-          "text": "Sorensen thinks glaciers carried the boulders to the plain, whereas Mwangi-Ruiz thinks a flood from a glacial lake did."
-        },
-        {
-          "id": "D",
-          "text": "Sorensen bases her view on how the boulders are arranged, whereas Mwangi-Ruiz bases his view on the type of rock they are made of."
-        }
-      ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. Sorensen argues that advancing glaciers \"carried the boulders to the plain and left them behind as the ice melted.\" Mwangi-Ruiz argues instead that the boulders \"were swept south by an enormous flood\" released when a glacier damming a lake gave way. The two agree on where the boulders came from but disagree about what moved them. Choice A is incorrect because Mwangi-Ruiz \"accepts that the boulders came from the northern outcrops.\" Choice B is incorrect because Mwangi-Ruiz's account still involves ice: the flood was released when a glacier that dammed a lake failed. Choice D is incorrect because it reverses the evidence: Sorensen relies on matching the rock type, and Mwangi-Ruiz relies on the boulders' arrangement in ridges."
-    },
-    {
       "id": "RW-0407",
       "section": "rw",
       "domain": "Craft and Structure",
@@ -2342,36 +2402,6 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is the best answer. Lemoine credits Vleck as \"the first person to describe the complete life cycle\" because her notebook lists every stage in order. Harrington points out that farmers' manuals \"decades before 1679 already listed the Danver moth's stages in order,\" so Vleck was not first. Yet he grants that her account is \"far more detailed\" and the first to illustrate every stage from living specimens. Choice B is incorrect because Harrington never suggests Vleck copied the manuals; he notes only that they came earlier. Choice C is incorrect because Text 1 says Vleck's notebook records each stage, and Harrington does not dispute this. Choice D is incorrect because Harrington cites the manuals as earlier accounts of the stages, so he would not use their instructional purpose to support Lemoine's claim."
-    },
-    {
-      "id": "RW-0408",
-      "section": "rw",
-      "domain": "Craft and Structure",
-      "skill": "Cross-Text Connections",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "Text 1\nBiologist Kai Osterberg found that Tarran finches living in the city of Holm let people come much closer before flying away than finches in the surrounding forests do. Chicks hatched in his laboratory from eggs collected in Holm also grew up bolder than chicks hatched there from forest eggs, even though all the chicks were raised the same way. Osterberg concludes that city finches have evolved a genetic tendency toward boldness.\n\nText 2\nBiologist Nadia Wexler accepts that Holm's finches are bolder than their forest relatives. She points out, however, that a mother bird passes hormones into her eggs and that the levels of these hormones can depend on the conditions she lives in. Such effects can shape a chick's temperament within a single generation, without any change in the birds' genes.",
-      "prompt": "Based on the texts, Osterberg (Text 1) and Wexler (Text 2) would most likely agree with which statement?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "The boldness of Holm's finches results from genetic changes in the city population."
-        },
-        {
-          "id": "B",
-          "text": "Raising chicks in a laboratory removes any differences in boldness between city and forest finches."
-        },
-        {
-          "id": "C",
-          "text": "Finches in Holm tend to let people approach more closely than forest finches do."
-        },
-        {
-          "id": "D",
-          "text": "Hormones passed from mothers into eggs explain why Holm's finches are bold."
-        }
-      ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. Osterberg found that Holm's finches \"let people come much closer before flying away\" than forest finches, and Wexler \"accepts that Holm's finches are bolder than their forest relatives.\" Their disagreement concerns the cause of the boldness, not whether it exists. Choice A is incorrect because Wexler offers a way the boldness could arise \"without any change in the birds' genes.\" Choice B is incorrect because Osterberg found that lab-raised chicks from city eggs were still bolder, and Wexler does not dispute this result. Choice D is incorrect because Wexler says only that maternal hormones can shape temperament, offering a possible explanation rather than a proven one, and Osterberg attributes the boldness to genes."
     },
     {
       "id": "RW-0663",
@@ -2762,36 +2792,6 @@
       ],
       "correctAnswer": "D",
       "explanation": "Choice D is the best answer. Arkwright argues that members can \"weigh the evidence\" because they never face voters. Mistry argues that the same freedom means that they never \"answer for\" what they decide. Choice A is incorrect because although the description of Arkwright is accurate, Mistry says that members face no penalty for unpopular choices, not that they avoid them. Choice B is incorrect because Arkwright does not call for replacing councils, and Mistry does not propose electing assembly members. Choice C is incorrect because Mistry was \"impressed by the seriousness\" of the members."
-    },
-    {
-      "id": "RW-0677",
-      "section": "rw",
-      "domain": "Craft and Structure",
-      "skill": "Cross-Text Connections",
-      "difficulty": "hard",
-      "type": "mcq",
-      "passage": "Text 1\nAn animal that sees itself in a mirror with a spot of paint on its face may reach for the spot on its own body, as chimpanzees do. Dogs ignore such spots. Psychologist Lorcan Pruitt therefore concludes that dogs, unlike chimpanzees, cannot recognize themselves as individuals.\n\nText 2\nDogs, observes biologist Samira Holt, care much less about how things look than about how they smell. In her study, dogs were offered samples of their own scent, some unaltered and some with another odor added. The dogs lingered far longer over the altered samples of their own scent than over the unaltered ones, and longer than over the added odor by itself.",
-      "prompt": "Based on the texts, how would Holt (Text 2) most likely respond to Pruitt's conclusion in Text 1?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "She would argue that dogs were more interested in the added odor than in their own scent."
-        },
-        {
-          "id": "B",
-          "text": "She would agree that dogs cannot recognize themselves but add that they can recognize familiar odors."
-        },
-        {
-          "id": "C",
-          "text": "She would argue that dogs ignore the paint because their eyesight is too weak for them to see it."
-        },
-        {
-          "id": "D",
-          "text": "She would argue that a test of sight is a poor one for an animal that relies on smell."
-        }
-      ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. Pruitt's conclusion rests on a mirror test. Holt notes that dogs care far more about smell than sight, and in her test, dogs did react to a change in their own scent, much as chimpanzees react to a change in their reflection. Choice A is incorrect because the dogs lingered longer over altered samples of their own scent than over the added odor by itself. Choice B is incorrect because the dogs' special interest in changes to their own scent suggests that they may recognize themselves, so she would not simply agree. Choice C is incorrect because Holt says that dogs \"care much less\" about how things look, not that they are unable to see a spot of paint."
     },
     {
       "id": "RW-0679",
