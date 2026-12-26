@@ -3122,6 +3122,426 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is the best answer. The villages near the road were also near the river, where merchants had long spoken Palo. So the pattern that Pereira describes could be due to the river trade and does not show that the road was the cause. Choice B is incorrect because Text 2 stresses that merchants had done business in Palo for a hundred years. This suggests that contact with them mattered, but not only after the road was built. Choice C is incorrect because Text 2 does not question the order in which the languages disappeared. It offers another reason for it. Choice D is incorrect because Text 2 says that the merchants came before the road, but it does not say when any language disappeared."
+    },
+    {
+      "id": "RW-1150",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nIn 1822, a lighthouse was built on Cape Stannard, whose rocks sailors had long feared. Historian Osric Bellamy has counted the wrecks. There were eleven at the cape in the twenty years before the light was lit and twenty-six in the twenty years after. The light, he concludes, was a costly failure.\n\nText 2\nBefore 1822, writes maritime historian Petra Lindgate, no captain who could help it came within thirty miles of Cape Stannard, though the route past it was the shortest way north. She has gone through the harbor books. In the 1810s, about forty ships a year passed the cape. By the 1830s, it was more than nine hundred.",
+      "prompt": "Based on the texts, how would Lindgate (Text 2) most likely respond to Bellamy's conclusion in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The light led captains to believe that the cape was less dangerous than it really was."
+        },
+        {
+          "id": "B",
+          "text": "The light was built too late to help most of the ships that used the route past the cape."
+        },
+        {
+          "id": "C",
+          "text": "The light may have made the cape safer even though more ships were lost there."
+        },
+        {
+          "id": "D",
+          "text": "The light mattered less to captains than the chance to take a shorter route did."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The number of wrecks a little more than doubled, but the number of ships that passed the cape grew more than twentyfold. Each ship was therefore much less likely to be wrecked than before, so a larger number of wrecks doesn't show that the light failed. Choice A is incorrect because Lindgate reports how many ships passed the cape, not that their captains misjudged the danger. The number of wrecks rose far less than the number of ships did. Choice B is incorrect because Text 2 says that few ships used the route before the light was built and that hundreds a year used it afterward. Choice D is incorrect because the route was the shortest way north before 1822 too, and captains avoided it until the light was built."
+    },
+    {
+      "id": "RW-1151",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nFour marble figures by Baldo Ferrin stand in the gallery at Montelario. Their faces and shoulders are finished; the rest is rough stone. Critic Yvette Lacombe finds in them the artist's whole view of life. Ferrin, she writes, set out to carve human beings who struggle to free themselves and never will.\n\nText 2\nFerrin was carving the four figures for a duke's tomb, art historian Piers Novotny reports, and he put down his tools in the month that the duke stopped paying him. He lived for thirty more years. Twice, other patrons offered him money to complete the figures. He refused, and he kept them, just as they were, in the room where he slept.",
+      "prompt": "Based on the texts, how would Novotny (Text 2) most likely respond to Lacombe's interpretation of the figures?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Ferrin left them rough because he lost interest in them once he was no longer being paid."
+        },
+        {
+          "id": "B",
+          "text": "Ferrin did not plan to leave them rough, but he may have come to want them that way."
+        },
+        {
+          "id": "C",
+          "text": "Ferrin left them rough as a protest against the way in which the duke had treated him."
+        },
+        {
+          "id": "D",
+          "text": "Ferrin always meant to leave them rough, though he could not admit this to the duke."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Ferrin stopped when the duke stopped paying, so the rough stone was not part of a plan, as Lacombe believes. But he later refused to complete the figures and kept them near him, which suggests that he had come to value them as they were. Choice A is incorrect because an artist who had lost interest in the figures would hardly have kept them in the room where he slept or refused money to complete them. Choice C is incorrect because Text 2 says when Ferrin stopped but doesn't suggest that he meant the figures as a protest. Choice D is incorrect because Ferrin stopped in the very month that the duke stopped paying him, which suggests that the figures were not meant to be left rough."
+    },
+    {
+      "id": "RW-1152",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nLater writers have called the Ashwick riot of 1712 a bloody one. Historian Desmond Farley doubts it. A chronicle of the town survives, and its author wrote down everything, from the price of candles to the loss of a cow. Of the riot he says nothing. There cannot, Farley concludes, have been much to say.\n\nText 2\nThe author of the Ashwick chronicle was paid by the town council. He gives the council's dinners in full, historian Odile Kettering observes, but he passes over the year in which the mayor went bankrupt and the night on which the treasurer left with the cash box. Had the council been able to laugh about the riot, she says, we would be reading about it.",
+      "prompt": "Based on the texts, Farley (Text 1) and Kettering (Text 2) would most likely agree with which statement?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The chronicle's silence about the riot is a clue to what the riot was like."
+        },
+        {
+          "id": "B",
+          "text": "The chronicle can be trusted to mention any event that mattered to the town."
+        },
+        {
+          "id": "C",
+          "text": "The riot was less violent than later writers have made it out to be."
+        },
+        {
+          "id": "D",
+          "text": "The author of the chronicle may not have known how serious the riot was."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Farley thinks that the author said nothing because the riot was a small matter. Kettering thinks that he said nothing because it was serious enough to embarrass the council. They draw opposite conclusions, but both treat the silence as evidence about the riot. Choice B is incorrect because Farley relies on this idea, but Kettering points out that the author passed over important events that embarrassed the council. Choice C is incorrect because this is Farley's view. Kettering suggests that the riot was no laughing matter. Choice D is incorrect because neither historian suggests that the author lacked information. Both assume that he had a reason to leave the riot out."
+    },
+    {
+      "id": "RW-1153",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nWhen Ulla Brenner restores a damaged painting, no one can find her repairs, and that is how she wants it. If a patch shows, she says, visitors do not think, \"Here is a poor restorer.\" They wonder why the painter was so careless with the sky. A restorer owes it to the painter, in her view, to leave no trace.\n\nText 2\nRestorer Mateo Sandrini paints his repairs a shade too pale, so that anyone who looks for them will find them. He likes to describe the crowds that gather before a famous harbor scene to admire its evening light. The light was added in 1962, by a restorer whose work left no trace. The painter has been thanked for it ever since.",
+      "prompt": "Based on the texts, Brenner (Text 1) and Sandrini (Text 2) would most likely agree with which statement?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Visitors should be able to tell which parts of a painting have been repaired."
+        },
+        {
+          "id": "B",
+          "text": "Visitors think less of a painting when they learn that it has been restored."
+        },
+        {
+          "id": "C",
+          "text": "Restorers who hide their repairs do so out of respect for the painter."
+        },
+        {
+          "id": "D",
+          "text": "Visitors tend to judge the painter by what is really the restorer's work."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Brenner says that visitors who notice a poor repair blame the painter for it. Sandrini says that visitors who admire a hidden repair thank the painter for it. In both cases, the painter gets the credit or the blame for what the restorer did. Choice A is incorrect because this is Sandrini's view. Brenner wants no one to be able to find her repairs. Choice B is incorrect because Brenner says that visitors blame the painter when they don't realize that they are looking at a repair. Neither restorer says how visitors feel when they learn of one. Choice C is incorrect because this is true of Brenner, but Sandrini suggests that hidden repairs mislead visitors, and he doesn't say why other restorers hide them."
+    },
+    {
+      "id": "RW-1154",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nEvery year, the library of Eastmere buys four thousand books, and every year it has to find room for them. Director Colm Whitacre has a simple rule: a book that no one has borrowed for ten years goes. A library, he says, is not a museum. What its readers do not want, it should not keep.\n\nText 2\nLibrarian Adaeze Birch made a list of four hundred books that no one at her library had borrowed for ten years. Then she looked for each of them elsewhere. A third turned out to be in no other library in the country. If she threw out a best seller by mistake, she remarks, she could have another copy by Friday.",
+      "prompt": "Based on the texts, what would Birch (Text 2) most likely say about Whitacre's rule (Text 1)?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It assumes that a book that no one borrows is a book that no one reads in the library."
+        },
+        {
+          "id": "B",
+          "text": "It treats the books that scholars need as less important than those that many people enjoy."
+        },
+        {
+          "id": "C",
+          "text": "It is hardest on the books that a library has the least chance of getting back."
+        },
+        {
+          "id": "D",
+          "text": "It would save little room, since most books that no one borrows are kept elsewhere too."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Birch found that many of the books that no one borrows can't be found in any other library, while a popular book is easy to replace. A rule that throws out unborrowed books would therefore throw out many that could never be replaced. Choice A is incorrect because Birch doesn't discuss books that are read without being borrowed. Choice B is incorrect because Birch doesn't say who needs the books on her list. She is concerned with whether other copies exist. Choice D is incorrect because Birch's point is not about room, and she stresses that a third of the books on her list are not kept anywhere else."
+    },
+    {
+      "id": "RW-1155",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nLeopold Arendt's last quartet breaks off in the middle of a phrase. For a century, players have gone on to an ending that one of his pupils supplied. Violinist Maeve Corrigan and her group simply stop. The silence is strange, she admits, but it is Arendt's own. Audiences should hear what he wrote and nothing else.\n\nText 2\nMusic historian Silvio Renard has studied the pages of Arendt's last quartet. On the final sheet, the notes run to the very edge of the paper, and the last of them is cut in two. Music paper of this kind was sold in large sheets that were folded down the middle, Renard explains. This one has been torn along the fold.",
+      "prompt": "Based on the texts, how would Renard (Text 2) most likely respond to Corrigan's way of performing the quartet (Text 1)?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It takes no account of the possibility that the pupil's ending was copied from Arendt's."
+        },
+        {
+          "id": "B",
+          "text": "It keeps out what Arendt did not write but does not give audiences all that he wrote."
+        },
+        {
+          "id": "C",
+          "text": "It is true to Arendt's wishes, since he chose to end the quartet in an unusual way."
+        },
+        {
+          "id": "D",
+          "text": "It suggests that Arendt died before he could finish a quartet that he had in fact completed."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The torn sheet and the note that is cut in two show that the music once went on. Corrigan leaves out the pupil's ending, but the silence that she takes for Arendt's own is only the place where the paper was torn. Choice A is incorrect because Renard shows that some of the music has been lost but doesn't suggest that the pupil had seen it. Choice C is incorrect because the last note is cut in two by a tear, so the quartet doesn't stop there because Arendt chose to end it that way. Choice D is incorrect because Renard shows that the music went on past the tear, not that Arendt completed the quartet, and Corrigan says nothing about when he died."
+    },
+    {
+      "id": "RW-1156",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nAt seventy, the poet Imre Sandor went back to the poems of his youth and rewrote them. Blythe Carraway's new edition of his work prints only the rewritten versions. The poems were his, she argues, and he had every right to decide how they should read. To print the early versions too would be to ignore his wishes.\n\nText 2\nImre Sandor's first book praised a war that he later came to hate. The rewritten poems do not mention it. \"I never held such opinions,\" he told an interviewer in his old age. Critic Tunde Averill does not blame him for saying so. But no one, Averill remarks, would ask a man of seventy to sit for a portrait of himself at twenty.",
+      "prompt": "Based on the texts, how would Averill (Text 2) most likely respond to Carraway's decision about the edition (Text 1)?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It respects Sandor's wishes at the cost of printing poems that are not as good."
+        },
+        {
+          "id": "B",
+          "text": "It treats Sandor more kindly than a poet who once praised a war deserves."
+        },
+        {
+          "id": "C",
+          "text": "It gives too much importance to opinions that Sandor held only when he was young."
+        },
+        {
+          "id": "D",
+          "text": "It lets the poet that Sandor became speak for the poet that he had been."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Averill compares the rewritten poems to a portrait of a young man for which an old man has posed. At seventy, Sandor could no longer show truly who he had been at twenty, so an edition with only the late versions gives a false picture of his early work. Choice A is incorrect because Averill says nothing about which versions are better as poems. Choice B is incorrect because Averill \"does not blame\" Sandor and doesn't suggest that he should be treated harshly. Choice C is incorrect because the edition leaves out the poems that express those opinions."
+    },
+    {
+      "id": "RW-1157",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nOn small islands, many kinds of beetles have no wings, though their relatives on the mainland can fly. Biologist Corwin Hale explains this by the wind. A beetle that takes to the air on a small island may be blown out to sea, he notes. Those that could not fly stayed on land and lived to have young.\n\nText 2\nBiologist Nayeli Brandvik compared sixty islands and found as many wingless beetles on the calm ones as on the windy ones. It takes a great deal of food to grow wings, she points out. On an island where there is nowhere far to go, a beetle that spends the food on eggs instead will leave more young behind.",
+      "prompt": "Based on the texts, Hale (Text 1) and Brandvik (Text 2) would most likely agree with which statement about beetles on small islands?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Those that had wings were at a disadvantage compared with those that did not."
+        },
+        {
+          "id": "B",
+          "text": "Those that live where the wind is strong are more likely than others to be wingless."
+        },
+        {
+          "id": "C",
+          "text": "Those that have no wings can live on less food than those that have wings."
+        },
+        {
+          "id": "D",
+          "text": "Those that lost their wings did so because they had little reason to fly."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. For Hale, beetles with wings risked being blown out to sea. For Brandvik, they used up food that could have gone into eggs. The two disagree about the reason, but both hold that beetles without wings left more young. Choice B is incorrect because Brandvik found as many wingless beetles on calm islands as on windy ones. Choice C is incorrect because Brandvik says that wingless beetles spend food on eggs instead of wings, not that they need less of it, and Hale doesn't discuss food. Choice D is incorrect because Hale's explanation is that flying was dangerous on small islands, not that there was little reason to do it."
+    },
+    {
+      "id": "RW-1158",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nThe great oaks of Haskett Forest are four hundred years old, and visitors come from all over to see them. Forester Gwen Tilford wants the forest left strictly alone: no cutting, no clearing, no fires. For centuries, she says, no one interfered with it, and the result is there for all to see. Why should we be the first to meddle?\n\nText 2\nIn the soil of Haskett Forest, ecologist Ravi Lundell found thin layers of charcoal, about one for every ten years from 1500 to 1890. People had been burning off the brush. He also found hardly any oaks that were less than 130 years old. Young oaks need light, he explains, and since the burning ended, the brush has left them none.",
+      "prompt": "Based on the texts, Tilford (Text 1) and Lundell (Text 2) would most likely agree with which statement about Haskett Forest?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It should be changed as little as possible from what it is today."
+        },
+        {
+          "id": "B",
+          "text": "It would lose its oldest oaks if fires were allowed to burn there."
+        },
+        {
+          "id": "C",
+          "text": "It was treated in earlier centuries in a way that was good for its oaks."
+        },
+        {
+          "id": "D",
+          "text": "It looks much as it did when its oldest oaks were still young trees."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Tilford believes that people left the forest alone and that the great oaks are the result. Lundell believes that people burned the brush and that this gave young oaks light. They disagree about what was done, but both think that it served the oaks well. Choice A is incorrect because this is Tilford's view. Lundell's findings suggest that without some burning, young oaks will not grow there. Choice B is incorrect because Lundell found that the forest was burned about every ten years while its oldest oaks were growing. Choice D is incorrect because Lundell found that the forest has changed. Brush now grows where it used to be burned off, and there are hardly any young oaks."
+    },
+    {
+      "id": "RW-1159",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nRestaurants in Port Vesper that serve the food of the Vall hills put potatoes in their lamb stew. Critic Damaris Holcomb spent a month in the hills and never met a potato. The families who left the hills for Port Vesper in the 1930s, she writes, have kept the name of the stew and forgotten how to make it.\n\nText 2\nIn the 1950s, farmers in the Vall hills gave up their vegetable fields and planted grapes, which paid far better. Food historian Jorge Amsel has collected forty recipes for lamb stew from families in the hills. The oldest, written down between 1890 and 1940, call for lamb, onions, and \"as many potatoes as there are people at the table.\"",
+      "prompt": "Based on the texts, how would Amsel (Text 2) most likely respond to Holcomb's claim about the families in Port Vesper?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The families added potatoes because they could not get what they had used in the hills."
+        },
+        {
+          "id": "B",
+          "text": "The families were free to change the stew, as cooks in the hills had always done."
+        },
+        {
+          "id": "C",
+          "text": "The families learned to use potatoes from farmers who left the hills in the 1950s."
+        },
+        {
+          "id": "D",
+          "text": "The families remember the old stew of the hills better than the hills themselves do."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The oldest recipes from the hills call for potatoes, and the families left before farmers there gave up their vegetable fields. So the restaurants in Port Vesper make the stew as it was, and it is in the hills that the potatoes have been forgotten. Choice A is incorrect because Text 2 shows that potatoes were already in the stew when these families lived in the hills. Choice B is incorrect because Text 2 suggests that the families in Port Vesper did not change the stew. Choice C is incorrect because Text 2 doesn't say that any farmers left the hills in the 1950s, only that they changed what they grew."
+    },
+    {
+      "id": "RW-1160",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nSilent films told part of their stories in words, on printed cards called titles that appeared between scenes. Film historian Casper Wynter counted the titles in sixty films made by the Halloran studio. Those from 1915 have about ninety titles each; those from 1925 have only twelve. The studio's directors, he concludes, had learned to tell a story in pictures.\n\nText 2\nThe Halloran studio kept no copies of its later films, writes archivist Noemi Strand, and the ones we have are copies that it sent abroad. The studio cut the English titles out of these, leaving a few to show what kind of lettering was wanted. The rest were to be put in by whoever bought the film, in whatever language was needed.",
+      "prompt": "Based on the texts, how would Strand (Text 2) most likely respond to Wynter's conclusion in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It ignores the possibility that the later films were made to be understood in any language."
+        },
+        {
+          "id": "B",
+          "text": "It is based on copies that do not show how many titles the later films were meant to have."
+        },
+        {
+          "id": "C",
+          "text": "It is based on too few of the studio's films to show how its directors usually worked."
+        },
+        {
+          "id": "D",
+          "text": "It gives the studio's directors credit for a change that was made by film buyers abroad."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The later films that Wynter counted are copies whose titles the studio had removed so that buyers could add their own. A small number of titles in these copies says nothing about how the directors told their stories. Choice A is incorrect because Text 2 says that buyers were to add titles in their own language, so the later films still depended on words. Choice C is incorrect because Strand's point is about what was done to the copies, not about how many films Wynter studied. Choice D is incorrect because Text 2 says that the studio itself cut the titles out and that the buyers were supposed to put titles in."
+    },
+    {
+      "id": "RW-1161",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nWhen the head of a company apologizes in words that a lawyer has written, ethicist Rowena Castell does not count it as an apology. To apologize, she argues, is to look at what one has done and to find the words for it. A person who only reads out the words has skipped the part that matters.\n\nText 2\nCouples who marry repeat promises that were written by strangers centuries ago. Sociologist Ilan Mostert has yet to hear anyone conclude that they are not married, or that those who write their own promises are more married than the rest. Everyone in the room knows who has promised what, and to whom, and will remember it.",
+      "prompt": "Based on the texts, how would Mostert (Text 2) most likely respond to Castell's argument about apologies (Text 1)?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "What matters in an apology is that a person is bound by the words, not that the person found them."
+        },
+        {
+          "id": "B",
+          "text": "What matters in an apology is that it follows a form that people have used for a long time."
+        },
+        {
+          "id": "C",
+          "text": "What matters in an apology is that the person who speaks the words has thought about their meaning."
+        },
+        {
+          "id": "D",
+          "text": "What matters in an apology is that the people who were harmed by the act are willing to accept it."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. A couple's promises count because the couple has made them before others who will hold them to it, no matter who wrote the words. By the same reasoning, an apology that a lawyer has written can still be a real one if the person who speaks it takes responsibility by doing so. Choice B is incorrect because Mostert says that couples who write their own promises are just as married, so an old form isn't necessary. Choice C is incorrect because this is closer to Castell's view. Mostert doesn't mention what couples think about as they speak. Choice D is incorrect because Mostert mentions people who hear and remember a promise, not people who accept or refuse one."
+    },
+    {
+      "id": "RW-1162",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nSince 1970, members of the Fellbrook Bird Society have written down the date on which the first swallow of the spring is seen in the county. In the 1970s, it was usually about April 20. Now it is usually about April 8. Swallows, the society's newsletter reports, are coming back twelve days earlier than they used to.\n\nText 2\nBirds of one species do not arrive together, ecologist Renske Adomako points out. They come over many weeks, a few of them well ahead of the rest, and one small bird over a wide marsh is easily missed. She adds that the Fellbrook Bird Society had nineteen members in 1970 and that it now has more than six hundred.",
+      "prompt": "Based on the texts, how would Adomako (Text 2) most likely respond to the report in the newsletter (Text 1)?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Most swallows arrive when they always did, but a few have begun to come earlier."
+        },
+        {
+          "id": "B",
+          "text": "Swallows have become more common in the county, so the first one is seen sooner."
+        },
+        {
+          "id": "C",
+          "text": "Swallows now arrive over a longer period each spring than they did in the 1970s."
+        },
+        {
+          "id": "D",
+          "text": "Some swallows may have been arriving in early April all along without being seen."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. A few birds come well ahead of the rest and are easily missed. Nineteen people would have been likely to miss them, but six hundred would not. So the earlier dates may show only that more people are looking. Choice A is incorrect because Adomako suggests that a few birds have always come well ahead of the rest, not that they have only now begun to. Choice B is incorrect because it is the number of members, not the number of swallows, that Text 2 says has grown. Choice C is incorrect because Adomako says that swallows arrive over many weeks but not that this period has changed."
+    },
+    {
+      "id": "RW-1163",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "Text 1\nCartographer Ines Abarca tells her students that a map is made with an eraser. Beginners put in everything they know, and no one can find the road. A good mapmaker, she says, takes out whatever is not needed. What is left is no less true for being simple.\n\nText 2\nThe royal survey of Sarre, finished in 1790, is still admired for its clean lines. It shows every field in the province and not one well. Its makers had been sent to find out what could be taxed, notes geographer Halima Drostan, and a well could not. To the herders of Sarre, who traveled from well to well, it was a map of nowhere.",
+      "prompt": "Based on the texts, what would Drostan (Text 2) most likely say about Abarca's advice (Text 1)?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It encourages mapmakers to care more about how a map looks than about how well it works."
+        },
+        {
+          "id": "B",
+          "text": "It would have led the makers of the royal survey to show the wells as well as the fields."
+        },
+        {
+          "id": "C",
+          "text": "It does not settle whose needs should decide what a map leaves out."
+        },
+        {
+          "id": "D",
+          "text": "It is sound for maps that travelers use but not for maps that are made for a government."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The survey left out the wells because the tax collectors had no use for them, but the herders could not do without them. What is \"not needed\" depends on who will use the map, and Abarca's advice leaves that open. Choice A is incorrect because Abarca wants maps to be simple so that people can find the road. Her advice is about use, not looks. Choice B is incorrect because the makers of the survey did take out what they did not need, and that was the wells. Choice D is incorrect because the herders were travelers, and the government's map failed them. Drostan's point is that different users need different things, not that one kind of map should be simple and another should not."
     }
   ]
 }
