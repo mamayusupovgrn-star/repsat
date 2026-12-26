@@ -1448,6 +1448,124 @@
         "displayAnswer": "160"
       },
       "explanation": "The increase from $t = 1$ to $t = 2$ is $ab^2 - ab = ab(b - 1) = 120$. The increase from $t = 2$ to $t = 3$ is $ab^3 - ab^2 = ab^2(b - 1) = 180$. Dividing the second equation by the first gives $b = \\frac{180}{120} = 1.5$. Then $a(1.5)(0.5) = 120$, so $0.75a = 120$ and $a = 160$. To check, the model gives $240$, $360$, and $540$ for $t = 1$, $2$, and $3$."
+    },
+    {
+      "id": "M-1086",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: models and scatterplots",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "An exponential model predicts the value of a machine $t$ years after it was bought. The value that the model predicts for $t = 2$ is $36\\%$ less than the value that it predicts for $t = 0$. The value that the model predicts for $t = 3$ is what percent less than the value that it predicts for $t = 0$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$48.8\\%$"
+        },
+        {
+          "id": "B",
+          "text": "$51.2\\%$"
+        },
+        {
+          "id": "C",
+          "text": "$54\\%$"
+        },
+        {
+          "id": "D",
+          "text": "$59.04\\%$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. In an exponential model, the value is multiplied by the same number $b$ each year. The value for $t = 2$ is $100\\% - 36\\% = 64\\%$ of the value for $t = 0$, so $b^2 = 0.64$ and $b = 0.8$. The value for $t = 3$ is $0.8^3 = 0.512$, or $51.2\\%$, of the value for $t = 0$, so it is $48.8\\%$ less.\n\nChoice B is incorrect. The value for $t = 3$ is $51.2\\%$ of the value for $t = 0$. The question asks how much less it is.\n\nChoice C is incorrect. This treats the decrease as $18\\%$ of the original value each year. In an exponential model, the value decreases by the same percent of the previous year's value, not by the same amount.\n\nChoice D is incorrect. This is the percent decrease from $t = 0$ to $t = 4$, because $1 - 0.64^2 = 0.5904$."
+    },
+    {
+      "id": "M-1087",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: models and scatterplots",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A quadratic model predicts the yield of a field, in bushels per acre, from the number of bags of fertilizer used on it. The model predicts the same yield, $62$ bushels per acre, for $5$ bags and for $17$ bags. The greatest yield that the model predicts is $80$ bushels per acre. What yield, in bushels per acre, does the model predict for $14$ bags?",
+      "acceptedAnswers": {
+        "exactRational": "151/2",
+        "acceptedDecimals": [
+          "75.5"
+        ],
+        "displayAnswer": "151/2 (or 75.5)"
+      },
+      "explanation": "The graph of a quadratic model is symmetric, so the greatest yield is predicted for $\\frac{5 + 17}{2} = 11$ bags. The model has the form $y = a(x - 11)^2 + 80$. Since $y = 62$ when $x = 5$, $36a + 80 = 62$ and $a = -0.5$. For $x = 14$, $y = -0.5(3)^2 + 80 = 75.5$."
+    },
+    {
+      "id": "M-1088",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: models and scatterplots",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The table shows five data points. A model for the data is $y = 2.5x + 4$. For how many of the five data points do the actual $y$-value and the $y$-value predicted by the model differ by more than $10\\%$ of the actual $y$-value?",
+      "assets": [
+        {
+          "id": "M-1088-T1",
+          "kind": "table",
+          "title": "Five data points",
+          "altText": "Table of five data points: x is 2, y is 10; x is 4, y is 12.5; x is 6, y is 20; x is 8, y is 27; x is 10, y is 26.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Five data points",
+            "headers": [
+              "$x$",
+              "$y$"
+            ],
+            "rows": [
+              [
+                "$2$",
+                "$10$"
+              ],
+              [
+                "$4$",
+                "$12.5$"
+              ],
+              [
+                "$6$",
+                "$20$"
+              ],
+              [
+                "$8$",
+                "$27$"
+              ],
+              [
+                "$10$",
+                "$26$"
+              ]
+            ]
+          }
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "3",
+        "acceptedDecimals": [
+          "3"
+        ],
+        "displayAnswer": "3"
+      },
+      "explanation": "For the $x$-values in the table, the model predicts $9$, $14$, $19$, $24$, and $29$. The differences from the actual $y$-values are $1$, $1.5$, $1$, $3$, and $3$. As percents of the actual $y$-values, these are $\\frac{1}{10} = 10\\%$, $\\frac{1.5}{12.5} = 12\\%$, $\\frac{1}{20} = 5\\%$, $\\frac{3}{27} \\approx 11.1\\%$, and $\\frac{3}{26} \\approx 11.5\\%$. Three of these are greater than $10\\%$. The first is equal to $10\\%$, not greater."
+    },
+    {
+      "id": "M-1089",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: models and scatterplots",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A line of best fit for $6$ data points has the equation $y = 2x + 5$. For each data point, the $y$-value predicted by the line is subtracted from the actual $y$-value. The sum of the $6$ differences is $0$. For five of the data points, the differences are $1.5$, $-2$, $0.5$, $-1$, and $-0.5$. The $x$-value of the sixth data point is $7$. What is the actual $y$-value of the sixth data point?",
+      "acceptedAnswers": {
+        "exactRational": "41/2",
+        "acceptedDecimals": [
+          "20.5"
+        ],
+        "displayAnswer": "41/2 (or 20.5)"
+      },
+      "explanation": "The five given differences add up to $1.5 - 2 + 0.5 - 1 - 0.5 = -1.5$, so the sixth difference is $1.5$. For $x = 7$, the line predicts $2(7) + 5 = 19$. The actual $y$-value is $1.5$ greater than the predicted value, so it is $19 + 1.5 = 20.5$."
     }
   ]
 }

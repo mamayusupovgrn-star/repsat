@@ -1365,6 +1365,144 @@
         "displayAnswer": "72"
       },
       "explanation": "Each interior angle of a regular pentagon measures $\\frac{(5 - 2)(180^\\circ)}{5} = 108^\\circ$. In triangle $ABC$, $AB = BC$ and angle $B$ measures $108^\\circ$, so angle $BAC$ measures $\\frac{180^\\circ - 108^\\circ}{2} = 36^\\circ$. In the same way, in triangle $ABE$, $AB = AE$, so angle $ABE$ measures $36^\\circ$. Angle $APE$ is an exterior angle of triangle $ABP$, so its measure is the sum of the measures of angles $PAB$ and $ABP$, which is $36^\\circ + 36^\\circ = 72^\\circ$."
+    },
+    {
+      "id": "M-1076",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In trapezoid $ABCD$, side $\\overline{AB}$ is parallel to side $\\overline{DC}$, and diagonals $\\overline{AC}$ and $\\overline{BD}$ intersect at point $P$. The length of $\\overline{AB}$ is $12$, the length of $\\overline{DC}$ is $18$, and the area of triangle $ABP$ is $24$. What is the area of triangle $BCP$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$24$"
+        },
+        {
+          "id": "B",
+          "text": "$36$"
+        },
+        {
+          "id": "C",
+          "text": "$39$"
+        },
+        {
+          "id": "D",
+          "text": "$54$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Since $\\overline{AB}$ is parallel to $\\overline{DC}$, triangles $ABP$ and $CDP$ are similar, so $\\frac{PC}{AP} = \\frac{18}{12} = \\frac{3}{2}$. Triangles $ABP$ and $BCP$ have bases $\\overline{AP}$ and $\\overline{PC}$ on the same line and the same height from $B$, so their areas are in the same ratio as those bases. The area of triangle $BCP$ is $\\frac{3}{2}(24) = 36$.\n\nChoice A is incorrect. This is the area of triangle $ABP$. The two triangles would have equal areas only if $AP$ and $PC$ were equal.\n\nChoice C is incorrect. This is the mean of the areas of triangle $ABP$ and triangle $CDP$.\n\nChoice D is incorrect. This is the area of triangle $CDP$, which is similar to triangle $ABP$."
+    },
+    {
+      "id": "M-1077",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In triangle $ABC$, $AB = AC$. The perimeter of the triangle is $30$ centimeters, and the length, in centimeters, of each side is a whole number. How many different values are possible for the length of $\\overline{AB}$?",
+      "acceptedAnswers": {
+        "exactRational": "7",
+        "acceptedDecimals": [
+          "7"
+        ],
+        "displayAnswer": "7"
+      },
+      "explanation": "Let $x$ be the length of $\\overline{AB}$, in centimeters. Then $BC = 30 - 2x$. This length must be greater than $0$, so $x < 15$. It must also be less than $AB + AC = 2x$, so $30 - 2x < 2x$ and $x > 7.5$. The whole numbers from $8$ through $14$ are possible, which is $7$ values."
+    },
+    {
+      "id": "M-1078",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In triangle $ABC$, the measure of angle $B$ is $72^\\circ$ and the measure of angle $C$ is $38^\\circ$. Points $D$ and $E$ lie on side $\\overline{BC}$ so that $\\overline{AD}$ is perpendicular to $\\overline{BC}$ and $\\overline{AE}$ bisects angle $BAC$. What is the measure of angle $DAE$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$17^\\circ$"
+        },
+        {
+          "id": "B",
+          "text": "$18^\\circ$"
+        },
+        {
+          "id": "C",
+          "text": "$34^\\circ$"
+        },
+        {
+          "id": "D",
+          "text": "$35^\\circ$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The measure of angle $BAC$ is $180^\\circ - 72^\\circ - 38^\\circ = 70^\\circ$, so the measure of angle $BAE$ is $35^\\circ$. In right triangle $ABD$, the measure of angle $BAD$ is $90^\\circ - 72^\\circ = 18^\\circ$. Therefore the measure of angle $DAE$ is $35^\\circ - 18^\\circ = 17^\\circ$.\n\nChoice B is incorrect. This is the measure of angle $BAD$.\n\nChoice C is incorrect. This is the difference between the measures of angle $B$ and angle $C$. The measure of angle $DAE$ is half of this difference.\n\nChoice D is incorrect. This is the measure of angle $BAE$, which is half of angle $BAC$."
+    },
+    {
+      "id": "M-1079",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In triangle $ABC$, point $D$ lies on side $\\overline{BC}$ so that $BD = \\frac{2}{3}DC$, and point $E$ is the midpoint of $\\overline{AD}$. If the area of triangle $BDE$ is $14$, what is the area of triangle $ABC$?",
+      "acceptedAnswers": {
+        "exactRational": "70",
+        "acceptedDecimals": [
+          "70"
+        ],
+        "displayAnswer": "70"
+      },
+      "explanation": "Since $E$ is the midpoint of $\\overline{AD}$, triangles $BDE$ and $ABE$ have equal areas, so the area of triangle $ABD$ is $2(14) = 28$. Since $BD = \\frac{2}{3}DC$, $BD$ is $\\frac{2}{5}$ of $BC$. Triangles $ABD$ and $ABC$ have the same height from $A$, so the area of triangle $ABD$ is $\\frac{2}{5}$ of the area of triangle $ABC$. The area of triangle $ABC$ is $\\frac{5}{2}(28) = 70$."
+    },
+    {
+      "id": "M-1080",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In triangle $ABC$, angle $C$ is a right angle. Point $D$ lies on $\\overline{AB}$ so that $\\overline{CD}$ is perpendicular to $\\overline{AB}$. If $AD = 9$ and $DB = 16$, what is the perimeter of triangle $ABC$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$36$"
+        },
+        {
+          "id": "B",
+          "text": "$48$"
+        },
+        {
+          "id": "C",
+          "text": "$60$"
+        },
+        {
+          "id": "D",
+          "text": "$72$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Angle $ACD$ and angle $B$ have the same measure, so right triangles $ACD$ and $CBD$ are similar. Then $\\frac{AD}{CD} = \\frac{CD}{DB}$, so $CD^2 = 9(16) = 144$ and $CD = 12$. By the Pythagorean theorem, $AC = \\sqrt{9^2 + 12^2} = 15$ and $BC = \\sqrt{16^2 + 12^2} = 20$. Since $AB = 9 + 16 = 25$, the perimeter is $15 + 20 + 25 = 60$.\n\nChoice A is incorrect. This is the perimeter of triangle $ACD$.\n\nChoice B is incorrect. This is the perimeter of triangle $BCD$.\n\nChoice D is incorrect. This is the sum of the three sides of triangle $ABC$ and the length of $\\overline{CD}$, which is not a side of the triangle."
+    },
+    {
+      "id": "M-1081",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A square, a regular pentagon, and a regular polygon with $n$ sides share one vertex. The three polygons do not overlap, and together they completely fill the space around that vertex. What is the value of $n$?",
+      "acceptedAnswers": {
+        "exactRational": "20",
+        "acceptedDecimals": [
+          "20"
+        ],
+        "displayAnswer": "20"
+      },
+      "explanation": "Each angle of the square measures $90^\\circ$, and each angle of the regular pentagon measures $\\frac{(5 - 2)180^\\circ}{5} = 108^\\circ$. The angles around the vertex add up to $360^\\circ$, so each angle of the third polygon measures $360^\\circ - 90^\\circ - 108^\\circ = 162^\\circ$. Each of its exterior angles measures $180^\\circ - 162^\\circ = 18^\\circ$, so $n = \\frac{360}{18} = 20$."
     }
   ]
 }

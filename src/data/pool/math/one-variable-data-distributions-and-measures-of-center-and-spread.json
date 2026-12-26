@@ -1479,6 +1479,86 @@
         "displayAnswer": "3"
       },
       "explanation": "The mean is $\\frac{38 + x}{5}$. The median depends on where $x$ falls. If $x \\le 9$, the median is $9$, so $38 + x = 45$ and $x = 7$, which is at most $9$. If $9 < x < 10$, the median is $x$, so $38 + x = 5x$ and $x = 9.5$, which is between $9$ and $10$. If $x \\ge 10$, the median is $10$, so $38 + x = 50$ and $x = 12$, which is at least $10$. So there are $3$ possible values of $x$: $7$, $9.5$, and $12$."
+    },
+    {
+      "id": "M-1082",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A data set consists of $8$ numbers. If the greatest number is removed, the mean of the remaining $7$ numbers is $3$ less than the mean of the original data set. If instead the least number is removed, the mean of the remaining $7$ numbers is $2$ greater than the mean of the original data set. What is the range of the original data set?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$5$"
+        },
+        {
+          "id": "B",
+          "text": "$14$"
+        },
+        {
+          "id": "C",
+          "text": "$21$"
+        },
+        {
+          "id": "D",
+          "text": "$35$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Let $m$ be the original mean. The sum of the $8$ numbers is $8m$. Without the greatest number, the sum is $7(m - 3)$, so the greatest number is $8m - 7(m - 3) = m + 21$. Without the least number, the sum is $7(m + 2)$, so the least number is $8m - 7(m + 2) = m - 14$. The range is $(m + 21) - (m - 14) = 35$.\n\nChoice A is incorrect. This is the difference between the means of the two sets of $7$ numbers. The range is the difference between the greatest and the least number.\n\nChoice B is incorrect. This is how much less the least number is than the original mean.\n\nChoice C is incorrect. This is how much greater the greatest number is than the original mean."
+    },
+    {
+      "id": "M-1083",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A data set consists of $5$ positive integers. The mean of the data set is $8$, the median is $8$, and the only mode is $11$. What is the greatest possible range of the data set?",
+      "acceptedAnswers": {
+        "exactRational": "8",
+        "acceptedDecimals": [
+          "8"
+        ],
+        "displayAnswer": "8"
+      },
+      "explanation": "The mode, $11$, must appear at least twice, and only two values can be to the right of the median, so the values in order are $a$, $b$, $8$, $11$, $11$. The sum is $5(8) = 40$, so $a + b = 10$. The value $11$ is the only mode, so $b$ cannot be $8$, because then $8$ would also appear twice. The greatest possible value of $b$ is $7$, which makes $a = 3$. The greatest possible range is $11 - 3 = 8$."
+    },
+    {
+      "id": "M-1084",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A teacher changes each score $s$ on a test to a new score of $cs + d$, where $c$ and $d$ are constants and $c > 0$. The original scores have a mean of $62$ and a range of $40$. The new scores have a mean of $80$ and a range of $50$. What is the new score of a student whose original score is $70$?",
+      "acceptedAnswers": {
+        "exactRational": "90",
+        "acceptedDecimals": [
+          "90"
+        ],
+        "displayAnswer": "90"
+      },
+      "explanation": "Adding $d$ to every score does not change the range, so $40c = 50$ and $c = 1.25$. The mean changes in the same way as each score, so $1.25(62) + d = 80$, which gives $d = 2.5$. The new score is $1.25(70) + 2.5 = 90$."
+    },
+    {
+      "id": "M-1085",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The mean of $10$ numbers is $50$. Exactly $3$ of the numbers are greater than $50$, and the mean of these $3$ numbers is $62$. Exactly $1$ of the numbers is equal to $50$. What is the mean of the numbers that are less than $50$?",
+      "acceptedAnswers": {
+        "exactRational": "44",
+        "acceptedDecimals": [
+          "44"
+        ],
+        "displayAnswer": "44"
+      },
+      "explanation": "The sum of the $10$ numbers is $10(50) = 500$. The $3$ numbers greater than $50$ have a sum of $3(62) = 186$, and one number is $50$. The other $10 - 3 - 1 = 6$ numbers have a sum of $500 - 186 - 50 = 264$, so their mean is $\\frac{264}{6} = 44$."
     }
   ]
 }

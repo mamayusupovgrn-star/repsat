@@ -1407,6 +1407,64 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is correct. The students were randomly assigned, so the difference can be credited to what the two groups did. The groups differed in both the study method and the study time, so the study supports a conclusion only about the two together.\n\nChoice A is incorrect. Group 1 also studied for twice as long, so the study does not show that the app by itself made the difference.\n\nChoice C is incorrect. All of the difference might be due to the app or all of it to the extra time. The study can't separate them.\n\nChoice D is incorrect. Since the students were randomly assigned, the study does show that one combination of method and time caused greater improvement than the other."
+    },
+    {
+      "id": "M-1069",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "Of the bicycle trips in a city that ended in an accident last year, $70\\%$ were made by cyclists who were wearing a helmet. A blogger concluded that a bicycle trip in the city was more likely to end in an accident if the cyclist was wearing a helmet than if the cyclist was not. Which additional fact about last year, if true, would best show that the blogger's conclusion is incorrect?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Of all the bicycle trips in the city, $55\\%$ were made by cyclists who were wearing a helmet."
+        },
+        {
+          "id": "B",
+          "text": "Of all the bicycle trips in the city, $85\\%$ were made by cyclists who were wearing a helmet."
+        },
+        {
+          "id": "C",
+          "text": "Of the trips that ended in an accident, $30\\%$ were made by cyclists who were not wearing a helmet."
+        },
+        {
+          "id": "D",
+          "text": "Of all the bicycle trips in the city, fewer than $1\\%$ ended in an accident of any kind."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. To compare the two kinds of trips, you need to know how common helmets were on all trips. If $85\\%$ of all trips but only $70\\%$ of the trips with an accident were made with a helmet, then trips with a helmet ended in an accident less often than would be expected from their number, and trips without a helmet ended in one more often.\n\nChoice A is incorrect. If only $55\\%$ of all trips but $70\\%$ of the trips with an accident were made with a helmet, trips with a helmet would have been more likely to end in an accident. This fact would support the blogger's conclusion.\n\nChoice C is incorrect. This only restates the given percent, because $100\\% - 70\\% = 30\\%$. It does not tell how common helmets were on all trips.\n\nChoice D is incorrect. This shows that accidents were rare, but it does not compare trips with a helmet and trips without one."
+    },
+    {
+      "id": "M-1070",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In a study of a city's adults, those who took a certain vitamin every day had a lower mean blood pressure than those who did not take it. The researchers then separated the adults into age groups. Within every age group, the mean blood pressure of those who took the vitamin was about the same as the mean blood pressure of those who did not. Which statement best explains both results?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The vitamin lowered blood pressure by about the same amount for the adults in every age group."
+        },
+        {
+          "id": "B",
+          "text": "The mean blood pressure of the adults in the study was about the same in every age group."
+        },
+        {
+          "id": "C",
+          "text": "The adults who took the vitamin made up the same percent of the adults in every age group."
+        },
+        {
+          "id": "D",
+          "text": "The adults who took the vitamin were more often in age groups with a lower mean blood pressure."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Within each age group, taking the vitamin made no difference. The overall difference must come from the ages of the two sets of adults: those who took the vitamin were more often in age groups in which blood pressure is lower. Age is a confounding variable in this study.\n\nChoice A is incorrect. If this were true, the adults who took the vitamin would have had a lower mean blood pressure within each age group.\n\nChoice B is incorrect. If this were true, there would have been no difference within the age groups and no difference between them, so the overall means would have been about the same.\n\nChoice C is incorrect. If this were true, the adults who took the vitamin and those who did not would have had the same mix of ages, and their mean blood pressures would have been about the same overall."
     }
   ]
 }
