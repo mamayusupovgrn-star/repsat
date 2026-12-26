@@ -1,15 +1,19 @@
 import { addDays } from "../../progress/dates";
 import type { ActivityLog } from "../../progress/activity";
+import { Liquid } from "../app/Liquid";
 
-const WEEKDAYS = ["M", "T", "W", "T", "F", "S", "S"];
+const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
-/** Days in a row, and this week Monday to Sunday */
+/** Days in a row, and this week Monday to Sunday: a tank a day, full once something was practiced */
 export function StreakCard({ log, today, current, longest }: { log: ActivityLog; today: string; current: number; longest: number }) {
   const [y, m, d] = today.split("-").map(Number);
   const monday = addDays(today, -((new Date(y, m - 1, d).getDay() + 6) % 7));
-  const week = WEEKDAYS.map((label, i) => {
+  const week = WEEKDAYS.map((name, i) => {
     const day = addDays(monday, i);
-    return { label, day, active: (log[day] ?? 0) > 0, isToday: day === today };
+    const active = (log[day] ?? 0) > 0;
+    const isToday = day === today;
+    const state = active ? "practiced" : isToday ? "not practiced yet" : day > today ? "still to come" : "not practiced";
+    return { day, letter: name[0], active, isToday, said: `${name}, ${isToday ? "today, " : ""}${state}` };
   });
   const practicedToday = (log[today] ?? 0) > 0;
 
@@ -29,9 +33,10 @@ export function StreakCard({ log, today, current, longest }: { log: ActivityLog;
       </div>
       <ol className="a-week" aria-label="This week">
         {week.map((cell) => (
-          <li key={cell.day} data-active={cell.active} data-today={cell.isToday} title={`${cell.day}${cell.active ? ": practiced" : ""}`}>
-            <span className="a-week-dot" />
-            <span>{cell.label}</span>
+          <li key={cell.day} data-today={cell.isToday}>
+            <span className="a-day-tank">{(cell.active || cell.isToday) && <Liquid level={cell.active ? 0.78 : 0} />}</span>
+            <span aria-hidden="true">{cell.letter}</span>
+            <span className="sr-only">{cell.said}</span>
           </li>
         ))}
       </ol>

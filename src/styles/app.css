@@ -872,36 +872,61 @@
 
 .a-week {
   display: flex;
-  gap: 16px;
+  gap: 8px;
+  width: 286px;
+  max-width: 100%;
 }
 
 .a-week li {
+  position: relative;
   display: grid;
-  justify-items: center;
+  flex: 1 1 0;
   gap: 8px;
+  min-width: 0;
   color: var(--ink-soft);
   font-size: 13px;
+  text-align: center;
 }
 
-.a-week-dot {
-  width: 12px;
-  height: 12px;
-  border-radius: 50%;
-  background-color: var(--track);
+.a-day-tank {
+  position: relative;
+  height: 56px;
+  overflow: hidden;
+  border-radius: 12px;
+  background-color: color-mix(in srgb, var(--track) 60%, var(--ground));
+  isolation: isolate;
 }
 
-.a-week li[data-active="true"] .a-week-dot {
-  background-color: var(--go);
+/* Narrow boxes need longer and lower waves, or they look steep */
+.a-day-tank .a-liquid svg {
+  top: -4px;
+  width: 520%;
+  height: 115%;
 }
+
+.a-day-tank .a-liquid svg:first-child {
+  top: -7px;
+}
+
+/* The week fills from left to right */
+.a-week li:nth-child(2) .a-liquid > span { animation-delay: 0.2s; }
+.a-week li:nth-child(3) .a-liquid > span { animation-delay: 0.25s; }
+.a-week li:nth-child(4) .a-liquid > span { animation-delay: 0.3s; }
+.a-week li:nth-child(5) .a-liquid > span { animation-delay: 0.35s; }
+.a-week li:nth-child(6) .a-liquid > span { animation-delay: 0.4s; }
+.a-week li:nth-child(7) .a-liquid > span { animation-delay: 0.45s; }
 
 .a-week li[data-today="true"] {
   color: var(--ink);
   font-weight: 600;
 }
 
-.a-week li[data-today="true"] .a-week-dot {
-  outline: 1.5px solid var(--ink);
-  outline-offset: 2px;
+.a-week li[data-today="true"] .a-day-tank::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  border: 1.5px solid var(--brand);
+  border-radius: inherit;
 }
 
 /* Test date: one quiet line that opens */
