@@ -441,6 +441,292 @@
       "explanation": "Choice D is correct. The post and its shadow form a triangle that is similar to the triangle formed by the tree and its shadow. If the tree is $h$ feet tall, then $\\frac{h}{18} = \\frac{6}{4}$, so $h = 18(1.5) = 27$.\n\nChoice A is incorrect. This multiplies $18$ by $\\frac{4}{6}$ instead of by $\\frac{6}{4}$. The post is taller than its shadow is long, so the tree must be too.\n\nChoice B is incorrect. This adds $2$, the difference between the height of the post and the length of its shadow, to $18$. In similar triangles, ratios are equal, not differences.\n\nChoice C is incorrect. This adds the height of the post to the length of the shadow of the tree."
     },
     {
+      "id": "M-1342",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "In the figure, point $O$ lies on line $AB$. What is the value of $x$?",
+      "assets": [
+        {
+          "id": "M-1342-SVG1",
+          "kind": "svg",
+          "title": "Rays OC and OD above line AB",
+          "altText": "Line AB is horizontal, with point O between A and B. Rays OC and OD go up from O, with C on the left and D on the right. From left to right, angle AOC is labeled 47 degrees, angle COD is labeled x degrees, and angle DOB is labeled 68 degrees.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 320 205\" width=\"320\" height=\"205\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"320\" height=\"205\" fill=\"#FAFAFA\"/><line x1=\"25\" y1=\"170\" x2=\"295\" y2=\"170\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"160\" y1=\"170\" x2=\"71.3\" y2=\"74.9\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"160\" y1=\"170\" x2=\"208.7\" y2=\"49.5\" stroke=\"#1B2264\" stroke-width=\"2\"/><circle cx=\"160\" cy=\"170\" r=\"3\" fill=\"#1B2264\"/><text x=\"25\" y=\"192\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"295\" y=\"192\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"160\" y=\"192\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">O</text><text x=\"61.8\" y=\"69.7\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"213.6\" y=\"42.4\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">D</text><text x=\"112.1\" y=\"154.7\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">47°</text><text x=\"152\" y=\"129.7\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\"><tspan font-style=\"italic\">x</tspan>°</text><text x=\"200.7\" y=\"149.6\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">68°</text></svg>"
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "65",
+        "acceptedDecimals": [
+          "65"
+        ],
+        "displayAnswer": "65"
+      },
+      "explanation": "Angles $AOC$, $COD$, and $DOB$ together form a straight line, so their measures add up to $180^\\circ$. This means that $47 + x + 68 = 180$, so $x = 180 - 115 = 65$."
+    },
+    {
+      "id": "M-1343",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Lines $p$ and $q$ in the figure are parallel. What is the value of $x$?",
+      "assets": [
+        {
+          "id": "M-1343-SVG1",
+          "kind": "svg",
+          "title": "Parallel lines p and q crossed by line t",
+          "altText": "Two horizontal parallel lines, p on top and q below, are crossed by line t, which slants up to the right. At line p, the angle below p and to the right of t is labeled 115 degrees. At line q, the angle above q and to the right of t is labeled x degrees.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 300 240\" width=\"300\" height=\"240\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"300\" height=\"240\" fill=\"#FAFAFA\"/><line x1=\"30\" y1=\"70\" x2=\"260\" y2=\"70\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"30\" y1=\"170\" x2=\"260\" y2=\"170\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"106.7\" y1=\"220\" x2=\"199.9\" y2=\"20\" stroke=\"#1B2264\" stroke-width=\"2\"/><text x=\"276\" y=\"75\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\"><tspan font-style=\"italic\">p</tspan></text><text x=\"276\" y=\"175\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\"><tspan font-style=\"italic\">q</tspan></text><text x=\"213\" y=\"24\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\"><tspan font-style=\"italic\">t</tspan></text><text x=\"201\" y=\"95\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">115°</text><text x=\"164\" y=\"160\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\"><tspan font-style=\"italic\">x</tspan>°</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$25$"
+        },
+        {
+          "id": "B",
+          "text": "$65$"
+        },
+        {
+          "id": "C",
+          "text": "$75$"
+        },
+        {
+          "id": "D",
+          "text": "$115$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The two labeled angles are between the parallel lines and on the same side of line $t$. When the lines are parallel, the measures of such angles add up to $180^\\circ$. So $x = 180 - 115 = 65$.\n\nChoice A is incorrect. This is $115 - 90$. The two angles add up to $180^\\circ$, so $115$ must be subtracted from $180$.\n\nChoice C is incorrect. If $x$ were $75$, the two angles would add up to $190^\\circ$ instead of $180^\\circ$.\n\nChoice D is incorrect. The two labeled angles are on the same side of line $t$ and between the parallel lines. They add up to $180^\\circ$ and are not equal."
+    },
+    {
+      "id": "M-1344",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In parallelogram $ABCD$, the measure of angle $A$ is $72^\\circ$. What is the measure of angle $B$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$18^\\circ$"
+        },
+        {
+          "id": "B",
+          "text": "$72^\\circ$"
+        },
+        {
+          "id": "C",
+          "text": "$108^\\circ$"
+        },
+        {
+          "id": "D",
+          "text": "$288^\\circ$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Angles $A$ and $B$ are next to each other in the parallelogram. The measures of two such angles add up to $180^\\circ$, so the measure of angle $B$ is $180^\\circ - 72^\\circ = 108^\\circ$.\n\nChoice A is incorrect. This is $90^\\circ - 72^\\circ$. Angles that are next to each other in a parallelogram add up to $180^\\circ$, not $90^\\circ$.\n\nChoice B is incorrect. This is the measure of angle $C$, which is opposite angle $A$. Opposite angles in a parallelogram are equal.\n\nChoice D is incorrect. This is $360^\\circ - 72^\\circ$, the sum of the measures of the other three angles."
+    },
+    {
+      "id": "M-1345",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Triangle $ABC$ is congruent to triangle $DEF$, where $A$, $B$, and $C$ correspond to $D$, $E$, and $F$, respectively. If $AB = 6$, $BC = 9$, and $AC = 11$, what is the length of $\\overline{DF}$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$6$"
+        },
+        {
+          "id": "B",
+          "text": "$9$"
+        },
+        {
+          "id": "C",
+          "text": "$11$"
+        },
+        {
+          "id": "D",
+          "text": "$26$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Corresponding sides of congruent triangles have equal lengths. Point $D$ corresponds to $A$, and point $F$ corresponds to $C$, so $\\overline{DF}$ corresponds to $\\overline{AC}$. This means that $DF = AC = 11$.\n\nChoice A is incorrect. This is the length of $\\overline{AB}$, which corresponds to $\\overline{DE}$.\n\nChoice B is incorrect. This is the length of $\\overline{BC}$, which corresponds to $\\overline{EF}$.\n\nChoice D is incorrect. This is the perimeter of each triangle: $6 + 9 + 11 = 26$."
+    },
+    {
+      "id": "M-1346",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "In triangle $ABC$, $AB = AC$ and the measure of angle $A$ is $44^\\circ$. What is the measure, in degrees, of angle $B$?",
+      "acceptedAnswers": {
+        "exactRational": "68",
+        "acceptedDecimals": [
+          "68"
+        ],
+        "displayAnswer": "68"
+      },
+      "explanation": "Since $AB = AC$, the angles opposite these sides, angle $C$ and angle $B$, have equal measures. Together they measure $180^\\circ - 44^\\circ = 136^\\circ$, so angle $B$ measures $\\frac{136^\\circ}{2} = 68^\\circ$."
+    },
+    {
+      "id": "M-1347",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Two sides of a triangle have lengths of $5$ and $8$. Which of the following could NOT be the length of the third side?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$4$"
+        },
+        {
+          "id": "B",
+          "text": "$7$"
+        },
+        {
+          "id": "C",
+          "text": "$12$"
+        },
+        {
+          "id": "D",
+          "text": "$14$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The length of the third side must be less than the sum of the other two lengths, $5 + 8 = 13$, and greater than their difference, $8 - 5 = 3$. Since $14$ is greater than $13$, it could not be the length of the third side.\n\nChoice A is incorrect. Since $4$ is greater than $3$ and less than $13$, it could be the length of the third side.\n\nChoice B is incorrect. Since $7$ is greater than $3$ and less than $13$, it could be the length of the third side.\n\nChoice C is incorrect. Since $12$ is greater than $3$ and less than $13$, it could be the length of the third side."
+    },
+    {
+      "id": "M-1348",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Two lines intersect at a point and form four angles. One of the angles measures $75^\\circ$, and the angle directly opposite it measures $(3x)^\\circ$. What is the value of $x$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$25$"
+        },
+        {
+          "id": "B",
+          "text": "$35$"
+        },
+        {
+          "id": "C",
+          "text": "$75$"
+        },
+        {
+          "id": "D",
+          "text": "$105$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. When two lines intersect, the angles that are opposite each other have equal measures. So $3x = 75$, and $x = 25$.\n\nChoice B is incorrect. This comes from $3x = 105$. The angles that measure $105^\\circ$ are next to the $75^\\circ$ angle, not opposite it.\n\nChoice C is incorrect. This is the value of $3x$, not of $x$.\n\nChoice D is incorrect. This is the measure, in degrees, of each angle that is next to the $75^\\circ$ angle."
+    },
+    {
+      "id": "M-1349",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Triangle $ABC$ is similar to triangle $DEF$, where $A$, $B$, and $C$ correspond to $D$, $E$, and $F$, respectively. If $AB = 4$, $DE = 10$, and $BC = 6$, what is the length of $\\overline{EF}$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2.4$"
+        },
+        {
+          "id": "B",
+          "text": "$10$"
+        },
+        {
+          "id": "C",
+          "text": "$12$"
+        },
+        {
+          "id": "D",
+          "text": "$15$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The lengths of corresponding sides of similar triangles are proportional, so $\\frac{DE}{AB} = \\frac{EF}{BC}$. This gives $\\frac{10}{4} = \\frac{EF}{6}$, so $EF = 6(2.5) = 15$.\n\nChoice A is incorrect. This is $6\\left(\\frac{4}{10}\\right)$. Triangle $DEF$ is larger than triangle $ABC$, so $EF$ must be greater than $6$.\n\nChoice B is incorrect. This is the length of $\\overline{DE}$, which corresponds to $\\overline{AB}$, not to $\\overline{BC}$.\n\nChoice C is incorrect. This is $6 + (10 - 4)$. Corresponding sides are related by multiplying by the same number, not by adding the same number."
+    },
+    {
+      "id": "M-1350",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "What is the sum of the measures of the interior angles of a pentagon?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$360^\\circ$"
+        },
+        {
+          "id": "B",
+          "text": "$540^\\circ$"
+        },
+        {
+          "id": "C",
+          "text": "$720^\\circ$"
+        },
+        {
+          "id": "D",
+          "text": "$900^\\circ$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The sum of the measures of the interior angles of a polygon with $n$ sides is $180^\\circ(n - 2)$. A pentagon has $5$ sides, so the sum is $180^\\circ(3) = 540^\\circ$.\n\nChoice A is incorrect. This is the sum of the measures of the interior angles of a quadrilateral, which has $4$ sides.\n\nChoice C is incorrect. This is the sum of the measures of the interior angles of a hexagon, which has $6$ sides.\n\nChoice D is incorrect. This is $180^\\circ(5)$. The number of sides must be reduced by $2$ before multiplying by $180^\\circ$."
+    },
+    {
+      "id": "M-1351",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Point $M$ is the midpoint of $\\overline{AB}$. If $AM = 3x$ and $MB = x + 12$, what is the length of $\\overline{AB}$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$6$"
+        },
+        {
+          "id": "B",
+          "text": "$18$"
+        },
+        {
+          "id": "C",
+          "text": "$36$"
+        },
+        {
+          "id": "D",
+          "text": "$54$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Since $M$ is the midpoint of $\\overline{AB}$, $AM = MB$. So $3x = x + 12$, which gives $x = 6$. Then $AM = 3(6) = 18$ and $MB = 6 + 12 = 18$, so the length of $\\overline{AB}$ is $18 + 18 = 36$.\n\nChoice A is incorrect. This is the value of $x$, not the length of $\\overline{AB}$.\n\nChoice B is incorrect. This is the length of $\\overline{AM}$ and of $\\overline{MB}$, which are each half of $\\overline{AB}$.\n\nChoice D is incorrect. This is $3(18)$. The length of $\\overline{AB}$ is $2$ times $18$, not $3$ times $18$."
+    },
+    {
       "id": "M-0431",
       "section": "math",
       "domain": "Geometry and Trigonometry",
@@ -995,6 +1281,251 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is correct. A segment that joins the midpoints of two sides of a triangle is half as long as the third side. So the perimeter of triangle $DEF$ is half of the perimeter of triangle $ABC$, and the perimeter of triangle $ABC$ is $2(23) = 46$. The length of $\\overline{AC}$ is $46 - 13 - 18 = 15$.\n\nChoice A is incorrect. This is the length of the side of triangle $DEF$ that is half as long as $\\overline{AC}$.\n\nChoice B is incorrect. This is half of the perimeter of triangle $DEF$.\n\nChoice D is incorrect. This is the sum of $AB$ and $BC$."
+    },
+    {
+      "id": "M-1352",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "In the figure, point $D$ lies on $\\overline{AB}$, point $E$ lies on $\\overline{AC}$, and $\\overline{DE}$ is parallel to $\\overline{BC}$. What is the measure, in degrees, of angle $C$?",
+      "assets": [
+        {
+          "id": "M-1352-SVG1",
+          "kind": "svg",
+          "title": "Triangle ABC with segment DE parallel to side BC",
+          "altText": "Triangle ABC with A at the top, B at the bottom left and C at the bottom right. Point D is on side AB and point E is on side AC. Segment DE is parallel to side BC. Angle A is labeled 50 degrees, and angle ADE is labeled 62 degrees.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 265 262\" width=\"265\" height=\"262\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"265\" height=\"262\" fill=\"#FAFAFA\"/><polygon points=\"142.3,37.6 40,230 220,230\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"93.2\" y1=\"130\" x2=\"179.6\" y2=\"130\" stroke=\"#1B2264\" stroke-width=\"2\"/><text x=\"142\" y=\"27\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"28\" y=\"244\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"233\" y=\"244\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"80.2\" y=\"134\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">D</text><text x=\"192.6\" y=\"134\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">E</text><text x=\"141.5\" y=\"86\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">50°</text><text x=\"119.2\" y=\"124\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">62°</text></svg>"
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "68",
+        "acceptedDecimals": [
+          "68"
+        ],
+        "displayAnswer": "68"
+      },
+      "explanation": "Since $\\overline{DE}$ is parallel to $\\overline{BC}$, angle $B$ and angle $ADE$ are corresponding angles, so angle $B$ measures $62^\\circ$. The three angles of triangle $ABC$ add up to $180^\\circ$, so angle $C$ measures $180^\\circ - 50^\\circ - 62^\\circ = 68^\\circ$."
+    },
+    {
+      "id": "M-1353",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In triangle $ABC$, $AB = AC$. If $AB = 4x - 3$, $AC = 2x + 9$, and $BC = 3x$, what is the perimeter of triangle $ABC$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$6$"
+        },
+        {
+          "id": "B",
+          "text": "$21$"
+        },
+        {
+          "id": "C",
+          "text": "$42$"
+        },
+        {
+          "id": "D",
+          "text": "$60$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Since $AB = AC$, $4x - 3 = 2x + 9$. This gives $2x = 12$, so $x = 6$. Then $AB = 4(6) - 3 = 21$, $AC = 21$, and $BC = 3(6) = 18$. The perimeter is $21 + 21 + 18 = 60$.\n\nChoice A is incorrect. This is the value of $x$, not the perimeter.\n\nChoice B is incorrect. This is the length of $\\overline{AB}$ and of $\\overline{AC}$, not the perimeter.\n\nChoice C is incorrect. This is $AB + AC$. The length of $\\overline{BC}$, $18$, must also be added."
+    },
+    {
+      "id": "M-1354",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In triangle $ABC$, the measure of angle $A$ is $(3x)^\\circ$ and the measure of angle $B$ is $(2x)^\\circ$. Side $\\overline{BC}$ is extended past $C$ to point $D$, and the measure of angle $ACD$ is $130^\\circ$. What is the measure of angle $A$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$26^\\circ$"
+        },
+        {
+          "id": "B",
+          "text": "$52^\\circ$"
+        },
+        {
+          "id": "C",
+          "text": "$65^\\circ$"
+        },
+        {
+          "id": "D",
+          "text": "$78^\\circ$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Angle $ACD$ is an exterior angle of the triangle, so its measure is the sum of the measures of angles $A$ and $B$. This gives $3x + 2x = 130$, so $x = 26$. The measure of angle $A$ is $3(26)^\\circ = 78^\\circ$.\n\nChoice A is incorrect. This is the value of $x$. The measure of angle $A$ is $(3x)^\\circ$.\n\nChoice B is incorrect. This is the measure of angle $B$, $2(26)^\\circ$.\n\nChoice C is incorrect. This is half of $130^\\circ$. It would be the measure of angle $A$ if angles $A$ and $B$ had equal measures."
+    },
+    {
+      "id": "M-1355",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "The measures of the four interior angles of a quadrilateral are $x^\\circ$, $(x + 20)^\\circ$, $(x + 40)^\\circ$, and $(2x)^\\circ$. What is the measure, in degrees, of the largest of these angles?",
+      "acceptedAnswers": {
+        "exactRational": "120",
+        "acceptedDecimals": [
+          "120"
+        ],
+        "displayAnswer": "120"
+      },
+      "explanation": "The interior angles of a quadrilateral add up to $360^\\circ$. So $x + (x + 20) + (x + 40) + 2x = 360$, which gives $5x + 60 = 360$ and $x = 60$. The angles measure $60^\\circ$, $80^\\circ$, $100^\\circ$, and $120^\\circ$, so the largest measures $120^\\circ$."
+    },
+    {
+      "id": "M-1356",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In the figure, $\\overline{AB}$ is parallel to $\\overline{DE}$, and $\\overline{AE}$ and $\\overline{BD}$ intersect at point $C$. What is the length of $\\overline{CE}$?",
+      "assets": [
+        {
+          "id": "M-1356-SVG1",
+          "kind": "svg",
+          "title": "Segments AE and BD intersecting at point C",
+          "altText": "Horizontal segment AB is at the top and a longer horizontal segment DE is at the bottom. Segments AE and BD cross at point C between them, forming triangle ABC above and triangle EDC below. AB is labeled 8, AC is labeled 6, and DE is labeled 12.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 225 245\" width=\"225\" height=\"245\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"225\" height=\"245\" fill=\"#FAFAFA\"/><polygon points=\"70,40 182,40 120,107.5\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"27,208.8 195,208.8 120,107.5\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"120\" cy=\"107.5\" r=\"3\" fill=\"#1B2264\"/><text x=\"58\" y=\"38\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"195\" y=\"38\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"138\" y=\"112\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"15\" y=\"214\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">D</text><text x=\"208\" y=\"214\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">E</text><text x=\"126\" y=\"32\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">8</text><text x=\"84\" y=\"82\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">6</text><text x=\"111\" y=\"230\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">12</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$4$"
+        },
+        {
+          "id": "B",
+          "text": "$9$"
+        },
+        {
+          "id": "C",
+          "text": "$10$"
+        },
+        {
+          "id": "D",
+          "text": "$16$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Since $\\overline{AB}$ is parallel to $\\overline{DE}$, angle $A$ is equal to angle $E$ and angle $B$ is equal to angle $D$. So triangle $ABC$ is similar to triangle $EDC$, and $\\frac{CE}{AC} = \\frac{DE}{AB}$. This gives $\\frac{CE}{6} = \\frac{12}{8}$, so $CE = 9$.\n\nChoice A is incorrect. This is $6\\left(\\frac{8}{12}\\right)$. Triangle $EDC$ is the larger triangle, so $CE$ must be greater than $6$.\n\nChoice C is incorrect. This is $6 + (12 - 8)$. The sides of similar triangles are related by multiplying, not by adding.\n\nChoice D is incorrect. This is $\\frac{8(12)}{6}$, which uses the lengths in the wrong places in the proportion."
+    },
+    {
+      "id": "M-1357",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Lines $m$ and $n$ are crossed by line $t$, which intersects them at two different points. Which of the following is enough to show that line $m$ is parallel to line $n$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A pair of corresponding angles have equal measures."
+        },
+        {
+          "id": "B",
+          "text": "A pair of vertical angles have equal measures."
+        },
+        {
+          "id": "C",
+          "text": "Two angles that form a straight line have measures that add up to $180^\\circ$."
+        },
+        {
+          "id": "D",
+          "text": "The four angles where line $m$ meets line $t$ have measures that add up to $360^\\circ$."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Corresponding angles are in matching positions where line $t$ crosses the two lines. If a pair of corresponding angles have equal measures, then lines $m$ and $n$ cross line $t$ in the same direction, so they are parallel.\n\nChoice B is incorrect. Vertical angles always have equal measures, even when lines $m$ and $n$ are not parallel.\n\nChoice C is incorrect. Two angles that form a straight line always add up to $180^\\circ$, even when lines $m$ and $n$ are not parallel.\n\nChoice D is incorrect. The four angles around a point always add up to $360^\\circ$. This also says nothing about line $n$."
+    },
+    {
+      "id": "M-1358",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Angles $A$ and $B$ of triangle $ABC$ are congruent to angles $D$ and $E$ of triangle $DEF$, respectively. Which additional piece of information is enough to prove that triangle $ABC$ is congruent to triangle $DEF$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Angle $C$ is congruent to angle $F$."
+        },
+        {
+          "id": "B",
+          "text": "$AB = DE$"
+        },
+        {
+          "id": "C",
+          "text": "$AB = EF$"
+        },
+        {
+          "id": "D",
+          "text": "$AC = DE$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Sides $\\overline{AB}$ and $\\overline{DE}$ are corresponding sides, and each one is between the two given angles. When two angles and the side between them in one triangle are congruent to the corresponding parts of another triangle, the triangles are congruent.\n\nChoice A is incorrect. Three pairs of congruent angles show that the triangles are similar, but one could be larger than the other.\n\nChoice C is incorrect. Side $\\overline{AB}$ corresponds to $\\overline{DE}$, not to $\\overline{EF}$. This does not compare corresponding sides.\n\nChoice D is incorrect. Side $\\overline{AC}$ corresponds to $\\overline{DF}$, not to $\\overline{DE}$. This does not compare corresponding sides."
+    },
+    {
+      "id": "M-1359",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "The sum of the measures of the interior angles of a polygon is $1{,}260^\\circ$. How many sides does the polygon have?",
+      "acceptedAnswers": {
+        "exactRational": "9",
+        "acceptedDecimals": [
+          "9"
+        ],
+        "displayAnswer": "9"
+      },
+      "explanation": "The sum of the measures of the interior angles of a polygon with $n$ sides is $180^\\circ(n - 2)$. So $180(n - 2) = 1{,}260$, which gives $n - 2 = 7$ and $n = 9$."
+    },
+    {
+      "id": "M-1360",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In triangle $ABC$, the measure of angle $A$ is $40^\\circ$ and the measure of angle $ABC$ is $76^\\circ$. Point $D$ lies on $\\overline{AC}$ so that $\\overline{BD}$ bisects angle $ABC$. What is the measure of angle $BDC$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$38^\\circ$"
+        },
+        {
+          "id": "B",
+          "text": "$64^\\circ$"
+        },
+        {
+          "id": "C",
+          "text": "$78^\\circ$"
+        },
+        {
+          "id": "D",
+          "text": "$102^\\circ$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Since $\\overline{BD}$ bisects angle $ABC$, angle $ABD$ measures $\\frac{76^\\circ}{2} = 38^\\circ$. Angle $BDC$ is an exterior angle of triangle $ABD$, so its measure is the sum of the measures of angles $A$ and $ABD$: $40^\\circ + 38^\\circ = 78^\\circ$.\n\nChoice A is incorrect. This is the measure of angle $ABD$ and of angle $DBC$, which are each half of angle $ABC$.\n\nChoice B is incorrect. This is the measure of angle $C$: $180^\\circ - 40^\\circ - 76^\\circ = 64^\\circ$.\n\nChoice D is incorrect. This is the measure of angle $ADB$, which forms a straight line with angle $BDC$."
     },
     {
       "id": "M-0441",

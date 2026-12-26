@@ -419,6 +419,270 @@
       "explanation": "Choice B is correct. The area of the floor is $18(12) = 216$ square feet. Each tile covers $2(2) = 4$ square feet, so $\\frac{216}{4} = 54$ tiles are needed.\n\nChoice A is incorrect. This is the sum of $18$ and $12$ divided by $2$. The number of tiles depends on the area of the floor.\n\nChoice C is incorrect. This divides the area of the floor by the side length of a tile, $2$, instead of by the area of a tile, $4$.\n\nChoice D is incorrect. This is the area of the floor in square feet, not the number of tiles."
     },
     {
+      "id": "M-1322",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "A right circular cylinder has a radius of $5$ inches and a height of $4$ inches. The volume of the cylinder is $k\\pi$ cubic inches. What is the value of $k$?",
+      "acceptedAnswers": {
+        "exactRational": "100",
+        "acceptedDecimals": [
+          "100"
+        ],
+        "displayAnswer": "100"
+      },
+      "explanation": "The volume of a right circular cylinder is $\\pi r^2 h$. Here, this is $\\pi(5)^2(4) = 100\\pi$ cubic inches, so $k = 100$."
+    },
+    {
+      "id": "M-1323",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The two legs of a right triangle have lengths of $7$ centimeters and $12$ centimeters. What is the area, in square centimeters, of the triangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$19$"
+        },
+        {
+          "id": "B",
+          "text": "$21$"
+        },
+        {
+          "id": "C",
+          "text": "$38$"
+        },
+        {
+          "id": "D",
+          "text": "$42$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The legs of a right triangle are perpendicular, so one leg is the base and the other is the height. The area is $\\frac{1}{2}(7)(12) = 42$ square centimeters.\n\nChoice A is incorrect. This is the sum of the lengths of the legs, $7 + 12$.\n\nChoice B is incorrect. This is $\\frac{1}{4}(7)(12)$. It takes half of the product twice.\n\nChoice C is incorrect. This is $2(7 + 12)$, the perimeter of a rectangle with these side lengths."
+    },
+    {
+      "id": "M-1324",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The perimeter of a square is $36$ meters. What is the area, in square meters, of the square?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$9$"
+        },
+        {
+          "id": "B",
+          "text": "$36$"
+        },
+        {
+          "id": "C",
+          "text": "$72$"
+        },
+        {
+          "id": "D",
+          "text": "$81$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. All four sides of a square have the same length, so each side is $\\frac{36}{4} = 9$ meters long. The area is $9^2 = 81$ square meters.\n\nChoice A is incorrect. This is the length of one side of the square, in meters, not its area.\n\nChoice B is incorrect. This is the perimeter of the square, in meters.\n\nChoice C is incorrect. This is $2(36)$. To find the area, first find the length of one side."
+    },
+    {
+      "id": "M-1325",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "Each edge of a cube is $5$ centimeters long. What is the total surface area, in square centimeters, of the cube?",
+      "acceptedAnswers": {
+        "exactRational": "150",
+        "acceptedDecimals": [
+          "150"
+        ],
+        "displayAnswer": "150"
+      },
+      "explanation": "Each face of the cube is a square with an area of $5^2 = 25$ square centimeters. A cube has $6$ faces, so the total surface area is $6(25) = 150$ square centimeters."
+    },
+    {
+      "id": "M-1326",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A right pyramid has a square base with a side length of $6$ feet. The height of the pyramid is $10$ feet. What is the volume, in cubic feet, of the pyramid?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$60$"
+        },
+        {
+          "id": "B",
+          "text": "$120$"
+        },
+        {
+          "id": "C",
+          "text": "$180$"
+        },
+        {
+          "id": "D",
+          "text": "$360$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The volume of a pyramid is $\\frac{1}{3}$ of the area of its base times its height. The area of the base is $6^2 = 36$ square feet, so the volume is $\\frac{1}{3}(36)(10) = 120$ cubic feet.\n\nChoice A is incorrect. This is $6(10)$. The side length of the base must be squared to find the area of the base.\n\nChoice C is incorrect. This is $\\frac{1}{2}(36)(10)$. The formula for the volume of a pyramid uses $\\frac{1}{3}$, not $\\frac{1}{2}$.\n\nChoice D is incorrect. This is $36(10)$, the volume of a prism with the same base and height."
+    },
+    {
+      "id": "M-1327",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The figure shows a rectangle and a triangle that share a side. What is the total area of the figure?",
+      "assets": [
+        {
+          "id": "M-1327-SVG1",
+          "kind": "svg",
+          "title": "Rectangle with a triangle on top",
+          "altText": "A figure made of a rectangle with a triangle on top of it. The top side of the rectangle is the base of the triangle. The bottom side of the rectangle is labeled 8 and its right side is labeled 5. A dashed segment from the top vertex of the triangle meets the base of the triangle at a right angle and is labeled 3.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 290 266\" width=\"290\" height=\"266\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"290\" height=\"266\" fill=\"#FAFAFA\"/><polygon points=\"40,235 40,110 140,35 240,110 240,235\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"40\" y1=\"110\" x2=\"240\" y2=\"110\" stroke=\"#1B2264\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\"/><line x1=\"140\" y1=\"35\" x2=\"140\" y2=\"110\" stroke=\"#1B2264\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\"/><polyline points=\"140,99 151,99 151,110\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"140\" y=\"256\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">8</text><text x=\"255\" y=\"178\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">5</text><text x=\"128\" y=\"82\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">3</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$12$"
+        },
+        {
+          "id": "B",
+          "text": "$26$"
+        },
+        {
+          "id": "C",
+          "text": "$40$"
+        },
+        {
+          "id": "D",
+          "text": "$52$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The area of the rectangle is $8(5) = 40$. The triangle has a base of $8$ and a height of $3$, so its area is $\\frac{1}{2}(8)(3) = 12$. The total area is $40 + 12 = 52$.\n\nChoice A is incorrect. This is the area of the triangle only.\n\nChoice B is incorrect. This is the perimeter of the rectangle: $2(8 + 5) = 26$.\n\nChoice C is incorrect. This is the area of the rectangle only."
+    },
+    {
+      "id": "M-1328",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A rectangle is $12$ inches long and $7$ inches wide. If the length is increased by $3$ inches and the width stays the same, by how many square inches does the area of the rectangle increase?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$3$"
+        },
+        {
+          "id": "B",
+          "text": "$21$"
+        },
+        {
+          "id": "C",
+          "text": "$36$"
+        },
+        {
+          "id": "D",
+          "text": "$105$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The original area is $12(7) = 84$ square inches. The new length is $12 + 3 = 15$ inches, so the new area is $15(7) = 105$ square inches. The increase is $105 - 84 = 21$ square inches.\n\nChoice A is incorrect. This is the increase in the length, in inches, not the increase in the area.\n\nChoice C is incorrect. This is $3(12)$. The added part of the rectangle is $3$ inches by $7$ inches, not $3$ inches by $12$ inches.\n\nChoice D is incorrect. This is the new area of the rectangle, not the increase."
+    },
+    {
+      "id": "M-1329",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "A box in the shape of a right rectangular prism has inside measurements of $6$ inches by $4$ inches by $4$ inches. How many cubes with an edge length of $2$ inches are needed to fill the box completely, with no gaps?",
+      "acceptedAnswers": {
+        "exactRational": "12",
+        "acceptedDecimals": [
+          "12"
+        ],
+        "displayAnswer": "12"
+      },
+      "explanation": "The volume of the box is $6(4)(4) = 96$ cubic inches, and the volume of each cube is $2^3 = 8$ cubic inches. The number of cubes needed is $\\frac{96}{8} = 12$. They fit with no gaps: $3$ cubes along the length, $2$ along the width, and $2$ along the height."
+    },
+    {
+      "id": "M-1330",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A rectangular garden is $15$ meters long and $8$ meters wide. A fence will be built around all four sides of the garden. The fence costs $\\$12$ per meter. What is the total cost of the fence?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\$46$"
+        },
+        {
+          "id": "B",
+          "text": "$\\$276$"
+        },
+        {
+          "id": "C",
+          "text": "$\\$552$"
+        },
+        {
+          "id": "D",
+          "text": "$\\$1{,}440$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The perimeter of the garden is $2(15 + 8) = 46$ meters. At $\\$12$ per meter, the fence costs $46(12) = 552$ dollars.\n\nChoice A is incorrect. The perimeter of the garden is $46$ meters. It must be multiplied by the cost per meter.\n\nChoice B is incorrect. This is $(15 + 8)(12)$, the cost of a fence along only two sides of the garden.\n\nChoice D is incorrect. This is $15(8)(12)$. It uses the area of the garden instead of the perimeter."
+    },
+    {
+      "id": "M-1331",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A right circular cylinder has a volume of $90$ cubic inches. A right circular cone has the same radius and the same height as the cylinder. What is the volume, in cubic inches, of the cone?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$30$"
+        },
+        {
+          "id": "B",
+          "text": "$45$"
+        },
+        {
+          "id": "C",
+          "text": "$180$"
+        },
+        {
+          "id": "D",
+          "text": "$270$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The volume of a cylinder is $\\pi r^2 h$, and the volume of a cone with the same radius and height is $\\frac{1}{3}\\pi r^2 h$. The volume of the cone is $\\frac{1}{3}(90) = 30$ cubic inches.\n\nChoice B is incorrect. This is $\\frac{1}{2}$ of the volume of the cylinder. The volume of the cone is $\\frac{1}{3}$ of it.\n\nChoice C is incorrect. This is $2(90)$. The cone fits inside the cylinder, so its volume must be less than $90$ cubic inches.\n\nChoice D is incorrect. This is $3(90)$. It multiplies by $3$ instead of dividing by $3$."
+    },
+    {
       "id": "M-0401",
       "section": "math",
       "domain": "Geometry and Trigonometry",
@@ -842,6 +1106,280 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is correct. The diameter of the circle is equal to the side length of the square, $10$, so the radius of the circle is $5$. The area of the square is $10^2 = 100$ and the area of the circle is $\\pi(5)^2 = 25\\pi$. The area of the shaded region is $100 - 25\\pi$.\n\nChoice A is incorrect. This is the perimeter of the square minus the circumference of the circle, not a difference of areas.\n\nChoice C is incorrect. This subtracts the circumference of the circle, $10\\pi$, instead of its area.\n\nChoice D is incorrect. This is the area of the circle, which is the part that is not shaded."
+    },
+    {
+      "id": "M-1332",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "The area of a trapezoid is $60$ square inches, and its height is $6$ inches. One of the two parallel sides of the trapezoid is $8$ inches long. What is the length, in inches, of the other parallel side?",
+      "acceptedAnswers": {
+        "exactRational": "12",
+        "acceptedDecimals": [
+          "12"
+        ],
+        "displayAnswer": "12"
+      },
+      "explanation": "The area of a trapezoid is $\\frac{1}{2}(b_1 + b_2)h$. So $\\frac{1}{2}(8 + b)(6) = 60$, which gives $3(8 + b) = 60$. Then $8 + b = 20$, and $b = 12$."
+    },
+    {
+      "id": "M-1333",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The figure shows a window made of a rectangle with a semicircle on top. The lengths shown are in feet. The top side of the rectangle is the diameter of the semicircle. What is the area, in square feet, of the window?",
+      "assets": [
+        {
+          "id": "M-1333-SVG1",
+          "kind": "svg",
+          "title": "Rectangle with a semicircle on top",
+          "altText": "A figure made of a rectangle with a semicircle on top of it. The top side of the rectangle, shown as a dashed segment, is the diameter of the semicircle. The bottom side of the rectangle is labeled 6 and its right side is labeled 8.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 280 306\" width=\"280\" height=\"306\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"280\" height=\"306\" fill=\"#FAFAFA\"/><path d=\"M74 272 L74 96 A66 66 0 0 1 206 96 L206 272 Z\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"74\" y1=\"96\" x2=\"206\" y2=\"96\" stroke=\"#1B2264\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\"/><text x=\"140\" y=\"293\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">6</text><text x=\"221\" y=\"189\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">8</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$48 + 3\\pi$"
+        },
+        {
+          "id": "B",
+          "text": "$48 + \\frac{9}{2}\\pi$"
+        },
+        {
+          "id": "C",
+          "text": "$48 + 9\\pi$"
+        },
+        {
+          "id": "D",
+          "text": "$48 + 18\\pi$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The area of the rectangle is $6(8) = 48$ square feet. The diameter of the semicircle is $6$ feet, so its radius is $3$ feet and its area is $\\frac{1}{2}\\pi(3)^2 = \\frac{9}{2}\\pi$ square feet. The total area is $48 + \\frac{9}{2}\\pi$ square feet.\n\nChoice A is incorrect. This adds $3\\pi$, the length of the curved edge of the semicircle, instead of the area of the semicircle.\n\nChoice C is incorrect. This adds the area of a full circle with a radius of $3$ instead of half of it.\n\nChoice D is incorrect. This uses the diameter, $6$, as the radius: $\\frac{1}{2}\\pi(6)^2 = 18\\pi$."
+    },
+    {
+      "id": "M-1334",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A right rectangular prism has a square base. The height of the prism is $5$ inches, and its volume is $320$ cubic inches. What is the perimeter, in inches, of the base of the prism?",
+      "acceptedAnswers": {
+        "exactRational": "32",
+        "acceptedDecimals": [
+          "32"
+        ],
+        "displayAnswer": "32"
+      },
+      "explanation": "The area of the base is the volume divided by the height: $\\frac{320}{5} = 64$ square inches. The base is a square, so each of its sides is $\\sqrt{64} = 8$ inches long. The perimeter of the base is $4(8) = 32$ inches."
+    },
+    {
+      "id": "M-1335",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The surface area of cube B is $4$ times the surface area of cube A. The volume of cube B is how many times the volume of cube A?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2$"
+        },
+        {
+          "id": "B",
+          "text": "$4$"
+        },
+        {
+          "id": "C",
+          "text": "$8$"
+        },
+        {
+          "id": "D",
+          "text": "$64$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. If the edge length of a cube is multiplied by $k$, its surface area is multiplied by $k^2$ and its volume is multiplied by $k^3$. Since $k^2 = 4$, $k = 2$, so the volume is multiplied by $2^3 = 8$.\n\nChoice A is incorrect. The edge length of cube B is $2$ times the edge length of cube A. The question asks about the volume.\n\nChoice B is incorrect. This is how many times as great the surface area is. The volume changes by a different factor.\n\nChoice D is incorrect. This is $4^3$. It treats $4$ as the factor for the edge length instead of for the surface area."
+    },
+    {
+      "id": "M-1336",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The length of a rectangle is $5$ centimeters greater than its width. The area of the rectangle is $84$ square centimeters. What is the width, in centimeters, of the rectangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$5$"
+        },
+        {
+          "id": "B",
+          "text": "$7$"
+        },
+        {
+          "id": "C",
+          "text": "$12$"
+        },
+        {
+          "id": "D",
+          "text": "$19$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. If the width is $w$ centimeters, the length is $w + 5$ centimeters, so $w(w + 5) = 84$. This gives $w^2 + 5w - 84 = 0$, or $(w + 12)(w - 7) = 0$. The width must be positive, so $w = 7$. The length is $12$, and $7(12) = 84$.\n\nChoice A is incorrect. This is the difference between the length and the width.\n\nChoice C is incorrect. This is the length of the rectangle, in centimeters, not its width.\n\nChoice D is incorrect. This is the sum of the length and the width, $12 + 7$."
+    },
+    {
+      "id": "M-1337",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A tank in the shape of a right rectangular prism has a base that is $50$ centimeters long and $40$ centimeters wide, and the tank is $30$ centimeters tall. The water in the tank is $12$ centimeters deep. How many liters of water must be added to the tank to make the water $20$ centimeters deep? ($1$ liter is equal to $1{,}000$ cubic centimeters.)",
+      "acceptedAnswers": {
+        "exactRational": "16",
+        "acceptedDecimals": [
+          "16"
+        ],
+        "displayAnswer": "16"
+      },
+      "explanation": "The depth of the water must increase by $20 - 12 = 8$ centimeters. The volume of the added water is $50(40)(8) = 16{,}000$ cubic centimeters, which is $\\frac{16{,}000}{1{,}000} = 16$ liters."
+    },
+    {
+      "id": "M-1338",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A can has the shape of a right circular cylinder with a radius of $4$ centimeters and a height of $11$ centimeters. A paper label covers the entire curved side of the can, with no overlap, but not the top or the bottom. What is the area, in square centimeters, of the label?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$44\\pi$"
+        },
+        {
+          "id": "B",
+          "text": "$88\\pi$"
+        },
+        {
+          "id": "C",
+          "text": "$120\\pi$"
+        },
+        {
+          "id": "D",
+          "text": "$176\\pi$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. When the label is laid flat, it is a rectangle. One side is the height of the can, $11$ centimeters, and the other is the circumference of the can, $2\\pi(4) = 8\\pi$ centimeters. The area is $11(8\\pi) = 88\\pi$ square centimeters.\n\nChoice A is incorrect. This is $4(11)\\pi$. The circumference is $2\\pi r$, so a factor of $2$ is missing.\n\nChoice C is incorrect. This is the total surface area of the can. It includes the top and the bottom, which each have an area of $16\\pi$ square centimeters.\n\nChoice D is incorrect. This is $\\pi(4)^2(11)$, the volume of the can in cubic centimeters."
+    },
+    {
+      "id": "M-1339",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In the figure, $ABCD$ is a rectangle, and point $E$ lies on $\\overline{CD}$. What is the area of triangle $ABE$?",
+      "assets": [
+        {
+          "id": "M-1339-SVG1",
+          "kind": "svg",
+          "title": "Triangle ABE inside rectangle ABCD",
+          "altText": "Rectangle ABCD with A at the bottom left, B at the bottom right, C at the top right and D at the top left. Point E is on the top side, closer to D than to C. Segments AE and BE are drawn, and triangle ABE is shaded. The bottom side AB is labeled 12 and the right side BC is labeled 9.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 310 240\" width=\"310\" height=\"240\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"310\" height=\"240\" fill=\"#FAFAFA\"/><polygon points=\"45,200 261,200 261,38 45,38\" fill=\"#FAFAFA\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polygon points=\"45,200 261,200 118,38\" fill=\"#B9C8EC\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"32\" y=\"212\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"274\" y=\"212\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"274\" y=\"34\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"32\" y=\"34\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">D</text><text x=\"118\" y=\"27\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">E</text><text x=\"153\" y=\"222\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">12</text><text x=\"277\" y=\"124\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">9</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$21$"
+        },
+        {
+          "id": "B",
+          "text": "$42$"
+        },
+        {
+          "id": "C",
+          "text": "$54$"
+        },
+        {
+          "id": "D",
+          "text": "$108$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Use $\\overline{AB}$ as the base of triangle $ABE$. Point $E$ is on the opposite side of the rectangle, so the height of the triangle is equal to $BC$, which is $9$, no matter where $E$ is on $\\overline{CD}$. The area is $\\frac{1}{2}(12)(9) = 54$.\n\nChoice A is incorrect. This is the sum of the two side lengths shown, $12 + 9$.\n\nChoice B is incorrect. This is the perimeter of the rectangle: $2(12 + 9) = 42$.\n\nChoice D is incorrect. This is the area of the rectangle. The area of the triangle is half of it."
+    },
+    {
+      "id": "M-1340",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A pitcher in the shape of a right circular cylinder has an inside radius of $6$ centimeters and is filled with juice to a depth of $10$ centimeters. The juice is poured into paper cups. Each cup has the shape of a right circular cone with an inside radius of $3$ centimeters and an inside height of $8$ centimeters. How many cups can be filled completely with the juice?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$5$"
+        },
+        {
+          "id": "B",
+          "text": "$15$"
+        },
+        {
+          "id": "C",
+          "text": "$45$"
+        },
+        {
+          "id": "D",
+          "text": "$336$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The volume of the juice is $\\pi(6)^2(10) = 360\\pi$ cubic centimeters. The volume of each cup is $\\frac{1}{3}\\pi(3)^2(8) = 24\\pi$ cubic centimeters. The number of cups is $\\frac{360\\pi}{24\\pi} = 15$.\n\nChoice A is incorrect. This leaves out the $\\frac{1}{3}$ in the formula for the volume of a cone: $\\frac{360\\pi}{72\\pi} = 5$.\n\nChoice C is incorrect. This is $3(15)$. It uses the factor $\\frac{1}{3}$ for the volume of a cone twice.\n\nChoice D is incorrect. This subtracts the volumes, $360\\pi - 24\\pi = 336\\pi$, instead of dividing them."
+    },
+    {
+      "id": "M-1341",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A rectangular carpet is $4$ yards long and $3$ yards wide. What is the area, in square feet, of the carpet? ($1$ yard is equal to $3$ feet.)",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$12$"
+        },
+        {
+          "id": "B",
+          "text": "$36$"
+        },
+        {
+          "id": "C",
+          "text": "$42$"
+        },
+        {
+          "id": "D",
+          "text": "$108$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. In feet, the carpet is $4(3) = 12$ feet long and $3(3) = 9$ feet wide. Its area is $12(9) = 108$ square feet.\n\nChoice A is incorrect. This is the area of the carpet in square yards.\n\nChoice B is incorrect. This multiplies the area in square yards by $3$. One square yard is $3(3) = 9$ square feet, not $3$ square feet.\n\nChoice C is incorrect. This is the perimeter of the carpet in feet: $2(12 + 9) = 42$."
     },
     {
       "id": "M-0411",
