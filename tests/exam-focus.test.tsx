@@ -137,7 +137,7 @@ describe("keyboard focus and announcements when the test changes screen", () => 
     submit();
     expect(screen.getByRole("main", { name: "Results" })).toHaveFocus();
 
-    pressNamed(/Go again/);
+    pressNamed(/Take this set again/);
     expect(screen.getByRole("main", { name: "Question 1 of 27" })).toHaveFocus();
   });
 

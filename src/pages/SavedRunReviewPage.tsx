@@ -1,4 +1,4 @@
-import { Link, useNavigate, useParams } from "react-router";
+import { Link, useParams } from "react-router";
 import { ArrowLeft, FileQuestion } from "lucide-react";
 import { moduleRunUrl, savedRunBank, withText } from "../data/questions";
 import { scoreCompletedRun } from "../engine/scoring-engine";
@@ -8,6 +8,7 @@ import {
   loadRunHistory,
 } from "../storage/storage-service";
 import { ModuleSummaryScreen } from "../components/summary/ModuleSummaryScreen";
+import { useRunStarter } from "../components/app/useRunStarter";
 import { usePageMeta } from "../components/app/usePageMeta";
 import { savedToAccount } from "../sync/status";
 import { useSync } from "../sync/useSync";
@@ -26,7 +27,7 @@ export function SavedRunReviewPage() {
   usePageMeta("Test review");
   const signedIn = savedToAccount(useSync());
   const { runId } = useParams();
-  const navigate = useNavigate();
+  const { start, dialogs } = useRunStarter();
   const record = runId ? getCompletedRunById(runId) : null;
 
   if (!record || record.runType === "intro") {
@@ -122,8 +123,9 @@ export function SavedRunReviewPage() {
             record.runId,
             record.runType,
           )}
+          onStart={start}
           onOneMoreRun={() =>
-            navigate(
+            start(
               moduleRunUrl(
                 record.runType,
                 record.timingMode,
@@ -133,6 +135,7 @@ export function SavedRunReviewPage() {
             )
           }
         />
+        {dialogs}
     </div>
   );
 }

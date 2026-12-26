@@ -1119,6 +1119,7 @@ export function ExamRunPage({ runType }: ExamRunPageProps) {
               questions={bank.questions}
               toolUsage={toolUsage}
               onOneMoreRun={handleOneMoreRun}
+              onStart={navigate}
               earlierRuns={earlierRuns}
               build={build}
               fresh

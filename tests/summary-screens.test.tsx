@@ -39,7 +39,7 @@ describe("Stage 8 Completion, Summary & answer review", () => {
     vi.restoreAllMocks();
   });
 
-  it("renders ModuleSummaryScreen with score, pacing, Tools used, the map of answers, its review, and Go again", () => {
+  it("renders ModuleSummaryScreen with score, pacing, Tools used, the map of answers, its review, and Take this set again", () => {
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-11-27T09:00:00.000Z"));
@@ -143,8 +143,8 @@ describe("Stage 8 Completion, Summary & answer review", () => {
     ).toBeNull();
     expect(document.activeElement).toBe(question2);
 
-    // 5. Clicking "Go again →" resets cleanly to Question 1 with cleared answers
-    fireEvent.click(screen.getByRole("button", { name: /Go again/i }));
+    // 5. Clicking "Take this set again" resets cleanly to Question 1 with cleared answers
+    fireEvent.click(screen.getByRole("button", { name: /Take this set again/ }));
     expect(
       screen.getByRole("button", { name: "Question 1 of 27" }),
     ).toBeInTheDocument();

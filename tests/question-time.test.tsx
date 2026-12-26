@@ -103,7 +103,7 @@ describe("measuring the time on each question", () => {
     open("/run/rw?mode=timed");
     wait(90);
     submit();
-    press(/Go again/);
+    press(/Take this set again/);
     wait(12);
     submit();
     expect(saved()[ids[0]]).toBe(12);

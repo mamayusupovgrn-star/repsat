@@ -1,5 +1,6 @@
 import { describe, expect, it } from "vitest";
-import { getQuestionBank } from "../src/data/questions";
+import { POOL_TOPICS } from "../src/data/pool";
+import { getAllSectionQuestions, getQuestionBank } from "../src/data/questions";
 import { loadDailyAttempts, pickDailyQuestion, saveDailyAttempt } from "../src/progress/daily";
 import { addDays } from "../src/progress/dates";
 
@@ -18,6 +19,23 @@ describe("pickDailyQuestion", () => {
       expect(next.section).not.toBe(previous.section);
       expect(introIds.has(next.id)).toBe(false);
       previous = next;
+    }
+  });
+});
+
+describe("the daily question's source", () => {
+  const year = Array.from({ length: 365 }, (_, i) => pickDailyQuestion(addDays("2026-12-26", i)));
+
+  it("never gives away a question of a full module", () => {
+    const inModules = new Set([...getAllSectionQuestions("rw"), ...getAllSectionQuestions("math")].map((q) => q.id));
+    expect(year.filter((q) => inModules.has(q.id))).toEqual([]);
+  });
+
+  it("goes through every skill and level without repeating in a year", () => {
+    expect(new Set(year.map((q) => q.id)).size).toBe(365);
+    expect(new Set(year.map((q) => POOL_TOPICS.find((t) => t.questions.includes(q)))).size).toBe(POOL_TOPICS.length);
+    for (const level of ["easy", "medium", "hard"]) {
+      expect(year.filter((q) => q.difficulty === level).length).toBeGreaterThan(60);
     }
   });
 });

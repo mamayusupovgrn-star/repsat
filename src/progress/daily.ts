@@ -1,4 +1,4 @@
-import { getAllSectionQuestions } from "../data/questions";
+import { POOL_TOPICS } from "../data/pool";
 import type { QuestionInfo } from "../data/schemas/question-schema";
 import { DAILY_STORAGE_KEY } from "../storage/storage-schema";
 import { ISO_DAY } from "./dates";
@@ -9,11 +9,20 @@ function daysSinceEpoch(day: string): number {
   return Math.floor(Date.UTC(y, m - 1, d) / 86_400_000);
 }
 
-/** Even days take R&W, odd days Math, so sections always alternate */
+/** Larger than any topic, so its steps go through easy, medium and hard, and only come back after the whole topic */
+const STEP = 211;
+
+/**
+ * Even days take R&W, odd days Math, so sections always alternate, and each section takes its skills in turn.
+ * Only practice questions: one from a full module would give that module away.
+ */
 export function pickDailyQuestion(day: string): QuestionInfo {
   const n = daysSinceEpoch(day);
-  const questions = getAllSectionQuestions(n % 2 === 0 ? "rw" : "math");
-  return questions[Math.floor(n / 2) % questions.length];
+  const section = n % 2 === 0 ? "rw" : "math";
+  const topics = POOL_TOPICS.filter((topic) => topic.section === section);
+  const turn = Math.floor(n / 2);
+  const { questions } = topics[turn % topics.length];
+  return questions[(Math.floor(turn / topics.length) * STEP) % questions.length];
 }
 
 export interface DailyAttempt {

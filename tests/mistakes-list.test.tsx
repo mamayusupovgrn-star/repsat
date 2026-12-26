@@ -26,6 +26,16 @@ const rows = (name: string) => within(part(name)).getAllByRole("link", { name: /
 beforeEach(() => localStorage.clear());
 afterEach(cleanup);
 
+describe("the Mistakes page with nothing on it", () => {
+  it("says where mistakes come from, and its button goes somewhere", () => {
+    show({});
+    expect(screen.getByText("Nothing to review yet")).toBeInTheDocument();
+    expect(screen.getByText("Questions you miss in tests, topic practice or the daily question come back here.")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Choose a skill" })).toHaveAttribute("href", "/practice");
+    expect(screen.queryByText("Start review")).toBeNull();
+  });
+});
+
 describe("the list on the Mistakes page", () => {
   it("puts today's questions first and the others under them, soonest first", () => {
     show({ [first.id]: [2, 7], [second.id]: [0, 0], [third.id]: [1, 1], [math.id]: [0, -2] });

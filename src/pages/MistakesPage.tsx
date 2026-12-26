@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { ArrowRight, ChevronDown, X } from "lucide-react";
+import { ChevronDown, X } from "lucide-react";
 import { findQuestion } from "../data/questions";
 import type { Question } from "../data/schemas/question-schema";
 import { toIsoDay } from "../progress/dates";
@@ -72,9 +72,11 @@ export function MistakesPage() {
       <div className={view.learned.length > 0 ? "a-score" : undefined}>
         <section className="a-panel a-next" aria-label="Due today">
           <div>
-            <p className="a-panel-title a-num">{due.length} due today</p>
+            <p className="a-panel-title a-num">{live.length > 0 ? `${due.length} due today` : "Nothing to review yet"}</p>
             <p className="a-sub a-num">
-              {live.length} in your queue
+              {live.length > 0
+                ? `${live.length} in your queue`
+                : "Questions you miss in tests, topic practice or the daily question come back here."}
               {due.length === 0 && next && ` · next review ${dayLabel(next, "short")}`}
             </p>
             {due.length === 0 && live.length > 0 && (
@@ -93,9 +95,9 @@ export function MistakesPage() {
                 Practice early
               </Link>
             ) : (
-              <span className="a-btn a-btn-primary" aria-disabled="true">
-                Start review
-              </span>
+              <Link to="/practice" className="a-btn a-btn-primary">
+                Choose a skill
+              </Link>
             )}
           </div>
         </section>
@@ -127,16 +129,7 @@ export function MistakesPage() {
         </details>
       )}
 
-      {view.rows.length === 0 ? (
-        <section className="a-card">
-          <p className="a-empty">
-            Your queue is empty. Questions you miss in a module or the daily question land here.
-          </p>
-          <Link to="/practice" className="a-link">
-            Choose a module <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
-          </Link>
-        </section>
-      ) : (
+      {view.rows.length > 0 && (
         <div>
           {parts.map(({ title, rows }) => (
             <section key={title} className="a-card" aria-label={title}>

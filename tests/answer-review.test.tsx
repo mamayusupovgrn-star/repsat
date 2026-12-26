@@ -40,6 +40,7 @@ function finished(runType: "rw" | "math", { wrong = [], skipped = [], flagged = 
       questions={bank.questions}
       toolUsage={{ highlightsCreated: 0, crossOutsUsed: 0, questionsFlagged: 0, calculatorOpened: false, referenceSheetOpened: false, usedNavigation: false, gridInEntered: false }}
       onOneMoreRun={() => {}}
+      onStart={() => {}}
     />
   );
   return { questions: bank.questions, screenOf };

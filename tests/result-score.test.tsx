@@ -82,7 +82,7 @@ describe("the results page", () => {
     const result = scoreCompletedRun({ bank, timingMode: "timed", attempts, startedAtEpochMs: 0, submittedAtEpochMs: 60_000, expiredByTimer: false });
     render(
       <MemoryRouter>
-        <ModuleSummaryScreen result={result} questions={bank.questions} toolUsage={tools} onOneMoreRun={() => {}} build={build} />
+        <ModuleSummaryScreen result={result} questions={bank.questions} toolUsage={tools} onOneMoreRun={() => {}} onStart={() => {}} build={build} />
       </MemoryRouter>,
     );
   };

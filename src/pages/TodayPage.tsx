@@ -9,16 +9,18 @@ import { WeakTopicsCard } from "../components/today/WeakTopicsCard";
 import { computeStreak, loadActivity } from "../progress/activity";
 import { loadDailyAttempts } from "../progress/daily";
 import { toIsoDay } from "../progress/dates";
-import { findQuestionInfo, MODULE_NUMBERS, moduleRunUrl, type ModuleNumber } from "../data/questions";
+import { findQuestionInfo, moduleRunUrl } from "../data/questions";
 import { dueMistakeIds, loadMistakes } from "../progress/mistakes";
 import { buildDomainStats } from "../progress/stats";
 import { runResult, runScore } from "../progress/score-history";
 import { loadTopicAnswers } from "../progress/topic-answers";
-import { greetingFor, suggestSection } from "../progress/today";
+import { nextSet } from "../progress/next-test";
+import { greetingFor, suggestSection, testsThisWeek } from "../progress/today";
 import { usePageMeta } from "../components/app/usePageMeta";
 
 const SECTION_NAMES = { rw: "Reading & Writing", math: "Math" } as const;
-const SECTION_SIZES = { rw: 27, math: 22 } as const;
+const SECTION_SIZES = { rw: "27 questions", math: "22 questions" } as const;
+const SECTION_TIMES = { rw: "32 minutes", math: "35 minutes" } as const;
 
 export function TodayPage() {
   usePageMeta("Today");
@@ -40,6 +42,7 @@ export function TodayPage() {
       stats: buildDomainStats(runs, answers),
       answers,
       section: suggestSection(runs, now),
+      week: testsThisWeek(runs, now),
       runToday: runs.find((run) => toIsoDay(new Date(run.completedAtEpochMs)) === today),
     };
   });
@@ -68,9 +71,21 @@ export function TodayPage() {
           key: "mistakes",
           title: "No mistakes due",
           note: view.queued > 0 ? "The next review comes up soon" : "Questions you miss come back here",
-          done: true,
+          done: view.queued > 0,
           idle: true,
         },
+    ...(runs.length === 0
+      ? [
+          {
+            key: "tour",
+            title: "Intro tour of the test",
+            note: "4 questions, no clock, about 3 to 5 minutes",
+            done: false,
+            idle: true,
+            onStart: () => start("/run/intro"),
+          },
+        ]
+      : []),
     view.runToday && view.runToday.runType !== "intro"
       ? {
           key: "module",
@@ -80,22 +95,20 @@ export function TodayPage() {
           to: `/review/${view.runToday.runId}`,
         }
       : (() => {
-          const completedSets = new Set(
-            runs
-              .filter((r) => r.runType === view.section && !r.build && r.correctCount !== null)
-              .map((r) => r.moduleNumber ?? 1),
-          );
-          const nextSet: ModuleNumber =
-            MODULE_NUMBERS.find((n) => !completedSets.has(n)) ?? 1;
+          const set = nextSet(runs, view.section) ?? 1;
+          const other = view.section === "rw" ? "math" : "rw";
+          const least = view.week[view.section] < view.week[other];
           return {
             key: "module" as const,
             title:
-              nextSet === 1
+              set === 1
                 ? `${SECTION_NAMES[view.section]} module`
-                : `${SECTION_NAMES[view.section]} module · Set ${nextSet}`,
-            note: `Practiced least this week · ${SECTION_SIZES[view.section]} questions`,
+                : `${SECTION_NAMES[view.section]} module · Set ${set}`,
+            note: least
+              ? `Practiced least this week · ${SECTION_SIZES[view.section]}`
+              : `${SECTION_SIZES[view.section]} · ${SECTION_TIMES[view.section]}`,
             done: false,
-            onStart: () => start(moduleRunUrl(view.section, "timed", nextSet)),
+            onStart: () => start(moduleRunUrl(view.section, "timed", set)),
           };
         })(),
   ];

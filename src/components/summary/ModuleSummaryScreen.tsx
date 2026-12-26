@@ -15,7 +15,10 @@ import type {
   CompletedRunRecord,
   ToolUsageStats,
 } from "../../storage/storage-schema";
+import { moduleRunUrl } from "../../data/questions";
+import { nextSet, nextTest } from "../../progress/next-test";
 import { estimateModuleScore } from "../../progress/sat-estimate";
+import { loadRunHistory } from "../../storage/storage-service";
 import { LegalDisclaimer } from "../layout/LegalDisclaimer";
 import { PracticeNext } from "./PracticeNext";
 import { ScoreHero } from "./ScoreHero";
@@ -31,7 +34,8 @@ export interface ModuleSummaryScreenProps {
   questions: Question[];
   toolUsage: ToolUsageStats;
   onOneMoreRun: () => void;
-  onSwitchModule?: () => void;
+  /** Opens another test */
+  onStart: (url: string) => void;
   /** Earlier saved runs of the same module, newest first: for "since your last run" and "new best". */
   earlierRuns?: Array<Pick<CompletedRunRecord, "correctCount" | "elapsedSeconds">>;
   /** Shared with the Tests row on Progress, so its score morphs into this one on navigation */
@@ -90,7 +94,7 @@ export function ModuleSummaryScreen({
   questions,
   toolUsage,
   onOneMoreRun,
-  onSwitchModule,
+  onStart,
   earlierRuns = [],
   scoreTransitionName,
   build,
@@ -127,7 +131,17 @@ export function ModuleSummaryScreen({
   const openQuestion = (start: number, opener: HTMLElement) => openReview({ start, view: "all", opener });
 
   const isRw = result.runType === "rw";
-  const otherModulePath = isRw ? "/run/math?mode=timed" : "/run/rw?mode=timed";
+  // Read once: the finished test is in the history by now
+  const [next] = useState(() => {
+    const { runs } = loadRunHistory();
+    const other = isRw ? "math" : "rw";
+    const test = nextTest(runs, section, build);
+    return {
+      name: test?.name,
+      url: test && moduleRunUrl(section, result.timingMode, test.moduleNumber, test.build),
+      otherUrl: moduleRunUrl(other, "timed", nextSet(runs, other) ?? 1),
+    };
+  });
   const otherModuleLabel = isRw
     ? "Switch to Math Module"
     : "Switch to Reading & Writing Module";
@@ -310,13 +324,32 @@ export function ModuleSummaryScreen({
 
       {/* 4. Action Row */}
       <div className="flex flex-wrap items-center gap-3 ui-reveal ui-stagger-3">
+        {next.url ? (
+          <button
+            type="button"
+            onClick={() => onStart(next.url!)}
+            className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 ui-btn-primary px-5 py-2.5 text-[15px] font-medium"
+          >
+            <span>Start {next.name}</span>
+            <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+          </button>
+        ) : (
+          <Link
+            to="/practice#build"
+            className="inline-flex min-h-[44px] items-center gap-2 ui-btn-primary px-5 py-2.5 text-[15px] font-medium no-underline"
+          >
+            <span>Choose another test</span>
+            <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+          </Link>
+        )}
+
         <button
           type="button"
           onClick={onOneMoreRun}
-          className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 ui-btn-primary px-5 py-2.5 text-[15px] font-medium"
+          className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 ui-btn-secondary px-[18px] py-2.5 text-[15px] font-medium"
         >
           <RotateCcw size={16} strokeWidth={2} aria-hidden="true" />
-          <span>Go again →</span>
+          <span>Take this {build ? "test" : "set"} again</span>
         </button>
 
         {result.correctCount !== null && (
@@ -337,24 +370,14 @@ export function ModuleSummaryScreen({
           </button>
         )}
 
-        {onSwitchModule ? (
-          <button
-            type="button"
-            onClick={onSwitchModule}
-            className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 ui-btn-secondary px-[18px] py-2.5 text-[15px] font-medium"
-          >
-            <span>{otherModuleLabel}</span>
-            <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
-          </button>
-        ) : (
-          <Link
-            to={otherModulePath}
-            className="inline-flex min-h-[44px] items-center gap-2 ui-btn-secondary px-[18px] py-2.5 text-[15px] font-medium no-underline"
-          >
-            <span>{otherModuleLabel}</span>
-            <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
-          </Link>
-        )}
+        <button
+          type="button"
+          onClick={() => onStart(next.otherUrl)}
+          className="inline-flex min-h-[44px] cursor-pointer items-center gap-2 ui-btn-secondary px-[18px] py-2.5 text-[15px] font-medium"
+        >
+          <span>{otherModuleLabel}</span>
+          <ArrowRight size={16} strokeWidth={2} aria-hidden="true" />
+        </button>
 
         <Link
           to="/app"

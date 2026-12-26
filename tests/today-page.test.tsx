@@ -7,6 +7,8 @@ import { RUN_HISTORY_STORAGE_KEY, type CompletedRunRecord } from "../src/storage
 import { addMistakes } from "../src/progress/mistakes";
 import { saveDailyAttempt } from "../src/progress/daily";
 import { toIsoDay } from "../src/progress/dates";
+import { saveCompletedRun } from "../src/storage/storage-service";
+import { validRun } from "./sync-helpers";
 
 afterEach(cleanup);
 
@@ -64,6 +66,22 @@ describe("Today page", () => {
     saveDailyAttempt(toIsoDay(new Date()), { questionId: "RW1-01", answer: "A", correct: true });
     renderAt("/app");
     expect(screen.getByText("Up next · 1 of 2 done")).toBeInTheDocument();
+  });
+
+  it("tells a new student nothing untrue, and offers the intro tour until their first test", () => {
+    renderAt("/app");
+    const rest = screen.getByRole("list", { name: "The rest of today" });
+    expect(rest).toHaveTextContent("27 questions · 32 minutes");
+    expect(rest).not.toHaveTextContent("Practiced least");
+    expect(rest).not.toHaveTextContent("(done)");
+    expect(within(rest).getByRole("button", { name: /Intro tour/ })).toHaveTextContent("4 questions, no clock");
+    cleanup();
+
+    // A Math module this week and no Reading and Writing: now it is true
+    saveCompletedRun({ ...validRun("a", Date.now() - 2 * 86_400_000), runType: "math", moduleNumber: 1 });
+    renderAt("/app");
+    expect(screen.getByRole("list", { name: "The rest of today" })).toHaveTextContent("Practiced least this week · 27 questions");
+    expect(screen.queryByText(/Intro tour/)).toBeNull();
   });
 
   it("shows the weak-topic empty state with no history", () => {

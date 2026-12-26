@@ -193,13 +193,13 @@ describe("where the test page's screens open", () => {
     expect(scrollTo).toHaveBeenLastCalledWith(TOP);
   });
 
-  it("opens question 1 at the top after Go again", () => {
+  it("opens question 1 at the top after Take this set again", () => {
     startRun("/run/rw?mode=untimed", "rw");
     openCheckYourWork();
     confirmSubmit();
     expect(scrollTo).toHaveBeenCalledTimes(2);
 
-    fireEvent.click(screen.getByRole("button", { name: /Go again/ }));
+    fireEvent.click(screen.getByRole("button", { name: /Take this set again/ }));
     expect(screen.getByRole("button", { name: "Question 1 of 27" })).toBeInTheDocument();
     expect(scrollTo).toHaveBeenCalledTimes(3);
     expect(scrollTo).toHaveBeenLastCalledWith(TOP);

@@ -8,7 +8,7 @@ export interface PlanItem {
   title: string;
   note: string;
   done: boolean;
-  /** Nothing to do here today, so it doesn't count toward the plan */
+  /** Not a task for today, so it is never up next and doesn't count toward the plan */
   idle?: boolean;
   /** A link target, or a click handler for runs that may need the replace dialog */
   to?: string;
@@ -17,7 +17,7 @@ export interface PlanItem {
 
 /** Today's things: the next one to do on its own, the rest as a short list. The panel fills up as they get done. */
 export function TodayPlan({ items }: { items: PlanItem[] }) {
-  const next = items.find((item) => !item.done);
+  const next = items.find((item) => !item.done && !item.idle);
   const tasks = items.filter((item) => !item.idle);
   const done = tasks.filter((item) => item.done).length;
   const rest = items.filter((item) => item !== next);
