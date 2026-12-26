@@ -76,7 +76,7 @@ describe("practice test picker", () => {
     renderAt("/practice#build");
     pick("Difficulty", "Hard");
     expect(startLink()).toHaveAttribute("href", "/run/rw?mode=timed&build=hard-short-2");
-    const squares = screen.getByRole("radiogroup", { name: "Hard tests: 1 of 40 finished" });
+    const squares = screen.getByRole("radiogroup", { name: "Hard tests: 1 of 41 finished" });
     expect(within(squares).getByRole("radio", { name: "Test 1, finished" })).toHaveAttribute("aria-checked", "false");
     expect(within(squares).getByRole("radio", { name: "Test 2" })).toHaveAttribute("aria-checked", "true");
   });

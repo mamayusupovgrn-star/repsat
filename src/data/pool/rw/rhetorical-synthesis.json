@@ -3152,6 +3152,336 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is the best answer. Wolfram claimed that a bridge without a stiff deck cannot survive strong winds. The Halden Bridge has no stiff deck and has survived them, so it shows that Wolfram was mistaken. Choice A is incorrect because this leaves out both Wolfram's claim and the bridge's flexible deck, so it does not show that anyone was mistaken. Choice C is incorrect because this contrasts the two decks but does not say how either bridge has done in strong winds. Choice D is incorrect because Wolfram claimed that a stiff deck is necessary, not that it is always enough. A bridge with a stiff deck that was damaged does not contradict Wolfram's claim."
+    },
+    {
+      "id": "RW-1175",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "While researching two maps of Lake Derrin, a student has taken the following notes:\n\n• Iris Fenwold published a map of Lake Derrin in 1761.\n• She based it on letters from travelers.\n• Tomas Okoro published a map of the lake in 1790.\n• He based it on talks with sailors.\n• Neither Fenwold nor Okoro ever saw the lake.\n• Both maps show an island that does not exist.",
+      "prompt": "The student wants to emphasize a difference in how Fenwold and Okoro made their maps while acknowledging a similarity. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Although Fenwold learned about Lake Derrin from travelers' letters and Okoro learned about it from talks with sailors, neither of them ever saw the lake that they mapped."
+        },
+        {
+          "id": "B",
+          "text": "Fenwold, whose map of Lake Derrin was published in 1761, relied on letters from travelers, whereas Okoro, whose map was published in 1790, relied on talks with sailors."
+        },
+        {
+          "id": "C",
+          "text": "Although neither of them ever saw Lake Derrin, Fenwold and Okoro did not learn about it in the same way: she relied on letters from travelers, and he relied on talks with sailors."
+        },
+        {
+          "id": "D",
+          "text": "Fenwold and Okoro mapped Lake Derrin without ever having seen it, and although their maps were published almost thirty years apart, both show an island that does not exist."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. It grants that neither mapmaker saw the lake and then puts the emphasis on the different ways in which they learned about it. Choice A is incorrect because this mentions both a difference and a similarity but puts the emphasis on the similarity. Choice B is incorrect because this gives a difference in how the maps were made but no similarity. Choice D is incorrect because this emphasizes similarities, and the only difference that it gives is in when the maps were published, not in how they were made."
+    },
+    {
+      "id": "RW-1176",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "While researching the Hallam School of Music, a student has taken the following notes:\n\n• The Hallam School of Music says that 95 percent of its graduates find work as musicians.\n• Each year, 200 students enter the school.\n• Only 40 of them stay long enough to graduate.\n• Of those 40, 38 find work as musicians.\n• The students who leave early seldom do.",
+      "prompt": "The student wants to explain why the school's statement, although it is accurate, could mislead people who are thinking of entering the school. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It is true that 38 of the 40 students who graduate each year find work as musicians, but 200 enter, so a student who enters the school will probably not find such work."
+        },
+        {
+          "id": "B",
+          "text": "The school's statement that 95 percent of its graduates find work as musicians is based on only 40 students a year, which is too few for the figure to mean very much."
+        },
+        {
+          "id": "C",
+          "text": "Although 160 of the 200 students who enter each year leave before they graduate, the school is right to say that 95 percent of those who do graduate find work as musicians."
+        },
+        {
+          "id": "D",
+          "text": "The school's statement that 95 percent of its graduates find work as musicians is not true, since only 38 of the 200 students who enter it each year go on to do so."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. It grants that the figure is right for graduates and shows why it is wrong for those who enter: most of them never graduate. Choice B is incorrect because this criticizes the figure for being based on few students. It does not say that most students who enter never graduate, which is what could mislead people. Choice C is incorrect because this gives the facts but uses them to support the school's statement, not to explain how it could mislead anyone. Choice D is incorrect because this says that the statement is not true, but it is accurate, since it is about graduates and not about all students."
+    },
+    {
+      "id": "RW-1177",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "While researching the wreck of the Merle, a student has taken the following notes:\n\n• Two ships are known to have sunk in Tarn Bay: the Merle and the Oriole.\n• Divers found a jar of coins on the floor of the bay, forty meters from the wreck of the Merle.\n• The newest coin is dated 1640, so historian Vera Lund argues that the Merle sank in or after that year.\n• New coins were made in 1645, and none of them are in the jar, so historian Obi Crane argues that the Merle sank before then.",
+      "prompt": "The student wants to cast doubt on both historians' arguments by questioning something that they both take for granted. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The newest coin in the jar is dated 1640 and there are none from 1645, so if both Lund and Crane are right, the Merle must have sunk at some time between those years."
+        },
+        {
+          "id": "B",
+          "text": "The owner of the jar may simply not have had any of the coins that were made in 1645, so the Merle could have sunk many years later than either Lund or Crane believes."
+        },
+        {
+          "id": "C",
+          "text": "Lund and Crane both use the coins in the jar to work out when the Merle sank, but Lund looks at the coins that are there, and Crane looks at the ones that are missing."
+        },
+        {
+          "id": "D",
+          "text": "Lund and Crane both use the coins to work out when the Merle sank, but the jar was found forty meters from its wreck and could have come from the other ship that sank in the bay."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. It questions something that both arguments depend on: that the jar came from the Merle. Choice A is incorrect because this combines the two arguments and does not cast doubt on either of them. Choice B is incorrect because this casts doubt on Crane's argument but not on Lund's, which says only that the ship sank in or after 1640. Choice C is incorrect because this compares the two arguments but does not cast doubt on either of them."
+    },
+    {
+      "id": "RW-1178",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "While researching a rule meant to protect cod, a student has taken the following notes:\n\n• In 2012, the town of Selby Quay closed its bay to boats longer than ten meters in order to protect the cod there.\n• Supporters of the rule point out that not one large boat has fished in the bay since then.\n• The number of small boats that fish in the bay rose from 40 in 2011 to 130 in 2016.\n• Boats caught 400 tons of cod in the bay in 2011.\n• They caught 390 tons in 2016.",
+      "prompt": "The student wants to concede the supporters' point while arguing that the rule has not done what it was meant to do. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "As supporters point out, the rule has kept every large boat out of the bay since 2012, and the amount of cod caught there has fallen from 400 tons a year to 390."
+        },
+        {
+          "id": "B",
+          "text": "Although the rule was meant to protect the cod in the bay, boats caught 390 tons of cod there in 2016, only slightly less than the 400 tons that they had caught in 2011."
+        },
+        {
+          "id": "C",
+          "text": "It is true that no large boat has fished in the bay since 2012, but small boats have taken their place, and almost as much cod is being caught there as before."
+        },
+        {
+          "id": "D",
+          "text": "Supporters are right that no large boat has fished in the bay since 2012, but the number of small boats that fish there rose from 40 in 2011 to 130 in 2016."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. It grants that the large boats are gone and then shows that the cod are not much better protected than they were. Choice A is incorrect because this grants the supporters' point but presents the rule as a success. Choice B is incorrect because this argues that the rule has not worked but leaves out the supporters' point. Choice D is incorrect because this grants the supporters' point but does not say whether the cod have been protected. More boats do not always catch more fish."
+    },
+    {
+      "id": "RW-1179",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "While researching a plant called the ice lily, a student has taken the following notes:\n\n• Botanist Edda Marsh wrote, \"An ice lily never blooms unless it has first been through a frost.\"\n• In 2019, a gardener's ice lilies went through eleven frosts, but none of them bloomed.\n• The gardener wrote that this proved that Marsh was mistaken.\n• In 2020, some ice lilies that had been grown from seed in a greenhouse without a frost bloomed.",
+      "prompt": "The student wants to show that the gardener was right to say that Marsh was mistaken but gave the wrong reason. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "As the gardener wrote, Marsh was mistaken about ice lilies: those that went through eleven frosts in 2019 did not bloom, whereas some that had never been through a frost bloomed in 2020."
+        },
+        {
+          "id": "B",
+          "text": "It is the ice lilies that bloomed after being grown without a frost that show that Marsh was mistaken, not the gardener's lilies, which went through eleven frosts but did not bloom."
+        },
+        {
+          "id": "C",
+          "text": "The gardener should not have said that Marsh was mistaken, since Marsh wrote only that an ice lily needs a frost, not that a frost will always make one bloom."
+        },
+        {
+          "id": "D",
+          "text": "Marsh wrote that an ice lily never blooms unless it has first been through a frost, but in 2020, some ice lilies that had been grown in a greenhouse without one bloomed."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Marsh claimed that ice lilies need a frost, not that every lily that has been through one will bloom. Only lilies that bloomed without a frost show that the claim is mistaken. Choice A is incorrect because this treats the gardener's lilies as evidence against Marsh, so it accepts the gardener's reason. Choice C is incorrect because this explains what was wrong with the gardener's reason but denies that Marsh was mistaken. Choice D is incorrect because this shows that Marsh was mistaken but says nothing about the gardener."
+    },
+    {
+      "id": "RW-1180",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "While researching singing and memory, a student has taken the following notes:\n\n• Sociologist Dalia Ferncastle studied nine hundred people over the age of seventy.\n• She found that those who sang in choirs had better memories than those who did not.\n• She did not test anyone's memory before they joined a choir.\n• She noted that people whose memories are failing may be less likely than others to join a choir.\n• A newspaper reported her study under the headline \"Singing Saves Your Memory.\"",
+      "prompt": "The student wants to accurately report what Ferncastle found while explaining why the newspaper's headline may be wrong. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Although a newspaper claimed that singing saves people's memories, Ferncastle's study of nine hundred people over seventy found no connection between singing and memory."
+        },
+        {
+          "id": "B",
+          "text": "The headline \"Singing Saves Your Memory\" may be wrong, since Ferncastle did not test anyone's memory before they joined a choir and noted that people with failing memories may not join one."
+        },
+        {
+          "id": "C",
+          "text": "Ferncastle found that older people who sang in choirs had better memories than those who did not, but singing may not save everyone's memory, as a newspaper headline suggested."
+        },
+        {
+          "id": "D",
+          "text": "Ferncastle found that older people who sang in choirs had better memories than those who did not, but this may be because people with good memories are more likely to join choirs."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. It reports the finding and gives another way to explain it: a good memory may lead people to sing, and not the other way around. Choice A is incorrect because this reports the finding wrongly. Ferncastle did find that those who sang in choirs had better memories. Choice B is incorrect because this explains why the headline may be wrong but does not say what Ferncastle found. Choice C is incorrect because this reports the finding but still assumes that singing improves some people's memories. It doesn't say why that may be a mistake."
+    },
+    {
+      "id": "RW-1181",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "While researching a poem by Corin Maddox, a student has taken the following notes:\n\n• Corin Maddox published the poem \"At the Gate\" in 1911.\n• It is often read at weddings.\n• Many people take the gate in the poem to stand for a welcome.\n• In the first line, the speaker comes to a garden gate and finds it locked.\n• The poem ends, \"And so I left the gate as I had found it.\"",
+      "prompt": "The student wants to suggest that \"At the Gate\" is an odd poem to read at a wedding. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Many people take the gate in Maddox's poem to stand for a welcome, although the poem, which was published in 1911, was not written for weddings."
+        },
+        {
+          "id": "B",
+          "text": "Maddox's \"At the Gate,\" which is often read at weddings, ends with the words \"And so I left the gate as I had found it.\""
+        },
+        {
+          "id": "C",
+          "text": "\"At the Gate\" is often read at weddings, but its speaker finds a gate locked and in the end leaves it \"as I had found it.\""
+        },
+        {
+          "id": "D",
+          "text": "Although many people take the gate in \"At the Gate\" to stand for a welcome, the speaker finds it locked in the first line and leaves it that way in the last."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. It shows that the speaker is never let in. That is the reverse of the welcome that people at a wedding might suppose the poem to be about. Choice A is incorrect because the notes do not say why the poem was written, and a poem that was written for another purpose might still suit a wedding. Choice B is incorrect because this quotes the ending but not the fact that gives it its meaning: the gate that the speaker leaves is locked. Choice D is incorrect because this questions a common reading of the poem but never mentions weddings."
+    },
+    {
+      "id": "RW-1182",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "While researching why cranes dance, a student has taken the following notes:\n\n• Spotted cranes often leap and bow to one another, as if they were dancing.\n• Biologist Rana Ito thinks that they dance in order to find a mate.\n• Critics point out that cranes that are too young to have a mate also dance.\n• Ito kept track of forty young cranes until they were grown.\n• She found that those that had danced the most when young were the first to find mates.",
+      "prompt": "The student wants to defend Ito's idea by answering the critics. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Young cranes may dance in order to practice for the day when they will need a mate: those that Ito saw dance the most were the first to find mates when they were grown."
+        },
+        {
+          "id": "B",
+          "text": "Ito thinks that spotted cranes dance in order to find a mate, but critics point out that cranes dance even when they are too young to have a mate."
+        },
+        {
+          "id": "C",
+          "text": "Ito's idea that cranes dance in order to find a mate is supported by her study of forty cranes, in which those that danced the most were the first to find mates."
+        },
+        {
+          "id": "D",
+          "text": "Although Ito thinks that cranes dance in order to find a mate, the forty cranes that she kept track of were already dancing long before they were old enough to have one."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. It explains why cranes that are too young to have a mate would dance even if Ito is right, and it supports the explanation with what Ito saw. Choice B is incorrect because this gives the critics' point but does not answer it. Choice C is incorrect because this gives evidence for Ito's idea but leaves out the critics' point: the cranes in the study danced when they were too young to have a mate. Choice D is incorrect because this supports the critics, not Ito."
+    },
+    {
+      "id": "RW-1183",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "While researching two markets that were moved, a student has taken the following notes:\n\n• In 1995, the town of Ilse moved its weekly market from the town center to a field at the edge of town.\n• The market did well there, but shops in the town center lost a third of their customers.\n• In 2003, the town of Brannock moved its weekly market from a field at the edge of town to the town center.\n• The market did well there, and shops in the town center gained customers.\n• Several shops near the old field in Brannock had to close.",
+      "prompt": "The student wants to make a generalization that explains why moving a market had opposite effects on the shops in the two town centers. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Moving a market can either help or hurt the shops in a town center: those in Brannock gained customers when its market was moved, but those in Ilse lost a third of theirs."
+        },
+        {
+          "id": "B",
+          "text": "Markets do better in the center of a town than at its edge, which is why shops in Brannock gained customers after its market was moved and shops in Ilse lost them."
+        },
+        {
+          "id": "C",
+          "text": "Shops in the center of Ilse lost a third of their customers after its market was moved in 1995, whereas shops in the center of Brannock gained customers after 2003."
+        },
+        {
+          "id": "D",
+          "text": "Shops do well when a market is close by: those in the center of Ilse lost customers when its market moved away, and those in the center of Brannock gained them when its market moved in."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. It makes a general statement about shops and markets that explains both effects: one market moved away from the shops in the center, and the other moved toward them. Choice A is incorrect because this makes a generalization about the opposite effects but does not explain why they were opposite. Choice B is incorrect because this explanation does not agree with the notes. The market in Ilse did well at the edge of town. Choice C is incorrect because this contrasts the two effects but offers neither a generalization nor an explanation."
+    },
+    {
+      "id": "RW-1184",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "While researching the size of an ancient town, a student has taken the following notes:\n\n• Archaeologist Idunn Carrow estimated that nine hundred people lived in the ancient town of Veld.\n• She found the remains of 180 houses there.\n• She assumed that five people lived in each house, as they do on average in nearby villages today.\n• Later digging showed that only about half of the houses were in use at any one time.",
+      "prompt": "The student wants to show how the later digging changes Carrow's estimate without questioning her assumption about the size of households. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Carrow estimated that nine hundred people lived in the 180 houses at Veld, but later digging showed that only about half of the houses were in use at any one time."
+        },
+        {
+          "id": "B",
+          "text": "Because only about half of the houses at Veld were in use at any one time, Carrow should not have assumed that five people lived in each of them, as they do in villages today."
+        },
+        {
+          "id": "C",
+          "text": "With five people to a house, as Carrow assumed, Veld would have had only about 450 people at any one time, since later digging showed that about half of its 180 houses stood empty."
+        },
+        {
+          "id": "D",
+          "text": "Later digging at Veld showed that Carrow's estimate of nine hundred people, which she reached by assuming that five people lived in each of 180 houses, cannot be relied on."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. It keeps the assumption of five people to a house and applies it to the ninety or so houses that were in use, which cuts the estimate in half. Choice A is incorrect because this gives the result of the later digging but does not show what becomes of the estimate. Choice B is incorrect because this questions the assumption that five people lived in each house. Choice D is incorrect because this says that the estimate is doubtful but does not show how it changes or why."
+    },
+    {
+      "id": "RW-1185",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "hard",
+      "type": "mcq",
+      "passage": "While researching the age of a tortoise, a student has taken the following notes:\n\n• Keepers at the Dunmore Zoo say that a tortoise named Bram is 190 years old.\n• The rings on a tortoise's shell can be counted, but the oldest ones wear away with time.\n• Bram's shell has 74 rings.\n• Scientists can also estimate a tortoise's age from its DNA by comparing it with tortoises whose ages are known.\n• None of the tortoises whose ages are known is older than 100.",
+      "prompt": "The student wants to explain why neither method can show whether the keepers are right about Bram's age. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Some of Bram's rings may have worn away, and the DNA method cannot be relied on for a tortoise that may be older than any whose age is known."
+        },
+        {
+          "id": "B",
+          "text": "Bram's shell has only 74 rings, and none of the tortoises whose ages are known is older than 100, so Bram is probably not 190 years old."
+        },
+        {
+          "id": "C",
+          "text": "Although Bram's keepers say that it is 190 years old, its shell has only 74 rings, since the oldest rings on a tortoise's shell wear away with time."
+        },
+        {
+          "id": "D",
+          "text": "A tortoise's age can be estimated either from the rings on its shell or from its DNA, but the two methods may not agree about a tortoise as old as Bram."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. It gives the reason that each method fails: rings are lost with time, and the DNA method has no tortoise of such an age to compare Bram with. Choice B is incorrect because this uses the two methods to decide against the keepers. The goal is to explain why the methods can't decide. Choice C is incorrect because this explains why counting rings cannot settle the matter but does not mention the DNA method. Choice D is incorrect because this suggests that the methods may disagree but does not explain what is wrong with either of them."
     }
   ]
 }
