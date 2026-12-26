@@ -360,6 +360,81 @@
       "explanation": "The tip is $0.20(45) = 9$ dollars, so the total amount is $45 + 9 = 54$ dollars."
     },
     {
+      "id": "M-1200",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "What is $130\\%$ of $70$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$21$"
+        },
+        {
+          "id": "B",
+          "text": "$49$"
+        },
+        {
+          "id": "C",
+          "text": "$91$"
+        },
+        {
+          "id": "D",
+          "text": "$100$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. $130\\%$ is equal to $1.3$, and $1.3(70) = 91$.\n\nChoice A is incorrect. This is $30\\%$ of $70$.\n\nChoice B is incorrect. This is $70\\%$ of $70$, or $30\\%$ less than $70$.\n\nChoice D is incorrect. This results from adding $30$ to $70$ instead of adding $30\\%$ of $70$."
+    },
+    {
+      "id": "M-1201",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "A hiker has completed $65\\%$ of a trail that is $40$ kilometers long. How many kilometers of the trail does the hiker have left?",
+      "acceptedAnswers": {
+        "exactRational": "14",
+        "acceptedDecimals": [
+          "14"
+        ],
+        "displayAnswer": "14"
+      },
+      "explanation": "The hiker has $100\\% - 65\\% = 35\\%$ of the trail left. Since $0.35(40) = 14$, there are $14$ kilometers left."
+    },
+    {
+      "id": "M-1202",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The price of a bookshelf is $\\$80$ before tax. A sales tax of $7\\%$ of the price is added. What is the total cost of the bookshelf?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\$74.40$"
+        },
+        {
+          "id": "B",
+          "text": "$\\$85.60$"
+        },
+        {
+          "id": "C",
+          "text": "$\\$87.00$"
+        },
+        {
+          "id": "D",
+          "text": "$\\$136.00$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The tax is $0.07(80) = 5.60$ dollars, so the total cost is $80 + 5.60 = 85.60$ dollars.\n\nChoice A is incorrect. This results from subtracting the tax from the price instead of adding it.\n\nChoice C is incorrect. This results from adding $\\$7$ instead of $7\\%$ of the price.\n\nChoice D is incorrect. This results from using $0.7$, or $70\\%$, instead of $0.07$."
+    },
+    {
       "id": "M-0221",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -704,6 +779,120 @@
         "displayAnswer": "90"
       },
       "explanation": "Let $p$ be the price, in dollars, before the reduction. The reduced price is $0.80p$, and with the coupon the customer paid $0.80p - 10 = 62$. Then $0.80p = 72$, so $p = 90$."
+    },
+    {
+      "id": "M-1203",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "The number of visitors to a zoo on Saturday was $40\\%$ greater than the number on Friday. The number on Sunday was $25\\%$ greater than the number on Saturday. The number of visitors on Sunday was $p\\%$ greater than the number on Friday. What is the value of $p$?",
+      "acceptedAnswers": {
+        "exactRational": "75",
+        "acceptedDecimals": [
+          "75"
+        ],
+        "displayAnswer": "75"
+      },
+      "explanation": "If $f$ people visited on Friday, then $1.4f$ people visited on Saturday and $1.25(1.4f) = 1.75f$ people visited on Sunday. Since $1.75f$ is $75\\%$ greater than $f$, the value of $p$ is $75$."
+    },
+    {
+      "id": "M-1204",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A $200$-gram bag of trail mix is $30\\%$ nuts by mass. How many grams of nuts must be added to the bag so that the trail mix is $44\\%$ nuts by mass?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$14$"
+        },
+        {
+          "id": "B",
+          "text": "$28$"
+        },
+        {
+          "id": "C",
+          "text": "$50$"
+        },
+        {
+          "id": "D",
+          "text": "$88$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The bag contains $0.3(200) = 60$ grams of nuts. After $x$ grams of nuts are added, there are $60 + x$ grams of nuts in a total of $200 + x$ grams. So $60 + x = 0.44(200 + x)$, which gives $60 + x = 88 + 0.44x$. Then $0.56x = 28$ and $x = 50$.\n\nChoice A is incorrect. This is the difference between the two percents, not a number of grams.\n\nChoice B is incorrect. This is $44\\%$ of $200$ grams minus $30\\%$ of $200$ grams. It does not account for the added nuts, which also increase the total mass.\n\nChoice D is incorrect. This is $44\\%$ of $200$, not the number of grams that must be added."
+    },
+    {
+      "id": "M-1205",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The table shows the number of members in each of four school clubs in 2023 and in 2024. For which club was the percent increase in the number of members from 2023 to 2024 the greatest?",
+      "assets": [
+        {
+          "id": "M-1205-T1",
+          "kind": "table",
+          "title": "Members of four school clubs",
+          "altText": "Table with three columns: club, 2023 and 2024. Art: 60 and 72. Chess: 20 and 27. Drama: 45 and 54. Robotics: 32 and 40.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Number of Members",
+            "headers": [
+              "Club",
+              "2023",
+              "2024"
+            ],
+            "rows": [
+              [
+                "Art",
+                "60",
+                "72"
+              ],
+              [
+                "Chess",
+                "20",
+                "27"
+              ],
+              [
+                "Drama",
+                "45",
+                "54"
+              ],
+              [
+                "Robotics",
+                "32",
+                "40"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Art"
+        },
+        {
+          "id": "B",
+          "text": "Chess"
+        },
+        {
+          "id": "C",
+          "text": "Drama"
+        },
+        {
+          "id": "D",
+          "text": "Robotics"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The percent increase is the increase divided by the number of members in 2023. For chess, the increase is $27 - 20 = 7$, and $\\frac{7}{20} = 35\\%$. This is greater than the percent increase for art ($20\\%$), drama ($20\\%$), and robotics ($25\\%$).\n\nChoice A is incorrect. This club gained the most members, $12$, but $\\frac{12}{60} = 20\\%$.\n\nChoice C is incorrect. This club gained $9$ members, and $\\frac{9}{45} = 20\\%$.\n\nChoice D is incorrect. This club gained $8$ members, and $\\frac{8}{32} = 25\\%$."
     },
     {
       "id": "M-0231",

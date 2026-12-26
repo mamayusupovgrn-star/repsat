@@ -348,6 +348,81 @@
       "explanation": "Choice B is correct. An angle of $\\pi$ radians measures $180^\\circ$, so an angle of $\\frac{\\pi}{3}$ radians measures $\\frac{180^\\circ}{3} = 60^\\circ$.\n\nChoice A is incorrect. This is the measure, in degrees, of an angle that measures $\\frac{\\pi}{6}$ radians.\n\nChoice C is incorrect. This is the measure, in degrees, of an angle that measures $\\frac{\\pi}{2}$ radians.\n\nChoice D is incorrect. This is the measure, in degrees, of an angle that measures $\\frac{2\\pi}{3}$ radians."
     },
     {
+      "id": "M-1182",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "A circle has a circumference of $48$ centimeters. What is the length, in centimeters, of an arc of the circle that has a central angle of $60^\\circ$?",
+      "acceptedAnswers": {
+        "exactRational": "8",
+        "acceptedDecimals": [
+          "8"
+        ],
+        "displayAnswer": "8"
+      },
+      "explanation": "A full circle has a central angle of $360^\\circ$, and $\\frac{60}{360} = \\frac{1}{6}$. The length of the arc is $\\frac{1}{6}$ of the circumference: $\\frac{48}{6} = 8$ centimeters."
+    },
+    {
+      "id": "M-1183",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, the graph of $x^2 + y^2 = 81$ is a circle. What is the diameter of the circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$9$"
+        },
+        {
+          "id": "B",
+          "text": "$18$"
+        },
+        {
+          "id": "C",
+          "text": "$81$"
+        },
+        {
+          "id": "D",
+          "text": "$162$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The equation of a circle with its center at the origin and a radius of $r$ is $x^2 + y^2 = r^2$. So $r^2 = 81$ and $r = 9$. The diameter is $2(9) = 18$.\n\nChoice A is incorrect. This is the radius of the circle, not the diameter.\n\nChoice C is incorrect. This is the square of the radius.\n\nChoice D is incorrect. This is twice the square of the radius, not twice the radius."
+    },
+    {
+      "id": "M-1184",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, the points $(-3, 4)$ and $(9, 4)$ are the endpoints of a diameter of a circle. What are the coordinates of the center of the circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$(3, 4)$"
+        },
+        {
+          "id": "B",
+          "text": "$(6, 0)$"
+        },
+        {
+          "id": "C",
+          "text": "$(6, 8)$"
+        },
+        {
+          "id": "D",
+          "text": "$(12, 0)$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The center of a circle is the midpoint of any diameter. The midpoint is $\\left(\\frac{-3 + 9}{2}, \\frac{4 + 4}{2}\\right) = (3, 4)$.\n\nChoice B is incorrect. This results from subtracting the coordinates before dividing by $2$ instead of adding them.\n\nChoice C is incorrect. This is the sum of the coordinates of the two points without dividing by $2$.\n\nChoice D is incorrect. This is the difference of the coordinates of the two points."
+    },
+    {
       "id": "M-0491",
       "section": "math",
       "domain": "Geometry and Trigonometry",
@@ -824,6 +899,81 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is correct. The circle has center $(2, -1)$ and radius $5$. A point $(x, y)$ is inside the circle when its distance from the center is less than $5$, which means $(x - 2)^2 + (y + 1)^2 < 25$. For $(4, 2)$: $(4 - 2)^2 + (2 + 1)^2 = 4 + 9 = 13$. Since $13 < 25$, the point $(4, 2)$ is inside the circle.\n\nChoice A is incorrect. For $(-4, 3)$: $(-4 - 2)^2 + (3 + 1)^2 = 36 + 16 = 52$, which is greater than $25$, so this point is outside the circle. It would be inside a circle centered at $(-2, 1)$, the center you get by reading the signs in the equation as the coordinates.\n\nChoice B is incorrect. For $(-1, 3)$: $(-1 - 2)^2 + (3 + 1)^2 = 9 + 16 = 25$, so this point is on the circle, not inside it.\n\nChoice D is incorrect. For $(6, 3)$: $(6 - 2)^2 + (3 + 1)^2 = 16 + 16 = 32$, which is greater than $25$, so this point is outside the circle. Each coordinate is within $5$ of the center's coordinate, but the distance from the center is $\\sqrt{32}$, which is more than $5$."
+    },
+    {
+      "id": "M-1185",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A sector of a circle with a radius of $6$ has an area of $15\\pi$. What is the measure, in degrees, of the central angle of the sector?",
+      "acceptedAnswers": {
+        "exactRational": "150",
+        "acceptedDecimals": [
+          "150"
+        ],
+        "displayAnswer": "150"
+      },
+      "explanation": "The area of the whole circle is $\\pi(6)^2 = 36\\pi$. The sector is $\\frac{15\\pi}{36\\pi} = \\frac{5}{12}$ of the circle, so its central angle measures $\\frac{5}{12}(360^\\circ) = 150^\\circ$."
+    },
+    {
+      "id": "M-1186",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The equation $x^2 + y^2 + 12x - 8y + 16 = 0$ represents a circle in the $xy$-plane with its center at $(h, k)$. What is the value of $h + k$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-10$"
+        },
+        {
+          "id": "B",
+          "text": "$-2$"
+        },
+        {
+          "id": "C",
+          "text": "$2$"
+        },
+        {
+          "id": "D",
+          "text": "$10$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Completing the square for each variable gives $(x^2 + 12x + 36) + (y^2 - 8y + 16) = -16 + 36 + 16$, or $(x + 6)^2 + (y - 4)^2 = 36$. The center is $(-6, 4)$, so $h + k = -6 + 4 = -2$.\n\nChoice A is incorrect. This results from using $-4$ instead of $4$ for the $y$-coordinate of the center.\n\nChoice C is incorrect. This results from using $(6, -4)$ as the center, which reverses both signs.\n\nChoice D is incorrect. This results from using $6$ instead of $-6$ for the $x$-coordinate of the center."
+    },
+    {
+      "id": "M-1187",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Two circles touch at exactly one point, and neither circle is inside the other. The distance between the centers of the circles is $25$, and the radius of one circle is $9$. What is the circumference of the other circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$16\\pi$"
+        },
+        {
+          "id": "B",
+          "text": "$18\\pi$"
+        },
+        {
+          "id": "C",
+          "text": "$32\\pi$"
+        },
+        {
+          "id": "D",
+          "text": "$68\\pi$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The point where the circles touch lies on the segment between their centers, so the distance between the centers is the sum of the radii. The radius of the other circle is $25 - 9 = 16$, and its circumference is $2\\pi(16) = 32\\pi$.\n\nChoice A is incorrect. This is $\\pi$ times the radius of the other circle. The circumference is $\\pi$ times the diameter.\n\nChoice B is incorrect. This is the circumference of the circle with a radius of $9$.\n\nChoice D is incorrect. This results from adding $25$ and $9$ to find the radius of the other circle instead of subtracting."
     },
     {
       "id": "M-0501",

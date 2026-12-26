@@ -368,6 +368,81 @@
       "explanation": "Choice A is correct. The cosine of an acute angle in a right triangle is the length of the adjacent leg divided by the length of the hypotenuse. The leg adjacent to angle $A$ is $\\overline{AC}$, and the hypotenuse is $\\overline{AB}$, so $\\cos A = \\frac{5}{13}$.\n\nChoice B is incorrect. This is $\\frac{AC}{BC}$, which is the value of $\\tan B$.\n\nChoice C is incorrect. This is $\\frac{BC}{AB}$, which is the value of $\\sin A$.\n\nChoice D is incorrect. This is $\\frac{AB}{AC}$, which is the hypotenuse divided by the adjacent leg instead of the other way around."
     },
     {
+      "id": "M-1194",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "In right triangle $PQR$, angle $Q$ is the right angle and $\\tan P = \\frac{3}{4}$. If $PQ = 20$, what is the length of $\\overline{QR}$?",
+      "acceptedAnswers": {
+        "exactRational": "15",
+        "acceptedDecimals": [
+          "15"
+        ],
+        "displayAnswer": "15"
+      },
+      "explanation": "The tangent of an acute angle in a right triangle is the length of the opposite leg divided by the length of the adjacent leg, so $\\tan P = \\frac{QR}{PQ}$. Then $\\frac{QR}{20} = \\frac{3}{4}$, so $QR = 15$."
+    },
+    {
+      "id": "M-1195",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Which of the following could be the lengths of the three sides of a right triangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$4$, $5$, and $6$"
+        },
+        {
+          "id": "B",
+          "text": "$6$, $8$, and $12$"
+        },
+        {
+          "id": "C",
+          "text": "$8$, $15$, and $17$"
+        },
+        {
+          "id": "D",
+          "text": "$9$, $12$, and $16$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. In a right triangle, the sum of the squares of the two shorter sides equals the square of the longest side. Since $8^2 + 15^2 = 64 + 225 = 289$ and $17^2 = 289$, these could be the side lengths of a right triangle.\n\nChoice A is incorrect. $4^2 + 5^2 = 41$, but $6^2 = 36$.\n\nChoice B is incorrect. $6^2 + 8^2 = 100$, but $12^2 = 144$. A right triangle with legs of $6$ and $8$ has a hypotenuse of $10$.\n\nChoice D is incorrect. $9^2 + 12^2 = 225$, but $16^2 = 256$. A right triangle with legs of $9$ and $12$ has a hypotenuse of $15$."
+    },
+    {
+      "id": "M-1196",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In right triangle $ABC$, angle $C$ is the right angle. If $\\sin A = 0.28$, what is the value of $\\cos B$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$0.28$"
+        },
+        {
+          "id": "B",
+          "text": "$0.72$"
+        },
+        {
+          "id": "C",
+          "text": "$0.96$"
+        },
+        {
+          "id": "D",
+          "text": "$3.57$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Angles $A$ and $B$ are the two acute angles of a right triangle, so their measures add up to $90^\\circ$. The sine of an acute angle equals the cosine of the angle that completes it to $90^\\circ$. Therefore, $\\cos B = \\sin A = 0.28$.\n\nChoice B is incorrect. This is $1 - 0.28$. The two values are equal; they do not add up to $1$.\n\nChoice C is incorrect. This is the value of $\\cos A$, not of $\\cos B$.\n\nChoice D is incorrect. This is approximately $\\frac{1}{0.28}$. The cosine of an angle cannot be greater than $1$."
+    },
+    {
       "id": "M-0461",
       "section": "math",
       "domain": "Geometry and Trigonometry",
@@ -753,6 +828,91 @@
         "displayAnswer": "9"
       },
       "explanation": "The angles of a triangle add up to $180^\\circ$, so angle $L$ measures $180^\\circ - 90^\\circ - 60^\\circ = 30^\\circ$. That makes triangle $JKL$ a $30^\\circ$-$60^\\circ$-$90^\\circ$ triangle. In this kind of triangle, the side opposite the $30^\\circ$ angle is half as long as the hypotenuse. The hypotenuse is $JL = 18$, the side opposite the right angle, and side $JK$ is opposite the $30^\\circ$ angle at $L$. So $JK = \\frac{18}{2} = 9$."
+    },
+    {
+      "id": "M-1197",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A straight loading ramp makes an angle of $6^\\circ$ with level ground. The top of the ramp is $3$ feet above the ground. Which expression represents the length, in feet, of the ramp?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$3\\sin 6^\\circ$"
+        },
+        {
+          "id": "B",
+          "text": "$3\\cos 6^\\circ$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{3}{\\sin 6^\\circ}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{3}{\\tan 6^\\circ}$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The ramp is the hypotenuse of a right triangle, and the height of $3$ feet is the leg opposite the $6^\\circ$ angle. If the ramp is $L$ feet long, then $\\sin 6^\\circ = \\frac{3}{L}$, so $L = \\frac{3}{\\sin 6^\\circ}$.\n\nChoice A is incorrect. This multiplies by the sine instead of dividing by it. The result is less than $3$ feet, but the ramp must be longer than its height.\n\nChoice B is incorrect. This would be the length of the leg along the ground if the ramp were $3$ feet long.\n\nChoice D is incorrect. This is the distance along the ground from the bottom of the ramp to the point below its top, not the length of the ramp."
+    },
+    {
+      "id": "M-1198",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A diagonal of a square is $18$ centimeters long. What is the area, in square centimeters, of the square?",
+      "acceptedAnswers": {
+        "exactRational": "162",
+        "acceptedDecimals": [
+          "162"
+        ],
+        "displayAnswer": "162"
+      },
+      "explanation": "A diagonal divides the square into two right triangles whose legs are the sides of the square. If the side length is $s$ centimeters, then $s^2 + s^2 = 18^2$, so $2s^2 = 324$ and $s^2 = 162$. The area of the square is $s^2 = 162$ square centimeters."
+    },
+    {
+      "id": "M-1199",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In the figure, $\\overline{BD}$ is perpendicular to $\\overline{AC}$. What is the length of $\\overline{BC}$?",
+      "assets": [
+        {
+          "id": "M-1199-SVG1",
+          "kind": "svg",
+          "title": "Triangle ABC with segment BD perpendicular to side AC",
+          "altText": "Triangle ABC with A at the bottom left, C at the bottom right and B above side AC. Segment BD is drawn from B to point D on side AC and meets AC at a right angle. Angle A is labeled 45 degrees, side AB is labeled 8 square root of 2, and segment DC is labeled 15.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 356 205\" width=\"356\" height=\"205\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"356\" height=\"205\" fill=\"#FAFAFA\"/><polygon points=\"40,170 136,74 316,170\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"136\" y1=\"74\" x2=\"136\" y2=\"170\" stroke=\"#1B2264\" stroke-width=\"2\"/><polyline points=\"136,159 147,159 147,170\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"68\" y=\"164\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">45°</text><text x=\"72\" y=\"114\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">8√2</text><text x=\"226\" y=\"189\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">15</text><text x=\"28\" y=\"184\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"136\" y=\"62\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"330\" y=\"184\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"136\" y=\"189\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">D</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\sqrt{161}$"
+        },
+        {
+          "id": "B",
+          "text": "$17$"
+        },
+        {
+          "id": "C",
+          "text": "$\\sqrt{353}$"
+        },
+        {
+          "id": "D",
+          "text": "$23$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Triangle $ABD$ has angles of $45^\\circ$, $45^\\circ$, and $90^\\circ$, so its hypotenuse is $\\sqrt{2}$ times as long as each leg. Since $AB = 8\\sqrt{2}$, $BD = 8$. In right triangle $BDC$, $BC^2 = 8^2 + 15^2 = 289$, so $BC = 17$.\n\nChoice A is incorrect. This results from subtracting $8^2$ from $15^2$. $\\overline{BC}$ is the hypotenuse of triangle $BDC$, so the squares are added.\n\nChoice C is incorrect. This results from using $AB$, or $8\\sqrt{2}$, as the length of $\\overline{BD}$.\n\nChoice D is incorrect. This is the length of $\\overline{AC}$: $AD + DC = 8 + 15$."
     },
     {
       "id": "M-0471",

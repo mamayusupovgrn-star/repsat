@@ -74,7 +74,7 @@ describe("short and module tests", () => {
   });
 
   it("still offer one when every test left shares questions", () => {
-    const runs = Array.from({ length: 22 }, (_, i) => took(`easy-short-${i + 1}`));
+    const runs = Array.from({ length: 28 }, (_, i) => took(`easy-short-${i + 1}`));
     expect(nextTest([...runs, took("easy-module-2")], "math", "easy-module-2")).toMatchObject({ build: "easy-module-1" });
   });
 });

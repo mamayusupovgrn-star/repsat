@@ -412,6 +412,115 @@
       "explanation": "The range is the difference between the greatest and the least values. The greatest is $8$ and the least is $-3$, so the range is $8 - (-3) = 11$ degrees Celsius."
     },
     {
+      "id": "M-1224",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "The mean of a list of $8$ numbers is $12.5$. What is the sum of the $8$ numbers?",
+      "acceptedAnswers": {
+        "exactRational": "100",
+        "acceptedDecimals": [
+          "100"
+        ],
+        "displayAnswer": "100"
+      },
+      "explanation": "The mean is the sum of the numbers divided by how many numbers there are. So the sum is $8(12.5) = 100$."
+    },
+    {
+      "id": "M-1225",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Data set A consists of the values $3$, $5$, $5$, $7$, and $10$. Data set B is made by changing the value $10$ in data set A to $20$. How do the mean and the median of data set B compare with those of data set A?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The mean and the median are both greater."
+        },
+        {
+          "id": "B",
+          "text": "The mean is the same, and the median is greater."
+        },
+        {
+          "id": "C",
+          "text": "The mean and the median are both the same."
+        },
+        {
+          "id": "D",
+          "text": "The mean is greater, and the median is the same."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The sum of the values increases from $30$ to $40$, so the mean increases from $6$ to $8$. The middle of the five values in order is still $5$, so the median is the same.\n\nChoice A is incorrect. The mean is greater, but the middle value is $5$ in both data sets, so the median does not change.\n\nChoice B is incorrect. This reverses the two measures. Increasing the greatest value increases the mean but does not change the median.\n\nChoice C is incorrect. The median is the same, but the sum of the values increases, so the mean is greater."
+    },
+    {
+      "id": "M-1226",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The table shows the number of pets that each of $20$ students has. What is the median number of pets for these students?",
+      "assets": [
+        {
+          "id": "M-1226-T1",
+          "kind": "table",
+          "title": "Number of pets of 20 students",
+          "altText": "Table with two columns: number of pets and number of students. 0 pets: 6 students. 1 pet: 9 students. 2 pets: 3 students. 3 pets: 2 students.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Pets",
+            "headers": [
+              "Number of pets",
+              "Number of students"
+            ],
+            "rows": [
+              [
+                "0",
+                "6"
+              ],
+              [
+                "1",
+                "9"
+              ],
+              [
+                "2",
+                "3"
+              ],
+              [
+                "3",
+                "2"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$1$"
+        },
+        {
+          "id": "B",
+          "text": "$1.05$"
+        },
+        {
+          "id": "C",
+          "text": "$1.5$"
+        },
+        {
+          "id": "D",
+          "text": "$4.5$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. There are $20$ values, so the median is the mean of the 10th and 11th values in order. The first $6$ values are $0$, and the next $9$ values, the 7th through the 15th, are $1$. The 10th and 11th values are both $1$, so the median is $1$.\n\nChoice B is incorrect. This is the mean number of pets: $\\frac{21}{20} = 1.05$.\n\nChoice C is incorrect. This is the median of the four numbers of pets listed in the table, $0$, $1$, $2$, and $3$. It does not count how many students have each number.\n\nChoice D is incorrect. This is the median of the four numbers of students, not of the numbers of pets."
+    },
+    {
       "id": "M-0251",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -880,6 +989,125 @@
         "displayAnswer": "14"
       },
       "explanation": "The sum that was used is $8(15) = 120$. The number entered was $29 - 21 = 8$ too great, so the correct sum is $120 - 8 = 112$. The correct mean is $\\frac{112}{8} = 14$."
+    },
+    {
+      "id": "M-1227",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The scores of $25$ students on a quiz have a mean of $74$ points and a standard deviation of $6$ points. The teacher adds $5$ points to each student’s score. Which of the following is true about the new scores?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The mean is $79$ points, and the standard deviation is $11$ points."
+        },
+        {
+          "id": "B",
+          "text": "The mean is $79$ points, and the standard deviation is $6$ points."
+        },
+        {
+          "id": "C",
+          "text": "The mean is $74$ points, and the standard deviation is $11$ points."
+        },
+        {
+          "id": "D",
+          "text": "The mean is $74$ points, and the standard deviation is $6$ points."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Adding $5$ to every score increases the mean by $5$, from $74$ to $79$ points. The scores all move by the same amount, so their distances from the mean do not change, and the standard deviation is still $6$ points.\n\nChoice A is incorrect. The standard deviation measures how spread out the scores are. Adding the same number to every score does not change the spread.\n\nChoice C is incorrect. This reverses the two effects. The mean changes, and the standard deviation does not.\n\nChoice D is incorrect. The standard deviation is correct, but the mean increases by $5$ points when every score increases by $5$ points."
+    },
+    {
+      "id": "M-1228",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "The mean of a list of $10$ numbers is $24$. Two of the numbers, $20$ and $36$, are removed from the list. What is the mean of the $8$ numbers that are left?",
+      "acceptedAnswers": {
+        "exactRational": "23",
+        "acceptedDecimals": [
+          "23"
+        ],
+        "displayAnswer": "23"
+      },
+      "explanation": "The sum of the $10$ numbers is $10(24) = 240$. After $20$ and $36$ are removed, the sum is $240 - 56 = 184$. The mean of the $8$ numbers that are left is $\\frac{184}{8} = 23$."
+    },
+    {
+      "id": "M-1229",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The table summarizes the times, in minutes, of all the trips made last month on two bus routes. Which of the following statements must be true?",
+      "assets": [
+        {
+          "id": "M-1229-T1",
+          "kind": "table",
+          "title": "Trip times on two bus routes",
+          "altText": "Table with three columns: measure, Route A and Route B, in minutes. Minimum: 12 and 15. First quartile: 18 and 20. Median: 22 and 26. Third quartile: 30 and 29. Maximum: 45 and 38.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Trip Times (minutes)",
+            "headers": [
+              "Measure",
+              "Route A",
+              "Route B"
+            ],
+            "rows": [
+              [
+                "Minimum",
+                "12",
+                "15"
+              ],
+              [
+                "First quartile",
+                "18",
+                "20"
+              ],
+              [
+                "Median",
+                "22",
+                "26"
+              ],
+              [
+                "Third quartile",
+                "30",
+                "29"
+              ],
+              [
+                "Maximum",
+                "45",
+                "38"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "At least half of the trips on Route B took $26$ minutes or longer."
+        },
+        {
+          "id": "B",
+          "text": "The range of the times is greater for Route B than for Route A."
+        },
+        {
+          "id": "C",
+          "text": "The interquartile range of the times is less for Route A than for Route B."
+        },
+        {
+          "id": "D",
+          "text": "The mean time is greater for Route A than for Route B."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The median time for Route B is $26$ minutes. At least half of the values in a data set are greater than or equal to the median, so at least half of the trips on Route B took $26$ minutes or longer.\n\nChoice B is incorrect. The range is $45 - 12 = 33$ minutes for Route A and $38 - 15 = 23$ minutes for Route B, so it is less for Route B.\n\nChoice C is incorrect. The interquartile range is $30 - 18 = 12$ minutes for Route A and $29 - 20 = 9$ minutes for Route B, so it is greater for Route A.\n\nChoice D is incorrect. The mean times cannot be found from the values in the table, so this statement might not be true."
     },
     {
       "id": "M-0261",

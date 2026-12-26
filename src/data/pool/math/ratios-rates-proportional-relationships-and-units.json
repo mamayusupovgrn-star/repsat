@@ -346,6 +346,81 @@
       "explanation": "Choice C is correct. Each notebook costs $\\frac{15}{6} = 2.50$ dollars, so $10$ notebooks cost $10(2.50) = 25$ dollars.\n\nChoice A is incorrect. This is the number of notebooks that $10$ dollars would buy, not the price of $10$ notebooks.\n\nChoice B is incorrect. This adds $4$ dollars for the $4$ extra notebooks, but each notebook costs $2.50$ dollars, not $1$ dollar.\n\nChoice D is incorrect. This would be the total price if each notebook cost $15$ dollars, but $15$ dollars is the price of $6$ notebooks."
     },
     {
+      "id": "M-1206",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "A train traveled $210$ miles in $3.5$ hours at a constant speed. What was the speed, in miles per hour, of the train?",
+      "acceptedAnswers": {
+        "exactRational": "60",
+        "acceptedDecimals": [
+          "60"
+        ],
+        "displayAnswer": "60"
+      },
+      "explanation": "Speed is distance divided by time. $\\frac{210}{3.5} = 60$, so the speed was $60$ miles per hour."
+    },
+    {
+      "id": "M-1207",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A bracelet is made only of blue beads and silver beads. The ratio of blue beads to silver beads is $4$ to $3$. If the bracelet has $56$ beads in total, how many of the beads are silver?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$8$"
+        },
+        {
+          "id": "B",
+          "text": "$24$"
+        },
+        {
+          "id": "C",
+          "text": "$32$"
+        },
+        {
+          "id": "D",
+          "text": "$42$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. For every $4$ blue beads there are $3$ silver beads, so $\\frac{3}{4 + 3} = \\frac{3}{7}$ of all the beads are silver. Since $\\frac{3}{7}(56) = 24$, there are $24$ silver beads.\n\nChoice A is incorrect. This is the size of one of the $7$ equal parts, $\\frac{56}{7}$.\n\nChoice C is incorrect. This is the number of blue beads.\n\nChoice D is incorrect. This is $\\frac{3}{4}$ of $56$. The number of silver beads is $\\frac{3}{4}$ of the number of blue beads, not of the total."
+    },
+    {
+      "id": "M-1208",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A roll has $4.5$ yards of ribbon. If $1$ yard is equal to $36$ inches, how many inches of ribbon does the roll have?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$8$"
+        },
+        {
+          "id": "B",
+          "text": "$40.5$"
+        },
+        {
+          "id": "C",
+          "text": "$54$"
+        },
+        {
+          "id": "D",
+          "text": "$162$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Each yard is $36$ inches, so $4.5$ yards is $4.5(36) = 162$ inches.\n\nChoice A is incorrect. This results from dividing $36$ by $4.5$ instead of multiplying.\n\nChoice B is incorrect. This results from adding $36$ and $4.5$.\n\nChoice C is incorrect. This results from multiplying $4.5$ by $12$, the number of inches in a foot, instead of by $36$."
+    },
+    {
       "id": "M-0191",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -703,6 +778,115 @@
       ],
       "correctAnswer": "D",
       "explanation": "Choice D is correct. Since $1$ yard is $3$ feet, $1$ square yard is a square that measures $3$ feet by $3$ feet, which is $3 \\cdot 3 = 9$ square feet. So $90$ square yards is $90 \\cdot 9 = 810$ square feet.\n\nChoice A is incorrect. This is $\\frac{90}{9}$, which divides instead of multiplying and so converts in the wrong direction.\n\nChoice B is incorrect. This is $\\frac{90}{3}$, which converts in the wrong direction and also uses the factor for length instead of the factor for area.\n\nChoice C is incorrect. This is $90 \\cdot 3$, which uses $3$, the factor for converting length, instead of $9$, the factor for converting area."
+    },
+    {
+      "id": "M-1209",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A solid wooden block is a rectangular prism that is $25$ centimeters long, $10$ centimeters wide, and $8$ centimeters tall. The wood has a density of $0.7$ gram per cubic centimeter. What is the mass, in kilograms, of the block? ($1$ kilogram is equal to $1{,}000$ grams.)",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$1.4$"
+        },
+        {
+          "id": "B",
+          "text": "$2.0$"
+        },
+        {
+          "id": "C",
+          "text": "$14$"
+        },
+        {
+          "id": "D",
+          "text": "$1{,}400$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The volume of the block is $25(10)(8) = 2{,}000$ cubic centimeters. Its mass is $0.7(2{,}000) = 1{,}400$ grams, which is $\\frac{1{,}400}{1{,}000} = 1.4$ kilograms.\n\nChoice B is incorrect. This is the volume in cubic centimeters divided by $1{,}000$. It does not use the density.\n\nChoice C is incorrect. This results from dividing the mass in grams by $100$ instead of by $1{,}000$.\n\nChoice D is incorrect. This is the mass in grams, not in kilograms."
+    },
+    {
+      "id": "M-1210",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "On a highway, a car uses $5.5$ liters of fuel for every $100$ kilometers it travels. The car starts a trip with $50$ liters of fuel in its tank. At this rate, how many liters of fuel are left in the tank after the car has traveled $400$ kilometers?",
+      "acceptedAnswers": {
+        "exactRational": "28",
+        "acceptedDecimals": [
+          "28"
+        ],
+        "displayAnswer": "28"
+      },
+      "explanation": "The car travels $\\frac{400}{100} = 4$ times as far as $100$ kilometers, so it uses $4(5.5) = 22$ liters of fuel. The amount left in the tank is $50 - 22 = 28$ liters."
+    },
+    {
+      "id": "M-1211",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A store sells the same pasta sauce in jars of three sizes, as shown in the table. A cook needs exactly $120$ ounces of the sauce. How much less does it cost to buy this amount in large jars only than in small jars only?",
+      "assets": [
+        {
+          "id": "M-1211-T1",
+          "kind": "table",
+          "title": "Prices of pasta sauce",
+          "altText": "Table with three columns: size, ounces per jar and price per jar. Small: 8 ounces, 2 dollars. Medium: 15 ounces, 3 dollars and 30 cents. Large: 24 ounces, 4 dollars and 56 cents.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Pasta Sauce Prices",
+            "headers": [
+              "Size",
+              "Ounces per jar",
+              "Price per jar"
+            ],
+            "rows": [
+              [
+                "Small",
+                "8",
+                "$\\$2.00$"
+              ],
+              [
+                "Medium",
+                "15",
+                "$\\$3.30$"
+              ],
+              [
+                "Large",
+                "24",
+                "$\\$4.56$"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\$3.60$"
+        },
+        {
+          "id": "B",
+          "text": "$\\$7.20$"
+        },
+        {
+          "id": "C",
+          "text": "$\\$22.80$"
+        },
+        {
+          "id": "D",
+          "text": "$\\$30.00$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. In small jars, the cook needs $\\frac{120}{8} = 15$ jars, which cost $15(2.00) = 30.00$ dollars. In large jars, the cook needs $\\frac{120}{24} = 5$ jars, which cost $5(4.56) = 22.80$ dollars. The difference is $30.00 - 22.80 = 7.20$ dollars.\n\nChoice A is incorrect. This is the difference in cost between the small jars and the medium jars, and also the difference between the medium jars and the large jars.\n\nChoice C is incorrect. This is the cost of $120$ ounces in large jars, not the difference.\n\nChoice D is incorrect. This is the cost of $120$ ounces in small jars, not the difference."
     },
     {
       "id": "M-0201",

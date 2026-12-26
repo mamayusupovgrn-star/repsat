@@ -345,6 +345,98 @@
       "explanation": "Choice D is correct. The sample suggests that the mean number of words per page for the whole book is about $320$. With $400$ pages, the book has about $400(320) = 128{,}000$ words.\n\nChoice A is incorrect. This is $25(320)$, the number of words on the pages in the sample.\n\nChoice B is incorrect. This is $25(400)$. It multiplies the number of pages in the sample by the number of pages in the book.\n\nChoice C is incorrect. This is one-tenth of the product of $400$ and $320$."
     },
     {
+      "id": "M-1218",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "A factory made $1{,}500$ light bulbs in one day. In a random sample of $80$ of these bulbs, $4$ were defective. Based on the sample, what is the best estimate of the total number of defective bulbs the factory made that day?",
+      "acceptedAnswers": {
+        "exactRational": "75",
+        "acceptedDecimals": [
+          "75"
+        ],
+        "displayAnswer": "75"
+      },
+      "explanation": "In the sample, $\\frac{4}{80} = 0.05$, or $5\\%$, of the bulbs were defective. The best estimate for all the bulbs is $0.05(1{,}500) = 75$."
+    },
+    {
+      "id": "M-1219",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Based on a random sample of the sunflowers in a field, the mean height of all the sunflowers in the field is estimated to be $134$ centimeters, with an associated margin of error of $3$ centimeters. Which of the following is NOT a plausible value for the mean height, in centimeters, of all the sunflowers in the field?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$132$"
+        },
+        {
+          "id": "B",
+          "text": "$134.5$"
+        },
+        {
+          "id": "C",
+          "text": "$136$"
+        },
+        {
+          "id": "D",
+          "text": "$138$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The plausible values are within $3$ centimeters of the estimate, from $134 - 3 = 131$ centimeters to $134 + 3 = 137$ centimeters. The value $138$ is greater than $137$, so it is not plausible.\n\nChoice A is incorrect. $132$ is between $131$ and $137$, so it is plausible.\n\nChoice B is incorrect. $134.5$ is between $131$ and $137$, so it is plausible.\n\nChoice C is incorrect. $136$ is between $131$ and $137$, so it is plausible."
+    },
+    {
+      "id": "M-1220",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In a random sample of adults in a town, $56\\%$ said they read the local newspaper. The margin of error for this result is $3$ percentage points. Which of the following is the best interpretation of this result?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Exactly $56\\%$ of all adults in the town read the local newspaper."
+        },
+        {
+          "id": "B",
+          "text": "In every town, between $53\\%$ and $59\\%$ of adults read the local newspaper."
+        },
+        {
+          "id": "C",
+          "text": "At least $59\\%$ of all adults in the town read the local newspaper."
+        },
+        {
+          "id": "D",
+          "text": "It is plausible that between $53\\%$ and $59\\%$ of all adults in the town read the local newspaper."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The margin of error gives the range of plausible values for the whole population: from $56\\% - 3\\% = 53\\%$ to $56\\% + 3\\% = 59\\%$. The sample was selected from the adults in the town, so the result applies to all adults in the town.\n\nChoice A is incorrect. The percent in a sample is an estimate. The percent of all adults in the town may be somewhat different.\n\nChoice B is incorrect. The sample was selected from one town, so the result does not apply to other towns.\n\nChoice C is incorrect. $59\\%$ is the greatest plausible value, not the least."
+    },
+    {
+      "id": "M-1221",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "A field is divided into $900$ plots of equal size. A farmer selected $30$ of the plots at random and counted a total of $84$ thistles growing in them. Based on this sample, what is the best estimate of the total number of thistles in the field?",
+      "acceptedAnswers": {
+        "exactRational": "2520",
+        "acceptedDecimals": [
+          "2520"
+        ],
+        "displayAnswer": "2520"
+      },
+      "explanation": "The mean number of thistles in the selected plots is $\\frac{84}{30} = 2.8$ per plot. The best estimate for the field is $900(2.8) = 2{,}520$ thistles."
+    },
+    {
       "id": "M-0341",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -709,6 +801,103 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is correct. The first sample makes values from $46\\%$ to $58\\%$ plausible, and the second makes values from $55\\%$ to $61\\%$ plausible. Only values from $55\\%$ to $58\\%$ are plausible based on both, and $57\\%$ is one of them.\n\nChoice A is incorrect. This is plausible based on the first sample but is below the second sample's range.\n\nChoice B is incorrect. This is plausible based on the first sample, but it is just below the second sample's range, which starts at $55\\%$.\n\nChoice D is incorrect. This is plausible based on the second sample, but it is above the first sample's range, which ends at $58\\%$."
+    },
+    {
+      "id": "M-1222",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A grower weighed a random sample of the melons in one field. Based on the sample, the mean weight of all the melons in the field is estimated to be $12.4$ pounds, with an associated margin of error of $0.6$ pound. Which conclusion is most appropriate?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every melon in the field weighs between $11.8$ and $13.0$ pounds."
+        },
+        {
+          "id": "B",
+          "text": "The mean weight of the melons in every field nearby is between $11.8$ and $13.0$ pounds."
+        },
+        {
+          "id": "C",
+          "text": "Most of the melons in the field weigh exactly $12.4$ pounds."
+        },
+        {
+          "id": "D",
+          "text": "It is plausible that the mean weight of all the melons in the field is $12.0$ pounds."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The plausible values for the mean weight of all the melons in the field are from $12.4 - 0.6 = 11.8$ pounds to $12.4 + 0.6 = 13.0$ pounds. Since $12.0$ is in this range, it is a plausible value for the mean.\n\nChoice A is incorrect. The margin of error describes the mean weight of all the melons, not the weight of each melon. Single melons can be much lighter or heavier.\n\nChoice B is incorrect. The sample was selected from one field, so the result does not apply to other fields.\n\nChoice C is incorrect. The estimate is about the mean. It does not tell how many melons weigh a certain amount."
+    },
+    {
+      "id": "M-1223",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A tester measured the battery life of a random sample of each of four models of headphones. The table shows the estimated mean battery life for all headphones of each model and the associated margin of error. For which model is it plausible that the mean battery life of all its headphones is $50$ hours?",
+      "assets": [
+        {
+          "id": "M-1223-T1",
+          "kind": "table",
+          "title": "Battery life of four models of headphones",
+          "altText": "Table with three columns: model, estimated mean in hours and margin of error in hours. W: 47.2 and 1.5. X: 48.9 and 0.8. Y: 51.6 and 1.9. Z: 52.4 and 2.1.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Battery Life",
+            "headers": [
+              "Model",
+              "Estimated mean (hours)",
+              "Margin of error (hours)"
+            ],
+            "rows": [
+              [
+                "W",
+                "47.2",
+                "1.5"
+              ],
+              [
+                "X",
+                "48.9",
+                "0.8"
+              ],
+              [
+                "Y",
+                "51.6",
+                "1.9"
+              ],
+              [
+                "Z",
+                "52.4",
+                "2.1"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Model W"
+        },
+        {
+          "id": "B",
+          "text": "Model X"
+        },
+        {
+          "id": "C",
+          "text": "Model Y"
+        },
+        {
+          "id": "D",
+          "text": "Model Z"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The plausible values for a mean are within the margin of error of the estimate. For Model Y, they are from $51.6 - 1.9 = 49.7$ hours to $51.6 + 1.9 = 53.5$ hours. This range includes $50$ hours.\n\nChoice A is incorrect. The greatest plausible value for Model W is $47.2 + 1.5 = 48.7$ hours, which is less than $50$ hours.\n\nChoice B is incorrect. The estimate for Model X is closest to $50$ hours, but its margin of error is small. The greatest plausible value is $48.9 + 0.8 = 49.7$ hours.\n\nChoice D is incorrect. The least plausible value for Model Z is $52.4 - 2.1 = 50.3$ hours, which is greater than $50$ hours."
     },
     {
       "id": "M-0351",

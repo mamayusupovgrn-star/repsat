@@ -461,6 +461,119 @@
       "explanation": "Choice B is correct. In the sample, $\\frac{18}{90} = \\frac{1}{5}$ of the customers went over their data limit. Applying this proportion to all $2{,}400$ customers gives $\\frac{1}{5} \\cdot 2{,}400 = 480$ customers expected to go over the limit in a month.\n\nChoice A is incorrect. This is $18\\%$ of $2{,}400$. The $18$ is a number of customers out of $90$, not a percent.\n\nChoice C is incorrect. This uses $\\frac{18}{72} = \\frac{1}{4}$, the ratio of customers who went over the limit to customers who did not, instead of the fraction of all $90$ sampled customers who went over.\n\nChoice D is incorrect. This is $\\frac{4}{5} \\cdot 2{,}400$, the expected number of customers who stay within their data limit."
     },
     {
+      "id": "M-1230",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Each of $20$ cards is labeled with a different whole number from $1$ through $20$. If one of the cards is selected at random, what is the probability that its number is a multiple of $4$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{1}{20}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{1}{5}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{1}{4}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{3}{4}$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The multiples of $4$ from $1$ through $20$ are $4$, $8$, $12$, $16$, and $20$. There are $5$ of them, so the probability is $\\frac{5}{20} = \\frac{1}{4}$.\n\nChoice A is incorrect. This is the probability of selecting one particular card, such as the card labeled $4$.\n\nChoice B is incorrect. This is $\\frac{4}{20}$. It uses the number $4$ itself instead of the number of multiples of $4$.\n\nChoice D is incorrect. This is the probability that the number is not a multiple of $4$."
+    },
+    {
+      "id": "M-1231",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "A drawer contains only black pens and blue pens. It contains $8$ black pens. If one pen is selected at random from the drawer, the probability that it is black is $\\frac{2}{5}$. How many blue pens are in the drawer?",
+      "acceptedAnswers": {
+        "exactRational": "12",
+        "acceptedDecimals": [
+          "12"
+        ],
+        "displayAnswer": "12"
+      },
+      "explanation": "If there are $n$ pens in the drawer, then $\\frac{8}{n} = \\frac{2}{5}$, so $2n = 40$ and $n = 20$. The number of blue pens is $20 - 8 = 12$."
+    },
+    {
+      "id": "M-1232",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The table shows the weather at a harbor on $120$ days. If one of the rainy days is selected at random, what is the probability that it was windy?",
+      "assets": [
+        {
+          "id": "M-1232-T1",
+          "kind": "table",
+          "title": "Weather at a harbor on 120 days",
+          "altText": "Table with four columns: type of day, windy, calm and total. Rainy: 18, 12, 30. Dry: 24, 66, 90. Total: 42, 78, 120.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Number of Days",
+            "headers": [
+              "",
+              "Windy",
+              "Calm",
+              "Total"
+            ],
+            "rows": [
+              [
+                "Rainy",
+                "18",
+                "12",
+                "30"
+              ],
+              [
+                "Dry",
+                "24",
+                "66",
+                "90"
+              ],
+              [
+                "Total",
+                "42",
+                "78",
+                "120"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{3}{20}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{1}{4}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{3}{7}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{3}{5}$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. There were $30$ rainy days, and $18$ of them were windy. The probability is $\\frac{18}{30} = \\frac{3}{5}$.\n\nChoice A is incorrect. This is $\\frac{18}{120}$, the probability that a day selected from all $120$ days was both rainy and windy.\n\nChoice B is incorrect. This is $\\frac{30}{120}$, the probability that a day selected from all $120$ days was rainy.\n\nChoice C is incorrect. This is $\\frac{18}{42}$, the probability that a day selected from the windy days was rainy."
+    },
+    {
       "id": "M-0311",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -904,6 +1017,139 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is correct. There are $\\frac{1}{4}(24) = 6$ seniors who play brass. There are $60 - 24 = 36$ woodwind players, and $\\frac{1}{6}(36) = 6$ of them are seniors. The band has $6 + 6 = 12$ seniors, so the probability is $\\frac{12}{60} = \\frac{1}{5}$.\n\nChoice A is incorrect. This counts only the $6$ seniors in one of the two groups.\n\nChoice C is incorrect. This is the average of $\\frac{1}{4}$ and $\\frac{1}{6}$. The two groups have different sizes, so the fractions can't be averaged this way.\n\nChoice D is incorrect. This is the sum of $\\frac{1}{4}$ and $\\frac{1}{6}$, which are fractions of two different groups."
+    },
+    {
+      "id": "M-1233",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "The table shows the numbers of small and large dogs at a kennel, classified by whether they are trained. One of the numbers is $n$. If one of the small dogs is selected at random, the probability that it is trained is $\\frac{7}{12}$. What is the value of $n$?",
+      "assets": [
+        {
+          "id": "M-1233-T1",
+          "kind": "table",
+          "title": "Dogs at a kennel",
+          "altText": "Table with three columns: size, trained and not trained. Small: 14 trained and n not trained. Large: 15 trained and 9 not trained.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Number of Dogs",
+            "headers": [
+              "Size",
+              "Trained",
+              "Not trained"
+            ],
+            "rows": [
+              [
+                "Small",
+                "14",
+                "$n$"
+              ],
+              [
+                "Large",
+                "15",
+                "9"
+              ]
+            ]
+          }
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "10",
+        "acceptedDecimals": [
+          "10"
+        ],
+        "displayAnswer": "10"
+      },
+      "explanation": "There are $14 + n$ small dogs, and $14$ of them are trained. So $\\frac{14}{14 + n} = \\frac{7}{12}$. Since $\\frac{7}{12} = \\frac{14}{24}$, $14 + n = 24$ and $n = 10$."
+    },
+    {
+      "id": "M-1234",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A company has $150$ employees. Of these, $90$ work in the office and the rest work from home. A second monitor is used by $36$ of the employees who work in the office and by $33$ of the employees who work from home. If one of the employees who do not use a second monitor is selected at random, what is the probability that this employee works from home?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{9}{50}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{1}{3}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{9}{20}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{2}{3}$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. In the office, $90 - 36 = 54$ employees do not use a second monitor. Of the $150 - 90 = 60$ employees who work from home, $60 - 33 = 27$ do not use one. The probability is $\\frac{27}{54 + 27} = \\frac{27}{81} = \\frac{1}{3}$.\n\nChoice A is incorrect. This is $\\frac{27}{150}$, which uses all the employees instead of only those who do not use a second monitor.\n\nChoice C is incorrect. This is $\\frac{27}{60}$, the probability that an employee selected from those who work from home does not use a second monitor.\n\nChoice D is incorrect. This is $\\frac{54}{81}$, the probability that the selected employee works in the office."
+    },
+    {
+      "id": "M-1235",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The table shows the sizes and colors of the $80$ T-shirts in a store display. If one of these T-shirts is selected at random, what is the probability that it is large or blue, or both?",
+      "assets": [
+        {
+          "id": "M-1235-T1",
+          "kind": "table",
+          "title": "T-shirts in a store display",
+          "altText": "Table with three columns: size, blue and white. Small: 10 blue and 34 white. Large: 12 blue and 24 white.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Number of T-Shirts",
+            "headers": [
+              "Size",
+              "Blue",
+              "White"
+            ],
+            "rows": [
+              [
+                "Small",
+                "10",
+                "34"
+              ],
+              [
+                "Large",
+                "12",
+                "24"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{3}{20}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{17}{40}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{23}{40}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{29}{40}$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The T-shirts that are large, blue, or both are the $10$ small blue ones, the $12$ large blue ones, and the $24$ large white ones. That is $46$ T-shirts, so the probability is $\\frac{46}{80} = \\frac{23}{40}$.\n\nChoice A is incorrect. This is $\\frac{12}{80}$, the probability that the T-shirt is both large and blue.\n\nChoice B is incorrect. This is $\\frac{34}{80}$, the probability that the T-shirt is neither large nor blue.\n\nChoice D is incorrect. This is $\\frac{36 + 22}{80}$. It counts the $12$ large blue T-shirts twice."
     },
     {
       "id": "M-0321",

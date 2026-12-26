@@ -356,6 +356,91 @@
       "explanation": "Choice B is correct. The measures of the three angles of a triangle add up to $180^\\circ$. The measure of angle $F$ is $180^\\circ - 48^\\circ - 67^\\circ = 65^\\circ$.\n\nChoice A is incorrect. This is the difference between the measures of angles $E$ and $D$.\n\nChoice C is incorrect. This is the sum of the measures of angles $D$ and $E$.\n\nChoice D is incorrect. This is the result of subtracting the two measures from $360^\\circ$ instead of from $180^\\circ$."
     },
     {
+      "id": "M-1188",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "The measures of two angles add up to $90^\\circ$. The measure of the larger angle is $4$ times the measure of the smaller angle. What is the measure, in degrees, of the smaller angle?",
+      "acceptedAnswers": {
+        "exactRational": "18",
+        "acceptedDecimals": [
+          "18"
+        ],
+        "displayAnswer": "18"
+      },
+      "explanation": "If the smaller angle measures $x^\\circ$, the larger angle measures $4x^\\circ$. Then $x + 4x = 90$, so $5x = 90$ and $x = 18$."
+    },
+    {
+      "id": "M-1189",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In the figure, angle $ABC$ is a right angle. What is the value of $x$?",
+      "assets": [
+        {
+          "id": "M-1189-SVG1",
+          "kind": "svg",
+          "title": "Right angle ABC with segment BD inside it",
+          "altText": "Segments BA and BC form a right angle at B, with A directly above B and C directly to the right of B. Segment BD lies between BA and BC. Angle ABD is labeled 34 degrees and angle DBC is labeled 2x degrees.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 290 245\" width=\"290\" height=\"245\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"290\" height=\"245\" fill=\"#FAFAFA\"/><line x1=\"60\" y1=\"210\" x2=\"60\" y2=\"30\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"60\" y1=\"210\" x2=\"250\" y2=\"210\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"60\" y1=\"210\" x2=\"166.2\" y2=\"52.5\" stroke=\"#1B2264\" stroke-width=\"2\"/><polyline points=\"60,199 71,199 71,210\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"81.9\" y=\"142.3\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">34°</text><text x=\"115.7\" y=\"186.8\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">(2<tspan font-style=\"italic\">x</tspan>)°</text><text x=\"60\" y=\"20\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"46\" y=\"226\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"264\" y=\"215\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"175.2\" y=\"43.2\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">D</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$17$"
+        },
+        {
+          "id": "B",
+          "text": "$28$"
+        },
+        {
+          "id": "C",
+          "text": "$56$"
+        },
+        {
+          "id": "D",
+          "text": "$73$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Angles $ABD$ and $DBC$ together make the right angle $ABC$, so $34 + 2x = 90$. Then $2x = 56$ and $x = 28$.\n\nChoice A is incorrect. This is half of $34$. Angles $ABD$ and $DBC$ do not have equal measures.\n\nChoice C is incorrect. This is the value of $2x$, not of $x$.\n\nChoice D is incorrect. This results from using $180$ instead of $90$ for the measure, in degrees, of angle $ABC$."
+    },
+    {
+      "id": "M-1190",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "At a certain time of day, a vertical post that is $6$ feet tall casts a shadow that is $4$ feet long on level ground. At the same time, a nearby vertical tree casts a shadow that is $18$ feet long on level ground. How tall, in feet, is the tree?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$12$"
+        },
+        {
+          "id": "B",
+          "text": "$20$"
+        },
+        {
+          "id": "C",
+          "text": "$24$"
+        },
+        {
+          "id": "D",
+          "text": "$27$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The post and its shadow form a triangle that is similar to the triangle formed by the tree and its shadow. If the tree is $h$ feet tall, then $\\frac{h}{18} = \\frac{6}{4}$, so $h = 18(1.5) = 27$.\n\nChoice A is incorrect. This multiplies $18$ by $\\frac{4}{6}$ instead of by $\\frac{6}{4}$. The post is taller than its shadow is long, so the tree must be too.\n\nChoice B is incorrect. This adds $2$, the difference between the height of the post and the length of its shadow, to $18$. In similar triangles, ratios are equal, not differences.\n\nChoice C is incorrect. This adds the height of the post to the length of the shadow of the tree."
+    },
+    {
       "id": "M-0431",
       "section": "math",
       "domain": "Geometry and Trigonometry",
@@ -835,6 +920,81 @@
         "displayAnswer": "12"
       },
       "explanation": "Because $\\overline{DE}$ is parallel to $\\overline{BC}$, angle $ADE$ and angle $ABC$ are corresponding angles, so they are equal. The two triangles also share angle $A$, so triangle $ADE$ is similar to triangle $ABC$, and their corresponding sides are proportional. Side $\\overline{AB}$ is the whole side: $AB = AD + DB = 3 + 6 = 9$. Then $\\frac{BC}{DE} = \\frac{AB}{AD}$, so $\\frac{BC}{4} = \\frac{9}{3} = 3$, and $BC = 4 \\cdot 3 = 12$."
+    },
+    {
+      "id": "M-1191",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "The measures of the three angles of a triangle are in the ratio $2$ to $3$ to $7$. How many degrees greater is the measure of the largest angle than the measure of the smallest angle?",
+      "acceptedAnswers": {
+        "exactRational": "75",
+        "acceptedDecimals": [
+          "75"
+        ],
+        "displayAnswer": "75"
+      },
+      "explanation": "The angles measure $2x^\\circ$, $3x^\\circ$, and $7x^\\circ$, and their sum is $180^\\circ$. So $12x = 180$ and $x = 15$. The largest angle measures $7(15) = 105$ degrees and the smallest measures $2(15) = 30$ degrees. The difference is $105 - 30 = 75$ degrees."
+    },
+    {
+      "id": "M-1192",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Parallel lines $r$ and $s$ are crossed by line $t$. Two of the angles formed lie between lines $r$ and $s$ on the same side of line $t$. Their measures are $(5x - 10)^\\circ$ and $(3x + 14)^\\circ$. What is the value of $x$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$10.75$"
+        },
+        {
+          "id": "B",
+          "text": "$12$"
+        },
+        {
+          "id": "C",
+          "text": "$22$"
+        },
+        {
+          "id": "D",
+          "text": "$23$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. When parallel lines are crossed by another line, the two angles between the parallel lines on the same side of that line add up to $180^\\circ$. So $(5x - 10) + (3x + 14) = 180$, which gives $8x + 4 = 180$. Then $8x = 176$ and $x = 22$.\n\nChoice A is incorrect. This results from setting the sum of the measures equal to $90$ instead of $180$.\n\nChoice B is incorrect. This results from setting the two measures equal to each other. These two angles add up to $180^\\circ$.\n\nChoice D is incorrect. This results from adding $4$ to $180$ instead of subtracting it: $8x = 184$."
+    },
+    {
+      "id": "M-1193",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In triangle $ABC$, points $D$, $E$, and $F$ are the midpoints of the three sides. The perimeter of triangle $DEF$ is $23$. If $AB = 13$ and $BC = 18$, what is the length of $\\overline{AC}$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$7.5$"
+        },
+        {
+          "id": "B",
+          "text": "$11.5$"
+        },
+        {
+          "id": "C",
+          "text": "$15$"
+        },
+        {
+          "id": "D",
+          "text": "$31$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. A segment that joins the midpoints of two sides of a triangle is half as long as the third side. So the perimeter of triangle $DEF$ is half of the perimeter of triangle $ABC$, and the perimeter of triangle $ABC$ is $2(23) = 46$. The length of $\\overline{AC}$ is $46 - 13 - 18 = 15$.\n\nChoice A is incorrect. This is the length of the side of triangle $DEF$ that is half as long as $\\overline{AC}$.\n\nChoice B is incorrect. This is half of the perimeter of triangle $DEF$.\n\nChoice D is incorrect. This is the sum of $AB$ and $BC$."
     },
     {
       "id": "M-0441",

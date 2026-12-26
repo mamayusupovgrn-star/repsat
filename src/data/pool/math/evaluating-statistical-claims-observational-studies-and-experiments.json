@@ -381,6 +381,93 @@
       "explanation": "Choice A is correct. The scientists only observed and recorded what happened; they did not randomly assign numbers of earthquakes to days. So this is an observational study, and it can show only that the two variables were associated during the $90$ days. Another variable, such as magma rising beneath the volcano, could lead to both more earthquakes and more gas release, so the study does not show that the earthquakes caused the gas release.\n\nChoice B is incorrect. Collecting data on many days does not turn an observational study into an experiment. Without random assignment, a cause-and-effect conclusion is not supported, no matter how many days are recorded.\n\nChoice C is incorrect. This claims cause and effect, which the study can't support, and it also generalizes from one volcano to all volcanoes.\n\nChoice D is incorrect. The association was observed in the data from the $90$ days, so it can be described for those days. Random selection affects whether results can be generalized to a larger population, not whether an association can be seen in the data that were collected."
     },
     {
+      "id": "M-1212",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A librarian wants to estimate the mean number of books borrowed per visit for all visits made to a library in July. Which of the following samples is most likely to represent all of these visits?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$100$ visits selected at random from all the visits made in July"
+        },
+        {
+          "id": "B",
+          "text": "The first $100$ visits made on July 1"
+        },
+        {
+          "id": "C",
+          "text": "$100$ visits made in July by members of the library’s book club"
+        },
+        {
+          "id": "D",
+          "text": "The $100$ visits in July during which the most books were borrowed"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. A sample selected at random from all the visits made in July gives every one of these visits the same chance of being included, so it is most likely to represent all of them.\n\nChoice B is incorrect. Visits made at the start of one day may differ from visits made at other times in the month.\n\nChoice C is incorrect. Members of a book club may borrow more books per visit than other visitors do.\n\nChoice D is incorrect. This sample includes only the visits with the most books, so it would give an estimate that is too high."
+    },
+    {
+      "id": "M-1213",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Researchers asked each of $300$ students how much time they usually spend outdoors and how well they sleep. The researchers did not tell the students how to spend their time. On average, the students who spent more time outdoors reported better sleep. Which of the following best describes this study?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An observational study that shows an association between time outdoors and sleep"
+        },
+        {
+          "id": "B",
+          "text": "An observational study that shows that time outdoors causes better sleep"
+        },
+        {
+          "id": "C",
+          "text": "An experiment that shows an association between time outdoors and sleep"
+        },
+        {
+          "id": "D",
+          "text": "An experiment that shows that time outdoors causes better sleep"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The researchers only collected information and did not assign the students to spend more or less time outdoors, so this is an observational study. It shows that time outdoors and sleep are associated, but not that one causes the other.\n\nChoice B is incorrect. An observational study cannot show cause and effect. Something else, such as exercise, could affect both time outdoors and sleep.\n\nChoice C is incorrect. In an experiment, the researchers would assign the students to spend different amounts of time outdoors.\n\nChoice D is incorrect. The researchers did not assign the students to groups, so this is not an experiment, and it does not show cause and effect."
+    },
+    {
+      "id": "M-1214",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A nurse wants to find out whether a new cream makes a type of rash heal faster than the usual cream. In the nurse’s first plan, $60$ volunteers with the rash each choose which of the two creams to use. Which change to the plan would best allow the nurse to conclude that any difference in healing time was caused by the cream?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Checking the rashes every day instead of every week"
+        },
+        {
+          "id": "B",
+          "text": "Including $120$ volunteers instead of $60$"
+        },
+        {
+          "id": "C",
+          "text": "Letting the volunteers switch creams at any time"
+        },
+        {
+          "id": "D",
+          "text": "Assigning the creams to the volunteers at random"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. If the volunteers choose their own cream, the two groups may differ in other ways, such as how severe the rashes are. Assigning the creams at random makes the groups similar, on average, in everything except the cream, so a difference in healing time can be attributed to the cream.\n\nChoice A is incorrect. This would measure the healing time more precisely, but the two groups could still differ in ways other than the cream.\n\nChoice B is incorrect. A larger group does not fix the problem that the volunteers choose their own cream.\n\nChoice C is incorrect. This would make it harder to tell which cream affected the healing time."
+    },
+    {
       "id": "M-0374",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -846,6 +933,93 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is correct. The spools were randomly assigned to be coated or not, so this is an experiment, and the significant difference in breakage can be attributed to the coating. The spools were also selected at random from the mill's stock of cotton yarn, so the conclusion can be generalized to the mill's cotton yarn. The words \"on average\" match what the study measured.\n\nChoice B is incorrect. This would be the right conclusion for an observational study. Because the spools were randomly assigned to the two groups, a cause-and-effect conclusion is supported.\n\nChoice C is incorrect. Only cotton yarn from this mill was tested, so the conclusion can't be generalized to other types of yarn, such as wool or nylon.\n\nChoice D is incorrect. The study found that the coated yarn broke less often on average, not that it never broke. This conclusion overstates the result."
+    },
+    {
+      "id": "M-1215",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "From a list of all $2{,}000$ employees of a company, a researcher selected $200$ at random and asked how they travel to work and how many sick days they took last year. The employees who bike to work had taken significantly fewer sick days, on average, than those who do not. Which conclusion is best supported by this study?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Biking to work caused the employees to take fewer sick days."
+        },
+        {
+          "id": "B",
+          "text": "There is an association between biking to work and sick days for the $200$ employees asked, but nothing can be concluded about other employees of the company."
+        },
+        {
+          "id": "C",
+          "text": "There is an association between biking to work and taking fewer sick days among all people who have jobs."
+        },
+        {
+          "id": "D",
+          "text": "There is an association between biking to work and taking fewer sick days among all employees of the company."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The sample was selected at random from all the employees of the company, so the association can be generalized to all of them. The employees were not assigned at random to bike, so the study does not show cause and effect.\n\nChoice A is incorrect. The employees chose how to travel. Healthier employees may be more likely to bike, so the study does not show that biking is the cause.\n\nChoice B is incorrect. Because the $200$ employees were selected at random from all the employees of the company, the result can be generalized to the whole company.\n\nChoice C is incorrect. The sample included only employees of one company, so the result cannot be generalized to all people who have jobs."
+    },
+    {
+      "id": "M-1216",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "For a study, $150$ students at a high school volunteered to take the same reading test. Each volunteer was assigned at random to take it either in silence or with music playing. The group that worked in silence scored significantly higher, on average. Which conclusion is best supported by this study?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Working in silence caused higher scores, on average, for the volunteers."
+        },
+        {
+          "id": "B",
+          "text": "Working in silence would cause higher scores, on average, for all high school students."
+        },
+        {
+          "id": "C",
+          "text": "Working in silence is associated with higher scores for the volunteers, but the study cannot show that it was the cause."
+        },
+        {
+          "id": "D",
+          "text": "Every volunteer who worked in silence would have scored lower with music playing."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The volunteers were assigned at random to the two conditions, so the significant difference in the average scores can be attributed to the condition. The students volunteered and were not selected at random from a larger group, so the conclusion applies to the volunteers.\n\nChoice B is incorrect. The volunteers were not a random sample of all high school students, so the result cannot be generalized to all of them.\n\nChoice C is incorrect. Because the volunteers were assigned at random to the two conditions, the study can show cause and effect.\n\nChoice D is incorrect. The result is about averages. It does not tell what would have happened for every volunteer."
+    },
+    {
+      "id": "M-1217",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A town mailed a survey to $1{,}000$ of its households, which were selected at random. Only $130$ households returned the survey, and $90\\%$ of those said they want a new recycling center. The mayor concluded that about $90\\%$ of all households in the town want a new recycling center. Which of the following is the most serious problem with this conclusion?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The $1{,}000$ households should have been chosen by the mayor instead of at random."
+        },
+        {
+          "id": "B",
+          "text": "The survey was mailed to only $1{,}000$ households instead of to every household in the town."
+        },
+        {
+          "id": "C",
+          "text": "The households were not assigned at random to two groups."
+        },
+        {
+          "id": "D",
+          "text": "The households that returned the survey may differ from those that did not."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Most of the selected households did not reply. Households that feel strongly about a new recycling center may have been more likely to return the survey, so the $130$ replies may not represent all households in the town.\n\nChoice A is incorrect. Selecting the households at random is the better method. Choosing them by hand could make the sample less representative.\n\nChoice B is incorrect. A random sample does not have to include every household. A random sample of $1{,}000$ would be enough for a good estimate if most of the households replied.\n\nChoice C is incorrect. Assigning households to groups at random is needed to show cause and effect. This survey only estimates a percent."
     },
     {
       "id": "M-0381",
