@@ -6,8 +6,11 @@ import {
   TEST_DATE_STORAGE_KEY,
 } from "../src/storage/storage-schema";
 import * as runtime from "../src/sync/runtime";
-import { clearLocalProgress, clearSyncState, loadSyncState, saveSyncState, SYNC_STATE_KEY, type SyncState } from "../src/sync/state";
+import { CLEARED_KEY, clearLocalProgress, clearSyncState, loadSyncState, saveSyncState, SYNC_STATE_KEY, type SyncState } from "../src/sync/state";
+import { startOver } from "../src/sync/start-over";
 import { fakeBackend, runs } from "./sync-helpers";
+
+vi.mock("../src/sync/start-over", () => ({ startOver: vi.fn() }));
 
 vi.mock("../src/sync/config", () => ({ SYNC_CONFIGURED: true, EMAIL_SIGN_IN: true, SUPABASE_URL: "https://accounts.test", SUPABASE_KEY: "k" }));
 
@@ -38,7 +41,17 @@ function signedIn(backend: ReturnType<typeof fakeBackend>) {
   return boot(backend);
 }
 
+/** What another tab does to the browser's storage, and the message the browser then sends this one */
+function otherTab(changes: Record<string, string | null>) {
+  for (const [key, newValue] of Object.entries(changes)) {
+    if (newValue === null) localStorage.removeItem(key);
+    else localStorage.setItem(key, newValue);
+    window.dispatchEvent(new StorageEvent("storage", { key, newValue }));
+  }
+}
+
 afterEach(() => {
+  vi.mocked(startOver).mockClear();
   runtime.__setBackendForTests(null);
   vi.useRealTimers();
   vi.restoreAllMocks();
@@ -633,6 +646,120 @@ describe("sync runtime", () => {
     expect(loadSyncState()).toMatchObject({ userId: null, signedIn: false, base: {} });
     expect(ids(localStorage.getItem(H))).toEqual(["mine"]);
     expect(runtime.getSnapshot()).toMatchObject({ signedIn: false, email: null });
+  });
+
+  it("asks the next student about practice that a deleted account left behind", async () => {
+    const backend = fakeBackend();
+    signedIn(backend);
+    localStorage.setItem(H, runs(["theirs", 30]));
+    await runtime.start();
+    await runtime.deleteAccount();
+
+    // A new account, with nothing in it yet
+    backend.user = U2;
+    await runtime.start({ force: true });
+    expect(runtime.getSnapshot().question).toBe("is-it-yours");
+    expect(backend.store.row).toBeNull();
+    await runtime.answerQuestion("replace");
+    expect(localStorage.getItem(H)).toBeNull();
+    expect(backend.store.row?.doc.keys[H]).toBeUndefined();
+  });
+
+  it("asks about a deleted account's unfinished test and goal too, but not about an empty browser", async () => {
+    saveSyncState(state({ leftover: true }));
+    localStorage.setItem(ACTIVE_RUN_STORAGE_KEY, '{"runId":"theirs"}');
+    boot(fakeBackend({ user: U2 }));
+    await runtime.start({ force: true });
+    expect(runtime.getSnapshot().question).toBe("is-it-yours");
+
+    localStorage.removeItem(ACTIVE_RUN_STORAGE_KEY);
+    saveSyncState(state({ leftover: true }));
+    boot(fakeBackend({ user: U2 }));
+    await runtime.start({ force: true });
+    expect(runtime.getSnapshot().question).toBeNull();
+    expect(loadSyncState()).toMatchObject({ userId: "u2", signedIn: true });
+    expect(loadSyncState().leftover).toBeUndefined();
+  });
+
+  it("a student who deleted the account can add the practice to a new one", async () => {
+    saveSyncState(state({ leftover: true }));
+    localStorage.setItem(H, runs(["mine", 30]));
+    const backend = fakeBackend({ user: U2 });
+    boot(backend);
+    await runtime.start({ force: true });
+    await runtime.answerQuestion("merge");
+    expect(ids(backend.store.row?.doc.keys[H])).toEqual(["mine"]);
+  });
+
+  describe("with another tab open", () => {
+    it("tells the others once the progress and the saved sign-in are gone, and doesn't open itself afresh", async () => {
+      const backend = fakeBackend();
+      signedIn(backend);
+      await runtime.start();
+      const before = localStorage.getItem(CLEARED_KEY);
+      let during: string | null = "not reached";
+      const signOut = backend.signOut;
+      backend.signOut = async () => {
+        during = localStorage.getItem(CLEARED_KEY);
+        await signOut();
+      };
+      await runtime.signOut(false);
+      // Told earlier, a tab on the Account page would find the sign-in still there and take it up again
+      expect(during).toBe(before);
+      expect(localStorage.getItem(CLEARED_KEY)).not.toBe(before);
+      document.dispatchEvent(new Event("visibilitychange"));
+      expect(startOver).not.toHaveBeenCalled();
+    });
+
+    it("starts over when the progress was removed there, whoever was signed in here", async () => {
+      boot(fakeBackend());
+      await runtime.start();
+      otherTab({ [CLEARED_KEY]: "1" });
+      expect(startOver).toHaveBeenCalledTimes(1);
+      otherTab({ [T]: "2027-03-13" });
+      expect(startOver).toHaveBeenCalledTimes(1);
+    });
+
+    it("starts over when it wakes up, having missed the message", async () => {
+      signedIn(fakeBackend());
+      await runtime.start();
+      localStorage.setItem(CLEARED_KEY, "1");
+      window.dispatchEvent(new Event("pageshow"));
+      expect(startOver).toHaveBeenCalledTimes(1);
+      expect(runtime.getSnapshot()).toMatchObject({ signedIn: false, email: null });
+    });
+
+    it("tells them when 'It's not mine' removes practice", async () => {
+      saveSyncState(state({ userId: "u1" }));
+      localStorage.setItem(H, runs(["theirs", 30]));
+      boot(fakeBackend({ user: U2 }));
+      await runtime.start({ force: true });
+      const before = localStorage.getItem(CLEARED_KEY);
+      await runtime.answerQuestion("replace");
+      expect(localStorage.getItem(CLEARED_KEY)).not.toBe(before);
+    });
+
+    it("stops showing the account at once when it was signed out there and the progress stays", async () => {
+      signedIn(fakeBackend());
+      await runtime.start();
+      expect(runtime.getSnapshot().email).toBe("a@b.co");
+      otherTab({ [SYNC_STATE_KEY]: JSON.stringify({ ...loadSyncState(), signedIn: false }) });
+      expect(runtime.getSnapshot()).toMatchObject({ signedIn: false, email: null });
+      expect(startOver).not.toHaveBeenCalled();
+    });
+
+    it("drops the question, and the email above it, when it was cancelled there", async () => {
+      saveSyncState(state({ userId: "u1" }));
+      localStorage.setItem(H, runs(["theirs", 30]));
+      boot(fakeBackend({ user: U2 }));
+      await runtime.start({ force: true });
+      expect(runtime.getSnapshot()).toMatchObject({ question: "replace", email: "c@d.co" });
+      // The library's own notes change during a sign-in; that is no sign-out
+      otherTab({ "sb-accounts-auth-token-code-verifier": null });
+      expect(runtime.getSnapshot().signedIn).toBe(true);
+      otherTab({ "sb-accounts-auth-token": null });
+      expect(runtime.getSnapshot()).toMatchObject({ signedIn: false, email: null, question: null });
+    });
   });
 
   it("forceKeys is a no-op when signed out", () => {

@@ -79,6 +79,15 @@ describe("feedback form", () => {
     expect(screen.getByRole("button", { name: "Send feedback" })).toBeEnabled();
   });
 
+  it("says to come back later when the hour's messages are used up", async () => {
+    vi.stubGlobal("fetch", vi.fn().mockResolvedValue({ ok: false, status: 429 }));
+    renderRoute("/feedback");
+    write(MESSAGE);
+    send();
+    expect(await screen.findByRole("alert")).toHaveTextContent("Repset is getting too many messages right now. Try again in an hour.");
+    expect(screen.getByLabelText("Your message")).toHaveValue(MESSAGE);
+  });
+
   it("does not send a blank message", async () => {
     const fetchMock = vi.fn();
     vi.stubGlobal("fetch", fetchMock);

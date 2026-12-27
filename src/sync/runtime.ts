@@ -5,8 +5,19 @@ import { SYNC_CONFIGURED } from "./config";
 import { type RemoteStore, syncOnce } from "./engine";
 import { type Bundle, readLocalBundle, type SyncKey } from "./keys";
 import { fingerprint, reconcile } from "./merge";
-import { forgetSession } from "./session";
-import { clearLocalProgress, clearSyncState, hasLocalChanges, loadSyncState, saveSyncState, type SyncState } from "./state";
+import { forgetSession, isSessionKey } from "./session";
+import { startOver } from "./start-over";
+import {
+  clearedElsewhere,
+  clearLocalProgress,
+  clearSyncState,
+  hasLocalChanges,
+  loadSyncState,
+  markLeftover,
+  saveSyncState,
+  type SyncState,
+  tellCleared,
+} from "./state";
 import { isNetworkFailure } from "./status";
 
 /** What to ask before this browser's progress and an account's meet for the first time */
@@ -50,6 +61,7 @@ let running: Promise<void> | null = null;
 let runAgain = false;
 let starting: Promise<void> | null = null;
 let detach: (() => void) | null = null;
+let unwatch: (() => void) | null = null;
 let failures = 0;
 let lastTry = 0;
 let lastLook = 0;
@@ -127,6 +139,8 @@ export function decideQuestion(state: SyncState, userId: string, localHasProgres
   if (state.userId === userId) return null;
   // Progress that belongs to another account is never mixed in. A browser holding none has nothing to ask about.
   if (state.userId !== null) return localHasProgress ? "replace" : null;
+  // The student who deleted an account may not be the one signing in now
+  if (state.leftover) return localHasProgress ? "is-it-yours" : null;
   // Signed-out practice on a shared computer may be a sibling's: ask before it joins an account that has its own
   return localHasProgress && remoteHasProgress ? "is-it-yours" : null;
 }
@@ -157,6 +171,34 @@ function attachTriggers(): void {
     window.removeEventListener("online", onOnline);
     window.removeEventListener("offline", onOffline);
     detach = null;
+  };
+}
+
+/** Another tab signed out, or removed the progress: this one stops showing the student who left */
+function follow(): void {
+  if (clearedElsewhere()) {
+    becomeSignedOut();
+    startOver();
+  } else if (snapshot.signedIn && !loadSyncState().signedIn && (!user || adoptedFor === user.id)) becomeSignedOut();
+}
+
+/** In every tab, signed in or not: another one may do the signing in and out */
+function watchOtherTabs(): void {
+  if (unwatch) return;
+  const onStorage = ({ key, newValue }: StorageEvent) => {
+    follow();
+    // A tab still asking whose practice this is has nothing saved yet that would tell it
+    if (isSessionKey(key) && newValue === null && snapshot.signedIn) becomeSignedOut();
+  };
+  // A tab that was asleep misses the browser's message, so it also looks when it comes back
+  window.addEventListener("storage", onStorage);
+  window.addEventListener("pageshow", follow);
+  document.addEventListener("visibilitychange", follow);
+  unwatch = () => {
+    window.removeEventListener("storage", onStorage);
+    window.removeEventListener("pageshow", follow);
+    document.removeEventListener("visibilitychange", follow);
+    unwatch = null;
   };
 }
 
@@ -253,7 +295,7 @@ async function adopt(account: User, store: RemoteStore): Promise<boolean> {
     return true;
   }
   const local = readLocalBundle();
-  const signedOutPractice = state.userId === null && hasPractice(local);
+  const signedOutPractice = state.userId === null && !state.leftover && hasPractice(local);
   let remoteHasProgress = false;
   if (signedOutPractice) {
     const row = await store.load();
@@ -263,15 +305,17 @@ async function adopt(account: User, store: RemoteStore): Promise<boolean> {
     remoteHasProgress = row !== null && hasPractice(reconcile({ local: {}, remote: row.doc.keys ?? {}, base: {}, forced: [] }));
   }
   // Another account's leftovers count down to a test date; a signed-out browser is only asked about practice
-  const localHasProgress = state.userId === null ? signedOutPractice : hasProgress(local) || hasUnfinishedTest();
+  const fromAnAccount = state.userId !== null || state.leftover === true;
+  const localHasProgress = fromAnAccount ? hasProgress(local) || hasUnfinishedTest() : signedOutPractice;
   const question = decideQuestion(state, account.id, localHasProgress, remoteHasProgress);
   if (question) {
     set({ question, status: "idle" });
     return false;
   }
   // Nothing worth a question, but another student's choices and notes don't stay either
-  if (state.userId !== null) clearLocalProgress();
+  if (fromAnAccount) clearLocalProgress();
   saveSyncState(freshState(account));
+  if (fromAnAccount) tellCleared();
   return true;
 }
 
@@ -354,6 +398,7 @@ function sync(): Promise<void> {
 /** Call once when the app opens. Loads the sign-in code only for a browser that has signed in (or when forced). */
 export function start({ force = false }: { force?: boolean } = {}): Promise<void> {
   if (!SYNC_CONFIGURED) return Promise.resolve();
+  watchOtherTabs();
   if (!force && !loadSyncState().signedIn) return Promise.resolve();
   if (user) return sync();
   if (noConnection() && snapshot.signedIn) set({ status: "offline" });
@@ -399,6 +444,7 @@ export async function answerQuestion(answer: "merge" | "replace" | "cancel"): Pr
   }
   if (answer === "replace") clearLocalProgress();
   saveSyncState(freshState(user));
+  if (answer === "replace") tellCleared();
   set({ question: null, progressVersion: snapshot.progressVersion + (answer === "replace" ? 1 : 0) });
   await sync();
 }
@@ -434,22 +480,28 @@ export async function signOut(keepProgress: boolean, evenUnsent = false): Promis
   await endSession();
   // Said only now, when the saved sign-in is gone
   becomeSignedOut();
-  if (!keepProgress) set({ progressVersion: snapshot.progressVersion + 1 });
+  if (!keepProgress) {
+    set({ progressVersion: snapshot.progressVersion + 1 });
+    // Told earlier, another tab could take up the saved sign-in again as it opens afresh
+    tellCleared();
+  }
   return true;
 }
 
-/** Erases the account and its saved copy. This browser keeps its progress, belonging to no account. */
+/** Erases the account and its saved copy. This browser keeps its progress, and asks before any other account takes it. */
 export async function deleteAccount(): Promise<void> {
   const service = await getBackend();
   await service.deleteAccount();
   await endSession();
-  clearSyncState();
+  markLeftover();
   becomeSignedOut();
 }
 
 /** Tests only: a clean runtime wired to the given sign-in service (null: the real one) */
 export function __setBackendForTests(factory: (() => Backend) | null): void {
   detach?.();
+  unwatch?.();
+  clearedElsewhere();
   loadBackend = factory ?? (async () => (await import("./client")).createBackend());
   backend = null;
   user = null;

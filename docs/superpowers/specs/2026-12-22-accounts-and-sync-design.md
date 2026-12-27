@@ -123,9 +123,11 @@ The browser remembers which account its progress was last synced with.
 
 Every dialog that replaces or removes the browser's progress offers **Download a backup first**. Replacing or removing also clears the half-finished set and the unfinished practice test, so the next student never sees the previous one's.
 
+- Removing progress from the browser also opens its other tabs afresh, once the saved sign-in is gone, so none of them still shows the student who left. After signing out with the progress kept, they only stop showing the account.
+
 ### Deleting the account
 
-**Delete my account** asks for confirmation, then removes the account and its row from the server and signs out. Progress in this browser stays and becomes account-less. The confirmation says both things.
+**Delete my account** asks for confirmation, then removes the account and its row from the server and signs out. Progress in this browser stays, marked as left behind: whoever signs in next is asked whether it's theirs before it joins any account. The confirmation says both things.
 
 ## Server
 

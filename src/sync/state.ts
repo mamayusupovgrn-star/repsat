@@ -5,6 +5,9 @@ import { fingerprint, SHADOWED } from "./merge";
 /** Not one of the app's "_STORAGE_KEY"s: this is bookkeeping about the account, not progress to back up */
 export const SYNC_STATE_KEY = "repsat:v1:sync";
 
+/** When a student's progress was last removed from this browser: a tab that opened before then still shows it */
+export const CLEARED_KEY = "repsat:v1:cleared";
+
 /** What this browser held when a value went up: the point from which later changes are counted */
 export interface SyncPoint {
   /** Fingerprint of each key's value */
@@ -27,6 +30,8 @@ export interface SyncState extends SyncPoint {
   /** Keys the student deliberately replaced; the next sync sends them as they are */
   forced: SyncKey[];
   lastSyncedAt: number | null;
+  /** The progress here is from an account that was deleted: ask before it joins another */
+  leftover?: true;
 }
 
 const blank = (): SyncState => ({
@@ -57,7 +62,7 @@ export function loadSyncState(): SyncState {
   try {
     const raw: unknown = JSON.parse(localStorage.getItem(SYNC_STATE_KEY) ?? "null");
     if (typeof raw !== "object" || raw === null) return blank();
-    const { userId, email, signedIn, pending, version, forced, lastSyncedAt } = raw as Record<string, unknown>;
+    const { userId, email, signedIn, pending, version, forced, lastSyncedAt, leftover } = raw as Record<string, unknown>;
     const keys = SYNC_KEYS as readonly string[];
     return {
       ...readPoint(raw),
@@ -70,6 +75,7 @@ export function loadSyncState(): SyncState {
       version: typeof version === "number" ? version : null,
       forced: Array.isArray(forced) ? (forced.filter((key) => keys.includes(key)) as SyncKey[]) : [],
       lastSyncedAt: typeof lastSyncedAt === "number" ? lastSyncedAt : null,
+      ...(leftover === true && { leftover }),
     };
   } catch {
     return blank();
@@ -89,6 +95,11 @@ export function saveSyncState(state: SyncState): boolean {
   return false;
 }
 
+/** The account is gone, and what it left in this browser belongs to nobody the app can name */
+export function markLeftover(): void {
+  saveSyncState({ ...blank(), leftover: true });
+}
+
 export function clearSyncState(): void {
   try {
     localStorage.removeItem(SYNC_STATE_KEY);
@@ -105,6 +116,25 @@ function stored(key: string): string | null {
   }
 }
 
+let clearedAt = stored(CLEARED_KEY);
+
+/** Tells the browser's other tabs that the progress they show was removed */
+export function tellCleared(): void {
+  try {
+    localStorage.setItem(CLEARED_KEY, String(Date.now()));
+  } catch {
+    // storage blocked: no other tab read anything from it
+  }
+  clearedAt = stored(CLEARED_KEY);
+}
+
+/** True, once, after another tab removed the progress this one was opened with */
+export function clearedElsewhere(): boolean {
+  const before = clearedAt;
+  clearedAt = stored(CLEARED_KEY);
+  return clearedAt !== before;
+}
+
 /** True when this browser holds progress the account hasn't seen */
 export function hasLocalChanges(state: SyncState): boolean {
   return state.forced.length > 0 || SYNC_KEYS.some((key) => fingerprint(toSynced(key, stored(key))) !== (state.base[key] ?? ""));
@@ -114,7 +144,7 @@ export function hasLocalChanges(state: SyncState): boolean {
 export function clearLocalProgress(): void {
   for (const storage of ["localStorage", "sessionStorage"] as const) {
     try {
-      const kept = [THEME_STORAGE_KEY, SYNC_STATE_KEY];
+      const kept = [THEME_STORAGE_KEY, SYNC_STATE_KEY, CLEARED_KEY];
       const ours = Object.keys(window[storage]).filter((key) => key.startsWith("repsat:v1:") && !kept.includes(key));
       for (const key of ours) window[storage].removeItem(key);
     } catch {

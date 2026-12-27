@@ -39,6 +39,12 @@ export function FeedbackPage() {
         headers: { apikey: FEEDBACK_KEY, "Content-Type": "application/json", Prefer: "return=minimal" },
         body: JSON.stringify(Object.fromEntries(["topic", "question", "message", "email"].map((name) => [name, String(fields.get(name) ?? "")]))),
       });
+      if (response.status === 429) {
+        // The database's own limit (supabase/migrations), which keeps a robot from filling it
+        setStage("writing");
+        setError("Repset is getting too many messages right now. Try again in an hour.");
+        return;
+      }
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
       setStage("sent");
     } catch {
