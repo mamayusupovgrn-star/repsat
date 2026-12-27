@@ -30,9 +30,9 @@ describe("homepage", () => {
 
   it("explains when a missed question really comes back", () => {
     renderHome();
-    // The queue's own rule (progress/mistakes.ts): due the same day, 3 days after that, 7 days after that
+    // The queue's own rule (progress/mistakes.ts): due the next day, 3 days after that, 7 days after that
     expect(screen.getAllByRole("heading", { level: 3 }).slice(0, 3).map((h) => h.textContent)).toEqual([
-      "Today",
+      "The next day",
       "3 days later",
       "7 days after that",
     ]);

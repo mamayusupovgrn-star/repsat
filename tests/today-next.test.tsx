@@ -109,6 +109,16 @@ describe("reviews a day", () => {
     expect([done, waiting]).toEqual([0, 3]);
   });
 
+  it("mix the sections of one day, and still start with the oldest day", () => {
+    const math = POOL_TOPICS.find(({ section }) => section === "math")!.questions.slice(0, 6).map(({ id }) => id);
+    const rw = POOL_TOPICS.find(({ section }) => section === "rw")!.questions.slice(0, 13).map(({ id }) => id);
+    // As a test leaves them: all of Reading and Writing, then Math
+    addMistakes([...rw.slice(1), ...math.slice(0, 5)], "2020-01-02");
+    addMistakes([rw[0], math[5]], "2020-01-01");
+    const share = todaysReviews(loadMistakes(), today).ids;
+    expect(share).toEqual([rw[0], math[5], rw[1], math[0], rw[2], math[1], rw[3], math[2], rw[4], math[3]]);
+  });
+
   it("count the ones answered today, right, wrong or learned", () => {
     addMistakes(ids, "2020-01-01");
     answerMistake(ids[0], true, today);

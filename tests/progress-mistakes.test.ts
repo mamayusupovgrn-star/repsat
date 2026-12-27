@@ -137,4 +137,21 @@ describe("recordRunPractice", () => {
     expect(Object.keys(loadMistakes()).sort()).toEqual(["Q1", "Q2", "Q3"]);
     expect(loadActivity()[toIsoDay(now)]).toBe(4);
   });
+
+  it("brings the misses back the next day, not the same evening", () => {
+    const result = { totalQuestions: 1, questionResults: [{ questionId: "Q1", outcome: "incorrect" }] } as unknown as RunSubmissionResult;
+    recordRunPractice(result, new Date(2027, 0, 10, 15));
+    expect(loadMistakes().Q1).toMatchObject({ box: 1, dueOn: "2027-01-11", addedOn: "2027-01-10" });
+  });
+
+  it("counts from the day it was taken when the clock ran out while the student was away", () => {
+    const result = {
+      totalQuestions: 2,
+      answeredCount: 1,
+      correctCount: null,
+      questionResults: [{ questionId: "Q1", outcome: "incorrect" }, { questionId: "Q2", outcome: "unanswered" }],
+    } as unknown as RunSubmissionResult;
+    recordRunPractice(result, new Date(2027, 0, 12, 9), new Date(2027, 0, 10, 15));
+    expect(loadMistakes()).toEqual({ Q1: { box: 1, dueOn: "2027-01-11", addedOn: "2027-01-10" } });
+  });
 });

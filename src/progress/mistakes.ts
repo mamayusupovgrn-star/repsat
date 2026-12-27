@@ -208,7 +208,16 @@ export const DAILY_REVIEWS = 10;
 export function todaysReviews(queue: MistakeQueue, today: string): { ids: string[]; done: number; waiting: number } {
   const answered = Object.entries(queue).filter(([id, { reviewedOn }]) => reviewedOn === today && findQuestionInfo(id)).length;
   const done = answered + learnedMistakes().filter(({ learnedOn }) => learnedOn === today).length;
-  const due = dueMistakeIds(queue, today).filter((id) => findQuestionInfo(id));
+  // The sections take turns within a day, or one test's Reading and Writing would hold back its Math
+  const seen: Record<string, number> = {};
+  const due = dueMistakeIds(queue, today)
+    .flatMap((id) => {
+      const { dueOn } = queue[id];
+      const section = findQuestionInfo(id)?.section;
+      return section ? [{ id, dueOn, turn: (seen[dueOn + section] = (seen[dueOn + section] ?? 0) + 1) }] : [];
+    })
+    .sort((a, b) => a.dueOn.localeCompare(b.dueOn) || a.turn - b.turn)
+    .map(({ id }) => id);
   const ids = due.slice(0, Math.max(0, DAILY_REVIEWS - done));
   return { ids, done, waiting: due.length - ids.length };
 }

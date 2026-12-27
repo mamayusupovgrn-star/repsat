@@ -33,6 +33,7 @@ describe("the Mistakes page with nothing on it", () => {
     expect(screen.getByText("Questions you miss in tests, topic practice or the daily question come back here.")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Choose a skill" })).toHaveAttribute("href", "/practice");
     expect(screen.queryByText("Start review")).toBeNull();
+    expect(screen.getByText(/^A miss comes back the next day, 3 days later, then 7 days after that\./)).toBeInTheDocument();
   });
 });
 

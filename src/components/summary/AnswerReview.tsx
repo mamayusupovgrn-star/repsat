@@ -392,21 +392,25 @@ function Mistake({
 }
 
 function End({ ref, mistakes, onClose }: { ref: Ref<HTMLHeadingElement>; mistakes: Question[]; onClose: () => void }) {
-  const due = dueMistakeIds(loadMistakes(), toIsoDay(new Date()));
-  const canPractice = mistakes.some((question) => due.includes(question.id));
+  const queue = loadMistakes();
+  const due = dueMistakeIds(queue, toIsoDay(new Date()));
+  const isDue = mistakes.some((question) => due.includes(question.id));
+  const queued = mistakes.flatMap(({ id }) => (queue[id] ? [id] : []));
   return (
     <div className="v-end">
       <h2 ref={ref} tabIndex={-1}>
         {mistakes.length === 1 ? "1 mistake reviewed" : `All ${mistakes.length} mistakes reviewed`}
       </h2>
       <p>
-        {canPractice
-          ? "Now try them again without looking. Missed questions come back today, 3 days later, then 7 days after that."
+        {isDue
+          ? "Now try them again without looking. Each one counts as its review today."
+          : queued.length > 0
+          ? "Now try them again without looking. This is practice only, so their review days stay the same."
           : "You can open them again from the map any time."}
       </p>
       <div>
-        {canPractice && (
-          <Link to={`/mistakes/review?section=${mistakes[0].section}`} replace className="a-test-btn a-test-btn-main">
+        {queued.length > 0 && (
+          <Link to={isDue ? `/mistakes/review?section=${mistakes[0].section}` : `/mistakes/review?id=${queued.join()}`} replace className="a-test-btn a-test-btn-main">
             Practice mistakes
           </Link>
         )}

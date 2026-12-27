@@ -5,8 +5,9 @@ import { explanationParts } from "../src/components/exam/Explanation";
 import { ModuleSummaryScreen } from "../src/components/summary/ModuleSummaryScreen";
 import { getQuestionBank } from "../src/data/questions";
 import { scoreCompletedRun } from "../src/engine/scoring-engine";
-import { toIsoDay } from "../src/progress/dates";
-import { addMistakes } from "../src/progress/mistakes";
+import { addDays, toIsoDay } from "../src/progress/dates";
+import { addMistakes, loadMistakes } from "../src/progress/mistakes";
+import { MistakeReviewPage } from "../src/pages/MistakeReviewPage";
 
 afterEach(() => {
   cleanup();
@@ -258,7 +259,29 @@ describe("going through the mistakes", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
   });
 
-  it("offers no practice when none of them is due any more", () => {
+  it("ends with practice only while they aren't due yet, as right after a test", () => {
+    const questions = show("rw", { wrong: [2, 9] });
+    const today = toIsoDay(new Date());
+    addMistakes([questions[1].id, questions[8].id], today, addDays(today, 1));
+    addMistakes([questions[4].id], today);
+    press("Review 2 mistakes");
+    press("Next mistake");
+    press("Finish");
+    expect(screen.getByText("Now try them again without looking. This is practice only, so their review days stay the same.")).toBeInTheDocument();
+    const href = screen.getByRole("link", { name: "Practice mistakes" }).getAttribute("href")!;
+    cleanup();
+
+    const before = loadMistakes();
+    render(<MemoryRouter initialEntries={[href]}><MistakeReviewPage /></MemoryRouter>);
+    expect(screen.getByText("Mistakes practice")).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Question 1 of 2" })).toBeInTheDocument();
+    fireEvent.click(screen.getAllByRole("radio")["ABCD".indexOf((questions[1] as { correctAnswer: string }).correctAnswer)]);
+    press("Check");
+    expect(screen.getByText("Practice only. Its review schedule stays the same.")).toBeInTheDocument();
+    expect(loadMistakes()).toEqual(before);
+  });
+
+  it("offers no practice when none of them is a mistake any more", () => {
     show("rw", { wrong: [2] });
     press("Review 1 mistake");
     press("Finish");

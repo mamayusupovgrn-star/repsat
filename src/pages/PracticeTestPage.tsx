@@ -96,7 +96,7 @@ function Results({ test, fresh }: { test: PracticeTest; fresh: boolean }) {
       <p className="pt-fine">
         Estimated from how many you got right and which Module 2 you earned, using the score tables the College Board
         prints for its practice tests. The real SAT also weighs every question, so your official score can differ. Wrong
-        answers are in your Mistakes list.
+        and blank answers are in your Mistakes list.
       </p>
       <div className="pt-actions">
         <Link to="/mistakes" className="a-btn a-btn-ghost">

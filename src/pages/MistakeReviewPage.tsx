@@ -13,7 +13,7 @@ import { usePageMeta } from "../components/app/usePageMeta";
  *   ?today=1                  only today's share of it
  *   ?section=rw|math          only that section's due questions
  *   ?early=1                  the whole queue, soonest first, practice only
- *   ?id=<question id>         one queued question, practice only before its day
+ *   ?id=<id,id>               these queued questions, practice only before their day
  */
 export function MistakeReviewPage() {
   usePageMeta("Review mistakes");
@@ -24,12 +24,12 @@ export function MistakeReviewPage() {
   const [session] = useState(() => {
     const today = toIsoDay(new Date());
     const queue = loadMistakes();
-    const id = params.get("id");
+    const wanted = params.get("id")?.split(",").filter((id) => queue[id]);
     const section = params.get("section");
-    const practiceOnly = id !== null ? !(queue[id]?.dueOn <= today) : params.get("early") === "1";
+    const practiceOnly = wanted ? wanted.some((id) => queue[id].dueOn > today) : params.get("early") === "1";
     const share = params.get("today") === "1" ? todaysReviews(queue, today) : null;
-    const ids = id !== null
-      ? (queue[id] ? [id] : [])
+    const ids = wanted
+      ? wanted
       : practiceOnly
         ? Object.keys(queue).sort((a, b) => queue[a].dueOn.localeCompare(queue[b].dueOn))
         : (share?.ids ?? dueMistakeIds(queue, today));
@@ -54,7 +54,7 @@ export function MistakeReviewPage() {
           <p className="a-lede">
             {session.waiting > 0
               ? `${session.waiting} more can wait until tomorrow.`
-              : "Missed questions come back the same day or the next, 3 days later, then 7 days after that."}
+              : "Missed questions come back the next day, 3 days later, then 7 days after that."}
           </p>
           <Link to={from.to} className="a-btn a-btn-primary">
             Back to {from.name}

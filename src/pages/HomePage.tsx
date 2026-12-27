@@ -49,8 +49,8 @@ export function HomePage() {
             When a missed question comes back
           </h2>
           <div>
-            <h3>Today</h3>
-            <p>Miss a question in a test and it waits for you the same day.</p>
+            <h3>The next day</h3>
+            <p>Miss a question and it comes back for another try.</p>
           </div>
           <div>
             <h3>3 days later</h3>
