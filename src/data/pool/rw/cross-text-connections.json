@@ -754,6 +754,156 @@
       "explanation": "Choice B is the best answer. People believe that a goldfish forgets things after a few seconds. In Adair's laboratory, however, the fish came to the top \"at once\" when they heard a bell that they had not heard for a month. Choice A is incorrect because the text does not compare how much the goldfish ate with how much other fish eat. Choice C is incorrect because after three weeks, the fish swam to the top whenever they heard the bell, so they had learned what it meant. Choice D is incorrect because the fish swam to the top at once when they heard the bell again, so they had not forgotten it."
     },
     {
+      "id": "RW-1257",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Text 1\nMany people believe that lightning never strikes the same place twice. After a storm, they may even say that the safest place to stand is a spot that lightning has already hit.\n\nText 2\nWeather scientist Ngaire Pohatu pointed a camera at a tall radio tower in the town of Wexcombe for one summer. The pictures showed that lightning hit the top of the tower on six different days. During one storm in August, it hit the tower three times in ten minutes.",
+      "prompt": "Based on the texts, how would Pohatu (Text 2) most likely respond to what many people believe in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Pohatu would disagree with it, since lightning never struck the tower at all."
+        },
+        {
+          "id": "B",
+          "text": "Pohatu would agree with it, since lightning struck the tower only one time."
+        },
+        {
+          "id": "C",
+          "text": "Pohatu would disagree with it, since lightning struck one tower again and again."
+        },
+        {
+          "id": "D",
+          "text": "Pohatu would agree with it, since the tower was a safe place during storms."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. People believe that lightning never strikes the same place twice. Pohatu's pictures showed that lightning hit the same tower on six days and three times in one storm. Choice A is incorrect because the pictures showed that lightning did hit the tower. Choice B is incorrect because the pictures showed that lightning hit the tower on six different days. Choice D is incorrect because lightning hit the tower many times, so Text 2 does not suggest that it was a safe place."
+    },
+    {
+      "id": "RW-1258",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Text 1\nCoach Bruna Falk thinks that children should start swimming lessons before they turn five. At that age, she says, few children are afraid of water. All children should learn to swim, Falk adds, because it keeps them safe near lakes and pools.\n\nText 2\nSwimming teacher Kelechi Moss prefers to teach children who are eight or older. They listen well, Moss says, and they learn in half the time. But Moss does not want any child to miss out on lessons. “Knowing how to swim can save a child's life,” Moss tells parents.",
+      "prompt": "Based on the texts, Falk (Text 1) and Moss (Text 2) would most likely agree with which statement?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Older children learn to swim faster than younger children do."
+        },
+        {
+          "id": "B",
+          "text": "Most young children are afraid of the water."
+        },
+        {
+          "id": "C",
+          "text": "Children should begin swimming lessons before the age of five."
+        },
+        {
+          "id": "D",
+          "text": "Learning to swim helps to keep children safe."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Falk says that knowing how to swim keeps children safe near lakes and pools, and Moss says that it can save a child's life. Choice A is incorrect because Moss says that older children learn in half the time, but Falk does not say anything about how fast they learn. Choice B is incorrect because Falk says that few children younger than five are afraid of water, and Moss does not discuss this. Choice C is incorrect because Falk thinks this, but Moss prefers to teach children who are eight or older."
+    },
+    {
+      "id": "RW-1259",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Text 1\nSome shop owners on Calder Square do not want people to play music there. The songs are so loud, they say, that they can't hear their customers. They also complain that crowds of listeners block the doors of their shops.\n\nText 2\nZeynep Arslan owns a café on Calder Square and is happy when musicians play outside. People stop to listen, she says, and then many of them come in to buy coffee or a sandwich. On days with music, her café earns almost twice as much as it does on quiet days.",
+      "prompt": "Which choice best describes a difference in how the shop owners (Text 1) and Arslan (Text 2) view music on Calder Square?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The shop owners think that it hurts business, while Arslan thinks that it helps."
+        },
+        {
+          "id": "B",
+          "text": "The shop owners think that it brings no listeners, while Arslan thinks that it brings many."
+        },
+        {
+          "id": "C",
+          "text": "The shop owners think that it should be free, while Arslan thinks that people should pay."
+        },
+        {
+          "id": "D",
+          "text": "The shop owners think that it is too quiet, while Arslan thinks that it is too loud."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The shop owners say that they can't hear their customers and that crowds block their doors. Arslan says that music brings people into her café and that she earns more on days with music. Choice B is incorrect because the shop owners complain about crowds of listeners, so they agree that the music brings many people. Choice C is incorrect because neither text says anything about paying to hear the music. Choice D is incorrect because the shop owners say that the music is too loud, and Arslan does not complain about how loud it is."
+    },
+    {
+      "id": "RW-1260",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Text 1\nIn Death Valley, California, heavy stones lie on a flat, dry lake bed. Behind many of the stones are long tracks in the dried mud, as if something had pushed them across the ground. For many years, no one saw the stones move, and people could only guess how they did it.\n\nText 2\nOne winter, a team of scientists was in Death Valley when the stones began to move. Rain had covered the lake bed with a little water, which froze at night into thin sheets of ice. When the sun came out, the ice broke up. A light wind then pushed the floating ice, and the ice slowly pushed the stones along.",
+      "prompt": "Which choice best describes the relationship between the two texts?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Text 1 describes an experiment, and Text 2 explains why it failed."
+        },
+        {
+          "id": "B",
+          "text": "Text 1 describes a place, and Text 2 describes a different place."
+        },
+        {
+          "id": "C",
+          "text": "Text 1 describes something puzzling, and Text 2 explains how it happens."
+        },
+        {
+          "id": "D",
+          "text": "Text 1 gives a warning, and Text 2 explains how to stay safe."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Text 1 says that people could only guess how the stones moved. Text 2 tells how scientists saw the wind and the ice push the stones. Choice A is incorrect because Text 1 describes stones and their tracks, not an experiment. Choice B is incorrect because both texts are about the same lake bed in Death Valley. Choice D is incorrect because Text 1 does not warn readers about any danger, and Text 2 does not give advice."
+    },
+    {
+      "id": "RW-1261",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Text 1\nThe town of Dellbrook was founded in 1790. A giant oak tree stands in the middle of the town square. According to a story that every child in Dellbrook knows, the people who founded the town planted the oak in that same year.\n\nText 2\nOak trees usually add one ring of wood to their trunks each year. In 2022, scientist Casimir Oduya used a hollow drill to take out a long, thin piece of wood, from the bark to the center of the Dellbrook oak. This did not harm the tree. Oduya counted the rings and found that the tree was about 140 years old.",
+      "prompt": "Based on the texts, how would Oduya (Text 2) most likely respond to the story in Text 1?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Oduya would say that the story gives the correct age of the oak."
+        },
+        {
+          "id": "B",
+          "text": "Oduya would say that the oak is too young to have been planted in 1790."
+        },
+        {
+          "id": "C",
+          "text": "Oduya would say that the age of the oak can't be known."
+        },
+        {
+          "id": "D",
+          "text": "Oduya would say that the oak is older than the town of Dellbrook."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. If the oak was about 140 years old in 2022, it began to grow around 1880. That is long after 1790. Choice A is incorrect because the story says that the oak was planted in 1790, but the rings show that it is much younger than that. Choice C is incorrect because Oduya counted the rings and found out about how old the tree was. Choice D is incorrect because the oak was about 140 years old in 2022, but the town had been founded more than 230 years before."
+    },
+    {
       "id": "RW-0007",
       "section": "rw",
       "domain": "Craft and Structure",

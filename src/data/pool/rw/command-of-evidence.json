@@ -1262,6 +1262,165 @@
       "explanation": "Choice D is the best answer. Petrov argues that several scribes worked on each book, each copying a different section. Different handwriting styles in different sections of a book suggest that different scribes copied them. Choice A is incorrect because how the books were decorated says nothing about how many scribes copied each one. Choice B is incorrect because a book could take years to finish whether it was copied by one scribe or by several. Choice C is incorrect because a single handwriting style throughout each book suggests that one scribe copied it, which weakens Petrov's argument."
     },
     {
+      "id": "RW-1243",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Sugar disappears when it is stirred into water because it dissolves, or breaks up into pieces too small to see. For a science class, Elif Sandoval stirred one spoonful of sugar into each of four glasses of water. The glasses held the same amount of water, but the water was at different temperatures. Sandoval claims that sugar dissolves faster in warmer water.",
+      "prompt": "Which choice best describes data from the table that support Sandoval's claim?",
+      "assets": [
+        {
+          "id": "RW-1243-T1",
+          "kind": "table",
+          "title": "Time for Sugar to Dissolve in Water",
+          "altText": "Table listing four glasses of water, the temperature of the water in each in degrees Celsius, and the number of seconds that one spoonful of sugar took to dissolve.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Time for Sugar to Dissolve in Water",
+            "headers": [
+              "Glass",
+              "Water temperature (degrees Celsius)",
+              "Time to dissolve (seconds)"
+            ],
+            "rows": [
+              [
+                "1",
+                "20",
+                "98"
+              ],
+              [
+                "2",
+                "40",
+                "61"
+              ],
+              [
+                "3",
+                "60",
+                "37"
+              ],
+              [
+                "4",
+                "80",
+                "20"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "The sugar dissolved in 61 seconds in glass 2, which held water at a temperature of 40 degrees Celsius."
+        },
+        {
+          "id": "B",
+          "text": "The sugar dissolved in all four of the glasses, and it took less than 100 seconds in each one."
+        },
+        {
+          "id": "C",
+          "text": "The coldest water was at 20 degrees Celsius, and the warmest water was at 80 degrees Celsius."
+        },
+        {
+          "id": "D",
+          "text": "The sugar dissolved in 98 seconds in the coldest water but in only 20 seconds in the warmest water."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The claim is about how the temperature of the water affects the speed at which sugar dissolves. The sugar took much less time in the warmest water than in the coldest water. Choice A is incorrect because data from only one glass can't show that sugar dissolves faster in warmer water than in cooler water. Choice B is incorrect because this is true of every glass, so it does not show a difference between warmer and cooler water. Choice C is incorrect because this describes only the temperatures. It does not say how long the sugar took to dissolve."
+    },
+    {
+      "id": "RW-1244",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "“The Road Back to Ostrel” is a short story by Imke Dorrestijn. The main character is an old woman named Perpetua, who returns to the village that she left as a child. In the story, Perpetua finds that the village has changed a great deal.",
+      "prompt": "Which quotation from “The Road Back to Ostrel” most effectively illustrates the claim?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "“There was a parking lot where the well had been, and Perpetua did not know a single house on the street.”"
+        },
+        {
+          "id": "B",
+          "text": "“The bus left her beside the stone bridge a little after noon, just as it always had when she was small.”"
+        },
+        {
+          "id": "C",
+          "text": "“‘The air smells of pine,’ Perpetua said to the driver, ‘exactly as it did on the day that I went away.’”"
+        },
+        {
+          "id": "D",
+          "text": "“Perpetua put down her bag and asked some children at the bus stop to bring her a glass of water.”"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The parking lot has taken the place of the well, and Perpetua does not recognize any of the houses. Both details show that the village is very different now. Choice B is incorrect because the bus stops at the same place and time as before, so this detail shows something that has not changed. Choice C is incorrect because Perpetua says that the smell of the air is the same as before, so this detail shows something that has not changed. Choice D is incorrect because asking for water does not tell anything about how the village has changed."
+    },
+    {
+      "id": "RW-1245",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Baby sea turtles hatch at night in nests on the beach and must crawl to the sea. On most beaches, the sky above the water is brighter than the dark land behind it. Biologist Ronan Achterberg hypothesizes that the baby turtles find the sea by crawling toward the brightest light that they can see.",
+      "prompt": "Which finding, if true, would most directly support Achterberg's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When a nest was close to the water, most of the baby turtles from that nest reached the sea in a few minutes."
+        },
+        {
+          "id": "B",
+          "text": "When a nest had more eggs than usual, the baby turtles took longer to dig their way out of the sand."
+        },
+        {
+          "id": "C",
+          "text": "When a bright lamp was placed on the land behind a beach, most of the baby turtles crawled toward the lamp."
+        },
+        {
+          "id": "D",
+          "text": "When the sand on a beach was cool, the baby turtles crawled more slowly than they did on warm sand."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The turtles went away from the sea and toward the lamp when the lamp was the brightest light. This is what would happen if they crawl toward the brightest light that they can see. Choice A is incorrect because this shows that a short trip takes little time, not how the turtles find the sea. Choice B is incorrect because this describes how the turtles leave the nest, not how they find the sea afterward. Choice D is incorrect because the speed of the turtles does not show how they know which way to go."
+    },
+    {
+      "id": "RW-1246",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Swimming coach Priit Vesik claims that listening to music just before a race helps swimmers swim faster. To test this claim, Vesik timed twenty swimmers in two races of the same length. Before one race, each swimmer listened to music for ten minutes. Before the other race, each swimmer sat quietly for ten minutes.",
+      "prompt": "Which finding from Vesik's test, if true, would most directly weaken the claim?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Most of the swimmers chose to listen to fast songs instead of slow songs before the race."
+        },
+        {
+          "id": "B",
+          "text": "Most of the swimmers swam faster after they sat quietly than after they listened to music."
+        },
+        {
+          "id": "C",
+          "text": "Most of the swimmers said that they liked listening to music more than sitting quietly."
+        },
+        {
+          "id": "D",
+          "text": "Most of the swimmers swam faster after they listened to music than after they sat quietly."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. If music helped the swimmers, they would swim faster after listening to it. Most of them swam faster after sitting quietly instead, which weakens the claim. Choice A is incorrect because the kind of music that the swimmers chose does not show whether music helped them. Choice C is incorrect because what the swimmers liked does not show how fast they swam. Choice D is incorrect because this would support the claim that music helps swimmers, not weaken it."
+    },
+    {
       "id": "RW-0155",
       "section": "rw",
       "domain": "Information and Ideas",
