@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
+import { useEffect, useLayoutEffect, useReducer, useRef, useState } from "react";
 import { GripHorizontal, Minus, X } from "lucide-react";
 
 export interface FloatingPanelPosition {
@@ -6,22 +6,24 @@ export interface FloatingPanelPosition {
   y: number;
 }
 
-/** Where an open panel lies across the window, for the page to make room beside it */
-export interface PanelPlace {
-  left: number;
-  right: number;
-  windowWidth: number;
+/** The room an open panel takes: where a floating one lies across the window, or how tall a docked one is */
+export type PanelPlace = { left: number; right: number; windowWidth: number } | { height: number };
+
+/** The space the page leaves over its bottom bar for the docked panels, which lie one on the other */
+export function dockHeight(places: Array<PanelPlace | null>) {
+  return Math.max(0, ...places.map((place) => (place && "height" in place ? place.height : 0)));
 }
 
 export interface FloatingPanelProps {
   title: string;
   isOpen: boolean;
   defaultWidth: number;
-  initialPosition?: FloatingPanelPosition;
+  /** Where it floats until the student moves it. Asked again when the window changes */
+  initialPosition?: () => FloatingPanelPosition;
   zIndex?: number;
   onBringToFront?: () => void;
   onClose: () => void;
-  /** Told where the panel is once it opens, stops moving or changes size; null when it is closed or a phone's sheet */
+  /** Told where the panel is once it opens, stops moving or changes size; null when it is closed */
   onPlace?: (place: PanelPlace | null) => void;
   /** Extra buttons for the title bar, shown before Minimize */
   headerActions?: React.ReactNode;
@@ -30,20 +32,22 @@ export interface FloatingPanelProps {
 
 const VIEWPORT_MARGIN = 8;
 const MIN_HEADER_VISIBLE_HEIGHT = 56;
-const DESKTOP_BREAKPOINT = 768;
+/** Narrower than this there is no room for a question beside a panel */
+const DOCK_BELOW = 1000;
+/** A phone on its side is as wide as a small tablet, but has no height to share */
+const PHONE = { width: 768, height: 520 };
 
 function clamp(value: number, min: number, max: number): number {
   if (max < min) return min;
   return Math.min(Math.max(value, min), max);
 }
 
-function getIsDesktopViewport(): boolean {
-  if (typeof window === "undefined") return true;
-  return window.innerWidth >= DESKTOP_BREAKPOINT;
+function isDocked(): boolean {
+  if (window.innerWidth >= DOCK_BELOW) return false;
+  return window.innerWidth < PHONE.width || window.innerHeight >= PHONE.height;
 }
 
 function getClampedWidth(defaultWidth: number): number {
-  if (typeof window === "undefined") return defaultWidth;
   return Math.min(defaultWidth, Math.max(280, window.innerWidth - 32));
 }
 
@@ -51,7 +55,6 @@ function clampPositionToViewport(
   pos: FloatingPanelPosition,
   panelWidth: number,
 ): FloatingPanelPosition {
-  if (typeof window === "undefined") return pos;
   const maxX = Math.max(
     VIEWPORT_MARGIN,
     window.innerWidth - panelWidth - VIEWPORT_MARGIN,
@@ -67,10 +70,10 @@ function clampPositionToViewport(
 }
 
 /**
- * Reusable floating tool panel shell:
- * - Desktop/tablet (>= 768px): pointer-draggable header clamped inside viewport bounds.
- * - Mobile (< 768px): docks to viewport bottom as a scrollable bottom sheet.
- * - Supports minimizing without unmounting body state and Escape closing when no modal dialog is open.
+ * The shell of the calculator and the reference sheet.
+ * With room beside the question it floats and can be dragged. On a phone or an upright tablet
+ * it docks over the bottom bar, and the page gives the question the space above it (--dock in app.css).
+ * Minimizing keeps its content. Escape closes the one on top.
  */
 export function FloatingPanel({
   title,
@@ -84,18 +87,12 @@ export function FloatingPanel({
   headerActions,
   children,
 }: FloatingPanelProps) {
-  const [isDesktop, setIsDesktop] = useState<boolean>(getIsDesktopViewport);
+  const [, redraw] = useReducer((count: number) => count + 1, 0);
   const [minimized, setMinimized] = useState(false);
   const [dragging, setDragging] = useState(false);
-  const [position, setPosition] = useState<FloatingPanelPosition>(() => {
-    const width = getClampedWidth(defaultWidth);
-    const fallbackX =
-      typeof window !== "undefined"
-        ? Math.max(VIEWPORT_MARGIN, window.innerWidth - width - 24)
-        : 24;
-    const raw = initialPosition ?? { x: fallbackX, y: 76 };
-    return clampPositionToViewport(raw, width);
-  });
+  /** Where the student put it. Until then it keeps to its place at the side, whichever way a tablet is turned */
+  const [moved, setMoved] = useState<FloatingPanelPosition | null>(null);
+  const [dock, setDock] = useState({ height: 0, bar: 0 });
 
   const dragOriginRef = useRef<{
     pointerX: number;
@@ -104,30 +101,55 @@ export function FloatingPanel({
     startY: number;
   } | null>(null);
 
-  const effectiveWidth = getClampedWidth(defaultWidth);
+  const docked = isDocked();
   const windowWidth = window.innerWidth;
+  const effectiveWidth = getClampedWidth(defaultWidth);
+  const position = clampPositionToViewport(
+    moved ?? initialPosition?.() ?? { x: windowWidth - effectiveWidth - 24, y: 76 },
+    effectiveWidth,
+  );
 
-  // A new size keeps the edge nearer the side of the window, so larger and smaller again ends where it began
-  const lastWidth = useRef(effectiveWidth);
+  // A new size keeps the edge nearer the side of the window, so larger and smaller again ends where it began.
+  // One that grows near the bottom moves up, to stay in view
+  const sectionRef = useRef<HTMLElement>(null);
+  const lastWidth = useRef(defaultWidth);
   useLayoutEffect(() => {
-    const change = effectiveWidth - lastWidth.current;
-    const oldWidth = lastWidth.current;
-    lastWidth.current = effectiveWidth;
-    if (change === 0) return;
-    setPosition((prev) => {
+    const oldWidth = getClampedWidth(lastWidth.current);
+    const newWidth = getClampedWidth(defaultWidth);
+    lastWidth.current = defaultWidth;
+    const lowest = Math.max(VIEWPORT_MARGIN, window.innerHeight - (sectionRef.current?.offsetHeight ?? 0) - VIEWPORT_MARGIN);
+    setMoved((prev) => {
+      if (!prev || isDocked()) return prev;
       const onTheRight = prev.x + oldWidth / 2 > window.innerWidth / 2;
-      return clampPositionToViewport({ ...prev, x: onTheRight ? prev.x - change : prev.x }, effectiveWidth);
+      return { x: onTheRight ? prev.x + oldWidth - newWidth : prev.x, y: Math.min(prev.y, lowest) };
     });
-  }, [effectiveWidth]);
+  }, [defaultWidth, minimized]);
+
+  // Docked, it stands on the bottom bar. Its height changes as the calculator loads and when it is minimized
+  useLayoutEffect(() => {
+    const section = sectionRef.current;
+    if (!isOpen || !docked || !section) return;
+    const measure = () => {
+      const next = { height: section.offsetHeight, bar: document.querySelector<HTMLElement>(".a-test-foot")?.offsetHeight ?? 0 };
+      setDock((prev) => (prev.height === next.height && prev.bar === next.bar ? prev : next));
+    };
+    measure();
+    if (typeof ResizeObserver === "undefined") return;
+    const observer = new ResizeObserver(measure);
+    observer.observe(section);
+    const bar = document.querySelector(".a-test-foot");
+    if (bar) observer.observe(bar);
+    return () => observer.disconnect();
+  }, [isOpen, docked]);
 
   useLayoutEffect(() => {
     if (dragging) return;
-    onPlace?.(isOpen && isDesktop ? { left: position.x, right: position.x + effectiveWidth, windowWidth } : null);
-  }, [onPlace, isOpen, isDesktop, dragging, position.x, effectiveWidth, windowWidth]);
+    if (!isOpen) onPlace?.(null);
+    else onPlace?.(docked ? { height: dock.height } : { left: position.x, right: position.x + effectiveWidth, windowWidth });
+  }, [onPlace, isOpen, docked, dock.height, dragging, position.x, effectiveWidth, windowWidth]);
   useLayoutEffect(() => () => onPlace?.(null), [onPlace]);
 
   // The keyboard goes into the panel with it, and back to where it was when the panel closes
-  const sectionRef = useRef<HTMLElement>(null);
   useLayoutEffect(() => {
     const section = sectionRef.current;
     const opener = document.activeElement;
@@ -143,19 +165,10 @@ export function FloatingPanel({
     };
   }, [isOpen]);
 
-  const syncViewport = useCallback(() => {
-    const nextDesktop = getIsDesktopViewport();
-    setIsDesktop(nextDesktop);
-    if (nextDesktop) {
-      const nextWidth = getClampedWidth(defaultWidth);
-      setPosition((prev) => clampPositionToViewport(prev, nextWidth));
-    }
-  }, [defaultWidth]);
-
   useEffect(() => {
-    window.addEventListener("resize", syncViewport);
-    return () => window.removeEventListener("resize", syncViewport);
-  }, [syncViewport]);
+    window.addEventListener("resize", redraw);
+    return () => window.removeEventListener("resize", redraw);
+  }, []);
 
   // Reset minimized state when closed so reopening always shows full panel
   useEffect(() => {
@@ -163,18 +176,16 @@ export function FloatingPanel({
       setMinimized(false);
       setDragging(false);
       dragOriginRef.current = null;
-    } else {
-      syncViewport();
     }
-  }, [isOpen, syncViewport]);
+  }, [isOpen]);
 
-  // Escape closes the panel on top, and only if no modal dialog is open
+  // Escape closes the panel on top, and only if no modal dialog or list of questions is open over it
   useEffect(() => {
     if (!isOpen) return;
 
     function handleKeyDown(event: KeyboardEvent) {
       if (event.key !== "Escape" || event.defaultPrevented) return;
-      if (document.querySelector('[role="dialog"][aria-modal="true"]')) {
+      if (document.querySelector('[role="dialog"][aria-modal="true"], .q-list')) {
         return;
       }
       const level = (panel: HTMLElement | null) => Number(panel?.style.zIndex);
@@ -197,7 +208,7 @@ export function FloatingPanel({
       const dx = event.clientX - origin.pointerX;
       const dy = event.clientY - origin.pointerY;
       const width = getClampedWidth(defaultWidth);
-      setPosition(
+      setMoved(
         clampPositionToViewport(
           {
             x: origin.startX + dx,
@@ -225,7 +236,7 @@ export function FloatingPanel({
 
   function handleHeaderPointerDown(event: React.PointerEvent<HTMLDivElement>) {
     onBringToFront?.();
-    if (!isDesktop) return;
+    if (docked) return;
     if ((event.target as HTMLElement).closest("button")) return;
     if (event.button !== 0 && event.pointerType === "mouse") return;
 
@@ -242,16 +253,10 @@ export function FloatingPanel({
     return null;
   }
 
-  const desktopStyle: React.CSSProperties = isDesktop
-    ? {
-        left: `${position.x}px`,
-        top: `${position.y}px`,
-        width: `${effectiveWidth}px`,
-        zIndex,
-      }
-    : {
-        zIndex,
-      };
+  // Docked, it goes under the bars, so the list of questions and the directions open over it
+  const style: React.CSSProperties = docked
+    ? { bottom: dock.bar, zIndex: zIndex - 30 }
+    : { left: position.x, top: position.y, width: effectiveWidth, zIndex };
 
   return (
     <section
@@ -260,22 +265,19 @@ export function FloatingPanel({
       tabIndex={-1}
       aria-label={title}
       onPointerDown={() => onBringToFront?.()}
-      style={desktopStyle}
-      className="fixed bottom-0 left-0 right-0 flex max-h-[75vh] flex-col overflow-hidden ui-glass-floating ui-enter-modal md:right-auto md:bottom-auto md:max-h-none"
+      style={style}
+      className={`fixed flex flex-col overflow-hidden ui-glass-floating ui-enter-modal ${docked ? "a-dock" : ""}`}
     >
       {/* Draggable header bar */}
       <div
         onPointerDown={handleHeaderPointerDown}
         className={`flex select-none items-center justify-between gap-2 x-bar px-3.5 py-2.5 pointer-coarse:py-1 pointer-coarse:pr-1.5 text-[var(--ink)] ${
-          isDesktop
-            ? dragging
-              ? "cursor-grabbing"
-              : "cursor-grab"
-            : "cursor-default"
+          // Without touch-none a finger's move is taken for a scroll, and the panel stops after a few pixels
+          docked ? "cursor-default" : dragging ? "cursor-grabbing touch-none" : "cursor-grab touch-none"
         }`}
       >
         <div className="flex min-w-0 items-center gap-2">
-          {isDesktop && (
+          {!docked && (
             <GripHorizontal
               size={16}
               strokeWidth={2}

@@ -23,7 +23,7 @@ const ROOM_FOR_TWO = 1000;
 
 /** The widest part of the window that no panel covers, or null when the question can stay where it is */
 function roomBeside(beside: Array<PanelPlace | null>, split: boolean) {
-  const panels = beside.filter((panel) => panel !== null).sort((a, b) => a.left - b.left);
+  const panels = beside.filter((panel) => panel !== null && "left" in panel).sort((a, b) => a.left - b.left);
   if (panels.length === 0) return null;
   const { windowWidth } = panels[0];
   const covered = panels.some(({ left, right }) => right > (windowWidth - COLUMN) / 2 && left < (windowWidth + COLUMN) / 2);

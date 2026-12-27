@@ -17,6 +17,7 @@ import { ToolButton } from "../exam/ToolButton";
 import { DIFFICULTY } from "../practice/difficulty";
 import { ReportQuestion } from "../practice/ReportQuestion";
 import { AnswerMap, OUTCOME_WORDS } from "./AnswerMap";
+import { TestTitle } from "../exam/TestTitle";
 
 export type ReviewView = "all" | "mistakes";
 
@@ -163,7 +164,9 @@ export function AnswerReview({ title, questions, results, start, startView = "al
 
       <header className="a-test-top">
         <div className="a-test-name">
-          <p>{title}</p>
+          <p>
+            <TestTitle title={title} />
+          </p>
           <span className="v-sub">Answer review</span>
         </div>
         {graded && mistakes.length > 0 ? (

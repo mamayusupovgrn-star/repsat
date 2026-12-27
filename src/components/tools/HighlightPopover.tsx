@@ -1,4 +1,4 @@
-import { useEffect, useId, useRef, useState } from "react";
+import { useEffect, useId, useLayoutEffect, useRef, useState } from "react";
 import { Trash2, Underline, X } from "lucide-react";
 import type { HighlightColor } from "../../engine/highlight-engine";
 
@@ -85,12 +85,14 @@ export function HighlightPopover({
     Math.max(16, viewportWidth - popoverWidth - 16),
   );
 
-  const estimatedHeight = 225;
+  // Taller on a touch screen, and when its buttons take two rows
+  const [height, setHeight] = useState(225);
+  useLayoutEffect(() => setHeight(popoverRef.current?.offsetHeight || 225), [mode]);
   const preferredTop = anchorRect.bottom + 8;
   const clampedTop =
-    preferredTop + estimatedHeight <= viewportHeight - 16
+    preferredTop + height <= viewportHeight - 16
       ? preferredTop
-      : Math.max(16, anchorRect.top - estimatedHeight - 8);
+      : Math.max(16, anchorRect.top - height - 8);
 
   return (
     <div
@@ -117,7 +119,7 @@ export function HighlightPopover({
           type="button"
           aria-label="Cancel"
           onClick={onCancel}
-          className="inline-flex h-7 w-7 cursor-pointer items-center justify-center rounded-full text-[var(--ink-soft)] transition-colors hover:bg-[var(--accent-soft)] hover:text-[var(--ink)]"
+          className="inline-flex h-7 w-7 pointer-coarse:h-11 pointer-coarse:w-11 cursor-pointer items-center justify-center rounded-full text-[var(--ink-soft)] transition-colors hover:bg-[var(--accent-soft)] hover:text-[var(--ink)]"
         >
           <X size={16} strokeWidth={2} aria-hidden="true" />
         </button>
@@ -135,7 +137,7 @@ export function HighlightPopover({
               aria-pressed={isActive}
               onClick={() => setColor(swatch.color)}
               style={{ backgroundColor: swatch.bg }}
-              className={`flex h-7 w-7 cursor-pointer items-center justify-center rounded-full border-2 transition-colors ${
+              className={`flex h-7 w-7 pointer-coarse:h-11 pointer-coarse:w-11 cursor-pointer items-center justify-center rounded-full border-2 transition-colors ${
                 isActive
                   ? "border-[var(--color-brand-primary)] ring-2 ring-[var(--color-brand-soft)]"
                   : "border-[var(--color-border-control)]"
@@ -176,7 +178,7 @@ export function HighlightPopover({
           <button
             type="button"
             onClick={onDelete}
-            className="inline-flex min-h-[36px] cursor-pointer items-center gap-1 rounded-full border border-[var(--color-error-text)] bg-[var(--color-error-bg)] px-2.5 py-1.5 text-[13px] font-medium text-[var(--color-error-text)] transition-opacity hover:opacity-90"
+            className="inline-flex min-h-[36px] pointer-coarse:min-h-11 cursor-pointer items-center gap-1 rounded-full border border-[var(--color-error-text)] bg-[var(--color-error-bg)] px-2.5 py-1.5 text-[13px] font-medium text-[var(--color-error-text)] transition-opacity hover:opacity-90"
           >
             <Trash2 size={14} strokeWidth={2} aria-hidden="true" />
             <span>Delete highlight</span>
@@ -189,14 +191,14 @@ export function HighlightPopover({
           <button
             type="button"
             onClick={onCancel}
-            className="inline-flex min-h-[36px] cursor-pointer items-center justify-center ui-btn-secondary px-3 py-1.5 text-[13px] font-medium"
+            className="inline-flex min-h-[36px] pointer-coarse:min-h-11 cursor-pointer items-center justify-center ui-btn-secondary px-3 py-1.5 text-[13px] font-medium"
           >
             Cancel
           </button>
           <button
             type="button"
             onClick={() => onSave(color, note.trim().slice(0, 240))}
-            className="inline-flex min-h-[36px] cursor-pointer items-center justify-center ui-btn-primary px-3 py-1.5 text-[13px] font-medium"
+            className="inline-flex min-h-[36px] pointer-coarse:min-h-11 cursor-pointer items-center justify-center ui-btn-primary px-3 py-1.5 text-[13px] font-medium"
           >
             Save
           </button>

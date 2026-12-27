@@ -27,6 +27,12 @@ function fakeDesmos() {
     observeEvent: vi.fn((_name: string, callback: () => void) => {
       calculator.onChange = callback;
     }),
+    isAnyExpressionSelected: false,
+    onSelect: () => {},
+    observe: vi.fn((_name: string, callback: () => void) => {
+      calculator.onSelect = callback;
+    }),
+    updateSettings: vi.fn(),
     focusFirstExpression: vi.fn(),
     destroy: vi.fn(),
   };
@@ -211,6 +217,53 @@ describe("the graphing calculator", () => {
 
     expect(region.style.left).toBe(before);
     window.innerWidth = 1024;
+  });
+
+  describe("while the student types", () => {
+    /** Desmos is this wide, and the screen is touched or used with a mouse */
+    async function type(width: number, touch: boolean) {
+      vi.spyOn(HTMLElement.prototype, "clientWidth", "get").mockReturnValue(width);
+      vi.stubGlobal("matchMedia", (query: string) => ({ matches: touch && query === "(pointer: coarse)" }));
+      const { api, calculator } = fakeDesmos();
+      render(panel(true, { current: null }));
+      await finishScript("load", api);
+      act(() => {
+        calculator.isAnyExpressionSelected = true;
+        calculator.onSelect();
+      });
+      return calculator;
+    }
+    afterEach(() => {
+      vi.restoreAllMocks();
+      vi.unstubAllGlobals();
+    });
+
+    it("gives a phone's graph room to the line and the keypad, and has a button to see the graph", async () => {
+      const calculator = await type(390, true);
+      expect(calculator.updateSettings).toHaveBeenLastCalledWith({ graphpaper: false, zoomButtons: false });
+
+      act(() => screen.getByRole("button", { name: "Show graph" }).click());
+      expect(calculator.updateSettings).toHaveBeenLastCalledWith({ graphpaper: true, zoomButtons: true });
+      expect(screen.queryByRole("button", { name: "Show graph" })).not.toBeInTheDocument();
+    });
+
+    it("shows the graph again when the student taps the question", async () => {
+      const calculator = await type(390, true);
+      act(() => {
+        calculator.isAnyExpressionSelected = false;
+        calculator.onSelect();
+      });
+      expect(calculator.updateSettings).toHaveBeenLastCalledWith({ graphpaper: true, zoomButtons: true });
+    });
+
+    it.each([
+      ["a tablet, where the graph is beside the lines", 820, true],
+      ["a computer, which has its own keyboard", 390, false],
+    ])("keeps the graph on %s", async (_, width, touch) => {
+      const calculator = await type(width, touch);
+      expect(calculator.updateSettings).not.toHaveBeenCalled();
+      expect(screen.queryByRole("button", { name: "Show graph" })).not.toBeInTheDocument();
+    });
   });
 
   it("can be made larger and smaller", async () => {

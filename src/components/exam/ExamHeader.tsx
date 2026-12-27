@@ -2,6 +2,7 @@ import { useId, useRef } from "react";
 import { AlertTriangle, BookOpen, Calculator, ChevronDown, ChevronUp, Highlighter, LogOut, X } from "lucide-react";
 import { TimerDisplay } from "./TimerDisplay";
 import { DirectionsPanel } from "./DirectionsPanel";
+import { TestTitle } from "./TestTitle";
 import { ToolButton } from "./ToolButton";
 
 export interface ExamHeaderProps {
@@ -65,7 +66,9 @@ export function ExamHeader({
     <div className="sticky top-0 z-30 w-full">
       <header className="a-test-top">
         <div className="a-test-name">
-          <h1>{moduleTitle}</h1>
+          <h1>
+            <TestTitle title={moduleTitle} />
+          </h1>
           <button
             ref={directionsRef}
             type="button"

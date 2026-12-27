@@ -3,6 +3,10 @@ export interface DesmosCalculator {
   getState(): unknown;
   setState(state: unknown): void;
   observeEvent(name: "change", callback: () => void): void;
+  /** True while the student types in a line */
+  isAnyExpressionSelected: boolean;
+  observe(name: "isAnyExpressionSelected", callback: () => void): void;
+  updateSettings(settings: Record<string, unknown>): void;
   /** Puts the cursor in the first line */
   focusFirstExpression(): void;
   destroy(): void;

@@ -27,13 +27,13 @@ export function ReferenceSheetModal({
       isOpen={isOpen}
       defaultWidth={WIDTH}
       // Otherwise on the calculator's side, below its title bar, so the question keeps the other one
-      initialPosition={window.innerWidth >= WIDE ? { x: 24, y: 76 } : { x: window.innerWidth - WIDTH - 24, y: 130 }}
+      initialPosition={() => (window.innerWidth >= WIDE ? { x: 24, y: 76 } : { x: window.innerWidth - WIDTH - 24, y: 130 })}
       zIndex={zIndex}
       onBringToFront={onBringToFront}
       onClose={onClose}
       onPlace={onPlace}
     >
-      <div className="space-y-5 px-5 py-4 md:max-h-[62vh] md:overflow-y-auto">
+      <div className="max-h-[var(--tool-height,62vh)] space-y-5 overflow-y-auto px-5 py-4">
         {MATH_REFERENCE_SECTIONS.map((section) => (
           <section key={section.id} aria-labelledby={`ref-sec-${section.id}`}>
             <h3

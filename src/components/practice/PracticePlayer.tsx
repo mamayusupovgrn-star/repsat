@@ -20,7 +20,7 @@ import { Learned } from "./Learned";
 import { ReportQuestion } from "./ReportQuestion";
 import { TestFrame } from "./TestFrame";
 import { INITIAL_CALCULATOR_STATE } from "../tools/calculator-state";
-import type { PanelPlace } from "../tools/FloatingPanel";
+import { dockHeight, type PanelPlace } from "../tools/FloatingPanel";
 import { GraphingCalculator } from "../tools/GraphingCalculator";
 import { ReferenceSheetModal } from "../tools/ReferenceSheetModal";
 import { useKeptGraph } from "../tools/useKeptGraph";
@@ -377,6 +377,7 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
       calculatorOpen={calculatorOpen}
       referenceOpen={referenceOpen}
       highlighting={question.passage && !isMath ? highlighting : undefined}
+      dock={dockHeight([calculatorPlace, referencePlace])}
       onToggleHighlighting={() => setHighlighting(!highlighting)}
       onToggleCalculator={() => {
         setCalculatorOpen(!calculatorOpen);

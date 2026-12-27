@@ -49,7 +49,7 @@ import { PassagePane } from "../components/exam/PassagePane";
 import { QuestionPane } from "../components/exam/QuestionPane";
 import { DiagramZoomModal } from "../components/exam/DiagramZoomModal";
 import { INITIAL_CALCULATOR_STATE, type CalculatorState } from "../components/tools/calculator-state";
-import type { PanelPlace } from "../components/tools/FloatingPanel";
+import { dockHeight, type PanelPlace } from "../components/tools/FloatingPanel";
 import { GraphingCalculator } from "../components/tools/GraphingCalculator";
 import { ReferenceSheetModal } from "../components/tools/ReferenceSheetModal";
 import { useKeptGraph } from "../components/tools/useKeptGraph";
@@ -1019,7 +1019,10 @@ export function ExamRunPage({
   );
 
   return (
-    <div className={view === "submitted" ? "flex min-h-svh flex-col ui-canvas" : "a-test ui-canvas"}>
+    <div
+      className={view === "submitted" ? "flex min-h-svh flex-col ui-canvas" : "a-test ui-canvas"}
+      style={{ ["--dock" as string]: `${dockHeight([calculatorPlace, referencePlace])}px` }}
+    >
       <p ref={announcementRef} role="status" data-testid="screen-announcement" className="sr-only" />
       {view === "submitted" ? (
         // The test is over, so its bar with the clock and the tools goes with it

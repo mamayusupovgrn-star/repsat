@@ -76,14 +76,14 @@ function MathNode({ content, display }: { content: string; display: boolean }) {
   // Break only between the parts of long math, never between its end and the full stop after it
   if (long) html = html.replaceAll('</span><span class="katex-base">', '</span><wbr><span class="katex-base">');
 
+  if (display) return <span className="math-line" dangerouslySetInnerHTML={{ __html: html }} />;
+
   return (
     <span
       style={
-        display
-          ? { display: "block", margin: "12px 0", overflowX: "auto", overflowY: "visible", padding: "4px 0" }
-          : long
-            ? { display: "inline", whiteSpace: "nowrap" }
-            : { display: "inline-block", overflow: "visible", whiteSpace: "normal" }
+        long
+          ? { display: "inline", whiteSpace: "nowrap" }
+          : { display: "inline-block", overflow: "visible", whiteSpace: "normal" }
       }
       dangerouslySetInnerHTML={{ __html: html }}
     />

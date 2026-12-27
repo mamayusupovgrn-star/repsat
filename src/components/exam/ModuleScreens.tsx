@@ -3,6 +3,7 @@ import { Clock, ListOrdered, LogOut, PencilRuler, type LucideIcon } from "lucide
 import { BrandMark } from "../app/BrandMark";
 import type { SectionType } from "../../data/schemas/question-schema";
 import { ToolButton } from "./ToolButton";
+import { TestTitle } from "./TestTitle";
 
 /** The page's heading: focus goes to it when one screen takes the place of another */
 export const SCREEN_HEADING_ID = "pt-heading";
@@ -89,7 +90,9 @@ export function ModuleStart({
     <div className="app a-test">
       <header className="a-test-top">
         <div className="a-test-name">
-          <p>{title}</p>
+          <p>
+            <TestTitle title={title} />
+          </p>
         </div>
         <div className="a-test-tools">
           <Exit onExit={onExit} />

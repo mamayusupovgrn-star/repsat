@@ -1,6 +1,7 @@
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { BookOpen, Calculator, ChevronDown, ChevronUp, Clock, Highlighter, LogOut, X } from "lucide-react";
 import { QuestionNavigator, type QuestionNavigatorItem } from "../exam/QuestionNavigator";
+import { TestTitle } from "../exam/TestTitle";
 import { ToolButton } from "../exam/ToolButton";
 import { formatClock } from "../../engine/timer-engine";
 
@@ -20,6 +21,8 @@ export interface TestFrameProps {
   referenceOpen: boolean;
   /** Highlighting is on; undefined when there is no passage */
   highlighting?: boolean;
+  /** The height of the calculator or the reference sheet on the bottom bar */
+  dock: number;
   onToggleHighlighting: () => void;
   onToggleCalculator: () => void;
   onToggleReference: () => void;
@@ -45,6 +48,7 @@ export function TestFrame({
   calculatorOpen,
   referenceOpen,
   highlighting,
+  dock,
   onToggleHighlighting,
   onToggleCalculator,
   onToggleReference,
@@ -74,10 +78,12 @@ export function TestFrame({
   }, [directions]);
 
   return (
-    <div className="app theme-auto a-test">
+    <div className="app theme-auto a-test" style={{ ["--dock" as string]: `${dock}px` }}>
       <header className="a-test-top">
         <div className="a-test-name">
-          <p>{title}</p>
+          <p>
+            <TestTitle title={title} />
+          </p>
           <button
             ref={directionsRef}
             type="button"

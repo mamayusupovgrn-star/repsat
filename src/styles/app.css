@@ -1958,6 +1958,29 @@ a.a-topic:hover {
   white-space: nowrap;
 }
 
+/* The bar's title gives up its middle before its end, which has the module's number */
+.a-title {
+  display: flex;
+  white-space: pre;
+}
+
+.a-title-lead,
+.a-title-end {
+  flex: none;
+}
+
+.a-title-middle {
+  overflow: hidden;
+  min-width: 0;
+  text-overflow: ellipsis;
+}
+
+@media (max-width: 900px) {
+  .a-title-lead {
+    display: none;
+  }
+}
+
 .a-test-directions {
   display: inline-flex;
   align-items: center;
@@ -2090,7 +2113,27 @@ a.a-topic:hover {
 .a-test-main {
   flex: 1;
   min-height: 0;
+  /* The space over the bottom bar that a docked calculator or reference sheet takes */
+  margin-bottom: var(--dock, 0px);
   outline: none;
+}
+
+/* The calculator or the reference sheet on a phone or an upright tablet. The bars and its own title bar
+   take 190px, and the question keeps 190 more. On the lowest screens it is as small as Desmos still works */
+.a-dock {
+  --tool-height: max(min(280px, 50svh), min(440px, 100svh - 380px));
+  right: 0;
+  left: 0;
+  border-radius: 24px 24px 0 0;
+}
+
+/* Docked, it has one size */
+.a-dock .a-resize {
+  display: none;
+}
+
+.a-dock > div:last-child {
+  max-height: var(--tool-height);
 }
 
 .a-test-body {
@@ -2147,6 +2190,26 @@ a.a-topic:hover {
 
 [data-titled]::first-line {
   font-weight: 700;
+}
+
+/* A line of math of its own */
+.math-line {
+  display: block;
+  margin: 12px 0;
+  padding: 4px 0;
+  overflow: auto visible;
+}
+
+/* A system of two equations as one answer */
+[role="radio"] .math-line {
+  margin: 0;
+  padding: 1px 0;
+}
+
+[role="radio"] .math-line > .katex-display,
+[role="radio"] .math-line > .katex-display > .katex {
+  margin: 0;
+  text-align: left;
 }
 
 .a-test-divider {
@@ -4094,7 +4157,7 @@ button.v-tile:active {
 
   /* Checked answers scroll into view between the two bars */
   .a-open {
-    scroll-margin: 84px 0 76px;
+    scroll-margin: 84px 0 calc(76px + var(--dock, 0px));
   }
 
   .a-test-place {
