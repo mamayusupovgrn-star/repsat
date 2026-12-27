@@ -371,6 +371,7 @@ export function ExamRunPage({
   // The Desmos graph, when that is the calculator: not React state, so drawing on it re-renders nothing here
   const graphRef = useKeptGraph(runId);
   const [calculatorPlace, setCalculatorPlace] = useState<PanelPlace | null>(null);
+  const [referencePlace, setReferencePlace] = useState<PanelPlace | null>(null);
   const [topPanel, setTopPanel] = useState<"calculator" | "reference">(
     "calculator",
   );
@@ -1088,7 +1089,7 @@ export function ExamRunPage({
         <main {...mainProps} className="a-test-main">
           <SplitPane
             id={currentQuestionId}
-            beside={calculatorPlace}
+            beside={[calculatorPlace, referencePlace]}
             leftLabel={currentQuestion.section === "rw" ? "Passage" : "Figure"}
             left={
               isSplitLayout && (
@@ -1167,6 +1168,7 @@ export function ExamRunPage({
       <ReferenceSheetModal
         isOpen={referenceSheetOpen && showMathTools && !isLocked}
         onClose={handleCloseReferenceSheet}
+        onPlace={setReferencePlace}
         zIndex={topPanel === "reference" ? 41 : 40}
         onBringToFront={() => setTopPanel("reference")}
       />

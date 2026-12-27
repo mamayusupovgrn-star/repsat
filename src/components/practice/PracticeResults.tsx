@@ -1,4 +1,5 @@
-import { useState, type ReactNode } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
+import { Flag } from "lucide-react";
 import { Link } from "react-router";
 import type { Question } from "../../data/schemas/question-schema";
 import type { GradedQuestionResult } from "../../engine/scoring-engine";
@@ -21,7 +22,12 @@ export interface PracticeResultsProps {
   results: GradedQuestionResult[];
   /** Shown when this set finished a mistake */
   learned?: ReactNode;
+  /** Opens a question to look at, and the results wait */
   onOpen: (index: number) => void;
+  /** Leaves the results for the next question to do */
+  onKeepGoing: (index: number) => void;
+  /** The question the student comes back from */
+  returnTo?: number;
   /** Clears the answers of a set that remembers them */
   onStartOver?: () => void;
   /** Lets the student try the missed ones again. Without it, their answers are shown. */
@@ -32,7 +38,7 @@ export interface PracticeResultsProps {
 }
 
 /** After a practice set: the score of what was answered, the next step, and every question on a map by level */
-export function PracticeResults({ title, questions, results, learned, onOpen, onStartOver, onFix, nextSkill, onExit }: PracticeResultsProps) {
+export function PracticeResults({ title, questions, results, learned, onOpen, onKeepGoing, returnTo, onStartOver, onFix, nextSkill, onExit }: PracticeResultsProps) {
   const { review, open: openReview, close: closeReview } = useReviewStep<{ opener: HTMLElement }>();
   // A missed question that was answered right in a review since
   const [fixed] = useState(() => (onFix ? fixedMistakeIds() : new Set<string>()));
@@ -42,9 +48,13 @@ export function PracticeResults({ title, questions, results, learned, onOpen, on
   const missed = indexesOf("incorrect");
   const left = indexesOf("unanswered");
   const fixedCount = indexesOf("fixed").length;
+  const marked = results.filter((r) => r.flagged).length;
   const answered = right + missed.length + fixedCount;
 
   const next = nextLeft(results.map((r) => r.outcome !== "unanswered"));
+
+  const returnRef = useRef<HTMLButtonElement>(null);
+  useEffect(() => returnRef.current?.focus({ preventScroll: true }), []);
 
   const [asking, setAsking] = useState(false);
   const startOver = onStartOver && answered > 0 && (
@@ -88,7 +98,7 @@ export function PracticeResults({ title, questions, results, learned, onOpen, on
         {learned}
         <div className="p-actions">
           {next !== undefined && (
-            <button type="button" className="a-btn a-btn-primary" onClick={() => onOpen(next)}>
+            <button type="button" className="a-btn a-btn-primary" onClick={() => onKeepGoing(next)}>
               {answered > 0 ? "Keep going" : "Start"} from {next + 1}
             </button>
           )}
@@ -120,6 +130,14 @@ export function PracticeResults({ title, questions, results, learned, onOpen, on
               <span>{`${word} ${count}`}</span>
             </span>
           ))}
+          {marked > 0 && (
+            <span>
+              <i className="v-flag" aria-hidden="true">
+                <Flag size={10} strokeWidth={2.5} />
+              </i>
+              <span>{`Marked ${marked}`}</span>
+            </span>
+          )}
         </p>
         {groups.map(({ name, indexes }) => (
           <div key={name} className="p-level">
@@ -128,13 +146,19 @@ export function PracticeResults({ title, questions, results, learned, onOpen, on
               {indexes.map((i) => (
                 <li key={questions[i].id}>
                   <button
+                    ref={i === returnTo ? returnRef : undefined}
                     type="button"
                     className="v-tile a-num"
                     data-outcome={outcomes[i]}
-                    aria-label={`Question ${i + 1}, ${WORDS[outcomes[i]]}`}
+                    aria-label={`Question ${i + 1}, ${WORDS[outcomes[i]]}${results[i].flagged ? ", Marked for review" : ""}`}
                     onClick={() => onOpen(i)}
                   >
                     {i + 1}
+                    {results[i].flagged && (
+                      <span className="v-flag" aria-hidden="true">
+                        <Flag size={10} strokeWidth={2.5} />
+                      </span>
+                    )}
                   </button>
                 </li>
               ))}

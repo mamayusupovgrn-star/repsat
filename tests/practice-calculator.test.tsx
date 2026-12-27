@@ -1,5 +1,6 @@
 import { afterEach, beforeAll, describe, expect, it } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
 import { PracticePlayer } from "../src/components/practice/PracticePlayer";
 import { FULL_TOPICS } from "./full-topics";
 
@@ -10,6 +11,7 @@ const reading = FULL_TOPICS.find((topic) => topic.section === "rw")!.questions[0
 function practise(questions: (typeof math)[]) {
   return render(
     <PracticePlayer title="Practice" questions={questions} finishLabel="Finish" onExit={() => {}} onResult={() => {}} />,
+    { wrapper: MemoryRouter },
   );
 }
 

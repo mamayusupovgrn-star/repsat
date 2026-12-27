@@ -108,6 +108,8 @@ describe("Stage 6 Math Testing Suite Integration", () => {
     expect(
       screen.getByRole("region", { name: "Math Reference Sheet" }),
     ).toBeInTheDocument();
+    // jsdom's window is 1024 wide: the sheet takes the right, the question the left
+    expect(document.querySelector<HTMLElement>(".a-test-body")!.style.marginRight).toBe("584px");
     expect(screen.getByText("2D Area & Circumference")).toBeInTheDocument();
     expect(screen.getByText("3D Volume")).toBeInTheDocument();
     expect(screen.getByText("Angle & Circle Facts")).toBeInTheDocument();

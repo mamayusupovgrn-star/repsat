@@ -1,6 +1,6 @@
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
-import { MemoryRouter } from "react-router";
+import { MemoryRouter, useNavigate } from "react-router";
 import { PracticePlayer } from "../src/components/practice/PracticePlayer";
 import { FULL_TOPICS } from "./full-topics";
 import type { Question } from "../src/data/schemas/question-schema";
@@ -11,10 +11,16 @@ const level = (difficulty: string, count: number) => mcq.filter((q) => q.difficu
 const set = [...level("easy", 2), ...level("medium", 2), ...level("hard", 1)];
 
 const onExit = vi.fn();
+/** The Back button of the browser */
+function BrowserBack() {
+  const navigate = useNavigate();
+  return <button type="button" onClick={() => navigate(-1)}>Browser back</button>;
+}
 function practise(questions: Question[]) {
   render(
     <MemoryRouter>
       <PracticePlayer title="Skill" questions={questions} finishLabel="See results" onExit={onExit} onResult={() => {}} />
+      <BrowserBack />
     </MemoryRouter>,
   );
 }
@@ -84,6 +90,52 @@ describe("the results of a practice set", () => {
     press("Question 2, Incorrect");
     expect(screen.getByRole("heading", { level: 1, name: "Question 2" })).toBeInTheDocument();
     expect(screen.getByText("Explanation")).toBeInTheDocument();
+  });
+
+  it("goes back to the results from a question opened there", async () => {
+    finish(set, [true, false, null, true]);
+    press("Question 2, Incorrect");
+    press("Back to results");
+    await vi.waitFor(() => expect(heading()).toHaveTextContent("2 of 3 right so far, 2 questions left"));
+    expect(screen.getByRole("button", { name: "Question 2, Incorrect" })).toHaveFocus();
+  });
+
+  it("does the same with the browser's Back button, and after moving on to another question", async () => {
+    finish(set, [true, false, null, true]);
+    press("Question 2, Incorrect");
+    press("Next");
+    press("Browser back");
+    await vi.waitFor(() => expect(heading()).toHaveTextContent("2 of 3 right so far, 2 questions left"));
+  });
+
+  it("counts an answer given to a question opened there", async () => {
+    finish(set, [true, false]);
+    press("Question 3, Not done");
+    choose(set[2], true);
+    expect(screen.getByRole("button", { name: "Check" })).toBeEnabled();
+    press("Browser back");
+    await vi.waitFor(() => expect(heading()).toHaveTextContent("2 of 3 right so far, 2 questions left"));
+  });
+
+  it("has no way back to the results when the student goes on", () => {
+    finish(set, [true, false]);
+    press("Keep going from 3");
+    expect(screen.queryByRole("button", { name: "Back to results" })).not.toBeInTheDocument();
+  });
+
+  it("shows which questions are marked for review", () => {
+    practise(set);
+    press("Mark for Review");
+    choose(set[0], true);
+    press(/^Question \d+ of/);
+    fireEvent.click(within(screen.getByRole("dialog", { name: "Questions" })).getByRole("button", { name: "See results" }));
+    expect(screen.getByRole("button", { name: "Question 1, Correct, Marked for review" })).toBeInTheDocument();
+    expect(screen.getByText("Marked 1")).toBeInTheDocument();
+  });
+
+  it("says nothing of marks when there are none", () => {
+    finish(set, [true]);
+    expect(screen.queryByText(/^Marked/)).not.toBeInTheDocument();
   });
 
   it("goes over only the missed ones, and comes back", async () => {

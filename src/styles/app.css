@@ -3414,11 +3414,11 @@ button.v-tile:active {
   margin-top: 16px;
 }
 
-:is(.c-check, .q-list) .v-flag {
+:is(.c-check, .q-list, .p-results) .v-flag {
   background-color: var(--color-warning-text);
 }
 
-.c-head .v-flag {
+:is(.c-head, .p-results > .v-legend) .v-flag {
   position: static;
 }
 

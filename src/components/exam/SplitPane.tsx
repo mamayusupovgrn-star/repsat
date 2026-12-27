@@ -10,31 +10,38 @@ export interface SplitPaneProps {
   left?: ReactNode;
   leftLabel?: string;
   right: ReactNode;
-  /** The open calculator, which the question moves out from under */
-  beside?: PanelPlace | null;
+  /** The open calculator and reference sheet, which the question moves out from under */
+  beside?: Array<PanelPlace | null>;
 }
 
 /** As .a-test-pane > * in app.css */
 const COLUMN = 720;
-/** Less than this is no room at all: the calculator then lies over the question and can be dragged */
+/** Less than this is no room at all: the panels then lie over the question and can be dragged */
 const LEAST_ROOM = 400;
 /** Two columns need this much; with less, the figure goes above its question */
 const ROOM_FOR_TWO = 1000;
 
-/** The larger free side of the window next to the calculator, or null when the question can stay where it is */
-function roomBeside(panel: PanelPlace | null | undefined, split: boolean) {
-  if (!panel) return null;
-  const { left, right, windowWidth } = panel;
-  const covered = right > (windowWidth - COLUMN) / 2 && left < (windowWidth + COLUMN) / 2;
+/** The widest part of the window that no panel covers, or null when the question can stay where it is */
+function roomBeside(beside: Array<PanelPlace | null>, split: boolean) {
+  const panels = beside.filter((panel) => panel !== null).sort((a, b) => a.left - b.left);
+  if (panels.length === 0) return null;
+  const { windowWidth } = panels[0];
+  const covered = panels.some(({ left, right }) => right > (windowWidth - COLUMN) / 2 && left < (windowWidth + COLUMN) / 2);
   if (!split && !covered) return null;
-  const onLeft = left >= windowWidth - right;
-  const room = onLeft ? left : windowWidth - right;
-  if (room < LEAST_ROOM) return null;
-  return { room, margin: onLeft ? { marginRight: windowWidth - left } : { marginLeft: right } };
+
+  let from = 0;
+  let widest = { start: 0, end: 0 };
+  for (const { left, right } of [...panels, { left: windowWidth, right: windowWidth }]) {
+    if (left - from > widest.end - widest.start) widest = { start: from, end: left };
+    from = Math.max(from, right);
+  }
+  const { start, end } = widest;
+  if (end - start < LEAST_ROOM) return null;
+  return { room: end - start, margin: { marginLeft: start || undefined, marginRight: windowWidth - end || undefined } };
 }
 
 /** The two halves of a question, with a divider that moves. Phones show one above the other. */
-export function SplitPane({ id, left, leftLabel, right, beside }: SplitPaneProps) {
+export function SplitPane({ id, left, leftLabel, right, beside = [] }: SplitPaneProps) {
   const { containerRef, leftPercent, dividerProps } = useDivider();
   const split = Boolean(left);
   const place = roomBeside(beside, split);

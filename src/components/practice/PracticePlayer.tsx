@@ -1,4 +1,4 @@
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, X } from "lucide-react";
 import type { Question, QuestionAsset } from "../../data/schemas/question-schema";
 import { addOrReplaceHighlight, deleteHighlight, updateHighlight, type HighlightRecord } from "../../engine/highlight-engine";
@@ -22,6 +22,7 @@ import { GraphingCalculator } from "../tools/GraphingCalculator";
 import { ReferenceSheetModal } from "../tools/ReferenceSheetModal";
 import { useKeptGraph } from "../tools/useKeptGraph";
 import { DIFFICULTY } from "./difficulty";
+import { useReviewStep } from "../summary/useReviewStep";
 import { PracticeResults, type PracticeResultsProps } from "./PracticeResults";
 
 /** Full-screen frame for the screens around the questions: close button and title */
@@ -158,12 +159,17 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
   const [finished, setFinished] = useState(() => remembered.every((entry) => (entry ? entry.checked : memory?.atResults)));
   // Where a mistake was just learned: its animation plays there once
   const [justLearned, setJustLearned] = useState<number | "end" | null>(null);
+  // A question opened from the results is a step of its own, so the browser's Back button returns to them
+  const { review: looking, open: openLook, close: backToResults } = useReviewStep<true>();
+  const [looked, setLooked] = useState(false);
+  const onResults = finished && !looking;
   const resultRef = useRef<HTMLDivElement>(null);
   // One calculator for the whole set, as on the test: what the student typed or graphed stays between questions
   const [calculatorOpen, setCalculatorOpen] = useState(false);
   const [calculatorState, setCalculatorState] = useState(INITIAL_CALCULATOR_STATE);
   const graphRef = useKeptGraph(`${title}:${questions[0]?.id}`);
   const [calculatorPlace, setCalculatorPlace] = useState<PanelPlace | null>(null);
+  const [referencePlace, setReferencePlace] = useState<PanelPlace | null>(null);
   const [referenceOpen, setReferenceOpen] = useState(false);
   // The panel opened or touched last lies on top
   const [topPanel, setTopPanel] = useState<"calculator" | "reference">("calculator");
@@ -180,12 +186,12 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
 
   // A stopwatch per question, paused once it's graded
   useEffect(() => {
-    if (finished || result) return;
+    if (onResults || result) return;
     const timer = window.setInterval(() => {
       setSeconds((prev) => prev.map((value, i) => (i === index ? value + 1 : value)));
     }, 1000);
     return () => window.clearInterval(timer);
-  }, [index, finished, result]);
+  }, [index, onResults, result]);
 
   // Every answer is kept as it is given, so closing the page at any moment loses nothing
   const kept = useRef(remembered);
@@ -243,13 +249,25 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
     window.setTimeout(() => resultRef.current?.scrollIntoView?.({ behavior: still ? "auto" : "smooth", block: "nearest" }), still ? 60 : 420);
   };
 
-  const finish = () => {
+  const gradeAll = () => {
     const all = graded.map((g, i) => g ?? (isAnswered(answers[i]) ? grade(i) : undefined));
     setGraded(all);
     setJustLearned(all.some((g, i) => g?.learned && !graded[i]) ? "end" : null);
+  };
+
+  const finish = () => {
+    gradeAll();
     setFinished(true);
     window.scrollTo?.({ top: 0 });
   };
+
+  // Opened from the results: at the top. Back on them: with the answers given meanwhile, before they are drawn.
+  useLayoutEffect(() => {
+    if (looking) window.scrollTo?.({ top: 0, behavior: "instant" });
+    else if (looked) gradeAll();
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, [looking]);
+  const toResults = looking ? backToResults : finish;
 
   const leave = () => {
     // A set with a memory keeps its answers, and the next page grades them
@@ -259,11 +277,11 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
 
   const next = () => {
     if (single) onExit();
-    else if (isLast) finish();
+    else if (isLast) toResults();
     else goTo(index + 1);
   };
 
-  if (finished) {
+  if (onResults) {
     const learned = graded.flatMap((g) => g?.learned ?? []);
     return (
       <PlayerFrame title={title} onExit={onExit}>
@@ -287,8 +305,16 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
           learned={
             learned.length > 0 && <Learned count={learned.length} total={Math.max(...learned)} fresh={justLearned === "end"} />
           }
+          returnTo={looked ? index : undefined}
           onOpen={(at) => {
+            setIndex(at);
+            setCrossOutMode(false);
+            setLooked(true);
+            openLook(true);
+          }}
+          onKeepGoing={(at) => {
             setFinished(false);
+            setLooked(false);
             goTo(at);
           }}
           onStartOver={memory?.startOver}
@@ -339,11 +365,16 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
         goTo(at);
         pillRef.current?.focus();
       }}
-      onFinish={finish}
+      onFinish={toResults}
       onExit={leave}
       actions={
         <>
-          {!result && (
+          {/* In the place of Check while there is nothing to check, so a phone's bar never holds four buttons */}
+          {looking && !isLast && (result || !answered) ? (
+            <button type="button" className="a-test-btn" aria-label="Back to results" onClick={backToResults}>
+              Results
+            </button>
+          ) : !result && (
             <button type="button" className={single ? "a-test-btn a-test-btn-main" : "a-test-btn"} onClick={check} disabled={!answered}>
               Check
             </button>
@@ -367,7 +398,7 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
       </p>
       <SplitPane
         id={question.id}
-        beside={calculatorPlace}
+        beside={[calculatorPlace, referencePlace]}
         leftLabel={isMath ? "Figure" : "Passage"}
         left={
           hasLeft && (
@@ -450,6 +481,7 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
       <ReferenceSheetModal
         isOpen={referenceOpen && isMath}
         onClose={() => setReferenceOpen(false)}
+        onPlace={setReferencePlace}
         zIndex={topPanel === "reference" ? 41 : 40}
         onBringToFront={() => setTopPanel("reference")}
       />

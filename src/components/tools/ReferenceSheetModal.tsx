@@ -1,29 +1,37 @@
 import { MATH_REFERENCE_SECTIONS } from "../../data/reference-sheet-data";
 import { MathText } from "../exam/MathText";
-import { FloatingPanel } from "./FloatingPanel";
+import { FloatingPanel, type PanelPlace } from "./FloatingPanel";
 
 export interface ReferenceSheetModalProps {
   isOpen: boolean;
   onClose: () => void;
   zIndex?: number;
   onBringToFront?: () => void;
+  onPlace?: (place: PanelPlace | null) => void;
 }
+
+const WIDTH = 560;
+/** From here on there is room for the sheet to the left of the question */
+const WIDE = 1920;
 
 export function ReferenceSheetModal({
   isOpen,
   onClose,
   zIndex,
   onBringToFront,
+  onPlace,
 }: ReferenceSheetModalProps) {
   return (
     <FloatingPanel
       title="Math Reference Sheet"
       isOpen={isOpen}
-      defaultWidth={560}
-      initialPosition={{ x: 40, y: 76 }}
+      defaultWidth={WIDTH}
+      // Otherwise on the calculator's side, below its title bar, so the question keeps the other one
+      initialPosition={window.innerWidth >= WIDE ? { x: 24, y: 76 } : { x: window.innerWidth - WIDTH - 24, y: 130 }}
       zIndex={zIndex}
       onBringToFront={onBringToFront}
       onClose={onClose}
+      onPlace={onPlace}
     >
       <div className="space-y-5 px-5 py-4 md:max-h-[62vh] md:overflow-y-auto">
         {MATH_REFERENCE_SECTIONS.map((section) => (

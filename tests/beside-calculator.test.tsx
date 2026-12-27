@@ -1,5 +1,6 @@
 import { afterEach, beforeAll, beforeEach, describe, expect, it } from "vitest";
 import { cleanup, fireEvent, render, screen } from "@testing-library/react";
+import { MemoryRouter } from "react-router";
 import { PracticePlayer } from "../src/components/practice/PracticePlayer";
 import { FULL_TOPICS } from "./full-topics";
 
@@ -19,7 +20,7 @@ function resize(width: number) {
 
 async function open(question: (typeof math)[number], width: number) {
   window.innerWidth = width;
-  render(<PracticePlayer title="Practice" questions={[question]} finishLabel="Finish" onExit={() => {}} onResult={() => {}} />);
+  render(<PracticePlayer title="Practice" questions={[question]} finishLabel="Finish" onExit={() => {}} onResult={() => {}} />, { wrapper: MemoryRouter });
   fireEvent.click(button());
   return panel();
 }
@@ -92,6 +93,52 @@ describe("a question beside the open calculator", () => {
   });
 });
 
+describe("a question beside the reference sheet", () => {
+  beforeAll(async () => {
+    await import("../src/components/tools/ScientificCalculator");
+  }, 30000);
+  const before = window.innerWidth;
+  afterEach(() => {
+    cleanup();
+    window.innerWidth = before;
+  });
+
+  function openSheet(question: (typeof math)[number], width: number) {
+    window.innerWidth = width;
+    render(<PracticePlayer title="Practice" questions={[question]} finishLabel="Finish" onExit={() => {}} onResult={() => {}} />, { wrapper: MemoryRouter });
+    fireEvent.click(screen.getByRole("button", { name: "Reference" }));
+    return screen.getByRole("region", { name: "Math Reference Sheet" });
+  }
+
+  it("moves out from under it, and back when it closes", () => {
+    const sheet = openSheet(plain, 1366);
+    expect(body().style.marginRight).toBe(`${1366 - parseFloat(sheet.style.left)}px`);
+
+    fireEvent.click(screen.getByRole("button", { name: "Reference" }));
+    expect(body().style.marginRight).toBe("");
+  });
+
+  it("stays in view with the calculator open too, whose title bar is not covered", async () => {
+    const sheet = openSheet(plain, 1366);
+    fireEvent.click(button());
+    const calculator = await panel();
+    const nearest = Math.min(parseFloat(sheet.style.left), parseFloat(calculator.style.left));
+
+    expect(body().style.marginRight).toBe(`${1366 - nearest}px`);
+    expect(nearest).toBeGreaterThanOrEqual(400);
+    expect(parseFloat(sheet.style.top)).toBeGreaterThanOrEqual(parseFloat(calculator.style.top) + 50);
+  });
+
+  it("has the question between the two on a wide screen", async () => {
+    const sheet = openSheet(withFigure, 1920);
+    fireEvent.click(button());
+    const calculator = await panel();
+
+    expect(body().style.marginLeft).toBe(`${parseFloat(sheet.style.left) + parseFloat(sheet.style.width)}px`);
+    expect(body().style.marginRight).toBe(`${1920 - parseFloat(calculator.style.left)}px`);
+  });
+});
+
 describe("the calculator from the keyboard", () => {
   beforeAll(async () => {
     await import("../src/components/tools/ScientificCalculator");
@@ -100,7 +147,7 @@ describe("the calculator from the keyboard", () => {
 
   it("puts the cursor in the calculator when it opens, and back on its button when it closes", async () => {
     window.innerWidth = 1366;
-    render(<PracticePlayer title="Practice" questions={[plain]} finishLabel="Finish" onExit={() => {}} onResult={() => {}} />);
+    render(<PracticePlayer title="Practice" questions={[plain]} finishLabel="Finish" onExit={() => {}} onResult={() => {}} />, { wrapper: MemoryRouter });
     button().focus();
     fireEvent.click(button());
     await panel();
@@ -115,7 +162,7 @@ describe("the calculator from the keyboard", () => {
   });
 
   it("does the same for the reference sheet", () => {
-    render(<PracticePlayer title="Practice" questions={[plain]} finishLabel="Finish" onExit={() => {}} onResult={() => {}} />);
+    render(<PracticePlayer title="Practice" questions={[plain]} finishLabel="Finish" onExit={() => {}} onResult={() => {}} />, { wrapper: MemoryRouter });
     const reference = screen.getByRole("button", { name: /^Reference/ });
     reference.focus();
     fireEvent.click(reference);
