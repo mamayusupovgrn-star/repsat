@@ -717,6 +717,81 @@
       "explanation": "Choice B is correct. Angles $A$ and $D$ are corresponding angles of similar triangles, so they have equal measures. Angles with equal measures have equal sines, so $\\sin D = \\sin A = 0.6$.\n\nChoice A is incorrect. This is $\\frac{0.6}{3}$. The sine depends only on the measure of the angle, not on the size of the triangle.\n\nChoice C is incorrect. This is the value of $\\cos A$ and of $\\cos D$, since $0.6^2 + 0.8^2 = 1$.\n\nChoice D is incorrect. This is $3(0.6)$. The sine of an angle does not become $3$ times as great when the sides do, and it cannot be greater than $1$."
     },
     {
+      "id": "M-1642",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In right triangle $ABC$, angle $C$ is the right angle, $AC = 40$, and $BC = 9$. What is the value of $\\tan B$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{9}{41}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{9}{40}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{40}{41}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{40}{9}$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The tangent of an acute angle of a right triangle is the length of the opposite leg divided by the length of the adjacent leg. For angle $B$, the opposite leg is $\\overline{AC}$ and the adjacent leg is $\\overline{BC}$, so $\\tan B = \\frac{40}{9}$.\n\nChoice A is incorrect. This is the value of $\\cos B$. The hypotenuse is $\\sqrt{40^2 + 9^2} = 41$.\n\nChoice B is incorrect. This is the value of $\\tan A$.\n\nChoice C is incorrect. This is the value of $\\sin B$. The hypotenuse is $\\sqrt{40^2 + 9^2} = 41$."
+    },
+    {
+      "id": "M-1643",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "A square is drawn on each side of a right triangle, so that each side of the triangle is also a side of one of the squares. The squares drawn on the two legs have areas of $36$ square inches and $45$ square inches. What is the area, in square inches, of the square drawn on the hypotenuse?",
+      "acceptedAnswers": {
+        "exactRational": "81",
+        "acceptedDecimals": [
+          "81"
+        ],
+        "displayAnswer": "81"
+      },
+      "explanation": "The area of each square is the square of the length of a side of the triangle. By the Pythagorean theorem, the square of the length of the hypotenuse is the sum of the squares of the lengths of the legs. So the area is $36 + 45 = 81$ square inches."
+    },
+    {
+      "id": "M-1644",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In right triangle $ABC$, angle $C$ is the right angle and $\\tan A = 1$. What is the measure of angle $B$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$30^\\circ$"
+        },
+        {
+          "id": "B",
+          "text": "$45^\\circ$"
+        },
+        {
+          "id": "C",
+          "text": "$60^\\circ$"
+        },
+        {
+          "id": "D",
+          "text": "$90^\\circ$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Since $\\tan A = \\frac{BC}{AC} = 1$, the two legs have equal lengths. So the triangle is an isosceles right triangle, and angles $A$ and $B$ each measure $45^\\circ$.\n\nChoice A is incorrect. If angle $B$ measured $30^\\circ$, angle $A$ would measure $60^\\circ$, and $\\tan A$ would be $\\sqrt{3}$.\n\nChoice C is incorrect. If angle $B$ measured $60^\\circ$, angle $A$ would measure $30^\\circ$, and $\\tan A$ would be $\\frac{\\sqrt{3}}{3}$.\n\nChoice D is incorrect. Angle $C$ is the right angle, and a triangle cannot have two right angles."
+    },
+    {
       "id": "M-0461",
       "section": "math",
       "domain": "Geometry and Trigonometry",
@@ -1403,6 +1478,91 @@
       ],
       "correctAnswer": "D",
       "explanation": "Choice D is correct. In right triangle $ABD$, $\\sin A = \\frac{BD}{AB}$, so $BD = 10\\left(\\frac{3}{5}\\right) = 6$. Then $AD = \\sqrt{10^2 - 6^2} = 8$. Triangle $BDC$ is a right triangle with a $45^\\circ$ angle at $C$, so $DC = BD = 6$. The length of $\\overline{AC}$ is $8 + 6 = 14$.\n\nChoice A is incorrect. This is the length of $\\overline{BD}$ and of $\\overline{DC}$.\n\nChoice B is incorrect. This is the length of $\\overline{AD}$. The length of $\\overline{DC}$ must be added.\n\nChoice C is incorrect. This is $6 + 6$. The length of $\\overline{AD}$ is $8$, not $6$."
+    },
+    {
+      "id": "M-1645",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A flagpole stands straight up on level ground. When the rays of the sun make an angle of $40^\\circ$ with the ground, the shadow of the flagpole is $18$ feet long. Which expression represents the height, in feet, of the flagpole?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$18\\sin 40^\\circ$"
+        },
+        {
+          "id": "B",
+          "text": "$18\\cos 40^\\circ$"
+        },
+        {
+          "id": "C",
+          "text": "$18\\tan 40^\\circ$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{18}{\\tan 40^\\circ}$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The flagpole, its shadow, and a ray of the sun form a right triangle. The height $h$ of the flagpole is opposite the $40^\\circ$ angle, and the shadow is the leg next to that angle. So $\\tan 40^\\circ = \\frac{h}{18}$, and $h = 18\\tan 40^\\circ$.\n\nChoice A is incorrect. This would be the height if $18$ feet were the length of the hypotenuse, from the top of the flagpole to the end of the shadow.\n\nChoice B is incorrect. This would be the length of the shadow if the hypotenuse were $18$ feet long.\n\nChoice D is incorrect. This results from using $\\tan 40^\\circ = \\frac{18}{h}$, which switches the opposite leg and the adjacent leg."
+    },
+    {
+      "id": "M-1646",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "In the figure, angle $ACB$ is a right angle, and $\\overline{CD}$ is perpendicular to $\\overline{AB}$. What is the length of $\\overline{CD}$?",
+      "assets": [
+        {
+          "id": "M-1646-SVG1",
+          "kind": "svg",
+          "title": "A right triangle and its altitude",
+          "altText": "Triangle ABC with side AB at the bottom, A on the left, and B on the right. C is above AB and closer to A. The angle at C is a right angle. Segment CD goes straight down from C to D on AB and is perpendicular to AB. AC is labeled 30, and BC is labeled 40.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 330 210\" width=\"330\" height=\"210\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"330\" height=\"210\" fill=\"#FAFAFA\"/><polygon points=\"40,170 290,170 130,50\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"130\" y1=\"50\" x2=\"130\" y2=\"170\" stroke=\"#1B2264\" stroke-width=\"2\"/><polyline points=\"123.4,58.8 132.2,65.4 138.8,56.6\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><polyline points=\"141,170 141,159 130,159\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"28\" y=\"186\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"302\" y=\"186\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"130\" y=\"40\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"130\" y=\"190\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">D</text><text x=\"72\" y=\"103\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">30</text><text x=\"222\" y=\"103\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">40</text></svg>"
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "24",
+        "acceptedDecimals": [
+          "24"
+        ],
+        "displayAnswer": "24"
+      },
+      "explanation": "The hypotenuse is $AB = \\sqrt{30^2 + 40^2} = 50$. Using the two legs as base and height, the area of the triangle is $\\frac{1}{2}(30)(40) = 600$. Using $\\overline{AB}$ as the base, the area is $\\frac{1}{2}(50)(CD) = 25 \\cdot CD$. So $25 \\cdot CD = 600$, and $CD = 24$."
+    },
+    {
+      "id": "M-1647",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In right triangle $ABC$, angle $C$ is the right angle, and the measures of angles $A$ and $B$ are not equal. Which of the following must be true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\cos A = \\sin B$"
+        },
+        {
+          "id": "B",
+          "text": "$\\sin A = \\sin B$"
+        },
+        {
+          "id": "C",
+          "text": "$\\tan A = \\tan B$"
+        },
+        {
+          "id": "D",
+          "text": "$\\sin A + \\sin B = 1$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Both $\\cos A$ and $\\sin B$ are equal to $\\frac{AC}{AB}$, because $\\overline{AC}$ is the leg adjacent to angle $A$ and opposite angle $B$. So $\\cos A = \\sin B$.\n\nChoice B is incorrect. This means $\\frac{BC}{AB} = \\frac{AC}{AB}$, so the two legs would have equal lengths and angles $A$ and $B$ would have equal measures.\n\nChoice C is incorrect. This means $\\frac{BC}{AC} = \\frac{AC}{BC}$, so the two legs would have equal lengths and angles $A$ and $B$ would have equal measures.\n\nChoice D is incorrect. This means $\\frac{BC + AC}{AB} = 1$, so the two legs together would be as long as the hypotenuse. Any two sides of a triangle together are longer than the third side."
     },
     {
       "id": "M-0471",
@@ -2107,6 +2267,110 @@
         "displayAnswer": "12"
       },
       "explanation": "Let $D$ be the point where the altitude meets $\\overline{AB}$, and let $h = CD$. In right triangle $ACD$, $\\frac{h}{AD} = \\frac{3}{4}$, so $AD = \\frac{4}{3}h$. In right triangle $BCD$, $\\frac{h}{BD} = \\frac{12}{5}$, so $BD = \\frac{5}{12}h$. Since $AD + BD = 21$, $\\frac{4}{3}h + \\frac{5}{12}h = \\frac{21}{12}h = 21$, so $h = 12$."
+    },
+    {
+      "id": "M-1648",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In right triangle $ABC$, angle $C$ is the right angle, and $\\tan A = k$, where $k$ is a positive constant. Which expression is equal to the product $(\\sin A)(\\cos A)$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{1}{k^2 + 1}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{k}{k^2 + 1}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{k^2}{k^2 + 1}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{k}{\\sqrt{k^2 + 1}}$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Since $\\tan A = \\frac{BC}{AC} = k$, let $AC = 1$ and $BC = k$. Then $AB = \\sqrt{k^2 + 1}$. So $\\sin A = \\frac{k}{\\sqrt{k^2 + 1}}$ and $\\cos A = \\frac{1}{\\sqrt{k^2 + 1}}$, and their product is $\\frac{k}{k^2 + 1}$.\n\nChoice A is incorrect. This is equal to $(\\cos A)^2$.\n\nChoice C is incorrect. This is equal to $(\\sin A)^2$.\n\nChoice D is incorrect. This is equal to $\\sin A$ alone."
+    },
+    {
+      "id": "M-1649",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In triangle $ABC$, $AB = 10$, $AC = 17$, and $BC = 21$. Point $D$ lies on $\\overline{BC}$, and $\\overline{AD}$ is perpendicular to $\\overline{BC}$. What is the length of $\\overline{AD}$?",
+      "acceptedAnswers": {
+        "exactRational": "8",
+        "acceptedDecimals": [
+          "8"
+        ],
+        "displayAnswer": "8"
+      },
+      "explanation": "Let $BD = x$, so $DC = 21 - x$. In right triangles $ABD$ and $ACD$, $AD^2 = 10^2 - x^2$ and $AD^2 = 17^2 - (21 - x)^2$. Setting these equal gives $100 - x^2 = 289 - 441 + 42x - x^2$, so $252 = 42x$ and $x = 6$. Then $AD = \\sqrt{10^2 - 6^2} = 8$."
+    },
+    {
+      "id": "M-1650",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A right pyramid has a square base. Each side of the base is $12$ centimeters long, and each edge from the top vertex of the pyramid to a corner of the base is $11$ centimeters long. What is the height, in centimeters, of the pyramid?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$7$"
+        },
+        {
+          "id": "B",
+          "text": "$\\sqrt{85}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\sqrt{157}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\sqrt{193}$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The height goes from the top vertex to the center of the base. A diagonal of the base is $12\\sqrt{2}$ centimeters long, so the distance from the center of the base to a corner is $6\\sqrt{2}$ centimeters. The height, this distance, and an $11$-centimeter edge form a right triangle, so the height is $\\sqrt{11^2 - (6\\sqrt{2})^2} = \\sqrt{121 - 72} = 7$ centimeters.\n\nChoice B is incorrect. This is $\\sqrt{11^2 - 6^2}$. It is the height of each triangular face, not the height of the pyramid.\n\nChoice C is incorrect. This is $\\sqrt{11^2 + 6^2}$. The $11$-centimeter edge is a hypotenuse, not a leg.\n\nChoice D is incorrect. This is $\\sqrt{11^2 + (6\\sqrt{2})^2}$. The $11$-centimeter edge is a hypotenuse, not a leg, so the squares should be subtracted."
+    },
+    {
+      "id": "M-1651",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The perimeter of an isosceles right triangle is $12$ inches. What is the length, in inches, of the hypotenuse of the triangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$12 - 6\\sqrt{2}$"
+        },
+        {
+          "id": "B",
+          "text": "$12\\sqrt{2} - 12$"
+        },
+        {
+          "id": "C",
+          "text": "$4\\sqrt{2}$"
+        },
+        {
+          "id": "D",
+          "text": "$6\\sqrt{2}$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Let the length of each leg be $x$ inches. The hypotenuse is $x\\sqrt{2}$ inches long, so $2x + x\\sqrt{2} = 12$ and $x = \\frac{12}{2 + \\sqrt{2}}$. Multiplying the numerator and the denominator by $2 - \\sqrt{2}$ gives $x = \\frac{12(2 - \\sqrt{2})}{2} = 12 - 6\\sqrt{2}$. The hypotenuse is $\\sqrt{2}(12 - 6\\sqrt{2}) = 12\\sqrt{2} - 12$ inches long.\n\nChoice A is incorrect. This is the length, in inches, of each leg.\n\nChoice C is incorrect. This would be the length of the hypotenuse if each leg were $4$ inches long. The perimeter would then be $8 + 4\\sqrt{2}$ inches, not $12$ inches.\n\nChoice D is incorrect. This would be the length of the hypotenuse if each leg were $6$ inches long. The two legs alone would then have a total length of $12$ inches."
     }
   ]
 }

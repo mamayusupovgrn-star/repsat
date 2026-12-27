@@ -838,6 +838,81 @@
       "explanation": "Choice B is correct. A probability of $0.3$ means that over a large number of days with these conditions, it rains on about $0.3$, or $30\\%$, of the days.\n\nChoice A is incorrect. The probability is about whether it rains on a day, not about how long the rain lasts.\n\nChoice C is incorrect. A probability describes what happens over a large number of days. It does not say that exactly $3$ days in every group of $10$ will have rain.\n\nChoice D is incorrect. The probability is about whether it rains on a day, not about how much of the area gets rain."
     },
     {
+      "id": "M-1662",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "A bag contains $40$ tiles, and each tile has one letter on it. If one tile is selected at random from the bag, the probability that the letter on it is a vowel is $0.3$. How many of the tiles have a letter that is NOT a vowel?",
+      "acceptedAnswers": {
+        "exactRational": "28",
+        "acceptedDecimals": [
+          "28"
+        ],
+        "displayAnswer": "28"
+      },
+      "explanation": "The probability that the letter is not a vowel is $1 - 0.3 = 0.7$. So $0.7(40) = 28$ of the tiles have a letter that is not a vowel."
+    },
+    {
+      "id": "M-1663",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The month of June has $30$ days, numbered $1$ through $30$. If one day in June is selected at random, what is the probability that its number is greater than $24$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{1}{5}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{7}{30}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{1}{4}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{4}{5}$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The numbers greater than $24$ are $25$ through $30$, so there are $30 - 24 = 6$ such days. The probability is $\\frac{6}{30} = \\frac{1}{5}$.\n\nChoice B is incorrect. This also counts day $24$, but $24$ is not greater than $24$.\n\nChoice C is incorrect. This compares the $6$ days greater than $24$ with the other $24$ days, instead of with all $30$ days.\n\nChoice D is incorrect. This is the probability that the number of the day is NOT greater than $24$."
+    },
+    {
+      "id": "M-1664",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A choir has $50$ members, and $20$ of them sing soprano. Of the members who sing soprano, $5$ joined the choir this year. If one of the members who sing soprano is selected at random, what is the probability that this member joined the choir this year?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{1}{10}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{1}{4}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{2}{5}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{3}{4}$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The member is selected only from the $20$ members who sing soprano, and $5$ of them joined this year. The probability is $\\frac{5}{20} = \\frac{1}{4}$.\n\nChoice A is incorrect. This is $\\frac{5}{50}$. It uses all $50$ members of the choir, but the member is selected only from those who sing soprano.\n\nChoice C is incorrect. This is $\\frac{20}{50}$, the probability that a member selected at random from the whole choir sings soprano.\n\nChoice D is incorrect. This is the probability that the selected member did NOT join the choir this year."
+    },
+    {
       "id": "M-0311",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -1760,6 +1835,123 @@
       "explanation": "The probability that the sock is red or blue is $1 - 0.4 = 0.6$. If the probability of blue is $p$, then the probability of red is $2p$, so $3p = 0.6$ and $p = 0.2$. The $9$ blue socks are $0.2$ of all the socks, so there are $\\frac{9}{0.2} = 45$ socks."
     },
     {
+      "id": "M-1665",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "The table shows the number of students in grades $9$ and $10$ at a school who study each of three languages. No student studies more than one language. If one of the grade $10$ students in the table is selected at random, what is the probability that this student does NOT study Spanish?",
+      "assets": [
+        {
+          "id": "M-1665-T1",
+          "kind": "table",
+          "title": "Languages Studied",
+          "altText": "Table with four columns, Grade, Spanish, French, and German, and two rows. Grade 9: 24 Spanish, 10 French, 6 German. Grade 10: 27 Spanish, 18 French, 15 German.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Number of students",
+            "headers": [
+              "Grade",
+              "Spanish",
+              "French",
+              "German"
+            ],
+            "rows": [
+              [
+                "$9$",
+                "$24$",
+                "$10$",
+                "$6$"
+              ],
+              [
+                "$10$",
+                "$27$",
+                "$18$",
+                "$15$"
+              ]
+            ]
+          }
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "11/20",
+        "acceptedDecimals": [
+          "0.55"
+        ],
+        "displayAnswer": "11/20 (or 0.55)"
+      },
+      "explanation": "There are $27 + 18 + 15 = 60$ grade $10$ students in the table. Of these, $18 + 15 = 33$ do not study Spanish. The probability is $\\frac{33}{60} = \\frac{11}{20}$, or $0.55$."
+    },
+    {
+      "id": "M-1666",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Each time a certain game is played, the probability of winning is $\\frac{1}{5}$, and the result of each game does not depend on the results of the other games. If the game is played $2$ times, what is the probability of winning at least once?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{1}{25}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{9}{25}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{2}{5}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{16}{25}$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The probability of not winning a game is $1 - \\frac{1}{5} = \\frac{4}{5}$, so the probability of not winning either game is $\\frac{4}{5} \\cdot \\frac{4}{5} = \\frac{16}{25}$. The probability of winning at least once is $1 - \\frac{16}{25} = \\frac{9}{25}$.\n\nChoice A is incorrect. This is the probability of winning both games.\n\nChoice C is incorrect. This is $\\frac{1}{5} + \\frac{1}{5}$. It counts the result of winning both games twice.\n\nChoice D is incorrect. This is the probability of not winning either game."
+    },
+    {
+      "id": "M-1667",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The figure shows a circle with a radius of $3$ inches inside a square with a side length of $10$ inches. If a point inside the square is selected at random, what is the probability that the point is inside the circle?",
+      "assets": [
+        {
+          "id": "M-1667-SVG1",
+          "kind": "svg",
+          "title": "A circle inside a square",
+          "altText": "A square with a circle inside it. The circle has the same center as the square and does not touch its sides. A side of the square is labeled 10 inches, and a radius of the circle is labeled 3 inches.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 260 236\" width=\"260\" height=\"236\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"260\" height=\"236\" fill=\"#FAFAFA\"/><polygon points=\"40,20 220,20 220,200 40,200\" fill=\"#FAFAFA\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"130\" cy=\"110\" r=\"54\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"130\" y1=\"110\" x2=\"184\" y2=\"110\" stroke=\"#1B2264\" stroke-width=\"2\"/><circle cx=\"130\" cy=\"110\" r=\"3\" fill=\"#1B2264\"/><text x=\"157\" y=\"103\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">3 in.</text><text x=\"130\" y=\"222\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">10 in.</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{9}{100}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{3\\pi}{50}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{9\\pi}{100}$"
+        },
+        {
+          "id": "D",
+          "text": "$1 - \\frac{9\\pi}{100}$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The probability is the area of the circle divided by the area of the square. The area of the circle is $\\pi(3)^2 = 9\\pi$ square inches, and the area of the square is $10^2 = 100$ square inches. So the probability is $\\frac{9\\pi}{100}$.\n\nChoice A is incorrect. This leaves out $\\pi$ in the area of the circle.\n\nChoice B is incorrect. This is $\\frac{6\\pi}{100}$. It uses the circumference of the circle instead of its area.\n\nChoice D is incorrect. This is the probability that the point is NOT inside the circle."
+    },
+    {
       "id": "M-0321",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -2587,6 +2779,110 @@
         "displayAnswer": "10"
       },
       "explanation": "Let $n$ be the number of tickets. Then $\\frac{11}{12}n$ tickets win nothing. Of the $\\frac{1}{12}n$ winning tickets, $\\frac{4}{5}$ win a small prize, which is $\\frac{4}{5} \\cdot \\frac{1}{12}n = \\frac{1}{15}n$ tickets. So $\\frac{11}{12}n - \\frac{1}{15}n = 510$, or $\\frac{51}{60}n = 510$, and $n = 600$. The number of large prizes is $\\frac{1}{5} \\cdot \\frac{1}{12}(600) = 10$."
+    },
+    {
+      "id": "M-1668",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "Two fair number cubes, each with faces numbered $1$ through $6$, are rolled. What is the probability that the product of the two numbers rolled is a multiple of $3$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{1}{9}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{1}{3}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{4}{9}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{5}{9}$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The product is a multiple of $3$ if at least one of the two numbers is $3$ or $6$. For each cube, the probability of rolling a number other than $3$ or $6$ is $\\frac{4}{6} = \\frac{2}{3}$. The probability that this happens on both cubes is $\\frac{2}{3} \\cdot \\frac{2}{3} = \\frac{4}{9}$. So the probability that the product is a multiple of $3$ is $1 - \\frac{4}{9} = \\frac{5}{9}$.\n\nChoice A is incorrect. This is the probability that both numbers are multiples of $3$. Only one of them needs to be.\n\nChoice B is incorrect. This is the probability that the number on the first cube is a multiple of $3$. It does not take into account the second cube.\n\nChoice C is incorrect. This is the probability that the product is NOT a multiple of $3$."
+    },
+    {
+      "id": "M-1669",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A box contains $a$ red cards and some blue cards, and no other cards. If one card is selected at random from the box, the probability that it is red is $p$, where $0 < p < 1$. Which expression represents the number of blue cards in the box?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$a(1 - p)$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{ap}{1 - p}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{a}{p}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{a(1 - p)}{p}$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Let the box contain $n$ cards. Then $\\frac{a}{n} = p$, so $n = \\frac{a}{p}$. The number of blue cards is $\\frac{a}{p} - a = \\frac{a - ap}{p} = \\frac{a(1 - p)}{p}$.\n\nChoice A is incorrect. This multiplies the number of red cards by the probability of selecting a blue card. The total number of cards should be multiplied by that probability.\n\nChoice B is incorrect. This would be the number of blue cards if $p$ were the probability of selecting a blue card.\n\nChoice C is incorrect. This is the total number of cards in the box, including the red cards."
+    },
+    {
+      "id": "M-1670",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "Of the emails that a company receives, $20\\%$ are spam. A filter marks $90\\%$ of the spam emails and $k\\%$ of the emails that are not spam. If one of the marked emails is selected at random, the probability that it is spam is $\\frac{3}{4}$. What is the value of $k$?",
+      "acceptedAnswers": {
+        "exactRational": "15/2",
+        "acceptedDecimals": [
+          "7.5"
+        ],
+        "displayAnswer": "15/2 (or 7.5)"
+      },
+      "explanation": "Suppose that the company receives $1{,}000$ emails. Then $200$ are spam and $800$ are not. The filter marks $0.9(200) = 180$ of the spam emails. These are $\\frac{3}{4}$ of all the marked emails, so $180 \\div \\frac{3}{4} = 240$ emails are marked in all. So $240 - 180 = 60$ of the emails that are not spam are marked. This is $\\frac{60}{800} = 7.5\\%$ of them, so $k = 7.5$."
+    },
+    {
+      "id": "M-1671",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "Box 1 contains $3$ red balls and $5$ blue balls. Box 2 contains $x$ red balls and $4$ blue balls. The boxes contain no other balls. If one ball is selected at random from each box, the probability that both balls are red is $\\frac{1}{4}$. What is the value of $x$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2$"
+        },
+        {
+          "id": "B",
+          "text": "$4$"
+        },
+        {
+          "id": "C",
+          "text": "$8$"
+        },
+        {
+          "id": "D",
+          "text": "$12$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The probability of selecting a red ball is $\\frac{3}{8}$ from box 1 and $\\frac{x}{x + 4}$ from box 2. The two selections are independent, so $\\frac{3}{8} \\cdot \\frac{x}{x + 4} = \\frac{1}{4}$. Multiplying both sides by $\\frac{8}{3}$ gives $\\frac{x}{x + 4} = \\frac{2}{3}$. So $3x = 2x + 8$ and $x = 8$.\n\nChoice A is incorrect. If $x = 2$, the probability is $\\frac{3}{8} \\cdot \\frac{2}{6} = \\frac{1}{8}$.\n\nChoice B is incorrect. If $x = 4$, the probability is $\\frac{3}{8} \\cdot \\frac{4}{8} = \\frac{3}{16}$.\n\nChoice D is incorrect. This is the total number of balls in box 2, not the number of red balls."
     }
   ]
 }

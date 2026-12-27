@@ -723,6 +723,81 @@
       "explanation": "Choice A is correct. The total number of votes was $60 + 45 + 30 + 15 = 150$. Candidate B received $\\frac{45}{150} = 0.3 = 30\\%$ of them.\n\nChoice B is incorrect. This is the percent of the votes that candidate A received: $\\frac{60}{150} = 40\\%$.\n\nChoice C is incorrect. This is the number of votes candidate B received, $45$, written as a percent.\n\nChoice D is incorrect. This is candidate B's votes as a percent of candidate A's votes: $\\frac{45}{60} = 75\\%$."
     },
     {
+      "id": "M-1652",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "The battery of a phone is charged to $90\\%$ of its capacity. While the phone plays a video, the battery loses $12\\%$ of its full capacity each hour. After $4$ hours of video, the battery is charged to $p\\%$ of its capacity. What is the value of $p$?",
+      "acceptedAnswers": {
+        "exactRational": "42",
+        "acceptedDecimals": [
+          "42"
+        ],
+        "displayAnswer": "42"
+      },
+      "explanation": "In $4$ hours, the battery loses $4 \\cdot 12\\% = 48\\%$ of its full capacity. So $90\\% - 48\\% = 42\\%$ of its capacity is left, and $p = 42$."
+    },
+    {
+      "id": "M-1653",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Which expression represents $3.5\\%$ of $x$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$0.035x$"
+        },
+        {
+          "id": "B",
+          "text": "$0.35x$"
+        },
+        {
+          "id": "C",
+          "text": "$1.035x$"
+        },
+        {
+          "id": "D",
+          "text": "$3.5x$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Percent means out of $100$, so $3.5\\% = \\frac{3.5}{100} = 0.035$. So $3.5\\%$ of $x$ is $0.035x$.\n\nChoice B is incorrect. This is $35\\%$ of $x$.\n\nChoice C is incorrect. This is $x$ increased by $3.5\\%$.\n\nChoice D is incorrect. This is $350\\%$ of $x$. It does not divide $3.5$ by $100$."
+    },
+    {
+      "id": "M-1654",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A quiz has $40$ questions, and a student answered $24$ of them correctly. What percent of the questions on the quiz did the student NOT answer correctly?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$16\\%$"
+        },
+        {
+          "id": "B",
+          "text": "$24\\%$"
+        },
+        {
+          "id": "C",
+          "text": "$40\\%$"
+        },
+        {
+          "id": "D",
+          "text": "$60\\%$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The student did not answer $40 - 24 = 16$ questions correctly. This is $\\frac{16}{40} = 0.4$, or $40\\%$, of the questions.\n\nChoice A is incorrect. This is the number of questions that the student did not answer correctly, not the percent.\n\nChoice B is incorrect. This is the number of questions that the student answered correctly, not a percent.\n\nChoice D is incorrect. This is the percent of the questions that the student answered correctly."
+    },
+    {
       "id": "M-0221",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -1454,6 +1529,115 @@
       "explanation": "Choice C is correct. Each year, the value is multiplied by $1 - 0.10 = 0.9$. After $1$ year, the value is $0.9(5{,}000) = 4{,}500$ dollars. After $2$ years, it is $0.9(4{,}500) = 4{,}050$ dollars.\n\nChoice A is incorrect. This is the total decrease in value over the $2$ years, $5{,}000 - 4{,}050$.\n\nChoice B is incorrect. This subtracts $10\\%$ of the original price, $\\$500$, in both years. In the second year, the decrease is $10\\%$ of $\\$4{,}500$.\n\nChoice D is incorrect. This is the value after only $1$ year."
     },
     {
+      "id": "M-1655",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "The table shows all the monthly expenses of a small office. Next month, the rent will increase by $25\\%$, and the other expenses will not change. The total of the monthly expenses will increase by $p\\%$. What is the value of $p$?",
+      "assets": [
+        {
+          "id": "M-1655-T1",
+          "kind": "table",
+          "title": "Monthly Expenses of an Office",
+          "altText": "Table with two columns, Expense and Amount in dollars, and four rows. Rent: 800. Salaries: 900. Electricity: 180. Supplies: 120.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Current amounts per month",
+            "headers": [
+              "Expense",
+              "Amount (dollars)"
+            ],
+            "rows": [
+              [
+                "Rent",
+                "$800$"
+              ],
+              [
+                "Salaries",
+                "$900$"
+              ],
+              [
+                "Electricity",
+                "$180$"
+              ],
+              [
+                "Supplies",
+                "$120$"
+              ]
+            ]
+          }
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "10",
+        "acceptedDecimals": [
+          "10"
+        ],
+        "displayAnswer": "10"
+      },
+      "explanation": "The total is now $800 + 900 + 180 + 120 = 2{,}000$ dollars per month. The rent will increase by $0.25(800) = 200$ dollars, so the total will also increase by $200$ dollars. The percent increase in the total is $\\frac{200}{2{,}000} = 0.1$, or $10\\%$. So $p = 10$."
+    },
+    {
+      "id": "M-1656",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A store bought $50$ shirts for $\\$12$ each. It sold $80\\%$ of the shirts for $\\$20$ each and the rest for $\\$10$ each. The total profit was what percent of the total amount that the store paid for the shirts?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$33\\frac{1}{3}\\%$"
+        },
+        {
+          "id": "B",
+          "text": "$50\\%$"
+        },
+        {
+          "id": "C",
+          "text": "$66\\frac{2}{3}\\%$"
+        },
+        {
+          "id": "D",
+          "text": "$150\\%$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The store paid $50(12) = 600$ dollars. It sold $0.8(50) = 40$ shirts for $\\$20$ each and $10$ shirts for $\\$10$ each, so it received $40(20) + 10(10) = 900$ dollars. The profit was $900 - 600 = 300$ dollars, which is $\\frac{300}{600} = 50\\%$ of the amount paid.\n\nChoice A is incorrect. This is the profit as a percent of the amount that the store received: $\\frac{300}{900}$.\n\nChoice C is incorrect. This would be correct if the store had sold all $50$ shirts for $\\$20$ each.\n\nChoice D is incorrect. This is the amount that the store received as a percent of the amount that it paid: $\\frac{900}{600}$."
+    },
+    {
+      "id": "M-1657",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "From 2020 to 2024, the percent of the homes in a town that have solar panels increased from $30\\%$ to $36\\%$. The total number of homes in the town did not change. By what percent did the number of homes with solar panels increase from 2020 to 2024?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$6\\%$"
+        },
+        {
+          "id": "B",
+          "text": "$16\\frac{2}{3}\\%$"
+        },
+        {
+          "id": "C",
+          "text": "$20\\%$"
+        },
+        {
+          "id": "D",
+          "text": "$120\\%$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Let the town have $n$ homes. The number of homes with solar panels increased from $0.30n$ to $0.36n$, which is an increase of $0.06n$. The percent increase is $\\frac{0.06n}{0.30n} = 0.2$, or $20\\%$.\n\nChoice A is incorrect. This is the difference between the two percents. It is $6\\%$ of all the homes in the town, not of the homes that had solar panels in 2020.\n\nChoice B is incorrect. This is the increase as a percent of the number of homes with solar panels in 2024, $\\frac{0.06n}{0.36n}$, instead of the number in 2020.\n\nChoice D is incorrect. The number in 2024 is $120\\%$ of the number in 2020. That is an increase of $20\\%$, not $120\\%$."
+    },
+    {
       "id": "M-0231",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -2127,6 +2311,98 @@
         "displayAnswer": "300"
       },
       "explanation": "Let $n$ be the number of pages. On Monday, the student read $0.30n$ pages, which left $0.70n$. On Tuesday, the student read $0.40(0.70n) = 0.28n$ pages. On Wednesday, the student read $0.28n + 12$ pages. By then, $90\\%$ of the pages had been read, so $0.30n + 0.28n + 0.28n + 12 = 0.90n$. This gives $12 = 0.04n$, so $n = 300$."
+    },
+    {
+      "id": "M-1658",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The length of a rectangle is $3$ times its width. The length is increased by $15\\%$, and the width is decreased by $p\\%$. The perimeter of the rectangle does not change. What is the value of $p$?",
+      "acceptedAnswers": {
+        "exactRational": "45",
+        "acceptedDecimals": [
+          "45"
+        ],
+        "displayAnswer": "45"
+      },
+      "explanation": "Let the width be $w$, so the length is $3w$. The length increases by $0.15(3w) = 0.45w$. Since the perimeter does not change, the sum of the length and the width does not change, so the width must decrease by $0.45w$. That is $45\\%$ of the width, so $p = 45$."
+    },
+    {
+      "id": "M-1659",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The number of students at a school decreased by the same percent in each of two years. Over the two years, the number of students decreased by a total of $36\\%$. By what percent did the number of students decrease in each year?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$6\\%$"
+        },
+        {
+          "id": "B",
+          "text": "$18\\%$"
+        },
+        {
+          "id": "C",
+          "text": "$20\\%$"
+        },
+        {
+          "id": "D",
+          "text": "$80\\%$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Let the number of students be multiplied by $r$ in each year. After two years, $100\\% - 36\\% = 64\\%$ of the original number is left, so $r^2 = 0.64$ and $r = 0.8$. Multiplying by $0.8$ is a decrease of $20\\%$.\n\nChoice A is incorrect. This results from taking the square root of $36$. The square root should be taken of $0.64$, the part of the original number that is left.\n\nChoice B is incorrect. This is half of $36\\%$. A decrease of $18\\%$ in each year gives $0.82^2 = 0.6724$, a total decrease of only $32.76\\%$.\n\nChoice D is incorrect. This is the percent of the students that is left after each year, not the percent decrease."
+    },
+    {
+      "id": "M-1660",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The price of a gallon of gasoline increased by $25\\%$ from last year to this year. A driver decreased the number of gallons bought by $p\\%$, and as a result, the total amount that the driver spent on gasoline increased by only $10\\%$. What is the value of $p$?",
+      "acceptedAnswers": {
+        "exactRational": "12",
+        "acceptedDecimals": [
+          "12"
+        ],
+        "displayAnswer": "12"
+      },
+      "explanation": "The total amount spent is the price per gallon times the number of gallons. The price was multiplied by $1.25$, and the total was multiplied by $1.10$. If the number of gallons was multiplied by $r$, then $1.25r = 1.10$, so $r = 0.88$. This is a decrease of $12\\%$, so $p = 12$."
+    },
+    {
+      "id": "M-1661",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A shop sold all of its lamps. It sold $k\\%$ of the lamps at the regular price and the rest at $40\\%$ off the regular price. The total amount that the shop received was $85\\%$ of the amount that it would have received if it had sold all of the lamps at the regular price. What is the value of $k$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$37.5$"
+        },
+        {
+          "id": "B",
+          "text": "$45$"
+        },
+        {
+          "id": "C",
+          "text": "$51$"
+        },
+        {
+          "id": "D",
+          "text": "$62.5$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Each lamp sold at $40\\%$ off brought in $60\\%$ of the regular price. If $k\\%$ of the lamps were sold at the regular price, then $(100 - k)\\%$ were sold at the lower price, so $k + 0.6(100 - k) = 85$. This gives $0.4k + 60 = 85$, so $0.4k = 25$ and $k = 62.5$.\n\nChoice A is incorrect. This is the percent of the lamps that were sold at $40\\%$ off.\n\nChoice B is incorrect. This is $85 - 40$. The two percents cannot be subtracted, because they are not percents of the same amount.\n\nChoice C is incorrect. This is $60\\%$ of $85$. It does not take into account that some lamps were sold at each price."
     }
   ]
 }
