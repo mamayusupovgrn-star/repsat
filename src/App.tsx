@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useState } from "react";
 import { matchPath, Route, Routes, useLocation } from "react-router";
+import { useToday } from "./components/app/useToday";
 import { PageTransition } from "./components/app/PageTransition";
 import { AppShell } from "./components/app/AppShell";
 import { TodayPage } from "./pages/TodayPage";
@@ -75,6 +76,7 @@ export default function App() {
   const location = useLocation();
   const { pathname } = location;
   const drawnVersion = useDrawnVersion(useSync().progressVersion, location);
+  const today = useToday();
   // Sync must know about an exam screen before anything on it can be overwritten
   useLayoutEffect(() => setPath(pathname), [pathname]);
   useEffect(() => {
@@ -86,10 +88,11 @@ export default function App() {
     <Routes key={drawnVersion}>
       <Route path="/" element={<HomePage />} />
       <Route element={<AppShell />}>
-        <Route path="/app" element={<TodayPage />} />
+        {/* A new day opens these pages fresh. The others, a question being answered above all, stay as they are */}
+        <Route path="/app" element={<TodayPage key={today} />} />
         <Route path="/practice" element={<PracticePage />} />
-        <Route path="/mistakes" element={<MistakesPage />} />
-        <Route path="/progress" element={<ProgressPage />} />
+        <Route path="/mistakes" element={<MistakesPage key={today} />} />
+        <Route path="/progress" element={<ProgressPage key={today} />} />
         <Route path="/review/:runId" element={<SavedRunReviewPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />

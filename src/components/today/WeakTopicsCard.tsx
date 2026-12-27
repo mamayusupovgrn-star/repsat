@@ -5,9 +5,10 @@ import { accuracyLabel, accuracyTone, topicLink, type DomainStat } from "../../p
 /** With fewer answers than this, a percentage says little about a topic */
 const MIN_ANSWERS = 5;
 
-/** The three lowest-accuracy topics, each opening its skills */
+/** The three lowest-accuracy topics that aren't strong yet, each opening its skills */
 export function WeakTopicsCard({ stats }: { stats: DomainStat[] }) {
-  const weakest = stats.filter(({ attempted }) => attempted >= MIN_ANSWERS).slice(0, 3);
+  const measured = stats.filter(({ attempted }) => attempted >= MIN_ANSWERS);
+  const weakest = measured.filter(({ accuracy }) => accuracyTone(accuracy) !== "high").slice(0, 3);
 
   return (
     <section className="a-card" aria-labelledby="weak-title">
@@ -15,7 +16,7 @@ export function WeakTopicsCard({ stats }: { stats: DomainStat[] }) {
         <h2 id="weak-title" className="a-h2">
           Focus next
         </h2>
-        {weakest.length > 0 && (
+        {measured.length > 0 && (
           <Link to="/progress" className="a-link">
             All topics
           </Link>
@@ -23,9 +24,11 @@ export function WeakTopicsCard({ stats }: { stats: DomainStat[] }) {
       </div>
       {weakest.length === 0 ? (
         <p className="a-empty">
-          {stats.length > 0
-            ? `Answer at least ${MIN_ANSWERS} questions in a topic to see how it's going`
-            : "Finish a module or practice a topic to see your weak spots"}
+          {measured.length > 0
+            ? "No weak spots right now. Topics under 80% show up here."
+            : stats.length > 0
+              ? `Answer at least ${MIN_ANSWERS} questions in a topic to see how it's going`
+              : "Finish a module or practice a topic to see your weak spots"}
         </p>
       ) : (
         <ul className="a-topics">

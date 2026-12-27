@@ -147,10 +147,10 @@ describe("Focus next", () => {
     const card = screen.getByRole("region", { name: "Focus next" });
     expect(card).not.toHaveTextContent("Algebra");
     expect(card).toHaveTextContent("Answer at least 5 questions in a topic to see how it's going");
-    saveTopicAnswers(Object.fromEntries(topic.questions.slice(0, 5).map((q) => [q.id, entry(q)])));
+    saveTopicAnswers(Object.fromEntries(topic.questions.slice(0, 5).map((q, i) => [q.id, entry(q, i < 3)])));
     visit("/app");
     expect(within(screen.getByRole("region", { name: "Focus next" })).getAllByRole("listitem")).toHaveLength(1);
-    expect(screen.getByRole("region", { name: "Focus next" })).toHaveTextContent("5 of 5 right");
+    expect(screen.getByRole("region", { name: "Focus next" })).toHaveTextContent("3 of 5 right");
   });
 });
 

@@ -1,6 +1,7 @@
 import { useId, useState } from "react";
 import { CalendarDays, ChevronDown } from "lucide-react";
 import { SAT_TEST_DATES } from "../../config/sat-dates";
+import { isThisWeek } from "../../progress/dates";
 import { type CompletedRunRecord, isFinished } from "../../storage/storage-schema";
 import {
   daysUntilTestDate,
@@ -10,9 +11,9 @@ import {
 
 /** Full modules a week the plan aims for */
 export const WEEKLY_RUN_GOAL = 3;
-const WEEK_MS = 7 * 86_400_000;
 
 export interface PracticePlan {
+  /** Full modules finished since Monday; a full practice test has four */
   runsThisWeek: number;
   /** Full modules that fit before test day at the weekly goal */
   runsAhead: number;
@@ -20,12 +21,11 @@ export interface PracticePlan {
 
 export function buildPracticePlan(
   daysLeft: number,
-  runs: Pick<CompletedRunRecord, "completedAtEpochMs">[],
+  runs: Pick<CompletedRunRecord, "completedAtEpochMs" | "build">[],
   now: Date,
 ): PracticePlan {
-  const weekStart = now.getTime() - WEEK_MS;
   return {
-    runsThisWeek: runs.filter((run) => run.completedAtEpochMs >= weekStart).length,
+    runsThisWeek: runs.filter((run) => isThisWeek(run.completedAtEpochMs, now) && !run.build?.includes("-short-")).length,
     runsAhead: Math.max(1, Math.round((daysLeft * WEEKLY_RUN_GOAL) / 7)),
   };
 }
@@ -139,11 +139,11 @@ export function TestDateCard({ runs }: TestDateCardProps) {
                     <p className="rs-label">This week</p>
                     <p className="rs-stat">
                       <WeekDots done={plan.runsThisWeek} />
-                      {Math.min(plan.runsThisWeek, WEEKLY_RUN_GOAL)} of {WEEKLY_RUN_GOAL} tests
+                      {Math.min(plan.runsThisWeek, WEEKLY_RUN_GOAL)} of {WEEKLY_RUN_GOAL} modules
                     </p>
                     <p className="rs-panel-note">
                       At {WEEKLY_RUN_GOAL} full modules a week, about {plan.runsAhead} more{" "}
-                      {plan.runsAhead === 1 ? "test fits" : "tests fit"} before test day.
+                      {plan.runsAhead === 1 ? "fits" : "fit"} before test day.
                     </p>
                   </div>
 

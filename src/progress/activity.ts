@@ -1,5 +1,5 @@
 import { ACTIVITY_STORAGE_KEY, answeredIn, type CompletedRunRecord, isFinished } from "../storage/storage-schema";
-import { addDays, ISO_DAY, toIsoDay } from "./dates";
+import { addDays, ISO_DAY, mondayOf, toIsoDay } from "./dates";
 
 /** Questions answered per local day */
 export type ActivityLog = Record<string, number>;
@@ -72,9 +72,7 @@ export interface ActivityCell {
 
 /** Columns of 7 days, Monday first; the last column holds today */
 export function buildActivityWeeks(log: ActivityLog, today: string, weeks: number): ActivityCell[][] {
-  const [y, m, d] = today.split("-").map(Number);
-  const mondayOffset = (new Date(y, m - 1, d).getDay() + 6) % 7;
-  const start = addDays(today, -mondayOffset - (weeks - 1) * 7);
+  const start = addDays(mondayOf(today), -(weeks - 1) * 7);
   return Array.from({ length: weeks }, (_, w) =>
     Array.from({ length: 7 }, (_, i) => {
       const day = addDays(start, w * 7 + i);

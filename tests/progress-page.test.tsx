@@ -94,14 +94,14 @@ describe("Progress page", () => {
 
   it("fills a tank from topic practice alone, the same on Progress, Practice and Today", () => {
     const questions = FULL_TOPICS.find((topic) => topic.domain === "Algebra")!.questions.filter((q) => q.type === "mcq").slice(0, 5);
-    saveTopicAnswers(Object.fromEntries(questions.map((q) => [q.id, { answer: q.correctAnswer, checked: true, seconds: 20 }])));
+    saveTopicAnswers(Object.fromEntries(questions.map((q, i) => [q.id, { answer: i < 3 ? q.correctAnswer : "ABCD".replace(q.correctAnswer as string, "")[0], checked: true, seconds: 20 }])));
     renderProgress();
-    expect(screen.getByRole("link", { name: "Algebra 100% 5 of 5 right" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Algebra 60% 3 of 5 right" })).toBeInTheDocument();
     expect(screen.queryByRole("region", { name: "Tests" })).toBeNull();
     fireEvent.click(screen.getByRole("link", { name: /^Algebra / }));
-    expect(screen.getByRole("heading", { level: 3, name: "Algebra" }).parentElement).toHaveTextContent("100% right");
+    expect(screen.getByRole("heading", { level: 3, name: "Algebra" }).parentElement).toHaveTextContent("60% right");
     fireEvent.click(screen.getAllByRole("link", { name: "Today" })[0]);
-    expect(screen.getByRole("region", { name: "Focus next" })).toHaveTextContent("5 of 5 right");
+    expect(screen.getByRole("region", { name: "Focus next" })).toHaveTextContent("3 of 5 right");
   });
 
   it("shows the newest three tests, and the rest when asked", () => {

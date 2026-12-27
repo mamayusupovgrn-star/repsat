@@ -11,4 +11,13 @@ export function addDays(isoDay: string, days: number): string {
   return toIsoDay(new Date(y, m - 1, d + days));
 }
 
+/** The Monday of a day's week */
+export function mondayOf(isoDay: string): string {
+  const [y, m, d] = isoDay.split("-").map(Number);
+  return addDays(isoDay, -((new Date(y, m - 1, d).getDay() + 6) % 7));
+}
+
+/** In the same Monday-to-Sunday week as now, as the streak card shows it */
+export const isThisWeek = (epochMs: number, now: Date): boolean => toIsoDay(new Date(epochMs)) >= mondayOf(toIsoDay(now));
+
 export const ISO_DAY = /^\d{4}-\d{2}-\d{2}$/;

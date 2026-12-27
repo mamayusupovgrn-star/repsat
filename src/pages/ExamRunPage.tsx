@@ -56,6 +56,7 @@ import { useKeptGraph } from "../components/tools/useKeptGraph";
 import { CheckYourWorkScreen } from "../components/summary/CheckYourWorkScreen";
 import { ModuleSummaryScreen } from "../components/summary/ModuleSummaryScreen";
 import { MiniRunCompleteScreen } from "../components/summary/MiniRunCompleteScreen";
+import { toIsoDay } from "../progress/dates";
 import { recordRunPractice } from "../progress/record";
 import { recordPracticeModule } from "../practice-test/store";
 import { useOtherTabs } from "./useOtherTabs";
@@ -446,7 +447,7 @@ export function ExamRunPage({
           flaggedQuestionIds,
           ...(result.questionResults.some((item) => item.seconds !== undefined) ? { questionSeconds } : {}),
         });
-        recordRunPractice(result, new Date(submittedAtEpochMs), new Date(startedAtEpochMs));
+        recordRunPractice(result, new Date(submittedAtEpochMs), new Date(startedAtEpochMs), attemptsRef.current);
         if (practiceStage !== null) {
           recordPracticeModule(bank.bankId, practiceStage, submittedAnswers, submittedAtEpochMs, runId);
           navigate("/test", { replace: true });
@@ -725,6 +726,7 @@ export function ExamRunPage({
           [currentQuestionId]: {
             ...existing,
             answer: value,
+            answeredOn: existing.answeredOn ?? toIsoDay(new Date()),
           },
         };
       });

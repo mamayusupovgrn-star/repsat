@@ -66,6 +66,7 @@ function isChoiceArray(raw: unknown): raw is Array<"A" | "B" | "C" | "D"> {
 function isValidAttemptState(raw: unknown): raw is QuestionAttemptState {
   if (!isPlainObject(raw)) return false;
   if (raw.answer !== null && typeof raw.answer !== "string") return false;
+  if (raw.answeredOn !== undefined && typeof raw.answeredOn !== "string") return false;
   if (typeof raw.flagged !== "boolean") return false;
   if (!isChoiceArray(raw.crossedOutChoices)) return false;
   if (

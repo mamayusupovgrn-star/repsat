@@ -1,4 +1,4 @@
-import { afterEach, describe, expect, it } from "vitest";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import App from "../src/App";
@@ -10,7 +10,10 @@ import { toIsoDay } from "../src/progress/dates";
 import { saveCompletedRun } from "../src/storage/storage-service";
 import { validRun } from "./sync-helpers";
 
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.useRealTimers();
+});
 
 function renderAt(path: string) {
   return render(
@@ -73,6 +76,9 @@ describe("Today page", () => {
   });
 
   it("tells a new student nothing untrue, and offers the intro tour until their first test", () => {
+    // A Thursday: two days before is in the same week
+    vi.useFakeTimers({ toFake: ["Date"] });
+    vi.setSystemTime(new Date(2027, 0, 14, 12));
     renderAt("/app");
     const rest = screen.getByRole("list", { name: "The rest of today" });
     expect(rest).toHaveTextContent("27 questions · 32 minutes");

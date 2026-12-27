@@ -30,6 +30,8 @@ export interface ToolUsageStats {
 
 export interface QuestionAttemptState {
   answer: string | null;
+  /** The local day it was first answered; omitted for an answer given before this was kept */
+  answeredOn?: string;
   flagged: boolean;
   crossedOutChoices: Array<"A" | "B" | "C" | "D">;
   crossOutUndoStack: Array<Array<"A" | "B" | "C" | "D">>;
