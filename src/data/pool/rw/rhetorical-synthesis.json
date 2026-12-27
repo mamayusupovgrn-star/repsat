@@ -904,6 +904,186 @@
       "explanation": "Choice B is the best answer. It defines the term, a word that one language takes from another and uses as its own, and gives a specific example, \"kindergarten,\" which English borrowed from German. Choice A is incorrect because it explains how loanwords tend to enter a language but assumes the reader already knows what a loanword is. Choice C is incorrect because it gives two examples of borrowed words but never uses or explains the term \"loanword.\" Choice D is incorrect because it uses the term without defining it and names no specific loanword as an example."
     },
     {
+      "id": "RW-1304",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "While researching how plants grow, a student has taken the following notes:\n\n• The saguaro is a tall cactus that grows in the Sonoran Desert.\n• A young saguaro grows only about 3 centimeters in its first eight years.\n• Bamboo is a kind of grass, and it often grows in forests.\n• Some kinds of bamboo can grow about 90 centimeters in one day.\n• Both plants can become taller than a house.",
+      "prompt": "The student wants to emphasize a difference in how fast the two plants grow. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The saguaro is a cactus that grows in the Sonoran Desert, while bamboo is a kind of grass that often grows in forests."
+        },
+        {
+          "id": "B",
+          "text": "A young saguaro, a tall cactus from the Sonoran Desert, grows only about 3 centimeters in its first eight years."
+        },
+        {
+          "id": "C",
+          "text": "The saguaro and bamboo are very different plants, but both of them can become taller than a house."
+        },
+        {
+          "id": "D",
+          "text": "Some kinds of bamboo can grow about 90 centimeters in a day, while a young saguaro grows only about 3 centimeters in eight years."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. It tells how fast each plant can grow, and the word \"while\" shows that their speeds are different. Choice A is incorrect because it tells what kinds of plants they are and where they grow, not how fast they grow. Choice B is incorrect because it tells how fast only one of the plants grows, so it does not show a difference. Choice C is incorrect because it emphasizes a similarity in how tall the plants can become, not a difference in how fast they grow."
+    },
+    {
+      "id": "RW-1305",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "While researching small museums, a student has taken the following notes:\n\n• The Tornhavn Boat Museum is in an old fish market.\n• It opened in 1988.\n• It has forty wooden boats that were made by hand.\n• Visitors may sit in six of the boats.\n• The museum is closed in January and February.",
+      "prompt": "The student wants to introduce the Tornhavn Boat Museum to people who have never heard of it. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Opened in 1988 in an old fish market, the Tornhavn Boat Museum has forty wooden boats that were made by hand."
+        },
+        {
+          "id": "B",
+          "text": "The museum is closed for two months of the year, so visitors should not try to go there in January or February."
+        },
+        {
+          "id": "C",
+          "text": "Before 1988, the building that the museum now uses was a market where people bought and sold fish."
+        },
+        {
+          "id": "D",
+          "text": "Visitors to the museum may sit in six of its forty boats, but they may not sit in the others."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. It names the museum and tells when it opened, where it is, and what it shows. This is what people who have never heard of the museum need to know first. Choice B is incorrect because it does not name the museum or tell what is in it. Choice C is incorrect because it tells about the history of the building, but it does not name the museum or tell what is in it. Choice D is incorrect because it does not name the museum, and it gives only a small detail about it."
+    },
+    {
+      "id": "RW-1306",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "While researching vacuum flasks, a student has taken the following notes:\n\n• A vacuum flask is a bottle that keeps drinks hot or cold.\n• Scientist James Dewar made the first one in 1892.\n• The bottle has two walls with a space between them.\n• Almost all of the air is taken out of this space.\n• Heat can't move easily through a space without air.",
+      "prompt": "The student wants to explain how a vacuum flask keeps a drink hot. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A vacuum flask is a bottle that can keep a hot drink hot, and it can also keep a cold drink cold."
+        },
+        {
+          "id": "B",
+          "text": "Scientist James Dewar made the first vacuum flask, a bottle for hot or cold drinks, in the year 1892."
+        },
+        {
+          "id": "C",
+          "text": "A vacuum flask has two walls with almost no air between them, and heat can't move easily through such a space."
+        },
+        {
+          "id": "D",
+          "text": "The kind of bottle that James Dewar made in 1892 has two walls instead of only one, unlike most bottles."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. It tells how the bottle is made and why this stops heat from leaving the drink. Choice A is incorrect because it tells what a vacuum flask does, but it does not explain how. Choice B is incorrect because it tells who made the first vacuum flask, not how the bottle keeps a drink hot. Choice D is incorrect because it mentions the two walls but does not explain how they keep a drink hot."
+    },
+    {
+      "id": "RW-1307",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "While researching writing systems, a student has taken the following notes:\n\n• Hangul is used to write the Korean language.\n• King Sejong of Korea introduced it in the 1440s.\n• The Cherokee writing system is used to write the Cherokee language.\n• A Cherokee man named Sequoyah completed it in about 1821.\n• Hangul has fewer symbols than the Cherokee system.",
+      "prompt": "The student wants to emphasize a similarity between the two writing systems. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A known person is behind each writing system: King Sejong introduced Hangul, and Sequoyah completed the Cherokee system."
+        },
+        {
+          "id": "B",
+          "text": "King Sejong introduced Hangul in the 1440s, but Sequoyah did not complete the Cherokee system until about 1821."
+        },
+        {
+          "id": "C",
+          "text": "Hangul, which King Sejong introduced in the 1440s, is the writing system that is used for the Korean language."
+        },
+        {
+          "id": "D",
+          "text": "The Cherokee writing system has more symbols than Hangul, the system that is used to write the Korean language."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. It gives something that is true of both systems. Each one can be traced to a person whose name is known. Choice B is incorrect because it emphasizes a difference between the systems, which is when they were made. Choice C is incorrect because it describes only one of the two writing systems. Choice D is incorrect because it emphasizes a difference between the systems, which is their number of symbols."
+    },
+    {
+      "id": "RW-1308",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "While researching old clocks, a student has taken the following notes:\n\n• There is a large iron clock in Salisbury Cathedral in England.\n• It is thought to have been made in about 1386.\n• The clock has no face and no hands.\n• It strikes a bell to tell people the hour.\n• Visitors can see the clock inside the cathedral.",
+      "prompt": "The student wants to emphasize how old the clock is. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The large clock in Salisbury Cathedral is made of iron, and it can be seen by people who visit the cathedral."
+        },
+        {
+          "id": "B",
+          "text": "The clock in Salisbury Cathedral, which was probably made in about 1386, is more than six hundred years old."
+        },
+        {
+          "id": "C",
+          "text": "The clock in Salisbury Cathedral does not have a face or hands, so it strikes a bell to tell people the hour."
+        },
+        {
+          "id": "D",
+          "text": "Visitors to Salisbury Cathedral in England can see a large iron clock that strikes a bell to tell the hour."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. It tells when the clock was probably made and says that it is more than six hundred years old. Choice A is incorrect because it tells what the clock is made of, not how old it is. Choice C is incorrect because it tells how the clock works, not how old it is. Choice D is incorrect because it tells where the clock is and what it does, not how old it is."
+    },
+    {
+      "id": "RW-1309",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "While researching a study of farm animals, a student has taken the following notes:\n\n• Halima Brandvik studies chickens.\n• She wanted to know whether chickens lay more eggs when they hear music.\n• She played quiet music in one henhouse for two months.\n• She did not play music in a second henhouse.\n• The chickens in both henhouses laid about the same number of eggs.",
+      "prompt": "The student wants to present the result of Brandvik's study. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Halima Brandvik, who studies chickens, wanted to know whether chickens lay more eggs when they hear music."
+        },
+        {
+          "id": "B",
+          "text": "For two months, Brandvik played quiet music in one henhouse, but she did not play music in a second one."
+        },
+        {
+          "id": "C",
+          "text": "Brandvik studied the chickens in two henhouses, and she played quiet music for the chickens in one of them."
+        },
+        {
+          "id": "D",
+          "text": "Brandvik found that chickens that heard music laid about the same number of eggs as chickens that did not."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. It tells what Brandvik found out when she compared the chickens in the two henhouses. Choice A is incorrect because it gives the question that Brandvik asked, not the result of her study. Choice B is incorrect because it tells how Brandvik did the study, not what she found. Choice C is incorrect because it tells how Brandvik did the study, not what she found."
+    },
+    {
       "id": "RW-0215",
       "section": "rw",
       "domain": "Expression of Ideas",

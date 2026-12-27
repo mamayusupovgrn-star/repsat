@@ -1421,6 +1421,259 @@
       "explanation": "Choice B is the best answer. If music helped the swimmers, they would swim faster after listening to it. Most of them swam faster after sitting quietly instead, which weakens the claim. Choice A is incorrect because the kind of music that the swimmers chose does not show whether music helped them. Choice C is incorrect because what the swimmers liked does not show how fast they swam. Choice D is incorrect because this would support the claim that music helps swimmers, not weaken it."
     },
     {
+      "id": "RW-1292",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "For a science fair, Matteo Rask let the same toy car roll down a wooden ramp onto a smooth floor. He raised the top of the ramp a little more each time and measured how far the car rolled across the floor. Rask claims that the car rolls farther when the ramp is higher.",
+      "prompt": "Which choice best describes data from the table that support Rask's claim?",
+      "assets": [
+        {
+          "id": "RW-1292-T1",
+          "kind": "table",
+          "title": "Distance Rolled by a Toy Car",
+          "altText": "Table listing four tests, the height of the ramp in each in centimeters, and the distance that the toy car rolled across the floor in centimeters.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Distance Rolled by a Toy Car",
+            "headers": [
+              "Test",
+              "Height of ramp (centimeters)",
+              "Distance rolled (centimeters)"
+            ],
+            "rows": [
+              [
+                "1",
+                "10",
+                "62"
+              ],
+              [
+                "2",
+                "20",
+                "118"
+              ],
+              [
+                "3",
+                "30",
+                "171"
+              ],
+              [
+                "4",
+                "40",
+                "226"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "The car rolled 62 centimeters from the lowest ramp but 226 centimeters from the highest ramp."
+        },
+        {
+          "id": "B",
+          "text": "The car rolled more than 50 centimeters across the floor in every one of the four tests."
+        },
+        {
+          "id": "C",
+          "text": "The car rolled 171 centimeters across the floor in test 3, when the ramp was 30 centimeters high."
+        },
+        {
+          "id": "D",
+          "text": "The lowest ramp was 10 centimeters high, and the highest ramp was 40 centimeters high."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The claim is that the car rolls farther when the ramp is higher. The car rolled much farther from the highest ramp than from the lowest one. Choice B is incorrect because this is true of every test, so it does not show a difference between higher and lower ramps. Choice C is incorrect because data from only one test can't show that the car rolls farther when the ramp is higher. Choice D is incorrect because this describes only the ramps. It does not say how far the car rolled."
+    },
+    {
+      "id": "RW-1293",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "The public library in Kestrow is open four days a week. The librarians plan to hold a sale of used books, and they want as many people as possible to see it. They counted the visitors who came on each day of a normal week. Based on these numbers, the best day for the sale is ______",
+      "prompt": "Which choice most effectively uses data from the table to complete the text?",
+      "assets": [
+        {
+          "id": "RW-1293-T1",
+          "kind": "table",
+          "title": "Visitors to the Kestrow Library in One Week",
+          "altText": "Table listing the four days when the Kestrow library is open and the number of visitors on each day.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Visitors to the Kestrow Library in One Week",
+            "headers": [
+              "Day",
+              "Number of visitors"
+            ],
+            "rows": [
+              [
+                "Monday",
+                "140"
+              ],
+              [
+                "Wednesday",
+                "155"
+              ],
+              [
+                "Friday",
+                "120"
+              ],
+              [
+                "Saturday",
+                "410"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Friday, when the library had 410 visitors."
+        },
+        {
+          "id": "B",
+          "text": "Wednesday, when the library had 155 visitors."
+        },
+        {
+          "id": "C",
+          "text": "Saturday, when the library had 410 visitors."
+        },
+        {
+          "id": "D",
+          "text": "Monday, when the library had the fewest visitors."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The librarians want as many people as possible to see the sale. The table shows that the library had the most visitors, 410, on Saturday. Choice A is incorrect because the table shows that the library had 120 visitors on Friday. It had 410 visitors on Saturday. Choice B is incorrect because the table shows that the library had many more visitors on Saturday than on Wednesday. Choice D is incorrect because the librarians want many people to see the sale. Also, the table shows that the library had the fewest visitors on Friday, not Monday."
+    },
+    {
+      "id": "RW-1294",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "“The Cellar Stairs” is a short story by Corneliu Adeyemi. The main character is a boy named Tobiah, who lives with his older brother. In the story, Tobiah is afraid of the dark.",
+      "prompt": "Which quotation from “The Cellar Stairs” most effectively illustrates the claim?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "“Tobiah slept with the lamp on, and when it burned out, he lay awake and shook until the sun came up.”"
+        },
+        {
+          "id": "B",
+          "text": "“Tobiah ran down to the cellar in the morning to bring up a jar of plums for his brother's breakfast.”"
+        },
+        {
+          "id": "C",
+          "text": "“Tobiah liked the hour after sunset best, when the whole house was black and he could hear the owls.”"
+        },
+        {
+          "id": "D",
+          "text": "“Tobiah counted the stairs as he swept them, and there were always nineteen, just as his brother had said.”"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Tobiah keeps a lamp on at night, and he shakes when the light goes out. Both details show that he is afraid of the dark. Choice B is incorrect because this describes something that Tobiah does in the morning. It does not mention the dark. Choice C is incorrect because this shows that Tobiah likes being in the dark, not that he is afraid of it. Choice D is incorrect because counting and sweeping the stairs does not show any fear."
+    },
+    {
+      "id": "RW-1295",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Bees visit yellow sunflowers to collect food. Biologist Ximena Toft hypothesizes that the bees find the sunflowers by their color and not by their smell.",
+      "prompt": "Which finding, if true, would most directly support Toft's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Bees flew to sunflowers that were hidden under a thin cloth as often as they flew to other sunflowers."
+        },
+        {
+          "id": "B",
+          "text": "Bees flew to yellow paper flowers that had no smell as often as they flew to real sunflowers."
+        },
+        {
+          "id": "C",
+          "text": "Bees stayed on large sunflowers for a longer time than they stayed on small sunflowers."
+        },
+        {
+          "id": "D",
+          "text": "Bees flew to sunflowers more often on warm, sunny days than they did on cool, cloudy days."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The paper flowers had the color of sunflowers but no smell. If bees flew to them just as often, the bees must have been using color, as Toft thinks. Choice A is incorrect because the bees could not see the color of the hidden sunflowers, so this would suggest that they use smell. Choice C is incorrect because this shows what bees do after they reach a sunflower, not how they find it. Choice D is incorrect because this shows how the weather affects the bees, not how they find the sunflowers."
+    },
+    {
+      "id": "RW-1296",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "In March, Benedikta Nyman put a large new sign outside her flower shop in Rosvik. In April, the shop had many more customers than it usually has. Nyman claims that the new sign brought in the extra customers.",
+      "prompt": "Which finding, if true, would most directly weaken Nyman's claim?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The new sign cost more money than the old sign had cost when the shop first opened."
+        },
+        {
+          "id": "B",
+          "text": "Some of the new customers bought roses, and others bought tulips or small plants in pots."
+        },
+        {
+          "id": "C",
+          "text": "Almost none of the new customers had seen the sign before they came into the shop."
+        },
+        {
+          "id": "D",
+          "text": "Many of the new customers said that they had walked past the shop before but had never seen it until the sign was put up."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. If the sign had brought in the extra customers, they would have seen it before they came in. Almost none of them had, so something else probably brought them to the shop. Choice A is incorrect because the price of the sign does not show whether it brought in customers. Choice B is incorrect because what the customers bought does not show why they came to the shop. Choice D is incorrect because this would support the claim that the sign brought in customers."
+    },
+    {
+      "id": "RW-1297",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "An old stone road runs through the hills near the village of Calder Mor. No one has written records of who used it. Historian Fenella Achebe-Ross claims that long ago, traders from distant cities traveled on this road.",
+      "prompt": "Which finding, if true, would most directly support Achebe-Ross's claim?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The road is so narrow in some places that two people can't walk beside each other."
+        },
+        {
+          "id": "B",
+          "text": "The road is made of the same gray stone as most of the houses in the village of Calder Mor."
+        },
+        {
+          "id": "C",
+          "text": "Farmers from the village still walk along the road today when they take their sheep to the hills."
+        },
+        {
+          "id": "D",
+          "text": "Coins and broken jars that were made in distant cities have been found all along the road."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Traders carry goods and money. Old coins and jars from distant cities would show that people from those places, or people who traded with them, used the road. Choice A is incorrect because the width of the road does not show who used it. Choice B is incorrect because this shows where the stone may have come from, not who traveled on the road. Choice C is incorrect because this shows who uses the road now, not who used it long ago."
+    },
+    {
       "id": "RW-0155",
       "section": "rw",
       "domain": "Information and Ideas",

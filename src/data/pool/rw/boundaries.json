@@ -904,6 +904,186 @@
       "explanation": "Choice C is the best answer. The first sentence tells what Brink wondered, so it is a statement and ends with a period. A new sentence begins with \"Then.\" Choice A is incorrect because the first sentence only reports that Brink wondered about something. It is a statement, not a question, so it can't end with a question mark. Choice B is incorrect because two complete sentences can't be joined without any punctuation. Choice D is incorrect because a comma alone can't join two complete sentences."
     },
     {
+      "id": "RW-1262",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "When flamingos gather in a group, the group is called a ______ name fits the birds well, because their bright pink feathers are hard to miss. Some of these groups have thousands of birds.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "flamboyance the"
+        },
+        {
+          "id": "B",
+          "text": "flamboyance, the"
+        },
+        {
+          "id": "C",
+          "text": "flamboyance and, the"
+        },
+        {
+          "id": "D",
+          "text": "flamboyance. The"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The words before the period and the words after it could each stand alone as a sentence. A period correctly separates two complete sentences. Choice A is incorrect because two complete sentences can't be joined without any punctuation. Choice B is incorrect because a comma alone can't join two complete sentences. Choice C is incorrect because the comma belongs before \"and,\" not after it."
+    },
+    {
+      "id": "RW-1263",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Starfish live on the ocean floor, where crabs and larger fish hunt them. If a starfish loses an ______ can usually grow a new one, but this may take a year or more.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "arm it"
+        },
+        {
+          "id": "B",
+          "text": "arm, it"
+        },
+        {
+          "id": "C",
+          "text": "arm; it"
+        },
+        {
+          "id": "D",
+          "text": "arm. It"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The words \"If a starfish loses an arm\" can't stand alone as a sentence. They introduce the main part of the sentence, so a comma comes after them. Choice A is incorrect because a comma is needed between the opening words \"If a starfish loses an arm\" and the main part of the sentence. Choice C is incorrect because a semicolon must come between two complete sentences, and \"If a starfish loses an arm\" is not one. Choice D is incorrect because the period would leave \"If a starfish loses an arm,\" which is not a complete sentence."
+    },
+    {
+      "id": "RW-1264",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "On a summer night in 1786, ______ found a comet while she was looking at the sky through a small telescope. She went on to find several more comets over the next eleven years.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "astronomer Caroline Herschel,"
+        },
+        {
+          "id": "B",
+          "text": "astronomer, Caroline Herschel,"
+        },
+        {
+          "id": "C",
+          "text": "astronomer Caroline Herschel"
+        },
+        {
+          "id": "D",
+          "text": "astronomer, Caroline Herschel"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The word \"astronomer\" works as a title before Herschel's name, so no comma belongs between them. No comma belongs between the subject, \"astronomer Caroline Herschel,\" and its verb, \"found,\" either. Choice A is incorrect because no comma belongs between the subject, \"astronomer Caroline Herschel,\" and its verb, \"found.\" Choice B is incorrect because \"astronomer\" is used here as a title before the name, so the name should not be set off with commas. Choice D is incorrect because no comma belongs between the title \"astronomer\" and the name that follows it."
+    },
+    {
+      "id": "RW-1265",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "The narrow stone bridge near the old ______ built in 1764. It is too weak for cars today, but people still cross it on foot every morning on their way to the market.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "mill was"
+        },
+        {
+          "id": "B",
+          "text": "mill: was"
+        },
+        {
+          "id": "C",
+          "text": "mill. Was"
+        },
+        {
+          "id": "D",
+          "text": "mill, was"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The subject of the sentence is \"The narrow stone bridge near the old mill,\" and its verb is \"was built.\" No punctuation belongs between a subject and its verb. Choice B is incorrect because a colon must come after a complete sentence, and \"The narrow stone bridge near the old mill\" is not one. Choice C is incorrect because the period would leave \"The narrow stone bridge near the old mill,\" which has no verb. Choice D is incorrect because one comma can't come between the subject, \"The narrow stone bridge near the old mill,\" and its verb."
+    },
+    {
+      "id": "RW-1266",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Keeping bees does not take much equipment. A new beekeeper can begin with three things: a thick ______ a smoker to keep the bees calm, and a small metal bar to open the hive.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "suit;"
+        },
+        {
+          "id": "B",
+          "text": "suit:"
+        },
+        {
+          "id": "C",
+          "text": "suit,"
+        },
+        {
+          "id": "D",
+          "text": "suit"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The words after the colon are a list of three things: a suit, a smoker, and a metal bar. Commas separate the items in the list. Choice A is incorrect because the other items in the list are separated by a comma, so a semicolon after the first item does not match. Choice B is incorrect because a colon already introduces the list, and a second colon can't separate the items in it. Choice D is incorrect because a comma is needed between the first item in the list, \"a thick suit,\" and the second item, \"a smoker.\""
+    },
+    {
+      "id": "RW-1267",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Two of the musicians in the Harrow Lane Band—Petra Vos and Oumar ______ never took a music lesson. They learned to play by watching their parents at home.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Sylla—"
+        },
+        {
+          "id": "B",
+          "text": "Sylla:"
+        },
+        {
+          "id": "C",
+          "text": "Sylla"
+        },
+        {
+          "id": "D",
+          "text": "Sylla,"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The names \"Petra Vos and Oumar Sylla\" give extra information about the two musicians. A dash comes before this information, so a dash must come after it too. Choice B is incorrect because the extra information begins with a dash, so it must end with a dash instead of a colon. Choice C is incorrect because the dash before \"Petra\" begins a piece of extra information, and a second dash is needed to end it. Choice D is incorrect because the extra information begins with a dash, so it must end with a dash instead of a comma."
+    },
+    {
       "id": "RW-0065",
       "section": "rw",
       "domain": "Standard English Conventions",

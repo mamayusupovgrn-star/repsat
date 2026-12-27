@@ -30,8 +30,8 @@ describe("tests built from the topic pool", () => {
   });
 
   it("counts how many tests each level and length can fill", () => {
-    expect(buildTestCount("rw", "module")).toBe(11);
-    expect(buildTestCount("rw", "short")).toBe(30);
+    expect(buildTestCount("rw", "module")).toBe(13);
+    expect(buildTestCount("rw", "short")).toBe(36);
     expect(buildTestCount("math", "module")).toBe(24);
     expect(buildTestCount("math", "short")).toBe(53);
   });
