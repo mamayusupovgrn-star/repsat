@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState } from "react";
+import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { matchPath, Route, Routes, useLocation } from "react-router";
 import { useToday } from "./components/app/useToday";
 import { PageTransition } from "./components/app/PageTransition";
@@ -20,8 +20,8 @@ import { NotFoundPage } from "./pages/NotFoundPage";
 import { AccountPage } from "./pages/AccountPage";
 import { FeedbackPage } from "./pages/FeedbackPage";
 import { HomePage } from "./pages/HomePage";
-import { loadRunHistory } from "./storage/storage-service";
-import { backfillActivity } from "./progress/activity";
+import { loadRunHistory, loadTestDate } from "./storage/storage-service";
+import { backfillActivity, restOnTestDay } from "./progress/activity";
 import { backfillMistakes } from "./progress/mistakes";
 import { toIsoDay } from "./progress/dates";
 import { settleReviewAnswers, settleTopicAnswers } from "./progress/settle";
@@ -77,6 +77,8 @@ export default function App() {
   const { pathname } = location;
   const drawnVersion = useDrawnVersion(useSync().progressVersion, location);
   const today = useToday();
+  // Before the pages that show the streak
+  useMemo(() => restOnTestDay(loadTestDate(), today), [today]);
   // Sync must know about an exam screen before anything on it can be overwritten
   useLayoutEffect(() => setPath(pathname), [pathname]);
   useEffect(() => {

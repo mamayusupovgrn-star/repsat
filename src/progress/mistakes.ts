@@ -1,8 +1,10 @@
 import { findQuestionInfo } from "../data/questions";
 import type { QuestionInfo } from "../data/schemas/question-schema";
 import { LEARNED_STORAGE_KEY, MISTAKES_STORAGE_KEY, type CompletedRunRecord } from "../storage/storage-schema";
+import { loadTestDate } from "../storage/storage-service";
 import { recordActivity } from "./activity";
 import { addDays, ISO_DAY, toIsoDay } from "./dates";
+import { satMoment } from "./sat-days";
 import { gradeRun } from "./stats";
 import type { TopicAnswers } from "./topic-answers";
 
@@ -204,7 +206,13 @@ export function dueMistakeIds(queue: MistakeQueue, today: string): string[] {
 /** About as many reviews as a day has room for next to a test */
 export const DAILY_REVIEWS = 10;
 
-/** Today's reviews: at most ten with the ones already answered today, longest due first. The rest wait. */
+/** How many reviews a day asks for: few on the day before the SAT, and none on test day */
+export function reviewsFor(today: string): number {
+  const moment = satMoment(loadTestDate(), today);
+  return moment === "before" ? 5 : moment === "test" ? 0 : DAILY_REVIEWS;
+}
+
+/** Today's reviews: at most the day's number with the ones already answered today, longest due first. The rest wait. */
 export function todaysReviews(queue: MistakeQueue, today: string): { ids: string[]; done: number; waiting: number } {
   const answered = Object.entries(queue).filter(([id, { reviewedOn }]) => reviewedOn === today && findQuestionInfo(id)).length;
   const done = answered + learnedMistakes().filter(({ learnedOn }) => learnedOn === today).length;
@@ -218,7 +226,7 @@ export function todaysReviews(queue: MistakeQueue, today: string): { ids: string
     })
     .sort((a, b) => a.dueOn.localeCompare(b.dueOn) || a.turn - b.turn)
     .map(({ id }) => id);
-  const ids = due.slice(0, Math.max(0, DAILY_REVIEWS - done));
+  const ids = due.slice(0, Math.max(0, reviewsFor(today) - done));
   return { ids, done, waiting: due.length - ids.length };
 }
 

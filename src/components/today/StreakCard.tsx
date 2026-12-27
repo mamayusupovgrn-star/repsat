@@ -5,14 +5,27 @@ import { Liquid } from "../app/Liquid";
 const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
 /** Days in a row, and this week Monday to Sunday: a tank a day, full once something was practiced */
-export function StreakCard({ log, today, current, longest }: { log: ActivityLog; today: string; current: number; longest: number }) {
+export function StreakCard({
+  log,
+  today,
+  current,
+  longest,
+  testDate = null,
+}: {
+  log: ActivityLog;
+  today: string;
+  current: number;
+  longest: number;
+  /** The day of the SAT, a day of rest */
+  testDate?: string | null;
+}) {
   const [y, m, d] = today.split("-").map(Number);
   const monday = addDays(today, -((new Date(y, m - 1, d).getDay() + 6) % 7));
   const week = WEEKDAYS.map((name, i) => {
     const day = addDays(monday, i);
     const active = (log[day] ?? 0) > 0;
     const isToday = day === today;
-    const state = active ? "practiced" : isToday ? "not practiced yet" : day > today ? "still to come" : "not practiced";
+    const state = active ? "practiced" : day === testDate && day <= today ? "test day" : isToday ? "not practiced yet" : day > today ? "still to come" : "not practiced";
     return { day, letter: name[0], active, isToday, said: `${name}, ${isToday ? "today, " : ""}${state}` };
   });
   const practicedToday = (log[today] ?? 0) > 0;
@@ -25,7 +38,9 @@ export function StreakCard({ log, today, current, longest }: { log: ActivityLog;
         </h2>
         <p className="a-sub a-num">
           {current > 0 && !practicedToday
-            ? "Answer one question today to keep it going."
+            ? today === testDate
+              ? "Resting today keeps your streak."
+              : "Answer one question today to keep it going."
             : longest > current
               ? `Your best is ${longest} ${longest === 1 ? "day" : "days"}.`
               : "Any practice counts, even one question."}

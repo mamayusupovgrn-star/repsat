@@ -1,11 +1,10 @@
-import { useId, useState } from "react";
+import { useId, useState, type Ref } from "react";
 import { CalendarDays, ChevronDown } from "lucide-react";
 import { SAT_TEST_DATES } from "../../config/sat-dates";
 import { isThisWeek } from "../../progress/dates";
 import { type CompletedRunRecord, isFinished } from "../../storage/storage-schema";
 import {
   daysUntilTestDate,
-  loadTestDate,
   saveTestDate,
 } from "../../storage/storage-service";
 
@@ -57,15 +56,18 @@ function WeekDots({ done }: { done: number }) {
 
 export interface TestDateCardProps {
   runs: CompletedRunRecord[];
+  testDate: string | null;
+  onTestDate: (iso: string) => void;
+  open: boolean;
+  onOpen: (open: boolean) => void;
+  chipRef: Ref<HTMLButtonElement>;
 }
 
 /**
  * The student's SAT date as a compact chip; opening it reveals the countdown,
  * official dates to pick from and the weekly practice plan.
  */
-export function TestDateCard({ runs }: TestDateCardProps) {
-  const [testDate, setTestDate] = useState<string | null>(loadTestDate);
-  const [open, setOpen] = useState(false);
+export function TestDateCard({ runs, testDate, onTestDate, open, onOpen, chipRef }: TestDateCardProps) {
   const [editing, setEditing] = useState(false);
   const [otherDate, setOtherDate] = useState(false);
   const drawerId = useId();
@@ -77,7 +79,7 @@ export function TestDateCard({ runs }: TestDateCardProps) {
 
   const choose = (iso: string) => {
     saveTestDate(iso);
-    setTestDate(iso);
+    onTestDate(iso);
     setEditing(false);
     setOtherDate(false);
   };
@@ -99,15 +101,16 @@ export function TestDateCard({ runs }: TestDateCardProps) {
   return (
     <div className="rs-date">
       <button
+        ref={chipRef}
         type="button"
         className="rs-chip"
         aria-expanded={open}
         aria-controls={drawerId}
-        onClick={() => setOpen((value) => !value)}
+        onClick={() => onOpen(!open)}
       >
         <CalendarDays size={16} strokeWidth={1.75} aria-hidden="true" />
         {chipLabel}
-        {plan && <WeekDots done={plan.runsThisWeek} />}
+        {plan && days !== null && days > 1 && <WeekDots done={plan.runsThisWeek} />}
         <ChevronDown size={16} strokeWidth={1.75} aria-hidden="true" className="rs-chip-chev" />
       </button>
 
@@ -133,7 +136,8 @@ export function TestDateCard({ runs }: TestDateCardProps) {
                 </p>
               </div>
 
-              {days > 0 && plan && (
+              {/* The day before is for rest, not for one more module */}
+              {days > 1 && plan && (
                 <>
                   <div className="rs-panel-stat">
                     <p className="rs-label">This week</p>

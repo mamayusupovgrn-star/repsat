@@ -4,7 +4,7 @@ import { ChevronDown, X } from "lucide-react";
 import { findQuestion } from "../data/questions";
 import type { Question } from "../data/schemas/question-schema";
 import { toIsoDay } from "../progress/dates";
-import { DAILY_REVIEWS, learnedMistakes, loadMistakes, removeMistake, restoreMistake, type MistakeEntry } from "../progress/mistakes";
+import { DAILY_REVIEWS, learnedMistakes, loadMistakes, removeMistake, reviewsFor, restoreMistake, type MistakeEntry } from "../progress/mistakes";
 import { Liquid } from "../components/app/Liquid";
 import { DIFFICULTY } from "../components/practice/difficulty";
 import { snippet } from "../components/practice/snippet";
@@ -51,6 +51,9 @@ export function MistakesPage() {
   ].filter(({ rows }) => rows.length > 0);
   const dueIn = (section: string) => due.filter((row) => row.question.section === section).length;
 
+  const enough = reviewsFor(view.today);
+  const calm = enough === 0 ? "they can wait today" : enough < DAILY_REVIEWS ? `${enough} is enough today` : `${enough} a day is enough`;
+
   const remove = (id: string) => {
     const entry = removeMistake(id);
     if (entry) setRemoved((prev) => ({ ...prev, [id]: entry }));
@@ -75,7 +78,7 @@ export function MistakesPage() {
             <p className="a-panel-title a-num">{live.length > 0 ? `${due.length} due today` : view.learned.length > 0 ? "All caught up" : "Nothing to review yet"}</p>
             <p className="a-sub a-num">
               {live.length > 0
-                ? `${live.length} in your queue${due.length > DAILY_REVIEWS ? ` · ${DAILY_REVIEWS} a day is enough` : ""}`
+                ? `${live.length} in your queue${due.length > enough ? ` · ${calm}` : ""}`
                 : `${view.learned.length > 0 ? "New misses" : "Questions you miss"} in tests, topic practice or the daily question come back here.`}
               {due.length === 0 && next && ` · next review ${dayLabel(next, "short")}`}
             </p>

@@ -1,9 +1,10 @@
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { Row } from "../components/app/Row";
 import { useRunStarter } from "../components/app/useRunStarter";
 import { TestDateCard } from "../components/home/TestDateCard";
 import { KeepGoingCard } from "../components/today/KeepGoingCard";
 import { TodayPlan, type PlanItem } from "../components/today/TodayPlan";
+import { SatDay } from "../components/today/SatDay";
 import { StreakCard } from "../components/today/StreakCard";
 import { WeakTopicsCard } from "../components/today/WeakTopicsCard";
 import { computeStreak, loadActivity } from "../progress/activity";
@@ -16,8 +17,10 @@ import { buildDomainStats } from "../progress/stats";
 import { loadReviewAnswers } from "../progress/review-answers";
 import { isTaken, listTests, testResult } from "../progress/test-list";
 import { loadTopicAnswers } from "../progress/topic-answers";
+import { loadSatDays, satMoment, saveSatDays } from "../progress/sat-days";
 import { nextUp } from "../progress/next-test";
 import { greetingFor, testsThisWeek } from "../progress/today";
+import { loadTestDate } from "../storage/storage-service";
 import { usePageMeta } from "../components/app/usePageMeta";
 
 const SECTION_SIZES = { rw: "27 questions", math: "22 questions" } as const;
@@ -26,6 +29,11 @@ const SECTION_TIMES = { rw: "32 minutes", math: "35 minutes" } as const;
 export function TodayPage() {
   usePageMeta("Today");
   const { activeRun, runs, start, resumeBanner, dialogs } = useRunStarter();
+  const [testDate, setTestDate] = useState(loadTestDate);
+  const [dateOpen, setDateOpen] = useState(false);
+  const chipRef = useRef<HTMLButtonElement>(null);
+  const [over, setOver] = useState(() => loadSatDays(testDate).over);
+  const [finished, setFinished] = useState(false);
   const [view] = useState(() => {
     const now = new Date();
     const today = toIsoDay(now);
@@ -41,7 +49,7 @@ export function TodayPage() {
       now,
       today,
       daily: loadDailyAttempts()[today],
-      reviews: todaysReviews(queue, today),
+      queue,
       queued: Object.keys(queue).filter((id) => findQuestionInfo(id)).length,
       log,
       streak: computeStreak(log, today),
@@ -55,7 +63,9 @@ export function TodayPage() {
     };
   });
 
-  const { ids, done, waiting } = view.reviews;
+  const moment = over ? null : satMoment(testDate, view.today);
+  // Read again when the date changes: the days around the SAT ask for fewer
+  const { ids, done, waiting } = todaysReviews(view.queue, view.today);
   const wait = waiting > 0 ? `${waiting} more can wait until tomorrow` : null;
   const mistakes = (count: number) => `${count} ${count === 1 ? "mistake" : "mistakes"}`;
   let reviews: PlanItem = {
@@ -148,32 +158,74 @@ export function TodayPage() {
         <header>
           <p className="a-sub">{view.now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}</p>
           <h1 className="a-h1">{greetingFor(view.now)}</h1>
-          <TestDateCard runs={runs} />
+          <TestDateCard
+            runs={runs}
+            testDate={testDate}
+            onTestDate={(iso) => {
+              setTestDate(iso);
+              setOver(false);
+            }}
+            open={dateOpen}
+            onOpen={setDateOpen}
+            chipRef={chipRef}
+          />
         </header>
         {resumeBanner}
-        <TodayPlan items={items} />
-        <KeepGoingCard answers={view.answers} />
-        <StreakCard log={view.log} today={view.today} current={view.streak.current} longest={view.streak.longest} />
-        <WeakTopicsCard stats={view.stats} />
-        <section className="a-card" aria-labelledby="last-run">
-          <h2 id="last-run" className="a-h2">
-            Last test
-          </h2>
-          <ul className="a-list">
-            <li>
-              {last ? (
-                <Row
-                  title={last.title}
-                  note={new Date(last.atEpochMs).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
-                  side={testResult(last)}
-                  to={last.url}
-                />
-              ) : (
-                <Row title="Choose a module" note="No tests yet. A full module takes about 35 minutes." to="/practice#modules" />
-              )}
-            </li>
-          </ul>
-        </section>
+        {moment && testDate ? (
+          <SatDay
+            moment={moment}
+            testDate={testDate}
+            reviews={{ left: ids.length, done }}
+            dailyDone={Boolean(view.daily)}
+            practiced={view.streak.longest > 0}
+            finished={finished}
+            onFinish={() => {
+              saveSatDays(testDate, { over: true });
+              setFinished(true);
+            }}
+            onNewDate={() => {
+              setDateOpen(true);
+              chipRef.current?.focus();
+            }}
+            onGoOn={() => {
+              saveSatDays(testDate, { over: true });
+              setOver(true);
+            }}
+          />
+        ) : (
+          <>
+            <TodayPlan items={items} />
+            <KeepGoingCard answers={view.answers} />
+          </>
+        )}
+        {/* Nothing on a rest day asks for a question */}
+        {(!moment || (!finished && (moment !== "test" || view.streak.current > 0))) && (
+          <StreakCard log={view.log} today={view.today} current={view.streak.current} longest={view.streak.longest} testDate={testDate} />
+        )}
+        {!moment && (
+          <>
+            <WeakTopicsCard stats={view.stats} />
+            <section className="a-card" aria-labelledby="last-run">
+              <h2 id="last-run" className="a-h2">
+                Last test
+              </h2>
+              <ul className="a-list">
+                <li>
+                  {last ? (
+                    <Row
+                      title={last.title}
+                      note={new Date(last.atEpochMs).toLocaleDateString("en-US", { month: "short", day: "numeric" })}
+                      side={testResult(last)}
+                      to={last.url}
+                    />
+                  ) : (
+                    <Row title="Choose a module" note="No tests yet. A full module takes about 35 minutes." to="/practice#modules" />
+                  )}
+                </li>
+              </ul>
+            </section>
+          </>
+        )}
       </div>
       {dialogs}
     </>

@@ -1,7 +1,7 @@
 import { ACTIVITY_STORAGE_KEY, answeredIn, type CompletedRunRecord, isFinished } from "../storage/storage-schema";
 import { addDays, ISO_DAY, mondayOf, toIsoDay } from "./dates";
 
-/** Questions answered per local day */
+/** Questions answered per local day. A 0 is a rest day: test day without practice */
 export type ActivityLog = Record<string, number>;
 
 export function loadActivity(): ActivityLog {
@@ -47,18 +47,23 @@ export function backfillActivity(runs: CompletedRunRecord[]): void {
   saveActivity(log);
 }
 
+/** Rest on test day doesn't break the streak. Kept in the log, so it holds after a new date is set. */
+export function restOnTestDay(testDate: string | null, today: string): void {
+  if (testDate && testDate <= today && !(testDate in loadActivity())) recordActivity(testDate, 0);
+}
+
 export function computeStreak(log: ActivityLog, today: string): { current: number; longest: number } {
   const active = (day: string) => (log[day] ?? 0) > 0;
 
   let current = 0;
   // today without practice yet does not break the streak
-  for (let day = active(today) ? today : addDays(today, -1); active(day); day = addDays(day, -1)) current += 1;
+  for (let day = active(today) ? today : addDays(today, -1); day in log; day = addDays(day, -1)) current += Number(active(day));
 
   let longest = 0;
-  for (const day of Object.keys(log).filter(active)) {
-    if (active(addDays(day, -1))) continue; // not the start of a run
+  for (const day of Object.keys(log)) {
+    if (addDays(day, -1) in log) continue; // not the start of a run
     let length = 0;
-    for (let d = day; active(d); d = addDays(d, 1)) length += 1;
+    for (let d = day; d in log; d = addDays(d, 1)) length += Number(active(d));
     longest = Math.max(longest, length);
   }
   return { current, longest };

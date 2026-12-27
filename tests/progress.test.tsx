@@ -91,12 +91,13 @@ describe("Test-day countdown and since-last-run", () => {
       </MemoryRouter>,
     );
 
-    const tomorrow = new Date();
-    tomorrow.setDate(tomorrow.getDate() + 1);
+    // Two days: the day before the SAT counts no modules
+    const soon = new Date();
+    soon.setDate(soon.getDate() + 2);
     const iso = [
-      tomorrow.getFullYear(),
-      String(tomorrow.getMonth() + 1).padStart(2, "0"),
-      String(tomorrow.getDate()).padStart(2, "0"),
+      soon.getFullYear(),
+      String(soon.getMonth() + 1).padStart(2, "0"),
+      String(soon.getDate()).padStart(2, "0"),
     ].join("-");
 
     fireEvent.click(screen.getByRole("button", { name: "Set your SAT date" }));
@@ -105,15 +106,15 @@ describe("Test-day countdown and since-last-run", () => {
       target: { value: iso },
     });
 
-    expect(screen.getByText(/day to go/)).toBeInTheDocument();
+    expect(screen.getByText(/days to go/)).toBeInTheDocument();
     expect(screen.getByText(/0 of 3 modules/)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /1 day to your SAT/ })).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByRole("button", { name: /2 days to your SAT/ })).toHaveAttribute("aria-expanded", "true");
     expect(window.localStorage.getItem(TEST_DATE_STORAGE_KEY)).toBe(iso);
 
     fireEvent.click(screen.getByRole("button", { name: "Change date" }));
     expect(screen.getByRole("heading", { name: "When is your SAT?" })).toBeInTheDocument();
     fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
-    expect(screen.getByText(/day to go/)).toBeInTheDocument();
+    expect(screen.getByText(/days to go/)).toBeInTheDocument();
   });
 
   it("plans runs from the days left and this week's history", () => {

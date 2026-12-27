@@ -454,6 +454,42 @@
   color: #15181c;
 }
 
+/* A box to tick, the same round mark as something done */
+label.a-row {
+  cursor: pointer;
+}
+
+.a-check {
+  position: relative;
+  flex-shrink: 0;
+  width: 22px;
+  height: 22px;
+  margin: 0;
+  appearance: none;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+  cursor: pointer;
+  transition: background-color 0.25s, border-color 0.25s;
+}
+
+.a-check:checked {
+  border-color: var(--lime);
+  background-color: var(--lime);
+}
+
+.a-check:checked::after {
+  content: "";
+  position: absolute;
+  inset: 3px 6px 5px;
+  border: solid #15181c;
+  border-width: 0 2px 2px 0;
+  rotate: 45deg;
+}
+
+.a-list + .a-link {
+  margin-top: 8px;
+}
+
 /* ---------- The panel: the one thing to do next ---------- */
 .a-panel {
   margin-top: 40px;
@@ -555,6 +591,15 @@
 /* Grey is too faint once the liquid is behind it */
 .a-next > .a-liquid ~ * .a-sub {
   color: color-mix(in srgb, var(--ink) 82%, var(--wave));
+}
+
+/* Good luck: the only thing on the page */
+.a-next.a-luck {
+  min-height: 300px;
+}
+
+.a-luck .a-panel-title {
+  font-size: clamp(44px, 7vw, 68px);
 }
 
 .a-next + .a-list {
