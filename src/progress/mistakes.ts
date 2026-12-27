@@ -128,11 +128,12 @@ export function answerMistake(id: string, correct: boolean, today: string): "pro
 
 /** answerMistake, and what to tell the student about it */
 export function reviewMistake(id: string, correct: boolean, today: string): string | { note: string; learned: number } {
+  const lost = (loadMistakes()[id]?.box ?? 1) > 1;
   const outcome = answerMistake(id, correct, today);
   if (outcome === "mastered") return { note: "Learned", learned: learnedMistakes().length };
-  if (outcome === "reset") return "Back to step 1. It returns tomorrow.";
-  const box = loadMistakes()[id]?.box;
-  return `Moved to step ${box} of 3. Next review in ${box === 2 ? 3 : 7} days.`;
+  if (outcome === "reset") return `${lost ? "Back to 0 of 3. " : ""}It returns tomorrow.`;
+  const right = loadMistakes()[id].box - 1;
+  return `Right ${right} of 3 times. Next review in ${right === 1 ? 3 : 7} days.`;
 }
 
 /** What a try outside the schedule tells the student */

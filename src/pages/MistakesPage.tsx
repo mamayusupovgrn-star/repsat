@@ -72,11 +72,11 @@ export function MistakesPage() {
       <div className={view.learned.length > 0 ? "a-score" : undefined}>
         <section className="a-panel a-next" aria-label="Due today">
           <div>
-            <p className="a-panel-title a-num">{live.length > 0 ? `${due.length} due today` : "Nothing to review yet"}</p>
+            <p className="a-panel-title a-num">{live.length > 0 ? `${due.length} due today` : view.learned.length > 0 ? "All caught up" : "Nothing to review yet"}</p>
             <p className="a-sub a-num">
               {live.length > 0
                 ? `${live.length} in your queue${due.length > DAILY_REVIEWS ? ` · ${DAILY_REVIEWS} a day is enough` : ""}`
-                : "Questions you miss in tests, topic practice or the daily question come back here."}
+                : `${view.learned.length > 0 ? "New misses" : "Questions you miss"} in tests, topic practice or the daily question come back here.`}
               {due.length === 0 && next && ` · next review ${dayLabel(next, "short")}`}
             </p>
             {due.length === 0 && live.length > 0 && (

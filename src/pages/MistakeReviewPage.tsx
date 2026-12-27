@@ -39,7 +39,9 @@ export function MistakeReviewPage() {
       .filter((question) => !section || question.section === section);
     return { questions, practiceOnly, waiting: share?.waiting ?? 0 };
   });
-  const exit = () => navigate("/mistakes");
+  // Today's share was started on Today, and the next task is there
+  const from = params.get("today") === "1" ? { to: "/app", name: "Today" } : { to: "/mistakes", name: "Mistakes" };
+  const exit = () => navigate(from.to);
   const title = session.practiceOnly ? "Mistakes practice" : "Mistakes review";
 
   if (session.questions.length === 0) {
@@ -54,8 +56,8 @@ export function MistakeReviewPage() {
               ? `${session.waiting} more can wait until tomorrow.`
               : "Missed questions come back the same day or the next, 3 days later, then 7 days after that."}
           </p>
-          <Link to="/mistakes" className="a-btn a-btn-primary">
-            Back to Mistakes
+          <Link to={from.to} className="a-btn a-btn-primary">
+            Back to {from.name}
           </Link>
         </section>
       </PlayerFrame>

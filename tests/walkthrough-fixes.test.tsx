@@ -94,7 +94,7 @@ describe("the missed questions of a skill", () => {
     expect(screen.queryByText("Explanation")).toBeNull();
     choose(second, true);
     press("Check");
-    expect(screen.getByText("Moved to step 2 of 3. Next review in 3 days.")).toBeInTheDocument();
+    expect(screen.getByText("Right 1 of 3 times. Next review in 3 days.")).toBeInTheDocument();
     press("Next");
     choose(third, false);
     press("Check");

@@ -5,7 +5,7 @@ import { RouterProvider } from "react-router/dom";
 import type { Question } from "../src/data/schemas/question-schema";
 import { loadActivity } from "../src/progress/activity";
 import { addDays, toIsoDay } from "../src/progress/dates";
-import { addMistakes, loadMistakes } from "../src/progress/mistakes";
+import { addMistakes, answerMistake, loadMistakes, reviewMistake } from "../src/progress/mistakes";
 import { settleReviewAnswers } from "../src/progress/settle";
 import { saveTopicAnswers } from "../src/progress/topic-answers";
 import { routes } from "../src/routes";
@@ -132,7 +132,7 @@ describe("a question opened from the mistakes list", () => {
     await screen.findByText("Mistakes review");
     choose(first, true);
     press("Check");
-    expect(screen.getByText("Moved to step 2 of 3. Next review in 3 days.")).toBeInTheDocument();
+    expect(screen.getByText("Right 1 of 3 times. Next review in 3 days.")).toBeInTheDocument();
     expect(step(first)).toBe(2);
   });
 
@@ -145,6 +145,56 @@ describe("a question opened from the mistakes list", () => {
     press("Check");
     expect(screen.getByText("Practice only. Its review schedule stays the same.")).toBeInTheDocument();
     expect(step(first)).toBe(1);
+  });
+});
+
+describe("what a review says", () => {
+  it("counts right answers as the list does", () => {
+    addMistakes([first.id], today);
+    expect(reviewMistake(first.id, false, today)).toBe("It returns tomorrow.");
+    expect(reviewMistake(first.id, true, today)).toBe("Right 1 of 3 times. Next review in 3 days.");
+    expect(reviewMistake(first.id, true, today)).toBe("Right 2 of 3 times. Next review in 7 days.");
+    expect(reviewMistake(first.id, false, today)).toBe("Back to 0 of 3. It returns tomorrow.");
+  });
+});
+
+describe("a review started from Today", () => {
+  const TODAY = `${REVIEW}?today=1`;
+
+  it("ends on Today, after its results and after Exit", async () => {
+    addMistakes([first.id, second.id], today);
+    const router = await open("/app", TODAY);
+    choose(first, true);
+    press("Next");
+    choose(second, true);
+    press("Finish review");
+    press("Done");
+    await screen.findByRole("list", { name: "The rest of today" });
+    expect(router.state.location.pathname).toBe("/app");
+
+    addMistakes([third.id], today);
+    await act(() => router.navigate(TODAY));
+    press("Exit practice");
+    await screen.findByRole("list", { name: "The rest of today" });
+    expect(router.state.location.pathname).toBe("/app");
+  });
+
+  it("leads back to Today when nothing is left", async () => {
+    await open(TODAY);
+    expect(screen.getByRole("link", { name: "Back to Today" })).toHaveAttribute("href", "/app");
+    await open(REVIEW);
+    expect(screen.getByRole("link", { name: "Back to Mistakes" })).toHaveAttribute("href", "/mistakes");
+  });
+});
+
+describe("the Mistakes page once everything is learned", () => {
+  it("says so instead of nothing yet", async () => {
+    addMistakes([first.id], today);
+    for (let i = 0; i < 3; i++) answerMistake(first.id, true, today);
+    await open("/mistakes");
+    expect(screen.getByText("All caught up")).toBeInTheDocument();
+    expect(screen.getByText("New misses in tests, topic practice or the daily question come back here.")).toBeInTheDocument();
+    expect(screen.queryByText("Nothing to review yet")).not.toBeInTheDocument();
   });
 });
 
