@@ -681,6 +681,81 @@
       "explanation": "Choice D is correct. The expression $(x + 5)^2$ means $(x + 5)(x + 5)$. Multiplying gives $x^2 + 5x + 5x + 25 = x^2 + 10x + 25$.\n\nChoice A is incorrect. This multiplies $5$ by $2$ instead of squaring it, and it leaves out the middle term, $10x$.\n\nChoice B is incorrect. This squares each term but leaves out the middle term, $10x$.\n\nChoice C is incorrect. This includes $5x$ only once. The product has two terms equal to $5x$."
     },
     {
+      "id": "M-1672",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Which expression is equivalent to $\\frac{12x^5y^2}{4x^2y}$, where $x > 0$ and $y > 0$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$3x^3y$"
+        },
+        {
+          "id": "B",
+          "text": "$3x^7y^3$"
+        },
+        {
+          "id": "C",
+          "text": "$8x^3y$"
+        },
+        {
+          "id": "D",
+          "text": "$8x^7y^3$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Divide the coefficients and subtract the exponents of each variable: $\\frac{12}{4} = 3$, $\\frac{x^5}{x^2} = x^{5 - 2} = x^3$, and $\\frac{y^2}{y} = y^{2 - 1} = y$. The result is $3x^3y$.\n\nChoice B is incorrect. This results from adding the exponents instead of subtracting them.\n\nChoice C is incorrect. This results from subtracting the coefficients, $12 - 4$, instead of dividing them.\n\nChoice D is incorrect. This results from subtracting the coefficients instead of dividing them and adding the exponents instead of subtracting them."
+    },
+    {
+      "id": "M-1673",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "The expression $3x(2x + 7)$ is equivalent to $6x^2 + bx$, where $b$ is a constant. What is the value of $b$?",
+      "acceptedAnswers": {
+        "exactRational": "21",
+        "acceptedDecimals": [
+          "21"
+        ],
+        "displayAnswer": "21"
+      },
+      "explanation": "Multiply $3x$ by each term in the parentheses: $3x(2x + 7) = (3x)(2x) + (3x)(7) = 6x^2 + 21x$. So $b = 21$."
+    },
+    {
+      "id": "M-1674",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Which expression is equivalent to $\\frac{x^2 + 7x}{x + 7}$, where $x > 0$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$x^2$"
+        },
+        {
+          "id": "B",
+          "text": "$x + 7$"
+        },
+        {
+          "id": "C",
+          "text": "$2x$"
+        },
+        {
+          "id": "D",
+          "text": "$x$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Both terms in the numerator have a factor of $x$, so $x^2 + 7x = x(x + 7)$. Then $\\frac{x(x + 7)}{x + 7} = x$.\n\nChoice A is incorrect. This results from crossing out $7x$ and $7$. Only a factor of the whole numerator and the whole denominator can be canceled.\n\nChoice B is incorrect. This is the factor that cancels, not the factor that is left.\n\nChoice C is incorrect. This results from dividing $x^2$ by $x$ and $7x$ by $7$ and adding the results. The whole numerator must be divided by the whole denominator."
+    },
+    {
       "id": "M-0102",
       "section": "math",
       "domain": "Advanced Math",
