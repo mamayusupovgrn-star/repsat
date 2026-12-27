@@ -655,6 +655,81 @@
       "explanation": "Choice C is correct. For $(3, 4)$, the inequality becomes $4 \\ge 3 + 2$, or $4 \\ge 5$, which is false. So $(3, 4)$ is not a solution.\n\nChoice A is incorrect. This ordered pair is a solution, because $0 \\ge -4 + 2$, or $0 \\ge -2$, is true.\n\nChoice B is incorrect. This ordered pair is a solution, because $2 \\ge 0 + 2$, or $2 \\ge 2$, is true.\n\nChoice D is incorrect. This ordered pair is a solution, because $5 \\ge 1 + 2$, or $5 \\ge 3$, is true."
     },
     {
+      "id": "M-1542",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Which of the following describes all solutions to the inequality $-4x < 20$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$x < -5$"
+        },
+        {
+          "id": "B",
+          "text": "$x > -5$"
+        },
+        {
+          "id": "C",
+          "text": "$x < 5$"
+        },
+        {
+          "id": "D",
+          "text": "$x > 5$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Dividing both sides by $-4$ gives $x > -5$. The direction of the inequality sign changes because both sides are divided by a negative number.\n\nChoice A is incorrect. This does not change the direction of the inequality sign. For example, when $x = -6$, the left side is $24$, which is not less than $20$.\n\nChoice C is incorrect. This includes values such as $x = -6$, which makes the left side $24$, and $24$ is not less than $20$.\n\nChoice D is incorrect. This leaves out solutions such as $x = 0$, which makes the left side $0$."
+    },
+    {
+      "id": "M-1543",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "What is the least integer value of $x$ that satisfies the inequality $\\frac{x}{2} > 7$?",
+      "acceptedAnswers": {
+        "exactRational": "15",
+        "acceptedDecimals": [
+          "15"
+        ],
+        "displayAnswer": "15"
+      },
+      "explanation": "Multiplying both sides by $2$ gives $x > 14$. The value $14$ is not a solution, so the least integer that satisfies the inequality is $15$."
+    },
+    {
+      "id": "M-1544",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A parking lot has $120$ spaces. There are $c$ cars and $m$ motorcycles in the lot, and each of them takes up one space. At least $15$ spaces are empty. Which inequality represents this situation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$c + m \\le 105$"
+        },
+        {
+          "id": "B",
+          "text": "$c + m \\ge 105$"
+        },
+        {
+          "id": "C",
+          "text": "$c + m \\le 120$"
+        },
+        {
+          "id": "D",
+          "text": "$c + m \\le 135$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. At least $15$ of the $120$ spaces are empty, so at most $120 - 15 = 105$ spaces are taken. The number of spaces taken is $c + m$, so $c + m \\le 105$.\n\nChoice B is incorrect. This means that at least $105$ spaces are taken, so at most $15$ spaces are empty.\n\nChoice C is incorrect. This allows all $120$ spaces to be taken, which would leave no empty spaces.\n\nChoice D is incorrect. This adds $15$ to the number of spaces instead of subtracting it."
+    },
+    {
       "id": "M-0061",
       "section": "math",
       "domain": "Algebra",
@@ -1268,6 +1343,120 @@
         "displayAnswer": "3"
       },
       "explanation": "For a value of $y$ to exist, $x + 2$ must be less than or equal to $-2x + 11$. From $x + 2 \\le -2x + 11$, $3x \\le 9$, so $x \\le 3$. When $x = 3$, both inequalities are satisfied by $y = 5$, so the greatest possible value of $x$ is $3$."
+    },
+    {
+      "id": "M-1545",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A plant grows best when the temperature is from $10$ degrees Celsius to $25$ degrees Celsius. A temperature of $C$ degrees Celsius is equal to $\\frac{9}{5}C + 32$ degrees Fahrenheit. Which inequality gives all the temperatures $F$, in degrees Fahrenheit, at which the plant grows best?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$18 \\le F \\le 45$"
+        },
+        {
+          "id": "B",
+          "text": "$42 \\le F \\le 57$"
+        },
+        {
+          "id": "C",
+          "text": "$50 \\le F \\le 77$"
+        },
+        {
+          "id": "D",
+          "text": "$75.6 \\le F \\le 102.6$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. When $C = 10$, $F = \\frac{9}{5}(10) + 32 = 50$. When $C = 25$, $F = \\frac{9}{5}(25) + 32 = 77$. The value of $F$ increases as $C$ increases, so $50 \\le F \\le 77$.\n\nChoice A is incorrect. This multiplies each temperature by $\\frac{9}{5}$ but does not add $32$.\n\nChoice B is incorrect. This adds $32$ to each temperature but does not multiply by $\\frac{9}{5}$.\n\nChoice D is incorrect. This adds $32$ first and then multiplies by $\\frac{9}{5}$."
+    },
+    {
+      "id": "M-1546",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A student has $9$ days to finish a book that has $320$ pages. The student reads $50$ pages on the first day and will read the same whole number of pages on each of the other $8$ days. What is the least number of pages that the student must read on each of these $8$ days to finish the book in time?",
+      "acceptedAnswers": {
+        "exactRational": "34",
+        "acceptedDecimals": [
+          "34"
+        ],
+        "displayAnswer": "34"
+      },
+      "explanation": "If the student reads $p$ pages on each of the other $8$ days, then $50 + 8p \\ge 320$. So $8p \\ge 270$ and $p \\ge 33.75$. The least whole number that satisfies this inequality is $34$."
+    },
+    {
+      "id": "M-1547",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The shaded region in the graph shows all the solutions to a system of inequalities. Which of the following is the system?",
+      "assets": [
+        {
+          "id": "M-1547-SVG1",
+          "kind": "svg",
+          "title": "Solutions to a system of inequalities",
+          "altText": "Two solid lines in the xy-plane. One rises from left to right and passes through the points (0, 1) and (2, 3). The other falls from left to right and passes through the points (2, 3) and (5, 0). The region that is below both lines is shaded. It contains the origin.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 350 332\" width=\"350\" height=\"332\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"350\" height=\"332\" fill=\"#FAFAFA\"/><polygon points=\"46,298 46,268 196,118 316,238 316,298\" fill=\"#E6EDF8\"/><g stroke=\"#C8CCD2\" stroke-width=\"1\"><line x1=\"46\" y1=\"28\" x2=\"46\" y2=\"298\"/><line x1=\"76\" y1=\"28\" x2=\"76\" y2=\"298\"/><line x1=\"106\" y1=\"28\" x2=\"106\" y2=\"298\"/><line x1=\"136\" y1=\"28\" x2=\"136\" y2=\"298\"/><line x1=\"166\" y1=\"28\" x2=\"166\" y2=\"298\"/><line x1=\"196\" y1=\"28\" x2=\"196\" y2=\"298\"/><line x1=\"226\" y1=\"28\" x2=\"226\" y2=\"298\"/><line x1=\"256\" y1=\"28\" x2=\"256\" y2=\"298\"/><line x1=\"286\" y1=\"28\" x2=\"286\" y2=\"298\"/><line x1=\"316\" y1=\"28\" x2=\"316\" y2=\"298\"/><line x1=\"46\" y1=\"298\" x2=\"316\" y2=\"298\"/><line x1=\"46\" y1=\"268\" x2=\"316\" y2=\"268\"/><line x1=\"46\" y1=\"238\" x2=\"316\" y2=\"238\"/><line x1=\"46\" y1=\"208\" x2=\"316\" y2=\"208\"/><line x1=\"46\" y1=\"178\" x2=\"316\" y2=\"178\"/><line x1=\"46\" y1=\"148\" x2=\"316\" y2=\"148\"/><line x1=\"46\" y1=\"118\" x2=\"316\" y2=\"118\"/><line x1=\"46\" y1=\"88\" x2=\"316\" y2=\"88\"/><line x1=\"46\" y1=\"58\" x2=\"316\" y2=\"58\"/><line x1=\"46\" y1=\"28\" x2=\"316\" y2=\"28\"/></g><line x1=\"40\" y1=\"208\" x2=\"324\" y2=\"208\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"136\" y1=\"304\" x2=\"136\" y2=\"20\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><polygon points=\"330,208 322,204 322,212\" fill=\"#1B2264\"/><polygon points=\"136,14 132,22 140,22\" fill=\"#1B2264\"/><text x=\"330\" y=\"199\" font-family=\"Roboto, sans-serif\" font-size=\"14\" font-style=\"italic\" fill=\"#1B2264\">x</text><text x=\"146\" y=\"20\" font-family=\"Roboto, sans-serif\" font-size=\"14\" font-style=\"italic\" fill=\"#1B2264\">y</text><line x1=\"46\" y1=\"268\" x2=\"286\" y2=\"28\" stroke=\"#1B2264\" stroke-width=\"2.5\"/><line x1=\"106\" y1=\"28\" x2=\"316\" y2=\"238\" stroke=\"#1B2264\" stroke-width=\"2.5\"/><text x=\"46\" y=\"223\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">−3</text><text x=\"76\" y=\"223\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">−2</text><text x=\"106\" y=\"223\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">−1</text><text x=\"166\" y=\"223\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">1</text><text x=\"196\" y=\"223\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">2</text><text x=\"226\" y=\"223\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">3</text><text x=\"256\" y=\"223\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">4</text><text x=\"286\" y=\"223\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">5</text><text x=\"316\" y=\"223\" text-anchor=\"middle\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">6</text><text x=\"129\" y=\"302\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">−3</text><text x=\"129\" y=\"272\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">−2</text><text x=\"129\" y=\"242\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">−1</text><text x=\"129\" y=\"182\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">1</text><text x=\"129\" y=\"152\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">2</text><text x=\"129\" y=\"122\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">3</text><text x=\"129\" y=\"92\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">4</text><text x=\"129\" y=\"62\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">5</text><text x=\"129\" y=\"32\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">6</text><text x=\"129\" y=\"223\" text-anchor=\"end\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" stroke=\"#FAFAFA\" stroke-width=\"3\" paint-order=\"stroke\">0</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$y \\ge x + 1$ and $y \\ge -x + 5$"
+        },
+        {
+          "id": "B",
+          "text": "$y \\ge x + 1$ and $y \\le -x + 5$"
+        },
+        {
+          "id": "C",
+          "text": "$y \\le x + 1$ and $y \\ge -x + 5$"
+        },
+        {
+          "id": "D",
+          "text": "$y \\le x + 1$ and $y \\le -x + 5$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The line that rises has the equation $y = x + 1$, and the line that falls has the equation $y = -x + 5$. The shaded region is below both lines, so $y \\le x + 1$ and $y \\le -x + 5$. The point $(0, 0)$ checks: $0 \\le 1$ and $0 \\le 5$.\n\nChoice A is incorrect. These are the points on or above both lines.\n\nChoice B is incorrect. These are the points on or above the line that rises and on or below the line that falls. The point $(0, 0)$ is shaded, but it is not a solution to $y \\ge x + 1$.\n\nChoice C is incorrect. These are the points on or below the line that rises and on or above the line that falls. The point $(0, 0)$ is shaded, but it is not a solution to $y \\ge -x + 5$."
+    },
+    {
+      "id": "M-1548",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, the point $(2, k)$ is a solution to the inequality $3x - 4y \\ge 18$, where $k$ is a constant. Which of the following describes all possible values of $k$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$k \\le -6$"
+        },
+        {
+          "id": "B",
+          "text": "$k \\le -3$"
+        },
+        {
+          "id": "C",
+          "text": "$k \\ge -3$"
+        },
+        {
+          "id": "D",
+          "text": "$k \\ge 3$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Substituting $2$ for $x$ and $k$ for $y$ gives $6 - 4k \\ge 18$. Subtracting $6$ from both sides gives $-4k \\ge 12$. Dividing both sides by $-4$ changes the direction of the inequality sign, so $k \\le -3$.\n\nChoice A is incorrect. This results from adding $6$ to $18$ instead of subtracting it, which gives $-4k \\ge 24$.\n\nChoice C is incorrect. This does not change the direction of the inequality sign when both sides are divided by $-4$.\n\nChoice D is incorrect. This leaves out the negative sign in $-4k$. When $k = 3$, the left side is $6 - 12 = -6$, which is less than $18$."
     },
     {
       "id": "M-0067",
@@ -1914,6 +2103,81 @@
       ],
       "correctAnswer": "D",
       "explanation": "Choice D is correct. The two boundary lines cross where $x + 4 = -2x - 2$, at $(-2, 2)$. A solution must have $x + 4 < -2x - 2$, so $x < -2$. That rules out Quadrants I and IV. To the left of $x = -2$, there are solutions above the $x$-axis, such as $(-4, 1)$, and below it, such as $(-10, -5)$.\n\nChoice A is incorrect. There are also solutions in Quadrant III. For example, $(-10, -5)$ satisfies both inequalities, since $-5 > -6$ and $-5 < 18$.\n\nChoice B is incorrect. Every solution has $x < -2$, so there are no solutions in Quadrant I.\n\nChoice C is incorrect. Every solution has $x < -2$, so there are no solutions in Quadrant IV."
+    },
+    {
+      "id": "M-1549",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "$$x \\ge 2a - 5$$\n\n$$x \\le 10 - a$$\n\nIn the given system of inequalities, $a$ is an integer constant. If exactly $4$ integer values of $x$ satisfy the system, what is the value of $a$?",
+      "acceptedAnswers": {
+        "exactRational": "4",
+        "acceptedDecimals": [
+          "4"
+        ],
+        "displayAnswer": "4"
+      },
+      "explanation": "Since $a$ is an integer, $2a - 5$ and $10 - a$ are integers too. The number of integers from $2a - 5$ to $10 - a$, including both, is $(10 - a) - (2a - 5) + 1 = 16 - 3a$. Setting $16 - 3a = 4$ gives $a = 4$. When $a = 4$, the system is $3 \\le x \\le 6$, and the integer solutions are $3$, $4$, $5$, and $6$."
+    },
+    {
+      "id": "M-1550",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A truck carries at least $3.5$ tons and at most $4$ tons of sand on each trip. In $n$ trips, the truck carries a total of exactly $70$ tons of sand. How many different values of $n$ are possible?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2$"
+        },
+        {
+          "id": "B",
+          "text": "$3$"
+        },
+        {
+          "id": "C",
+          "text": "$4$"
+        },
+        {
+          "id": "D",
+          "text": "$5$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. In $n$ trips, the truck carries at least $3.5n$ tons and at most $4n$ tons, so $3.5n \\le 70 \\le 4n$. The first inequality gives $n \\le 20$, and the second gives $n \\ge 17.5$. The number of trips is an integer, so $n$ can be $18$, $19$, or $20$. There are $3$ possible values.\n\nChoice A is incorrect. This leaves out $n = 20$. The truck can carry exactly $3.5$ tons on each of $20$ trips, for a total of $70$ tons.\n\nChoice C is incorrect. This includes $n = 17$. In $17$ trips, the truck can carry at most $17(4) = 68$ tons.\n\nChoice D is incorrect. This includes $n = 17$ and $n = 21$. In $17$ trips, the truck can carry at most $68$ tons, and in $21$ trips, it must carry at least $73.5$ tons."
+    },
+    {
+      "id": "M-1551",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "$$ax + b > bx + a$$\n\nIn the given inequality, $a$ and $b$ are constants, and $a < b$. Which of the following describes all solutions to the inequality?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$x > 1$"
+        },
+        {
+          "id": "B",
+          "text": "$x > -1$"
+        },
+        {
+          "id": "C",
+          "text": "$x < 1$"
+        },
+        {
+          "id": "D",
+          "text": "$x < -1$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Subtracting $bx$ and $b$ from both sides gives $ax - bx > a - b$, or $(a - b)x > a - b$. Since $a < b$, $a - b$ is negative. Dividing both sides by a negative number changes the direction of the inequality sign, so $x < 1$.\n\nChoice A is incorrect. This does not change the direction of the inequality sign when both sides are divided by $a - b$, which is negative.\n\nChoice B is incorrect. If $a = 0$ and $b = 1$, the inequality is $1 > x$. The value $x = 2$ is greater than $-1$, but it is not a solution.\n\nChoice D is incorrect. This leaves out solutions such as $x = 0$. When $x = 0$, the inequality is $b > a$, which is true."
     }
   ]
 }

@@ -655,6 +655,81 @@
       "explanation": "Choice A is correct. Every point on the graph of $x = -2$ has an $x$-coordinate of $-2$. Substituting $-2$ for $x$ in the second equation gives $y = 3(-2) + 1 = -5$. So the graphs intersect at $(-2, -5)$.\n\nChoice B is incorrect. This uses $3(-2) = 6$, but the product is $-6$.\n\nChoice C is incorrect. This is the point on the graph of $y = 3x + 1$ where $y$ is $-2$, not where $x$ is $-2$.\n\nChoice D is incorrect. This is the $y$-intercept of the graph of $y = 3x + 1$. It is not on the graph of $x = -2$."
     },
     {
+      "id": "M-1552",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "$$y = x + 4$$\n\n$$2x + y = 19$$\n\nThe solution to the given system of equations is $(x, y)$. What is the value of $y$?",
+      "acceptedAnswers": {
+        "exactRational": "9",
+        "acceptedDecimals": [
+          "9"
+        ],
+        "displayAnswer": "9"
+      },
+      "explanation": "Substituting $x + 4$ for $y$ in the second equation gives $2x + x + 4 = 19$, or $3x + 4 = 19$. So $3x = 15$ and $x = 5$. Then $y = 5 + 4 = 9$."
+    },
+    {
+      "id": "M-1553",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, the graphs of the two linear equations in a system are lines that intersect only at the point $(3, -2)$. Which statement about the solutions $(x, y)$ to the system is true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "There are no solutions."
+        },
+        {
+          "id": "B",
+          "text": "There is exactly one solution, $(3, -2)$."
+        },
+        {
+          "id": "C",
+          "text": "There are exactly two solutions, $(3, 0)$ and $(0, -2)$."
+        },
+        {
+          "id": "D",
+          "text": "There are infinitely many solutions, including $(3, -2)$."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. A solution to a system is a point that is on the graphs of both equations. The lines intersect only at $(3, -2)$, so this is the only solution.\n\nChoice A is incorrect. A system has no solution when the lines do not intersect.\n\nChoice C is incorrect. The numbers $3$ and $-2$ are the $x$- and $y$-coordinates of one solution, not two separate solutions.\n\nChoice D is incorrect. A system has infinitely many solutions when both equations have the same line as their graph. These lines have only one point in common."
+    },
+    {
+      "id": "M-1554",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The length of a rectangle is $5$ centimeters greater than its width. The perimeter of the rectangle is $38$ centimeters. Which system of equations can be used to find the length $\\ell$ and the width $w$, in centimeters, of the rectangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\ell = w + 5$ and $\\ell + w = 38$"
+        },
+        {
+          "id": "B",
+          "text": "$w = \\ell + 5$ and $2\\ell + 2w = 38$"
+        },
+        {
+          "id": "C",
+          "text": "$\\ell = 5w$ and $2\\ell + 2w = 38$"
+        },
+        {
+          "id": "D",
+          "text": "$\\ell = w + 5$ and $2\\ell + 2w = 38$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The length is $5$ centimeters greater than the width, so $\\ell = w + 5$. A rectangle has two sides of length $\\ell$ and two sides of length $w$, so its perimeter is $2\\ell + 2w$, and $2\\ell + 2w = 38$.\n\nChoice A is incorrect. The sum $\\ell + w$ is only half of the perimeter.\n\nChoice B is incorrect. The equation $w = \\ell + 5$ means that the width is $5$ centimeters greater than the length.\n\nChoice C is incorrect. The equation $\\ell = 5w$ means that the length is $5$ times the width."
+    },
+    {
       "id": "M-0079",
       "section": "math",
       "domain": "Algebra",
@@ -1345,6 +1420,110 @@
       "explanation": "Choice C is correct. If $x$ is the number of pounds of $\\$8$ beans and $y$ is the number of pounds of $\\$13$ beans, then $x + y = 20$ and $8x + 13y = 20(10) = 200$. Multiplying the first equation by $8$ gives $8x + 8y = 160$. Subtracting this from the second equation gives $5y = 40$, so $y = 8$ and $x = 12$.\n\nChoice A is incorrect. This is the number of pounds of $\\$13$ beans.\n\nChoice B is incorrect. With $10$ pounds of each kind, the mixture would cost $\\$10.50$ per pound.\n\nChoice D is incorrect. With $15$ pounds of $\\$8$ beans and $5$ pounds of $\\$13$ beans, the mixture would cost $\\$9.25$ per pound."
     },
     {
+      "id": "M-1555",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "$$0.2x + 0.5y = 8$$\n\n$$x - y = 5$$\n\nThe solution to the given system of equations is $(x, y)$. What is the value of $y$?",
+      "acceptedAnswers": {
+        "exactRational": "10",
+        "acceptedDecimals": [
+          "10"
+        ],
+        "displayAnswer": "10"
+      },
+      "explanation": "The second equation gives $x = y + 5$. Substituting this in the first equation gives $0.2(y + 5) + 0.5y = 8$, or $0.7y + 1 = 8$. So $0.7y = 7$ and $y = 10$."
+    },
+    {
+      "id": "M-1556",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "$$ax + y = 11$$\n\n$$2x + by = 17$$\n\nIn the given system of equations, $a$ and $b$ are constants. The solution to the system is $(4, 3)$. What is the value of $a + b$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2$"
+        },
+        {
+          "id": "B",
+          "text": "$5$"
+        },
+        {
+          "id": "C",
+          "text": "$6$"
+        },
+        {
+          "id": "D",
+          "text": "$8$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Substituting $4$ for $x$ and $3$ for $y$ in the first equation gives $4a + 3 = 11$, so $4a = 8$ and $a = 2$. In the second equation, $8 + 3b = 17$, so $3b = 9$ and $b = 3$. Therefore, $a + b = 5$.\n\nChoice A is incorrect. This is the value of $a$, not of $a + b$.\n\nChoice C is incorrect. This is the value of $ab$, not of $a + b$.\n\nChoice D is incorrect. This is the value of $4a$. Dividing by $4$ gives $a = 2$, and $b = 3$ must still be added."
+    },
+    {
+      "id": "M-1557",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "An oak tree is now $4$ times as old as a maple tree. In $10$ years, the oak tree will be $3$ times as old as the maple tree. How old, in years, is the oak tree now?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$20$"
+        },
+        {
+          "id": "B",
+          "text": "$30$"
+        },
+        {
+          "id": "C",
+          "text": "$80$"
+        },
+        {
+          "id": "D",
+          "text": "$90$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Let $k$ be the age of the oak tree and $m$ the age of the maple tree now, in years. Then $k = 4m$ and $k + 10 = 3(m + 10)$. Substituting $4m$ for $k$ gives $4m + 10 = 3m + 30$, so $m = 20$ and $k = 4(20) = 80$.\n\nChoice A is incorrect. This is the age of the maple tree now.\n\nChoice B is incorrect. This is the age that the maple tree will be in $10$ years.\n\nChoice D is incorrect. This is the age that the oak tree will be in $10$ years."
+    },
+    {
+      "id": "M-1558",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Which of the following systems of equations has no solution?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$y = 2x + 3$ and $4x - 2y = 1$"
+        },
+        {
+          "id": "B",
+          "text": "$y = 2x + 3$ and $4x - 2y = -6$"
+        },
+        {
+          "id": "C",
+          "text": "$y = 2x + 3$ and $4x + 2y = 1$"
+        },
+        {
+          "id": "D",
+          "text": "$y = 2x + 3$ and $y = -2x + 3$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Substituting $2x + 3$ for $y$ in $4x - 2y = 1$ gives $4x - 2(2x + 3) = 1$, or $-6 = 1$. This is never true, so the system has no solution. The graphs of the equations are parallel lines.\n\nChoice B is incorrect. Substituting $2x + 3$ for $y$ gives $-6 = -6$, which is always true. This system has infinitely many solutions.\n\nChoice C is incorrect. The slopes of the lines are $2$ and $-2$. The lines intersect at one point, so this system has exactly one solution.\n\nChoice D is incorrect. The slopes of the lines are $2$ and $-2$. The lines intersect at $(0, 3)$, so this system has exactly one solution."
+    },
+    {
       "id": "M-0085",
       "section": "math",
       "domain": "Algebra",
@@ -1951,6 +2130,81 @@
         "displayAnswer": "4"
       },
       "explanation": "Multiplying the second equation by $3$ gives $12x + 3y = 3b$. Adding the first equation gives $14x = a + 3b$, so $x = \\frac{a + 3b}{14}$. When $a$ and $b$ each increase by $14$, the numerator increases by $14 + 3(14) = 56$, so $x$ increases by $\\frac{56}{14} = 4$."
+    },
+    {
+      "id": "M-1559",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A theater sold floor seats for $\\$40$ each and balcony seats for $\\$25$ each. Total sales were $\\$8{,}900$. If each floor seat had cost $\\$5$ more and each balcony seat had cost $\\$5$ less, the same numbers of seats would have brought in $\\$300$ more. How many balcony seats did the theater sell?",
+      "acceptedAnswers": {
+        "exactRational": "100",
+        "acceptedDecimals": [
+          "100"
+        ],
+        "displayAnswer": "100"
+      },
+      "explanation": "Let $f$ be the number of floor seats and $b$ the number of balcony seats. Then $40f + 25b = 8{,}900$. The changes in price would add $5f$ dollars and take away $5b$ dollars, so $5f - 5b = 300$, or $f = b + 60$. Substituting gives $40(b + 60) + 25b = 8{,}900$, so $65b + 2{,}400 = 8{,}900$. Then $65b = 6{,}500$ and $b = 100$."
+    },
+    {
+      "id": "M-1560",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "$$ax + by = 17$$\n\n$$bx + ay = 11$$\n\nIn the given system of equations, $a$ and $b$ are constants, and the only solution to the system is $(3, 1)$. What is the solution $(x, y)$ to the system $ax + by = 11$ and $bx + ay = 17$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$(-3, -1)$"
+        },
+        {
+          "id": "B",
+          "text": "$(-1, -3)$"
+        },
+        {
+          "id": "C",
+          "text": "$(1, 3)$"
+        },
+        {
+          "id": "D",
+          "text": "$(3, 1)$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Since $(3, 1)$ is the solution to the first system, $3a + b = 17$ and $3b + a = 11$. These can be written as $b(1) + a(3) = 17$ and $a(1) + b(3) = 11$. So $x = 1$ and $y = 3$ satisfy both $ax + by = 11$ and $bx + ay = 17$. The second system has the same coefficients as the first, so it also has only one solution, which is $(1, 3)$.\n\nChoice A is incorrect. This changes the signs of the solution to the first system. It gives $ax + by = -17$, not $11$.\n\nChoice B is incorrect. This has the wrong signs. It gives $ax + by = -(a + 3b) = -11$, not $11$.\n\nChoice D is incorrect. This is the solution to the first system. It gives $ax + by = 17$, not $11$."
+    },
+    {
+      "id": "M-1561",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "Two pipes can fill an empty tank, and each pipe fills it at a constant rate. The empty tank is filled when Pipe A runs for $3$ hours and Pipe B runs for $8$ hours. The empty tank is also filled when Pipe A runs for $5$ hours and Pipe B runs for $4$ hours. How many hours does it take Pipe B to fill the empty tank by itself?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$7$"
+        },
+        {
+          "id": "B",
+          "text": "$9$"
+        },
+        {
+          "id": "C",
+          "text": "$11$"
+        },
+        {
+          "id": "D",
+          "text": "$14$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Let $a$ and $b$ be the fractions of the tank that Pipe A and Pipe B fill in one hour. Then $3a + 8b = 1$ and $5a + 4b = 1$. Multiplying the second equation by $2$ gives $10a + 8b = 2$. Subtracting the first equation gives $7a = 1$, so $a = \\frac{1}{7}$. Then $\\frac{3}{7} + 8b = 1$, so $b = \\frac{1}{14}$. Pipe B fills the tank by itself in $14$ hours.\n\nChoice A is incorrect. This is the number of hours that it takes Pipe A to fill the tank by itself.\n\nChoice B is incorrect. This is $5 + 4$, the sum of the hours that the pipes run in the second case.\n\nChoice C is incorrect. This is $3 + 8$, the sum of the hours that the pipes run in the first case."
     }
   ]
 }

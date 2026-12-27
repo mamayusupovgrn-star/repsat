@@ -633,6 +633,81 @@
       "explanation": "Choice C is correct. Dividing both sides by $-2$ gives $x - 5 = -2$. Adding $5$ to both sides gives $x = 3$.\n\nChoice A is incorrect. This results from writing $-2(x - 5)$ as $-2x - 10$. The product of $-2$ and $-5$ is $10$, not $-10$.\n\nChoice B is incorrect. This has the wrong sign. When $x = -3$, the left side is $-2(-8) = 16$, not $4$.\n\nChoice D is incorrect. This results from dividing $4$ by $2$ instead of by $-2$, which gives $x - 5 = 2$."
     },
     {
+      "id": "M-1512",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "What value of $x$ is the solution to the equation $\\frac{x}{2} + 5 = 3$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-4$"
+        },
+        {
+          "id": "B",
+          "text": "$-1$"
+        },
+        {
+          "id": "C",
+          "text": "$4$"
+        },
+        {
+          "id": "D",
+          "text": "$16$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Subtracting $5$ from both sides gives $\\frac{x}{2} = -2$. Multiplying both sides by $2$ gives $x = -4$.\n\nChoice B is incorrect. This results from dividing $-2$ by $2$ instead of multiplying it by $2$.\n\nChoice C is incorrect. This has the wrong sign. When $x = 4$, the left side is $2 + 5 = 7$, not $3$.\n\nChoice D is incorrect. This results from adding $5$ to $3$ instead of subtracting $5$, which gives $\\frac{x}{2} = 8$."
+    },
+    {
+      "id": "M-1513",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "What value of $x$ is the solution to the equation $7x - (2x - 3) = 38$?",
+      "acceptedAnswers": {
+        "exactRational": "7",
+        "acceptedDecimals": [
+          "7"
+        ],
+        "displayAnswer": "7"
+      },
+      "explanation": "Subtracting $2x - 3$ is the same as subtracting $2x$ and adding $3$, so $7x - 2x + 3 = 38$, or $5x + 3 = 38$. Then $5x = 35$ and $x = 7$."
+    },
+    {
+      "id": "M-1514",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "At noon, the temperature was $14$ degrees Celsius. It then fell by the same number of degrees each hour and was $4$ degrees Celsius at 5:00 p.m. By how many degrees Celsius did the temperature fall each hour?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2$"
+        },
+        {
+          "id": "B",
+          "text": "$2.8$"
+        },
+        {
+          "id": "C",
+          "text": "$5$"
+        },
+        {
+          "id": "D",
+          "text": "$10$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. From noon to 5:00 p.m. is $5$ hours. If the temperature fell by $d$ degrees each hour, then $14 - 5d = 4$. So $5d = 10$ and $d = 2$.\n\nChoice B is incorrect. This is $14 \\div 5$. The temperature did not fall by $14$ degrees. It fell from $14$ degrees to $4$ degrees.\n\nChoice C is incorrect. This is the number of hours, not the number of degrees that the temperature fell each hour.\n\nChoice D is incorrect. This is the number of degrees that the temperature fell in all $5$ hours."
+    },
+    {
       "id": "M-0008",
       "section": "math",
       "domain": "Algebra",
@@ -1236,6 +1311,98 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is correct. Distributing the $\\frac{3}{4}$ gives $\\frac{3}{4}x + 6 = \\frac{1}{2}x + 11$. Subtracting $\\frac{1}{2}x$ and $6$ from both sides gives $\\frac{1}{4}x = 5$. Multiplying both sides by $4$ gives $x = 20$.\n\nChoice A is incorrect. This results from adding $\\frac{1}{2}x$ to $\\frac{3}{4}x$ instead of subtracting it, which gives $\\frac{5}{4}x = 5$.\n\nChoice B is incorrect. This results from multiplying only $x$ by $\\frac{3}{4}$, and not the $8$, which gives $\\frac{1}{4}x = 3$.\n\nChoice D is incorrect. This results from adding $6$ to $11$ instead of subtracting it, which gives $\\frac{1}{4}x = 17$."
+    },
+    {
+      "id": "M-1515",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "What value of $x$ is the solution to the equation $0.4(x - 15) + 0.1x = 9$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$6$"
+        },
+        {
+          "id": "B",
+          "text": "$30$"
+        },
+        {
+          "id": "C",
+          "text": "$48$"
+        },
+        {
+          "id": "D",
+          "text": "$50$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Distributing the $0.4$ gives $0.4x - 6 + 0.1x = 9$, or $0.5x - 6 = 9$. Adding $6$ to both sides gives $0.5x = 15$, so $x = 30$.\n\nChoice A is incorrect. This results from subtracting $6$ from $9$ instead of adding it, which gives $0.5x = 3$.\n\nChoice C is incorrect. This results from multiplying only $x$ by $0.4$, and not the $15$, which gives $0.5x - 15 = 9$.\n\nChoice D is incorrect. This results from subtracting $0.1x$ from $0.4x$ instead of adding it, which gives $0.3x - 6 = 9$."
+    },
+    {
+      "id": "M-1516",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A rope that is $83$ feet long is cut into $5$ pieces. Four of the pieces have the same length, and the fifth piece is $8$ feet longer than each of the other four. What is the length, in feet, of the longest piece?",
+      "acceptedAnswers": {
+        "exactRational": "23",
+        "acceptedDecimals": [
+          "23"
+        ],
+        "displayAnswer": "23"
+      },
+      "explanation": "If each of the four equal pieces is $x$ feet long, the fifth piece is $x + 8$ feet long. So $4x + (x + 8) = 83$, or $5x + 8 = 83$. Then $5x = 75$ and $x = 15$. The longest piece is $15 + 8 = 23$ feet long."
+    },
+    {
+      "id": "M-1517",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "For what value of $x$ is the value of the expression $3x + 4$ equal to twice the value of the expression $x - 5$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-14$"
+        },
+        {
+          "id": "B",
+          "text": "$-9$"
+        },
+        {
+          "id": "C",
+          "text": "$-\\frac{13}{5}$"
+        },
+        {
+          "id": "D",
+          "text": "$14$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Twice the value of $x - 5$ is $2(x - 5)$, so $3x + 4 = 2(x - 5)$, or $3x + 4 = 2x - 10$. Subtracting $2x$ and $4$ from both sides gives $x = -14$.\n\nChoice B is incorrect. This results from multiplying only $x$ by $2$, and not the $-5$, which gives $3x + 4 = 2x - 5$.\n\nChoice C is incorrect. This is the solution to $2(3x + 4) = x - 5$, which doubles the wrong expression.\n\nChoice D is incorrect. This has the wrong sign. When $x = 14$, the expressions have the values $46$ and $9$, and $46$ is not twice $9$."
+    },
+    {
+      "id": "M-1518",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A tank is $\\frac{1}{4}$ full of water. After $30$ liters of water are added, the tank is $\\frac{2}{3}$ full. How many liters of water does the tank hold when it is full?",
+      "acceptedAnswers": {
+        "exactRational": "72",
+        "acceptedDecimals": [
+          "72"
+        ],
+        "displayAnswer": "72"
+      },
+      "explanation": "If the full tank holds $x$ liters, then $\\frac{1}{4}x + 30 = \\frac{2}{3}x$. Multiplying both sides by $12$ gives $3x + 360 = 8x$. So $5x = 360$ and $x = 72$."
     },
     {
       "id": "M-0013",
@@ -1894,6 +2061,81 @@
         "displayAnswer": "11/2 (or 5.5)"
       },
       "explanation": "Since $x = 12$ is the solution to the first equation, $12a + b = c$, so $c - b = 12a$. Subtracting $3b$ from both sides of the second equation gives $a(4x + 2) = 2c - 2b = 2(c - b) = 24a$. Since $a \\neq 0$, dividing both sides by $a$ gives $4x + 2 = 24$, so $x = \\frac{22}{4} = \\frac{11}{2}$."
+    },
+    {
+      "id": "M-1519",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A bus leaves a station and travels at a constant speed of $60$ kilometers per hour. A car leaves the same station $20$ minutes after the bus and travels along the same road, in the same direction, at a constant speed of $75$ kilometers per hour. How many minutes after the bus leaves is the car exactly $10$ kilometers ahead of the bus?",
+      "acceptedAnswers": {
+        "exactRational": "140",
+        "acceptedDecimals": [
+          "140"
+        ],
+        "displayAnswer": "140"
+      },
+      "explanation": "Let $t$ be the number of hours after the bus leaves. The car leaves $20$ minutes, or $\\frac{1}{3}$ hour, later, so it travels for $t - \\frac{1}{3}$ hours. The car is $10$ kilometers ahead when $75\\left(t - \\frac{1}{3}\\right) = 60t + 10$. This gives $75t - 25 = 60t + 10$, so $15t = 35$ and $t = \\frac{7}{3}$ hours. That is $\\frac{7}{3} \\cdot 60 = 140$ minutes."
+    },
+    {
+      "id": "M-1520",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "$$\\frac{x - p}{2} + \\frac{x + p}{5} = 18$$\n\nIn the given equation, $p$ is a constant. If the solution to the equation is $x = 3p$, what is the value of $x$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$10$"
+        },
+        {
+          "id": "B",
+          "text": "$18$"
+        },
+        {
+          "id": "C",
+          "text": "$30$"
+        },
+        {
+          "id": "D",
+          "text": "$90$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Substituting $3p$ for $x$ gives $\\frac{2p}{2} + \\frac{4p}{5} = 18$, or $\\frac{9p}{5} = 18$. So $p = 10$, and $x = 3p = 30$.\n\nChoice A is incorrect. This is the value of $p$. The solution to the equation is $x = 3p$.\n\nChoice B is incorrect. This is the value of the right side of the equation, not the value of $x$.\n\nChoice D is incorrect. This multiplies $p = 10$ by $3$ twice."
+    },
+    {
+      "id": "M-1521",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "$$a(x - 2) = b(x - 2) + 12$$\n\nIn the given equation, $a$ and $b$ are constants, and $a < b$. Which of the following must be true about the solution to the equation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It is less than $0$."
+        },
+        {
+          "id": "B",
+          "text": "It is less than $2$."
+        },
+        {
+          "id": "C",
+          "text": "It is equal to $2$."
+        },
+        {
+          "id": "D",
+          "text": "It is greater than $2$."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Subtracting $b(x - 2)$ from both sides gives $(a - b)(x - 2) = 12$. Since $a < b$, $a - b$ is negative. The product is positive, so $x - 2$ must be negative too. Therefore, $x < 2$.\n\nChoice A is incorrect. This is not always true. If $a = 1$ and $b = 13$, the equation gives $-12(x - 2) = 12$, so $x = 1$.\n\nChoice C is incorrect. If $x = 2$, the left side is $0$ and the right side is $12$, so $2$ cannot be the solution.\n\nChoice D is incorrect. If $x > 2$, then $x - 2$ is positive. The product $(a - b)(x - 2)$ would be negative, not $12$."
     }
   ]
 }
