@@ -1,6 +1,7 @@
 import { useEffect, useId, useState } from "react";
 import { AlertCircle } from "lucide-react";
 import {
+  MSG_MIXED_NUMBER,
   getGridInPreview,
   sanitizeGridInInput,
 } from "../../engine/grid-in-validator";
@@ -11,6 +12,8 @@ export interface GridInInputProps {
   value: string | null;
   disabled?: boolean;
   onChange: (value: string | null) => void;
+  /** Enter in the box */
+  onEnter?: () => void;
 }
 
 export function GridInInput({
@@ -18,6 +21,7 @@ export function GridInInput({
   value,
   disabled = false,
   onChange,
+  onEnter,
 }: GridInInputProps) {
   const inputId = useId();
   const [rejectedReason, setRejectedReason] = useState<string | null>(null);
@@ -34,7 +38,9 @@ export function GridInInput({
     if (disabled) return;
     const rawCandidate = event.target.value;
     const result = sanitizeGridInInput(rawCandidate, currentString);
-    setRejectedReason(result.rejectedReason);
+    // The space of "1 1/2" is refused, and what follows would quietly make it 11/2: the warning stays until it is corrected
+    const typesOn = rejectedReason === MSG_MIXED_NUMBER && result.value.length > currentString.length;
+    setRejectedReason(result.rejectedReason ?? (typesOn ? rejectedReason : null));
     if (result.rejectedReason === null && result.value !== currentString) {
       onChange(result.value === "" ? null : result.value);
     }
@@ -94,6 +100,9 @@ export function GridInInput({
           disabled={disabled}
           aria-invalid={rejectedReason !== null}
           onChange={handleInputChange}
+          onKeyDown={(event) => {
+            if (event.key === "Enter" && !event.repeat) onEnter?.();
+          }}
           className={`mt-2 h-[48px] w-full max-w-[220px] ui-input-well px-3.5 text-[20px] font-bold text-[var(--ink)] [font-variant-numeric:tabular-nums] focus:outline-none disabled:cursor-not-allowed disabled:opacity-60 ${
             rejectedReason !== null ? "ui-input-well-error" : ""
           }`}

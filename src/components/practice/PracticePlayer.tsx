@@ -451,6 +451,7 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
                 value={answer}
                 disabled={Boolean(result)}
                 onChange={(value) => setAnswers(update(answers, index, value))}
+                onEnter={() => answered && !result && check()}
               />
             )}
 

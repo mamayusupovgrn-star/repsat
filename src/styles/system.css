@@ -135,6 +135,17 @@
     background-color: transparent;
   }
 
+  /* One line across the whole choice, as on the test: a text's own line skips math */
+  :not([data-reveal="correct"]) > .ui-option-crossed::after {
+    position: absolute;
+    top: 50%;
+    inset-inline: 0;
+    height: 1.5px;
+    background-color: var(--ink-soft);
+    content: "";
+    translate: 0 -50%;
+  }
+
   /* ---------- Inputs ---------- */
   .ui-input-well {
     border: 1px solid var(--line-strong);

@@ -168,15 +168,18 @@ export function FloatingPanel({
     }
   }, [isOpen, syncViewport]);
 
-  // Escape closes floating panel only if no higher-priority modal dialog is open
+  // Escape closes the panel on top, and only if no modal dialog is open
   useEffect(() => {
     if (!isOpen) return;
 
     function handleKeyDown(event: KeyboardEvent) {
-      if (event.key !== "Escape") return;
+      if (event.key !== "Escape" || event.defaultPrevented) return;
       if (document.querySelector('[role="dialog"][aria-modal="true"]')) {
         return;
       }
+      const level = (panel: HTMLElement | null) => Number(panel?.style.zIndex);
+      const panels = [...document.querySelectorAll<HTMLElement>("[data-floating-panel]")];
+      if (panels.some((panel) => level(panel) > level(sectionRef.current))) return;
       event.preventDefault();
       onClose();
     }
@@ -253,6 +256,7 @@ export function FloatingPanel({
   return (
     <section
       ref={sectionRef}
+      data-floating-panel
       tabIndex={-1}
       aria-label={title}
       onPointerDown={() => onBringToFront?.()}

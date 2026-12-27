@@ -16,10 +16,11 @@ export type GridInPreviewState = {
   plainText: string;
 };
 
-const MSG_MIXED_NUMBER =
+export const MSG_MIXED_NUMBER =
   "Mixed numbers aren't allowed — enter an improper fraction or decimal.";
 const MSG_FORBIDDEN_SYMBOL =
   "Symbols like %, $, and commas aren't allowed.";
+const MSG_LETTER = "Letters aren't allowed. Enter numbers only.";
 const MSG_MIXED_DOT_SLASH = "Use either a fraction or a decimal, not both.";
 const MSG_MAX_LENGTH =
   "Maximum 5 characters for positive answers (6 including a minus sign).";
@@ -104,6 +105,13 @@ export function sanitizeGridInInput(
     return {
       value: previousValidValue,
       rejectedReason: MSG_MIXED_NUMBER,
+    };
+  }
+
+  if (/\p{L}/u.test(rawCandidate)) {
+    return {
+      value: previousValidValue,
+      rejectedReason: MSG_LETTER,
     };
   }
 

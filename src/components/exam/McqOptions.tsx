@@ -119,7 +119,7 @@ export function McqOptions({
               <span
                 className={
                   isCrossedOut
-                    ? "pt-0.5 font-reading text-[1rem] font-normal leading-[1.6] text-[var(--color-text-secondary)] line-through"
+                    ? "pt-0.5 font-reading text-[1rem] font-normal leading-[1.6] text-[var(--color-text-secondary)]"
                     : "pt-0.5 font-reading text-[1rem] font-normal leading-[1.6] text-[var(--color-text-primary)]"
                 }
               >
