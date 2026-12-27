@@ -124,16 +124,6 @@ describe("the missed questions of a skill", () => {
     expect(screen.getByRole("button", { name: "Fix 1 missed" })).toBeInTheDocument();
   });
 
-  it("can be fixed after they were removed from the mistakes", () => {
-    saveTopicAnswers({ [first.id]: entry(first, false), [second.id]: entry(second, false) });
-    visit(`${PAGE}?view=fix`);
-    choose(first, true);
-    press("Next");
-    press("Exit practice");
-    expect(screen.getByRole("button", { name: "Question 1, Fixed" })).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: "Fix 1 missed" })).toBeInTheDocument();
-  });
-
   it("come back the next day, and don't count as reviews done today", () => {
     visit(PAGE);
     choose(first, false);

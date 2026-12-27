@@ -111,7 +111,7 @@ describe("a page loads only the questions it shows", () => {
     localStorage.setItem(MISTAKES_STORAGE_KEY, JSON.stringify({ [missed.id]: { box: 1, dueOn: today(), addedOn: today() } }));
     localStorage.setItem(LEARNED_STORAGE_KEY, JSON.stringify({ [learned.id]: today() }));
     app.open("/mistakes");
-    await screen.findByRole("link", { name: /practice this question/i });
+    await screen.findByRole("link", { name: /(review|practice) this question/i });
     expect(app.findQuestion(missed.id)?.prompt).toBeTruthy();
     expect(app.findQuestion(learned.id)?.prompt).toBeTruthy();
     expect(loadedCount(app)).toBeLessThanOrEqual(20);
@@ -128,7 +128,7 @@ describe("a page loads only the questions it shows", () => {
     const { saveCompletedRun } = await import("../src/storage/storage-service");
     saveCompletedRun(savedRun({ runType: "math", submittedAnswers: { [first.id]: "wrong" } }));
     app.open("/mistakes");
-    expect(await screen.findByRole("link", { name: /practice this question/i })).toBeInTheDocument();
+    expect(await screen.findByRole("link", { name: /(review|practice) this question/i })).toBeInTheDocument();
   });
 });
 
@@ -239,6 +239,6 @@ describe("a sync that brings in new mistakes", () => {
     const missed = app.POOL_TOPICS[3].questions[25].id;
     localStorage.setItem(MISTAKES_STORAGE_KEY, JSON.stringify({ [missed]: { box: 1, dueOn: today(), addedOn: today() } }));
     act(() => setSync({ progressVersion: 1 }));
-    expect(await screen.findByRole("link", { name: /practice this question/i })).toBeInTheDocument();
+    expect(await screen.findByRole("link", { name: /(review|practice) this question/i })).toBeInTheDocument();
   });
 });

@@ -6,8 +6,6 @@ import type { GradedQuestionResult } from "../../engine/scoring-engine";
 import { fixedMistakeIds } from "../../progress/mistakes";
 import { nextLeft } from "../../progress/topic-answers";
 import { Liquid } from "../app/Liquid";
-import { AnswerReview } from "../summary/AnswerReview";
-import { useReviewStep } from "../summary/useReviewStep";
 import { ConfirmDialog } from "../exam/ConfirmDialog";
 import { SyncNudge } from "../sync/SyncNudge";
 import { DIFFICULTY } from "./difficulty";
@@ -30,16 +28,16 @@ export interface PracticeResultsProps {
   returnTo?: number;
   /** Clears the answers of a set that remembers them */
   onStartOver?: () => void;
-  /** Lets the student try the missed ones again. Without it, their answers are shown. */
+  /** Reviews the missed ones once more. Without it, another try is practice only. */
   onFix?: () => void;
+  onTryAgain: () => void;
   /** Where to go on once the set is done */
   nextSkill?: { skill: string; slug: string };
   onExit: () => void;
 }
 
 /** After a practice set: the score of what was answered, the next step, and every question on a map by level */
-export function PracticeResults({ title, questions, results, learned, onOpen, onKeepGoing, returnTo, onStartOver, onFix, nextSkill, onExit }: PracticeResultsProps) {
-  const { review, open: openReview, close: closeReview } = useReviewStep<{ opener: HTMLElement }>();
+export function PracticeResults({ title, questions, results, learned, onOpen, onKeepGoing, returnTo, onStartOver, onFix, onTryAgain, nextSkill, onExit }: PracticeResultsProps) {
   // A missed question that was answered right in a review since
   const [fixed] = useState(() => (onFix ? fixedMistakeIds() : new Set<string>()));
   const outcomes = results.map((r) => (r.outcome === "incorrect" && fixed.has(r.questionId) ? "fixed" : r.outcome));
@@ -106,7 +104,7 @@ export function PracticeResults({ title, questions, results, learned, onOpen, on
             <button
               type="button"
               className={next === undefined ? "a-btn a-btn-primary" : "a-btn a-btn-ghost"}
-              onClick={(event) => (onFix ? onFix() : openReview({ opener: event.currentTarget }))}
+              onClick={onFix ?? onTryAgain}
             >
               Fix {missed.length} missed
             </button>
@@ -177,18 +175,6 @@ export function PracticeResults({ title, questions, results, learned, onOpen, on
         onCancel={() => setAsking(false)}
         onConfirm={() => onStartOver?.()}
       />
-      {review && (
-        <AnswerReview
-          title={title}
-          questions={missed.map((i) => questions[i])}
-          results={missed.map((i) => results[i])}
-          start={0}
-          startView="mistakes"
-          mistakesOnly
-          opener={review.opener}
-          onClose={closeReview}
-        />
-      )}
     </>
   );
 }

@@ -140,15 +140,16 @@ describe("Mistakes", () => {
     expect(loadMistakes()[question.id]).toEqual(before);
   });
 
-  it("opens a single mistake to practice it", () => {
+  it("opens a single mistake that is due for its review", () => {
     const today = toIsoDay(new Date());
     const [first, second] = getQuestionBank("math").questions;
     addMistakes([first.id, second.id], today);
     renderAt(`/mistakes/review?id=${second.id}`);
     expect(screen.queryByRole("button", { name: /^Question \d/ })).not.toBeInTheDocument();
-    answer(second, false);
+    answer(second, true);
     fireEvent.click(screen.getByRole("button", { name: "Check" }));
-    expect(loadMistakes()[second.id]).toMatchObject({ box: 1, dueOn: today });
+    expect(loadMistakes()[first.id]).toMatchObject({ box: 1, dueOn: today });
+    expect(loadMistakes()[second.id]).toMatchObject({ box: 2 });
   });
 
   it("removes a mistake and puts it back with Undo", () => {
@@ -156,7 +157,7 @@ describe("Mistakes", () => {
     const question = getQuestionBank("math").questions[0];
     addMistakes([question.id], today);
     renderAt("/mistakes");
-    expect(screen.getByRole("link", { name: /Practice this question/ })).toHaveAttribute("href", `/mistakes/review?id=${question.id}`);
+    expect(screen.getByRole("link", { name: /Review this question/ })).toHaveAttribute("href", `/mistakes/review?id=${question.id}`);
 
     fireEvent.click(screen.getByRole("button", { name: /^Remove/ }));
     expect(loadMistakes()[question.id]).toBeUndefined();

@@ -138,18 +138,15 @@ describe("the results of a practice set", () => {
     expect(screen.queryByText(/^Marked/)).not.toBeInTheDocument();
   });
 
-  it("goes over only the missed ones, and comes back", async () => {
+  it("opens only the missed ones for another try", () => {
     finish(set, [true, false, null, false]);
     press("Fix 2 missed");
-    const review = screen.getByRole("dialog");
-    expect(within(review).getByText(/^Mistake 1 of 2/)).toBeInTheDocument();
-    expect(within(review).queryByRole("group", { name: "Questions to review" })).not.toBeInTheDocument();
-    press("Next mistake");
-    press("Finish");
-    expect(screen.getByRole("heading", { name: "All 2 mistakes reviewed" })).toBeInTheDocument();
-    press("Back to results");
-    await vi.waitFor(() => expect(screen.queryByRole("dialog")).not.toBeInTheDocument());
-    expect(heading()).toHaveTextContent("1 of 3 right so far, 2 questions left");
+    expect(screen.queryByText("Explanation")).not.toBeInTheDocument();
+    choose(set[1], true);
+    press("Next");
+    choose(set[3], true);
+    press("Finish practice");
+    expect(heading()).toHaveTextContent(/^2 of 2 right$/);
   });
 
   it("offers Done when nothing is left or missed", () => {

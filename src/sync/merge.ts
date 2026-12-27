@@ -61,6 +61,7 @@ function combineMistakes(local: Dict, remote: Dict): string {
       dueOn: sooner.dueOn,
       addedOn: earlier(text(mine.addedOn), text(theirs.addedOn)),
       ...(reviewedOn && { reviewedOn }),
+      ...(isDict(sooner.given) && { given: sooner.given }),
     };
   }
   return JSON.stringify(out);

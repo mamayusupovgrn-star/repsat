@@ -158,7 +158,7 @@ export function MistakesPage() {
                         {right}/3
                       </span>
                       <div className="m-body">
-                        <Link to={`/mistakes/review?id=${encodeURIComponent(id)}`} className="m-text" aria-label={`Practice this question: ${text}`}>
+                        <Link to={`/mistakes/review?id=${encodeURIComponent(id)}`} className="m-text" aria-label={`${entry.dueOn > view.today ? "Practice" : "Review"} this question: ${text}`}>
                           {snippet(question, 140)}
                         </Link>
                         <p className="a-sub">

@@ -5,7 +5,7 @@ import { findQuestion } from "../data/questions";
 import type { Question } from "../data/schemas/question-schema";
 import { recordActivity } from "../progress/activity";
 import { toIsoDay } from "../progress/dates";
-import { dueMistakeIds, loadMistakes, reviewMistake, todaysReviews } from "../progress/mistakes";
+import { dueMistakeIds, loadMistakes, openReview, PRACTICE_ONLY, todaysReviews } from "../progress/mistakes";
 import { usePageMeta } from "../components/app/usePageMeta";
 
 /**
@@ -13,19 +13,20 @@ import { usePageMeta } from "../components/app/usePageMeta";
  *   ?today=1                  only today's share of it
  *   ?section=rw|math          only that section's due questions
  *   ?early=1                  the whole queue, soonest first, practice only
- *   ?id=<question id>         one queued question, practice only
+ *   ?id=<question id>         one queued question, practice only before its day
  */
 export function MistakeReviewPage() {
   usePageMeta("Review mistakes");
   const navigate = useNavigate();
   const [params] = useSearchParams();
+  const [review] = useState(openReview);
   // A snapshot: questions answered during the review must not drop out of the list mid-session
   const [session] = useState(() => {
     const today = toIsoDay(new Date());
     const queue = loadMistakes();
     const id = params.get("id");
     const section = params.get("section");
-    const practiceOnly = id !== null || params.get("early") === "1";
+    const practiceOnly = id !== null ? !(queue[id]?.dueOn <= today) : params.get("early") === "1";
     const share = params.get("today") === "1" ? todaysReviews(queue, today) : null;
     const ids = id !== null
       ? (queue[id] ? [id] : [])
@@ -36,7 +37,7 @@ export function MistakeReviewPage() {
       .map(findQuestion)
       .filter((question): question is Question => question !== undefined)
       .filter((question) => !section || question.section === section);
-    return { today, questions, practiceOnly, waiting: share?.waiting ?? 0 };
+    return { questions, practiceOnly, waiting: share?.waiting ?? 0 };
   });
   const exit = () => navigate("/mistakes");
   const title = session.practiceOnly ? "Mistakes practice" : "Mistakes review";
@@ -67,10 +68,11 @@ export function MistakeReviewPage() {
       questions={session.questions}
       finishLabel={session.practiceOnly ? "Finish practice" : "Finish review"}
       onExit={exit}
+      memory={session.practiceOnly ? undefined : review}
       onResult={(question, _answer, correct) => {
-        recordActivity(session.today, 1);
-        if (session.practiceOnly) return "Practice only. Its review schedule stays the same.";
-        return reviewMistake(question.id, correct, session.today);
+        if (!session.practiceOnly) return review.grade(question.id, correct);
+        recordActivity(toIsoDay(new Date()), 1);
+        return PRACTICE_ONLY;
       }}
     />
   );

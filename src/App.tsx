@@ -23,7 +23,7 @@ import { loadRunHistory } from "./storage/storage-service";
 import { backfillActivity } from "./progress/activity";
 import { backfillMistakes } from "./progress/mistakes";
 import { toIsoDay } from "./progress/dates";
-import { settleTopicAnswers } from "./progress/settle";
+import { settleReviewAnswers, settleTopicAnswers } from "./progress/settle";
 import { setPath, start } from "./sync/runtime";
 import { useSync } from "./sync/useSync";
 import { loadPageQuestions } from "./page-questions";
@@ -45,6 +45,7 @@ export function loader({ request }: { request: Request }): Promise<unknown> | nu
   const url = new URL(request.url);
   // Inside a topic, an answer that wasn't checked can still be changed
   if (!matchPath("/practice/topic/:slug", url.pathname)) settleTopicAnswers();
+  if (!matchPath("/mistakes/review", url.pathname) && url.searchParams.get("view") !== "fix") settleReviewAnswers();
   return loadPageQuestions(url) ?? null;
 }
 

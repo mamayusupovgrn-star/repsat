@@ -5,7 +5,7 @@ import { findPoolTopic, POOL_TOPICS, type PoolTopic } from "../data/pool";
 import { textOf } from "../data/question-store";
 import { recordActivity } from "../progress/activity";
 import { addDays, toIsoDay } from "../progress/dates";
-import { addMistakes, fixedMistakeIds, loadMistakes, reviewMistake } from "../progress/mistakes";
+import { addMistakes, fixedMistakeIds, openReview } from "../progress/mistakes";
 import { gradeAnswer, topicLink } from "../progress/stats";
 import { forgetTopicAnswers, loadTopicAnswers, saveTopicAnswers } from "../progress/topic-answers";
 import { forgetTopicMarks, loadTopicMarks, saveTopicMarks } from "../progress/topic-marks";
@@ -23,6 +23,7 @@ function nextSkillAfter(topic: PoolTopic): PoolTopic | undefined {
 
 /** The missed questions of a skill once more, without their answers. Each one is a review of that mistake. */
 function FixMissed({ topic, onExit }: { topic: PoolTopic; onExit: () => void }) {
+  const [review] = useState(openReview);
   // A snapshot: a question that is fixed must not drop out of the list mid-session
   const [questions] = useState(() => {
     const answers = loadTopicAnswers();
@@ -39,13 +40,8 @@ function FixMissed({ topic, onExit }: { topic: PoolTopic; onExit: () => void }) 
       questions={questions}
       finishLabel="Finish review"
       onExit={onExit}
-      onResult={(question, _answer, correct) => {
-        const today = toIsoDay(new Date());
-        recordActivity(today, 1);
-        // It may have been taken off the mistakes
-        if (!loadMistakes()[question.id]) addMistakes([question.id], today);
-        return reviewMistake(question.id, correct, today);
-      }}
+      memory={review}
+      onResult={(question, _answer, correct) => review.grade(question.id, correct)}
     />
   );
 }

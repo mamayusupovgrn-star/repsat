@@ -3,6 +3,9 @@ import { ArrowLeft, X } from "lucide-react";
 import type { Question, QuestionAsset } from "../../data/schemas/question-schema";
 import { addOrReplaceHighlight, deleteHighlight, updateHighlight, type HighlightRecord } from "../../engine/highlight-engine";
 import { gradeSingleQuestion } from "../../engine/scoring-engine";
+import { recordActivity } from "../../progress/activity";
+import { toIsoDay } from "../../progress/dates";
+import { PRACTICE_ONLY } from "../../progress/mistakes";
 import { nextLeft, type TopicAnswers } from "../../progress/topic-answers";
 import type { CrossedOut, TopicMarks } from "../../progress/topic-marks";
 import { DiagramZoomModal } from "../exam/DiagramZoomModal";
@@ -110,10 +113,10 @@ export interface PracticePlayerProps {
     load: () => TopicAnswers;
     /** Gets only the answers that changed */
     save: (answers: TopicAnswers) => void;
-    loadMarks: () => Record<string, TopicMarks>;
+    loadMarks?: () => Record<string, TopicMarks>;
     /** Gets only the marks that changed */
-    saveMarks: (marks: Record<string, TopicMarks>) => void;
-    startOver: () => void;
+    saveMarks?: (marks: Record<string, TopicMarks>) => void;
+    startOver?: () => void;
     /** Opens on the results, also when questions are left */
     atResults?: boolean;
   };
@@ -140,7 +143,7 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
     return questions.map(({ id }) => saved[id]);
   });
   const [rememberedMarks] = useState(() => {
-    const saved = memory?.loadMarks() ?? {};
+    const saved = memory?.loadMarks?.() ?? {};
     return questions.map(({ id }): TopicMarks => saved[id] ?? { flagged: false, crossedOut: [], highlights: [] });
   });
   const [index, setIndex] = useState(
@@ -177,6 +180,9 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
   const [highlighting, setHighlighting] = useState(true);
   const [zoomed, setZoomed] = useState<{ asset: QuestionAsset; from: HTMLElement | null } | null>(null);
   const pillRef = useRef<HTMLButtonElement>(null);
+
+  // The missed questions, once the student wants another try
+  const [again, setAgain] = useState<Question[] | null>(null);
 
   const question = questions[index];
   const answer = answers[index];
@@ -281,6 +287,21 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
     else goTo(index + 1);
   };
 
+  if (again) {
+    return (
+      <PracticePlayer
+        title={title}
+        questions={again}
+        finishLabel="Finish practice"
+        onExit={onExit}
+        onResult={() => {
+          recordActivity(toIsoDay(new Date()), 1);
+          return PRACTICE_ONLY;
+        }}
+      />
+    );
+  }
+
   if (onResults) {
     const learned = graded.flatMap((g) => g?.learned ?? []);
     return (
@@ -319,6 +340,10 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
           }}
           onStartOver={memory?.startOver}
           onFix={onFix}
+          onTryAgain={() => {
+            setAgain(questions.filter((_, i) => graded[i]?.correct === false));
+            window.scrollTo?.({ top: 0, behavior: "instant" });
+          }}
           nextSkill={nextSkill}
           onExit={onExit}
         />

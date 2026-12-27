@@ -1,8 +1,10 @@
 import { findQuestionInfo } from "../data/questions";
 import type { QuestionInfo } from "../data/schemas/question-schema";
 import { LEARNED_STORAGE_KEY, MISTAKES_STORAGE_KEY, type CompletedRunRecord } from "../storage/storage-schema";
-import { addDays, ISO_DAY } from "./dates";
+import { recordActivity } from "./activity";
+import { addDays, ISO_DAY, toIsoDay } from "./dates";
 import { gradeRun } from "./stats";
+import type { TopicAnswers } from "./topic-answers";
 
 export interface MistakeEntry {
   box: 1 | 2 | 3;
@@ -10,6 +12,8 @@ export interface MistakeEntry {
   addedOn: string;
   /** The last day it was answered in a review */
   reviewedOn?: string;
+  /** A review answer that wasn't checked yet, and its day. It is graded once the student is out of the review. */
+  given?: { answer: string; on: string };
 }
 
 export type MistakeQueue = Record<string, MistakeEntry>;
@@ -29,6 +33,12 @@ function isEntry(value: unknown): value is MistakeEntry {
   );
 }
 
+function isGiven(value: unknown): value is MistakeEntry["given"] & object {
+  if (typeof value !== "object" || value === null) return false;
+  const { answer, on } = value as Record<string, unknown>;
+  return typeof answer === "string" && typeof on === "string" && ISO_DAY.test(on);
+}
+
 export function loadMistakes(): MistakeQueue {
   try {
     const raw: unknown = JSON.parse(localStorage.getItem(MISTAKES_STORAGE_KEY) ?? "{}");
@@ -36,8 +46,8 @@ export function loadMistakes(): MistakeQueue {
     const queue: MistakeQueue = {};
     for (const [id, entry] of Object.entries(raw)) {
       if (!isEntry(entry)) continue;
-      const { box, dueOn, addedOn, reviewedOn } = entry;
-      queue[id] = { box, dueOn, addedOn, ...(typeof reviewedOn === "string" && { reviewedOn }) };
+      const { box, dueOn, addedOn, reviewedOn, given } = entry;
+      queue[id] = { box, dueOn, addedOn, ...(typeof reviewedOn === "string" && { reviewedOn }), ...(isGiven(given) && { given }) };
     }
     return queue;
   } catch {
@@ -86,7 +96,7 @@ export function learnedMistakes(): Array<{ question: QuestionInfo; learnedOn: st
 export function addMistakes(ids: string[], today: string, dueOn = today): void {
   const queue = loadMistakes();
   for (const id of ids) {
-    queue[id] = { ...queue[id], box: 1, dueOn, addedOn: queue[id]?.addedOn ?? today };
+    queue[id] = { ...queue[id], box: 1, dueOn, addedOn: queue[id]?.addedOn ?? today, given: undefined };
   }
   saveMistakes(queue);
   const learned = loadLearned();
@@ -109,7 +119,7 @@ export function answerMistake(id: string, correct: boolean, today: string): "pro
     saveLearned({ ...loadLearned(), [id]: today });
     outcome = "mastered";
   } else {
-    queue[id] = { ...entry, box: (entry.box + 1) as 2 | 3, dueOn: addDays(today, NEXT_GAP[entry.box]), reviewedOn: today };
+    queue[id] = { box: (entry.box + 1) as 2 | 3, dueOn: addDays(today, NEXT_GAP[entry.box]), addedOn: entry.addedOn, reviewedOn: today };
     outcome = "promoted";
   }
   saveMistakes(queue);
@@ -123,6 +133,44 @@ export function reviewMistake(id: string, correct: boolean, today: string): stri
   if (outcome === "reset") return "Back to step 1. It returns tomorrow.";
   const box = loadMistakes()[id]?.box;
   return `Moved to step ${box} of 3. Next review in ${box === 2 ? 3 : 7} days.`;
+}
+
+/** What a try outside the schedule tells the student */
+export const PRACTICE_ONLY = "Practice only. Its review schedule stays the same.";
+
+/** One sitting of reviews: its unchecked answers are kept as they are given, and each question counts once */
+export function openReview() {
+  const before = loadMistakes();
+  // Another tab may have graded a kept answer meanwhile
+  const countedElsewhere = (id: string) => {
+    const was = before[id];
+    const now = loadMistakes()[id];
+    return was !== undefined && (now?.box !== was.box || now.dueOn !== was.dueOn || now.reviewedOn !== was.reviewedOn);
+  };
+  return {
+    load: (): TopicAnswers =>
+      Object.fromEntries(
+        Object.entries(loadMistakes()).flatMap(([id, { given }]) => (given ? [[id, { answer: given.answer, checked: false, seconds: 0 }]] : [])),
+      ),
+    save: (answers: TopicAnswers) => {
+      const today = toIsoDay(new Date());
+      const kept = Object.entries(answers).filter(([id, { checked }]) => !checked && !countedElsewhere(id));
+      const queue = loadMistakes();
+      for (const [id, { answer }] of kept) {
+        // It may have been taken off the mistakes
+        const entry = queue[id] ?? { box: 1, dueOn: today, addedOn: today };
+        queue[id] = { ...entry, given: answer.trim() ? { answer, on: today } : undefined };
+      }
+      if (kept.length > 0) saveMistakes(queue);
+    },
+    grade: (id: string, correct: boolean) => {
+      const today = toIsoDay(new Date());
+      if (countedElsewhere(id)) return "Already counted in another tab.";
+      recordActivity(today, 1);
+      if (!loadMistakes()[id]) addMistakes([id], today);
+      return reviewMistake(id, correct, today);
+    },
+  };
 }
 
 /** The mistakes answered right at least once since they were last missed */

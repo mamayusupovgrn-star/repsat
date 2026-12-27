@@ -21,7 +21,7 @@ function show(queue: Record<string, [right: number, days: number]>) {
   );
 }
 const part = (name: string) => screen.getByRole("region", { name });
-const rows = (name: string) => within(part(name)).getAllByRole("link", { name: /^Practice this question/ }).map((link) => link.getAttribute("href")!.split("id=")[1]);
+const rows = (name: string) => within(part(name)).getAllByRole("link", { name: /^(Review|Practice) this question/ }).map((link) => link.getAttribute("href")!.split("id=")[1]);
 
 beforeEach(() => localStorage.clear());
 afterEach(cleanup);
