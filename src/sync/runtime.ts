@@ -5,6 +5,7 @@ import { SYNC_CONFIGURED } from "./config";
 import { type RemoteStore, syncOnce } from "./engine";
 import { type Bundle, readLocalBundle, type SyncKey } from "./keys";
 import { fingerprint, reconcile } from "./merge";
+import { forgetSession } from "./session";
 import { clearLocalProgress, clearSyncState, hasLocalChanges, loadSyncState, saveSyncState, type SyncState } from "./state";
 import { isNetworkFailure } from "./status";
 
@@ -52,6 +53,8 @@ let detach: (() => void) | null = null;
 let failures = 0;
 let lastTry = 0;
 let lastLook = 0;
+/** Goes up at every sign-out, so an answer that was on its way can tell it came too late */
+let signOuts = 0;
 let snapshot = initialSnapshot(0);
 const listeners = new Set<() => void>();
 
@@ -181,10 +184,27 @@ async function look(): Promise<void> {
   }
 }
 
-function becomeSignedOut(): void {
+/** Nothing syncs from here on, and whatever is still on its way is ignored */
+function dropUser(): void {
   user = null;
   remote = null;
   adoptedFor = null;
+  signOuts += 1;
+}
+
+/** Ends the sign-in in this browser. The saved session goes even when the service, or its code, can't be reached. */
+async function endSession(): Promise<void> {
+  try {
+    await (await getBackend()).signOut();
+  } catch {
+    // the service forgets this sign-in by itself in time
+  } finally {
+    forgetSession();
+  }
+}
+
+function becomeSignedOut(): void {
+  dropUser();
   set({ signedIn: false, email: null, status: "off", question: null });
 }
 
@@ -193,11 +213,14 @@ async function resolveUser(): Promise<void> {
   // First, so a browser that can't even load the sign-in code tries again when the connection returns
   attachTriggers();
   lastTry = Date.now();
+  const signOutsBefore = signOuts;
   const service = await getBackend();
   let found: User | null;
   try {
     found = await service.getUser();
+    if (signOuts !== signOutsBefore) return;
   } catch {
+    if (signOuts !== signOutsBefore) return;
     // Can't reach the sign-in service: keep the last known answer and try again on the next trigger
     failures += 1;
     if (loadSyncState().signedIn) set({ signedIn: true, status: "offline" });
@@ -234,6 +257,9 @@ async function adopt(account: User, store: RemoteStore): Promise<boolean> {
   let remoteHasProgress = false;
   if (signedOutPractice) {
     const row = await store.load();
+    // Signed out meanwhile, here or in another tab
+    const now = loadSyncState();
+    if (user !== account || now.userId !== state.userId || now.signedIn !== state.signedIn) return false;
     remoteHasProgress = row !== null && hasPractice(reconcile({ local: {}, remote: row.doc.keys ?? {}, base: {}, forced: [] }));
   }
   // Another account's leftovers count down to a test date; a signed-out browser is only asked about practice
@@ -261,7 +287,10 @@ async function syncRound(account: User, store: RemoteStore): Promise<void> {
       const state = loadSyncState();
       if (state.userId !== account.id || !state.signedIn) return becomeSignedOut();
     } else {
-      if (!(await adopt(account, store))) return;
+      if (!(await adopt(account, store))) {
+        if (user === account) set({ status: "idle" });
+        return;
+      }
       adoptedFor = account.id;
     }
     const outcome = await syncOnce(store, { canWriteLocal: () => !onExamPath(), now: Date.now });
@@ -364,7 +393,7 @@ export async function verifyEmailCode(email: string, code: string): Promise<void
 export async function answerQuestion(answer: "merge" | "replace" | "cancel"): Promise<void> {
   if (!user || !snapshot.question) return;
   if (answer === "cancel") {
-    await backend?.signOut().catch(() => undefined);
+    await endSession();
     becomeSignedOut();
     return;
   }
@@ -396,14 +425,16 @@ export async function signOut(keepProgress: boolean, evenUnsent = false): Promis
   await Promise.race([sync(), new Promise((resolve) => setTimeout(resolve, LAST_SYNC_MS))]);
   if (!keepProgress && !evenUnsent && hasLocalChanges(loadSyncState())) return false;
   // Before the wait for the service, so a sync still on its way can't bring anything back
+  dropUser();
   if (keepProgress) saveSyncState({ ...loadSyncState(), signedIn: false });
   else {
     clearLocalProgress();
     clearSyncState();
   }
+  await endSession();
+  // Said only now, when the saved sign-in is gone
   becomeSignedOut();
   if (!keepProgress) set({ progressVersion: snapshot.progressVersion + 1 });
-  await (await getBackend()).signOut().catch(() => undefined);
   return true;
 }
 
@@ -411,7 +442,7 @@ export async function signOut(keepProgress: boolean, evenUnsent = false): Promis
 export async function deleteAccount(): Promise<void> {
   const service = await getBackend();
   await service.deleteAccount();
-  await service.signOut().catch(() => undefined);
+  await endSession();
   clearSyncState();
   becomeSignedOut();
 }

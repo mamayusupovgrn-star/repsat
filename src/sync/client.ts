@@ -3,6 +3,7 @@
 import { createClient, isAuthRetryableFetchError, isAuthSessionMissingError } from "@supabase/supabase-js";
 import { SUPABASE_KEY, SUPABASE_URL } from "./config";
 import { type RemoteStore, toRemoteDoc } from "./engine";
+import { forgetSession } from "./session";
 
 export interface Backend {
   /** The signed-in student, or null. Throws when that can't be known (offline). */
@@ -20,11 +21,6 @@ const UNIQUE_VIOLATION = "23505";
 /** How long signing out waits for the library, which can hold on for half a minute without a connection */
 const SIGN_OUT_MS = 5_000;
 
-/** Takes the saved sign-in out of this browser: the next student at a shared computer must not find it */
-function forgetSession(): void {
-  const prefix = `sb-${new URL(SUPABASE_URL).hostname.split(".")[0]}-auth-token`;
-  for (const key of Object.keys(localStorage)) if (key.startsWith(prefix)) localStorage.removeItem(key);
-}
 
 export function createBackend(): Backend {
   const client = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { flowType: "pkce" } });

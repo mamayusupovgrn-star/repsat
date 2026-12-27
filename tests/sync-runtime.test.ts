@@ -9,7 +9,7 @@ import * as runtime from "../src/sync/runtime";
 import { clearLocalProgress, clearSyncState, loadSyncState, saveSyncState, SYNC_STATE_KEY, type SyncState } from "../src/sync/state";
 import { fakeBackend, runs } from "./sync-helpers";
 
-vi.mock("../src/sync/config", () => ({ SYNC_CONFIGURED: true, EMAIL_SIGN_IN: true, SUPABASE_URL: "u", SUPABASE_KEY: "k" }));
+vi.mock("../src/sync/config", () => ({ SYNC_CONFIGURED: true, EMAIL_SIGN_IN: true, SUPABASE_URL: "https://accounts.test", SUPABASE_KEY: "k" }));
 
 const H = RUN_HISTORY_STORAGE_KEY;
 const T = TEST_DATE_STORAGE_KEY;
@@ -573,6 +573,53 @@ describe("sync runtime", () => {
     await vi.advanceTimersByTimeAsync(100);
     expect(localStorage.getItem(H)).toBeNull();
     expect(localStorage.getItem(SYNC_STATE_KEY)).toBeNull();
+    expect(runtime.getSnapshot()).toMatchObject({ signedIn: false, status: "off" });
+  });
+
+  it("takes the saved sign-in out of the browser even when the sign-in code can't be loaded", async () => {
+    saveSyncState(state({ userId: "u1", signedIn: true }));
+    localStorage.setItem("sb-accounts-auth-token", "{}");
+    localStorage.setItem("sb-accounts-auth-token-code-verifier", "x");
+    localStorage.setItem("sb-other-auth-token", "{}");
+    runtime.__setBackendForTests(() => {
+      throw new TypeError("Failed to fetch dynamically imported module");
+    });
+    await runtime.start();
+    expect(await runtime.signOut(true)).toBe(true);
+    expect(Object.keys(localStorage).filter((key) => key.startsWith("sb-"))).toEqual(["sb-other-auth-token"]);
+    expect(runtime.getSnapshot()).toMatchObject({ signedIn: false, status: "off" });
+  });
+
+  it("stays signed out when the first meeting with the account was still on its way", async () => {
+    vi.useFakeTimers();
+    localStorage.setItem(H, runs(["mine", 30]));
+    const backend = fakeBackend({ user: U1 });
+    let answer = () => {};
+    backend.store.load = () => new Promise((resolve) => (answer = () => resolve(null)));
+    boot(backend);
+    void runtime.start({ force: true });
+    await vi.advanceTimersByTimeAsync(0);
+    const out = runtime.signOut(true);
+    await vi.advanceTimersByTimeAsync(5_000);
+    await out;
+    answer();
+    await vi.advanceTimersByTimeAsync(100);
+    expect(loadSyncState().signedIn).toBe(false);
+    expect(runtime.getSnapshot()).toMatchObject({ signedIn: false, status: "off" });
+    expect(backend.store.saves).toBe(0);
+  });
+
+  it("stays signed out when the check of who is signed in answers late", async () => {
+    const backend = fakeBackend();
+    signedIn(backend);
+    let answer = () => {};
+    backend.getUser = () => new Promise((resolve) => (answer = () => resolve(U1)));
+    const starting = runtime.start();
+    await vi.waitFor(() => expect(runtime.getSnapshot().signedIn).toBe(true));
+    await runtime.signOut(true);
+    answer();
+    await starting;
+    expect(loadSyncState().signedIn).toBe(false);
     expect(runtime.getSnapshot()).toMatchObject({ signedIn: false, status: "off" });
   });
 
