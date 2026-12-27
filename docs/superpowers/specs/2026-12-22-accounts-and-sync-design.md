@@ -68,8 +68,9 @@ The saved row is `{ format: 1, keys: { ... } }`. A device that downloads a `form
 
 - When the app opens, when the tab becomes visible again, when the device comes back online, and within about 10 seconds of a local change. Also once right after sign-in, and on **Sync now**.
 - Local changes are detected by comparing each key's current value with a fingerprint of the value at the last sync, so the modules that write progress are not changed.
+- *Added 2026-12-27:* exam screens send practice too, and so does leaving the tab. A page in view asks for the account's version number every 30 seconds, and when another page opens, and downloads only when it changed. After a failure the wait between tries doubles, up to 5 minutes. An answer that isn't checked yet stays on its device, which grades it.
 - Downloaded progress is never written into the browser while an exam screen is open (`/run/*`, `/test`, `/daily`, `/practice/topic/*`, `/mistakes/review`). It waits until the student leaves that screen.
-- After downloaded progress is written, the page on screen shows it without a manual reload.
+- After downloaded progress is written, the page on screen shows it without a manual reload, but not while a dialog is open or the student is typing, and only on pages that show progress.
 - A failed sync is silent apart from the status line, and is retried at the next trigger. Practice never waits on the network.
 
 ### Merging
@@ -98,11 +99,11 @@ A forced key takes the device's value whatever the server holds. If the device i
 | `history` | Every set from both, matched by `runId`, newest first, cut to the existing limit of 50. |
 | `practice-tests` | Every finished test from both, matched by `id` (same id on both: the device's), newest first. The device's own unfinished test, if any, goes back in front. Cut to the existing limit of 20. |
 | `mistakes` | Every question from both. Same question on both: the lower box, then the earlier due date; the earlier `addedOn`. |
-| `activity` | Per day, the larger count. |
+| `activity` | Per day, the account's count plus what this device added since the last sync. With no last sync, the larger count. |
 | `daily` | Every day from both. Same day on both: the server's. |
 | `test-date` | The device's, unless the device has none. |
 
-Known limits of case 3, accepted: a question mastered on one device can come back for one more review; a day practiced on two devices that had not synced counts the larger device, not the sum.
+*Changed 2026-12-27:* for `mistakes`, `learned` and `activity` the device keeps the last synced value itself, not only its fingerprint, so each entry goes to the side that changed it, a removal included. Each save has a name, listed in the row (`saves`), and the device notes what it is about to send: a page closed before the answer arrives doesn't count its practice twice. A question reviewed on both devices between syncs still takes the lower box.
 
 The merge is a pure function with its own tests.
 

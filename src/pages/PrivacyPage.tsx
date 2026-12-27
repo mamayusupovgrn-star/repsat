@@ -73,7 +73,7 @@ export function PrivacyPage() {
           </ul>
           <p>
             In your browser, signing in also keeps a sign-in token, which keeps you signed in until you sign out, and
-            your account&apos;s ID with a note of what has already synced.
+            your account&apos;s ID, a code made from your email address, and a note of what has already synced.
           </p>
           <p>
             Repset does not sell this data, show ads against it, or share your answers with anyone. Other students cannot

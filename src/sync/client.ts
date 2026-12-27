@@ -17,6 +17,14 @@ export interface Backend {
 }
 
 const UNIQUE_VIOLATION = "23505";
+/** How long signing out waits for the library, which can hold on for half a minute without a connection */
+const SIGN_OUT_MS = 5_000;
+
+/** Takes the saved sign-in out of this browser: the next student at a shared computer must not find it */
+function forgetSession(): void {
+  const prefix = `sb-${new URL(SUPABASE_URL).hostname.split(".")[0]}-auth-token`;
+  for (const key of Object.keys(localStorage)) if (key.startsWith(prefix)) localStorage.removeItem(key);
+}
 
 export function createBackend(): Backend {
   const client = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { flowType: "pkce" } });
@@ -44,12 +52,16 @@ export function createBackend(): Backend {
     async signInWithGoogle(redirectTo) {
       // Asked first, so a project where Google isn't switched on yet says so here instead of on an error page
       const settings: unknown = await fetch(`${SUPABASE_URL}/auth/v1/settings`, { headers: { apikey: SUPABASE_KEY } })
-        .then((response) => response.json())
-        .catch(() => null);
+        // No connection throws here, so the student stays on the page and is told
+        .then((response) => response.json().catch(() => null));
       if ((settings as { external?: { google?: boolean } } | null)?.external?.google === false) {
         throw new Error("Google sign-in isn't set up yet.");
       }
-      const { error } = await client.auth.signInWithOAuth({ provider: "google", options: { redirectTo } });
+      const { error } = await client.auth.signInWithOAuth({
+        provider: "google",
+        // On a shared computer Google may still be signed in as the last student
+        options: { redirectTo, queryParams: { prompt: "select_account" } },
+      });
       if (error) throw new Error(error.message);
     },
 
@@ -65,8 +77,11 @@ export function createBackend(): Backend {
 
     async signOut() {
       // This browser only: other devices stay signed in
-      const { error } = await client.auth.signOut({ scope: "local" });
-      if (error) throw new Error(error.message);
+      try {
+        await Promise.race([client.auth.signOut({ scope: "local" }), new Promise((resolve) => setTimeout(resolve, SIGN_OUT_MS))]);
+      } finally {
+        forgetSession();
+      }
     },
 
     async deleteAccount() {
@@ -76,8 +91,15 @@ export function createBackend(): Backend {
 
     remote(userId) {
       return {
+        // retry(false) throughout: the runtime decides when to try again, and says "Offline" meanwhile
+        async version() {
+          const { data, error } = await client.from("progress").select("version").eq("user_id", userId).retry(false).maybeSingle();
+          if (error) throw new Error(error.message);
+          return data ? Number(data.version) : null;
+        },
+
         async load() {
-          const { data, error } = await client.from("progress").select("data, version").eq("user_id", userId).maybeSingle();
+          const { data, error } = await client.from("progress").select("data, version").eq("user_id", userId).retry(false).maybeSingle();
           if (error) throw new Error(error.message);
           if (!data) return null;
           return { doc: toRemoteDoc(data.data), version: Number(data.version) };

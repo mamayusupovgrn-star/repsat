@@ -15,9 +15,10 @@ const H = RUN_HISTORY_STORAGE_KEY;
 const T = TEST_DATE_STORAGE_KEY;
 const U1 = { id: "u1", email: "a@b.co" };
 const U2 = { id: "u2", email: "c@d.co" };
-const blank: SyncState = { userId: null, signedIn: false, base: {}, version: null, forced: [], lastSyncedAt: null };
+const blank: SyncState = { userId: null, email: null, signedIn: false, base: {}, shadow: {}, pending: [], version: null, forced: [], lastSyncedAt: null };
 const state = (overrides: Partial<SyncState>) => ({ ...blank, ...overrides });
 const row = (keys: Record<string, string>, version = 1) => ({ doc: { format: 1, keys }, version });
+const setOnline = (online: boolean) => vi.spyOn(navigator, "onLine", "get").mockReturnValue(online);
 const ids = (stored: string | null | undefined) => JSON.parse(stored!).map((run: { runId: string }) => run.runId);
 
 /** A fresh runtime wired to the given sign-in service; counts how often that service is loaded */
@@ -307,6 +308,163 @@ describe("sync runtime", () => {
     await vi.waitFor(() => expect(localStorage.getItem(T)).toBe("2027-03-13"));
   });
 
+  it("sends practice from an exam screen without touching this browser's progress", async () => {
+    vi.useFakeTimers();
+    const backend = fakeBackend({ row: row({ [T]: "2027-03-13" }) });
+    signedIn(backend);
+    runtime.setPath("/practice/topic/transitions");
+    await runtime.start();
+    await vi.advanceTimersByTimeAsync(30_000);
+    expect(backend.store.loads).toBe(0); // nothing to send
+    localStorage.setItem(H, runs(["mine", 30]));
+    await vi.advanceTimersByTimeAsync(10_000);
+    expect(ids(backend.store.row!.doc.keys[H])).toEqual(["mine"]);
+    expect(localStorage.getItem(T)).toBeNull();
+    runtime.setPath("/practice");
+    await vi.advanceTimersByTimeAsync(0);
+    expect(localStorage.getItem(T)).toBe("2027-03-13");
+  });
+
+  it("asks no sign-in question on an exam screen, and sends nothing until it is answered", async () => {
+    localStorage.setItem(H, runs(["mine", 30]));
+    const backend = fakeBackend({ user: U1, row: row({ [H]: runs(["theirs", 20]) }) });
+    boot(backend);
+    runtime.setPath("/run/rw");
+    await runtime.start({ force: true });
+    expect(runtime.getSnapshot().question).toBeNull();
+    expect(backend.store.saves).toBe(0);
+    runtime.setPath("/account");
+    await vi.waitFor(() => expect(runtime.getSnapshot().question).toBe("is-it-yours"));
+  });
+
+  it("sends the latest practice as the student leaves the tab", async () => {
+    const backend = fakeBackend();
+    signedIn(backend);
+    await runtime.start();
+    runtime.setPath("/run/rw");
+    localStorage.setItem(T, "2027-03-13");
+    vi.spyOn(document, "visibilityState", "get").mockReturnValue("hidden");
+    document.dispatchEvent(new Event("visibilitychange"));
+    await vi.waitFor(() => expect(backend.store.row!.doc.keys[T]).toBe("2027-03-13"));
+  });
+
+  it("an open page picks up another device's practice, and looks before it downloads", async () => {
+    vi.useFakeTimers();
+    const backend = fakeBackend({ row: row({ [T]: "2027-03-13" }) });
+    signedIn(backend);
+    await runtime.start();
+    const { loads } = backend.store;
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(backend.store.looks).toBeGreaterThan(0);
+    expect(backend.store.loads).toBe(loads);
+    backend.store.row = row({ [T]: "2027-05-01" }, 2);
+    await vi.advanceTimersByTimeAsync(32_000);
+    expect(localStorage.getItem(T)).toBe("2027-05-01");
+  });
+
+  it("looks for new practice when another page opens, but not at every click", async () => {
+    vi.useFakeTimers();
+    const backend = fakeBackend({ row: row({ [T]: "2027-03-13" }) });
+    signedIn(backend);
+    await runtime.start();
+    await vi.advanceTimersByTimeAsync(6_000);
+    const { looks } = backend.store;
+    runtime.setPath("/progress");
+    runtime.setPath("/mistakes");
+    await vi.advanceTimersByTimeAsync(0);
+    expect(backend.store.looks).toBe(looks + 1);
+  });
+
+  it("tries less and less often while the service is broken, and at once when the connection returns", async () => {
+    vi.useFakeTimers();
+    const backend = fakeBackend();
+    signedIn(backend);
+    await runtime.start();
+    let tries = 0;
+    const { load } = backend.store;
+    backend.store.load = () => {
+      tries += 1;
+      return Promise.reject(new Error("server is broken"));
+    };
+    localStorage.setItem(T, "2027-03-13");
+    await vi.advanceTimersByTimeAsync(10 * 60_000);
+    expect(tries).toBeGreaterThan(3);
+    expect(tries).toBeLessThan(10); // every ten seconds would be 60
+    backend.store.load = load;
+    window.dispatchEvent(new Event("online"));
+    await vi.advanceTimersByTimeAsync(0);
+    expect(backend.store.row!.doc.keys[T]).toBe("2027-03-13");
+  });
+
+  it("says offline at once, without trying, and catches up by itself", async () => {
+    const backend = fakeBackend();
+    signedIn(backend);
+    await runtime.start();
+    const { loads } = backend.store;
+    const online = setOnline(false);
+    window.dispatchEvent(new Event("offline"));
+    expect(runtime.getSnapshot().status).toBe("offline");
+    localStorage.setItem(T, "2027-03-13");
+    await runtime.syncNow();
+    expect(runtime.getSnapshot().status).toBe("offline");
+    expect(backend.store.loads).toBe(loads);
+    online.mockReturnValue(true);
+    window.dispatchEvent(new Event("online"));
+    await vi.waitFor(() => expect(backend.store.row?.doc.keys[T]).toBe("2027-03-13"));
+  });
+
+  it("stops saying offline once the service answers again, with nothing waiting to be sent", async () => {
+    vi.useFakeTimers();
+    const backend = fakeBackend();
+    signedIn(backend);
+    const { load } = backend.store;
+    backend.store.load = () => Promise.reject(new TypeError("Failed to fetch"));
+    await runtime.start();
+    expect(runtime.getSnapshot().status).toBe("offline");
+    backend.store.load = load;
+    await vi.advanceTimersByTimeAsync(60_000);
+    expect(runtime.getSnapshot().status).toBe("idle");
+  });
+
+  it("recovers by itself when the sign-in code couldn't be downloaded", async () => {
+    const backend = fakeBackend();
+    saveSyncState(state({ userId: "u1", signedIn: true }));
+    backend.user = U1;
+    let online = false;
+    runtime.__setBackendForTests(() => {
+      if (!online) throw new TypeError("Failed to fetch dynamically imported module");
+      return backend;
+    });
+    await runtime.start();
+    online = true;
+    window.dispatchEvent(new Event("online"));
+    await vi.waitFor(() => expect(runtime.getSnapshot()).toMatchObject({ status: "idle", email: "a@b.co" }));
+  });
+
+  it("asks before another account's unfinished test could reach this student, and clears it", async () => {
+    saveSyncState(state({ userId: "u1", signedIn: false }));
+    localStorage.setItem(ACTIVE_RUN_STORAGE_KEY, '{"runId":"half"}');
+    boot(fakeBackend({ user: U2 }));
+    await runtime.start({ force: true });
+    expect(runtime.getSnapshot().question).toBe("replace");
+    await runtime.answerQuestion("replace");
+    expect(localStorage.getItem(ACTIVE_RUN_STORAGE_KEY)).toBeNull();
+  });
+
+  it("knows a student who deleted the account and signed up again, and asks nothing", async () => {
+    const first = fakeBackend();
+    signedIn(first);
+    localStorage.setItem(H, runs(["mine", 30]));
+    await runtime.start();
+    saveSyncState({ ...loadSyncState(), signedIn: false }); // signed out when the account went
+    const again = fakeBackend({ user: { id: "u9", email: "A@b.co" }, row: row({ [H]: runs(["later", 40]) }) });
+    boot(again);
+    await runtime.start({ force: true });
+    expect(runtime.getSnapshot().question).toBeNull();
+    expect(ids(localStorage.getItem(H))).toEqual(["later", "mine"]);
+    expect(loadSyncState().userId).toBe("u9");
+  });
+
   it("bumps progressVersion only when a sync changed local progress", async () => {
     const backend = fakeBackend({ row: row({ [T]: "2027-03-13" }) });
     signedIn(backend);
@@ -382,6 +540,40 @@ describe("sync runtime", () => {
     expect(localStorage.getItem(H)).toBeNull();
     expect(localStorage.getItem(SYNC_STATE_KEY)).toBeNull();
     expect(runtime.getSnapshot().progressVersion).toBe(before + 1);
+  });
+
+  it("does not remove practice the account doesn't have, unless the student insists", async () => {
+    const backend = fakeBackend();
+    signedIn(backend);
+    await runtime.start();
+    localStorage.setItem(H, runs(["mine", 30]));
+    setOnline(false);
+    expect(await runtime.signOut(false)).toBe(false);
+    expect(ids(localStorage.getItem(H))).toEqual(["mine"]);
+    expect(runtime.getSnapshot().signedIn).toBe(true);
+    expect(backend.calls).not.toContain("signOut");
+    expect(await runtime.signOut(false, true)).toBe(true);
+    expect(localStorage.getItem(H)).toBeNull();
+    expect(runtime.getSnapshot().signedIn).toBe(false);
+  });
+
+  it("signs out within seconds when the service never answers, and nothing comes back later", async () => {
+    vi.useFakeTimers();
+    const backend = fakeBackend({ row: row({ [H]: runs(["theirs", 20]) }) });
+    signedIn(backend);
+    await runtime.start();
+    const { load } = backend.store;
+    let answer = () => {};
+    backend.store.load = () => new Promise((resolve) => (answer = () => void load().then(resolve)));
+    let done: boolean | undefined;
+    void runtime.signOut(false).then((left) => (done = left));
+    await vi.advanceTimersByTimeAsync(5_000);
+    expect(done).toBe(true);
+    answer();
+    await vi.advanceTimersByTimeAsync(100);
+    expect(localStorage.getItem(H)).toBeNull();
+    expect(localStorage.getItem(SYNC_STATE_KEY)).toBeNull();
+    expect(runtime.getSnapshot()).toMatchObject({ signedIn: false, status: "off" });
   });
 
   it("deleting the account keeps local progress and forgets the account", async () => {

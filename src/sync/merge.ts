@@ -42,38 +42,39 @@ function unionNewestFirst(local: unknown[], remote: unknown[], idField: string, 
 /** The earlier of two dates written as YYYY-MM-DD; an unreadable one loses */
 const earlier = (a: string, b: string) => (a === "" ? b : b === "" ? a : a < b ? a : b);
 
-function combineMistakes(local: Dict, remote: Dict): string {
-  const out: Dict = { ...remote, ...local };
-  for (const id of Object.keys(local)) {
-    const mine = local[id];
-    const theirs = remote[id];
-    if (!isDict(mine) || !isDict(theirs)) {
-      // The loader drops an unreadable entry, so the readable side wins
-      if (!isDict(mine) && isDict(theirs)) out[id] = theirs;
-      continue;
-    }
-    // If either device saw the question missed more recently, review it sooner
-    const sooner =
-      num(theirs.box) < num(mine.box) || (num(theirs.box) === num(mine.box) && text(theirs.dueOn) < text(mine.dueOn)) ? theirs : mine;
-    const reviewedOn = [text(mine.reviewedOn), text(theirs.reviewedOn)].sort()[1];
-    out[id] = {
-      box: sooner.box,
-      dueOn: sooner.dueOn,
-      addedOn: earlier(text(mine.addedOn), text(theirs.addedOn)),
-      ...(reviewedOn && { reviewedOn }),
-      ...(isDict(sooner.given) && { given: sooner.given }),
-    };
+/** Equal whatever the order of the fields */
+const same = (a: unknown, b: unknown): boolean => {
+  const flat = (value: unknown) => JSON.stringify(isDict(value) ? Object.entries(value).filter(([, v]) => v !== undefined).sort() : value);
+  return flat(a) === flat(b);
+};
+
+/**
+ * Entry by entry, whichever side changed it since `before` wins, a removal included. Only an entry both sides changed
+ * goes to `both`; one that a side removed and the other changed is kept. Without a `before`, nothing is ever removed.
+ */
+function combineEntries(local: Dict, remote: Dict, before: Dict, both: (mine: unknown, theirs: unknown) => unknown): string {
+  const out: Dict = {};
+  for (const id of Object.keys({ ...remote, ...local })) {
+    const [mine, theirs, was] = [local[id], remote[id], before[id]];
+    const entry = same(mine, was) ? theirs : same(theirs, was) ? mine : mine === undefined ? theirs : theirs === undefined ? mine : both(mine, theirs);
+    if (entry !== undefined) out[id] = entry;
   }
   return JSON.stringify(out);
 }
 
-/** Learned on either device counts, on the later day. The queue wins over this list when it is read. */
-function combineLearned(local: Dict, remote: Dict): string {
-  const out: Dict = { ...remote, ...local };
-  for (const id of Object.keys(local)) {
-    if (text(remote[id]) > text(local[id])) out[id] = remote[id];
-  }
-  return JSON.stringify(out);
+function sooner(mine: unknown, theirs: unknown): unknown {
+  // The loader drops an unreadable entry, so the readable side wins
+  if (!isDict(mine) || !isDict(theirs)) return isDict(theirs) ? theirs : mine;
+  // If either device saw the question missed more recently, review it sooner
+  const first =
+    num(theirs.box) < num(mine.box) || (num(theirs.box) === num(mine.box) && text(theirs.dueOn) < text(mine.dueOn)) ? theirs : mine;
+  const reviewedOn = [text(mine.reviewedOn), text(theirs.reviewedOn)].sort()[1];
+  return {
+    box: first.box,
+    dueOn: first.dueOn,
+    addedOn: earlier(text(mine.addedOn), text(theirs.addedOn)),
+    ...(reviewedOn && { reviewedOn }),
+  };
 }
 
 /** The newer answer to each question, or its newer marks; an emptied one counts too, so starting over isn't undone */
@@ -86,16 +87,22 @@ function combineNewest(local: Dict, remote: Dict): string {
   return JSON.stringify(out);
 }
 
-function combineActivity(local: Dict, remote: Dict): string {
+/** What this device added since `before` goes on top of the account's. Without a `before` the two may be the same practice: the larger counts. */
+function combineActivity(local: Dict, remote: Dict, before: Dict | null): string {
   const out: Dict = { ...remote, ...local };
   for (const day of Object.keys(local)) {
-    if (day in remote) out[day] = Math.max(num(local[day]), num(remote[day]));
+    if (!(day in remote)) continue;
+    out[day] = before ? num(remote[day]) + Math.max(0, num(local[day]) - num(before[day])) : Math.max(num(local[day]), num(remote[day]));
   }
   return JSON.stringify(out);
 }
 
-/** The rule for a key that changed on both sides. Both values have passed isValidValue. */
-export function combine(key: SyncKey, local: string, remote: string): string {
+/** The keys whose last synced value is kept in full, not only as a fingerprint: it tells apart what each side changed */
+export const SHADOWED: readonly SyncKey[] = [ACTIVITY_STORAGE_KEY, MISTAKES_STORAGE_KEY, LEARNED_STORAGE_KEY];
+
+/** The rule for a key that changed on both sides. Both values have passed isValidValue; `before` is the last synced one, if known. */
+function combine(key: SyncKey, local: string, remote: string, before: string | undefined): string {
+  const was: Dict | null = before === undefined ? null : JSON.parse(before);
   switch (key) {
     case TEST_DATE_STORAGE_KEY:
     case GOAL_STORAGE_KEY:
@@ -105,14 +112,15 @@ export function combine(key: SyncKey, local: string, remote: string): string {
     case PRACTICE_TESTS_STORAGE_KEY:
       return unionNewestFirst(JSON.parse(local), JSON.parse(remote), "id", MAX_SYNCED_TESTS);
     case MISTAKES_STORAGE_KEY:
-      return combineMistakes(JSON.parse(local), JSON.parse(remote));
+      return combineEntries(JSON.parse(local), JSON.parse(remote), was ?? {}, sooner);
     case LEARNED_STORAGE_KEY:
-      return combineLearned(JSON.parse(local), JSON.parse(remote));
+      // Learned on either device counts, on the later day. The queue wins over this list when it is read.
+      return combineEntries(JSON.parse(local), JSON.parse(remote), was ?? {}, (mine, theirs) => (text(theirs) > text(mine) ? theirs : mine));
     case TOPIC_ANSWERS_STORAGE_KEY:
     case TOPIC_MARKS_STORAGE_KEY:
       return combineNewest(JSON.parse(local), JSON.parse(remote));
     case ACTIVITY_STORAGE_KEY:
-      return combineActivity(JSON.parse(local), JSON.parse(remote));
+      return combineActivity(JSON.parse(local), JSON.parse(remote), was);
     case DAILY_STORAGE_KEY:
       return JSON.stringify({ ...JSON.parse(local), ...JSON.parse(remote) });
   }
@@ -129,6 +137,7 @@ const EMPTY: Partial<Record<SyncKey, string>> = {
   [ACTIVITY_STORAGE_KEY]: "{}",
   [DAILY_STORAGE_KEY]: "{}",
   [GOAL_STORAGE_KEY]: "{}",
+  [TEST_DATE_STORAGE_KEY]: "",
 };
 
 export interface ReconcileInput {
@@ -136,6 +145,8 @@ export interface ReconcileInput {
   remote: Bundle;
   /** Fingerprint of each key's value at the last sync */
   base: Partial<Record<SyncKey, string>>;
+  /** That value itself, for the SHADOWED keys */
+  shadow?: Bundle;
   /** Keys the student deliberately replaced (Clear History, Restore): the device's value wins outright */
   forced: readonly SyncKey[];
 }
@@ -144,7 +155,7 @@ export interface ReconcileInput {
  * One merged bundle from this device's progress and the account's.
  * A side with nothing (or nothing readable) never removes the other side's value.
  */
-export function reconcile({ local, remote, base, forced }: ReconcileInput): Bundle {
+export function reconcile({ local, remote, base, shadow = {}, forced }: ReconcileInput): Bundle {
   const merged: Bundle = {};
   for (const key of SYNC_KEYS) {
     const valid = (value: unknown) => (typeof value === "string" && isValidValue(key, value) ? value : undefined);
@@ -157,7 +168,7 @@ export function reconcile({ local, remote, base, forced }: ReconcileInput): Bund
     else if (theirs === undefined) value = mine;
     else if (mine === theirs || fingerprint(mine) === base[key]) value = theirs;
     else if (fingerprint(theirs) === base[key]) value = mine;
-    else value = combine(key, mine, theirs);
+    else value = combine(key, mine, theirs, shadow[key]);
 
     if (value !== undefined) merged[key] = value;
   }

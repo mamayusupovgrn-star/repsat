@@ -1,4 +1,4 @@
-import { beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { AuthApiError, AuthRetryableFetchError, AuthSessionMissingError, AuthUnknownError } from "@supabase/supabase-js";
 import { createBackend } from "../src/sync/client";
 
@@ -6,9 +6,11 @@ import { createBackend } from "../src/sync/client";
 const auth = vi.hoisted(() => ({
   session: null as { user: { id: string; email: string } } | null,
   server: { data: { user: null as { id: string; email: string } | null }, error: null as unknown },
-  signOut: vi.fn(async () => ({ error: null })),
+  signOut: vi.fn(async (): Promise<{ error: null }> => ({ error: null })),
+  signInWithOAuth: vi.fn(async (_options: unknown) => ({ error: null })),
 }));
 
+vi.mock("../src/sync/config", () => ({ SUPABASE_URL: "https://accounts.test", SUPABASE_KEY: "k" }));
 vi.mock("@supabase/supabase-js", async (importOriginal) => ({
   ...(await importOriginal<typeof import("@supabase/supabase-js")>()),
   createClient: () => ({
@@ -16,6 +18,7 @@ vi.mock("@supabase/supabase-js", async (importOriginal) => ({
       getSession: async () => ({ data: { session: auth.session }, error: null }),
       getUser: async () => auth.server,
       signOut: auth.signOut,
+      signInWithOAuth: auth.signInWithOAuth,
     },
   }),
 }));
@@ -26,6 +29,41 @@ beforeEach(() => {
   auth.session = { user: SAVED };
   auth.server = { data: { user: null }, error: null };
   auth.signOut.mockClear();
+  auth.signInWithOAuth.mockClear();
+});
+
+describe("Google sign-in", () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  it("always lets the student choose the account: the last one may be someone else's", async () => {
+    vi.stubGlobal("fetch", async () => Response.json({ external: { google: true } }));
+    await createBackend().signInWithGoogle("https://x.test/account");
+    expect(auth.signInWithOAuth).toHaveBeenCalledWith({
+      provider: "google",
+      options: { redirectTo: "https://x.test/account", queryParams: { prompt: "select_account" } },
+    });
+  });
+
+  it("stays on the page without a connection", async () => {
+    vi.stubGlobal("fetch", () => Promise.reject(new TypeError("Failed to fetch")));
+    await expect(createBackend().signInWithGoogle("https://x.test/account")).rejects.toThrow("Failed to fetch");
+    expect(auth.signInWithOAuth).not.toHaveBeenCalled();
+  });
+});
+
+describe("signing out", () => {
+  it("leaves no sign-in behind when the library is stuck without a connection", async () => {
+    vi.useFakeTimers();
+    localStorage.setItem("sb-accounts-auth-token", "{}");
+    localStorage.setItem("sb-accounts-auth-token-code-verifier", "x");
+    localStorage.setItem("sb-other-auth-token", "{}");
+    auth.signOut.mockImplementationOnce(() => new Promise(() => {}));
+    const out = createBackend().signOut();
+    await vi.advanceTimersByTimeAsync(5_000);
+    await out;
+    expect(Object.keys(localStorage)).toEqual(["sb-other-auth-token"]);
+    vi.useRealTimers();
+  });
 });
 
 describe("who is signed in", () => {

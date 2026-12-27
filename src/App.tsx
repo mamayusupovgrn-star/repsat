@@ -1,5 +1,6 @@
 import { useEffect, useLayoutEffect, useMemo, useState } from "react";
 import { matchPath, Route, Routes, useLocation } from "react-router";
+import { useDrawnVersion } from "./components/app/useDrawnVersion";
 import { useToday } from "./components/app/useToday";
 import { PageTransition } from "./components/app/PageTransition";
 import { AppShell } from "./components/app/AppShell";
@@ -26,7 +27,7 @@ import { backfillMistakes } from "./progress/mistakes";
 import { toIsoDay } from "./progress/dates";
 import { settleReviewAnswers, settleTopicAnswers } from "./progress/settle";
 import { setPath, start } from "./sync/runtime";
-import { useSync } from "./sync/useSync";
+import { useProgressVersion } from "./sync/useSync";
 import { loadPageQuestions } from "./page-questions";
 
 /** Seeds the activity log and mistakes queue from older saved runs; a no-op once they exist */
@@ -50,33 +51,15 @@ export function loader({ request }: { request: Request }): Promise<unknown> | nu
   return loadPageQuestions(url) ?? null;
 }
 
-/** A sync that changed this browser's progress redraws the page, once the text of any new questions is here */
-function useDrawnVersion(version: number, { pathname, search }: { pathname: string; search: string }): number {
-  const [drawn, setDrawn] = useState(version);
-  useLayoutEffect(() => {
-    if (drawn === version) return;
-    const wait = loadPageQuestions({ pathname, search });
-    if (!wait) return setDrawn(version);
-    let left = false;
-    wait.then(
-      () => !left && setDrawn(version),
-      () => {}, // Offline: the page stays as it is, and the next one reads the new values
-    );
-    return () => {
-      left = true;
-    };
-  }, [drawn, version, pathname, search]);
-  return drawn;
-}
-
 export default function App() {
   // Before the first render, so every page (and a run finished on first visit) sees the seeded data
   useState(backfillFromHistory);
 
   const location = useLocation();
   const { pathname } = location;
-  const drawnVersion = useDrawnVersion(useSync().progressVersion, location);
+  const drawnVersion = useDrawnVersion(useProgressVersion(), location);
   const today = useToday();
+  const fresh = `${today} ${drawnVersion}`;
   // Before the pages that show the streak
   useMemo(() => restOnTestDay(loadTestDate(), today), [today]);
   // Sync must know about an exam screen before anything on it can be overwritten
@@ -86,16 +69,16 @@ export default function App() {
   }, []);
 
   return (
-    // A new version remounts the page, so it reads the new values
-    <Routes key={drawnVersion}>
-      <Route path="/" element={<HomePage />} />
+    // A new version remounts the pages that show progress, so they read the new values
+    <Routes>
+      <Route path="/" element={<HomePage key={drawnVersion} />} />
       <Route element={<AppShell />}>
         {/* A new day opens these pages fresh. The others, a question being answered above all, stay as they are */}
-        <Route path="/app" element={<TodayPage key={today} />} />
-        <Route path="/practice" element={<PracticePage />} />
-        <Route path="/mistakes" element={<MistakesPage key={today} />} />
-        <Route path="/progress" element={<ProgressPage key={today} />} />
-        <Route path="/review/:runId" element={<SavedRunReviewPage />} />
+        <Route path="/app" element={<TodayPage key={fresh} />} />
+        <Route path="/practice" element={<PracticePage key={drawnVersion} />} />
+        <Route path="/mistakes" element={<MistakesPage key={fresh} />} />
+        <Route path="/progress" element={<ProgressPage key={fresh} />} />
+        <Route path="/review/:runId" element={<SavedRunReviewPage key={drawnVersion} />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/terms" element={<TermsPage />} />

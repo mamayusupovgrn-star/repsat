@@ -146,7 +146,7 @@ export function MistakesPage() {
                   const right = entry.box - 1;
                   if (removed[id]) {
                     return (
-                      <li key={id} className="m-row">
+                      <li key={id} className="m-row" data-keep>
                         <span className="m-body a-sub">Removed</span>
                         <button type="button" className="a-mistake-action" aria-label={`Undo remove: ${text}`} onClick={() => undo(id)}>
                           Undo

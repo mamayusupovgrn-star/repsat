@@ -3,7 +3,7 @@ import { act, cleanup, fireEvent, render, screen, waitFor, within } from "@testi
 import { MemoryRouter } from "react-router";
 import App from "../src/App";
 import { SyncNudge } from "../src/components/sync/SyncNudge";
-import { RUN_HISTORY_STORAGE_KEY } from "../src/storage/storage-schema";
+import { MISTAKES_STORAGE_KEY, RUN_HISTORY_STORAGE_KEY } from "../src/storage/storage-schema";
 import { runs } from "./sync-helpers";
 import { resetSync, runtimeMock, setSync, SIGNED_IN, SIGNED_OUT } from "./sync-mock";
 
@@ -212,6 +212,19 @@ describe("Account page, signed in", () => {
     expect(screen.getByText(/Your latest practice hasn't synced yet\./)).toBeInTheDocument();
   });
 
+  it("asks once more before practice that never reached the account is lost", async () => {
+    setSync({ ...SIGNED_IN, status: "offline" });
+    runtimeMock.signOut.mockResolvedValueOnce(false);
+    renderAt("/account");
+    fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
+    fireEvent.click(screen.getByRole("button", { name: "Remove from this browser" }));
+    const panel = await screen.findByRole("region", { name: "Some practice isn't in your account yet" });
+    expect(within(panel).getByText(/If you remove it now, it's gone for good/)).toBeInTheDocument();
+    await waitFor(() => expect(within(panel).getByRole("heading")).toHaveFocus());
+    fireEvent.click(within(panel).getByRole("button", { name: "Remove it anyway" }));
+    expect(runtimeMock.signOut).toHaveBeenLastCalledWith(false, true);
+  });
+
   it("downloads a backup before anything is replaced", () => {
     const createObjectURL = vi.fn(() => "blob:backup");
     vi.stubGlobal("URL", Object.assign(URL, { createObjectURL, revokeObjectURL: vi.fn() }));
@@ -294,6 +307,52 @@ describe("App", () => {
     renderAt("/progress");
     expect(runtimeMock.start).toHaveBeenCalledWith();
     expect(runtimeMock.setPath).toHaveBeenLastCalledWith("/progress");
+  });
+
+  it("keeps a half-written message when a sync changes progress", () => {
+    setSync(SIGNED_IN);
+    renderAt("/feedback");
+    const message = () => screen.getByRole<HTMLTextAreaElement>("textbox", { name: /message/i });
+    fireEvent.change(message(), { target: { value: "This answer looks wrong because" } });
+    act(() => setSync({ progressVersion: 1 }));
+    expect(message().value).toBe("This answer looks wrong because");
+  });
+
+  it("waits with a redraw while a dialog is open, then shows the new progress", async () => {
+    setSync(SIGNED_IN);
+    localStorage.setItem(RUN_HISTORY_STORAGE_KEY, runs(["r1", Date.now()]));
+    renderAt("/progress");
+    fireEvent.click(screen.getByRole("button", { name: "Clear History" }));
+    localStorage.removeItem(RUN_HISTORY_STORAGE_KEY);
+    act(() => setSync({ progressVersion: 1 }));
+    const dialog = screen.getByRole("dialog");
+    expect(screen.queryByText(/No tests yet/)).toBeNull();
+    fireEvent.click(within(dialog).getByRole("button", { name: "Cancel" }));
+    expect(await screen.findByText(/No tests yet/, {}, { timeout: 3000 })).toBeInTheDocument();
+  });
+
+  it("keeps the keyboard where it was when a page is redrawn", () => {
+    setSync(SIGNED_IN);
+    renderAt("/progress");
+    const button = () => screen.getByRole("button", { name: "Download backup" });
+    const before = button();
+    before.focus();
+    act(() => setSync({ progressVersion: 1 }));
+    expect(button()).not.toBe(before);
+    expect(button()).toHaveFocus();
+  });
+
+  it("keeps Undo on Mistakes, and shows the new list on the next page", () => {
+    setSync(SIGNED_IN);
+    const entry = { box: 1, dueOn: "2026-01-01", addedOn: "2026-01-01" };
+    localStorage.setItem(MISTAKES_STORAGE_KEY, JSON.stringify({ "RW-0001": entry, "RW-0002": entry }));
+    renderAt("/mistakes");
+    fireEvent.click(screen.getAllByRole("button", { name: /^Remove from mistakes/ })[0]);
+    act(() => setSync({ progressVersion: 1 }));
+    expect(screen.getByRole("button", { name: /^Undo remove/ })).toBeInTheDocument();
+    fireEvent.click(screen.getAllByRole("link", { name: /^Progress/ })[0]);
+    fireEvent.click(screen.getAllByRole("link", { name: /^Mistakes/ })[0]);
+    expect(screen.queryByRole("button", { name: /^Undo remove/ })).toBeNull();
   });
 
   it("re-reads progress after a sync changed it", () => {

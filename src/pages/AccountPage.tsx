@@ -59,7 +59,8 @@ export function AccountPage() {
   const [code, setCode] = useState("");
   const [codeSent, setCodeSent] = useState(false);
   const [busy, setBusy] = useState(false);
-  const [signingOut, setSigningOut] = useState(false);
+  /** "unsent": removing would lose practice the account doesn't have */
+  const [signingOut, setSigningOut] = useState<"no" | "asking" | "unsent">("no");
   const [deleting, setDeleting] = useState(false);
   // Google sends a cancelled or failed sign-in back here with the reason in the address
   const [error, setError] = useState(() =>
@@ -98,8 +99,12 @@ export function AccountPage() {
   }
 
   function leave(keepProgress: boolean) {
-    setSigningOut(false);
-    void attempt(() => signOut(keepProgress));
+    const evenUnsent = signingOut === "unsent" && !keepProgress;
+    setSigningOut("no");
+    void attempt(async () => {
+      const left = await (evenUnsent ? signOut(false, true) : signOut(keepProgress));
+      if (!left) setSigningOut("unsent");
+    });
   }
 
   const alert = error && (
@@ -245,24 +250,28 @@ export function AccountPage() {
           </div>
           <BackupFirst />
         </Panel>
-      ) : signingOut ? (
+      ) : signingOut !== "no" ? (
         <Panel
-          title="Sign out"
-          body={`${
-            sync.status === "idle" ? "" : "Your latest practice hasn't synced yet. "
-          }Keep your progress on this browser, or remove it? Your account keeps its copy either way.`}
+          title={signingOut === "unsent" ? "Some practice isn't in your account yet" : "Sign out"}
+          body={
+            signingOut === "unsent"
+              ? "If you remove it now, it's gone for good. Keep it here, or connect to the internet and try again."
+              : sync.status === "idle"
+                ? "Keep your progress on this browser, or remove it? Your account keeps its copy either way."
+                : "Your latest practice hasn't synced yet. Only this browser has it. Keep your progress here, or remove it?"
+          }
         >
           <div className="a-backup-actions">
             <button type="button" className="a-btn a-btn-primary" onClick={() => leave(true)}>
               Keep it here
             </button>
             <button type="button" className="a-btn a-btn-ghost" onClick={() => leave(false)}>
-              Remove from this browser
+              {signingOut === "unsent" ? "Remove it anyway" : "Remove from this browser"}
             </button>
           </div>
           <div className="a-account-links">
             <BackupFirst />
-            <button type="button" className="rs-link" onClick={() => setSigningOut(false)}>
+            <button type="button" className="rs-link" onClick={() => setSigningOut("no")}>
               Stay signed in
             </button>
           </div>
@@ -281,7 +290,7 @@ export function AccountPage() {
               className="a-btn a-btn-ghost"
               disabled={busy}
               onClick={() => {
-                setSigningOut(true);
+                setSigningOut("asking");
                 // So the choice's "hasn't synced yet" warning describes this moment, not the last sync
                 void syncNow();
               }}

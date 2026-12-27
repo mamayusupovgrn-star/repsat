@@ -104,6 +104,43 @@ describe("reconcile", () => {
     expect(reconcile({ local: { [T]: "2027-05-01" }, remote: { [T]: "2027-03-13" }, base: {}, forced: [T] })[T]).toBe("2027-05-01");
   });
 
+  it("adds up a day practiced on two devices", () => {
+    const base = '{"2026-12-20":4}';
+    const merge = (local: string, remote: string) =>
+      JSON.parse(reconcile({ local: { [A]: local }, remote: { [A]: remote }, base: { [A]: fingerprint(base) }, shadow: { [A]: base }, forced: [] })[A]!);
+    expect(merge('{"2026-12-20":7,"2026-12-21":3}', '{"2026-12-20":5,"2026-12-21":2}')).toEqual({ "2026-12-20": 8, "2026-12-21": 5 });
+    // Test day without practice is kept as a day
+    expect(merge('{"2026-12-20":4,"2026-12-22":0}', '{"2026-12-20":6}')).toEqual({ "2026-12-20": 6, "2026-12-22": 0 });
+  });
+
+  it("keeps each device's reviews: a mistake learned or moved on one is not brought back by the other", () => {
+    const entry = (box: number, dueOn: string) => ({ box, dueOn, addedOn: "2026-12-01" });
+    const base = JSON.stringify({ learned: entry(3, "2026-12-20"), moved: entry(1, "2026-12-20"), both: entry(2, "2026-12-20") });
+    const phone = { moved: entry(2, "2026-12-23"), both: entry(3, "2026-12-27") };
+    // The account: the other device missed "both" and added a new one
+    const account = { learned: entry(3, "2026-12-20"), moved: entry(1, "2026-12-20"), both: entry(1, "2026-12-21"), added: entry(1, "2026-12-21") };
+    const merge = (local: object, remote: object) =>
+      JSON.parse(
+        reconcile({
+          local: { [M]: JSON.stringify(local) },
+          remote: { [M]: JSON.stringify(remote) },
+          base: { [M]: fingerprint(base) },
+          shadow: { [M]: base },
+          forced: [],
+        })[M]!,
+      );
+    const expected = { moved: phone.moved, both: account.both, added: account.added };
+    expect(merge(phone, account)).toEqual(expected);
+    expect(merge(account, phone)).toEqual(expected);
+  });
+
+  it("a removed test date stays removed", () => {
+    const date = "2027-03-13";
+    const sent = reconcile({ local: {}, remote: { [T]: date }, base: {}, forced: [T] });
+    expect(sent[T]).toBe("");
+    expect(reconcile({ local: { [T]: date }, remote: sent, base: { [T]: fingerprint(date) }, forced: [] })[T]).toBe("");
+  });
+
   it("is stable: merging a result with itself changes nothing", () => {
     const once = reconcile({ local: { [H]: runs(["a", 30]) }, remote: { [H]: runs(["c", 20]) }, base: {}, forced: [] });
     expect(reconcile({ local: once, remote: once, base: {}, forced: [] })).toEqual(once);

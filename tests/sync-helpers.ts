@@ -38,11 +38,16 @@ export function fakeRemote(initial: Row | null = null) {
   const remote = {
     row: initial as Row | null,
     loads: 0,
+    looks: 0,
     saves: 0,
     /** Runs once, after the next load: stages a change made while a sync is in flight */
     afterLoad: undefined as (() => void) | undefined,
     /** Runs once, at the start of the next save: stages another device saving first */
     beforeSave: undefined as (() => void) | undefined,
+    async version(): Promise<number | null> {
+      remote.looks += 1;
+      return remote.row?.version ?? null;
+    },
     async load(): Promise<Row | null> {
       remote.loads += 1;
       const row = remote.row ? structuredClone(remote.row) : null;

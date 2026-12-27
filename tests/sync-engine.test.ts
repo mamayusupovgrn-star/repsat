@@ -11,7 +11,7 @@ import {
 } from "../src/storage/storage-schema";
 import { syncOnce, toRemoteDoc } from "../src/sync/engine";
 import { fingerprint } from "../src/sync/merge";
-import { clearLocalProgress, hasLocalChanges, loadSyncState, saveSyncState } from "../src/sync/state";
+import { clearLocalProgress, hasLocalChanges, loadSyncState, saveSyncState, SYNC_STATE_KEY } from "../src/sync/state";
 import { fakeRemote, runs, validRun } from "./sync-helpers";
 
 const H = RUN_HISTORY_STORAGE_KEY;
@@ -30,7 +30,7 @@ describe("syncOnce", () => {
     localStorage.setItem(T, "2027-03-13");
     const remote = fakeRemote();
     expect(await syncOnce(remote, opts)).toEqual({ kind: "synced", wroteLocal: false });
-    expect(remote.row).toEqual({ doc: { format: 1, keys: { [T]: "2027-03-13" } }, version: 1 });
+    expect(remote.row).toMatchObject({ doc: { format: 1, keys: { [T]: "2027-03-13" } }, version: 1 });
     expect(loadSyncState().base[T]).toBe(fingerprint("2027-03-13"));
     expect(loadSyncState().lastSyncedAt).toBe(1000);
     expect(hasLocalChanges(loadSyncState())).toBe(false);
@@ -73,7 +73,91 @@ describe("syncOnce", () => {
     remote.afterLoad = () => localStorage.setItem(T, "2027-08-22"); // the student picks a date mid-sync
     await syncOnce(remote, opts);
     expect(localStorage.getItem(T)).toBe("2027-08-22");
+    expect(remote.row!.doc.keys[T]).toBe("2027-08-22");
+  });
+
+  it("keeps an answer given while the save is on its way, and counts it once", async () => {
+    localStorage.setItem(A, '{"2026-12-20":3}');
+    const remote = fakeRemote({ doc: { format: 1, keys: {} }, version: 1 });
+    remote.beforeSave = () => localStorage.setItem(A, '{"2026-12-20":4}');
+    await syncOnce(remote, opts);
+    expect(localStorage.getItem(A)).toBe('{"2026-12-20":4}');
     expect(hasLocalChanges(loadSyncState())).toBe(true); // goes up at the next sync
+    await syncOnce(remote, opts);
+    expect(remote.row!.doc.keys[A]).toBe('{"2026-12-20":4}');
+  });
+
+  it("sends practice from an exam screen, writes nothing there, and never counts it twice", async () => {
+    localStorage.setItem(A, '{"2026-12-20":1}');
+    const remote = fakeRemote();
+    await syncOnce(remote, opts);
+    remote.row = { doc: { format: 1, keys: { [A]: '{"2026-12-20":3}' } }, version: 2 }; // two more on another device
+    const onExam = { ...opts, canWriteLocal: () => false };
+    localStorage.setItem(A, '{"2026-12-20":2}');
+    await syncOnce(remote, onExam);
+    expect(remote.row!.doc.keys[A]).toBe('{"2026-12-20":4}');
+    expect(localStorage.getItem(A)).toBe('{"2026-12-20":2}');
+    expect(hasLocalChanges(loadSyncState())).toBe(false);
+    localStorage.setItem(A, '{"2026-12-20":3}');
+    await syncOnce(remote, onExam);
+    expect(remote.row!.doc.keys[A]).toBe('{"2026-12-20":5}');
+    await syncOnce(remote, opts);
+    expect(localStorage.getItem(A)).toBe('{"2026-12-20":5}');
+    expect(remote.row!.doc.keys[A]).toBe('{"2026-12-20":5}');
+  });
+
+  it("counts practice once when the page was closed before the answer to a save arrived", async () => {
+    localStorage.setItem(A, '{"2026-12-20":1}');
+    const remote = fakeRemote();
+    await syncOnce(remote, opts);
+    remote.row = { ...remote.row!, doc: { ...remote.row!.doc, keys: { [A]: '{"2026-12-20":3}' } } };
+    localStorage.setItem(A, '{"2026-12-20":2}');
+    const save = remote.save;
+    remote.save = async (...args) => {
+      await save(...args);
+      throw new TypeError("Failed to fetch");
+    };
+    expect((await syncOnce(remote, opts)).kind).toBe("error");
+    expect(remote.row!.doc.keys[A]).toBe('{"2026-12-20":4}');
+    remote.save = save;
+    expect((await syncOnce(remote, opts)).kind).toBe("synced");
+    expect(remote.row!.doc.keys[A]).toBe('{"2026-12-20":4}');
+    expect(localStorage.getItem(A)).toBe('{"2026-12-20":4}');
+  });
+
+  it("two tabs syncing at once count the same practice once", async () => {
+    localStorage.setItem(A, '{"2026-12-20":1}');
+    const remote = fakeRemote();
+    await syncOnce(remote, opts);
+    remote.row = { doc: { format: 1, keys: { [A]: '{"2026-12-20":3}' } }, version: 2 };
+    localStorage.setItem(A, '{"2026-12-20":2}');
+    await Promise.all([syncOnce(remote, opts), syncOnce(remote, opts)]);
+    await syncOnce(remote, opts);
+    expect(remote.row!.doc.keys[A]).toBe('{"2026-12-20":4}');
+  });
+
+  it("never adds practice again and again when the browser has no room for its notes", async () => {
+    localStorage.setItem(A, '{"2026-12-20":1}');
+    const remote = fakeRemote();
+    await syncOnce(remote, opts);
+    remote.row = { doc: { format: 1, keys: { [A]: '{"2026-12-20":3}' } }, version: 2 };
+    localStorage.setItem(A, '{"2026-12-20":2}');
+    const setItem = Storage.prototype.setItem;
+    const spy = vi.spyOn(Storage.prototype, "setItem").mockImplementation(function (this: Storage, key: string, value: string) {
+      if (key === SYNC_STATE_KEY && value.length > 250) throw new Error("full");
+      setItem.call(this, key, value);
+    });
+    for (let i = 0; i < 4; i += 1) await syncOnce(remote, opts);
+    spy.mockRestore();
+    expect(JSON.parse(remote.row!.doc.keys[A]!)["2026-12-20"]).toBeLessThanOrEqual(4);
+  });
+
+  it("stops when the student signed out meanwhile, and puts nothing back", async () => {
+    const remote = fakeRemote({ doc: { format: 1, keys: { [T]: "2027-03-13" } }, version: 1 });
+    remote.afterLoad = () => localStorage.removeItem(SYNC_STATE_KEY);
+    expect(await syncOnce(remote, opts)).toEqual({ kind: "busy" });
+    expect(localStorage.getItem(T)).toBeNull();
+    expect(localStorage.getItem(SYNC_STATE_KEY)).toBeNull();
   });
 
   it("touches nothing local while an exam screen is open", async () => {
@@ -239,7 +323,12 @@ describe("clearLocalProgress", () => {
   it("removes progress and the half-finished set, and leaves the theme", () => {
     [H, M, A, D, P, T, ACTIVE_RUN_STORAGE_KEY].forEach((key) => localStorage.setItem(key, "x"));
     localStorage.setItem(THEME_STORAGE_KEY, "dark");
+    // The test builder's choices, the test-day checklist and the kept graph are the student's too
+    localStorage.setItem("repsat:v1:builder", "{}");
+    localStorage.setItem("repsat:v1:sat-days", "{}");
+    sessionStorage.setItem("repsat:v1:graph", "{}");
     clearLocalProgress();
+    expect([localStorage.getItem("repsat:v1:builder"), localStorage.getItem("repsat:v1:sat-days"), sessionStorage.getItem("repsat:v1:graph")]).toEqual([null, null, null]);
     expect([H, M, A, D, P, T, ACTIVE_RUN_STORAGE_KEY].map((key) => localStorage.getItem(key))).toEqual(Array(7).fill(null));
     expect(localStorage.getItem(THEME_STORAGE_KEY)).toBe("dark");
   });

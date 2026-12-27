@@ -10,7 +10,8 @@ import { settleReviewAnswers } from "../src/progress/settle";
 import { saveTopicAnswers } from "../src/progress/topic-answers";
 import { routes } from "../src/routes";
 import { MISTAKES_STORAGE_KEY } from "../src/storage/storage-schema";
-import { combine } from "../src/sync/merge";
+import { toStored, toSynced } from "../src/sync/keys";
+import { reconcile } from "../src/sync/merge";
 import { FULL_TOPICS } from "./full-topics";
 
 // The first page also loads the app, which can take over a second here
@@ -116,11 +117,13 @@ describe("review answers given without Check", () => {
     expect(loadActivity()).toEqual({ [today]: 2 });
   });
 
-  it("come along when two devices meet", () => {
+  it("are kept on this device when two devices meet", () => {
     const entry = { box: 1, dueOn: today, addedOn: today };
     const given = { answer: "B", on: today };
     const local = JSON.stringify({ x: { ...entry, given } });
-    expect(JSON.parse(combine(MISTAKES_STORAGE_KEY, local, JSON.stringify({ x: { ...entry, box: 2 } }))).x.given).toEqual(given);
+    const key = MISTAKES_STORAGE_KEY;
+    const merged = reconcile({ local: { [key]: toSynced(key, local)! }, remote: { [key]: JSON.stringify({ x: { ...entry, box: 2 } }) }, base: {}, forced: [] });
+    expect(JSON.parse(toStored(key, merged[key]!, local)!).x.given).toEqual(given);
   });
 });
 

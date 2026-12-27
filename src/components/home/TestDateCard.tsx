@@ -99,7 +99,7 @@ export function TestDateCard({ runs, testDate, onTestDate, open, onOpen, chipRef
   }
 
   return (
-    <div className="rs-date">
+    <div className="rs-date" data-keep={open || undefined}>
       <button
         ref={chipRef}
         type="button"

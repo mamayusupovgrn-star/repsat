@@ -110,6 +110,7 @@ function GoalSetter({
   return (
     <form
       className="a-goal-form"
+      data-keep
       onSubmit={(event) => {
         event.preventDefault();
         onSave(draft);

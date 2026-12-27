@@ -1,10 +1,10 @@
 // Sign-in and background sync, as one small store the pages read with useSync().
-import { GOAL_STORAGE_KEY, TEST_DATE_STORAGE_KEY } from "../storage/storage-schema";
+import { ACTIVE_RUN_STORAGE_KEY, GOAL_STORAGE_KEY, PRACTICE_TESTS_STORAGE_KEY, TEST_DATE_STORAGE_KEY } from "../storage/storage-schema";
 import type { Backend } from "./client";
 import { SYNC_CONFIGURED } from "./config";
 import { type RemoteStore, syncOnce } from "./engine";
 import { type Bundle, readLocalBundle, type SyncKey } from "./keys";
-import { reconcile } from "./merge";
+import { fingerprint, reconcile } from "./merge";
 import { clearLocalProgress, clearSyncState, hasLocalChanges, loadSyncState, saveSyncState, type SyncState } from "./state";
 import { isNetworkFailure } from "./status";
 
@@ -24,8 +24,16 @@ export interface SyncSnapshot {
 }
 
 const SYNC_EVERY_MS = 10_000;
+/** After a failure the wait doubles, up to this */
+const SLOWEST_MS = 5 * 60_000;
+/** How often a page in view asks whether another device saved something */
+const LOOK_EVERY_MS = 30_000;
+/** The same as the student opens another page */
+const LOOK_GAP_MS = 5_000;
+/** How long signing out waits for the last sync */
+const LAST_SYNC_MS = 5_000;
 
-/** Screens where a student is answering questions: sync stays away from them */
+/** Screens where a student is answering questions: sync sends from them, but changes nothing in the browser */
 const EXAM_PATH = /^\/(run\/|test(\/|$)|daily(\/|$)|practice\/topic\/|mistakes\/review(\/|$))/;
 
 type User = { id: string; email: string };
@@ -41,6 +49,9 @@ let running: Promise<void> | null = null;
 let runAgain = false;
 let starting: Promise<void> | null = null;
 let detach: (() => void) | null = null;
+let failures = 0;
+let lastTry = 0;
+let lastLook = 0;
 let snapshot = initialSnapshot(0);
 const listeners = new Set<() => void>();
 
@@ -77,11 +88,12 @@ export function getSnapshot(): SyncSnapshot {
 }
 
 const onExamPath = () => EXAM_PATH.test(path);
+const noConnection = () => typeof navigator !== "undefined" && navigator.onLine === false;
 const isOffline = (error: unknown) =>
-  (typeof navigator !== "undefined" && navigator.onLine === false) ||
+  noConnection() ||
   isNetworkFailure(String((error as { message?: unknown } | null)?.message ?? error));
 
-const held = (value: string) => value !== "[]" && value !== "{}";
+const held = (value: string) => !["[]", "{}", ""].includes(value);
 
 /** True when a bundle holds anything a merge would carry over (a cleared list doesn't count) */
 const hasProgress = (bundle: Bundle) => Object.values(bundle).some(held);
@@ -90,8 +102,23 @@ const hasProgress = (bundle: Bundle) => Object.values(bundle).some(held);
 const hasPractice = (bundle: Bundle) =>
   Object.entries(bundle).some(([key, value]) => key !== TEST_DATE_STORAGE_KEY && key !== GOAL_STORAGE_KEY && held(value));
 
+/** True when a test is half finished in this browser. It never syncs, but it is still its student's. */
+const hasUnfinishedTest = () => [ACTIVE_RUN_STORAGE_KEY, PRACTICE_TESTS_STORAGE_KEY].some((key) => held(localStorage.getItem(key) ?? ""));
+
+const emailMark = (account: User) => (account.email ? fingerprint(account.email.toLowerCase()) : null);
+
 /** A fresh record for an account this browser hasn't synced with: everything gets merged, nothing is assumed */
-const freshState = (userId: string): SyncState => ({ userId, signedIn: true, base: {}, version: null, forced: [], lastSyncedAt: null });
+const freshState = (account: User): SyncState => ({
+  userId: account.id,
+  email: emailMark(account),
+  signedIn: true,
+  base: {},
+  shadow: {},
+  pending: [],
+  version: null,
+  forced: [],
+  lastSyncedAt: null,
+});
 
 export function decideQuestion(state: SyncState, userId: string, localHasProgress: boolean, remoteHasProgress: boolean): Question {
   if (state.userId === userId) return null;
@@ -108,22 +135,50 @@ async function getBackend(): Promise<Backend> {
 
 function attachTriggers(): void {
   if (detach || typeof window === "undefined") return;
-  const onVisible = () => {
-    if (document.visibilityState === "visible") void sync();
+  const onVisibility = () => {
+    // On the way out too: the student may be closing the app, or picking up another device
+    if (document.visibilityState === "visible" || hasLocalChanges(loadSyncState())) void sync();
   };
-  const onOnline = () => void sync();
-  const timer = window.setInterval(() => {
-    // "outdated" waits for a new version of the app, not for ten more seconds
-    if (user && !snapshot.question && snapshot.status !== "outdated" && hasLocalChanges(loadSyncState())) void sync();
-  }, SYNC_EVERY_MS);
-  document.addEventListener("visibilitychange", onVisible);
+  const onOnline = () => {
+    failures = 0;
+    void sync();
+  };
+  const onOffline = () => snapshot.signedIn && set({ status: "offline" });
+  const timer = window.setInterval(tick, 2_000);
+  document.addEventListener("visibilitychange", onVisibility);
   window.addEventListener("online", onOnline);
+  window.addEventListener("offline", onOffline);
   detach = () => {
     window.clearInterval(timer);
-    document.removeEventListener("visibilitychange", onVisible);
+    document.removeEventListener("visibilitychange", onVisibility);
     window.removeEventListener("online", onOnline);
+    window.removeEventListener("offline", onOffline);
     detach = null;
   };
+}
+
+function tick(): void {
+  if (running || starting || noConnection() || snapshot.question || !snapshot.signedIn) return;
+  // "outdated" waits for a new version of the app, not for ten more seconds
+  if (snapshot.status === "outdated" || Date.now() - lastTry < Math.min(SYNC_EVERY_MS * 2 ** failures, SLOWEST_MS)) return;
+  if (!user || hasLocalChanges(loadSyncState())) void sync();
+  else if (document.visibilityState === "visible" && Date.now() - lastLook >= LOOK_EVERY_MS) void look();
+}
+
+/** Asks only for the account's version number, and syncs when another device has saved a newer one */
+async function look(): Promise<void> {
+  if (!user || !remote || running || snapshot.question || onExamPath() || noConnection()) return;
+  lastLook = Date.now();
+  try {
+    const version = await remote.version();
+    failures = 0;
+    // Or when the last sync failed: the service answers again
+    if (version !== loadSyncState().version || snapshot.status !== "idle") void sync();
+  } catch {
+    // Nothing is waiting to be sent, so there is nothing to tell the student
+    failures += 1;
+    lastTry = Date.now();
+  }
 }
 
 function becomeSignedOut(): void {
@@ -135,13 +190,16 @@ function becomeSignedOut(): void {
 
 /** Finds out who is signed in, then syncs. Never throws: a failure only shows in the status. */
 async function resolveUser(): Promise<void> {
-  const service = await getBackend();
+  // First, so a browser that can't even load the sign-in code tries again when the connection returns
   attachTriggers();
+  lastTry = Date.now();
+  const service = await getBackend();
   let found: User | null;
   try {
     found = await service.getUser();
   } catch {
     // Can't reach the sign-in service: keep the last known answer and try again on the next trigger
+    failures += 1;
     if (loadSyncState().signedIn) set({ signedIn: true, status: "offline" });
     return;
   }
@@ -163,7 +221,12 @@ async function resolveUser(): Promise<void> {
 async function adopt(account: User, store: RemoteStore): Promise<boolean> {
   const state = loadSyncState();
   if (state.userId === account.id) {
-    if (!state.signedIn) saveSyncState({ ...state, signedIn: true });
+    if (!state.signedIn || state.email !== emailMark(account)) saveSyncState({ ...state, signedIn: true, email: emailMark(account) });
+    return true;
+  }
+  // The same student with a new account, after deleting the first one: this is still their own practice
+  if (state.userId !== null && state.email !== null && state.email === emailMark(account)) {
+    saveSyncState(freshState(account));
     return true;
   }
   const local = readLocalBundle();
@@ -174,17 +237,22 @@ async function adopt(account: User, store: RemoteStore): Promise<boolean> {
     remoteHasProgress = row !== null && hasPractice(reconcile({ local: {}, remote: row.doc.keys ?? {}, base: {}, forced: [] }));
   }
   // Another account's leftovers count down to a test date; a signed-out browser is only asked about practice
-  const localHasProgress = state.userId === null ? signedOutPractice : hasProgress(local);
+  const localHasProgress = state.userId === null ? signedOutPractice : hasProgress(local) || hasUnfinishedTest();
   const question = decideQuestion(state, account.id, localHasProgress, remoteHasProgress);
   if (question) {
     set({ question, status: "idle" });
     return false;
   }
-  saveSyncState(freshState(account.id));
+  // Nothing worth a question, but another student's choices and notes don't stay either
+  if (state.userId !== null) clearLocalProgress();
+  saveSyncState(freshState(account));
   return true;
 }
 
 async function syncRound(account: User, store: RemoteStore): Promise<void> {
+  // A first meeting may need an answer, or write into this browser: it waits for the end of the test
+  if (onExamPath() && loadSyncState().userId !== account.id) return;
+  lastTry = Date.now();
   set({ status: "syncing" });
   let failure: unknown = null;
   try {
@@ -197,7 +265,10 @@ async function syncRound(account: User, store: RemoteStore): Promise<void> {
       adoptedFor = account.id;
     }
     const outcome = await syncOnce(store, { canWriteLocal: () => !onExamPath(), now: Date.now });
+    if (user !== account) return; // signed out while it ran
+    if (outcome.kind !== "error") failures = 0;
     if (outcome.kind === "synced") {
+      lastLook = Date.now();
       set({
         status: outcome.unreadable ? "outdated" : "idle",
         lastSyncedAt: loadSyncState().lastSyncedAt,
@@ -211,20 +282,30 @@ async function syncRound(account: User, store: RemoteStore): Promise<void> {
   } catch (error) {
     failure = error;
   }
+  if (user !== account) return;
+  failures += 1;
   if (isOffline(failure)) return set({ status: "offline" });
   // Not the network: the account itself may be gone
   const still = await backend?.getUser().catch(() => account);
+  if (user !== account) return;
   if (still) return set({ status: "error" });
   const state = loadSyncState();
   saveSyncState({ ...state, signedIn: false });
   becomeSignedOut();
 }
 
+/** Whether a sync has anything to do here: an exam screen only sends */
+const ready = () => user !== null && remote !== null && !snapshot.question && (!onExamPath() || hasLocalChanges(loadSyncState()));
+
 /** One sync at a time; a request that arrives during one runs right after it */
 function sync(): Promise<void> {
   // The app was opened without a connection: who is signed in is still unknown, so find out first
   if (!user && !starting && SYNC_CONFIGURED && loadSyncState().signedIn) return start();
-  if (!user || !remote || snapshot.question || onExamPath()) return Promise.resolve();
+  if (!ready()) return Promise.resolve();
+  if (noConnection()) {
+    set({ status: "offline" });
+    return Promise.resolve();
+  }
   if (running) {
     runAgain = true;
     return running;
@@ -232,7 +313,7 @@ function sync(): Promise<void> {
   running = (async () => {
     do {
       runAgain = false;
-      if (!user || !remote || snapshot.question || onExamPath()) break;
+      if (!user || !remote || !ready()) break;
       await syncRound(user, remote);
     } while (runAgain);
   })().finally(() => {
@@ -246,19 +327,25 @@ export function start({ force = false }: { force?: boolean } = {}): Promise<void
   if (!SYNC_CONFIGURED) return Promise.resolve();
   if (!force && !loadSyncState().signedIn) return Promise.resolve();
   if (user) return sync();
+  if (noConnection() && snapshot.signedIn) set({ status: "offline" });
   starting ??= resolveUser()
-    .catch((error: unknown) => set({ status: !loadSyncState().signedIn ? "off" : isOffline(error) ? "offline" : "error" }))
+    .catch((error: unknown) => {
+      failures += 1;
+      set({ status: !loadSyncState().signedIn ? "off" : isOffline(error) ? "offline" : "error" });
+    })
     .finally(() => {
       starting = null;
     });
   return starting;
 }
 
-/** The app reports each page it shows; leaving an exam screen lets a waiting sync run */
+/** The app reports each page it shows; leaving an exam screen lets the account's news in, and other pages ask for it */
 export function setPath(pathname: string): void {
   const wasExam = onExamPath();
+  const moved = path !== pathname;
   path = pathname;
   if (wasExam && !onExamPath()) void sync();
+  else if (moved && failures === 0 && Date.now() - lastLook >= LOOK_GAP_MS) void look();
 }
 
 export async function signInWithGoogle(): Promise<void> {
@@ -282,7 +369,7 @@ export async function answerQuestion(answer: "merge" | "replace" | "cancel"): Pr
     return;
   }
   if (answer === "replace") clearLocalProgress();
-  saveSyncState(freshState(user.id));
+  saveSyncState(freshState(user));
   set({ question: null, progressVersion: snapshot.progressVersion + (answer === "replace" ? 1 : 0) });
   await sync();
 }
@@ -300,19 +387,24 @@ export function forceKeys(keys: readonly SyncKey[]): void {
   void sync();
 }
 
-export async function signOut(keepProgress: boolean): Promise<void> {
+/**
+ * False, with nothing done, when the progress to remove holds practice the account doesn't have:
+ * only a student who insists (evenUnsent) loses it.
+ */
+export async function signOut(keepProgress: boolean, evenUnsent = false): Promise<boolean> {
   // Best effort: send the latest practice up first, so the account's copy is complete
-  await sync();
-  await (await getBackend()).signOut().catch(() => undefined);
-  if (keepProgress) {
-    saveSyncState({ ...loadSyncState(), signedIn: false });
-    becomeSignedOut();
-    return;
+  await Promise.race([sync(), new Promise((resolve) => setTimeout(resolve, LAST_SYNC_MS))]);
+  if (!keepProgress && !evenUnsent && hasLocalChanges(loadSyncState())) return false;
+  // Before the wait for the service, so a sync still on its way can't bring anything back
+  if (keepProgress) saveSyncState({ ...loadSyncState(), signedIn: false });
+  else {
+    clearLocalProgress();
+    clearSyncState();
   }
-  clearLocalProgress();
-  clearSyncState();
   becomeSignedOut();
-  set({ progressVersion: snapshot.progressVersion + 1 });
+  if (!keepProgress) set({ progressVersion: snapshot.progressVersion + 1 });
+  await (await getBackend()).signOut().catch(() => undefined);
+  return true;
 }
 
 /** Erases the account and its saved copy. This browser keeps its progress, belonging to no account. */
@@ -335,6 +427,9 @@ export function __setBackendForTests(factory: (() => Backend) | null): void {
   running = null;
   runAgain = false;
   starting = null;
+  failures = 0;
+  lastTry = 0;
+  lastLook = 0;
   path = "/";
   snapshot = initialSnapshot(snapshot.progressVersion);
 }
