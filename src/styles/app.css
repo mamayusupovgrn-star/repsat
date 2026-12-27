@@ -366,6 +366,7 @@
 }
 
 .a-sub a,
+.r-fine a,
 .a-account-note a {
   color: var(--ink);
   text-decoration: underline;
@@ -3177,6 +3178,10 @@ html:has(.t-break) {
   font-size: 13px;
   line-height: 1.5;
   text-wrap: pretty;
+}
+
+.r-fine a {
+  white-space: nowrap;
 }
 
 .r-best {

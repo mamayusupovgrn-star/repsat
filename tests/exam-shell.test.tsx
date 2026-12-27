@@ -188,7 +188,7 @@ describe("Stage 3 Exam Shell", () => {
     ).toBeInTheDocument();
   });
 
-  it("handles Exit Run ConfirmDialog with Stay in Run, Escape focus restoration, and Exit to Home", () => {
+  it("handles Exit Run ConfirmDialog with Stay in Run, Escape focus restoration, and Exit to Today", () => {
     renderRoute("/run/rw?mode=timed");
 
     const exitBtn = screen.getByRole("button", { name: "Exit Test" });
@@ -228,9 +228,9 @@ describe("Stage 3 Exam Shell", () => {
     expect(screen.queryByRole("dialog")).toBeNull();
     expect(document.activeElement).toBe(exitBtn);
 
-    // Re-open and confirm Exit to Home
+    // Re-open and confirm Exit to Today
     fireEvent.click(exitBtn);
-    fireEvent.click(screen.getByRole("button", { name: "Exit to Home" }));
+    fireEvent.click(screen.getByRole("button", { name: "Exit to Today" }));
     expect(
       screen.getByRole("heading", { level: 1, name: /Good (morning|afternoon|evening)/ }),
     ).toBeInTheDocument();

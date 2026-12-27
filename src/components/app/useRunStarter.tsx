@@ -40,7 +40,8 @@ export function useRunStarter(open?: (url: string) => void): RunStarter {
     moduleRunUrl(run.runType, run.timingMode, run.moduleNumber, run.build);
 
   const start = (targetUrl: string) => {
-    if (activeRun) {
+    // The unfinished test itself just goes on
+    if (activeRun && targetUrl !== resumeUrl(activeRun)) {
       setPendingTargetUrl(targetUrl);
       return;
     }

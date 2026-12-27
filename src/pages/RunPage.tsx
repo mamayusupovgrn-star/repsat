@@ -1,5 +1,5 @@
 import { useEffect, useState, type ReactNode } from "react";
-import { useNavigate, useSearchParams } from "react-router";
+import { Navigate, useLocation, useNavigate, useSearchParams } from "react-router";
 import { RecoveryNotice } from "../components/app/RecoveryNotice";
 import { usePageMeta } from "../components/app/usePageMeta";
 import { useRunStarter } from "../components/app/useRunStarter";
@@ -8,7 +8,7 @@ import { Choice } from "../components/home/TestBuilder";
 import { getBankInfo, moduleRunUrl, resolveModuleNumber, type ModuleNumber } from "../data/questions";
 import type { BankInfo, RunType, SectionType } from "../data/schemas/question-schema";
 import type { TimingMode } from "../storage/storage-schema";
-import { loadActiveRun } from "../storage/storage-service";
+import { getCompletedRunById, loadActiveRun } from "../storage/storage-service";
 import { ExamRunPage } from "./ExamRunPage";
 
 /** "Ready to start?" before a module. Nothing is saved and no clock runs until Start is pressed. */
@@ -87,6 +87,10 @@ function Run({
   askedTiming: TimingMode;
 }) {
   const [{ run: saved, corrupted }] = useState(loadActiveRun);
+  const navigate = useNavigate();
+  const { search, state } = useLocation();
+  // The test finished at this address, when the page was refreshed or came back to
+  const [finished] = useState(() => (state?.finished ? getCompletedRunById(state.finished) : null));
   const resumed =
     saved?.runType === runType && resolveModuleNumber(saved.moduleNumber) === moduleNumber && saved.build === build;
   // The intro tour has no clock, and a practice test has its own page before each module
@@ -95,6 +99,7 @@ function Run({
   const [recovered, setRecovered] = useState(corrupted);
   const notice = recovered && <RecoveryNotice onDismiss={() => setRecovered(false)} />;
 
+  if (finished && !resumed) return <Navigate to={`/review/${finished.runId}`} replace />;
   if (started || runType === "intro") {
     return (
       <ExamRunPage
@@ -103,7 +108,10 @@ function Run({
         build={build}
         timingMode={timing}
         notice={notice}
-        onAgain={() => setStarted(false)}
+        onAgain={() => {
+          navigate({ search }, { replace: true, preventScrollReset: true });
+          setStarted(false);
+        }}
       />
     );
   }

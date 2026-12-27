@@ -1,5 +1,5 @@
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type FocusEvent, type ReactNode } from "react";
-import { useNavigate } from "react-router";
+import { useLocation, useNavigate } from "react-router";
 import { ArrowLeft, X } from "lucide-react";
 import type { QuestionAsset, RunType } from "../data/schemas/question-schema";
 import {
@@ -206,6 +206,7 @@ export function ExamRunPage({
   onAgain,
 }: ExamRunPageProps) {
   const navigate = useNavigate();
+  const { search } = useLocation();
   const bank = getQuestionBank(runType, moduleNumber, build);
   // A practice test module hands over to the test's own page when it ends or is left
   const practiceStage = bank.version === "practice-test-1" ? (build === "pt-2" ? 2 : 1) : null;
@@ -452,6 +453,8 @@ export function ExamRunPage({
           return;
         }
         setEarlierRuns(findEarlierRuns(savedRuns, runId));
+        // Kept with this address, so a refresh brings the results back (RunPage)
+        navigate({ search }, { replace: true, state: { finished: runId }, preventScrollReset: true });
       }
 
       setSubmissionResult(result);
@@ -469,7 +472,7 @@ export function ExamRunPage({
       setReferenceSheetOpen(false);
       setZoomedAssetState(null);
     },
-    [bank, moduleNumber, build, practiceStage, navigate, timingMode, startedAtEpochMs, deadlineEpochMs],
+    [bank, moduleNumber, build, practiceStage, navigate, search, timingMode, startedAtEpochMs, deadlineEpochMs],
   );
 
   const finalizeRunRef = useRef(finalizeRun);
@@ -969,7 +972,7 @@ export function ExamRunPage({
         : "You can come back to this module from your practice test."
       : timingMode === "timed"
       ? "The clock keeps running while you're away. If it runs out before you come back, this test won't get a score."
-      : "Leaving now will return you to the homepage.";
+      : "Your answers are saved. You can go on where you stopped.";
 
   const submitDialogTitle =
     runType === "intro" ? "Finish the intro tour?" : "Submit this module?";
@@ -1195,7 +1198,7 @@ export function ExamRunPage({
         title="Exit this practice test?"
         body={exitDialogBody}
         cancelLabel="Stay in Test"
-        confirmLabel={practiceStage !== null ? "Exit to Practice Test" : "Exit to Home"}
+        confirmLabel={practiceStage !== null ? "Exit to Practice Test" : "Exit to Today"}
         confirmVariant="destructive"
         onCancel={handleCancelExit}
         onConfirm={handleConfirmExit}

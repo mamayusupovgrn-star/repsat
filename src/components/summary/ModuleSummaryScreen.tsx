@@ -203,7 +203,12 @@ export function ModuleSummaryScreen({
               ? "Estimated from how many you got right, using the score tables the College Board prints for its practice tests. The real SAT has two modules in each section and weighs every question, so your official score can differ."
             : inFullTest
               ? "This module is part of a full practice test, and the full test has your score."
-              : `This test has only ${questions[0]?.difficulty ?? "one kind of"} questions. The real SAT mixes levels, so take a full module to see an SAT score.`}
+              : (
+                  <>
+                    This test has only {questions[0]?.difficulty ?? "one kind of"} questions. The real SAT mixes levels, so take a{" "}
+                    <Link to="/practice#modules">mixed-level set</Link> to see an estimated SAT score.
+                  </>
+                )}
         </p>
 
         <dl className="r-facts">
@@ -424,7 +429,7 @@ export function ModuleSummaryScreen({
           className="a-btn a-btn-ghost"
         >
           <Home size={16} strokeWidth={2} aria-hidden="true" />
-          <span>Back to Home</span>
+          <span>Back to Today</span>
         </Link>
       </div>
 

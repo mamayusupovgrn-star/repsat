@@ -234,7 +234,7 @@ describe("Stage 8 Completion, Summary & answer review", () => {
     expect(
       screen.getByRole("link", { name: "Start Math Module" }),
     ).toHaveAttribute("href", "/run/math?mode=timed");
-    expect(screen.getByRole("link", { name: "Back to Home" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Back to Today" })).toHaveAttribute(
       "href",
       "/app",
     );

@@ -64,7 +64,7 @@ export function SavedRunReviewPage() {
                 to="/app"
                 className="inline-flex min-h-[44px] items-center justify-center ui-btn-primary px-5 py-2.5 text-[15px] font-medium no-underline"
               >
-                Back to Home
+                Back to Today
               </Link>
             </div>
           </section>

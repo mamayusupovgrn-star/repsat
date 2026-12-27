@@ -119,16 +119,47 @@ function finishedTests(runs: CompletedRunRecord[], section: SectionType, level: 
   );
 }
 
+interface Picks {
+  section: SectionType;
+  length: TestLength;
+  level: DifficultyLevel;
+  timing: TimingMode;
+}
+
+const PICKS_KEY = "repsat:v1:builder";
+const FIRST_PICKS: Picks = { section: "rw", length: "short", level: "medium", timing: "timed" };
+
+/** The last choices made in this browser. Anything that isn't a full set of real ones is left out. */
+function loadPicks(): Picks {
+  try {
+    const kept: Picks = JSON.parse(localStorage.getItem(PICKS_KEY) ?? "null");
+    const real =
+      Object.hasOwn(TOOLS, kept.section) &&
+      Object.hasOwn(BEST_FOR, kept.length) &&
+      Object.hasOwn(LEVEL_NAMES, kept.level) &&
+      (kept.timing === "timed" || kept.timing === "untimed");
+    return real ? kept : FIRST_PICKS;
+  } catch {
+    return FIRST_PICKS;
+  }
+}
+
+function savePicks(picks: Picks) {
+  try {
+    localStorage.setItem(PICKS_KEY, JSON.stringify(picks));
+  } catch {
+    // Storage is full or off: the choices last until the page is left
+  }
+}
+
 export interface TestBuilderProps {
   runs: CompletedRunRecord[];
   onStart: (targetUrl: string) => void;
 }
 
 export function TestBuilder({ runs, onStart }: TestBuilderProps) {
-  const [section, setSection] = useState<SectionType>("rw");
-  const [length, setLength] = useState<TestLength>("short");
-  const [level, setLevel] = useState<DifficultyLevel>("medium");
-  const [timing, setTiming] = useState<TimingMode>("timed");
+  const [picks, setPicks] = useState(loadPicks);
+  const { section, length, level, timing } = picks;
   // A test picked from the numbered squares; cleared when the kind of test changes
   const [picked, setPicked] = useState<number | null>(null);
 
@@ -141,12 +172,11 @@ export function TestBuilder({ runs, onStart }: TestBuilderProps) {
   const href = moduleRunUrl(section, timing, 1, build);
   const domains = new Set(bank.questions.map((q) => q.domain)).size;
 
-  const change =
-    <T,>(set: (value: T) => void) =>
-    (value: T) => {
-      set(value);
-      setPicked(null);
-    };
+  const change = (next: Partial<Picks>) => {
+    setPicks({ ...picks, ...next });
+    savePicks({ ...picks, ...next });
+    if (!next.timing) setPicked(null);
+  };
 
   const onLinkClick = (event: React.MouseEvent<HTMLAnchorElement>) => {
     if (event.metaKey || event.ctrlKey || event.shiftKey || event.altKey || event.button !== 0) return;
@@ -170,7 +200,7 @@ export function TestBuilder({ runs, onStart }: TestBuilderProps) {
           <Choice
             label="Section"
             value={section}
-            onChange={change(setSection)}
+            onChange={(section) => change({ section })}
             options={[
               {
                 value: "rw",
@@ -187,7 +217,7 @@ export function TestBuilder({ runs, onStart }: TestBuilderProps) {
           <Choice
             label="Length"
             value={length}
-            onChange={change(setLength)}
+            onChange={(length) => change({ length })}
             options={(["short", "module"] as const).map((value) => ({
               value,
               label: value === "short" ? "Short" : "Module",
@@ -204,7 +234,7 @@ export function TestBuilder({ runs, onStart }: TestBuilderProps) {
           <Choice
             label="Difficulty"
             value={level}
-            onChange={change(setLevel)}
+            onChange={(level) => change({ level })}
             options={(["easy", "medium", "hard"] as const).map((value) => ({
               value,
               label: LEVEL_NAMES[value],
@@ -267,7 +297,7 @@ export function TestBuilder({ runs, onStart }: TestBuilderProps) {
                 hideLabel
                 variant="seg"
                 value={timing}
-                onChange={setTiming}
+                onChange={(timing) => change({ timing })}
                 options={[
                   { value: "timed", label: "Timed" },
                   { value: "untimed", label: "Untimed" },

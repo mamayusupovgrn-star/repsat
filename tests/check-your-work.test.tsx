@@ -193,7 +193,7 @@ describe("Stage 7 Check Your Work & Submission Flow", () => {
     ).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Directions" })).toBeNull();
     expect(screen.queryByRole("button", { name: "Back" })).toBeNull();
-    expect(screen.getByRole("link", { name: "Back to Home" })).toHaveAttribute(
+    expect(screen.getByRole("link", { name: "Back to Today" })).toHaveAttribute(
       "href",
       "/app",
     );
@@ -233,7 +233,7 @@ describe("Stage 7 Check Your Work & Submission Flow", () => {
     expect(
       screen.queryByText(/Estimated SAT/),
     ).toBeNull();
-    expect(screen.getByRole("link", { name: "Back to Home" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Back to Today" })).toBeInTheDocument();
   });
 
   it("auto-submits and locks cleanly on timer expiration from both Question view and Check Your Work view (closing open dialogs)", () => {

@@ -20,7 +20,7 @@ export function useReviewStep<T>() {
   const open = (review: T) => {
     scrollTop.current = window.scrollY;
     setWanted(review);
-    navigate({ pathname, search, hash }, { state: { review: id }, preventScrollReset: true });
+    navigate({ pathname, search, hash }, { state: { ...state, review: id }, preventScrollReset: true });
   };
 
   const close = () => {

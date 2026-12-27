@@ -211,7 +211,7 @@ describe("Public Pages & Routing", () => {
       ),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("link", { name: "Back to Home" }),
+      screen.getByRole("link", { name: "Back to Today" }),
     ).toHaveAttribute("href", "/app");
     expect(errorSpy).not.toHaveBeenCalled();
   });
