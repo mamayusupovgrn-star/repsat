@@ -709,6 +709,81 @@
       "explanation": "Choice B is correct. The number of minutes is the number of bottles divided by the number of bottles filled each minute, which is $\\frac{b}{45}$. For example, it takes $\\frac{90}{45} = 2$ minutes to fill $90$ bottles.\n\nChoice A is incorrect. This is the number of bottles the machine fills in $b$ minutes.\n\nChoice C is incorrect. This divides in the wrong order. It would mean that filling more bottles takes less time.\n\nChoice D is incorrect. This is the number of bottles left to fill after the first minute, not a number of minutes."
     },
     {
+      "id": "M-1592",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Which of the following ratios is equivalent to the ratio $12$ to $20$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2$ to $5$"
+        },
+        {
+          "id": "B",
+          "text": "$3$ to $5$"
+        },
+        {
+          "id": "C",
+          "text": "$3$ to $8$"
+        },
+        {
+          "id": "D",
+          "text": "$5$ to $3$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Dividing both numbers by $4$ gives the equivalent ratio $3$ to $5$.\n\nChoice A is incorrect. This does not divide both numbers by the same number: $12 \\div 6 = 2$, but $20 \\div 4 = 5$.\n\nChoice C is incorrect. This is the ratio of $12$ to the total, $12 + 20 = 32$.\n\nChoice D is incorrect. This is in the wrong order. It is equivalent to the ratio $20$ to $12$."
+    },
+    {
+      "id": "M-1593",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "A hose fills $5$ identical buckets in $4$ minutes. At this rate, how many minutes does it take the hose to fill $35$ of these buckets?",
+      "acceptedAnswers": {
+        "exactRational": "28",
+        "acceptedDecimals": [
+          "28"
+        ],
+        "displayAnswer": "28"
+      },
+      "explanation": "Since $35$ is $7$ times $5$, filling $35$ buckets takes $7$ times as long as filling $5$ buckets. The time is $7 \\cdot 4 = 28$ minutes."
+    },
+    {
+      "id": "M-1594",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A baker uses $250$ grams of flour for each loaf of bread. How many kilograms of flour does the baker use for $6$ loaves? ($1$ kilogram is equal to $1{,}000$ grams.)",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$0.15$"
+        },
+        {
+          "id": "B",
+          "text": "$1.5$"
+        },
+        {
+          "id": "C",
+          "text": "$15$"
+        },
+        {
+          "id": "D",
+          "text": "$1{,}500$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. For $6$ loaves, the baker uses $6 \\cdot 250 = 1{,}500$ grams of flour. Dividing by $1{,}000$ gives $1.5$ kilograms.\n\nChoice A is incorrect. This results from dividing $1{,}500$ by $10{,}000$ instead of $1{,}000$.\n\nChoice C is incorrect. This results from dividing $1{,}500$ by $100$ instead of $1{,}000$.\n\nChoice D is incorrect. This is the number of grams of flour, not the number of kilograms."
+    },
+    {
       "id": "M-0191",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -1402,6 +1477,81 @@
       "explanation": "Choice B is correct. At first, there were $3k$ red fish and $5k$ blue fish for some number $k$. After $6$ red fish were added, $3k + 6 = 5k$, so $2k = 6$ and $k = 3$. The number of blue fish is $5(3) = 15$.\n\nChoice A is incorrect. This is the number of red fish before the $6$ fish were added.\n\nChoice C is incorrect. This is the total number of fish before the $6$ red fish were added: $9 + 15$.\n\nChoice D is incorrect. This is the total number of fish after the $6$ red fish were added: $15 + 15$."
     },
     {
+      "id": "M-1595",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "On the plan of a house, $\\frac{1}{4}$ inch represents $3$ feet. A wall is $2.5$ inches long on the plan. What is the actual length, in feet, of the wall?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$1.875$"
+        },
+        {
+          "id": "B",
+          "text": "$7.5$"
+        },
+        {
+          "id": "C",
+          "text": "$10$"
+        },
+        {
+          "id": "D",
+          "text": "$30$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Since $\\frac{1}{4}$ inch represents $3$ feet, $1$ inch represents $4 \\cdot 3 = 12$ feet. The wall is $2.5 \\cdot 12 = 30$ feet long.\n\nChoice A is incorrect. This is $2.5 \\cdot \\frac{1}{4} \\cdot 3$. It multiplies by $\\frac{1}{4}$ instead of dividing by it.\n\nChoice B is incorrect. This is $2.5 \\cdot 3$. It would be correct if $1$ inch represented $3$ feet.\n\nChoice C is incorrect. This is $2.5 \\div \\frac{1}{4}$, the number of quarter inches in $2.5$ inches. Each of them represents $3$ feet."
+    },
+    {
+      "id": "M-1596",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A $3$-pound bag of grass seed covers $750$ square feet of lawn. At this rate, how many pounds of grass seed are needed to cover a rectangular lawn that is $60$ feet long and $45$ feet wide?",
+      "acceptedAnswers": {
+        "exactRational": "54/5",
+        "acceptedDecimals": [
+          "10.8"
+        ],
+        "displayAnswer": "54/5 (or 10.8)"
+      },
+      "explanation": "The area of the lawn is $60 \\cdot 45 = 2{,}700$ square feet. Each pound of seed covers $750 \\div 3 = 250$ square feet. The number of pounds needed is $2{,}700 \\div 250 = 10.8$."
+    },
+    {
+      "id": "M-1597",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Car $P$ can travel $270$ miles on $9$ gallons of gasoline, and car $Q$ can travel $160$ miles on $5$ gallons of gasoline. At these rates, how many fewer gallons of gasoline does car $Q$ use than car $P$ on a trip of $480$ miles?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$1$"
+        },
+        {
+          "id": "B",
+          "text": "$2$"
+        },
+        {
+          "id": "C",
+          "text": "$15$"
+        },
+        {
+          "id": "D",
+          "text": "$16$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Car $P$ travels $270 \\div 9 = 30$ miles per gallon, so it uses $480 \\div 30 = 16$ gallons. Car $Q$ travels $160 \\div 5 = 32$ miles per gallon, so it uses $480 \\div 32 = 15$ gallons. Car $Q$ uses $16 - 15 = 1$ gallon less.\n\nChoice B is incorrect. This is the difference between $32$ and $30$, the numbers of miles that the cars can travel on one gallon.\n\nChoice C is incorrect. This is the number of gallons that car $Q$ uses.\n\nChoice D is incorrect. This is the number of gallons that car $P$ uses."
+    },
+    {
       "id": "M-0201",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -2046,6 +2196,110 @@
       ],
       "correctAnswer": "D",
       "explanation": "Choice D is correct. From 12:00 noon to 6:32 p.m., the clock moved forward by $6(60) + 32 = 392$ minutes. The clock moves $56$ minutes for every $60$ minutes of actual time, so the actual time that passed was $392 \\cdot \\frac{60}{56} = 420$ minutes, or $7$ hours. The actual time was 7:00 p.m.\n\nChoice A is incorrect. This subtracts about $4$ minutes for each hour from the time on the clock. The clock runs slow, so the actual time is later than the time that it shows.\n\nChoice B is incorrect. This adds $4$ minutes for each of only $6$ hours. The clock was behind by $4$ minutes for each hour of actual time, and more than $6$ hours had passed.\n\nChoice C is incorrect. This adds about $4$ minutes for each hour that the clock showed. The clock loses $4$ minutes in each hour of actual time, not in each hour that it shows."
+    },
+    {
+      "id": "M-1598",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A cyclist travels $m$ meters in $s$ seconds at a constant speed. Which expression gives the speed of the cyclist, in kilometers per hour? ($1$ kilometer is equal to $1{,}000$ meters.)",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{m}{3.6s}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{3.6s}{m}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{0.06m}{s}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{3.6m}{s}$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The speed is $\\frac{m}{s}$ meters per second. There are $3{,}600$ seconds in an hour, so this is $\\frac{3{,}600m}{s}$ meters per hour. Dividing by $1{,}000$ to change meters to kilometers gives $\\frac{3.6m}{s}$ kilometers per hour.\n\nChoice A is incorrect. This divides by $3.6$ instead of multiplying by it.\n\nChoice B is incorrect. This divides the time by the distance. Speed is distance divided by time.\n\nChoice C is incorrect. This is the speed in kilometers per minute. It uses $60$ instead of $3{,}600$ for the number of seconds in an hour."
+    },
+    {
+      "id": "M-1599",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A box contains only red counters and green counters, and the ratio of red counters to green counters is $5$ to $3$. After $12$ of the red counters are replaced with $12$ green counters, the ratio of red counters to green counters is $3$ to $5$. How many counters are in the box?",
+      "acceptedAnswers": {
+        "exactRational": "48",
+        "acceptedDecimals": [
+          "48"
+        ],
+        "displayAnswer": "48"
+      },
+      "explanation": "Let the box contain $5x$ red counters and $3x$ green counters at first. After the change, there are $5x - 12$ red counters and $3x + 12$ green counters, so $\\frac{5x - 12}{3x + 12} = \\frac{3}{5}$. This gives $25x - 60 = 9x + 36$, so $16x = 96$ and $x = 6$. The total number of counters does not change. It is $8x = 48$."
+    },
+    {
+      "id": "M-1600",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A pump can fill an empty tank in $6$ hours when the drain of the tank is closed. The open drain can empty the full tank in $9$ hours when the pump is off. The pump and the drain each work at a constant rate. If the tank is empty and the pump is turned on while the drain is open, how many hours will it take to fill the tank?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$3$"
+        },
+        {
+          "id": "B",
+          "text": "$3.6$"
+        },
+        {
+          "id": "C",
+          "text": "$7.5$"
+        },
+        {
+          "id": "D",
+          "text": "$18$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The pump fills $\\frac{1}{6}$ of the tank each hour, and the drain empties $\\frac{1}{9}$ of the tank each hour. With the pump on and the drain open, the amount of water increases by $\\frac{1}{6} - \\frac{1}{9} = \\frac{1}{18}$ of the tank each hour, so it takes $18$ hours to fill the tank.\n\nChoice A is incorrect. This is $9 - 6$. The times cannot be subtracted, because they are not rates.\n\nChoice B is incorrect. This results from adding the two rates instead of subtracting them. It would take $3.6$ hours if the drain also filled the tank.\n\nChoice C is incorrect. This is the mean of $6$ and $9$. The two times cannot be averaged. In $7.5$ hours, only $\\frac{7.5}{18}$ of the tank would be filled."
+    },
+    {
+      "id": "M-1601",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "Two solid cubes are made of the same material, which has the same density throughout. The mass of the smaller cube is $16$ grams, and the mass of the larger cube is $54$ grams. The total surface area of the smaller cube is $96$ square centimeters. What is the total surface area, in square centimeters, of the larger cube?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$134$"
+        },
+        {
+          "id": "B",
+          "text": "$144$"
+        },
+        {
+          "id": "C",
+          "text": "$216$"
+        },
+        {
+          "id": "D",
+          "text": "$324$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The cubes have the same density, so the ratio of their volumes is the same as the ratio of their masses, $\\frac{54}{16} = \\frac{27}{8}$. The ratio of the lengths of their edges is the cube root of this, $\\frac{3}{2}$. The ratio of their surface areas is $\\left(\\frac{3}{2}\\right)^2 = \\frac{9}{4}$, so the surface area of the larger cube is $\\frac{9}{4}(96) = 216$ square centimeters.\n\nChoice A is incorrect. This is $96 + 38$. It adds the difference between the masses, $54 - 16 = 38$, to the surface area.\n\nChoice B is incorrect. This is $\\frac{3}{2}(96)$. It uses the ratio of the lengths of the edges instead of the square of that ratio.\n\nChoice D is incorrect. This is $\\frac{27}{8}(96)$. The surface areas are not in the same ratio as the masses."
     }
   ]
 }

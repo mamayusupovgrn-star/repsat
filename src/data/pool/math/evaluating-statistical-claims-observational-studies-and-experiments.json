@@ -729,6 +729,93 @@
       "explanation": "Choice D is correct. The children in the study have different ages. As children get older, their feet grow and their reading improves. Age affects both, so the two are associated even though neither one causes the other.\n\nChoice A is incorrect. An association does not show cause and effect. There is another explanation: age affects both foot size and reading.\n\nChoice B is incorrect. An association does not show cause and effect. There is no reason to think that reading makes feet grow.\n\nChoice C is incorrect. Two things can be associated without one causing the other, so this result does not mean that there was a mistake."
     },
     {
+      "id": "M-1632",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Which of the following describes an observational study?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A nurse assigns $60$ patients at random to two groups and gives each group a different bandage."
+        },
+        {
+          "id": "B",
+          "text": "A farmer picks half of the cows at random, gives them a new feed, and gives the other cows the usual feed."
+        },
+        {
+          "id": "C",
+          "text": "A coach tosses a coin for each runner to decide which of two warm-ups the runner will do."
+        },
+        {
+          "id": "D",
+          "text": "A researcher asks $100$ adults how much coffee they drink and how many hours they sleep."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. In an observational study, the researcher records information without deciding what anyone does. This researcher only asks the adults about what they already do.\n\nChoice A is incorrect. This is an experiment. The nurse decides which bandage each patient gets.\n\nChoice B is incorrect. This is an experiment. The farmer decides which feed each cow gets.\n\nChoice C is incorrect. This is an experiment. The coin toss decides which warm-up each runner does."
+    },
+    {
+      "id": "M-1633",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A city has $20{,}000$ residents. To find out what the residents think about a new park, the city will survey $400$ of them, chosen at random. What is the main reason to choose the residents at random?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To make sure that every resident of the city is asked about the park"
+        },
+        {
+          "id": "B",
+          "text": "To make sure that the result of the survey has no margin of error"
+        },
+        {
+          "id": "C",
+          "text": "To show that a new park would cause the residents to be happier"
+        },
+        {
+          "id": "D",
+          "text": "To make it likely that the sample represents all of the residents"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. When a sample is chosen at random, every resident has the same chance of being chosen, and no group is favored. The sample is then likely to represent all of the residents.\n\nChoice A is incorrect. Only $400$ of the $20{,}000$ residents will be asked.\n\nChoice B is incorrect. A result from a random sample still has a margin of error, because not every resident is asked.\n\nChoice C is incorrect. A survey can show what residents think, but choosing the residents at random does not show that a new park would make them happier."
+    },
+    {
+      "id": "M-1634",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A student wants to find out whether the temperature of water affects how fast sugar dissolves in it. The student will stir sugar into several cups of water and record how long the sugar takes to dissolve. What should be different from cup to cup?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The amount of sugar"
+        },
+        {
+          "id": "B",
+          "text": "The amount of water"
+        },
+        {
+          "id": "C",
+          "text": "The temperature of the water"
+        },
+        {
+          "id": "D",
+          "text": "The type of sugar"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The student wants to know the effect of temperature. If only the temperature of the water is different, then a difference in the times can be explained by the temperature.\n\nChoice A is incorrect. If the amount of sugar is different too, it could be the reason for a difference in the times. It should be the same in every cup.\n\nChoice B is incorrect. If the amount of water is different too, it could be the reason for a difference in the times. It should be the same in every cup.\n\nChoice D is incorrect. If the type of sugar is different too, it could be the reason for a difference in the times. It should be the same in every cup."
+    },
+    {
       "id": "M-0374",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -1554,6 +1641,93 @@
       "explanation": "Choice D is correct. On the road with cameras, accidents decreased by $\\frac{24 - 15}{24} = 37.5\\%$. On the other roads, they decreased by $\\frac{80 - 50}{80} = 37.5\\%$. The same decrease happened without cameras, so something else, such as better weather, may explain it.\n\nChoice A is incorrect. The number of accidents did go down by $9$, but it went down by the same percent on the roads without cameras. The decrease alone does not show that the cameras caused it.\n\nChoice B is incorrect. A decrease on the roads without cameras makes the claim weaker, not stronger, because the cameras could not have caused it.\n\nChoice C is incorrect. The other roads are several roads together, so a greater total is expected. What matters is how the numbers changed."
     },
     {
+      "id": "M-1635",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In a survey of a random sample of a country’s teachers, those who had taught for more than $20$ years reported less stress, on average, than those who had taught for fewer than $5$ years. A reporter concluded that teaching becomes less stressful for a teacher over time. Which of the following, if true, would best explain the result without supporting the reporter’s conclusion?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Teachers who feel a lot of stress are more likely to leave teaching in their first years."
+        },
+        {
+          "id": "B",
+          "text": "The teachers in the survey were selected at random."
+        },
+        {
+          "id": "C",
+          "text": "Some teachers who had taught for fewer than $5$ years reported little stress."
+        },
+        {
+          "id": "D",
+          "text": "The survey did not include every teacher in the country."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. If teachers who feel a lot of stress often leave early, then those who are still teaching after $20$ years tend to be teachers who felt less stress from the start. The two groups would then be different even if no teacher’s stress changed over time.\n\nChoice B is incorrect. Random selection makes the sample likely to represent the country’s teachers. It does not explain why the two groups are different.\n\nChoice C is incorrect. The result is about averages. It is possible for some newer teachers to report little stress, and this does not explain the difference.\n\nChoice D is incorrect. A random sample can represent all teachers without including every one of them. This does not explain the difference."
+    },
+    {
+      "id": "M-1636",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "To estimate the mean number of hours per week that a city’s adults work, a company called home telephone numbers selected at random from all the home telephone numbers in the city. All of the calls were made on weekdays between 9:00 a.m. and noon, and only the adults who answered were surveyed. Which of the following best describes the company’s estimate?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It is likely to be too high, because adults who work many hours are more likely to answer."
+        },
+        {
+          "id": "B",
+          "text": "It is likely to be too low, because adults who work many hours are less likely to be at home to answer."
+        },
+        {
+          "id": "C",
+          "text": "It is not likely to be too high or too low, because the numbers were selected at random."
+        },
+        {
+          "id": "D",
+          "text": "It is not likely to be too high or too low, because each adult was asked the same question."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Many adults who work are away from home on weekday mornings. Adults who work few hours or none are more likely to answer, so they make up too large a part of the sample. The estimate is likely to be too low.\n\nChoice A is incorrect. Adults who work many hours are less likely, not more likely, to be at home on weekday mornings.\n\nChoice C is incorrect. The numbers were selected at random, but the adults who answered are not a random sample. The time of the calls affects who answers.\n\nChoice D is incorrect. Asking everyone the same question does not correct for the adults who did not answer."
+    },
+    {
+      "id": "M-1637",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "For a study, $60$ students volunteered to be assigned at random to one of two groups. One group used a new app to review for a test, and the other group used a textbook. The mean score of the app group was $1$ point higher than the mean score of the textbook group, and this difference was not statistically significant. Which conclusion is best supported by the study?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The app raises the mean score of any group of students by $1$ point compared with the textbook."
+        },
+        {
+          "id": "B",
+          "text": "The app raises the mean score of these $60$ volunteers, but it would not raise the scores of other students."
+        },
+        {
+          "id": "C",
+          "text": "The study proves that using the app and using the textbook always lead to exactly the same mean score."
+        },
+        {
+          "id": "D",
+          "text": "The study does not give convincing evidence that the app leads to different scores than the textbook does."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. A difference that is not statistically significant could reasonably be the result of chance in how the students were assigned to the groups. So the study does not give convincing evidence that one way of reviewing leads to different scores than the other.\n\nChoice A is incorrect. The difference of $1$ point could be the result of chance. Also, volunteers may not represent all students.\n\nChoice B is incorrect. The difference could be the result of chance, so it is not convincing evidence of an effect, even for these volunteers.\n\nChoice C is incorrect. A result that is not significant does not prove that there is no effect. There may be an effect that this study did not detect."
+    },
+    {
       "id": "M-0381",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -2263,6 +2437,151 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is correct. Of the $250$ students who play a sport, $\\frac{150}{250} = 60\\%$ sleep at least $8$ hours a night. Of the $400 - 250 = 150$ students who do not play a sport, $240 - 150 = 90$ sleep at least $8$ hours a night, which is $\\frac{90}{150} = 60\\%$. The percents are equal, so the sample does not support the claim.\n\nChoice A is incorrect. In the sample, $\\frac{150}{240} = 62.5\\%$ of the students who sleep at least $8$ hours play a sport. But $\\frac{250}{400} = 62.5\\%$ of all the students in the sample play a sport, so this does not show a difference.\n\nChoice C is incorrect. The two groups are not the same size, so the numbers of students cannot be compared directly. The percents must be compared.\n\nChoice D is incorrect. A random sample can support a claim about a larger group. The problem is that the results do not show a difference."
+    },
+    {
+      "id": "M-1638",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The table shows results for a random sample of $500$ members of a large gym. Which of the following conclusions about all the members of the gym is best supported by the sample?",
+      "assets": [
+        {
+          "id": "M-1638-T1",
+          "kind": "table",
+          "title": "Members Who Take Classes",
+          "altText": "Table with three columns, Age group, Members in the sample, and Members who take classes, and two rows. Under 40: 300 in the sample, 90 take classes. 40 or older: 200 in the sample, 70 take classes.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Random sample of 500 gym members",
+            "headers": [
+              "Age group",
+              "Members in the sample",
+              "Members who take classes"
+            ],
+            "rows": [
+              [
+                "Under $40$",
+                "$300$",
+                "$90$"
+              ],
+              [
+                "$40$ or older",
+                "$200$",
+                "$70$"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Members under $40$ are more likely to take classes than members who are $40$ or older."
+        },
+        {
+          "id": "B",
+          "text": "Of the members who take classes, more than half are under $40$."
+        },
+        {
+          "id": "C",
+          "text": "More than half of the members who are $40$ or older take classes."
+        },
+        {
+          "id": "D",
+          "text": "Being $40$ or older causes members to be more likely to take classes."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. In the sample, $90 + 70 = 160$ members take classes, and $90$ of them are under $40$. That is $\\frac{90}{160} = 56.25\\%$, which is more than half. Because the sample is random, it supports this conclusion about all the members who take classes.\n\nChoice A is incorrect. In the sample, $\\frac{90}{300} = 30\\%$ of the members under $40$ take classes, but $\\frac{70}{200} = 35\\%$ of the members $40$ or older do. More members under $40$ take classes only because the sample has more members under $40$.\n\nChoice C is incorrect. In the sample, only $\\frac{70}{200} = 35\\%$ of the members $40$ or older take classes.\n\nChoice D is incorrect. The members were not assigned at random to an age group, so the sample cannot show that age causes a difference. Other differences between the groups could explain it."
+    },
+    {
+      "id": "M-1639",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In an experiment, $200$ adults were assigned at random to read the same article in one of two fonts. The mean reading time was shorter for font A than for font B, and the difference was statistically significant. Which of the following is the best interpretation of the statement that the difference was statistically significant?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The difference is large enough to be important in daily life."
+        },
+        {
+          "id": "B",
+          "text": "Every one of the adults who read in font A finished faster than every adult who read in font B."
+        },
+        {
+          "id": "C",
+          "text": "The $200$ adults represent all adults."
+        },
+        {
+          "id": "D",
+          "text": "The difference is greater than would be expected from chance in the random assignment alone."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Even if the font had no effect, the two groups would probably have slightly different mean times because of chance in how the adults were assigned. A statistically significant difference is one that is too large to be reasonably explained by that chance alone.\n\nChoice A is incorrect. A difference can be statistically significant and still be too small to matter in daily life.\n\nChoice B is incorrect. The statement is about the difference between the means. Some adults in one group may have been slower than some adults in the other group.\n\nChoice C is incorrect. Whether the adults represent all adults depends on how they were selected, not on whether the difference is significant."
+    },
+    {
+      "id": "M-1640",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A city sent a survey with one yes-or-no question to $500$ residents selected at random. Only $400$ of them responded, and $75\\%$ of those who responded answered yes. If the other $100$ residents had also responded, which of the following gives the range of possible values of the percent of the $500$ residents who would have answered yes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From $60\\%$ to $75\\%$"
+        },
+        {
+          "id": "B",
+          "text": "From $60\\%$ to $80\\%$"
+        },
+        {
+          "id": "C",
+          "text": "From $75\\%$ to $80\\%$"
+        },
+        {
+          "id": "D",
+          "text": "From $75\\%$ to $95\\%$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Of the $400$ residents who responded, $0.75(400) = 300$ answered yes. If none of the other $100$ residents had answered yes, the percent would be $\\frac{300}{500} = 60\\%$. If all of them had answered yes, the percent would be $\\frac{400}{500} = 80\\%$. So the percent could be from $60\\%$ to $80\\%$.\n\nChoice A is incorrect. The least possible percent is correct, but the percent could be greater than $75\\%$ if more than $75$ of the other $100$ residents had answered yes.\n\nChoice C is incorrect. The greatest possible percent is correct, but the percent could be less than $75\\%$ if more than $25$ of the other $100$ residents had answered no.\n\nChoice D is incorrect. This adds $20\\%$, the percent of the $500$ residents who did not respond, to $75\\%$. But $75\\%$ is a percent of $400$ residents, not of $500$."
+    },
+    {
+      "id": "M-1641",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "To find out whether caffeine improves the results of a memory test, a researcher gave the same test to $40$ adults on two days. On the first day, none of the adults had caffeine. On the second day, all of them had caffeine before the test. The mean score was higher on the second day. The adults may have done better on the second day only because they had taken the test before. Which change to the study would best deal with this problem?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Assigning half of the adults at random to have caffeine on the first day only and the other half to have it on the second day only"
+        },
+        {
+          "id": "B",
+          "text": "Selecting the $40$ adults at random from all the adults in the city"
+        },
+        {
+          "id": "C",
+          "text": "Giving the same test to $400$ adults instead of $40$, with no caffeine on the first day and caffeine on the second day"
+        },
+        {
+          "id": "D",
+          "text": "Giving all of the adults the same amount of caffeine before the test on both the first day and the second day"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. With this change, half of the adults have caffeine for their first test and half have it for their second test. Any effect of having taken the test before is then the same for the scores with caffeine and the scores without it, so it cannot explain a difference between them.\n\nChoice B is incorrect. This would help the results apply to all the adults in the city. But all of the adults would still have caffeine only on the second day.\n\nChoice C is incorrect. With more adults, the results would be more precise. But all of the adults would still have caffeine only on the second day.\n\nChoice D is incorrect. With caffeine on both days, there would be no scores without caffeine to compare with."
     }
   ]
 }

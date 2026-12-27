@@ -695,6 +695,81 @@
       "explanation": "Choice A is correct. A tangent line is perpendicular to the radius at the point where it touches the circle, so angle $OTP$ measures $90^\\circ$. The angles of triangle $OTP$ add up to $180^\\circ$, so angle $OPT$ measures $180^\\circ - 90^\\circ - 58^\\circ = 32^\\circ$.\n\nChoice B is incorrect. This is the measure of angle $TOP$, which is given.\n\nChoice C is incorrect. This is the measure of angle $OTP$, where the tangent line meets the radius.\n\nChoice D is incorrect. This is $180^\\circ - 58^\\circ$, the sum of the measures of angles $OTP$ and $OPT$."
     },
     {
+      "id": "M-1572",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "A circular pizza is cut from its center into $8$ slices of equal size. What is the measure, in degrees, of the central angle of each slice?",
+      "acceptedAnswers": {
+        "exactRational": "45",
+        "acceptedDecimals": [
+          "45"
+        ],
+        "displayAnswer": "45"
+      },
+      "explanation": "The central angles of all the slices add up to $360^\\circ$. Each of the $8$ equal slices has a central angle of $\\frac{360^\\circ}{8} = 45^\\circ$."
+    },
+    {
+      "id": "M-1573",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Points $A$ and $B$ lie on a circle. The measure of minor arc $AB$ is $130^\\circ$. What is the measure of major arc $AB$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$50^\\circ$"
+        },
+        {
+          "id": "B",
+          "text": "$65^\\circ$"
+        },
+        {
+          "id": "C",
+          "text": "$130^\\circ$"
+        },
+        {
+          "id": "D",
+          "text": "$230^\\circ$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Together, the minor arc and the major arc make the whole circle, which measures $360^\\circ$. The measure of major arc $AB$ is $360^\\circ - 130^\\circ = 230^\\circ$.\n\nChoice A is incorrect. This is $180^\\circ - 130^\\circ$. The two arcs make a full circle, not half of a circle.\n\nChoice B is incorrect. This is half of the measure of minor arc $AB$.\n\nChoice C is incorrect. This is the measure of minor arc $AB$. The two arcs are equal only when each measures $180^\\circ$."
+    },
+    {
+      "id": "M-1574",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, a circle has its center at the origin and passes through the point $(0, -7)$. Which equation represents the circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$x^2 + y^2 = 7$"
+        },
+        {
+          "id": "B",
+          "text": "$x^2 + y^2 = 14$"
+        },
+        {
+          "id": "C",
+          "text": "$x^2 + y^2 = 49$"
+        },
+        {
+          "id": "D",
+          "text": "$x^2 + (y + 7)^2 = 49$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The radius is the distance from $(0, 0)$ to $(0, -7)$, which is $7$. A circle with its center at the origin and a radius of $r$ has the equation $x^2 + y^2 = r^2$, so the equation is $x^2 + y^2 = 49$.\n\nChoice A is incorrect. This uses the radius, $7$, instead of its square.\n\nChoice B is incorrect. This uses the diameter, $14$, instead of the square of the radius.\n\nChoice D is incorrect. This circle has its center at $(0, -7)$, not at the origin."
+    },
+    {
       "id": "M-0491",
       "section": "math",
       "domain": "Geometry and Trigonometry",
@@ -1408,6 +1483,81 @@
       "explanation": "Choice B is correct. Right triangles $OAP$ and $OBP$ are congruent, because $OA = OB$ and they share the hypotenuse $\\overline{OP}$. So $\\overline{OP}$ divides angle $APB$ into two angles of $25^\\circ$. The radius $\\overline{OA}$ is perpendicular to the tangent line at $A$, so angle $AOP$ measures $180^\\circ - 90^\\circ - 25^\\circ = 65^\\circ$.\n\nChoice A is incorrect. This is the measure of angle $APO$, which is half of angle $APB$.\n\nChoice C is incorrect. This is the measure of angle $OAP$, where the radius meets the tangent line.\n\nChoice D is incorrect. This is the measure of angle $AOB$, which is $2$ times the measure of angle $AOP$."
     },
     {
+      "id": "M-1575",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "The minute hand of a clock is $9$ inches long, measured from the center of the clock to the tip of the hand. In $20$ minutes, the tip of the minute hand moves $k\\pi$ inches along a circle. What is the value of $k$?",
+      "acceptedAnswers": {
+        "exactRational": "6",
+        "acceptedDecimals": [
+          "6"
+        ],
+        "displayAnswer": "6"
+      },
+      "explanation": "The tip moves along a circle with a radius of $9$ inches, which has a circumference of $2\\pi(9) = 18\\pi$ inches. In $20$ minutes, the hand makes $\\frac{20}{60} = \\frac{1}{3}$ of a full turn. The tip moves $\\frac{1}{3}(18\\pi) = 6\\pi$ inches, so $k = 6$."
+    },
+    {
+      "id": "M-1576",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, the graph of $(x - 1)^2 + (y - 4)^2 = 9$ is a circle. The circle is translated $5$ units to the left and $2$ units up. Which equation represents the new circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$(x - 6)^2 + (y - 6)^2 = 9$"
+        },
+        {
+          "id": "B",
+          "text": "$(x + 4)^2 + (y - 6)^2 = 9$"
+        },
+        {
+          "id": "C",
+          "text": "$(x + 4)^2 + (y - 2)^2 = 9$"
+        },
+        {
+          "id": "D",
+          "text": "$(x - 4)^2 + (y + 6)^2 = 9$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The center of the original circle is $(1, 4)$. Moving it $5$ units to the left and $2$ units up gives the center $(1 - 5, 4 + 2) = (-4, 6)$. The radius does not change, so the equation is $(x + 4)^2 + (y - 6)^2 = 9$.\n\nChoice A is incorrect. This circle has its center at $(6, 6)$. It is $5$ units to the right of the original circle, not to the left.\n\nChoice C is incorrect. This circle has its center at $(-4, 2)$. It is $2$ units below the original circle, not above it.\n\nChoice D is incorrect. This circle has its center at $(4, -6)$. Both coordinates of the center have the wrong sign."
+    },
+    {
+      "id": "M-1577",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Points $A$ and $B$ lie on a circle with center $O$ and a radius of $10$. The length of chord $\\overline{AB}$ is also $10$. What is the length of minor arc $AB$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{5\\pi}{3}$"
+        },
+        {
+          "id": "B",
+          "text": "$10$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{10\\pi}{3}$"
+        },
+        {
+          "id": "D",
+          "text": "$5\\pi$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. In triangle $OAB$, $OA = OB = AB = 10$, so the triangle is equilateral and angle $AOB$ measures $60^\\circ$. The arc is $\\frac{60}{360} = \\frac{1}{6}$ of the circle, and the circumference is $20\\pi$. The length of the arc is $\\frac{20\\pi}{6} = \\frac{10\\pi}{3}$.\n\nChoice A is incorrect. This is the length of an arc with a central angle of $30^\\circ$, half of the correct angle.\n\nChoice B is incorrect. This is the length of the chord. The arc between the same two points is longer than the chord.\n\nChoice D is incorrect. This is the length of an arc with a central angle of $90^\\circ$. Triangle $OAB$ is equilateral, so the angle is $60^\\circ$."
+    },
+    {
       "id": "M-0501",
       "section": "math",
       "domain": "Geometry and Trigonometry",
@@ -2052,6 +2202,120 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is correct. Let $O$ be the center. The perpendicular from $O$ divides the chord into two segments of length $3\\sqrt{3}$, so its length is $\\sqrt{6^2 - (3\\sqrt{3})^2} = 3$. Each half of triangle $AOB$ is a $30^\\circ$-$60^\\circ$-$90^\\circ$ triangle, so angle $AOB$ is $120^\\circ$. The sector has an area of $\\frac{120}{360}\\pi(6)^2 = 12\\pi$, and the triangle has an area of $\\frac{1}{2}(6\\sqrt{3})(3) = 9\\sqrt{3}$. The area of the region is $12\\pi - 9\\sqrt{3}$.\n\nChoice A is incorrect. This uses a central angle of $60^\\circ$ for the sector. The central angle is $120^\\circ$, because half of the chord is opposite a $60^\\circ$ angle.\n\nChoice C is incorrect. This subtracts twice the area of triangle $AOB$, where $O$ is the center of the circle. The area of the triangle is $\\frac{1}{2}(6\\sqrt{3})(3) = 9\\sqrt{3}$.\n\nChoice D is incorrect. This is the area of the region bounded by the chord and the major arc $AB$, not the minor arc."
+    },
+    {
+      "id": "M-1578",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In the $xy$-plane, the graph of $x^2 + y^2 - 6x + ky = 15$, where $k$ is a positive constant, is a circle with a radius of $7$. What is the value of $k$?",
+      "acceptedAnswers": {
+        "exactRational": "10",
+        "acceptedDecimals": [
+          "10"
+        ],
+        "displayAnswer": "10"
+      },
+      "explanation": "Completing the square in $x$ and in $y$ gives $(x - 3)^2 + \\left(y + \\frac{k}{2}\\right)^2 = 15 + 9 + \\frac{k^2}{4}$. Since the radius is $7$, $24 + \\frac{k^2}{4} = 49$. So $\\frac{k^2}{4} = 25$ and $k^2 = 100$. Since $k$ is positive, $k = 10$."
+    },
+    {
+      "id": "M-1579",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, circle $P$ is the graph of $(x + 3)^2 + (y - 1)^2 = 9$, and circle $Q$ is the graph of $(x - 9)^2 + (y - 6)^2 = 16$. What is the least possible distance between a point on circle $P$ and a point on circle $Q$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$6$"
+        },
+        {
+          "id": "B",
+          "text": "$7$"
+        },
+        {
+          "id": "C",
+          "text": "$13$"
+        },
+        {
+          "id": "D",
+          "text": "$20$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The centers of the circles are $(-3, 1)$ and $(9, 6)$, so the distance between the centers is $\\sqrt{12^2 + 5^2} = 13$. The radii are $3$ and $4$. The closest points of the two circles lie on the segment that connects the centers, so the least distance is $13 - 3 - 4 = 6$.\n\nChoice B is incorrect. This is the sum of the two radii, not the distance between the circles.\n\nChoice C is incorrect. This is the distance between the centers of the circles.\n\nChoice D is incorrect. This is the greatest distance between a point on circle $P$ and a point on circle $Q$: $13 + 3 + 4 = 20$."
+    },
+    {
+      "id": "M-1580",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the figure, the two circles have the same center, $O$. Chord $\\overline{AB}$ of the larger circle is tangent to the smaller circle, and $AB = 24$. What is the area of the shaded region between the two circles?",
+      "assets": [
+        {
+          "id": "M-1580-SVG1",
+          "kind": "svg",
+          "title": "Two circles with the same center",
+          "altText": "Two circles have the same center, O. The region between them is shaded. Segment AB is a chord of the larger circle and touches the smaller circle at one point, below O.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 300 270\" width=\"300\" height=\"270\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"300\" height=\"270\" fill=\"#FAFAFA\"/><circle cx=\"150\" cy=\"135\" r=\"104\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"135\" r=\"40\" fill=\"#FAFAFA\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"54\" y1=\"175\" x2=\"246\" y2=\"175\" stroke=\"#1B2264\" stroke-width=\"2\"/><circle cx=\"150\" cy=\"135\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"54\" cy=\"175\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"246\" cy=\"175\" r=\"3\" fill=\"#1B2264\"/><text x=\"150\" y=\"126\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">O</text><text x=\"41\" y=\"188\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"259\" y=\"188\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$24\\pi$"
+        },
+        {
+          "id": "B",
+          "text": "$144\\pi$"
+        },
+        {
+          "id": "C",
+          "text": "$288\\pi$"
+        },
+        {
+          "id": "D",
+          "text": "$576\\pi$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Let the larger circle have a radius of $R$ and the smaller circle have a radius of $r$. The radius drawn to the point where $\\overline{AB}$ touches the smaller circle is perpendicular to $\\overline{AB}$ and divides it into two segments of length $12$. By the Pythagorean theorem, $r^2 + 12^2 = R^2$, so $R^2 - r^2 = 144$. The area of the shaded region is $\\pi R^2 - \\pi r^2 = 144\\pi$.\n\nChoice A is incorrect. This multiplies the length of the chord by $\\pi$. The area depends on the square of half of the chord.\n\nChoice C is incorrect. This is twice the area of the shaded region.\n\nChoice D is incorrect. This uses the whole chord, $24$, as a leg of the right triangle instead of half of it, $12$."
+    },
+    {
+      "id": "M-1581",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A sector of a circle with a radius of $r$ has an arc with a length of $s$. Which expression gives the area of the sector?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$rs$"
+        },
+        {
+          "id": "B",
+          "text": "$\\pi rs$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{1}{2}r^2s$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{1}{2}rs$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The sector is $\\frac{s}{2\\pi r}$ of the circle, because its arc has a length of $s$ and the circumference is $2\\pi r$. The area of the sector is $\\frac{s}{2\\pi r} \\cdot \\pi r^2 = \\frac{1}{2}rs$.\n\nChoice A is incorrect. This is twice the area of the sector. For a full circle, $s = 2\\pi r$ and this expression gives $2\\pi r^2$, not $\\pi r^2$.\n\nChoice B is incorrect. For a full circle, $s = 2\\pi r$ and this expression gives $2\\pi^2r^2$, not $\\pi r^2$.\n\nChoice C is incorrect. This would be correct if $s$ were the measure of the central angle in radians, but $s$ is the length of the arc."
     }
   ]
 }

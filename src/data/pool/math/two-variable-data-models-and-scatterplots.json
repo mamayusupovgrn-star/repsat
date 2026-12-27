@@ -797,6 +797,91 @@
       "explanation": "Choice A is correct. At $x = 2$, the line of best fit predicts $y = 1.5(2) + 4 = 7$. The actual $y$-value is $8$, which is greater than $7$.\n\nChoice B is incorrect. At $x = 4$, the line predicts $1.5(4) + 4 = 10$, which is equal to the actual $y$-value.\n\nChoice C is incorrect. At $x = 6$, the line predicts $1.5(6) + 4 = 13$, which is greater than the actual $y$-value, $12$.\n\nChoice D is incorrect. At $x = 8$, the line predicts $1.5(8) + 4 = 16$, which is greater than the actual $y$-value, $15$."
     },
     {
+      "id": "M-1612",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: models and scatterplots",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A line of best fit for a set of data predicts that $y = 40$ when $x = 0$. For each increase of $1$ in $x$, the predicted value of $y$ decreases by $3$. Which equation represents the line of best fit?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$y = 40 - 3x$"
+        },
+        {
+          "id": "B",
+          "text": "$y = 40 + 3x$"
+        },
+        {
+          "id": "C",
+          "text": "$y = 3 - 40x$"
+        },
+        {
+          "id": "D",
+          "text": "$y = 40x - 3$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The predicted value of $y$ is $40$ when $x = 0$, so the $y$-intercept is $40$. The predicted value decreases by $3$ for each increase of $1$ in $x$, so the slope is $-3$. The equation is $y = 40 - 3x$.\n\nChoice B is incorrect. In this equation, the predicted value of $y$ increases by $3$ for each increase of $1$ in $x$.\n\nChoice C is incorrect. This switches the two numbers. In this equation, $y = 3$ when $x = 0$.\n\nChoice D is incorrect. In this equation, $y = -3$ when $x = 0$, and $y$ increases by $40$ for each increase of $1$ in $x$."
+    },
+    {
+      "id": "M-1613",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: models and scatterplots",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "The line of best fit $y = 6x + 25$ models the time $y$, in minutes, that it takes a mail carrier to deliver $x$ packages. According to the model, how many minutes does it take the mail carrier to deliver $7$ packages?",
+      "acceptedAnswers": {
+        "exactRational": "67",
+        "acceptedDecimals": [
+          "67"
+        ],
+        "displayAnswer": "67"
+      },
+      "explanation": "Substituting $7$ for $x$ gives $y = 6(7) + 25 = 42 + 25 = 67$."
+    },
+    {
+      "id": "M-1614",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: models and scatterplots",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The scatterplot shows the age, in years, and the height, in meters, of each of $8$ trees in a park. What is the height, in meters, of the oldest tree?",
+      "assets": [
+        {
+          "id": "M-1614-SVG1",
+          "kind": "svg",
+          "title": "Ages and Heights of Trees",
+          "altText": "Scatterplot titled Ages and Heights of Trees with 8 points and no line. The horizontal axis is Age (years), from 0 to 14, with grid lines every 1. The vertical axis is Height (meters), from 0 to 14, with grid lines every 1. The points are (2, 3), (3, 4), (5, 5), (6, 8), (8, 7), (9, 12), (11, 9), (12, 11).",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 400 340\" width=\"400\" height=\"340\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"400\" height=\"340\" fill=\"#FAFAFA\"/><line x1=\"66\" y1=\"276\" x2=\"66\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"66\" y=\"294\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">0</text><line x1=\"88.1\" y1=\"276\" x2=\"88.1\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"88.1\" y=\"294\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">1</text><line x1=\"110.3\" y1=\"276\" x2=\"110.3\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"110.3\" y=\"294\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">2</text><line x1=\"132.4\" y1=\"276\" x2=\"132.4\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"132.4\" y=\"294\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">3</text><line x1=\"154.6\" y1=\"276\" x2=\"154.6\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"154.6\" y=\"294\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">4</text><line x1=\"176.7\" y1=\"276\" x2=\"176.7\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"176.7\" y=\"294\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">5</text><line x1=\"198.9\" y1=\"276\" x2=\"198.9\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"198.9\" y=\"294\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">6</text><line x1=\"221\" y1=\"276\" x2=\"221\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"221\" y=\"294\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">7</text><line x1=\"243.1\" y1=\"276\" x2=\"243.1\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"243.1\" y=\"294\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">8</text><line x1=\"265.3\" y1=\"276\" x2=\"265.3\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"265.3\" y=\"294\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">9</text><line x1=\"287.4\" y1=\"276\" x2=\"287.4\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"287.4\" y=\"294\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">10</text><line x1=\"309.6\" y1=\"276\" x2=\"309.6\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"309.6\" y=\"294\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">11</text><line x1=\"331.7\" y1=\"276\" x2=\"331.7\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"331.7\" y=\"294\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">12</text><line x1=\"353.9\" y1=\"276\" x2=\"353.9\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"353.9\" y=\"294\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">13</text><line x1=\"376\" y1=\"276\" x2=\"376\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"376\" y=\"294\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">14</text><line x1=\"66\" y1=\"276\" x2=\"376\" y2=\"276\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"57\" y=\"280\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">0</text><line x1=\"66\" y1=\"259.4\" x2=\"376\" y2=\"259.4\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"57\" y=\"263.4\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">1</text><line x1=\"66\" y1=\"242.9\" x2=\"376\" y2=\"242.9\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"57\" y=\"246.9\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">2</text><line x1=\"66\" y1=\"226.3\" x2=\"376\" y2=\"226.3\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"57\" y=\"230.3\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">3</text><line x1=\"66\" y1=\"209.7\" x2=\"376\" y2=\"209.7\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"57\" y=\"213.7\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">4</text><line x1=\"66\" y1=\"193.1\" x2=\"376\" y2=\"193.1\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"57\" y=\"197.1\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">5</text><line x1=\"66\" y1=\"176.6\" x2=\"376\" y2=\"176.6\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"57\" y=\"180.6\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">6</text><line x1=\"66\" y1=\"160\" x2=\"376\" y2=\"160\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"57\" y=\"164\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">7</text><line x1=\"66\" y1=\"143.4\" x2=\"376\" y2=\"143.4\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"57\" y=\"147.4\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">8</text><line x1=\"66\" y1=\"126.9\" x2=\"376\" y2=\"126.9\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"57\" y=\"130.9\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">9</text><line x1=\"66\" y1=\"110.3\" x2=\"376\" y2=\"110.3\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"57\" y=\"114.3\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">10</text><line x1=\"66\" y1=\"93.7\" x2=\"376\" y2=\"93.7\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"57\" y=\"97.7\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">11</text><line x1=\"66\" y1=\"77.1\" x2=\"376\" y2=\"77.1\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"57\" y=\"81.1\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">12</text><line x1=\"66\" y1=\"60.6\" x2=\"376\" y2=\"60.6\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"57\" y=\"64.6\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">13</text><line x1=\"66\" y1=\"44\" x2=\"376\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"57\" y=\"48\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">14</text><line x1=\"66\" y1=\"276\" x2=\"376\" y2=\"276\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"66\" y1=\"276\" x2=\"66\" y2=\"44\" stroke=\"#1B2264\" stroke-width=\"2\"/><circle cx=\"110.3\" cy=\"226.3\" r=\"4.5\" fill=\"#1B2264\"/><circle cx=\"132.4\" cy=\"209.7\" r=\"4.5\" fill=\"#1B2264\"/><circle cx=\"176.7\" cy=\"193.1\" r=\"4.5\" fill=\"#1B2264\"/><circle cx=\"198.9\" cy=\"143.4\" r=\"4.5\" fill=\"#1B2264\"/><circle cx=\"243.1\" cy=\"160\" r=\"4.5\" fill=\"#1B2264\"/><circle cx=\"265.3\" cy=\"77.1\" r=\"4.5\" fill=\"#1B2264\"/><circle cx=\"309.6\" cy=\"126.9\" r=\"4.5\" fill=\"#1B2264\"/><circle cx=\"331.7\" cy=\"93.7\" r=\"4.5\" fill=\"#1B2264\"/><text x=\"200\" y=\"24\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\">Ages and Heights of Trees</text><text x=\"221\" y=\"320\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">Age (years)</text><text x=\"20\" y=\"160\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\" transform=\"rotate(-90 20 160)\">Height (meters)</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$3$"
+        },
+        {
+          "id": "B",
+          "text": "$9$"
+        },
+        {
+          "id": "C",
+          "text": "$11$"
+        },
+        {
+          "id": "D",
+          "text": "$12$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The oldest tree is shown by the point that is farthest to the right, $(12, 11)$. Its age is $12$ years, and its height is $11$ meters.\n\nChoice A is incorrect. This is the height of the youngest tree, which is shown by the point $(2, 3)$.\n\nChoice B is incorrect. This is the height of the tree that is $11$ years old. It is not the oldest tree.\n\nChoice D is incorrect. This is the age, in years, of the oldest tree. It is also the height of the tallest tree, which is only $9$ years old."
+    },
+    {
       "id": "M-0281",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -1688,6 +1773,91 @@
       "explanation": "Choice B is correct. If the number of trees is multiplied by $b$ each year, then $50b^2 = 72$, so $b^2 = \\frac{72}{50} = 1.44$. Since $b$ is positive, $b = 1.2$. Multiplying by $1.2$ each year is an increase of $20\\%$ each year.\n\nChoice A is incorrect. The number of trees increases by a mean of $11$ trees per year, since $\\frac{72 - 50}{2} = 11$. This is a number of trees, not a percent.\n\nChoice C is incorrect. This is half of $44\\%$. In an exponential model, two increases of $22\\%$ give a total increase of more than $44\\%$.\n\nChoice D is incorrect. This is the percent increase over the full two years, not over one year."
     },
     {
+      "id": "M-1615",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: models and scatterplots",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A lake had $500$ trout in 2020. According to a model, the number of trout in the lake decreases by $10\\%$ each year. Which function gives the number of trout predicted by the model $t$ years after 2020?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$f(t) = 500(0.1)^t$"
+        },
+        {
+          "id": "B",
+          "text": "$f(t) = 500(0.9)^t$"
+        },
+        {
+          "id": "C",
+          "text": "$f(t) = 500(1.1)^t$"
+        },
+        {
+          "id": "D",
+          "text": "$f(t) = 500 - 10t$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. When a number decreases by $10\\%$, $90\\%$ of it is left. So the number of trout is multiplied by $0.9$ each year, starting from $500$. The function is $f(t) = 500(0.9)^t$.\n\nChoice A is incorrect. In this function, only $10\\%$ of the trout are left after each year. That is a decrease of $90\\%$.\n\nChoice C is incorrect. In this function, the number of trout increases by $10\\%$ each year.\n\nChoice D is incorrect. In this function, the number of trout decreases by $10$ trout each year, not by $10\\%$."
+    },
+    {
+      "id": "M-1616",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: models and scatterplots",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A café sells iced tea and lemonade. On a day when the high temperature is $x$ degrees Celsius, the line of best fit $y = 3x + 50$ predicts the number of glasses of iced tea sold, and the line of best fit $y = 5x + 20$ predicts the number of glasses of lemonade sold. For what high temperature, in degrees Celsius, do the two lines predict the same number of glasses?",
+      "acceptedAnswers": {
+        "exactRational": "15",
+        "acceptedDecimals": [
+          "15"
+        ],
+        "displayAnswer": "15"
+      },
+      "explanation": "The predictions are the same when $3x + 50 = 5x + 20$. Subtracting $3x$ and $20$ from both sides gives $30 = 2x$, so $x = 15$."
+    },
+    {
+      "id": "M-1617",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: models and scatterplots",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The scatterplot shows the relationship between two variables, $x$ and $y$. A line of best fit for the data is also shown. Which of the following is closest to the slope of the line of best fit?",
+      "assets": [
+        {
+          "id": "M-1617-SVG1",
+          "kind": "svg",
+          "title": "Scatterplot of x and y",
+          "altText": "Scatterplot with 9 points and a line of best fit. The horizontal axis is x, from 0 to 10, with grid lines every 1. The vertical axis is y, from 0 to 35, with grid lines every 5. The points are (1, 29), (2, 23), (3, 24), (4, 18), (5, 19), (6, 13), (7, 14), (8, 9), (9, 8). The line of best fit goes down from (0, 30) to (10, 5).",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 400 340\" width=\"400\" height=\"340\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"400\" height=\"340\" fill=\"#FAFAFA\"/><line x1=\"66\" y1=\"276\" x2=\"66\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"66\" y=\"294\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">0</text><line x1=\"97\" y1=\"276\" x2=\"97\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"97\" y=\"294\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">1</text><line x1=\"128\" y1=\"276\" x2=\"128\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"128\" y=\"294\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">2</text><line x1=\"159\" y1=\"276\" x2=\"159\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"159\" y=\"294\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">3</text><line x1=\"190\" y1=\"276\" x2=\"190\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"190\" y=\"294\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">4</text><line x1=\"221\" y1=\"276\" x2=\"221\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"221\" y=\"294\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">5</text><line x1=\"252\" y1=\"276\" x2=\"252\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"252\" y=\"294\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">6</text><line x1=\"283\" y1=\"276\" x2=\"283\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"283\" y=\"294\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">7</text><line x1=\"314\" y1=\"276\" x2=\"314\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"314\" y=\"294\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">8</text><line x1=\"345\" y1=\"276\" x2=\"345\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"345\" y=\"294\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">9</text><line x1=\"376\" y1=\"276\" x2=\"376\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"376\" y=\"294\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">10</text><line x1=\"66\" y1=\"276\" x2=\"376\" y2=\"276\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"57\" y=\"280\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">0</text><line x1=\"66\" y1=\"242.9\" x2=\"376\" y2=\"242.9\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"57\" y=\"246.9\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">5</text><line x1=\"66\" y1=\"209.7\" x2=\"376\" y2=\"209.7\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"57\" y=\"213.7\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">10</text><line x1=\"66\" y1=\"176.6\" x2=\"376\" y2=\"176.6\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"57\" y=\"180.6\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">15</text><line x1=\"66\" y1=\"143.4\" x2=\"376\" y2=\"143.4\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"57\" y=\"147.4\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">20</text><line x1=\"66\" y1=\"110.3\" x2=\"376\" y2=\"110.3\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"57\" y=\"114.3\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">25</text><line x1=\"66\" y1=\"77.1\" x2=\"376\" y2=\"77.1\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"57\" y=\"81.1\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">30</text><line x1=\"66\" y1=\"44\" x2=\"376\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"57\" y=\"48\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">35</text><line x1=\"66\" y1=\"276\" x2=\"376\" y2=\"276\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"66\" y1=\"276\" x2=\"66\" y2=\"44\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"66\" y1=\"77.1\" x2=\"376\" y2=\"242.9\" stroke=\"#324DC7\" stroke-width=\"2.5\"/><circle cx=\"97\" cy=\"83.8\" r=\"4.5\" fill=\"#1B2264\"/><circle cx=\"128\" cy=\"123.5\" r=\"4.5\" fill=\"#1B2264\"/><circle cx=\"159\" cy=\"116.9\" r=\"4.5\" fill=\"#1B2264\"/><circle cx=\"190\" cy=\"156.7\" r=\"4.5\" fill=\"#1B2264\"/><circle cx=\"221\" cy=\"150.1\" r=\"4.5\" fill=\"#1B2264\"/><circle cx=\"252\" cy=\"189.8\" r=\"4.5\" fill=\"#1B2264\"/><circle cx=\"283\" cy=\"183.2\" r=\"4.5\" fill=\"#1B2264\"/><circle cx=\"314\" cy=\"216.3\" r=\"4.5\" fill=\"#1B2264\"/><circle cx=\"345\" cy=\"223\" r=\"4.5\" fill=\"#1B2264\"/><text x=\"200\" y=\"24\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\">Scatterplot of x and y</text><text x=\"221\" y=\"320\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">x</text><text x=\"20\" y=\"160\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\" transform=\"rotate(-90 20 160)\">y</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-2.5$"
+        },
+        {
+          "id": "B",
+          "text": "$-0.4$"
+        },
+        {
+          "id": "C",
+          "text": "$0.4$"
+        },
+        {
+          "id": "D",
+          "text": "$2.5$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The line of best fit passes through the points $(0, 30)$ and $(10, 5)$. Its slope is $\\frac{5 - 30}{10 - 0} = -2.5$.\n\nChoice B is incorrect. This is the change in $x$ divided by the change in $y$. The slope is the change in $y$ divided by the change in $x$.\n\nChoice C is incorrect. This is the change in $x$ divided by the change in $y$, with the wrong sign.\n\nChoice D is incorrect. This has the wrong sign. The line goes down from left to right, so its slope is negative."
+    },
+    {
       "id": "M-0291",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -2386,6 +2556,110 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is correct. January 1, 2018 is $36$ months after January 1, 2015, so $w$ years after January 1, 2018 is $x = 12w + 36$ months after January 1, 2015. Substituting gives $y = 0.5(12w + 36) + 40 = 6w + 18 + 40 = 6w + 58$.\n\nChoice A is incorrect. The slope is still the increase per month. In one year, the model increases by $12(0.5) = 6$ members.\n\nChoice B is incorrect. This uses the correct slope, but $40$ is the number of members that the model predicts for January 1, 2015, not for January 1, 2018.\n\nChoice D is incorrect. This adds $36$, the number of months in $3$ years, to $40$. The model increases by $0.5$ member per month, so it increases by only $18$ members in $36$ months."
+    },
+    {
+      "id": "M-1618",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: models and scatterplots",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A line of best fit for a set of data points $(x, y)$ has the equation $y = 2x + 9$. Later, it was found that every $x$-value had been recorded as $3$ greater than its correct value. After the $x$-values are corrected, which equation represents the line of best fit for the corrected data?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$y = 2x + 3$"
+        },
+        {
+          "id": "B",
+          "text": "$y = 2x + 6$"
+        },
+        {
+          "id": "C",
+          "text": "$y = 2x + 12$"
+        },
+        {
+          "id": "D",
+          "text": "$y = 2x + 15$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Each recorded $x$-value is $3$ greater than the correct value, so replacing $x$ with $x + 3$ gives the equation in terms of the correct value. The equation is $y = 2(x + 3) + 9 = 2x + 15$. The points and the line all move $3$ units to the left.\n\nChoice A is incorrect. This replaces $x$ with $x - 3$. It would be correct if the recorded values were $3$ less than the correct values.\n\nChoice B is incorrect. This subtracts $3$ from the $y$-intercept, but the error was in the $x$-values.\n\nChoice C is incorrect. This adds $3$ to the $y$-intercept without multiplying it by the slope, $2$."
+    },
+    {
+      "id": "M-1619",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: models and scatterplots",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A quadratic function models the height, in meters, of a ball above the ground $t$ seconds after the ball is thrown. According to the model, the ball is thrown from a height of $4$ meters and reaches its maximum height, $49$ meters, $3$ seconds after it is thrown. What is the height, in meters, of the ball $5$ seconds after it is thrown, according to the model?",
+      "acceptedAnswers": {
+        "exactRational": "29",
+        "acceptedDecimals": [
+          "29"
+        ],
+        "displayAnswer": "29"
+      },
+      "explanation": "The maximum height is $49$ at $t = 3$, so the function can be written as $h(t) = a(t - 3)^2 + 49$. Since $h(0) = 4$, $9a + 49 = 4$ and $a = -5$. Then $h(5) = -5(2)^2 + 49 = 29$."
+    },
+    {
+      "id": "M-1620",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: models and scatterplots",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "Two models predict the number of visitors to a website $t$ months from now, where $t$ is a whole number. Model A is $f(t) = 1{,}000 + 100t$, and Model B is $g(t) = 1{,}000(1.1)^t$. Which statement about the predictions of the two models is true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Model A predicts more visitors than Model B for every $t > 0$."
+        },
+        {
+          "id": "B",
+          "text": "Model B predicts more visitors than Model A for every $t > 0$."
+        },
+        {
+          "id": "C",
+          "text": "The predictions are equal for $t = 1$, and Model B predicts more visitors for every $t > 1$."
+        },
+        {
+          "id": "D",
+          "text": "The predictions are equal for $t = 1$, and Model A predicts more visitors for every $t > 1$."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. For $t = 1$, both models predict $1{,}100$ visitors. After that, Model A still adds $100$ visitors each month. Model B adds $10\\%$ of a number that is greater than $1{,}000$, so it adds more than $100$ visitors each month. Therefore, Model B predicts more visitors for every $t > 1$.\n\nChoice A is incorrect. For $t = 2$, Model A predicts $1{,}200$ visitors and Model B predicts $1{,}210$ visitors.\n\nChoice B is incorrect. This is not true for $t = 1$. Both models then predict $1{,}100$ visitors.\n\nChoice D is incorrect. The predictions are equal for $t = 1$, but for $t = 2$, Model A predicts $1{,}200$ visitors and Model B predicts $1{,}210$ visitors."
+    },
+    {
+      "id": "M-1621",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: models and scatterplots",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, the line of best fit for a set of data passes through the points $(a, 3a)$ and $(2a, 5a)$, where $a$ is a positive constant. Which expression gives the value of $y$ that the line of best fit predicts when $x = 10a$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$20a$"
+        },
+        {
+          "id": "B",
+          "text": "$21a$"
+        },
+        {
+          "id": "C",
+          "text": "$23a$"
+        },
+        {
+          "id": "D",
+          "text": "$30a$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The slope of the line is $\\frac{5a - 3a}{2a - a} = 2$. From $(a, 3a)$ to $x = 10a$, the value of $x$ increases by $9a$, so the predicted value of $y$ increases by $2(9a) = 18a$. The predicted value is $3a + 18a = 21a$.\n\nChoice A is incorrect. This is the slope, $2$, times $10a$. It leaves out the $y$-intercept, which is $a$.\n\nChoice C is incorrect. This adds $2(10a)$ to $3a$. The change in $x$ from the point $(a, 3a)$ is $9a$, not $10a$.\n\nChoice D is incorrect. This is $3(10a)$. It would be correct if $y$ were always $3$ times $x$, but the point $(2a, 5a)$ shows that it is not."
     }
   ]
 }

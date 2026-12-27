@@ -683,6 +683,81 @@
       "explanation": "Choice A is correct. The volume of a cylinder is $\\pi r^2 h$, and the volume of a cone with the same radius and height is $\\frac{1}{3}\\pi r^2 h$. The volume of the cone is $\\frac{1}{3}(90) = 30$ cubic inches.\n\nChoice B is incorrect. This is $\\frac{1}{2}$ of the volume of the cylinder. The volume of the cone is $\\frac{1}{3}$ of it.\n\nChoice C is incorrect. This is $2(90)$. The cone fits inside the cylinder, so its volume must be less than $90$ cubic inches.\n\nChoice D is incorrect. This is $3(90)$. It multiplies by $3$ instead of dividing by $3$."
     },
     {
+      "id": "M-1562",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A rectangular wall is $12$ feet long and $9$ feet tall. It has one door, which is a rectangle that is $3$ feet wide and $7$ feet tall. What is the area, in square feet, of the wall, not including the door?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$21$"
+        },
+        {
+          "id": "B",
+          "text": "$87$"
+        },
+        {
+          "id": "C",
+          "text": "$108$"
+        },
+        {
+          "id": "D",
+          "text": "$129$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The area of the whole wall is $12 \\cdot 9 = 108$ square feet, and the area of the door is $3 \\cdot 7 = 21$ square feet. The area without the door is $108 - 21 = 87$ square feet.\n\nChoice A is incorrect. This is the area of the door.\n\nChoice C is incorrect. This is the area of the whole wall, including the door.\n\nChoice D is incorrect. This adds the area of the door instead of subtracting it."
+    },
+    {
+      "id": "M-1563",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "The base of a right prism is a triangle with an area of $15$ square inches. The height of the prism is $8$ inches. What is the volume, in cubic inches, of the prism?",
+      "acceptedAnswers": {
+        "exactRational": "120",
+        "acceptedDecimals": [
+          "120"
+        ],
+        "displayAnswer": "120"
+      },
+      "explanation": "The volume of a right prism is the area of its base times its height. So the volume is $15 \\cdot 8 = 120$ cubic inches."
+    },
+    {
+      "id": "M-1564",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The area of a square is $50$ square centimeters. What is the side length, in centimeters, of the square?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$5\\sqrt{2}$"
+        },
+        {
+          "id": "B",
+          "text": "$12.5$"
+        },
+        {
+          "id": "C",
+          "text": "$5\\sqrt{10}$"
+        },
+        {
+          "id": "D",
+          "text": "$25$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. If the side length is $s$ centimeters, then $s^2 = 50$. So $s = \\sqrt{50} = \\sqrt{25 \\cdot 2} = 5\\sqrt{2}$.\n\nChoice B is incorrect. This is $50 \\div 4$. That would be the side length if $50$ were the perimeter.\n\nChoice C is incorrect. The square of this number is $25 \\cdot 10 = 250$, not $50$.\n\nChoice D is incorrect. This is half of $50$, not the square root of $50$."
+    },
+    {
       "id": "M-0401",
       "section": "math",
       "domain": "Geometry and Trigonometry",
@@ -1382,6 +1457,81 @@
       "explanation": "Choice D is correct. In feet, the carpet is $4(3) = 12$ feet long and $3(3) = 9$ feet wide. Its area is $12(9) = 108$ square feet.\n\nChoice A is incorrect. This is the area of the carpet in square yards.\n\nChoice B is incorrect. This multiplies the area in square yards by $3$. One square yard is $3(3) = 9$ square feet, not $3$ square feet.\n\nChoice C is incorrect. This is the perimeter of the carpet in feet: $2(12 + 9) = 42$."
     },
     {
+      "id": "M-1565",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A ball in the shape of a sphere has a radius of $3$ inches. It fits exactly inside a can in the shape of a right circular cylinder, so that it touches the top, the bottom, and the curved side of the can. What is the volume, in cubic inches, of the space inside the can that is not taken up by the ball?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$18\\pi$"
+        },
+        {
+          "id": "B",
+          "text": "$36\\pi$"
+        },
+        {
+          "id": "C",
+          "text": "$54\\pi$"
+        },
+        {
+          "id": "D",
+          "text": "$90\\pi$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The can has a radius of $3$ inches, and its height is the diameter of the ball, $6$ inches. Its volume is $\\pi(3)^2(6) = 54\\pi$ cubic inches. The volume of the ball is $\\frac{4}{3}\\pi(3)^3 = 36\\pi$ cubic inches. The space that is left is $54\\pi - 36\\pi = 18\\pi$ cubic inches.\n\nChoice B is incorrect. This is the volume of the ball.\n\nChoice C is incorrect. This is the volume of the whole can.\n\nChoice D is incorrect. This adds the volume of the ball to the volume of the can instead of subtracting it."
+    },
+    {
+      "id": "M-1566",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A room in the shape of a right rectangular prism is $6$ meters long, $4$ meters wide, and $2.5$ meters tall. The room has no windows, and its door will also be painted. One liter of paint covers $10$ square meters. How many liters of paint are needed to cover all four walls with two coats of paint?",
+      "acceptedAnswers": {
+        "exactRational": "10",
+        "acceptedDecimals": [
+          "10"
+        ],
+        "displayAnswer": "10"
+      },
+      "explanation": "Two of the walls are $6$ meters by $2.5$ meters, and the other two are $4$ meters by $2.5$ meters. Their total area is $2(15) + 2(10) = 50$ square meters. Two coats cover $2 \\cdot 50 = 100$ square meters, so $100 \\div 10 = 10$ liters of paint are needed."
+    },
+    {
+      "id": "M-1567",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A rectangle has a width of $5$ inches, and each of its diagonals is $13$ inches long. What is the area, in square inches, of the rectangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$30$"
+        },
+        {
+          "id": "B",
+          "text": "$34$"
+        },
+        {
+          "id": "C",
+          "text": "$60$"
+        },
+        {
+          "id": "D",
+          "text": "$65$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. A diagonal divides the rectangle into two right triangles, each with a hypotenuse of $13$ inches and a leg of $5$ inches. The other leg is $\\sqrt{13^2 - 5^2} = \\sqrt{144} = 12$ inches, which is the length of the rectangle. The area is $12 \\cdot 5 = 60$ square inches.\n\nChoice A is incorrect. This is the area of only one of the two right triangles.\n\nChoice B is incorrect. This is the perimeter, in inches, of the rectangle: $2(12 + 5) = 34$.\n\nChoice D is incorrect. This is $5 \\cdot 13$. It uses the length of the diagonal as the length of the rectangle."
+    },
+    {
       "id": "M-0411",
       "section": "math",
       "domain": "Geometry and Trigonometry",
@@ -2031,6 +2181,110 @@
         "displayAnswer": "400"
       },
       "explanation": "The base has an area of $100$ square inches, so the four triangular faces have a total area of $360 - 100 = 260$ square inches, or $65$ square inches each. If $s$ is the height of one of these faces, then $\\frac{1}{2}(10)s = 65$, so $s = 13$. The height $h$ of the pyramid, half of the side of the base, and $s$ form a right triangle, so $h = \\sqrt{13^2 - 5^2} = 12$. The volume is $\\frac{1}{3}(100)(12) = 400$ cubic inches."
+    },
+    {
+      "id": "M-1568",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A right circular cone has a volume of $240$ cubic centimeters. A plane parallel to the base cuts the cone halfway between its vertex and its base. What is the volume, in cubic centimeters, of the part of the cone that lies between the plane and the base?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$30$"
+        },
+        {
+          "id": "B",
+          "text": "$120$"
+        },
+        {
+          "id": "C",
+          "text": "$180$"
+        },
+        {
+          "id": "D",
+          "text": "$210$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The part above the plane is a smaller cone that is similar to the original cone. Its height and its radius are each $\\frac{1}{2}$ of those of the original cone, so its volume is $\\left(\\frac{1}{2}\\right)^3 = \\frac{1}{8}$ of the volume of the original cone, or $30$ cubic centimeters. The part below the plane has a volume of $240 - 30 = 210$ cubic centimeters.\n\nChoice A is incorrect. This is the volume of the smaller cone above the plane.\n\nChoice B is incorrect. This is half of the volume of the cone. The plane cuts the height in half, but not the volume, because the cone is wider near its base.\n\nChoice C is incorrect. This results from using $\\left(\\frac{1}{2}\\right)^2 = \\frac{1}{4}$ instead of $\\left(\\frac{1}{2}\\right)^3 = \\frac{1}{8}$ for the smaller cone."
+    },
+    {
+      "id": "M-1569",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The length, the width, and the height of a right rectangular prism are in the ratio $3$ to $2$ to $1$. The total surface area of the prism is $198$ square inches. What is the volume, in cubic inches, of the prism?",
+      "acceptedAnswers": {
+        "exactRational": "162",
+        "acceptedDecimals": [
+          "162"
+        ],
+        "displayAnswer": "162"
+      },
+      "explanation": "Let the length, width, and height be $3x$, $2x$, and $x$ inches. The surface area is $2(3x \\cdot 2x + 3x \\cdot x + 2x \\cdot x) = 2(11x^2) = 22x^2$. Since $22x^2 = 198$, $x^2 = 9$ and $x = 3$. The prism is $9$ inches by $6$ inches by $3$ inches, so its volume is $9 \\cdot 6 \\cdot 3 = 162$ cubic inches."
+    },
+    {
+      "id": "M-1570",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The two parallel sides of a trapezoid have lengths of $10$ centimeters and $22$ centimeters. The other two sides have equal lengths, and the perimeter of the trapezoid is $52$ centimeters. What is the area, in square centimeters, of the trapezoid?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$48$"
+        },
+        {
+          "id": "B",
+          "text": "$80$"
+        },
+        {
+          "id": "C",
+          "text": "$128$"
+        },
+        {
+          "id": "D",
+          "text": "$160$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The other two sides have a total length of $52 - 10 - 22 = 20$ centimeters, so each is $10$ centimeters long. Perpendicular segments drawn from the ends of the shorter parallel side to the longer one form two right triangles. Each has a hypotenuse of $10$ centimeters and a leg of $\\frac{22 - 10}{2} = 6$ centimeters, so the height of the trapezoid is $\\sqrt{10^2 - 6^2} = 8$ centimeters. The area is $\\frac{1}{2}(10 + 22)(8) = 128$ square centimeters.\n\nChoice A is incorrect. This is the total area of the two right triangles only.\n\nChoice B is incorrect. This is the area of the rectangle between the two right triangles.\n\nChoice D is incorrect. This uses $10$ centimeters, the length of a slanted side, as the height."
+    },
+    {
+      "id": "M-1571",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The radius of a right circular cylinder is increased by $25\\%$. By what percent must the height of the cylinder be decreased so that its volume does not change?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$20\\%$"
+        },
+        {
+          "id": "B",
+          "text": "$25\\%$"
+        },
+        {
+          "id": "C",
+          "text": "$36\\%$"
+        },
+        {
+          "id": "D",
+          "text": "$56.25\\%$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The volume of a cylinder is $\\pi r^2 h$. When the radius is multiplied by $1.25$, $r^2$ is multiplied by $1.25^2 = 1.5625$. To keep the volume the same, the height must be multiplied by $\\frac{1}{1.5625} = 0.64$. That is a decrease of $36\\%$.\n\nChoice A is incorrect. This results from dividing by $1.25$ only once. The radius is squared in the formula for the volume, so $r^2$ is multiplied by $1.25^2$.\n\nChoice B is incorrect. This is the percent increase in the radius. An increase of $25\\%$ in the radius and a decrease of $25\\%$ in the height do not cancel out.\n\nChoice D is incorrect. This is the percent increase in $r^2$, not the percent decrease in the height."
     }
   ]
 }

@@ -662,6 +662,81 @@
       "explanation": "Choice C is correct. The plausible values for the mean height are from $64 - 2 = 62$ centimeters to $64 + 2 = 66$ centimeters. Since $67$ is greater than $66$, the claim is not plausible based on the sample.\n\nChoice A is incorrect. A value is plausible when it is within the margin of error, $2$, of the estimate. The difference between $67$ and $64$ is $3$.\n\nChoice B is incorrect. The claim is about the mean height of all the plants, not about the height of one plant.\n\nChoice D is incorrect. The estimate from a sample is not exact. Any value from $62$ to $66$ centimeters is plausible for the mean."
     },
     {
+      "id": "M-1622",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "A library has $4{,}000$ books. In a random sample of $80$ of these books, $14$ need to be repaired. Based on the sample, what is the best estimate of the total number of books in the library that need to be repaired?",
+      "acceptedAnswers": {
+        "exactRational": "700",
+        "acceptedDecimals": [
+          "700"
+        ],
+        "displayAnswer": "700"
+      },
+      "explanation": "In the sample, $\\frac{14}{80} = 0.175$ of the books need to be repaired. Because the sample is random, about the same fraction of all the books is expected to need repair. The estimate is $0.175(4{,}000) = 700$."
+    },
+    {
+      "id": "M-1623",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A collection has $500$ magazines. In a random sample of $30$ of these magazines, the mean number of pages is $84$. Based on the sample, which of the following is the best estimate of the mean number of pages for all $500$ magazines?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2.8$"
+        },
+        {
+          "id": "B",
+          "text": "$84$"
+        },
+        {
+          "id": "C",
+          "text": "$1{,}400$"
+        },
+        {
+          "id": "D",
+          "text": "$42{,}000$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The mean of a random sample is the best estimate of the mean of the whole group. So the best estimate of the mean number of pages for all $500$ magazines is $84$.\n\nChoice A is incorrect. This is $84 \\div 30$. The number $84$ is already the mean for the sample, so it should not be divided by the number of magazines.\n\nChoice C is incorrect. This is $84 \\cdot \\frac{500}{30}$. A mean does not get greater because there are more magazines.\n\nChoice D is incorrect. This is $84 \\cdot 500$. It estimates the total number of pages in all $500$ magazines, not the mean."
+    },
+    {
+      "id": "M-1624",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A researcher asked a random sample of $200$ of a city’s adults whether they use the city’s buses and estimated the percent of all the city’s adults who do. The estimate has a margin of error of $7$ percentage points. Which change to the study is most likely to give a smaller margin of error?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Asking a random sample of $800$ of the city’s adults"
+        },
+        {
+          "id": "B",
+          "text": "Asking a random sample of $50$ of the city’s adults"
+        },
+        {
+          "id": "C",
+          "text": "Asking $200$ adults who are waiting for a bus"
+        },
+        {
+          "id": "D",
+          "text": "Asking the same $200$ adults the same question again"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. A larger random sample generally gives a smaller margin of error. A random sample of $800$ adults is larger than a random sample of $200$ adults.\n\nChoice B is incorrect. A smaller random sample generally gives a larger margin of error, not a smaller one.\n\nChoice C is incorrect. These adults are not a random sample of the city’s adults. Adults who are waiting for a bus are more likely than others to use buses.\n\nChoice D is incorrect. Asking the same adults again gives no information about any other adults, so the estimate is not more precise."
+    },
+    {
       "id": "M-0341",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -1471,6 +1546,111 @@
       "explanation": "Choice A is correct. The plausible values for the mean amount per tree are from $43$ to $47$ kilograms. Multiplying by $800$ trees gives a total from $800(43) = 34{,}400$ kilograms to $800(47) = 37{,}600$ kilograms.\n\nChoice B is incorrect. This uses a margin of error of $1$ kilogram per tree instead of $2$ kilograms per tree.\n\nChoice C is incorrect. This adds and subtracts $2$ kilograms from the total. The margin of error is $2$ kilograms for the mean amount per tree, so it must also be multiplied by $800$.\n\nChoice D is incorrect. This starts at the estimate, $800(45) = 36{,}000$. Values less than the estimate are also plausible."
     },
     {
+      "id": "M-1625",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A concert had $2{,}000$ visitors. A random sample of $120$ of the visitors was asked how they traveled to the concert, and the table shows the results. Based on the sample, how many more of the $2{,}000$ visitors are estimated to have come by car than on foot?",
+      "assets": [
+        {
+          "id": "M-1625-T1",
+          "kind": "table",
+          "title": "How Visitors Traveled to the Concert",
+          "altText": "Table with two columns, Way of traveling and Number of visitors, and three rows. Car: 54. Bus: 36. On foot: 30.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Random sample of 120 visitors",
+            "headers": [
+              "Way of traveling",
+              "Number of visitors"
+            ],
+            "rows": [
+              [
+                "Car",
+                "54"
+              ],
+              [
+                "Bus",
+                "36"
+              ],
+              [
+                "On foot",
+                "30"
+              ]
+            ]
+          }
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "400",
+        "acceptedDecimals": [
+          "400"
+        ],
+        "displayAnswer": "400"
+      },
+      "explanation": "In the sample, $54 - 30 = 24$ more visitors came by car than on foot. That is $\\frac{24}{120} = \\frac{1}{5}$ of the sample. For all the visitors, the estimate is $\\frac{1}{5}(2{,}000) = 400$."
+    },
+    {
+      "id": "M-1626",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In a poll of a random sample of a town’s voters, $47\\%$ said that they support a new tax. The margin of error for this result is $4$ percentage points. Based on the poll, which of the following is the best conclusion about all of the town’s voters?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Exactly $47\\%$ of the voters support the tax."
+        },
+        {
+          "id": "B",
+          "text": "Fewer than half of the voters support the tax, and it is not plausible that at least half of them do."
+        },
+        {
+          "id": "C",
+          "text": "It is plausible that fewer than half of the voters support the tax, and it is also plausible that at least half of them do."
+        },
+        {
+          "id": "D",
+          "text": "More than half of the voters support the tax."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The plausible values are from $47\\% - 4\\% = 43\\%$ to $47\\% + 4\\% = 51\\%$. Some of these values are less than $50\\%$, and some are at least $50\\%$. So the poll does not settle whether at least half of the voters support the tax.\n\nChoice A is incorrect. The value $47\\%$ is an estimate from a sample. The percent for all voters may be different.\n\nChoice B is incorrect. The plausible values go up to $51\\%$, so it is plausible that at least half of the voters support the tax.\n\nChoice D is incorrect. Most of the plausible values, from $43\\%$ to $51\\%$, are less than $50\\%$. The poll does not show that more than half of the voters support the tax."
+    },
+    {
+      "id": "M-1627",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A shipment contains $5{,}000$ apples. Based on a random sample of the apples, $12\\%$ of all the apples in the shipment are estimated to be bruised, with a margin of error of $3$ percentage points. Which of the following is a plausible value for the number of bruised apples in the shipment?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$150$"
+        },
+        {
+          "id": "B",
+          "text": "$400$"
+        },
+        {
+          "id": "C",
+          "text": "$700$"
+        },
+        {
+          "id": "D",
+          "text": "$800$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The plausible percents are from $12\\% - 3\\% = 9\\%$ to $12\\% + 3\\% = 15\\%$. The plausible numbers of bruised apples are from $0.09(5{,}000) = 450$ to $0.15(5{,}000) = 750$. Of the choices, only $700$ is in this range.\n\nChoice A is incorrect. This is $3\\%$ of $5{,}000$. It uses only the margin of error.\n\nChoice B is incorrect. This is $8\\%$ of $5{,}000$, which is less than the least plausible percent, $9\\%$.\n\nChoice D is incorrect. This is $16\\%$ of $5{,}000$, which is greater than the greatest plausible percent, $15\\%$."
+    },
+    {
       "id": "M-0351",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -2101,6 +2281,98 @@
         "displayAnswer": "45"
       },
       "explanation": "The estimate is the middle of the range, $\\frac{312 + 408}{2} = 360$ students. This is $\\frac{360}{1{,}200} = 30\\%$ of the students at the school. The estimate was based on the percent of the sample who ride a bicycle to school, so $30\\%$ of the $150$ students in the sample, or $45$ students, said that they do."
+    },
+    {
+      "id": "M-1628",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A factory has two production lines. In one day, line 1 makes $3{,}000$ mugs and line 2 makes $2{,}000$ mugs. In a random sample of $100$ of the mugs made on line 1 that day, $4$ are defective. In a random sample of $50$ of the mugs made on line 2 that day, $3$ are defective. Based on the samples, an estimated $p\\%$ of all the mugs made that day are defective. What is the value of $p$?",
+      "acceptedAnswers": {
+        "exactRational": "24/5",
+        "acceptedDecimals": [
+          "4.8"
+        ],
+        "displayAnswer": "24/5 (or 4.8)"
+      },
+      "explanation": "The estimated number of defective mugs is $\\frac{4}{100}(3{,}000) = 120$ for line 1 and $\\frac{3}{50}(2{,}000) = 120$ for line 2. That is an estimated $240$ of the $5{,}000$ mugs. Since $\\frac{240}{5{,}000} = 0.048$, or $4.8\\%$, the value of $p$ is $4.8$."
+    },
+    {
+      "id": "M-1629",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A café had $640$ customers last week. The amounts spent by a random sample of $50$ of these customers were recorded. Based on the sample mean and its margin of error, the total amount spent by all $640$ customers is estimated to be from $\\$7{,}680$ to $\\$8{,}320$. What is the total amount, in dollars, spent by the $50$ customers in the sample?",
+      "acceptedAnswers": {
+        "exactRational": "625",
+        "acceptedDecimals": [
+          "625"
+        ],
+        "displayAnswer": "625"
+      },
+      "explanation": "The estimate for the total is halfway between the least and greatest plausible values: $\\frac{7{,}680 + 8{,}320}{2} = 8{,}000$ dollars. This is $640$ times the sample mean, so the sample mean is $\\frac{8{,}000}{640} = 12.5$ dollars. The $50$ customers in the sample spent a total of $50(12.5) = 625$ dollars."
+    },
+    {
+      "id": "M-1630",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A school has $N$ students. In a random sample of $n$ of the students, $k$ said that they ride a bus to school. Based on the sample, which expression gives the best estimate of the number of the school’s students who do NOT ride a bus to school?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{N(n - k)}{n}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{Nk}{n}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{n(N - k)}{N}$"
+        },
+        {
+          "id": "D",
+          "text": "$N - k$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. In the sample, $n - k$ of the $n$ students do not ride a bus, which is a fraction of $\\frac{n - k}{n}$. Because the sample is random, about the same fraction of all $N$ students do not ride a bus. The estimate is $N \\cdot \\frac{n - k}{n} = \\frac{N(n - k)}{n}$.\n\nChoice B is incorrect. This is the estimate of the number of students who do ride a bus to school.\n\nChoice C is incorrect. This switches the size of the sample and the number of students in the school.\n\nChoice D is incorrect. This subtracts only the students in the sample who ride a bus. There are probably many other students who ride a bus but were not in the sample."
+    },
+    {
+      "id": "M-1631",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "An inspector tests a random sample of $200$ bulbs from a large shipment and uses the sample to estimate the percent of the bulbs in the shipment that are defective. The margin of error for the estimate is $2$ percentage points. The inspector rejects the shipment if any plausible value for this percent is greater than $5\\%$. What is the greatest number of defective bulbs that can be in the sample without the shipment being rejected?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$3$"
+        },
+        {
+          "id": "B",
+          "text": "$4$"
+        },
+        {
+          "id": "C",
+          "text": "$6$"
+        },
+        {
+          "id": "D",
+          "text": "$10$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The greatest plausible percent is the estimate plus the margin of error. It is not greater than $5\\%$ if the estimate is at most $5\\% - 2\\% = 3\\%$. The estimate is the percent of the bulbs in the sample that are defective, so at most $0.03(200) = 6$ of the bulbs can be defective.\n\nChoice A is incorrect. This is the greatest estimate, $3\\%$, not the number of defective bulbs in the sample. Three percent of $200$ bulbs is $6$ bulbs.\n\nChoice B is incorrect. This is $2\\%$ of $200$. It uses the margin of error as the percent of the bulbs that are defective.\n\nChoice D is incorrect. This is $5\\%$ of $200$. It leaves out the margin of error. With $10$ defective bulbs, the plausible percents go up to $7\\%$, so the shipment is rejected."
     }
   ]
 }

@@ -837,6 +837,91 @@
       "explanation": "Choice D is correct. The standard deviation measures how spread out the values are from the mean. The mean of the five values is $22$, and $40$ is much farther from it than any of the other choices are. Adding $40$ spreads out the data the most, so it increases the standard deviation the most.\n\nChoice A is incorrect. This value is only $3$ away from the mean, $22$, so it changes the spread much less than $40$ does.\n\nChoice B is incorrect. This value is equal to the mean. Adding it makes the standard deviation smaller, not greater.\n\nChoice C is incorrect. This value is only $3$ away from the mean, $22$, so it changes the spread much less than $40$ does."
     },
     {
+      "id": "M-1602",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "The dot plot shows the number of goals that a soccer team scored in each of its $12$ games. In how many of the games did the team score at least $3$ goals?",
+      "assets": [
+        {
+          "id": "M-1602-SVG1",
+          "kind": "svg",
+          "title": "Goals Scored per Game",
+          "altText": "Dot plot titled Goals Scored per Game. The horizontal axis is labeled Number of goals, with tick marks from 0 to 6. Each dot is one game. Number of dots: 0 goals, 1; 1 goal, 3; 2 goals, 3; 3 goals, 2; 4 goals, 2; 5 goals, 1; 6 goals, 0.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 420 180\" width=\"420\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"420\" height=\"180\" fill=\"#FAFAFA\"/><text x=\"210\" y=\"28\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\">Goals Scored per Game</text><line x1=\"30\" y1=\"124\" x2=\"390\" y2=\"124\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"50\" y1=\"124\" x2=\"50\" y2=\"130\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"50\" y=\"146\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">0</text><line x1=\"103.3\" y1=\"124\" x2=\"103.3\" y2=\"130\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"103.3\" y=\"146\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">1</text><line x1=\"156.7\" y1=\"124\" x2=\"156.7\" y2=\"130\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"156.7\" y=\"146\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">2</text><line x1=\"210\" y1=\"124\" x2=\"210\" y2=\"130\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"210\" y=\"146\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">3</text><line x1=\"263.3\" y1=\"124\" x2=\"263.3\" y2=\"130\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"263.3\" y=\"146\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">4</text><line x1=\"316.7\" y1=\"124\" x2=\"316.7\" y2=\"130\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"316.7\" y=\"146\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">5</text><line x1=\"370\" y1=\"124\" x2=\"370\" y2=\"130\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"370\" y=\"146\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">6</text><circle cx=\"50\" cy=\"112\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"103.3\" cy=\"112\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"103.3\" cy=\"94\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"103.3\" cy=\"76\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"156.7\" cy=\"112\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"156.7\" cy=\"94\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"156.7\" cy=\"76\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"210\" cy=\"112\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"210\" cy=\"94\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"263.3\" cy=\"112\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"263.3\" cy=\"94\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"316.7\" cy=\"112\" r=\"7\" fill=\"#324DC7\"/><text x=\"210\" y=\"168\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">Number of goals</text></svg>"
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "5",
+        "acceptedDecimals": [
+          "5"
+        ],
+        "displayAnswer": "5"
+      },
+      "explanation": "At least $3$ goals means $3$, $4$, or $5$ goals. There are $2$ dots above $3$, $2$ dots above $4$, and $1$ dot above $5$, so the number of games is $2 + 2 + 1 = 5$."
+    },
+    {
+      "id": "M-1603",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The least value in a data set is $12$, and the range of the data set is $30$. What is the greatest value in the data set?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2.5$"
+        },
+        {
+          "id": "B",
+          "text": "$18$"
+        },
+        {
+          "id": "C",
+          "text": "$30$"
+        },
+        {
+          "id": "D",
+          "text": "$42$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The range is the greatest value minus the least value. So the greatest value is $12 + 30 = 42$.\n\nChoice A is incorrect. This is $30 \\div 12$. The range is a difference, not a quotient.\n\nChoice B is incorrect. This is $30 - 12$. The range should be added to the least value, not reduced by it.\n\nChoice C is incorrect. This is the range. It would be the greatest value only if the least value were $0$."
+    },
+    {
+      "id": "M-1604",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Which of the following lists of numbers has a median of $8$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$1, 10, 8, 9, 3$"
+        },
+        {
+          "id": "B",
+          "text": "$2, 8, 9, 10, 11$"
+        },
+        {
+          "id": "C",
+          "text": "$1, 20, 8, 5, 2$"
+        },
+        {
+          "id": "D",
+          "text": "$2, 3, 7, 20$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. In order from least to greatest, the list is $1, 3, 8, 9, 10$. The middle number is $8$, so the median is $8$.\n\nChoice B is incorrect. This list is already in order, and its middle number is $9$. The mean of this list is $8$, but the median is $9$.\n\nChoice C is incorrect. The number $8$ is in the middle of the list as it is written, but the numbers must first be put in order. In order, the list is $1, 2, 5, 8, 20$, and the median is $5$.\n\nChoice D is incorrect. The mean of this list is $8$. The median is the mean of the two middle numbers, $3$ and $7$, which is $5$."
+    },
+    {
       "id": "M-0251",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -1722,6 +1807,91 @@
       "explanation": "Choice B is correct. For a mean of at most $24$ seconds, the sum of the $6$ times can be at most $6(24) = 144$ seconds. The sum of the first $5$ times is $26 + 25 + 23 + 24 + 25 = 123$ seconds. The greatest time for the sixth race is $144 - 123 = 21$ seconds.\n\nChoice A is incorrect. A time of $18$ seconds would reach the goal, but it is not the greatest time that does.\n\nChoice C is incorrect. With a time of $23$ seconds, the mean would be $\\frac{146}{6}$, which is greater than $24$ seconds.\n\nChoice D is incorrect. This is the goal for the mean. With a time of $24$ seconds, the mean would be $\\frac{147}{6} = 24.5$ seconds, which is greater than $24$ seconds."
     },
     {
+      "id": "M-1605",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "The mean of a list of $20$ numbers is $30$. Then $5$ is subtracted from each of $10$ of the numbers, and the other $10$ numbers are not changed. What is the mean of the new list of $20$ numbers?",
+      "acceptedAnswers": {
+        "exactRational": "55/2",
+        "acceptedDecimals": [
+          "27.5"
+        ],
+        "displayAnswer": "55/2 (or 27.5)"
+      },
+      "explanation": "The sum of the original numbers is $20 \\cdot 30 = 600$. Subtracting $5$ from each of $10$ numbers makes the sum $50$ less, or $550$. The new mean is $\\frac{550}{20} = 27.5$."
+    },
+    {
+      "id": "M-1606",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A data set consists of the values $5$, $10$, $15$, $20$, and $25$. Which of the following changes to the data set would NOT change its standard deviation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Adding $4$ to each value"
+        },
+        {
+          "id": "B",
+          "text": "Multiplying each value by $2$"
+        },
+        {
+          "id": "C",
+          "text": "Removing the value $15$"
+        },
+        {
+          "id": "D",
+          "text": "Replacing the value $25$ with $15$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Adding $4$ to each value moves all the values and the mean by the same amount. The distance of each value from the mean stays the same, so the standard deviation does not change.\n\nChoice B is incorrect. This makes each value twice as far from the mean, so the standard deviation doubles.\n\nChoice C is incorrect. The mean stays $15$, but the value that is equal to the mean is removed. The other values are all farther from the mean, so the standard deviation increases.\n\nChoice D is incorrect. This moves the greatest value closer to the others, so the standard deviation decreases."
+    },
+    {
+      "id": "M-1607",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The histogram summarizes a data set of $20$ integers. Which of the following could be the range of the data set?",
+      "assets": [
+        {
+          "id": "M-1607-SVG1",
+          "kind": "svg",
+          "title": "Values in the Data Set",
+          "altText": "Histogram titled Values in the Data Set. The horizontal axis is labeled Value and has tick marks at 10, 20, 30, 40, and 50. The vertical axis is labeled Frequency and runs from 0 to 8 with grid lines every 1. Bar heights: 10 to 20, 4; 20 to 30, 7; 30 to 40, 6; 40 to 50, 3. Each interval includes its left endpoint but not its right.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 440 330\" width=\"440\" height=\"330\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"440\" height=\"330\" fill=\"#FAFAFA\"/><text x=\"220\" y=\"28\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\">Values in the Data Set</text><line x1=\"70\" y1=\"250\" x2=\"400\" y2=\"250\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"61\" y=\"254\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">0</text><line x1=\"70\" y1=\"225\" x2=\"400\" y2=\"225\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"61\" y=\"229\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">1</text><line x1=\"70\" y1=\"200\" x2=\"400\" y2=\"200\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"61\" y=\"204\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">2</text><line x1=\"70\" y1=\"175\" x2=\"400\" y2=\"175\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"61\" y=\"179\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">3</text><line x1=\"70\" y1=\"150\" x2=\"400\" y2=\"150\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"61\" y=\"154\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">4</text><line x1=\"70\" y1=\"125\" x2=\"400\" y2=\"125\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"61\" y=\"129\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">5</text><line x1=\"70\" y1=\"100\" x2=\"400\" y2=\"100\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"61\" y=\"104\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">6</text><line x1=\"70\" y1=\"75\" x2=\"400\" y2=\"75\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"61\" y=\"79\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">7</text><line x1=\"70\" y1=\"50\" x2=\"400\" y2=\"50\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"61\" y=\"54\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">8</text><rect x=\"70\" y=\"150\" width=\"82.5\" height=\"100\" fill=\"#E6EDF8\" stroke=\"#324DC7\" stroke-width=\"2\"/><rect x=\"152.5\" y=\"75\" width=\"82.5\" height=\"175\" fill=\"#E6EDF8\" stroke=\"#324DC7\" stroke-width=\"2\"/><rect x=\"235\" y=\"100\" width=\"82.5\" height=\"150\" fill=\"#E6EDF8\" stroke=\"#324DC7\" stroke-width=\"2\"/><rect x=\"317.5\" y=\"175\" width=\"82.5\" height=\"75\" fill=\"#E6EDF8\" stroke=\"#324DC7\" stroke-width=\"2\"/><line x1=\"70\" y1=\"250\" x2=\"400\" y2=\"250\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"70\" y1=\"250\" x2=\"70\" y2=\"50\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"70\" y=\"268\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">10</text><text x=\"152.5\" y=\"268\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">20</text><text x=\"235\" y=\"268\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">30</text><text x=\"317.5\" y=\"268\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">40</text><text x=\"400\" y=\"268\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">50</text><text x=\"235\" y=\"292\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">Value</text><text x=\"235\" y=\"314\" font-family=\"Roboto, sans-serif\" font-size=\"12\" fill=\"#202124\" text-anchor=\"middle\">Each interval includes its left endpoint but not its right.</text><text x=\"24\" y=\"150\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\" transform=\"rotate(-90 24 150)\">Frequency</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$20$"
+        },
+        {
+          "id": "B",
+          "text": "$30$"
+        },
+        {
+          "id": "C",
+          "text": "$40$"
+        },
+        {
+          "id": "D",
+          "text": "$50$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The least value is in the first interval, so it is an integer from $10$ to $19$. The greatest value is in the last interval, so it is an integer from $40$ to $49$. The range is at least $40 - 19 = 21$ and at most $49 - 10 = 39$. Of the choices, only $30$ is possible.\n\nChoice A is incorrect. The range must be greater than $20$, because the greatest value is at least $40$ and the least value is at most $19$.\n\nChoice C is incorrect. This would be possible only if the greatest value could be $50$. The last interval does not include $50$.\n\nChoice D is incorrect. This is the right end of the last interval, not a difference between two values in the data set."
+    },
+    {
       "id": "M-0261",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -2433,6 +2603,98 @@
         "displayAnswer": "11"
       },
       "explanation": "The three means give $a + b = 20$, $b + c = 28$, and $a + c = 30$. Adding these equations gives $2(a + b + c) = 78$, so $a + b + c = 39$. Then $c = 39 - 20 = 19$, $a = 39 - 28 = 11$, and $b = 39 - 30 = 9$. In order, the numbers are $9$, $11$, and $19$, so the median is $11$."
+    },
+    {
+      "id": "M-1608",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "Data set $A$ has a mean of $a$, and data set $B$ has a mean of $b$. Data set $B$ has twice as many values as data set $A$. All the values from both data sets are combined to form data set $C$. Which expression gives the mean of data set $C$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{a + b}{2}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{a + 2b}{3}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{2a + b}{3}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{a + 2b}{2}$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. If data set $A$ has $n$ values, their sum is $na$. Data set $B$ has $2n$ values, and their sum is $2nb$. Data set $C$ has $3n$ values with a sum of $na + 2nb$, so its mean is $\\frac{na + 2nb}{3n} = \\frac{a + 2b}{3}$.\n\nChoice A is incorrect. This would be correct if the two data sets had the same number of values.\n\nChoice C is incorrect. This gives data set $A$ twice the weight of data set $B$. Data set $B$ is the one with more values.\n\nChoice D is incorrect. This has the correct sum, but it divides by $2$ instead of $3$. Data set $C$ has $3$ times as many values as data set $A$."
+    },
+    {
+      "id": "M-1609",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A data set consists of $7$ numbers with a mean of $40$. Each of the $3$ least numbers is decreased by $7$, and each of the $4$ greatest numbers is increased by $c$. The mean of the new data set is $43$. What is the value of $c$?",
+      "acceptedAnswers": {
+        "exactRational": "21/2",
+        "acceptedDecimals": [
+          "10.5"
+        ],
+        "displayAnswer": "21/2 (or 10.5)"
+      },
+      "explanation": "The mean increases by $3$, so the sum of the $7$ numbers increases by $7 \\cdot 3 = 21$. The changes add up to $-3(7) + 4c$, so $4c - 21 = 21$. Then $4c = 42$ and $c = 10.5$."
+    },
+    {
+      "id": "M-1610",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A data set consists of the values $2$, $4$, $6$, $8$, $10$, and $x$, where $x > 10$. The mean of the data set is $k$ greater than its median, where $k$ is a positive constant. Which expression gives the value of $x$ in terms of $k$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$5k + 5$"
+        },
+        {
+          "id": "B",
+          "text": "$6k + 6$"
+        },
+        {
+          "id": "C",
+          "text": "$6k + 12$"
+        },
+        {
+          "id": "D",
+          "text": "$6k + 18$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Since $x > 10$, the two middle values are $6$ and $8$, so the median is $7$. The mean is $\\frac{30 + x}{6}$. So $\\frac{30 + x}{6} = 7 + k$, which gives $30 + x = 42 + 6k$ and $x = 6k + 12$.\n\nChoice A is incorrect. This results from dividing the sum of the values by $5$ instead of $6$. With $x$, the data set has $6$ values.\n\nChoice B is incorrect. This results from using $6$ as the median. With $x$, there are two middle values, $6$ and $8$.\n\nChoice D is incorrect. This results from using $8$ as the median instead of the mean of the two middle values, $6$ and $8$."
+    },
+    {
+      "id": "M-1611",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A data set consists of $9$ different integers. The median of the data set is $25$, and the range is $20$. What is the greatest possible value of the greatest integer in the data set?",
+      "acceptedAnswers": {
+        "exactRational": "41",
+        "acceptedDecimals": [
+          "41"
+        ],
+        "displayAnswer": "41"
+      },
+      "explanation": "The greatest integer is $20$ more than the least integer, so it is as great as possible when the least integer is as great as possible. The median, $25$, is the fifth integer in order, so four different integers are less than $25$. The least of them is at most $21$, as in $21, 22, 23, 24, 25$. The greatest integer is at most $21 + 20 = 41$, and the integers from $21$ to $28$ together with $41$ show that $41$ is possible."
     }
   ]
 }
