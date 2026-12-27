@@ -1,6 +1,6 @@
 import { useRef, useState } from "react";
 import { Row } from "../components/app/Row";
-import { useRunStarter } from "../components/app/useRunStarter";
+import { runUrl, useRunStarter } from "../components/app/useRunStarter";
 import { TestDateCard } from "../components/home/TestDateCard";
 import { KeepGoingCard } from "../components/today/KeepGoingCard";
 import { TodayPlan, type PlanItem } from "../components/today/TodayPlan";
@@ -95,17 +95,20 @@ export function TodayPage() {
       title: view.current ? testName(view.current) : "Full practice test",
       note: next.underway ? "Go on where you stopped" : "98 questions · 2 h 14 min",
       done: false,
+      underway: next.underway,
       to: next.underway ? "/test" : "/practice#test",
     };
   } else {
     const { section, moduleNumber, build } = next;
+    const url = moduleRunUrl(section, "timed", moduleNumber, build);
     const least = view.week[section] < view.week[section === "rw" ? "math" : "rw"];
     nextTestItem = {
       key: "module",
       title: getBankInfo(section, moduleNumber, build).title,
       note: least ? `Practiced least this week · ${SECTION_SIZES[section]}` : `${SECTION_SIZES[section]} · ${SECTION_TIMES[section]}`,
       done: false,
-      onStart: () => start(moduleRunUrl(section, "timed", moduleNumber, build)),
+      underway: activeRun !== null && runUrl(activeRun) === url,
+      onStart: () => start(url),
     };
   }
 

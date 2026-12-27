@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router";
 import App from "../src/App";
 import { POOL_TOPICS } from "../src/data/pool";
 import { recordPracticeModule, startPracticeTest } from "../src/practice-test/store";
+import { saveDailyAttempt } from "../src/progress/daily";
 import { toIsoDay } from "../src/progress/dates";
 import { addMistakes, answerMistake, DAILY_REVIEWS, loadMistakes, todaysReviews } from "../src/progress/mistakes";
 import { nextUp } from "../src/progress/next-test";
@@ -65,6 +66,19 @@ describe("the test Today offers", () => {
   });
 });
 
+describe("a module left in the middle", () => {
+  it("says Continue on Today, and goes on where it stopped", () => {
+    saveDailyAttempt(today, { questionId: "RW-0001", answer: "A", correct: true });
+    show("/run/rw?mode=timed");
+    pressStart();
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    cleanup();
+    show("/app");
+    fireEvent.click(within(screen.getByRole("region", { name: /Reading & Writing/ })).getByRole("button", { name: /^Continue/ }));
+    expect(screen.getByRole("button", { name: "Question 2 of 27" })).toBeInTheDocument();
+  });
+});
+
 describe("Today after every set", () => {
   beforeEach(() => every.forEach(saveCompletedRun));
 
@@ -81,6 +95,17 @@ describe("Today after every set", () => {
     show("/app");
     expect(screen.getByRole("link", { name: /Full practice test/ })).toHaveAttribute("href", "/test");
     expect(screen.getByRole("region", { name: "Full practice test" })).toHaveTextContent("Go on where you stopped");
+  });
+
+  it("says Continue on one that is underway, and Start on a new one", () => {
+    saveDailyAttempt(today, { questionId: "RW-0001", answer: "A", correct: true });
+    localStorage.setItem("repsat:v1:mistakes", "{}");
+    show("/app");
+    expect(screen.getByRole("link", { name: "Start Full practice test" })).toBeInTheDocument();
+    cleanup();
+    startPracticeTest(["rw", "math"], "timed");
+    show("/app");
+    expect(screen.getByRole("link", { name: "Continue Full practice test" })).toHaveAttribute("href", "/test");
   });
 
   it("opens a new test in the week after it", () => {

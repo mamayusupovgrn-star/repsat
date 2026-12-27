@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen, within } from "@testing-library/rea
 import { MemoryRouter } from "react-router";
 import App from "../src/App";
 import { getQuestionBank } from "../src/data/questions";
+import { recordActivity } from "../src/progress/activity";
 import { toIsoDay } from "../src/progress/dates";
 import { saveCompletedRun } from "../src/storage/storage-service";
 import { FULL_TOPICS } from "./full-topics";
@@ -31,6 +32,7 @@ describe("Progress page", () => {
     const { container } = renderProgress();
     expect(screen.getByRole("heading", { level: 1, name: "Progress" })).toBeInTheDocument();
     expect(screen.getByText(/No tests yet/)).toBeInTheDocument();
+    expect(screen.queryByText("day streak")).toBeNull();
     // Something to press from the first day: where to begin, then a tank a topic
     const first = screen.getByRole("region", { name: "Fill your first tank" });
     expect(within(first).getByRole("link", { name: "Choose a skill" })).toHaveAttribute("href", "/practice#skills");
@@ -90,6 +92,15 @@ describe("Progress page", () => {
     expect(practice).toHaveTextContent("day streak");
     expect(practice).toHaveTextContent("Pace per question: 68 s in Math (test day allows 95 s).");
     expect(container.textContent).not.toMatch(/NaN/);
+  });
+
+  it("shows the day streak before the first test, when there was practice", () => {
+    recordActivity(toIsoDay(new Date()), 3);
+    renderProgress();
+    const practice = screen.getByRole("region", { name: "Your practice" });
+    expect(practice).toHaveTextContent("1day streak");
+    expect(practice).toHaveTextContent("No tests yet.");
+    expect(practice).not.toHaveTextContent("hours");
   });
 
   it("fills a tank from topic practice alone, the same on Progress, Practice and Today", () => {

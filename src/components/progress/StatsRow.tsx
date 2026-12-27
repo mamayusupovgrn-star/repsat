@@ -8,6 +8,13 @@ export function StatsRow({ stats, streak }: { stats: PracticeStats; streak: numb
   const paces = (["rw", "math"] as const)
     .filter((section) => stats.pace[section] !== null)
     .map((section) => `${stats.pace[section]} s in ${NAMES[section]} (test day allows ${TEST_DAY_PACE[section]} s)`);
+  // Practice counts for the streak, so it shows before the first test too
+  const days = (
+    <p>
+      <b className="a-big"><CountUp value={streak} /></b>
+      day streak
+    </p>
+  );
 
   return (
     <section className="a-card" aria-labelledby="practice-title">
@@ -15,7 +22,12 @@ export function StatsRow({ stats, streak }: { stats: PracticeStats; streak: numb
         Your practice
       </h2>
       {stats.runs === 0 ? (
-        <p className="a-empty">No tests yet. Finish a Reading and Writing or Math module to fill these in.</p>
+        <>
+          {streak > 0 && <div className="a-stats">{days}</div>}
+          <p className="a-empty">
+            No tests yet. Finish a Reading and Writing or Math module to {streak > 0 ? "fill in the rest" : "fill these in"}.
+          </p>
+        </>
       ) : (
         <>
           <div className="a-stats">
@@ -31,10 +43,7 @@ export function StatsRow({ stats, streak }: { stats: PracticeStats; streak: numb
               <b className="a-big">{stats.accuracy === null ? "—" : <CountUp value={stats.accuracy} suffix="%" />}</b>
               right in tests
             </p>
-            <p>
-              <b className="a-big"><CountUp value={streak} /></b>
-              day streak
-            </p>
+            {days}
           </div>
           {paces.length > 0 && <p className="a-sub a-pace">Pace per question: {paces.join(", ")}.</p>}
         </>

@@ -11,6 +11,9 @@ function getActiveModuleName(run: ActiveRunState): string {
   return getBankInfo(run.runType, run.moduleNumber, run.build).title;
 }
 
+/** The address of an unfinished run, where it goes on */
+export const runUrl = (run: ActiveRunState) => moduleRunUrl(run.runType, run.timingMode, run.moduleNumber, run.build);
+
 export interface RunStarter {
   activeRun: ActiveRunState | null;
   /** Completed runs, newest first, read once on mount */
@@ -36,12 +39,9 @@ export function useRunStarter(open?: (url: string) => void): RunStarter {
   const [discardDialogOpen, setDiscardDialogOpen] = useState(false);
   const [pendingTargetUrl, setPendingTargetUrl] = useState<string | null>(null);
 
-  const resumeUrl = (run: ActiveRunState) =>
-    moduleRunUrl(run.runType, run.timingMode, run.moduleNumber, run.build);
-
   const start = (targetUrl: string) => {
     // The unfinished test itself just goes on
-    if (activeRun && targetUrl !== resumeUrl(activeRun)) {
+    if (activeRun && targetUrl !== runUrl(activeRun)) {
       setPendingTargetUrl(targetUrl);
       return;
     }
@@ -56,7 +56,7 @@ export function useRunStarter(open?: (url: string) => void): RunStarter {
 
   const handleConflictKeepExisting = () => {
     setPendingTargetUrl(null);
-    if (activeRun) navigate(resumeUrl(activeRun));
+    if (activeRun) navigate(runUrl(activeRun));
   };
 
   const handleConflictDiscardAndStart = () => {
@@ -81,7 +81,7 @@ export function useRunStarter(open?: (url: string) => void): RunStarter {
       {activeRun && (
         <ResumeRunBanner
           activeRun={activeRun}
-          onResume={() => navigate(resumeUrl(activeRun))}
+          onResume={() => navigate(runUrl(activeRun))}
           onRequestDiscard={() => setDiscardDialogOpen(true)}
         />
       )}

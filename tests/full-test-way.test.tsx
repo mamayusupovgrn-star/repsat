@@ -95,7 +95,7 @@ describe("Today while a full test is underway", () => {
     for (const stage of [1, 2] as const) recordPracticeModule("rw", stage, {});
     show("/app");
     expect(upNext()).toHaveTextContent("Full practice test");
-    expect(within(upNext()).getByRole("link", { name: /^Start/ })).toHaveAttribute("href", "/test");
+    expect(within(upNext()).getByRole("link", { name: /^Continue/ })).toHaveAttribute("href", "/test");
     const rest = within(screen.getByRole("list", { name: "The rest of today" })).getAllByRole("listitem");
     expect(rest[0]).toHaveTextContent("Daily question");
   });

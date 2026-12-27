@@ -10,6 +10,8 @@ export interface PlanItem {
   done: boolean;
   /** Not a task for today, so it is never up next and doesn't count toward the plan */
   idle?: boolean;
+  /** Started before and left unfinished: its button goes on with it */
+  underway?: boolean;
   /** A link target, or a click handler for runs that may need the replace dialog */
   to?: string;
   onStart?: () => void;
@@ -23,7 +25,7 @@ export function TodayPlan({ items }: { items: PlanItem[] }) {
   const rest = items.filter((item) => item !== next);
   const go = next && (
     <>
-      Start <span className="sr-only">{next.title}</span>
+      {next.underway ? "Continue" : "Start"} <span className="sr-only">{next.title}</span>
     </>
   );
 
