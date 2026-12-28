@@ -1,14 +1,15 @@
 import { act, cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
-import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
+import { afterEach, beforeAll, beforeEach, describe, expect, it, vi } from "vitest";
 import App from "../src/App";
 import { PAGES } from "../src/config/pages";
 import { getQuestionBank } from "../src/data/questions";
+import { WORD_GAPS } from "../src/data/word-gaps";
 import { WORDS } from "../src/data/words";
 import { loadActivity } from "../src/progress/activity";
 import { addDays } from "../src/progress/dates";
 import { addMistakes } from "../src/progress/mistakes";
-import { answerWord, loadWords, wordsToday } from "../src/progress/words";
+import { answerWord, loadWords, loadWordGaps, wordsToday } from "../src/progress/words";
 import { WORDS_STORAGE_KEY } from "../src/storage/storage-schema";
 import { reconcile } from "../src/sync/merge";
 import { FULL_TOPICS } from "./full-topics";
@@ -19,6 +20,7 @@ const inDays = (days: number) => new Date(2027, 0, 14 + days, 12);
 const names = (now: Date) => wordsToday(now).left.map(([word]) => word);
 const first = WORDS.map(([word]) => word);
 
+beforeAll(() => loadWordGaps());
 beforeEach(() => {
   localStorage.clear();
   vi.useFakeTimers();
@@ -42,6 +44,18 @@ describe("the word list", () => {
       expect(meaning.toLowerCase(), word).not.toContain(word);
     }
     expect(PAGES["/words"][1]).toContain("400 words");
+  });
+
+  it("has a sentence with a gap for each word, and three words that don't fit it", () => {
+    expect(Object.keys(WORD_GAPS)).toEqual(first);
+    for (const [word, [sentence, ...wrong]] of Object.entries(WORD_GAPS)) {
+      expect(sentence, word).toMatch(/^[A-Z"][^_]* _[^_]*[.?!]"?$/);
+      expect(sentence.toLowerCase(), word).not.toContain(word);
+      expect(new Set([word, ...wrong]).size, word).toBe(4);
+      // "a" or "an" before the gap may not give the word away
+      const article = sentence.match(/\b(an?) _/i)?.[1].toLowerCase();
+      if (article) for (const choice of [word, ...wrong]) expect(/^(?!uni|ubi|uti)[aeiou]/.test(choice) ? "an" : "a", `${word}: ${choice}`).toBe(article);
+    }
   });
 
   it("knows the questions each word answers", () => {
@@ -78,6 +92,22 @@ describe("the words of a day", () => {
     answerWord(first[1], false, NOW);
     answerWord(first[1], true, inDays(1));
     expect(answerWord(first[1], false, inDays(4))).toMatchObject({ right: 0, dueOn: addDays(TODAY, 5) });
+  });
+
+  it("ask about a word that comes back, each time against another word", () => {
+    const word = first[0];
+    expect(wordsToday(NOW).gaps).toEqual({});
+    answerWord(word, false, NOW);
+    let last = "";
+    for (const day of [1, 2, 5, 12]) {
+      const { gaps } = wordsToday(inDays(day));
+      expect(Object.keys(gaps)).toEqual([word]);
+      expect(gaps[word].sentence).toBe(WORD_GAPS[word][0]);
+      expect(WORD_GAPS[word].slice(1)).toContain(gaps[word].wrong);
+      expect(gaps[word].wrong).not.toBe(last);
+      last = gaps[word].wrong;
+      answerWord(word, day > 1, inDays(day));
+    }
   });
 
   it("don't bring back a word that was known at first sight", () => {
@@ -193,7 +223,7 @@ describe("the word page", () => {
     expect(word()).toBe("10 words done");
     vi.setSystemTime(inDays(1));
     act(() => void window.dispatchEvent(new Event("focus")));
-    expect(word()).toBe(first[0]);
+    expect(screen.getByRole("button", { name: first[0] })).toBeInTheDocument();
     expect(screen.getByText("1 of 10")).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Undo" })).toBeNull();
   });
@@ -218,6 +248,45 @@ describe("the word page", () => {
     expect(screen.queryByRole("button", { name: /more word/ })).toBeNull();
     show("/app");
     expect(within(screen.getByRole("region", { name: "Today's practice" })).queryByText("Word cards")).toBeNull();
+  });
+});
+
+describe("a word that comes back", () => {
+  const [word, meaning] = WORDS[0];
+  const wrong = () => wordsToday(new Date()).gaps[word].wrong;
+  const sentence = () => screen.getByRole("heading", { level: 1 });
+  beforeEach(() => {
+    answerWord(word, false, inDays(-1));
+    show("/words");
+  });
+
+  it("asks which of two words fits the sentence, and shows the meaning after the answer", () => {
+    expect(sentence()).toHaveAccessibleName(WORD_GAPS[word][0].replace("_", "blank"));
+    expect(screen.queryByRole("button", { name: "Show meaning" })).toBeNull();
+    expect(screen.queryByText(meaning)).toBeNull();
+    expect(screen.getByRole("button", { name: wrong() })).toBeInTheDocument();
+    press(word);
+    expect(sentence()).toHaveAccessibleName(WORD_GAPS[word][0].replace("_", word));
+    expect(screen.getByText(meaning)).toBeInTheDocument();
+    expect(screen.getByText("Right. Back in 3 days.")).toBeInTheDocument();
+    expect(loadWords()[word]).toMatchObject({ right: 1 });
+    expect(screen.getByRole("button", { name: "Next word" })).toHaveFocus();
+    // It stays until the student goes on, and the next one is new
+    wait();
+    press("Next word");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(first[1]);
+    expect(screen.getByRole("button", { name: "Show meaning" })).toHaveFocus();
+    expect(screen.queryByRole("button", { name: "Undo" })).toBeNull();
+  });
+
+  it("comes back the next day after a wrong answer", () => {
+    const picked = wrong();
+    press(picked);
+    expect(screen.getByText(`You picked ${picked}. Back tomorrow.`)).toBeInTheDocument();
+    expect(sentence()).toHaveAccessibleName(WORD_GAPS[word][0].replace("_", word));
+    // The other word can't be tried after it
+    expect(screen.getByRole("button", { name: word })).toBeDisabled();
+    expect(loadWords()[word]).toMatchObject({ right: 0, dueOn: addDays(TODAY, 1) });
   });
 });
 

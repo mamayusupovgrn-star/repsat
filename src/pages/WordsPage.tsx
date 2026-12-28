@@ -16,6 +16,95 @@ const LEVEL = { word: 0, meaning: 0.62, known: 1, later: -0.1 };
 
 const readDay = () => ({ ...wordsToday(new Date()), after: partAfter("words") });
 
+const NOTES = ["Back tomorrow", "Back in 3 days", "Back in 7 days", "Learned"];
+
+/** A word that comes back: which of two words fits the sentence? The right one grows over the other. */
+function WordGap({
+  word,
+  meaning,
+  gap,
+  focus,
+  onAnswer,
+  next,
+  onNext,
+}: {
+  word: string;
+  meaning: string;
+  gap: { sentence: string; wrong: string };
+  /** Whether the first button takes the focus, as after another card */
+  focus: boolean;
+  /** Saves the answer and returns when the word comes back */
+  onAnswer: (right: boolean) => string;
+  next: string;
+  onNext: () => void;
+}) {
+  // Read once, so the two don't change places
+  const [choices] = useState(() => (Math.random() < 0.5 ? [word, gap.wrong] : [gap.wrong, word]));
+  const [note, setNote] = useState("");
+  const main = useRef<HTMLButtonElement>(null);
+  const moved = useRef(focus);
+  useEffect(() => {
+    if (moved.current) main.current?.focus();
+  }, [note]);
+
+  const pick = (choice: string) => {
+    moved.current = true;
+    const back = onAnswer(choice === word);
+    setNote(choice === word ? `Right. ${back}.` : `You picked ${choice}. ${back}.`);
+  };
+  const [before, rest] = gap.sentence.split("_");
+  // A comma stays on the gap's line
+  const mark = rest.match(/^\S*/)![0];
+  return (
+    <>
+      <h1 id="gap" className="wd-sentence">
+        {/* One box, so the sentence runs on around its gap */}
+        <span>
+          {before}
+          <span className="wd-slot-line">
+            {!note && <span className="sr-only">blank</span>}
+            {/* As wide as the longer word, so it doesn't give the right one away */}
+            <span className="wd-slot" data-filled={note !== ""}>
+              <span aria-hidden={!note}>{word}</span>
+              <span aria-hidden="true">{gap.wrong}</span>
+            </span>
+            {mark}
+          </span>
+          {rest.slice(mark.length)}
+        </span>
+      </h1>
+      <div className="wd-duo" data-done={note !== ""}>
+        {choices.map((choice, i) => (
+          <button
+            key={choice}
+            ref={!note && i === 0 ? main : undefined}
+            type="button"
+            data-right={choice === word}
+            aria-describedby={i === 0 ? "gap" : undefined}
+            disabled={note !== ""}
+            onClick={() => pick(choice)}
+          >
+            {choice}
+          </button>
+        ))}
+      </div>
+      <div className="wd-end">
+        {note && (
+          <>
+            <div id="gap-answer">
+              <p>{meaning}</p>
+              <p>{note}</p>
+            </div>
+            <button ref={main} type="button" className="a-btn a-btn-primary" aria-describedby="gap-answer" onClick={onNext}>
+              {next}
+            </button>
+          </>
+        )}
+      </div>
+    </>
+  );
+}
+
 /** The day's words, one card at a time. The meaning comes up with the liquid, and a word that was known fills the card. */
 export function WordsPage() {
   usePageMeta(...PAGES["/words"]);
@@ -65,7 +154,7 @@ export function WordsPage() {
     if (phase !== "meaning") return;
     setLast({ word, before: loadWords()[word] });
     const { right } = answerWord(word, knew, new Date());
-    setNote(["Back tomorrow", "Back in 3 days", "Back in 7 days", "Learned"][right]);
+    setNote(NOTES[right]);
     setPhase(knew ? "known" : "later");
   };
   const undo = last && phase === "word" && (
@@ -138,6 +227,30 @@ export function WordsPage() {
 
   const [word, meaning, sentence] = day.left[index];
   const [before, used, after] = sentence.split("*");
+  const gap = day.gaps[word];
+  if (gap) {
+    return (
+      <PlayerFrame title="Word cards" onExit={exit}>
+        <div className="wd">
+          <p className="a-sub a-num">{`${day.done + index + 1} of ${day.done + day.left.length}`}</p>
+          <WordGap
+            key={word}
+            word={word}
+            meaning={meaning}
+            gap={gap}
+            focus={moved.current}
+            onAnswer={(right) => {
+              moved.current = true;
+              setLast(undefined);
+              return NOTES[answerWord(word, right, new Date()).right];
+            }}
+            next={index + 1 < day.left.length ? "Next word" : "Finish"}
+            onNext={() => setIndex(index + 1)}
+          />
+        </div>
+      </PlayerFrame>
+    );
+  }
   return (
     <PlayerFrame title="Word cards" onExit={exit}>
       <div className="wd">

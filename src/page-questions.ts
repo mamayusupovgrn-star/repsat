@@ -8,6 +8,7 @@ import { loadDailyAttempts, pickDailyQuestion } from "./progress/daily";
 import { toIsoDay } from "./progress/dates";
 import { learnedMistakes, loadMistakes } from "./progress/mistakes";
 import { firstRandom } from "./progress/random-practice";
+import { loadWordGaps } from "./progress/words";
 import { getCompletedRunById } from "./storage/storage-service";
 
 /** The questions whose text a page shows */
@@ -43,5 +44,6 @@ export function loadPageQuestions(url: { pathname: string; search: string }): Pr
     const modules = Object.values(currentPracticeTest()?.modules ?? {});
     loadQuestions(modules.filter((module) => !module.answers).flatMap((module) => module.questionIds))?.catch(() => {});
   }
+  if (matchPath("/words", url.pathname)) return loadWordGaps();
   return loadQuestions(shownOn(url));
 }

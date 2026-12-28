@@ -1,3 +1,4 @@
+import type { WORD_GAPS } from "../data/word-gaps";
 import { WORDS } from "../data/words";
 import { WORDS_STORAGE_KEY } from "../storage/storage-schema";
 import { addDays, ISO_DAY, toIsoDay } from "./dates";
@@ -12,6 +13,15 @@ export interface WordEntry {
 }
 
 export const WORDS_A_DAY = 10;
+
+let wordGaps: typeof WORD_GAPS = {};
+
+/** Downloads the sentences for words that come back. Without them, those words show the same card as new ones. */
+export const loadWordGaps = () =>
+  import("../data/word-gaps").then(
+    (data) => void (wordGaps = data.WORD_GAPS),
+    () => {},
+  );
 
 /** The answered words */
 export function loadWords(): Record<string, WordEntry> {
@@ -58,12 +68,22 @@ export function wordsToday(now: Date, limit = WORDS_A_DAY) {
   const due = WORDS.filter(([word]) => saved[word] && saved[word].right < 3 && saved[word].dueOn <= today).sort(
     ([a], [b]) => saved[a].dueOn.localeCompare(saved[b].dueOn),
   );
+  // The gaps of 1, 3 and 7 days are odd, so each time the word stands against another one
+  const day = Math.round(Date.parse(today) / 86_400_000);
+  const turn = day % 2 ? 2 : (day / 2) % 2;
   const mistakes = loadMistakes();
   const missed = ([, , , ...ids]: (typeof WORDS)[number]) => ids.some((id) => id in mistakes);
   // The words of missed questions before the others
   const fresh = WORDS.filter(([word]) => !saved[word]).sort((a, b) => Number(missed(b)) - Number(missed(a)));
   return {
     done: answered.length,
+    /** What the words that come back ask */
+    gaps: Object.fromEntries(
+      due.flatMap(([word]) => {
+        const [sentence, ...wrong] = wordGaps[word] ?? [];
+        return sentence ? [[word, { sentence, wrong: wrong[turn] }]] : [];
+      }),
+    ),
     left: [...due, ...fresh].slice(0, Math.max(0, limit - answered.length)),
     /** Answered today without knowing them */
     again: answered.filter(([word]) => saved[word].right === 0),

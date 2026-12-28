@@ -93,7 +93,7 @@ export function AboutPage() {
           </li>
           <li>
             {WORDS.length} vocabulary words, ten a day, each with a short meaning and an example. The ones you
-            don&apos;t know come back.
+            don&apos;t know come back as a quick question.
           </li>
           <li>
             Progress by skill and by difficulty, kept in your browser, with a backup file you can save and restore.
