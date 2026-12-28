@@ -1,10 +1,12 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { ChevronDown, X } from "lucide-react";
-import { findQuestion } from "../data/questions";
-import type { Question } from "../data/schemas/question-schema";
+import { findPoolTopic, skillOf } from "../data/pool";
+import { findQuestion, loadQuestions } from "../data/question-store";
+import type { QuestionInfo } from "../data/schemas/question-schema";
 import { dayLabel, toIsoDay } from "../progress/dates";
-import { DAILY_REVIEWS, dayShare, isPiledUp, learnedMistakes, loadMistakes, missReturns, removeMistake, restoreMistake, reviewIds, setAside, todaysReviews, type MistakeEntry } from "../progress/mistakes";
+import { mistakeLists } from "../progress/mistake-lists";
+import { DAILY_REVIEWS, dayShare, isPiledUp, learnedMistakes, loadMistakes, missReturns, removeMistake, restoreMistake, type MistakeEntry } from "../progress/mistakes";
 import { Liquid } from "../components/app/Liquid";
 import { DIFFICULTY } from "../components/practice/difficulty";
 import { snippet } from "../components/practice/snippet";
@@ -16,48 +18,36 @@ const SECTIONS = [
   { id: "math", label: "Math" },
 ] as const;
 
-/** Shown of a part until the rest are asked for. Today's part starts with the ones Today asks for instead. */
-const FIRST = 10;
-
-interface Row {
-  id: string;
-  question: Question;
-  entry: MistakeEntry;
+/** The start of a question. Without its text, as offline, the skill it is about. */
+function textOf({ id, domain }: QuestionInfo, most?: number): string {
+  const question = findQuestion(id);
+  return question ? snippet(question, most) : (findPoolTopic(skillOf(id) ?? "")?.skill ?? domain);
 }
 
 export function MistakesPage() {
   usePageMeta(...PAGES["/mistakes"]);
   const [view] = useState(() => {
     const today = toIsoDay(new Date());
-    const queue = loadMistakes();
-    const { ids: share } = todaysReviews(queue, today);
-    const rows: Row[] = Object.entries(queue)
-      .map(([id, entry]) => ({ id, entry, question: findQuestion(id) }))
-      .filter((row): row is Row => row.question !== undefined)
-      .sort((a, b) => a.entry.dueOn.localeCompare(b.entry.dueOn));
-    const now = new Set(reviewIds(queue, today));
-    // The next ones to come in are asked for already once the active ones are done
-    const aside = new Set([...setAside(queue, today)].filter((id) => !now.has(id)));
-    const due = rows.filter((row) => now.has(row.id));
-    const parts = [
-      { title: "Today", rows: [...share.flatMap((id) => due.filter((row) => row.id === id)), ...due.filter((row) => !share.includes(row.id))], first: share.length || FIRST },
-      { title: "Coming back", rows: rows.filter((row) => row.entry.dueOn > today && !aside.has(row.id)), first: FIRST },
-      { title: "Set aside", rows: rows.filter((row) => aside.has(row.id)), first: FIRST },
-    ].filter((part) => part.rows.length > 0);
-    return { today, rows, parts, now, aside, learned: learnedMistakes().flatMap(({ question, learnedOn }) => {
-      const full = findQuestion(question.id);
-      return full ? [{ question: full, learnedOn }] : [];
-    }) };
+    return { today, ...mistakeLists(today), learned: learnedMistakes() };
   });
   // Removed rows stay on screen with an Undo until the page is left
   const [removed, setRemoved] = useState<Record<string, MistakeEntry>>({});
-  const [opened, setOpened] = useState<Record<string, boolean>>({});
+  // The text of a list's first questions is here when the page opens. The others come when it is opened, or a pile would take long.
+  const [opened, setOpened] = useState<Record<string, boolean | "loading">>({});
+  const toggle = (title: string, ids: string[]) => {
+    const set = (to: boolean | "loading") => setOpened((prev) => ({ ...prev, [title]: to }));
+    if (opened[title]) return set(false);
+    const wait = loadQuestions(ids);
+    set(wait ? "loading" : true);
+    const open = () => set(true);
+    wait?.then(open, open);
+  };
 
   const live = view.rows.filter((row) => !removed[row.id]);
   const due = live.filter((row) => view.now.has(row.id));
   const aside = live.filter((row) => view.aside.has(row.id)).length;
   const next = live.find((row) => row.entry.dueOn > view.today)?.entry.dueOn;
-  const dueIn = (section: string) => due.filter((row) => row.question.section === section).length;
+  const dueIn = (section: string) => due.filter((row) => row.info.section === section).length;
 
   const { reviews: enough } = dayShare(loadMistakes(), view.today);
   const piledUp = isPiledUp(loadMistakes(), view.today);
@@ -127,7 +117,10 @@ export function MistakesPage() {
       </div>
 
       {view.learned.length > 0 && (
-        <details className="a-learned-list">
+        <details
+          className="a-learned-list"
+          onToggle={(event) => event.currentTarget.open && !opened.Learned && toggle("Learned", view.learned.map(({ question }) => question.id))}
+        >
           <summary>
             See what you learned
             <ChevronDown size={18} strokeWidth={2} aria-hidden="true" />
@@ -135,7 +128,7 @@ export function MistakesPage() {
           <ul>
             {view.learned.map(({ question, learnedOn }) => (
               <li key={question.id} className="a-mistake">
-                <p>{snippet(question)}</p>
+                <p>{opened.Learned === true ? textOf(question) : "Loading…"}</p>
                 <p className="a-sub">
                   {question.domain} · Learned {dayLabel(learnedOn)}
                 </p>
@@ -154,16 +147,16 @@ export function MistakesPage() {
                 <div className="a-card-head">
                   <h2 className="a-h2">{title}</h2>
                   {rows.length > first ? (
-                    <button type="button" className="a-link" aria-expanded={!!opened[title]} onClick={() => setOpened({ ...opened, [title]: !opened[title] })}>
-                      {opened[title] ? "Show fewer" : `See all ${count}`}
+                    <button type="button" className="a-link" aria-expanded={opened[title] === true} aria-busy={opened[title] === "loading"} onClick={() => opened[title] !== "loading" && toggle(title, rows.map(({ id }) => id))}>
+                      {opened[title] === "loading" ? "Loading…" : opened[title] ? "Show fewer" : `See all ${count}`}
                     </button>
                   ) : (
                     <span className="a-sub a-num">{count}</span>
                   )}
                 </div>
                 <ul className="m-list">
-                  {(opened[title] ? rows : rows.slice(0, first)).map(({ id, question, entry }) => {
-                    const text = snippet(question);
+                  {(opened[title] === true ? rows : rows.slice(0, first)).map(({ id, info, entry }) => {
+                    const text = textOf(info);
                     const right = entry.box - 1;
                     if (removed[id]) {
                       return (
@@ -183,10 +176,10 @@ export function MistakesPage() {
                         </span>
                         <div className="m-body">
                           <Link to={`/mistakes/review?id=${encodeURIComponent(id)}`} className="m-text" aria-label={`${entry.dueOn > view.today ? "Practice" : "Review"} this question: ${text}`}>
-                            {snippet(question, 140)}
+                            {textOf(info, 140)}
                           </Link>
                           <p className="a-sub">
-                            {question.domain} · {DIFFICULTY[question.difficulty]}
+                            {info.domain} · {DIFFICULTY[info.difficulty]}
                             {entry.dueOn > view.today && !view.aside.has(id) && <> · <span className="m-day">{dayLabel(entry.dueOn, "short")}</span></>}
                           </p>
                         </div>

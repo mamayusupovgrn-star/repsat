@@ -6,7 +6,8 @@ import type { Question } from "../data/schemas/question-schema";
 import { recordActivity } from "../progress/activity";
 import { toIsoDay } from "../progress/dates";
 import { partAfter } from "../progress/day-plan";
-import { loadMistakes, openReview, PRACTICE_ONLY, reviewIds, todaysReviews } from "../progress/mistakes";
+import { reviewSession } from "../progress/mistake-lists";
+import { openReview, PRACTICE_ONLY } from "../progress/mistakes";
 import { usePageMeta } from "../components/app/usePageMeta";
 import { PAGES } from "../config/pages";
 
@@ -22,27 +23,16 @@ export function MistakeReviewPage() {
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const [review] = useState(openReview);
+  // Today's share was started on Today, and the next task is there
+  const fromToday = params.get("today") === "1";
   // A snapshot: questions answered during the review must not drop out of the list mid-session
   const [session] = useState(() => {
     const today = toIsoDay(new Date());
-    const queue = loadMistakes();
-    const wanted = params.get("id")?.split(",").filter((id) => queue[id]);
-    const section = params.get("section");
-    const practiceOnly = wanted ? wanted.some((id) => queue[id].dueOn > today) : params.get("early") === "1";
-    const share = params.get("today") === "1" ? todaysReviews(queue, today) : null;
-    const ids = wanted
-      ? wanted
-      : practiceOnly
-        ? Object.keys(queue).sort((a, b) => queue[a].dueOn.localeCompare(queue[b].dueOn))
-        : (share?.ids ?? reviewIds(queue, today));
-    const questions = ids
-      .map(findQuestion)
-      .filter((question): question is Question => question !== undefined)
-      .filter((question) => !section || question.section === section);
-    return { questions, practiceOnly, waiting: share?.waiting ?? 0, after: share && partAfter("mistakes") };
+    const { ids, practiceOnly, waiting } = reviewSession(params, today);
+    const questions = ids.map(findQuestion).filter((question): question is Question => question !== undefined);
+    return { questions, practiceOnly, waiting, after: fromToday && partAfter("mistakes") };
   });
-  // Today's share was started on Today, and the next task is there
-  const from = params.get("today") === "1" ? { to: "/app", name: "Today" } : { to: "/mistakes", name: "Mistakes" };
+  const from = fromToday ? { to: "/app", name: "Today" } : { to: "/mistakes", name: "Mistakes" };
   const exit = () => navigate(from.to);
   const { after } = session;
   const title = session.practiceOnly ? "Mistakes practice" : "Mistakes review";

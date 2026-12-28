@@ -1,4 +1,4 @@
-import { act, cleanup, configure, fireEvent, render, screen, waitFor } from "@testing-library/react";
+import { act, cleanup, configure, fireEvent, render, screen, waitFor, within } from "@testing-library/react";
 import { createMemoryRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
@@ -126,7 +126,11 @@ describe("a page loads only the questions it shows", () => {
     app.open("/mistakes");
     await screen.findByRole("link", { name: /(review|practice) this question/i });
     expect(app.findQuestion(missed.id)?.prompt).toBeTruthy();
-    expect(app.findQuestion(learned.id)?.prompt).toBeTruthy();
+    // The learned ones are in a closed list: their text comes once it is opened
+    expect(app.findQuestion(learned.id)).toBeUndefined();
+    fireEvent.click(screen.getByText("See what you learned"));
+    const { snippet } = await import("../src/components/practice/snippet");
+    await waitFor(() => expect(screen.getByText(snippet(app.findQuestion(learned.id)!))).toBeInTheDocument());
     expect(loadedCount(app)).toBeLessThanOrEqual(20);
     cleanup();
 
@@ -142,6 +146,57 @@ describe("a page loads only the questions it shows", () => {
     saveCompletedRun(savedRun({ runType: "math", submittedAnswers: { [first.id]: "wrong" } }));
     app.open("/mistakes");
     expect(await screen.findByRole("link", { name: /(review|practice) this question/i })).toBeInTheDocument();
+  });
+});
+
+describe("a pile of mistakes", () => {
+  /** One question out of every ten, so nearly each has its own file */
+  async function pile() {
+    const app = await freshApp();
+    const { MISTAKES_STORAGE_KEY } = await import("../src/storage/storage-schema");
+    const ids = app.POOL_TOPICS.flatMap((t) => t.questions.filter((_, i) => i % 10 === 5).map(({ id }) => id));
+    localStorage.setItem(MISTAKES_STORAGE_KEY, JSON.stringify(Object.fromEntries(ids.map((id) => [id, { box: 1, dueOn: today(), addedOn: today() }]))));
+    return { app, ids, here: () => ids.filter((id) => app.findQuestion(id)).length };
+  }
+
+  it("downloads only the questions of a review", async () => {
+    const { app, ids, here } = await pile();
+    expect(ids.length).toBeGreaterThan(300);
+    app.open("/mistakes/review?today=1");
+    await screen.findByRole("button", { name: "Check" });
+    const total = Number(/of (\d+)$/.exec(screen.getByText(/of \d+$/).textContent!)![1]);
+    expect(total).toBeGreaterThanOrEqual(15);
+    expect(here()).toBeLessThanOrEqual(total + 5);
+    cleanup();
+
+    app.open("/mistakes/review?section=math");
+    await screen.findByRole("button", { name: "Check" });
+    expect(here()).toBeLessThanOrEqual(50);
+  });
+
+  it("opens the Mistakes page with the first of each list, and gets the others when asked", async () => {
+    const { app, ids, here } = await pile();
+    app.open("/mistakes");
+    const aside = await screen.findByRole("region", { name: "Set aside" });
+    expect(here()).toBeLessThanOrEqual(45);
+    expect(within(aside).getAllByRole("listitem")).toHaveLength(10);
+    fireEvent.click(within(aside).getByRole("button", { name: /^See all/ }));
+    expect(within(aside).getByRole("button", { name: "Loading…" })).toHaveAttribute("aria-busy", "true");
+    expect(await within(aside).findByRole("button", { name: "Show fewer" })).toBeInTheDocument();
+    expect(within(aside).getAllByRole("listitem")).toHaveLength(ids.length - 40);
+  });
+
+  it("names the skill of a question whose text can't be loaded", async () => {
+    const { app, ids } = await pile();
+    app.open("/mistakes");
+    const aside = await screen.findByRole("region", { name: "Set aside" });
+    const { parts } = await import("../src/data/question-index");
+    for (const part of parts) vi.spyOn(part, "load").mockRejectedValue(new TypeError("Failed to fetch"));
+    fireEvent.click(within(aside).getByRole("button", { name: /^See all/ }));
+    await within(aside).findByRole("button", { name: "Show fewer" });
+    expect(within(aside).getAllByRole("listitem")).toHaveLength(ids.length - 40);
+    const last = app.POOL_TOPICS.at(-1)!.skill;
+    expect(within(aside).getAllByRole("link", { name: `Review this question: ${last}` }).length).toBeGreaterThan(0);
   });
 });
 

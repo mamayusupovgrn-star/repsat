@@ -6,7 +6,7 @@ import type { RunType } from "./data/schemas/question-schema";
 import { currentPracticeTest } from "./practice-test/store";
 import { loadDailyAttempts, pickDailyQuestion } from "./progress/daily";
 import { toIsoDay } from "./progress/dates";
-import { learnedMistakes, loadMistakes } from "./progress/mistakes";
+import { mistakeLists, reviewSession } from "./progress/mistake-lists";
 import { firstRandom } from "./progress/random-practice";
 import { loadWordGaps } from "./progress/words";
 import { getCompletedRunById } from "./storage/storage-service";
@@ -30,8 +30,9 @@ function shownOn({ pathname, search }: { pathname: string; search: string }): st
     const answered = loadDailyAttempts()[today]?.questionId;
     return [pickDailyQuestion(today).id, ...(answered ? [answered] : [])];
   }
-  if (at("/mistakes/review")) return Object.keys(loadMistakes());
-  if (at("/mistakes")) return [...Object.keys(loadMistakes()), ...learnedMistakes().map(({ question }) => question.id)];
+  if (at("/mistakes/review")) return reviewSession(new URLSearchParams(search), toIsoDay(new Date())).ids;
+  // The rest of a list comes when it is opened
+  if (at("/mistakes")) return mistakeLists(toIsoDay(new Date())).parts.flatMap(({ rows, first }) => ids(rows.slice(0, first)));
   const runId = at("/review/:runId")?.runId;
   const record = runId ? getCompletedRunById(runId) : null;
   return record ? ids(savedRunBank(record).questions) : [];
