@@ -13,6 +13,7 @@ import { routes } from "../src/routes";
 import { MISTAKES_STORAGE_KEY } from "../src/storage/storage-schema";
 import { toStored, toSynced } from "../src/sync/keys";
 import { reconcile } from "../src/sync/merge";
+import { knowEveryWord } from "./know-every-word";
 import { FULL_TOPICS } from "./full-topics";
 
 // The first page also loads the app, which can take over a second here
@@ -167,6 +168,7 @@ describe("a review started from Today", () => {
 
   it("ends on Today, after its results and after Exit", async () => {
     // The other parts are done, so nothing comes after the review
+    knowEveryWord();
     saveDailyAttempt(today, { questionId: first.id, answer: "A", correct: true });
     addMistakes([first.id, second.id], today);
     const router = await open("/app", TODAY);

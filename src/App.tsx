@@ -10,6 +10,7 @@ import { ProgressPage } from "./pages/ProgressPage";
 import { MistakesPage } from "./pages/MistakesPage";
 import { MistakeReviewPage } from "./pages/MistakeReviewPage";
 import { DailyPage } from "./pages/DailyPage";
+import { WordsPage } from "./pages/WordsPage";
 import { TopicPracticePage } from "./pages/TopicPracticePage";
 import { RandomPracticePage } from "./pages/RandomPracticePage";
 import { AboutPage } from "./pages/AboutPage";
@@ -94,6 +95,14 @@ export default function App() {
         element={
           <PageTransition>
             <DailyPage />
+          </PageTransition>
+        }
+      />
+      <Route
+        path="/words"
+        element={
+          <PageTransition>
+            <WordsPage />
           </PageTransition>
         }
       />

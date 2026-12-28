@@ -3019,6 +3019,136 @@ html:has(.a-lesson-panel:modal) {
   margin-top: 28px;
 }
 
+/* ---------- Words: one card that fills ---------- */
+.wd {
+  display: grid;
+  justify-items: center;
+  width: min(560px, 100%);
+  margin: 0 auto;
+}
+
+.wd-card {
+  position: relative;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  width: 100%;
+  min-height: 380px;
+  margin-top: 16px;
+  padding: 36px;
+  overflow: hidden;
+  border-radius: 28px;
+  background-color: var(--tint);
+}
+
+/* The longest words fit on one line of the smallest phones */
+@media (max-width: 480px) {
+  .wd-card {
+    padding: 28px 22px;
+  }
+}
+
+.wd-card[data-phase="word"] {
+  cursor: pointer;
+}
+
+.wd-card .a-liquid > span {
+  transition: transform 1s var(--move);
+}
+
+.wd-card h1 {
+  font-size: clamp(28px, 9vw, 52px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.034em;
+  overflow-wrap: anywhere;
+  animation: uiRise 0.6s var(--move) backwards;
+}
+
+.wd-card :is(h1, .wd-meaning) {
+  transition: opacity 0.3s, transform 0.7s var(--move);
+}
+
+/* Always there, so the card keeps its size when it opens */
+.wd-meaning {
+  display: grid;
+  gap: 12px;
+  margin-top: auto;
+  padding-top: 56px;
+  font-size: 17px;
+  line-height: 1.5;
+}
+
+.wd-meaning p:first-child {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.018em;
+  text-wrap: balance;
+}
+
+.wd-card[data-phase="word"] .wd-meaning {
+  opacity: 0;
+  transform: translateY(28px);
+}
+
+.wd-card[data-phase="meaning"] .wd-meaning {
+  transition-delay: 0.2s;
+}
+
+.wd-card:is([data-phase="known"], [data-phase="later"]) :is(h1, .wd-meaning) {
+  opacity: 0;
+}
+
+.wd-note {
+  position: absolute;
+  inset: 0;
+  display: grid;
+  place-items: center;
+  font-size: 28px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  pointer-events: none;
+}
+
+.wd-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+  justify-content: center;
+  margin-top: 28px;
+}
+
+.a-summary .wd-actions {
+  justify-content: flex-start;
+  margin-top: 36px;
+}
+
+.wd-undo {
+  margin-top: 12px;
+}
+
+.wd-again {
+  margin-top: 40px;
+}
+
+.wd-again li {
+  display: grid;
+  grid-template-columns: minmax(0, 2fr) minmax(0, 3fr);
+  gap: 4px 20px;
+  padding: 16px 0;
+  border-top: 1px solid var(--line);
+}
+
+.wd-again strong {
+  font-weight: 600;
+  overflow-wrap: anywhere;
+}
+
+.wd-again span {
+  color: var(--ink-soft);
+}
+
 /* After a practice set: the score, the next step, and every question by level */
 .p-results .r-hero {
   margin-top: 0;

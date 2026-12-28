@@ -8,9 +8,10 @@ import type { Question } from "../src/data/schemas/question-schema";
 import { pickDailyQuestion, saveDailyAttempt } from "../src/progress/daily";
 import { addMistakes, answerMistake } from "../src/progress/mistakes";
 import { loadTopicAnswers } from "../src/progress/topic-answers";
-import { MISTAKES_STORAGE_KEY, TOPIC_ANSWERS_STORAGE_KEY } from "../src/storage/storage-schema";
+import { MISTAKES_STORAGE_KEY, TOPIC_ANSWERS_STORAGE_KEY, WORDS_STORAGE_KEY } from "../src/storage/storage-schema";
 import { saveCompletedRun, saveTestDate } from "../src/storage/storage-service";
 import { FULL_TOPICS } from "./full-topics";
+import { knowEveryWord } from "./know-every-word";
 import { validRun } from "./sync-helpers";
 
 const TODAY = "2027-01-14";
@@ -55,6 +56,7 @@ beforeEach(() => {
   localStorage.clear();
   // Without this, the misses of a saved test would fill the mistakes
   localStorage.setItem(MISTAKES_STORAGE_KEY, "{}");
+  knowEveryWord();
   vi.useFakeTimers({ toFake: ["Date"] });
   vi.setSystemTime(NOW);
 });
@@ -70,7 +72,7 @@ describe("today's practice", () => {
     addMistakes(of("transitions").slice(0, 12).map(({ id }) => id), "2027-01-10");
     show("/app");
     expect(steps()).toEqual(["Daily question1 question", "Mistakes10 questions", "Linear functions10 questions"]);
-    expect(box()).toHaveTextContent("0 of 21 questions done");
+    expect(box()).toHaveTextContent("0 of 21 done");
     expect(within(box()).getByRole("link", { name: "Start Daily question" })).toHaveAttribute("href", "/daily");
   });
 
@@ -82,7 +84,7 @@ describe("today's practice", () => {
     missed.slice(0, 4).forEach((id) => answerMistake(id, true, TODAY));
     show("/app");
     expect(steps().slice(0, 2)).toEqual(["Daily question (done)Right", "Mistakes4 of 10"]);
-    expect(box()).toHaveTextContent("5 of 21 questions done");
+    expect(box()).toHaveTextContent("5 of 21 done");
     expect(within(box()).getByRole("link", { name: "Continue Mistakes" })).toHaveAttribute("href", "/mistakes/review?today=1");
   });
 
@@ -92,7 +94,7 @@ describe("today's practice", () => {
     addMistakes(missed, "2027-01-10");
     show("/app");
     expect(steps()).toEqual(["Daily question1 question", "Mistakes15 questions", "Linear functions5 questions"]);
-    expect(box()).toHaveTextContent("0 of 21 questions done");
+    expect(box()).toHaveTextContent("0 of 21 done");
     daily();
     // The day keeps its numbers, though fewer than twenty are left now
     missed.slice(0, 15).forEach((id, i) => answerMistake(id, i % 2 === 0, TODAY));
@@ -107,7 +109,7 @@ describe("today's practice", () => {
     }
     press("Back to Today");
     expect(screen.getByRole("heading", { name: "Done for today" })).toBeInTheDocument();
-    expect(box()).toHaveTextContent("21 of 21 questions done");
+    expect(box()).toHaveTextContent("21 of 21 done");
   });
 
   it("counts any skill, and only today's answers", () => {
@@ -119,7 +121,7 @@ describe("today's practice", () => {
     practiced("boundaries", 4, 12, 8, NOW - 1_800_000);
     show("/app");
     expect(steps()[1]).toBe("Boundaries (done)12 done");
-    expect(box()).toHaveTextContent("10 of 11 questions done");
+    expect(box()).toHaveTextContent("10 of 11 done");
   });
 
   it("takes the skill missed most in the weakest topic while a module says too little about a skill", () => {
@@ -136,7 +138,7 @@ describe("today's practice", () => {
     saveCompletedRun({ ...validRun("set", NOW - 3_600_000), totalQuestions: 27 });
     show("/app");
     expect(steps()[1]).toMatch(/\(done\)/);
-    expect(box()).toHaveTextContent("28 of 28 questions done");
+    expect(box()).toHaveTextContent("28 of 28 done");
     expect(screen.getByRole("heading", { name: "Done for today" })).toBeInTheDocument();
     expect(within(box()).getByRole("link", { name: "Choose a skill" })).toHaveAttribute("href", "/practice");
     expect(screen.queryByText(/Time for more/)).toBeNull();
@@ -174,7 +176,19 @@ describe("one button for all of today", () => {
     expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("10 of 10 right");
     press("Back to Today");
     expect(screen.getByRole("heading", { name: "Done for today" })).toBeInTheDocument();
-    expect(box()).toHaveTextContent("12 of 12 questions done");
+    expect(box()).toHaveTextContent("12 of 12 done");
+  });
+
+  it("leads to the words once the questions are done", () => {
+    localStorage.removeItem(WORDS_STORAGE_KEY);
+    daily();
+    practiced("boundaries", 0, 9, 9, NOW - 3_600_000);
+    const [last] = of("linear-functions");
+    show("/practice/topic/linear-functions?today=1");
+    answer(last);
+    press("Check");
+    press("Next: Words");
+    expect(screen.getByRole("button", { name: "Show meaning" })).toBeInTheDocument();
   });
 
   it("shows the next part on the results of a longer review", () => {

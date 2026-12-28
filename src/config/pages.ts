@@ -17,6 +17,10 @@ export const PAGES = {
   "/practice/random/rw": ["Random Reading and Writing questions"],
   "/practice/random/math": ["Random Math questions"],
   "/daily": ["Daily question", "One original digital SAT question a day, about two minutes, with the explanation right after you answer."],
+  "/words": [
+    "SAT words",
+    "Learn 240 words from our digital SAT vocabulary questions, ten a day. Each has a short meaning and an example, and the ones you don't know come back.",
+  ],
   "/mistakes": ["Mistakes"],
   "/mistakes/review": ["Review mistakes"],
   "/progress": ["Progress"],

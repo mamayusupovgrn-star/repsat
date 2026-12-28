@@ -11,6 +11,7 @@ export const THEME_STORAGE_KEY = "repsat:v1:theme";
 export const ACTIVITY_STORAGE_KEY = "repsat:v1:activity";
 export const MISTAKES_STORAGE_KEY = "repsat:v1:mistakes";
 export const LEARNED_STORAGE_KEY = "repsat:v1:learned";
+export const WORDS_STORAGE_KEY = "repsat:v1:words";
 export const TOPIC_ANSWERS_STORAGE_KEY = "repsat:v1:topic-answers";
 export const TOPIC_MARKS_STORAGE_KEY = "repsat:v1:topic-marks";
 export const DAILY_STORAGE_KEY = "repsat:v1:daily";

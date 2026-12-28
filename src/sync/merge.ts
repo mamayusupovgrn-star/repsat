@@ -10,6 +10,7 @@ import {
   TEST_DATE_STORAGE_KEY,
   TOPIC_ANSWERS_STORAGE_KEY,
   TOPIC_MARKS_STORAGE_KEY,
+  WORDS_STORAGE_KEY,
 } from "../storage/storage-schema";
 import { type Bundle, isValidValue, MAX_SYNCED_TESTS, SYNC_KEYS, type SyncKey } from "./keys";
 
@@ -77,7 +78,7 @@ function sooner(mine: unknown, theirs: unknown): unknown {
   };
 }
 
-/** The newer answer to each question, or its newer marks; an emptied one counts too, so starting over isn't undone */
+/** The newer answer to each question or word, or its newer marks; an emptied one counts too, so starting over isn't undone */
 function combineNewest(local: Dict, remote: Dict): string {
   const at = (entry: unknown) => (isDict(entry) ? num(entry.at) : -1);
   const out: Dict = { ...remote, ...local };
@@ -118,6 +119,7 @@ function combine(key: SyncKey, local: string, remote: string, before: string | u
       return combineEntries(JSON.parse(local), JSON.parse(remote), was ?? {}, (mine, theirs) => (text(theirs) > text(mine) ? theirs : mine));
     case TOPIC_ANSWERS_STORAGE_KEY:
     case TOPIC_MARKS_STORAGE_KEY:
+    case WORDS_STORAGE_KEY:
       return combineNewest(JSON.parse(local), JSON.parse(remote));
     case ACTIVITY_STORAGE_KEY:
       return combineActivity(JSON.parse(local), JSON.parse(remote), was);
@@ -136,6 +138,7 @@ const EMPTY: Partial<Record<SyncKey, string>> = {
   [TOPIC_MARKS_STORAGE_KEY]: "{}",
   [ACTIVITY_STORAGE_KEY]: "{}",
   [DAILY_STORAGE_KEY]: "{}",
+  [WORDS_STORAGE_KEY]: "{}",
   [GOAL_STORAGE_KEY]: "{}",
   [TEST_DATE_STORAGE_KEY]: "",
 };

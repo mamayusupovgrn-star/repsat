@@ -20,7 +20,7 @@ function Go({ step, onRun, className, children }: { step: PlanStep; onRun: (url:
   );
 }
 
-/** All of today in one box: its parts in order, and one button that goes on with the next. It fills up question by question. */
+/** All of today in one box: its parts in order, and one button that goes on with the next. It fills up question by question, word by word. */
 export function TodayPlan({ steps, onRun }: { steps: PlanStep[]; onRun: (url: string) => void }) {
   const next = steps.find((step) => !isDone(step));
   const total = steps.reduce((sum, step) => sum + step.total, 0);
@@ -30,7 +30,7 @@ export function TodayPlan({ steps, onRun }: { steps: PlanStep[]; onRun: (url: st
     <section className="a-panel a-next a-day" aria-labelledby="next-title">
       <Liquid level={done / total} />
       <div>
-        <p className="a-sub a-num">{`${done} of ${total} questions done`}</p>
+        <p className="a-sub a-num">{`${done} of ${total} done`}</p>
         <h2 id="next-title" className="a-panel-title">
           {next ? "Today's practice" : "Done for today"}
         </h2>

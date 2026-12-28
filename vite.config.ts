@@ -13,6 +13,7 @@ const INDEXED_PATHS = [
   "/",
   "/practice",
   "/daily",
+  "/words",
   "/about",
   "/privacy",
   "/terms",

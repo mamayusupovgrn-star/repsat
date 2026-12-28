@@ -59,19 +59,19 @@ describe("Today page", () => {
     renderAt("/app");
     const box = within(screen.getByRole("region", { name: "Today's practice" }));
     expect(box.getByRole("link", { name: "Start Daily question" })).toHaveAttribute("href", "/daily");
-    expect(box.getAllByRole("listitem").map((item) => item.getAttribute("aria-current"))).toEqual(["step", null]);
+    expect(box.getAllByRole("listitem").map((item) => item.getAttribute("aria-current"))).toEqual(["step", null, null]);
     expect(box.getByRole("button", { name: /Reading & Writing · Set 1/ })).toBeInTheDocument();
   });
 
   it("counts only real tasks, and counts one more after the daily question", () => {
-    // Nothing is due yet, so there are two things to do, and none is done for you
+    // Nothing is due yet, so there are 28 questions and 10 words to do, and none is done for you
     renderAt("/app");
-    expect(screen.getByText("0 of 28 questions done")).toBeInTheDocument();
+    expect(screen.getByText("0 of 38 done")).toBeInTheDocument();
     cleanup();
 
     saveDailyAttempt(toIsoDay(new Date()), { questionId: "RW1-01", answer: "A", correct: true });
     renderAt("/app");
-    expect(screen.getByText("1 of 28 questions done")).toBeInTheDocument();
+    expect(screen.getByText("1 of 38 done")).toBeInTheDocument();
   });
 
   it("tells a new student nothing untrue, and offers the intro tour until their first test", () => {

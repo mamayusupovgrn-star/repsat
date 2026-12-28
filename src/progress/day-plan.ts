@@ -15,13 +15,14 @@ import { gradeAll } from "./stats";
 import { isTaken, listTests, testResult } from "./test-list";
 import { lastGiven, loadTopicAnswers, nextLeft, type SavedTopicAnswers } from "./topic-answers";
 import { skillToPractice } from "./weak-skills";
+import { wordsToday } from "./words";
 
 export interface PlanStep {
-  key: "test" | "daily" | "mistakes" | "skill";
+  key: "test" | "daily" | "mistakes" | "skill" | "words";
   title: string;
   /** How far it is, in a word or two */
   side: string;
-  /** Questions */
+  /** Questions, or words */
   done: number;
   total: number;
   to?: string;
@@ -72,6 +73,16 @@ export function todaysQuestions(topic: PoolTopic, now: Date): QuestionInfo[] {
 
 /** What today asks for, in order, and a test for when there is time for more */
 export function dayPlan(runs: CompletedRunRecord[], now: Date): { steps: PlanStep[]; more: MoreToDo | null } {
+  const { steps, more } = dayQuestions(runs, now);
+  const { done, left } = wordsToday(now);
+  const total = done + left.length;
+  if (total === 0) return { steps, more };
+  const side = done === 0 ? `${total} ${total === 1 ? "word" : "words"}` : left.length > 0 ? `${done} of ${total}` : `${done} done`;
+  return { steps: [...steps, { key: "words", title: "Words", side, done, total, to: "/words" }], more };
+}
+
+/** The questions among them */
+function dayQuestions(runs: CompletedRunRecord[], now: Date): { steps: PlanStep[]; more: MoreToDo | null } {
   const today = toIsoDay(now);
   const tests = loadPracticeTests();
   const answers = loadTopicAnswers();

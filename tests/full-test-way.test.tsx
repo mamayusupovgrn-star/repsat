@@ -4,6 +4,7 @@ import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import App from "../src/App";
 import { discardPracticeTest, loadPracticeTests, recordPracticeModule, startPracticeTest } from "../src/practice-test/store";
 import { loadRunHistory, saveCompletedRun } from "../src/storage/storage-service";
+import { knowEveryWord } from "./know-every-word";
 import { validRun } from "./sync-helpers";
 
 function PhoneBack() {
@@ -101,6 +102,7 @@ describe("Today while a full test is underway", () => {
   });
 
   it("keeps it there after another test was finished today", () => {
+    knowEveryWord();
     saveCompletedRun(validRun("today", Date.now()));
     startPracticeTest(["rw", "math"], "timed");
     show("/app");

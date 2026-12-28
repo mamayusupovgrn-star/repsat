@@ -1,0 +1,163 @@
+import { useEffect, useRef, useState } from "react";
+import { Link, useNavigate } from "react-router";
+import { Liquid } from "../components/app/Liquid";
+import { usePageMeta } from "../components/app/usePageMeta";
+import { PlayerFrame } from "../components/practice/PracticePlayer";
+import { PAGES } from "../config/pages";
+import { WORDS } from "../data/words";
+import { partAfter } from "../progress/day-plan";
+import { answerWord, loadWords, saveWord, WORDS_A_DAY, wordsToday, type WordEntry } from "../progress/words";
+
+/** Long enough to see the card fill */
+const FILL_MS = 1100;
+const LEVEL = { word: 0, meaning: 0.62, known: 1, later: -0.1 };
+
+/** The day's words, one card at a time. The meaning comes up with the liquid, and a word that was known fills the card. */
+export function WordsPage() {
+  usePageMeta(...PAGES["/words"]);
+  const navigate = useNavigate();
+  // Read once: answering must not change the words on the way
+  const [day, setDay] = useState(() => wordsToday(new Date()));
+  const [after] = useState(() => partAfter("words"));
+  const [index, setIndex] = useState(0);
+  const [phase, setPhase] = useState<keyof typeof LEVEL>("word");
+  const [note, setNote] = useState("");
+  const [last, setLast] = useState<{ word: string; before: WordEntry | undefined }>();
+  const main = useRef<HTMLButtonElement>(null);
+  const moved = useRef(false);
+
+  // The pressed button goes away: the next one takes the focus, and reads the word or its meaning
+  useEffect(() => {
+    if (moved.current) main.current?.focus();
+  }, [index, phase]);
+
+  useEffect(() => {
+    if (phase !== "known" && phase !== "later") return;
+    const timer = setTimeout(() => {
+      setIndex((i) => i + 1);
+      setPhase("word");
+    }, FILL_MS);
+    return () => clearTimeout(timer);
+  }, [phase]);
+
+  const show = () => {
+    moved.current = true;
+    setPhase("meaning");
+  };
+  const answer = (word: string, knew: boolean) => {
+    if (phase !== "meaning") return;
+    setLast({ word, before: loadWords()[word] });
+    const { right } = answerWord(word, knew, new Date());
+    setNote(["Back tomorrow", "Back in 3 days", "Back in 7 days", "Learned"][right]);
+    setPhase(knew ? "known" : "later");
+  };
+  const undo = last && phase === "word" && (
+    <button
+      type="button"
+      className="a-link wd-undo"
+      onClick={() => {
+        saveWord(last.word, last.before);
+        setLast(undefined);
+        setIndex(index - 1);
+      }}
+    >
+      Undo
+    </button>
+  );
+  const exit = () => navigate("/app");
+
+  if (index >= day.left.length) {
+    const { done, again, learned } = wordsToday(new Date());
+    const more = wordsToday(new Date(), done + WORDS_A_DAY);
+    return (
+      <PlayerFrame title="Words" onExit={exit}>
+        <section className="a-summary" aria-labelledby="words-done">
+          <h1 id="words-done" className="a-h1">
+            {learned === WORDS.length ? `You know all ${WORDS.length} words` : done > 0 ? `${done} ${done === 1 ? "word" : "words"} done` : "No words for today"}
+          </h1>
+          {learned < WORDS.length && <p className="a-lede">{`You have learned ${learned} of ${WORDS.length} words.`}</p>}
+          {again.length > 0 && (
+            <section className="wd-again" aria-labelledby="words-again">
+              <h2 id="words-again" className="a-h2">
+                Back tomorrow
+              </h2>
+              <ul className="a-list">
+                {again.map(([word, meaning]) => (
+                  <li key={word}>
+                    <strong>{word}</strong>
+                    <span>{meaning}</span>
+                  </li>
+                ))}
+              </ul>
+            </section>
+          )}
+          <div className="wd-actions">
+            <Link to={after.to} className="a-btn a-btn-primary">
+              {after.label}
+            </Link>
+            {more.left.length > 0 && (
+              <button
+                type="button"
+                className="a-btn a-btn-ghost"
+                onClick={() => {
+                  moved.current = true;
+                  setLast(undefined);
+                  setDay(more);
+                  setIndex(0);
+                }}
+              >
+                {`${more.left.length} more ${more.left.length === 1 ? "word" : "words"}`}
+              </button>
+            )}
+          </div>
+          {undo}
+        </section>
+      </PlayerFrame>
+    );
+  }
+
+  const [word, meaning, sentence] = day.left[index];
+  const [start, used, end] = sentence.split("*");
+  return (
+    <PlayerFrame title="Words" onExit={exit}>
+      <div className="wd">
+        <p className="a-sub a-num">{`${day.done + index + 1} of ${day.done + day.left.length}`}</p>
+        {/* A press anywhere on the card does what its button does */}
+        <div className="wd-card" data-phase={phase} onClick={phase === "word" ? show : undefined}>
+          <Liquid level={LEVEL[phase]} />
+          <h1 key={index} id="word">
+            {word}
+          </h1>
+          <div id="meaning" className="wd-meaning" aria-hidden={phase !== "meaning"}>
+            <p>{meaning}</p>
+            <p>
+              {start}
+              <strong>{used}</strong>
+              {end}
+            </p>
+          </div>
+          <p className="wd-note" aria-live="polite">
+            {phase === "known" || phase === "later" ? note : ""}
+          </p>
+        </div>
+        <div className="wd-actions">
+          {phase === "word" ? (
+            <button key={`show ${index}`} ref={main} type="button" className="a-btn a-btn-primary" aria-describedby="word" onClick={show}>
+              Show meaning
+            </button>
+          ) : (
+            <>
+              <button ref={main} type="button" className="a-btn a-btn-ghost" aria-describedby="meaning" onClick={() => answer(word, false)}>
+                Not yet
+              </button>
+              <button type="button" className="a-btn a-btn-primary" onClick={() => answer(word, true)}>
+                I knew it
+              </button>
+            </>
+          )}
+        </div>
+        {undo}
+      </div>
+    </PlayerFrame>
+  );
+}

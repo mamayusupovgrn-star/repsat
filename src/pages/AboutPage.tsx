@@ -10,6 +10,7 @@ import { PAGES } from "../config/pages";
 import { DESMOS_KEY } from "../config/desmos";
 import { CATALOG_TOPICS, POOL_QUESTION_COUNT, TOTAL_QUESTION_COUNT } from "../data/catalog";
 import { MODULE_NUMBERS } from "../data/questions";
+import { WORDS } from "../data/words";
 import { SYNC_CONFIGURED } from "../sync/config";
 
 const fmt = (n: number) => n.toLocaleString("en-US");
@@ -89,6 +90,10 @@ export function AboutPage() {
           <li>
             A daily question with a streak, and a Mistakes list that brings back every question you miss until you
             get it right.
+          </li>
+          <li>
+            {WORDS.length} vocabulary words, ten a day, each with a short meaning and an example. The ones you
+            don&apos;t know come back.
           </li>
           <li>
             Progress by skill and by difficulty, kept in your browser, with a backup file you can save and restore.

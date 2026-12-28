@@ -13,6 +13,7 @@ import {
   THEME_STORAGE_KEY,
   TOPIC_ANSWERS_STORAGE_KEY,
   TOPIC_MARKS_STORAGE_KEY,
+  WORDS_STORAGE_KEY,
 } from "./storage-schema";
 
 /** Everything Repset keeps in this browser. A new storage key must be added here to be backed up. */
@@ -25,6 +26,7 @@ const BACKUP_KEYS = [
   TOPIC_MARKS_STORAGE_KEY,
   ACTIVITY_STORAGE_KEY,
   DAILY_STORAGE_KEY,
+  WORDS_STORAGE_KEY,
   PRACTICE_TESTS_STORAGE_KEY,
   TEST_DATE_STORAGE_KEY,
   GOAL_STORAGE_KEY,

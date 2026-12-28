@@ -21,7 +21,7 @@ export interface MistakeEntry {
 export type MistakeQueue = Record<string, MistakeEntry>;
 
 /** Days until the next review after a correct answer in each box */
-const NEXT_GAP = { 1: 3, 2: 7 } as const;
+export const NEXT_GAP = { 1: 3, 2: 7 } as const;
 
 function isEntry(value: unknown): value is MistakeEntry {
   if (typeof value !== "object" || value === null) return false;
