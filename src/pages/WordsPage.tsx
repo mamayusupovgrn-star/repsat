@@ -1,10 +1,12 @@
 import { useEffect, useRef, useState } from "react";
 import { Link, useNavigate } from "react-router";
 import { Liquid } from "../components/app/Liquid";
+import { useToday } from "../components/app/useToday";
 import { usePageMeta } from "../components/app/usePageMeta";
 import { PlayerFrame } from "../components/practice/PracticePlayer";
 import { PAGES } from "../config/pages";
 import { WORDS } from "../data/words";
+import { toIsoDay } from "../progress/dates";
 import { partAfter } from "../progress/day-plan";
 import { answerWord, loadWords, saveWord, WORDS_A_DAY, wordsToday, type WordEntry } from "../progress/words";
 
@@ -12,18 +14,33 @@ import { answerWord, loadWords, saveWord, WORDS_A_DAY, wordsToday, type WordEntr
 const FILL_MS = 1100;
 const LEVEL = { word: 0, meaning: 0.62, known: 1, later: -0.1 };
 
+const readDay = () => ({ ...wordsToday(new Date()), after: partAfter("words") });
+
 /** The day's words, one card at a time. The meaning comes up with the liquid, and a word that was known fills the card. */
 export function WordsPage() {
   usePageMeta(...PAGES["/words"]);
   const navigate = useNavigate();
   // Read once: answering must not change the words on the way
-  const [day, setDay] = useState(() => wordsToday(new Date()));
-  const [after] = useState(() => partAfter("words"));
+  const [day, setDay] = useState(readDay);
   const [index, setIndex] = useState(0);
   const [phase, setPhase] = useState<keyof typeof LEVEL>("word");
   const [note, setNote] = useState("");
   const [last, setLast] = useState<{ word: string; before: WordEntry | undefined }>();
   const main = useRef<HTMLButtonElement>(null);
+
+  const start = (words: typeof day) => {
+    setDay(words);
+    setIndex(0);
+    setLast(undefined);
+  };
+  // A page left open at its end shows the new day's words. Whoever is in the middle can finish.
+  const today = useToday();
+  const [shownOn, setShownOn] = useState(today);
+  if (shownOn !== today) {
+    setShownOn(today);
+    if (index >= day.left.length) start(readDay());
+  }
+
   const moved = useRef(false);
 
   // The pressed button goes away: the next one takes the focus, and reads the word or its meaning
@@ -67,10 +84,15 @@ export function WordsPage() {
   const exit = () => navigate("/app");
 
   if (index >= day.left.length) {
-    const { done, again, learned } = wordsToday(new Date());
-    const more = wordsToday(new Date(), done + WORDS_A_DAY);
+    const now = new Date();
+    const saved = loadWords();
+    const done = day.done + day.left.length;
+    // One missed before midnight is due already
+    const again = [...day.again, ...day.left].filter(([word]) => saved[word]?.right === 0 && saved[word].dueOn > toIsoDay(now));
+    const { done: doneToday, learned } = wordsToday(now);
+    const more = wordsToday(now, doneToday + WORDS_A_DAY);
     return (
-      <PlayerFrame title="Words" onExit={exit}>
+      <PlayerFrame title="Word cards" onExit={exit}>
         <section className="a-summary" aria-labelledby="words-done">
           <h1 id="words-done" className="a-h1">
             {learned === WORDS.length ? `You know all ${WORDS.length} words` : done > 0 ? `${done} ${done === 1 ? "word" : "words"} done` : "No words for today"}
@@ -92,8 +114,8 @@ export function WordsPage() {
             </section>
           )}
           <div className="wd-actions">
-            <Link to={after.to} className="a-btn a-btn-primary">
-              {after.label}
+            <Link to={day.after.to} className="a-btn a-btn-primary">
+              {day.after.label}
             </Link>
             {more.left.length > 0 && (
               <button
@@ -101,9 +123,7 @@ export function WordsPage() {
                 className="a-btn a-btn-ghost"
                 onClick={() => {
                   moved.current = true;
-                  setLast(undefined);
-                  setDay(more);
-                  setIndex(0);
+                  start({ ...more, after: day.after });
                 }}
               >
                 {`${more.left.length} more ${more.left.length === 1 ? "word" : "words"}`}
@@ -117,9 +137,9 @@ export function WordsPage() {
   }
 
   const [word, meaning, sentence] = day.left[index];
-  const [start, used, end] = sentence.split("*");
+  const [before, used, after] = sentence.split("*");
   return (
-    <PlayerFrame title="Words" onExit={exit}>
+    <PlayerFrame title="Word cards" onExit={exit}>
       <div className="wd">
         <p className="a-sub a-num">{`${day.done + index + 1} of ${day.done + day.left.length}`}</p>
         {/* A press anywhere on the card does what its button does */}
@@ -131,9 +151,9 @@ export function WordsPage() {
           <div id="meaning" className="wd-meaning" aria-hidden={phase !== "meaning"}>
             <p>{meaning}</p>
             <p>
-              {start}
+              {before}
               <strong>{used}</strong>
-              {end}
+              {after}
             </p>
           </div>
           <p className="wd-note" aria-live="polite">

@@ -1,4 +1,5 @@
 import { POOL_TOPICS, type PoolTopic, skillOf } from "../data/pool";
+import type { SectionType } from "../data/schemas/question-schema";
 import { accuracyTone, type DomainStat, type GradedAnswer, statsOf, tally, topicLink } from "./stats";
 import type { SavedTopicAnswers } from "./topic-answers";
 
@@ -43,6 +44,9 @@ export function weakSpots(graded: GradedAnswer[]): { of: "skills" | "topics"; me
     spots: weak.map(({ topic, ...stat }) => ({ ...stat, name: topic.skill, to: `/practice/topic/${topic.slug}` })),
   };
 }
+
+/** Whether there are enough answers in a section to tell what is weak in it */
+export const isMeasured = (graded: GradedAnswer[], section: SectionType) => statsOf(graded).some((stat) => stat.section === section && stat.attempted >= MIN_ANSWERS);
 
 /** The skill to practice next: the weakest with questions left, or the one missed most in the weakest topic */
 export function skillToPractice(graded: GradedAnswer[], answers: SavedTopicAnswers): PoolTopic | undefined {

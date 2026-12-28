@@ -2,7 +2,7 @@ import { buildTestCount, DIFFICULTY_LEVELS, getBankInfo, MODULE_NUMBERS, parseBu
 import type { DifficultyLevel, SectionType } from "../data/schemas/question-schema";
 import type { PracticeTest } from "../practice-test/store";
 import { type CompletedRunRecord, isFinished } from "../storage/storage-schema";
-import { suggestSection } from "./today";
+import { otherSection, suggestSection } from "./today";
 
 /** The first set of a section that wasn't finished yet, or null when all were */
 export function nextSet(runs: CompletedRunRecord[], section: SectionType): ModuleNumber | null {
@@ -66,12 +66,11 @@ const WEEK_MS = 7 * 86_400_000;
 
 /**
  * The test to take today, never one already taken: the sets, then a full practice test. In the week after a full
- * one, medium tests, which are nearest to the real mix.
+ * one, medium tests, which are nearest to the real mix. It starts with the section taken least, unless told another.
  */
-export function nextUp(runs: CompletedRunRecord[], tests: PracticeTest[], now: Date): NextUp {
+export function nextUp(runs: CompletedRunRecord[], tests: PracticeTest[], now: Date, first = suggestSection(runs, now)): NextUp {
   if (tests.some((test) => test.completedAtEpochMs === undefined)) return { kind: "full", underway: true };
-  const least = suggestSection(runs, now);
-  const sections: SectionType[] = [least, least === "rw" ? "math" : "rw"];
+  const sections: SectionType[] = [first, otherSection(first)];
   const tookFull = tests.some(
     (test) => test.sections.length === 2 && (test.completedAtEpochMs ?? 0) >= now.getTime() - WEEK_MS,
   );

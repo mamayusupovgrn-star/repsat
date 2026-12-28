@@ -8,7 +8,7 @@ import type { Question } from "../src/data/schemas/question-schema";
 import { pickDailyQuestion, saveDailyAttempt } from "../src/progress/daily";
 import { addMistakes, answerMistake } from "../src/progress/mistakes";
 import { loadTopicAnswers } from "../src/progress/topic-answers";
-import { MISTAKES_STORAGE_KEY, TOPIC_ANSWERS_STORAGE_KEY, WORDS_STORAGE_KEY } from "../src/storage/storage-schema";
+import { DAILY_STORAGE_KEY, MISTAKES_STORAGE_KEY, TOPIC_ANSWERS_STORAGE_KEY, WORDS_STORAGE_KEY } from "../src/storage/storage-schema";
 import { saveCompletedRun, saveTestDate } from "../src/storage/storage-service";
 import { FULL_TOPICS } from "./full-topics";
 import { knowEveryWord } from "./know-every-word";
@@ -35,6 +35,8 @@ function practiced(slug: string, from: number, to: number, correct: number, at =
   of(slug).slice(from, to).forEach((q, i) => (saved[q.id] = { answer: i < correct ? right(q) : wrong(q), checked: true, seconds: 20, at: at + i }));
   localStorage.setItem(TOPIC_ANSWERS_STORAGE_KEY, JSON.stringify(saved));
 }
+/** Reading and Writing is known too, and strong, so the plan asks for no set of it */
+const knowsReading = () => practiced("words-in-context", 0, 10, 10, NOW - 5 * 86_400_000);
 const show = (path: string) => {
   cleanup();
   render(
@@ -66,9 +68,11 @@ afterEach(() => {
 });
 
 describe("today's practice", () => {
+  beforeEach(knowsReading);
+
   it("is the daily question, the mistakes and the weakest skill", () => {
     practiced("boundaries", 0, 10, 7);
-    practiced("linear-functions", 0, 10, 4);
+    practiced("linear-functions", 0, 10, 4, YESTERDAY - 60_000);
     addMistakes(of("transitions").slice(0, 12).map(({ id }) => id), "2027-01-10");
     show("/app");
     expect(steps()).toEqual(["Daily question1 question", "Mistakes10 questions", "Linear functions10 questions"]);
@@ -152,7 +156,51 @@ describe("today's practice", () => {
   });
 });
 
+describe("both subjects", () => {
+  const set = "Math · Set 1";
+
+  it("asks for a set of the one it knows nothing about", () => {
+    practiced("boundaries", 0, 10, 4);
+    show("/app");
+    expect(steps()).toEqual(["Daily question1 question", `${set}22 questions`]);
+    expect(screen.queryByText(/Time for more/)).toBeNull();
+    // A few daily questions say too little
+    const daily = Object.fromEntries(of("linear-functions").slice(0, 3).map((q, i) => [`2027-01-0${i + 1}`, { questionId: q.id, answer: right(q), correct: true }]));
+    localStorage.setItem(DAILY_STORAGE_KEY, JSON.stringify(daily));
+    show("/app");
+    expect(steps()[1]).toBe(`${set}22 questions`);
+    // Whoever started a skill today goes on with it
+    practiced("boundaries", 10, 13, 2, NOW - 3_600_000);
+    show("/app");
+    expect(steps()[1]).toBe("Boundaries3 of 10");
+  });
+
+  it("take turns, a day each", () => {
+    practiced("boundaries", 0, 10, 1, YESTERDAY - 86_400_000);
+    practiced("linear-functions", 0, 10, 7, YESTERDAY - 2 * 86_400_000);
+    show("/app");
+    expect(steps()[1]).toBe("Linear functions10 questions");
+    // Halfway, it is still Math's day
+    practiced("linear-functions", 10, 14, 4, NOW - 3_600_000);
+    show("/app");
+    expect(steps()[1]).toBe("Linear functions4 of 10");
+    practiced("linear-functions", 14, 20, 6, NOW - 1_800_000);
+    vi.setSystemTime(NOW + 86_400_000);
+    show("/app");
+    expect(steps()[1]).toBe("Boundaries10 questions");
+  });
+
+  it("leave the day to the weak one while the other is strong", () => {
+    practiced("boundaries", 0, 10, 4);
+    practiced("linear-functions", 0, 10, 10, YESTERDAY - 86_400_000);
+    show("/app");
+    expect(steps()[1]).toBe("Boundaries10 questions");
+  });
+});
+
 describe("one button for all of today", () => {
+  beforeEach(knowsReading);
+
   it("leads from part to part, and back to Today at the end", () => {
     practiced("linear-functions", 0, 10, 4);
     const missed = of("transitions")[0];
@@ -187,7 +235,7 @@ describe("one button for all of today", () => {
     show("/practice/topic/linear-functions?today=1");
     answer(last);
     press("Check");
-    press("Next: Words");
+    press("Next: Word cards");
     expect(screen.getByRole("button", { name: "Show meaning" })).toBeInTheDocument();
   });
 
@@ -219,7 +267,7 @@ describe("one button for all of today", () => {
     expect(steps()[1]).toBe("Linear functions2 of 10");
     show("/practice/topic/linear-functions?today=1");
     expect(screen.getByRole("button", { name: "Question 4 of 10" })).toBeInTheDocument();
-    expect(Object.keys(loadTopicAnswers())).toHaveLength(12);
+    expect(Object.keys(loadTopicAnswers())).toHaveLength(22);
   });
 
   it("asks for no more than what is left of ten", () => {
@@ -261,6 +309,7 @@ describe("the weakest skills", () => {
   });
 
   it("are known from modules alone", () => {
+    knowsReading();
     const systems = "systems-of-two-linear-equations-in-two-variables";
     for (const number of [1, 2, 3] as const) saveCompletedRun(mathSet(number, [systems]));
     show("/app");

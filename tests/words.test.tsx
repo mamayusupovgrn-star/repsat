@@ -173,30 +173,64 @@ describe("the word page", () => {
     expect(loadActivity()).toEqual({});
   });
 
+  const learn = (from: number, to: number, missed: number[]) => {
+    for (let i = from; i < to; i++) {
+      press("Show meaning");
+      press(missed.includes(i) ? "Not yet" : "I knew it");
+      wait();
+    }
+  };
+
+  it("starts the new day's words on a page left open overnight", () => {
+    show("/words");
+    learn(0, 10, [0, 1]);
+    expect(word()).toBe("10 words done");
+    vi.setSystemTime(inDays(1));
+    act(() => void window.dispatchEvent(new Event("focus")));
+    expect(word()).toBe(first[0]);
+    expect(screen.getByText("1 of 10")).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: "Undo" })).toBeNull();
+  });
+
+  it("lets the ten be finished after midnight", () => {
+    vi.setSystemTime(new Date(2027, 0, 14, 23, 58));
+    show("/words");
+    learn(0, 5, [0]);
+    vi.setSystemTime(new Date(2027, 0, 15, 0, 5));
+    act(() => void window.dispatchEvent(new Event("focus")));
+    expect(word()).toBe(first[5]);
+    learn(5, 10, [6]);
+    expect(word()).toBe("10 words done");
+    // The one missed before midnight is due already
+    expect(within(screen.getByRole("region", { name: "Back tomorrow" })).getAllByRole("listitem")).toHaveLength(1);
+  });
+
   it("says so when every word is learned, and asks for none on Today", () => {
     localStorage.setItem(WORDS_STORAGE_KEY, JSON.stringify(Object.fromEntries(first.map((name) => [name, { right: 3, dueOn: "2027-01-01", at: 5 }]))));
     show("/words");
     expect(word()).toBe("You know all 240 words");
     expect(screen.queryByRole("button", { name: /more word/ })).toBeNull();
     show("/app");
-    expect(within(screen.getByRole("region", { name: "Today's practice" })).queryByText("Words")).toBeNull();
+    expect(within(screen.getByRole("region", { name: "Today's practice" })).queryByText("Word cards")).toBeNull();
   });
 });
 
 describe("words in Today's practice", () => {
-  const step = () => within(screen.getByRole("region", { name: "Today's practice" })).getAllByRole("listitem").at(-1)!;
+  const step = () => within(screen.getByRole("region", { name: "Today's practice" })).getAllByRole("listitem")[1];
 
-  it("are the last step, and count as ten", () => {
+  it("come before the test, and count as ten", () => {
     show("/app");
-    expect(step()).toHaveTextContent(/Words10 words$/);
+    expect(step()).toHaveTextContent(/Word cards10 words$/);
     expect(within(step()).getByRole("link")).toHaveAttribute("href", "/words");
     expect(screen.getByText("0 of 38 done")).toBeInTheDocument();
     for (const name of first.slice(0, 4)) answerWord(name, true, NOW);
     show("/app");
-    expect(step()).toHaveTextContent(/Words4 of 10$/);
+    expect(step()).toHaveTextContent(/Word cards4 of 10$/);
     for (const name of first.slice(4, 12)) answerWord(name, true, NOW);
     show("/app");
-    expect(step()).toHaveTextContent(/Words \(done\)12 done$/);
-    expect(screen.getByText("12 of 40 done")).toBeInTheDocument();
+    expect(step()).toHaveTextContent(/Word cards \(done\)12 done$/);
+    // More than ten don't make the day longer
+    expect(screen.getByText("10 of 38 done")).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Start a streak" })).toHaveTextContent("One question a day is enough.");
   });
 });

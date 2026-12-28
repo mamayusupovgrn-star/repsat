@@ -43,7 +43,7 @@ export function StreakCard({
               : "Answer one question today to keep it going."
             : longest > current
               ? `Your best is ${longest} ${longest === 1 ? "day" : "days"}.`
-              : "Any practice counts, even one question."}
+              : "One question a day is enough."}
         </p>
       </div>
       <ol className="a-week" aria-label="This week">

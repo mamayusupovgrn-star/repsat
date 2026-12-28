@@ -1,3 +1,4 @@
+import type { SectionType } from "../data/schemas/question-schema";
 import { type CompletedRunRecord, isFinished } from "../storage/storage-schema";
 import { isThisWeek } from "./dates";
 
@@ -14,6 +15,8 @@ export function testsThisWeek(runs: CompletedRunRecord[], now: Date) {
   const count = (section: "rw" | "math") => recent.filter((run) => run.runType === section).length;
   return { rw: count("rw"), math: count("math") };
 }
+
+export const otherSection = (section: SectionType): SectionType => (section === "rw" ? "math" : "rw");
 
 /** The section with fewer runs this week; a tie goes to the one taken longer ago, then to R&W */
 export function suggestSection(runs: CompletedRunRecord[], now: Date): "rw" | "math" {

@@ -10,6 +10,7 @@ import { addMistakes, answerMistake, DAILY_REVIEWS, loadMistakes, todaysReviews 
 import { nextUp } from "../src/progress/next-test";
 import type { CompletedRunRecord } from "../src/storage/storage-schema";
 import { saveCompletedRun } from "../src/storage/storage-service";
+import { knowEveryWord } from "./know-every-word";
 import { pressStart } from "./press-start";
 import { validRun } from "./sync-helpers";
 
@@ -98,6 +99,7 @@ describe("Today after every set", () => {
 
   it("says Continue on one that is underway, and Start on a new one", () => {
     localStorage.clear();
+    knowEveryWord();
     saveDailyAttempt(today, { questionId: "RW-0001", answer: "A", correct: true });
     show("/app");
     expect(screen.getByRole("button", { name: "Start Reading & Writing · Set 1" })).toBeInTheDocument();

@@ -9,13 +9,14 @@ import { loadDailyAttempts } from "./daily";
 import { loadDailyAnswers } from "./daily-answers";
 import { toIsoDay } from "./dates";
 import { dayShare, loadMistakes, todaysReviews } from "./mistakes";
-import { nextUp } from "./next-test";
+import { nextSet, nextUp } from "./next-test";
 import { loadSatDays, satMoment } from "./sat-days";
 import { gradeAll } from "./stats";
 import { isTaken, listTests, testResult } from "./test-list";
 import { lastGiven, loadTopicAnswers, nextLeft, type SavedTopicAnswers } from "./topic-answers";
-import { skillToPractice } from "./weak-skills";
-import { wordsToday } from "./words";
+import { otherSection, suggestSection } from "./today";
+import { isMeasured, skillToPractice } from "./weak-skills";
+import { WORDS_A_DAY, wordsToday } from "./words";
 
 export interface PlanStep {
   key: "test" | "daily" | "mistakes" | "skill" | "words";
@@ -53,6 +54,13 @@ function practicedOn(day: string, answers: SavedTopicAnswers) {
   }).sort((a, b) => b.last - a.last);
 }
 
+/** The section of the last skill question answered before a day */
+function lastSection(day: string, answers: SavedTopicAnswers) {
+  const last = (topic: PoolTopic) => Math.max(0, ...topic.questions.map(({ id }) => answers[id]?.at ?? 0).filter((at) => toIsoDay(new Date(at)) < day));
+  const [latest] = POOL_TOPICS.map((topic) => ({ section: topic.section, at: last(topic) })).sort((a, b) => b.at - a.at);
+  return latest.at > 0 ? latest.section : undefined;
+}
+
 /** The day's questions of a skill: the ones answered today, and as many more as the day still asks for */
 export function todaysQuestions(topic: PoolTopic, now: Date): QuestionInfo[] {
   const today = toIsoDay(now);
@@ -75,10 +83,16 @@ export function todaysQuestions(topic: PoolTopic, now: Date): QuestionInfo[] {
 export function dayPlan(runs: CompletedRunRecord[], now: Date): { steps: PlanStep[]; more: MoreToDo | null } {
   const { steps, more } = dayQuestions(runs, now);
   const { done, left } = wordsToday(now);
-  const total = done + left.length;
+  // More words than the day asks for don't make it longer
+  const total = Math.min(done, WORDS_A_DAY) + left.length;
   if (total === 0) return { steps, more };
   const side = done === 0 ? `${total} ${total === 1 ? "word" : "words"}` : left.length > 0 ? `${done} of ${total}` : `${done} done`;
-  return { steps: [...steps, { key: "words", title: "Words", side, done, total, to: "/words" }], more };
+  const words: PlanStep = { key: "words", title: "Word cards", side, done, total, to: "/words" };
+  // Before a test in place of the skill: the button of the part before leads to them, not to half an hour.
+  // One left in the middle comes first, its clock may be running.
+  const last = steps.at(-1);
+  const at = last?.key === "test" && !last.underway ? -1 : steps.length;
+  return { steps: [...steps.slice(0, at), words, ...steps.slice(at)], more };
 }
 
 /** The questions among them */
@@ -139,7 +153,10 @@ function dayQuestions(runs: CompletedRunRecord[], now: Date): { steps: PlanStep[
   }
   if (current) return { steps, more: null };
 
-  const next = nextUp(runs, tests, now);
+  const graded = gradeAll(runs, answers, loadDailyAnswers());
+  const least = suggestSection(runs, now);
+  const unknown = [least, otherSection(least)].find((section) => !isMeasured(graded, section) && nextSet(runs, section));
+  const next = nextUp(runs, tests, now, unknown);
   const size = next.kind === "full" ? 2 * (MODULE_SPEC.rw.questions + MODULE_SPEC.math.questions) : MODULE_SPEC[next.section].questions;
   const more: MoreToDo =
     next.kind === "full"
@@ -155,13 +172,17 @@ function dayQuestions(runs: CompletedRunRecord[], now: Date): { steps: PlanStep[
   const lastSkill = practiced.at(0)?.topic;
   const { practice } = dayShare(queue, today);
   const finished = count >= practice;
-  // Goes on with the skill that was started today
+  // Goes on with the skill that was started today. The sections take turns, a day each, or the weaker one would take
+  // every day; with nothing weak in its turn, the other one goes on.
+  const turn = lastSection(today, answers);
   const skill =
     lastSkill && (finished || lastSkill.questions.some(({ id }) => !answers[id]))
       ? lastSkill
-      : skillToPractice(gradeAll(runs, answers, loadDailyAnswers()), answers);
+      : unknown
+        ? undefined
+        : ((turn && skillToPractice(graded.filter(({ section }) => section !== turn), answers)) ?? skillToPractice(graded, answers));
   if (!skill) {
-    // Nothing is known to be weak yet: a module shows where the student stands
+    // Too little is known about a section, or nothing is weak: a module shows where the student stands
     const underway = left !== null && more.run === moduleRunUrl(left.runType, left.timingMode, left.moduleNumber, left.build);
     return { steps: [...steps, { key: "test", title: more.title, side: questions(size), done: 0, total: size, to: more.to, run: more.run, underway }], more: null };
   }
