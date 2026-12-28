@@ -1367,7 +1367,7 @@
       "skill": "Command of Evidence",
       "difficulty": "easy",
       "type": "mcq",
-      "passage": "Baby sea turtles hatch at night in nests on the beach and must crawl to the sea. On most beaches, the sky above the water is brighter than the dark land behind it. Biologist Ronan Achterberg hypothesizes that the baby turtles find the sea by crawling toward the brightest light that they can see.",
+      "passage": "Baby sea turtles usually leave their nests on the beach at night and must crawl to the sea. On most beaches, the sky above the water is brighter than the dark land behind it. Biologist Ronan Achterberg hypothesizes that the baby turtles find the sea by crawling toward the brightest light that they can see.",
       "prompt": "Which finding, if true, would most directly support Achterberg's hypothesis?",
       "choices": [
         {
@@ -2879,7 +2879,7 @@
           "id": "RW-0368-T1",
           "kind": "table",
           "title": "Hummingbird Visits to Feeders With Different Sugar Concentrations",
-          "altText": "Table listing five sugar concentrations in feeders, from 10% to 50%, and the average number of hummingbird visits per hour to feeders at each concentration.",
+          "altText": "Table listing five sugar concentrations in feeders, from 30% to 70%, and the average number of hummingbird visits per hour to feeders at each concentration.",
           "zoomable": false,
           "tableData": {
             "caption": "Average Hummingbird Visits per Hour",
@@ -2889,23 +2889,23 @@
             ],
             "rows": [
               [
-                "10",
+                "30",
                 "14"
               ],
               [
-                "20",
+                "40",
                 "31"
               ],
               [
-                "30",
+                "50",
                 "38"
               ],
               [
-                "40",
+                "60",
                 "22"
               ],
               [
-                "50",
+                "70",
                 "12"
               ]
             ]
@@ -2915,7 +2915,7 @@
       "choices": [
         {
           "id": "A",
-          "text": "Visits per hour rose from 14 to 38 as the sugar increased from 10% to 30%, then fell to 12 as it reached 50%."
+          "text": "Visits per hour rose from 14 to 38 as the sugar increased from 30% to 50%, then fell to 12 as it reached 70%."
         },
         {
           "id": "B",
@@ -2923,15 +2923,15 @@
         },
         {
           "id": "C",
-          "text": "Feeders with 50% sugar, the strongest mixture, received fewer visits per hour than feeders with 10% sugar did."
+          "text": "Feeders with 70% sugar, the strongest mixture, received fewer visits per hour than feeders with 30% sugar did."
         },
         {
           "id": "D",
-          "text": "Feeders with 40% sugar received more visits per hour than feeders with 20% sugar did."
+          "text": "Feeders with 60% sugar received more visits per hour than feeders with 40% sugar did."
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. Benali hypothesizes that hummingbirds like sweeter nectar up to a point and then visit less often. Choice A shows both parts of that pattern: visits climbed as sugar rose from 10% to 30% and then dropped as sugar rose to 40% and 50%. Choice B is incorrect because it shows only the rise in visits and leaves out the drop at higher concentrations, so it doesn't show that the preference stops at some point. Choice C is incorrect because comparing only the weakest and strongest mixtures (14 and 12 visits) doesn't show that visits first rose and then fell. Choice D is incorrect because it misreads the table: feeders with 40% sugar received 22 visits per hour, fewer than the 31 visits for feeders with 20% sugar."
+      "explanation": "Choice A is the best answer. Benali hypothesizes that hummingbirds like sweeter nectar up to a point and then visit less often. Choice A shows both parts of that pattern: visits climbed as sugar rose from 30% to 50% and then dropped as sugar rose to 60% and 70%. Choice B is incorrect because it shows only the rise in visits and leaves out the drop at higher concentrations, so it doesn't show that the preference stops at some point. Choice C is incorrect because comparing only the weakest and strongest mixtures (14 and 12 visits) doesn't show that visits first rose and then fell. Choice D is incorrect because it misreads the table: feeders with 60% sugar received 22 visits per hour, fewer than the 31 visits for feeders with 40% sugar."
     },
     {
       "id": "RW-0370",
@@ -3953,12 +3953,12 @@
       "skill": "Command of Evidence",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "Travelers often feel that the trip home takes less time than the trip out, even when the two trips are equally long. Psychologist Wendeline Achterberg hypothesizes that the trip out seems long because the route is unfamiliar, while the trip home follows a route that the traveler has now seen.",
+      "passage": "Travelers often feel that the trip home takes less time than the trip out, even when the two trips are equally long. One common explanation is that the route home is familiar. Psychologist Wendeline Achterberg hypothesizes instead that the trip out seems long because it takes more time than travelers expect, while they set out for home with a better idea of how long the trip will be.",
       "prompt": "Which finding, if true, would most directly support Achterberg's hypothesis?",
       "choices": [
         {
           "id": "A",
-          "text": "People who already knew a route well before they set out felt that the trip out and the trip home took equally long."
+          "text": "People who were warned before they set out that the trip would be a long one felt that the trip out and the trip home took equally long."
         },
         {
           "id": "B",
@@ -3970,11 +3970,11 @@
         },
         {
           "id": "D",
-          "text": "People who came home by a different route, one that they had never seen, still felt that the trip home was shorter."
+          "text": "People who came home by a different route, one that they had never seen, felt that the trip out and the trip home took equally long."
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. If an unfamiliar route is what makes the trip out seem long, the effect should disappear when the route is already familiar. This finding shows that it does. Choice B is incorrect because the kind of vehicle does not show whether the familiarity of the route matters. Choice C is incorrect because it concerns how people measure time with a clock, not why the trip out seems longer. Choice D is incorrect because it would weaken the hypothesis, because the trip home seemed shorter even though its route was unfamiliar."
+      "explanation": "Choice A is the best answer. If the trip out seems long because it takes more time than travelers expect, the effect should disappear when they already expect a long trip. This finding shows that it does. Choice B is incorrect because the kind of vehicle does not show whether travelers' expectations matter. Choice C is incorrect because it concerns how people measure time with a clock, not why the trip out seems longer. Choice D is incorrect because this fits the explanation that the route home is familiar, which is the one that Achterberg wants to replace."
     },
     {
       "id": "RW-1341",
@@ -5999,7 +5999,7 @@
       "skill": "Command of Evidence",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "People who read a story in a printed book tend to remember the order of its events better than people who read it on a screen. One common explanation is that screens tire the eyes. Psychologist Ondrej Valcourt hypothesizes instead that a printed book helps because readers can feel in their hands how much of the story lies behind them and how much is still to come.",
+      "passage": "In some studies, people who read a story in a printed book have remembered the order of its events better than people who read it on a screen. One common explanation is that screens tire the eyes. Psychologist Ondrej Valcourt hypothesizes instead that a printed book helps because readers can feel in their hands how much of the story lies behind them and how much is still to come.",
       "prompt": "Which finding, if true, would most directly support Valcourt's hypothesis?",
       "choices": [
         {
