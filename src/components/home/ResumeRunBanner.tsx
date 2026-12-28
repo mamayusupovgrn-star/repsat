@@ -5,7 +5,7 @@ import {
   formatSecondsMMSS,
   isLost,
 } from "../../engine/timer-engine";
-import { getBankInfo } from "../../data/questions";
+import { getBankInfo, runPlace } from "../../data/questions";
 import type { ActiveRunState } from "../../storage/storage-schema";
 
 export interface ResumeRunBannerProps {
@@ -107,7 +107,7 @@ export function ResumeRunBanner({
               )
             ) : (
               <span className="ui-tabular">
-                Untimed · Question {activeRun.currentIndex + 1}
+                Untimed · Question {runPlace(activeRun) + 1}
               </span>
             )}
           </p>

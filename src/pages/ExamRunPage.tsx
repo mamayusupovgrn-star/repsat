@@ -5,6 +5,7 @@ import type { QuestionAsset, RunType } from "../data/schemas/question-schema";
 import {
   getQuestionBank,
   resolveModuleNumber,
+  runPlace,
   type ModuleNumber,
 } from "../data/questions";
 import {
@@ -123,7 +124,6 @@ function computeBootSnapshot(
   moduleNumber: ModuleNumber,
   build: string | undefined,
   nextMode: TimingMode,
-  totalQuestions: number,
   defaultDurationSeconds: number | null,
 ): HydratedBootSnapshot {
   const { run: savedRun } = loadActiveRun();
@@ -154,10 +154,7 @@ function computeBootSnapshot(
       timerHidden: inFinalFive ? false : savedRun.timerHidden,
       fiveMinAlertShown: inFinalFive ? true : savedRun.fiveMinAlertShown,
       fiveMinAlertVisible: inFinalFive && !savedRun.fiveMinAlertShown,
-      currentIndex: Math.max(
-        0,
-        Math.min(Math.max(0, totalQuestions - 1), savedRun.currentIndex),
-      ),
+      currentIndex: runPlace(savedRun),
       view: savedRun.view,
       attempts: savedRun.attempts,
       highlights: savedRun.highlights,
@@ -220,7 +217,6 @@ export function ExamRunPage({
       moduleNumber,
       build,
       askedTiming,
-      totalQuestions,
       bank.defaultDurationSeconds,
     );
   }
@@ -507,6 +503,7 @@ export function ExamRunPage({
       timerHidden,
       fiveMinAlertShown,
       currentIndex,
+      currentQuestionId: bank.questions[currentIndex].id,
       view,
       attempts,
       highlights,
@@ -529,6 +526,7 @@ export function ExamRunPage({
     timerHidden,
     fiveMinAlertShown,
     currentIndex,
+    bank,
     view,
     attempts,
     highlights,

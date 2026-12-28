@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import App from "../src/App";
+import { sets } from "../src/data/question-index";
 import { getBankInfo, savedRunBank } from "../src/data/questions";
 import { getCompletedRunById, saveCompletedRun } from "../src/storage/storage-service";
 import { pressStart } from "./press-start";
@@ -124,11 +125,12 @@ describe("practice test picker", () => {
 
   it("reviews a finished module with the questions it had, also after some of them were replaced", () => {
     const now = getBankInfo("rw", 1).questions.map((q) => q.id);
-    const had = now.map((id, i) => (["RW1-28", "RW1-29", "RW1-30", "RW1-31", "RW1-32"].includes(id) ? `RW1-${String(i + 1).padStart(2, "0")}` : id));
-    expect(had).not.toEqual(now);
+    const file = sets["rw-module-1"].questions.map((q) => q.id);
+    const had = file.map((id, i) => (["RW1-28", "RW1-29", "RW1-30", "RW1-31", "RW1-32"].includes(id) ? `RW1-${String(i + 1).padStart(2, "0")}` : id));
+    expect(had).not.toEqual(file);
     saveBuiltRun("module", Object.fromEntries([...had].sort().map((id) => [id, "A"])));
     const record = { ...getCompletedRunById("run-module")!, build: undefined, moduleNumber: 1 as const };
-    expect(savedRunBank(record).questions.map((q) => q.id)).toEqual(had);
+    expect(savedRunBank(record).questions.map((q) => q.id).sort()).toEqual([...had].sort());
     // A module taken after the change shows the new questions
     expect(savedRunBank({ ...record, submittedAnswers: Object.fromEntries(now.map((id) => [id, "A"])) }).questions.map((q) => q.id)).toEqual(now);
   });

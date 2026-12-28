@@ -114,14 +114,14 @@ describe("looking through all the questions", () => {
   });
 
   it("zooms a figure; Escape closes the zoom and leaves the review open", () => {
-    show("math", { wrong: [5] });
-    press("Question 5, Incorrect");
-    const zoom = within(review(5, 22)).getByRole("button", { name: "Zoom diagram" });
+    show("math", { wrong: [19] });
+    press("Question 19, Incorrect");
+    const zoom = within(review(19, 22)).getByRole("button", { name: "Zoom diagram" });
     fireEvent.click(zoom);
     expect(screen.getAllByRole("dialog")).toHaveLength(2);
     fireEvent.keyDown(document, { key: "Escape" });
     expect(screen.getAllByRole("dialog")).toHaveLength(1);
-    expect(review(5, 22)).toBeInTheDocument();
+    expect(review(19, 22)).toBeInTheDocument();
     expect(zoom).toHaveFocus();
   });
 
@@ -290,13 +290,13 @@ describe("going through the mistakes", () => {
 
   it("says what was typed for a math answer without choices", () => {
     const errors = vi.spyOn(console, "error");
-    const questions = show("math", { wrong: [2] });
-    const typed = questions[1];
-    if (typed.type !== "grid-in") throw new Error("Math question 2 should be typed");
+    const questions = show("math", { wrong: [3] });
+    const typed = questions[2];
+    if (typed.type !== "grid-in") throw new Error("Math question 3 should be typed");
     press("Review 1 mistake");
-    expect(within(review(2, 22)).getByRole("heading", { level: 2 })).toHaveTextContent(/^You entered 9999\. The answer is /);
+    expect(within(review(3, 22)).getByRole("heading", { level: 2 })).toHaveTextContent(/^You entered 9999\. The answer is /);
     fireEvent.click(screen.getByRole("button", { name: "All 22" }));
-    expect(within(review(2, 22)).getByText("9999")).toBeInTheDocument();
+    expect(within(review(3, 22)).getByText("9999")).toBeInTheDocument();
     expect(errors).not.toHaveBeenCalled();
     errors.mockRestore();
   });

@@ -162,17 +162,15 @@ describe("Stage 4 Question Rendering & SplitPane Layout", () => {
 
     renderRoute("/run/math?mode=timed");
 
-    // Navigate to Q4 (Problem-Solving table asset)
-    fireEvent.click(screen.getByRole("button", { name: "Next" }));
-    fireEvent.click(screen.getByRole("button", { name: "Next" }));
-    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    // Navigate to Q7 (table asset)
+    for (let n = 0; n < 6; n++) fireEvent.click(screen.getByRole("button", { name: "Next" }));
     expect(
       screen.getByRole("region", { name: "Figure" }),
     ).toBeInTheDocument();
     expect(screen.getByRole("table")).toBeInTheDocument();
 
-    // Navigate to Q5 (Geometry SVG asset)
-    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    // Navigate to Q19 (Geometry SVG asset)
+    for (let n = 0; n < 12; n++) fireEvent.click(screen.getByRole("button", { name: "Next" }));
     expect(
       screen.getByRole("img", { name: /Right triangle ABC/i }),
     ).toBeInTheDocument();

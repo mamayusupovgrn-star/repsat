@@ -128,11 +128,8 @@ describe("Stage 6 Math Testing Suite Integration", () => {
   it("opens DiagramZoomModal on M1-05, traps modal priority, and returns focus to Zoom diagram on Escape", () => {
     renderRun("/run/math?mode=untimed", "math");
 
-    // Navigate to M1-05 (Question 5: Geometry SVG diagram)
-    fireEvent.click(screen.getByRole("button", { name: "Next" }));
-    fireEvent.click(screen.getByRole("button", { name: "Next" }));
-    fireEvent.click(screen.getByRole("button", { name: "Next" }));
-    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    // Navigate to M1-05 (Question 19: Geometry SVG diagram)
+    for (let n = 0; n < 18; n++) fireEvent.click(screen.getByRole("button", { name: "Next" }));
 
     const zoomTrigger = screen.getByRole("button", { name: "Zoom diagram" });
     fireEvent.click(zoomTrigger);

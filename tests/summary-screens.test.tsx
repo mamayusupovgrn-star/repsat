@@ -53,7 +53,7 @@ describe("Stage 8 Completion, Summary & answer review", () => {
     fireEvent.click(screen.getAllByRole("radio")[1]);
     fireEvent.click(screen.getByRole("button", { name: "Mark for Review" }));
 
-    // Q2: Incorrect (B — correctAnswer for RW1-02 is C), cross out A first
+    // Q2: Incorrect (B — correctAnswer for RW1-07 is A), cross out A first
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
     fireEvent.click(screen.getByRole("button", { name: "Cross-Out Mode" }));
     fireEvent.click(screen.getByRole("button", { name: "Cross out choice A" }));
@@ -129,7 +129,7 @@ describe("Stage 8 Completion, Summary & answer review", () => {
       name: "Question 2 of 27",
     });
     expect(reviewDialog).toHaveAttribute("aria-modal", "true");
-    expect(within(reviewDialog).getByText("Why C is right")).toBeInTheDocument();
+    expect(within(reviewDialog).getByText("Why A is right")).toBeInTheDocument();
     expect(within(reviewDialog).getByText("Your answer")).toBeInTheDocument();
     expect(
       within(reviewDialog).getByText("Correct answer"),
@@ -246,11 +246,11 @@ describe("Stage 8 Completion, Summary & answer review", () => {
 
     renderRun("/run/math?mode=timed");
 
-    // Open Calculator once & navigate to M1-02 (grid-in)
+    // Open Calculator once & navigate to M1-08 (Question 3, grid-in)
     fireEvent.click(screen.getByRole("button", { name: "Calculator" }));
-    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    for (let n = 0; n < 2; n++) fireEvent.click(screen.getByRole("button", { name: "Next" }));
     fireEvent.change(screen.getByLabelText("Your Answer"), {
-      target: { value: "-.3333" },
+      target: { value: "14" },
     });
 
     act(() => {

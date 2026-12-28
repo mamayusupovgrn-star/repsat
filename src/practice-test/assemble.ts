@@ -1,5 +1,6 @@
 import { POOL_TOPICS } from "../data/pool";
 import type { DifficultyLevel, QuestionInfo, SectionType } from "../data/schemas/question-schema";
+import { inTestOrder, LEVELS } from "../data/test-order";
 import { gradeSingleQuestion } from "../engine/scoring-engine";
 import { estimateSectionScore, LEVEL_MIX, type Route } from "../progress/sat-estimate";
 
@@ -14,7 +15,7 @@ export const MODULE_SPEC: Record<SectionType, { questions: number; seconds: numb
 
 export const BREAK_SECONDS = 10 * 60;
 
-/** Questions per domain in one module, close to the SAT's published proportions; also the order RW modules run in */
+/** Questions per domain in one module, close to the SAT's published proportions */
 const DOMAIN_MIX: Record<SectionType, Array<[string, number]>> = {
   rw: [
     ["Craft and Structure", 8],
@@ -30,10 +31,7 @@ const DOMAIN_MIX: Record<SectionType, Array<[string, number]>> = {
   ],
 };
 
-/**
- * The order of the skills in a Reading and Writing module, and how often each comes next to the others in its domain.
- * The rest share their domain evenly. The two grammar skills are mixed on the SAT, so they aren't in the order.
- */
+/** How often a skill comes next to the others in its domain. The rest count as one: they share their domain evenly */
 const SKILL_SHARE: Record<string, number> = {
   "Words in Context": 5,
   "Text Structure and Purpose": 2,
@@ -41,15 +39,10 @@ const SKILL_SHARE: Record<string, number> = {
   "Central Ideas and Details": 2,
   "Command of Evidence": 3,
   Inferences: 2,
-  Transitions: 1,
-  "Rhetorical Synthesis": 1,
 };
-const SKILL_ORDER = Object.keys(SKILL_SHARE);
 
 /** Math questions with a typed answer: a quarter of the section, as on the SAT */
 const TYPED: Record<"first" | Route, number> = { first: 6, harder: 5, easier: 5 };
-
-const LEVELS: DifficultyLevel[] = ["easy", "medium", "hard"];
 
 /** Module 1 score at or above this share of right answers routes to the harder Module 2 */
 export const ROUTE_THRESHOLD = 0.6;
@@ -133,11 +126,7 @@ export function pickModule(
     picked.push(question);
   });
 
-  // RW runs domain by domain, skill by skill but for grammar, and easy to hard within each; Math runs easy to hard
-  const domainOrder = mix.map(([domain]) => domain);
-  const rank = (q: QuestionInfo) =>
-    (section === "rw" ? domainOrder.indexOf(q.domain) * 100 + SKILL_ORDER.indexOf(q.skill ?? "") * 10 : 0) + LEVELS.indexOf(q.difficulty);
-  return picked.sort((a, b) => rank(a) - rank(b)).map((q) => q.id);
+  return inTestOrder(picked).map((q) => q.id);
 }
 
 export function countCorrect(ids: string[], answers: Record<string, string | null>): number {

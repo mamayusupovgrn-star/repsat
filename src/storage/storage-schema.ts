@@ -52,6 +52,8 @@ export interface ActiveRunState {
   timerHidden: boolean;
   fiveMinAlertShown: boolean;
   currentIndex: number;
+  /** The question at that place; omitted for a run saved before the tests got the SAT's order */
+  currentQuestionId?: string;
   view: "question" | "check-your-work";
   attempts: Record<string, QuestionAttemptState>;
   highlights: Record<string, HighlightRecord[]>;

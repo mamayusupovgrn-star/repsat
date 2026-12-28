@@ -9,8 +9,9 @@ import type {
 } from "../schemas/question-schema";
 import { POOL_TOPICS } from "../pool";
 import { findQuestion, findQuestionInfo, textOf } from "../question-store";
+import { inTestOrder } from "../test-order";
 import { practiceTestBank, savedTestBank } from "../../practice-test/store";
-import type { CompletedRunRecord } from "../../storage/storage-schema";
+import type { ActiveRunState, CompletedRunRecord } from "../../storage/storage-schema";
 
 export { findQuestion, findQuestionInfo };
 
@@ -20,16 +21,25 @@ export const MODULE_NUMBERS: readonly ModuleNumber[] = [1, 2, 3];
 
 const INTRO_BANK = sets["mini-run"];
 
+/** The questions of a test in the order its file or its skills give, which every test had until 28 December 2026 */
+const firstOrder = new WeakMap<BankInfo, QuestionInfo[]>();
+
+function ordered(bank: BankInfo): BankInfo {
+  const result = { ...bank, questions: inTestOrder(bank.questions) };
+  firstOrder.set(result, bank.questions);
+  return result;
+}
+
 const RW_MODULES: Record<ModuleNumber, BankInfo> = {
-  1: sets["rw-module-1"],
-  2: sets["rw-module-2"],
-  3: sets["rw-module-3"],
+  1: ordered(sets["rw-module-1"]),
+  2: ordered(sets["rw-module-2"]),
+  3: ordered(sets["rw-module-3"]),
 };
 
 const MATH_MODULES: Record<ModuleNumber, BankInfo> = {
-  1: sets["math-module-1"],
-  2: sets["math-module-2"],
-  3: sets["math-module-3"],
+  1: ordered(sets["math-module-1"]),
+  2: ordered(sets["math-module-2"]),
+  3: ordered(sets["math-module-3"]),
 };
 
 export function resolveModuleNumber(
@@ -88,13 +98,13 @@ function builtBank(section: SectionType, build: string): BankInfo | null {
   if (!spec) return null;
   const { questions, seconds } = TEST_SIZES[section][spec.length];
   const level = spec.level[0].toUpperCase() + spec.level.slice(1);
-  const bank: BankInfo = {
+  const bank = ordered({
     bankId: section,
     version: "built-1",
     title: `${SECTION_NAMES[section]} · ${level} · ${spec.length === "short" ? "Short" : "Module"} ${spec.number}`,
     defaultDurationSeconds: seconds,
     questions: levelQuestions(section, spec.level).slice((spec.number - 1) * questions, spec.number * questions),
-  };
+  });
   builtBanks.set(key, bank);
   return bank;
 }
@@ -112,6 +122,14 @@ export function getBankInfo(
   if (built) return built;
   const resolved = resolveModuleNumber(moduleNumber);
   return runType === "rw" ? RW_MODULES[resolved] : MATH_MODULES[resolved];
+}
+
+/** Where an unfinished test goes on. A run saved before it remembered its question knows only a number in the first order. */
+export function runPlace(run: Pick<ActiveRunState, "runType" | "moduleNumber" | "build" | "currentIndex" | "currentQuestionId">): number {
+  const bank = getBankInfo(run.runType, run.moduleNumber, run.build);
+  const id = run.currentQuestionId ?? firstOrder.get(bank)?.[run.currentIndex]?.id;
+  const place = bank.questions.findIndex((q) => q.id === id);
+  return place < 0 ? Math.min(run.currentIndex, bank.questions.length - 1) : place;
 }
 
 const fullBanks = new WeakMap<BankInfo, QuestionBank>();
@@ -141,9 +159,10 @@ export function savedRunBank(record: CompletedRunRecord): BankInfo {
     .flatMap((id) => findQuestionInfo(id) ?? []);
   if (swapped.length === 0) return bank;
   if (!record.build) {
-    // The number in a replaced module question's id is its place in the module, e.g. RW1-03
+    // The number in a replaced module question's id is its place in the module's file, e.g. RW1-03
     const old = new Map(swapped.map((q) => [Number(q.id.split("-")[1]), q]));
-    return { ...bank, questions: bank.questions.map((q, i) => (q.id in record.submittedAnswers ? q : (old.get(i + 1) ?? q))) };
+    const questions = firstOrder.get(bank)!.map((q, i) => (q.id in record.submittedAnswers ? q : (old.get(i + 1) ?? q)));
+    return { ...bank, questions: inTestOrder(questions) };
   }
   const questions = bank.questions.map((q) => {
     if (q.id in record.submittedAnswers) return q;

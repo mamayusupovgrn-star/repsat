@@ -8,7 +8,8 @@ import {
 
 describe("scoring-engine", () => {
   it("grades a mixed Math bank accurately (MCQ + Grid-In fractions, decimals, blanks, and 1-decimal percentage)", () => {
-    const mathBank = getQuestionBank("math");
+    const math = getQuestionBank("math");
+    const mathBank = { ...math, questions: [...math.questions].sort((a, b) => a.id.localeCompare(b.id)) };
     // M1-01: MCQ ("B")
     // M1-02: Grid-In ("-1/3", acceptedDecimals: ["-0.333", "-.333", "-.3333"])
     // M1-03: MCQ ("B")
