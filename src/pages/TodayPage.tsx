@@ -15,7 +15,7 @@ import { findQuestionInfo, getBankInfo, moduleRunUrl } from "../data/questions";
 import { loadPracticeTests, testName } from "../practice-test/store";
 import { loadMistakes, todaysReviews } from "../progress/mistakes";
 import { buildDomainStats } from "../progress/stats";
-import { loadReviewAnswers } from "../progress/review-answers";
+import { loadDailyAnswers } from "../progress/daily-answers";
 import { isTaken, listTests, testResult } from "../progress/test-list";
 import { loadTopicAnswers } from "../progress/topic-answers";
 import { loadSatDays, satMoment, saveSatDays } from "../progress/sat-days";
@@ -58,7 +58,7 @@ export function TodayPage() {
       queued: Object.keys(queue).filter((id) => findQuestionInfo(id)).length,
       log,
       streak: computeStreak(log, today),
-      stats: buildDomainStats(runs, answers, loadReviewAnswers()),
+      stats: buildDomainStats(runs, answers, loadDailyAnswers()),
       answers,
       next: nextUp(runs, tests, now),
       current,

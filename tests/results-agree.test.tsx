@@ -6,7 +6,7 @@ import { getBankInfo } from "../src/data/questions";
 import { currentPracticeTest, loadPracticeTests, practiceTestResult, recordPracticeModule, startPracticeTest } from "../src/practice-test/store";
 import { pickDailyQuestion } from "../src/progress/daily";
 import { addDays, toIsoDay } from "../src/progress/dates";
-import { addMistakes, answerMistake, loadMistakes, todaysReviews } from "../src/progress/mistakes";
+import { loadMistakes, todaysReviews } from "../src/progress/mistakes";
 import type { SectionType } from "../src/data/schemas/question-schema";
 import type { CompletedRunRecord } from "../src/storage/storage-schema";
 import { findEarlierRuns, saveCompletedRun } from "../src/storage/storage-service";
@@ -155,31 +155,6 @@ describe("the topic tanks", () => {
     localStorage.setItem("repsat:v1:daily", JSON.stringify({ "2027-01-09": { questionId: question.id, answer: "987", correct: false } }));
     show("/progress");
     expect(screen.getByRole("link", { name: `${question.domain} 0% 0 of 1 right` })).toBeInTheDocument();
-  });
-
-  it("fill up as mistakes are answered right, the same on Progress, Practice and Today", () => {
-    // One question missed in a test, then right three times: learned. Another was missed and stays so.
-    const [question] = getBankInfo("math").questions;
-    const other = getBankInfo("math").questions.find((q) => q.domain === question.domain && q !== question)!;
-    saveCompletedRun({ ...validRun("m", Date.now()), runType: "math", moduleNumber: 1, submittedAnswers: { [question.id]: null, [other.id]: null } });
-    addMistakes([question.id], "2027-01-01");
-    const tank = () => {
-      cleanup();
-      show("/progress");
-      return screen.getByRole("link", { name: new RegExp(`^${question.domain}`) }).getAttribute("aria-label");
-    };
-    expect(tank()).toBe(`${question.domain} 0% 0 of 2 right`);
-    answerMistake(question.id, true, "2027-01-01");
-    expect(tank()).toBe(`${question.domain} 33% 1 of 3 right`);
-    answerMistake(question.id, true, "2027-01-04");
-    answerMistake(question.id, true, "2027-01-11");
-    expect(tank()).toBe(`${question.domain} 60% 3 of 5 right`);
-    cleanup();
-    show("/practice#skills");
-    expect(screen.getByRole("heading", { level: 3, name: question.domain }).parentElement).toHaveTextContent("60% right");
-    cleanup();
-    show("/app");
-    expect(region("Focus next")).toHaveTextContent("3 of 5 right");
   });
 });
 

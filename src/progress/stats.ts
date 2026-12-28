@@ -59,10 +59,10 @@ export function gradeRun(run: Pick<CompletedRunRecord, "submittedAnswers"> & { c
   });
 }
 
-/** Every answer from the tests, from topic practice once it was checked (until then it can still change), and from reviews */
-function gradeAll(runs: CompletedRunRecord[], practice: TopicAnswers, reviews: GradedAnswer[]): GradedAnswer[] {
+/** Every answer from the tests, from topic practice once it was checked (until then it can still change), and from the daily questions */
+function gradeAll(runs: CompletedRunRecord[], practice: TopicAnswers, daily: GradedAnswer[]): GradedAnswer[] {
   const checked = Object.entries(practice).flatMap(([id, { answer, checked }]) => (checked ? [[id, answer] as const] : []));
-  return [...runs.flatMap(gradeRun), ...gradeRun({ submittedAnswers: Object.fromEntries(checked) }), ...reviews];
+  return [...runs.flatMap(gradeRun), ...gradeRun({ submittedAnswers: Object.fromEntries(checked) }), ...daily];
 }
 
 const percent = (correct: number, attempted: number) => Math.round((correct / attempted) * 100);
@@ -75,9 +75,9 @@ export interface DomainStat {
   accuracy: number;
 }
 
-export function buildDomainStats(runs: CompletedRunRecord[], practice: TopicAnswers, reviews: GradedAnswer[] = []): DomainStat[] {
+export function buildDomainStats(runs: CompletedRunRecord[], practice: TopicAnswers, daily: GradedAnswer[] = []): DomainStat[] {
   const byDomain = new Map<string, DomainStat>();
-  for (const answer of gradeAll(runs, practice, reviews)) {
+  for (const answer of gradeAll(runs, practice, daily)) {
     const stat = byDomain.get(answer.domain) ?? {
       section: answer.section,
       domain: answer.domain,
@@ -96,13 +96,13 @@ export function buildDomainStats(runs: CompletedRunRecord[], practice: TopicAnsw
 
 export type DifficultyStats = Record<DifficultyLevel, { attempted: number; correct: number; accuracy: number | null }>;
 
-export function buildDifficultyStats(runs: CompletedRunRecord[], practice: TopicAnswers, reviews: GradedAnswer[] = []): DifficultyStats {
+export function buildDifficultyStats(runs: CompletedRunRecord[], practice: TopicAnswers, daily: GradedAnswer[] = []): DifficultyStats {
   const stats: DifficultyStats = {
     easy: { attempted: 0, correct: 0, accuracy: null },
     medium: { attempted: 0, correct: 0, accuracy: null },
     hard: { attempted: 0, correct: 0, accuracy: null },
   };
-  for (const answer of gradeAll(runs, practice, reviews)) {
+  for (const answer of gradeAll(runs, practice, daily)) {
     stats[answer.difficulty].attempted += 1;
     if (answer.correct) stats[answer.difficulty].correct += 1;
   }
