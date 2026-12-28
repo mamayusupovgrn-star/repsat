@@ -3,6 +3,7 @@ import { createMemoryRouter, MemoryRouter, RouterProvider } from "react-router";
 import { afterEach, describe, expect, it, vi } from "vitest";
 import { explanationParts } from "../src/components/exam/Explanation";
 import { ModuleSummaryScreen } from "../src/components/summary/ModuleSummaryScreen";
+import { POOL_TOPICS } from "../src/data/pool";
 import { getQuestionBank } from "../src/data/questions";
 import { scoreCompletedRun } from "../src/engine/scoring-engine";
 import { addDays, toIsoDay } from "../src/progress/dates";
@@ -257,6 +258,16 @@ describe("going through the mistakes", () => {
     expect(screen.getByRole("link", { name: "Practice mistakes" })).toHaveAttribute("href", "/mistakes/review?section=rw");
     press("Back to results");
     expect(screen.queryByRole("dialog")).toBeNull();
+  });
+
+  it("opens the ones just reviewed when a pile of others is due", () => {
+    const questions = show("rw", { wrong: [2] });
+    const today = toIsoDay(new Date());
+    addMistakes(POOL_TOPICS.flatMap((topic) => topic.questions.slice(0, 3).map(({ id }) => id)), addDays(today, -3));
+    addMistakes([questions[1].id], today);
+    press("Review 1 mistake");
+    press("Finish");
+    expect(screen.getByRole("link", { name: "Practice mistakes" })).toHaveAttribute("href", `/mistakes/review?id=${questions[1].id}`);
   });
 
   it("ends with practice only while they aren't due yet, as right after a test", () => {

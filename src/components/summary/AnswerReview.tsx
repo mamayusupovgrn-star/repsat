@@ -5,7 +5,7 @@ import type { Question, QuestionAsset } from "../../data/schemas/question-schema
 import type { GradedQuestionResult } from "../../engine/scoring-engine";
 import { formatClock } from "../../engine/timer-engine";
 import { toIsoDay } from "../../progress/dates";
-import { dueMistakeIds, loadMistakes } from "../../progress/mistakes";
+import { dueMistakeIds, isPiledUp, loadMistakes } from "../../progress/mistakes";
 import { DiagramZoomModal } from "../exam/DiagramZoomModal";
 import { Explanation } from "../exam/Explanation";
 import { MathText } from "../exam/MathText";
@@ -396,9 +396,12 @@ function Mistake({
 
 function End({ ref, mistakes, onClose }: { ref: Ref<HTMLHeadingElement>; mistakes: Question[]; onClose: () => void }) {
   const queue = loadMistakes();
-  const due = dueMistakeIds(queue, toIsoDay(new Date()));
+  const today = toIsoDay(new Date());
+  const due = dueMistakeIds(queue, today);
   const isDue = mistakes.some((question) => due.includes(question.id));
   const queued = mistakes.flatMap(({ id }) => (queue[id] ? [id] : []));
+  // Of a pile, a section's review has only the active ones, and these may not be among them
+  const review = isPiledUp(queue, today) ? `id=${queued.filter((id) => due.includes(id)).join()}` : `section=${mistakes[0].section}`;
   return (
     <div className="v-end">
       <h2 ref={ref} tabIndex={-1}>
@@ -413,7 +416,7 @@ function End({ ref, mistakes, onClose }: { ref: Ref<HTMLHeadingElement>; mistake
       </p>
       <div>
         {queued.length > 0 && (
-          <Link to={isDue ? `/mistakes/review?section=${mistakes[0].section}` : `/mistakes/review?id=${queued.join()}`} replace className="a-test-btn a-test-btn-main">
+          <Link to={`/mistakes/review?${isDue ? review : `id=${queued.join()}`}`} replace className="a-test-btn a-test-btn-main">
             Practice mistakes
           </Link>
         )}

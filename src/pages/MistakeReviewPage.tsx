@@ -6,14 +6,14 @@ import type { Question } from "../data/schemas/question-schema";
 import { recordActivity } from "../progress/activity";
 import { toIsoDay } from "../progress/dates";
 import { partAfter } from "../progress/day-plan";
-import { dueMistakeIds, loadMistakes, openReview, PRACTICE_ONLY, todaysReviews } from "../progress/mistakes";
+import { loadMistakes, openReview, PRACTICE_ONLY, reviewIds, todaysReviews } from "../progress/mistakes";
 import { usePageMeta } from "../components/app/usePageMeta";
 import { PAGES } from "../config/pages";
 
 /**
- * /mistakes/review            everything due (moves steps)
+ * /mistakes/review            everything due, or the active ones of a pile (moves steps)
  *   ?today=1                  only today's share of it
- *   ?section=rw|math          only that section's due questions
+ *   ?section=rw|math          only that section's part of them
  *   ?early=1                  the whole queue, soonest first, practice only
  *   ?id=<id,id>               these queued questions, practice only before their day
  */
@@ -34,7 +34,7 @@ export function MistakeReviewPage() {
       ? wanted
       : practiceOnly
         ? Object.keys(queue).sort((a, b) => queue[a].dueOn.localeCompare(queue[b].dueOn))
-        : (share?.ids ?? dueMistakeIds(queue, today));
+        : (share?.ids ?? reviewIds(queue, today));
     const questions = ids
       .map(findQuestion)
       .filter((question): question is Question => question !== undefined)

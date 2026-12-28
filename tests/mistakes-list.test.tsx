@@ -98,9 +98,9 @@ describe("the list on the Mistakes page", () => {
   it("says what really happens with a big pile", () => {
     show(Object.fromEntries(many.slice(0, 65).map((id) => [id, [0, 0]])));
     expect(screen.queryByText(/comes back the next day/)).toBeNull();
-    expect(screen.getByText("Get a question right three times and it's learned. With this many, each one waits its turn.")).toBeInTheDocument();
+    expect(screen.getByText("Get a question right three times and it's learned. You work on about 40 at a time. When you learn one, a new one joins.")).toBeInTheDocument();
     const { reviews } = dayShare(loadMistakes(), today);
-    expect(screen.getByText(`65 in your queue · ${reviews} today, the rest wait`)).toBeInTheDocument();
+    expect(screen.getByText(`25 set aside · ${reviews} is enough today`)).toBeInTheDocument();
   });
 
   it("counts what is left when one is removed, and again after Undo", () => {

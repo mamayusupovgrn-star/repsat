@@ -285,29 +285,67 @@ export function dayShare(queue: MistakeQueue, today: string): { reviews: number;
   return { reviews: moment === "before" ? 5 : moment === "test" || waitOn(today) ? 0 : DAILY_REVIEWS + swapped, practice: 10 - swapped };
 }
 
-/** Today's reviews: at most the day's number with the ones already answered today. The rest wait. */
-export function todaysReviews(queue: MistakeQueue, today: string): { ids: string[]; done: number; waiting: number } {
-  const done = answeredToday(queue, today);
+/**
+ * A student works on about this many at a time. Of a big pile every one would be started and few learned: weeks pass
+ * between two reviews, and by then most are forgotten.
+ */
+const GROUP = 40;
+
+/** It was reviewed at least once and isn't learned yet. A right answer shows that too: the day wasn't always kept. */
+const isStarted = ({ reviewedOn, box }: MistakeEntry): boolean => reviewedOn !== undefined || box > 1;
+
+/** The nearest to learned first, then the latest: the ones that waited for weeks are mostly forgotten */
+const latestFirst = (a: MistakeEntry, b: MistakeEntry): number => b.box - a.box || b.dueOn.localeCompare(a.dueOn);
+
+/** Everything due, in the order a day takes it */
+function reviewOrder(queue: MistakeQueue, today: string): string[] {
+  const room = GROUP - Object.values(queue).filter(isStarted).length;
   // The sections take turns within a day, or one test's Reading and Writing would hold back its Math
   const seen: Record<string, number> = {};
   const turnIn = (group: string) => (seen[group] = (seen[group] ?? 0) + 1);
   const due = dueMistakeIds(queue, today)
     .flatMap((id) => {
-      const { dueOn, reviewedOn, box } = queue[id];
+      const { dueOn, box } = queue[id];
       const section = findQuestionInfo(id)?.section;
-      const isNew = !reviewedOn && box === 1;
-      return section ? [{ id, dueOn, box, isNew, turn: turnIn(`${dueOn}${section}${box}${isNew}`) }] : [];
+      const started = isStarted(queue[id]);
+      return section ? [{ id, started, turn: turnIn(`${dueOn}${section}${box}${started}`) }] : [];
     })
-    // The nearest to learned first: with a pile of them, every one would be started and few finished
-    .sort((a, b) => b.box - a.box || a.dueOn.localeCompare(b.dueOn) || a.turn - b.turn);
-  // New mistakes and ones reviewed before take turns too, or a new one would wait for weeks
-  const turns = { new: 0, before: 0 };
-  const ids = due
-    .map(({ id, isNew }) => ({ id, turn: isNew ? 2 * turns.new++ : 2 * turns.before++ + 1 }))
-    .sort((a, b) => a.turn - b.turn)
-    .slice(0, Math.max(0, dayShare(queue, today).reviews - done))
-    .map(({ id }) => id);
+    .sort(({ id: a, turn }, { id: b, turn: other }) => {
+      const byDay = queue[b].box - queue[a].box || queue[a].dueOn.localeCompare(queue[b].dueOn);
+      return (room < 0 && isStarted(queue[a]) && isStarted(queue[b]) ? latestFirst(queue[a], queue[b]) : byDay) || turn - other;
+    });
+  const fresh = due.filter(({ started }) => !started).map(({ id }) => id);
+  const started = due.filter((mistake) => mistake.started).map(({ id }) => id);
+  // While there is room, new ones take turns with the started ones, or they would wait for weeks. After that they only fill the day.
+  const joining = fresh.slice(0, Math.max(0, room));
+  const turns = joining.flatMap((id, i) => [id, ...started.slice(i, i + 1)]);
+  return [...turns, ...started.slice(joining.length), ...fresh.slice(joining.length)];
+}
+
+/** Today's reviews: at most the day's number with the ones already answered today. The rest wait. */
+export function todaysReviews(queue: MistakeQueue, today: string): { ids: string[]; done: number; waiting: number } {
+  const done = answeredToday(queue, today);
+  const due = reviewOrder(queue, today);
+  const ids = due.slice(0, Math.max(0, dayShare(queue, today).reviews - done));
   return { ids, done, waiting: due.length - ids.length };
+}
+
+/** With a pile, the ones that wait for a place among those a student works on. They have no day yet. */
+export function setAside(queue: MistakeQueue, today: string): Set<string> {
+  if (!isPiledUp(queue, today)) return new Set();
+  const started = Object.keys(queue).filter((id) => isStarted(queue[id])).sort((a, b) => latestFirst(queue[a], queue[b]));
+  const fresh = reviewOrder(queue, today).filter((id) => !isStarted(queue[id]));
+  const active = new Set([...[...started, ...fresh].slice(0, GROUP), ...todaysReviews(queue, today).ids]);
+  return new Set(Object.keys(queue).filter((id) => !active.has(id)));
+}
+
+/** All that can be reviewed now: with a pile, the active ones, or the next ones once those are done */
+export function reviewIds(queue: MistakeQueue, today: string): string[] {
+  if (!isPiledUp(queue, today)) return dueMistakeIds(queue, today);
+  const aside = setAside(queue, today);
+  const due = reviewOrder(queue, today);
+  const active = due.filter((id) => !aside.has(id));
+  return active.length > 0 ? active : due.slice(0, DAILY_REVIEWS);
 }
 
 /** Seeds the queue from saved runs (newest first) the first time the app sees this browser */
