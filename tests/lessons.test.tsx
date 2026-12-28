@@ -3,6 +3,7 @@ import { act, cleanup, fireEvent, render, screen, within } from "@testing-librar
 import { MemoryRouter } from "react-router";
 import indexHtml from "../index.html?raw";
 import App from "../src/App";
+import { LESSON_PAGES } from "../src/config/pages";
 import { LESSONS } from "../src/data/lessons";
 import { findPoolTopic, POOL_TOPICS } from "../src/data/pool";
 import { prerenderPages } from "../src/prerender";
@@ -31,6 +32,14 @@ afterEach(() => {
 });
 
 describe("what a lesson says", () => {
+  it("is written for every skill", () => {
+    expect(Object.keys(LESSONS).sort()).toEqual(POOL_TOPICS.map(({ slug }) => slug).sort());
+  });
+
+  it("never uses the same example twice", () => {
+    expect(new Set(Object.values(LESSONS).map(({ example }) => example.text)).size).toBe(Object.keys(LESSONS).length);
+  });
+
   it.each(Object.entries(LESSONS))("%s is short, complete and of a skill in the bank", (slug, lesson) => {
     expect(findPoolTopic(slug)).toBeDefined();
     expect(lesson.steps).toHaveLength(3);
@@ -91,6 +100,12 @@ describe("the lesson over a question", () => {
     expect(clock()).toBe("0:03");
   });
 
+  it("draws the math in its first line", () => {
+    visit("/practice/topic/systems-of-two-linear-equations-in-two-variables");
+    fireEvent.click(opener()!);
+    expect(panel()!.querySelector(".a-lesson-ask .katex")).not.toBeNull();
+  });
+
   it("stays open when a tablet is turned", () => {
     visit("/practice/topic/transitions");
     fireEvent.click(opener()!);
@@ -101,8 +116,8 @@ describe("the lesson over a question", () => {
     expect(panel()).toBeInTheDocument();
   });
 
-  it("is not offered for a skill without one", () => {
-    visit("/practice/topic/boundaries");
+  it("is not offered where questions of many skills meet", () => {
+    visit("/daily");
     expect(screen.getByRole("button", { name: "Directions" })).toBeInTheDocument();
     expect(opener()).toBeNull();
   });
@@ -124,10 +139,10 @@ describe("the lesson's own page", () => {
     const main = screen.getByRole("main");
     expect(main).toHaveTextContent(LESSONS.transitions.trap);
     expect(within(main).getByRole("link", { name: "Practice Transitions" })).toHaveAttribute("href", "/practice/topic/transitions");
-    const others = within(main).getByRole("region", { name: "More lessons" });
-    expect(within(others).getAllByRole("link").map((link) => link.getAttribute("href"))).toEqual(
-      Object.keys(LESSONS).filter((slug) => slug !== "transitions").map((slug) => `/lessons/${slug}`),
-    );
+    const others = within(main).getByRole("region", { name: "More Reading and Writing lessons" });
+    const links = within(others).getAllByRole("link").map((link) => link.getAttribute("href"));
+    const rw = POOL_TOPICS.filter(({ section, slug }) => section === "rw" && slug !== "transitions");
+    expect([...links].sort()).toEqual(rw.map(({ slug }) => `/lessons/${slug}`).sort());
     expect(loadTopicAnswers()).toEqual({});
   });
 
@@ -136,6 +151,22 @@ describe("the lesson's own page", () => {
     const answer = screen.getByText("Show the answer").closest("details")!;
     expect(answer).not.toHaveAttribute("open");
     expect(answer).toHaveTextContent("$80");
+  });
+
+  it.each(Object.keys(LESSONS))("%s has no broken math and no stray dollar or TeX", (slug) => {
+    visit(`/lessons/${slug}`);
+    const main = screen.getByRole("main");
+    expect(main.querySelector(".katex-error")).toBeNull();
+    const plain = main.cloneNode(true) as HTMLElement;
+    plain.querySelectorAll(".katex").forEach((math) => math.remove());
+    expect(plain.textContent).not.toMatch(/\\|\$(?!\d)|[\^{}]/);
+  });
+
+  it("has a short name where the skill's own is very long", () => {
+    visit("/lessons/inference-from-sample-statistics-and-margin-of-error");
+    expect(screen.getByRole("heading", { level: 1, name: "How to solve Margin of error" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Practice Margin of error" })).toBeInTheDocument();
+    for (const [title] of Object.values(LESSON_PAGES)) expect(title.length).toBeLessThanOrEqual(60);
   });
 
   it("draws prices as text and math as math", () => {

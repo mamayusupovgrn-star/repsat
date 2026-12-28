@@ -2174,6 +2174,7 @@ html:has(.a-lesson-panel:modal) {
 /* The lesson itself, there and on its own page */
 .a-lesson {
   display: grid;
+  grid-template-columns: minmax(0, 1fr);
   gap: 30px;
   font-size: 16.5px;
   line-height: 1.5;
@@ -2243,6 +2244,19 @@ html:has(.a-lesson-panel:modal) {
   margin-top: 8px;
 }
 
+/* Whole sentences: one under the other */
+.a-lesson-try > ul[data-long] {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  gap: 6px;
+  padding-left: 1.1em;
+  list-style: disc;
+}
+
+.a-lesson-try li::marker {
+  color: var(--ink-soft);
+}
+
 .a-lesson-try summary {
   display: inline-flex;
   align-items: center;
@@ -2308,6 +2322,13 @@ html:has(.a-lesson-panel:modal) {
 
 .a-lesson-page > .a-btn {
   margin-top: 40px;
+  /* A long skill name takes two lines on a small phone */
+  height: auto;
+  padding-block: 12px;
+  line-height: 1.3;
+  white-space: normal;
+  text-align: center;
+  text-wrap: balance;
 }
 
 .a-lesson-page > section {
@@ -4440,7 +4461,7 @@ button.v-tile:active {
     display: none;
   }
 
-  .a-lesson-try > ul {
+  .a-lesson-try > ul:not([data-long]) {
     display: grid;
     grid-template-columns: repeat(2, max-content);
   }
@@ -4738,6 +4759,15 @@ button.v-tile:active {
 
 /* Small phones: Undo is its arrow alone, so the bar over the question stays one line */
 @media (max-width: 380px) {
+  .a-lesson-try > ul:not([data-long]) {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .a-lesson dl > div {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 10px;
+  }
+
   /* "Lesson" for "How to solve", which screen readers still say */
   .a-test-help > :nth-child(2) span {
     font-size: 0;

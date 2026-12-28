@@ -2,6 +2,7 @@ import { useEffect, useId, useLayoutEffect, useRef, useSyncExternalStore } from 
 import { X } from "lucide-react";
 import { Link } from "react-router";
 import { LESSONS } from "../../data/lessons";
+import { MathText } from "../exam/MathText";
 import { DOCK_BELOW } from "../tools/FloatingPanel";
 import { LessonText } from "./LessonText";
 
@@ -63,7 +64,9 @@ export function LessonPanel({ slug, beside, onClose }: { slug: string; beside: b
             <X size={20} aria-hidden="true" />
           </button>
         </header>
-        <p className="a-lesson-ask">{LESSONS[slug].ask}</p>
+        <p className="a-lesson-ask">
+          <MathText text={LESSONS[slug].ask} />
+        </p>
         <LessonText lesson={LESSONS[slug]} heading="h3" />
         <Link to={`/lessons/${slug}`} className="a-link">
           Open this lesson on its own page

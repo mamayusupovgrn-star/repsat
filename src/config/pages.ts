@@ -1,5 +1,4 @@
 import { CATALOG_TOPICS } from "../data/catalog";
-import { LESSONS } from "../data/lessons";
 import { SYNC_CONFIGURED } from "../sync/config";
 
 /** A page's title and its search-result description (the site's own when left out) */
@@ -49,12 +48,27 @@ export const TOPIC_PAGES: Record<string, PageMeta> = Object.fromEntries(
   ]),
 );
 
+/** For a heading, a button and a search result, where the skill's full name is too long */
+const SHORT_NAMES: Record<string, string> = {
+  "evaluating-statistical-claims-observational-studies-and-experiments": "Statistical claims",
+  "inference-from-sample-statistics-and-margin-of-error": "Margin of error",
+  "linear-inequalities-in-one-or-two-variables": "Linear inequalities",
+  "nonlinear-equations-in-one-variable-and-systems-of-equations-in-two-variables": "Nonlinear equations",
+  "one-variable-data-distributions-and-measures-of-center-and-spread": "Mean, median, and spread",
+  "probability-and-conditional-probability": "Probability",
+  "ratios-rates-proportional-relationships-and-units": "Ratios, rates, and units",
+  "systems-of-two-linear-equations-in-two-variables": "Systems of linear equations",
+  "two-variable-data-models-and-scatterplots": "Scatterplots and models",
+};
+
+export const lessonName = ({ slug, skill }: { slug: string; skill: string }) => SHORT_NAMES[slug] ?? skill;
+
 export const LESSON_PAGES: Record<string, PageMeta> = Object.fromEntries(
-  CATALOG_TOPICS.filter(({ slug }) => slug in LESSONS).map(({ slug, skill }) => [
-    slug,
+  CATALOG_TOPICS.map((topic) => [
+    topic.slug,
     [
-      `How to solve ${skill} on the SAT`,
-      `${skill} on the digital SAT in about a minute: three steps, an example to try, and the usual trap. Then practice with original questions.`,
+      `How to solve ${lessonName(topic)} on the SAT`,
+      `${lessonName(topic)} on the digital SAT in about a minute: three steps, an example to try, and the usual trap. Then practice with original questions.`,
     ],
   ]),
 );

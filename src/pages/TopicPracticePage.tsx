@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Navigate, useNavigate, useParams, useSearchParams } from "react-router";
 import { PracticePlayer } from "../components/practice/PracticePlayer";
-import { LESSONS } from "../data/lessons";
 import { findPoolTopic, POOL_TOPICS, type PoolTopic } from "../data/pool";
 import { textOf } from "../data/question-store";
 import { recordActivity } from "../progress/activity";
@@ -41,7 +40,7 @@ function FixMissed({ topic, onExit }: { topic: PoolTopic; onExit: () => void }) 
       title={topic.skill}
       questions={questions}
       finishLabel="Finish review"
-      lesson={topic.slug in LESSONS ? topic.slug : undefined}
+      lesson={topic.slug}
       onExit={onExit}
       memory={review}
       onResult={(question, _answer, correct) => review.grade(question.id, correct)}
@@ -73,7 +72,7 @@ export function TopicPracticePage() {
       title={topic.skill}
       questions={textOf(topic.questions)}
       finishLabel="See results"
-      lesson={slug in LESSONS ? slug : undefined}
+      lesson={slug}
       memory={{
         load: loadTopicAnswers,
         save: saveTopicAnswers,

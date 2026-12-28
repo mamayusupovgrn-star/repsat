@@ -6,7 +6,6 @@ import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { SITE_URL } from "./src/config/site";
 import { CATALOG_TOPICS } from "./src/data/catalog";
-import { LESSONS } from "./src/data/lessons";
 import { questionParts } from "./vite-questions";
 
 /** Public pages worth a search result; the app screens and runs depend on what is saved in the browser */
@@ -18,7 +17,7 @@ const INDEXED_PATHS = [
   "/privacy",
   "/terms",
   ...CATALOG_TOPICS.map((topic) => `/practice/topic/${topic.slug}`),
-  ...Object.keys(LESSONS).map((slug) => `/lessons/${slug}`),
+  ...CATALOG_TOPICS.map((topic) => `/lessons/${topic.slug}`),
 ];
 
 /** Writes robots.txt, and once SITE_URL is set, sitemap.xml and the link-preview image tags */

@@ -21,7 +21,7 @@ export function LessonText({ lesson, heading: Heading }: { lesson: Lesson; headi
           <MathText text={example.text} />
         </p>
         {example.choices && (
-          <ul className="font-reading">
+          <ul className="font-reading" data-long={example.choices.some((choice) => choice.length > 18) || undefined}>
             {example.choices.map((choice) => (
               <li key={choice}>
                 <MathText text={choice} />
@@ -46,7 +46,9 @@ export function LessonText({ lesson, heading: Heading }: { lesson: Lesson; headi
       </section>
 
       <section>
-        <Heading>{table.title}</Heading>
+        <Heading>
+          <MathText text={table.title} />
+        </Heading>
         <dl>
           {table.rows.map(([name, meaning]) => (
             <div key={name}>
