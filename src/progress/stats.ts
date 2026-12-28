@@ -66,7 +66,7 @@ export function gradeRun(run: Pick<CompletedRunRecord, "submittedAnswers"> & { c
 }
 
 /** Every answer from the tests, from topic practice once it was checked (until then it can still change), and from the daily questions */
-function gradeAll(runs: CompletedRunRecord[], practice: SavedTopicAnswers, daily: DatedAnswer[]): DatedAnswer[] {
+export function gradeAll(runs: CompletedRunRecord[], practice: SavedTopicAnswers, daily: DatedAnswer[]): DatedAnswer[] {
   const on = (epochMs: number, answers: GradedAnswer[]) => {
     const day = toIsoDay(new Date(epochMs));
     return answers.map((answer) => ({ ...answer, day }));
@@ -91,7 +91,12 @@ export interface DomainStat {
 export const buildDomainStats = (runs: CompletedRunRecord[], practice: SavedTopicAnswers, daily: DatedAnswer[] = []): DomainStat[] =>
   statsOf(gradeAll(runs, practice, daily));
 
-function statsOf(answers: GradedAnswer[]): DomainStat[] {
+/** "63% right", or "1 of 2 right" while there are too few answers for a percentage */
+export const rightText = ({ correct, attempted }: Tally): string =>
+  attempted < 3 ? `${correct} of ${attempted} right` : `${percent(correct, attempted)}% right`;
+
+/** The weakest first */
+export function statsOf(answers: GradedAnswer[]): DomainStat[] {
   const byDomain = new Map<string, DomainStat>();
   for (const answer of answers) {
     const stat = byDomain.get(answer.domain) ?? {
@@ -121,7 +126,7 @@ export interface TopicRow extends DomainStat {
   change: number;
 }
 
-const tally = (answers: GradedAnswer[]): Tally => ({ attempted: answers.length, correct: answers.filter((answer) => answer.correct).length });
+export const tally = (answers: GradedAnswer[]): Tally => ({ attempted: answers.length, correct: answers.filter((answer) => answer.correct).length });
 
 const atLevel = <T extends GradedAnswer>(answers: T[], level: DifficultyLevel) => answers.filter((answer) => answer.difficulty === level);
 

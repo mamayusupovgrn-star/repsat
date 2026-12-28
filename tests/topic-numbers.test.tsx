@@ -32,6 +32,35 @@ beforeEach(() => {
 });
 afterEach(cleanup);
 
+describe("a skill's percentage in Practice", () => {
+  const skill = (name: RegExp) => screen.getByRole("link", { name });
+  const wrong = (slug: string, of: number) =>
+    saveTopicAnswers(Object.fromEntries(findPoolTopic(slug)!.questions.slice(0, of).map((q) => [q.id, { answer: "987", checked: true, seconds: 5 }])));
+
+  it("stands under its name, from three answers on, with the tests and daily questions counted", () => {
+    wrong("area-and-volume", 2);
+    const q = questions[20];
+    saveDailyAttempt("2026-12-03", { questionId: q.id, answer: right(q), correct: true });
+    visit("/practice");
+    const circles = skill(/^Practice Circles/);
+    expect(circles).toHaveTextContent(`10 of ${questions.length} done`);
+    expect(circles).toHaveTextContent("45% right"); // 5 of 11
+    expect(circles).toHaveAccessibleName(`Practice Circles, 10 of ${questions.length} done, 45% right`);
+    expect(skill(/^Practice Area and volume/)).toHaveTextContent("0 of 2 right");
+    // Never tried: nothing to say
+    expect(skill(/^Practice Percentages$/)).not.toHaveTextContent("right");
+  });
+
+  it("waits until an answer is checked, and leaves mistake reviews out", () => {
+    const [q] = findPoolTopic("percentages")!.questions;
+    saveTopicAnswers({ [q.id]: { answer: right(q), checked: false, seconds: 5 } });
+    answerMistake(questions[4].id, true, "2026-12-02");
+    visit("/practice");
+    expect(skill(/^Practice Percentages/)).not.toHaveTextContent("right");
+    expect(skill(/^Practice Circles/)).toHaveTextContent("40% right");
+  });
+});
+
 describe("a topic's percentage", () => {
   it("stays what it was on the first tries when mistakes are reviewed, right or wrong", () => {
     const [a, b, c] = questions.slice(4, 7).map(({ id }) => id);
@@ -42,7 +71,7 @@ describe("a topic's percentage", () => {
     visit("/progress");
     expect(geometry()).toHaveTextContent("4 of 10 right");
     visit("/practice");
-    expect(screen.getByText("40% right")).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 3, name: "Geometry and Trigonometry" }).parentElement).toHaveTextContent("40% right");
     visit("/app");
     expect(screen.getByText("Needs work · 4 of 10 right")).toBeInTheDocument();
   });

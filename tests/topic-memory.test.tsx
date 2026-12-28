@@ -112,7 +112,7 @@ describe("a topic remembers your place", () => {
   it("shows how far each topic is on the Practice page", () => {
     saveTopicAnswers({ [first.id]: entry(first), [second.id]: entry(second, false) });
     visit("/practice#skills");
-    const link = screen.getByRole("link", { name: `Practice Boundaries, 2 of ${total} done` });
+    const link = screen.getByRole("link", { name: `Practice Boundaries, 2 of ${total} done, 1 of 2 right` });
     expect(link).toHaveTextContent(`2 of ${total} done`);
     expect(screen.getByRole("link", { name: "Practice Transitions" })).toHaveTextContent(/\d+ questions/);
   });
