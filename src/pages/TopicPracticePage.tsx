@@ -50,7 +50,7 @@ function FixMissed({ topic, onExit }: { topic: PoolTopic; onExit: () => void }) 
 }
 
 /** Counts a checked answer for the day, and keeps a miss for the next one */
-function countAnswer(question: { id: string }, _answer: string | null, correct: boolean) {
+export function countAnswer(question: { id: string }, _answer: string | null, correct: boolean) {
   const today = toIsoDay(new Date());
   recordActivity(today, 1);
   if (!correct) {
@@ -59,7 +59,7 @@ function countAnswer(question: { id: string }, _answer: string | null, correct: 
   }
 }
 
-const KEPT = { load: loadTopicAnswers, save: saveTopicAnswers, loadMarks: loadTopicMarks, saveMarks: saveTopicMarks };
+export const KEPT = { load: loadTopicAnswers, save: saveTopicAnswers, loadMarks: loadTopicMarks, saveMarks: saveTopicMarks };
 
 /** The day's questions of a skill, from where the student left off */
 function TodaysPractice({ topic }: { topic: PoolTopic }) {

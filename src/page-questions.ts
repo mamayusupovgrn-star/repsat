@@ -7,6 +7,7 @@ import { currentPracticeTest } from "./practice-test/store";
 import { loadDailyAttempts, pickDailyQuestion } from "./progress/daily";
 import { toIsoDay } from "./progress/dates";
 import { learnedMistakes, loadMistakes } from "./progress/mistakes";
+import { firstRandom } from "./progress/random-practice";
 import { getCompletedRunById } from "./storage/storage-service";
 
 /** The questions whose text a page shows */
@@ -21,6 +22,8 @@ function shownOn({ pathname, search }: { pathname: string; search: string }): st
   }
   const slug = at("/practice/topic/:slug")?.slug;
   if (slug) return ids(findPoolTopic(slug)?.questions);
+  const section = at("/practice/random/:section")?.section;
+  if (section === "rw" || section === "math") return [firstRandom(section).id];
   if (at("/daily")) {
     const today = toIsoDay(new Date());
     const answered = loadDailyAttempts()[today]?.questionId;

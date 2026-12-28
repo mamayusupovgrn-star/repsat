@@ -3679,6 +3679,61 @@ html:has(.t-break) {
   overflow-wrap: anywhere;
 }
 
+/* Practice: random questions from every skill of a section */
+.pr-piles {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 28px;
+}
+
+.pr-piles + .pr-section {
+  margin-top: 72px;
+}
+
+.pr-pile {
+  display: grid;
+}
+
+.pr-pile > span {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  min-height: 190px;
+  padding: 26px 28px 24px;
+  border-radius: 26px;
+  background-color: var(--tint);
+}
+
+.pr-pile > span,
+.pr-pile::before,
+.pr-pile::after {
+  transition: transform 0.45s var(--move);
+}
+
+.pr-pile strong {
+  margin-top: auto;
+  padding-top: 24px;
+  font-size: 28px;
+  font-weight: 600;
+  line-height: 1.12;
+  letter-spacing: -0.028em;
+}
+
+.pr-pile .a-sub {
+  margin-top: 6px;
+}
+
+/* The pile opens a little under the pointer, and gives way when pressed */
+@media (hover: hover) {
+  .pr-pile:hover > span { transform: translateY(-5px); }
+  .pr-pile:hover::before { transform: translateY(1px) rotate(-1.2deg); }
+  .pr-pile:hover::after { transform: translateY(5px) rotate(1.4deg); }
+}
+
+.pr-pile:active > span {
+  transform: translateY(4px);
+}
+
 /* All learned: the rings close, spin and become the medal */
 .a-ring-won {
   width: 300px;
@@ -4189,7 +4244,45 @@ button.v-tile:active {
 }
 
 /* By difficulty: the same height for every level, so the switch stays under the finger */
-.q-list:has(.v-switch) {
+/* Random practice: the level of the questions to come */
+.q-next {
+  flex: none;
+  margin-top: 14px;
+}
+
+.q-next p {
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+.q-list .q-next .v-switch {
+  margin-top: 8px;
+}
+
+/* Over the buttons, where it is seen on a phone too */
+.a-test-stuck {
+  position: absolute;
+  right: 12px;
+  bottom: calc(100% + 10px);
+  max-width: min(400px, 100% - 24px);
+  padding: 12px 18px;
+  border-radius: 16px;
+  background-color: var(--ink);
+  color: var(--on-ink);
+  font-size: 15px;
+  line-height: 1.4;
+  animation: uiRise 0.5s var(--move);
+}
+
+.a-test-btn[aria-busy="true"] {
+  animation: uiWait 0.9s ease-in-out infinite alternate;
+}
+
+@keyframes uiWait {
+  to { opacity: 0.45; }
+}
+
+.q-list:has(> .v-switch) {
   height: 640px;
 }
 
@@ -4730,6 +4823,25 @@ button.v-tile:active {
   .a-ring-row {
     grid-template-columns: minmax(0, 1fr);
   }
+
+  .pr-piles {
+    gap: 12px;
+  }
+
+  .pr-piles + .pr-section {
+    margin-top: 52px;
+  }
+
+  .pr-pile > span {
+    min-height: 164px;
+    padding: 18px 18px 16px;
+    border-radius: 22px;
+  }
+
+  .pr-pile strong { font-size: 22px; }
+  .pr-pile .a-sub { font-size: 14px; }
+  .a-last.pr-pile::before { right: 14px; left: 14px; }
+  .a-last.pr-pile::after { right: 28px; left: 28px; }
 
   .a-ring-counts {
     gap: 22px;
@@ -5457,7 +5569,7 @@ button.v-tile:active {
     overflow: visible;
   }
 
-  .q-list:has(.v-switch) {
+  .q-list:has(> .v-switch) {
     height: auto;
   }
 }

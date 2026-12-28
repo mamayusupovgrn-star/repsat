@@ -14,6 +14,8 @@ export const PAGES = {
     "Practice",
     "Take a full adaptive digital SAT practice test with a score estimate, build a test at one difficulty, take a timed Reading and Writing or Math module, or drill one of 29 skills with original questions.",
   ],
+  "/practice/random/rw": ["Random Reading and Writing questions"],
+  "/practice/random/math": ["Random Math questions"],
   "/daily": ["Daily question", "One original digital SAT question a day, about two minutes, with the explanation right after you answer."],
   "/mistakes": ["Mistakes"],
   "/mistakes/review": ["Review mistakes"],

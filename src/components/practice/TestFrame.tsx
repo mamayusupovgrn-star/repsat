@@ -30,6 +30,8 @@ export interface TestFrameProps {
   onSelect: (index: number) => void;
   /** Goes to a random question of a level */
   onRandom: QuestionNavigatorProps["onRandom"];
+  /** Questions without an end: no total to show */
+  nextLevel: QuestionNavigatorProps["nextLevel"];
   onFinish: () => void;
   onExit: () => void;
   /** An answer was checked, or left behind */
@@ -62,6 +64,7 @@ export function TestFrame({
   onToggleReference,
   onSelect,
   onRandom,
+  nextLevel,
   onFinish,
   onExit,
   answered,
@@ -190,13 +193,19 @@ export function TestFrame({
               ref={pillRef}
               type="button"
               className="a-test-pill a-num"
-              aria-label={`Question ${index + 1} of ${items.length}`}
+              aria-label={`Question ${index + 1}${nextLevel ? "" : ` of ${items.length}`}`}
               aria-expanded={listOpen}
               aria-controls="practice-questions"
               onClick={() => setListOpen(!listOpen)}
             >
-              <span>Question </span>
-              {index + 1} of {items.length}
+              {nextLevel ? (
+                `Question ${index + 1}`
+              ) : (
+                <>
+                  <span>Question </span>
+                  {index + 1} of {items.length}
+                </>
+              )}
               {listOpen ? <ChevronDown size={16} aria-hidden="true" /> : <ChevronUp size={16} aria-hidden="true" />}
             </button>
             <QuestionNavigator
@@ -207,6 +216,7 @@ export function TestFrame({
               doneLabel={finishLabel}
               onSelectQuestion={onSelect}
               onRandom={onRandom}
+              nextLevel={nextLevel}
               onGoToCheckYourWork={onFinish}
               onClose={() => setListOpen(false)}
               triggerRef={pillRef}

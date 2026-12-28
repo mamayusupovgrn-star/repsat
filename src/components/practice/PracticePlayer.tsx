@@ -1,5 +1,6 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, X } from "lucide-react";
+import { findPoolTopic, skillOf } from "../../data/pool";
 import type { Question, QuestionAsset } from "../../data/schemas/question-schema";
 import { addOrReplaceHighlight, deleteHighlight, updateHighlight, type HighlightRecord } from "../../engine/highlight-engine";
 import { gradeSingleQuestion } from "../../engine/scoring-engine";
@@ -25,7 +26,7 @@ import { dockHeight, type PanelPlace } from "../tools/FloatingPanel";
 import { GraphingCalculator } from "../tools/GraphingCalculator";
 import { ReferenceSheetModal } from "../tools/ReferenceSheetModal";
 import { useKeptGraph } from "../tools/useKeptGraph";
-import { DIFFICULTY, type LEVELS } from "./difficulty";
+import { DIFFICULTY, LEVELS } from "./difficulty";
 import { useReviewStep } from "../summary/useReviewStep";
 import { PracticeResults, type PracticeResultsProps } from "./PracticeResults";
 
@@ -71,6 +72,7 @@ export function Feedback({
   correct,
   note,
   learned,
+  skill,
 }: {
   question: Question;
   answer: string | null;
@@ -78,6 +80,8 @@ export function Feedback({
   note?: string;
   /** Shown in place of the note when this answer was a mistake's last step */
   learned?: ReactNode;
+  /** Named here when the question was one of many skills */
+  skill?: string;
 }) {
   const [verdict, ...rest] = resultSentence(question, answer, correct).split(" ");
   return (
@@ -86,6 +90,7 @@ export function Feedback({
         <strong data-correct={correct}>{verdict}</strong> {rest.join(" ")}
       </p>
       {learned ?? (note && <p className="a-result-note">{note}</p>)}
+      {skill && <p className="a-result-note">Skill: {skill}</p>}
       <section className="a-explain" aria-labelledby={`explain-${question.id}`}>
         <h3 id={`explain-${question.id}`} className="a-explain-head">
           Explanation
@@ -129,7 +134,20 @@ export interface PracticePlayerProps {
   lesson?: string;
   /** Lists the questions by difficulty, with a way to a random one of a level */
   byLevel?: boolean;
+  /** Questions of many skills: each one's skill is named only once it is checked, as the test never tells it */
+  mixed?: boolean;
+  /** Questions without an end: `questions` holds the first, and each next one is drawn when it is needed */
+  draw?: {
+    /** How many are left of each level */
+    left: () => Record<Level, number>;
+    /** Nothing when none is left, or when it can't be downloaded */
+    next: (level?: Level) => Question | undefined | Promise<Question | undefined>;
+  };
 }
+
+type Level = (typeof LEVELS)[number];
+
+const NO_MARKS: TopicMarks = { flagged: false, crossedOut: [], highlights: [] };
 
 interface Graded {
   correct: boolean;
@@ -144,14 +162,16 @@ const isAnswered = (answer: string | null | undefined) => Boolean(answer && answ
  * unchecked are graded when the set ends or is left, and unanswered ones are skipped.
  * A one-question set (the daily question) is Check, then finish.
  */
-export function PracticePlayer({ title, questions, onResult, onExit, finishLabel, after, memory, onFix, nextSkill, lesson, byLevel }: PracticePlayerProps) {
+export function PracticePlayer({ title, questions: given, onResult, onExit, finishLabel, after, memory, onFix, nextSkill, lesson, byLevel, mixed, draw }: PracticePlayerProps) {
+  const [drawn, setDrawn] = useState(given);
+  const questions = draw ? drawn : given;
   const [remembered] = useState(() => {
     const saved = memory?.load() ?? {};
     return questions.map(({ id }) => saved[id]);
   });
   const [rememberedMarks] = useState(() => {
     const saved = memory?.loadMarks?.() ?? {};
-    return questions.map(({ id }): TopicMarks => saved[id] ?? { flagged: false, crossedOut: [], highlights: [] });
+    return questions.map(({ id }): TopicMarks => saved[id] ?? NO_MARKS);
   });
   const [index, setIndex] = useState(
     () => nextLeft(remembered.map(Boolean), lastGiven(remembered)) ?? Math.max(0, remembered.findIndex((entry) => !entry.checked)),
@@ -169,7 +189,7 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
   const [finished, setFinished] = useState(() => remembered.every((entry) => (entry ? entry.checked : memory?.atResults)));
   const lastAnswered = useRef(lastGiven(remembered));
   // Random questions of one level, until a number is chosen from the list. `trail` is the way back.
-  const [random, setRandom] = useState<{ level: (typeof LEVELS)[number]; trail: number[] } | null>(null);
+  const [random, setRandom] = useState<{ level: Level; trail: number[] } | null>(null);
   // Where a mistake was just learned: its animation plays there once
   const [justLearned, setJustLearned] = useState<number | "end" | null>(null);
   // A question opened from the results is a step of its own, so the browser's Back button returns to them
@@ -180,7 +200,7 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
   // One calculator for the whole set, as on the test: what the student typed or graphed stays between questions
   const [calculatorOpen, setCalculatorOpen] = useState(false);
   const [calculatorState, setCalculatorState] = useState(INITIAL_CALCULATOR_STATE);
-  const graphRef = useKeptGraph(`${title}:${questions[0]?.id}`);
+  const graphRef = useKeptGraph(`${title}:${given[0]?.id}`);
   const [calculatorPlace, setCalculatorPlace] = useState<PanelPlace | null>(null);
   const [referencePlace, setReferencePlace] = useState<PanelPlace | null>(null);
   const [referenceOpen, setReferenceOpen] = useState(false);
@@ -190,6 +210,10 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
   const [highlighting, setHighlighting] = useState(true);
   const [zoomed, setZoomed] = useState<{ asset: QuestionAsset; from: HTMLElement | null } | null>(null);
   const pillRef = useRef<HTMLButtonElement>(null);
+  // Drawing: the level asked for, a question on its way, and one that didn't come
+  const [wanted, setWanted] = useState<Level>();
+  const [waiting, setWaiting] = useState(false);
+  const [stuck, setStuck] = useState(false);
   const [lessonOpen, setLessonOpen] = useState(false);
   const lessonPlace = useLessonPlace();
   const closeLesson = useCallback(() => setLessonOpen(false), []);
@@ -201,7 +225,9 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
   const answer = answers[index];
   const result = graded[index];
   const isLast = index === questions.length - 1;
-  const single = questions.length === 1;
+  const single = questions.length === 1 && !draw;
+  const topic = mixed ? findPoolTopic(skillOf(question.id) ?? "") : undefined;
+  const lessonSlug = topic?.slug ?? lesson;
 
   // A stopwatch per question, paused once it's graded and while the lesson hides it
   const hidden = lessonOpen && !lessonPlace;
@@ -261,6 +287,9 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
   const goTo = (at: number) => {
     setIndex(at);
     setJustLearned(null);
+    setStuck(false);
+    // The next question's lesson would tell its skill
+    if (mixed) setLessonOpen(false);
     setCrossOutMode(false);
     window.scrollTo?.({ top: 0 });
   };
@@ -278,10 +307,59 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
     const all = graded.map((g, i) => g ?? (isAnswered(answers[i]) ? grade(i) : undefined));
     setGraded(all);
     setJustLearned(all.some((g, i) => g?.learned && !graded[i]) ? "end" : null);
+    return all;
+  };
+
+  /** Puts a drawn question at a place: the next one, or that of a question left untouched */
+  const place = (at: number, drawnQuestion: Question) => {
+    const put = <T,>(value: T) => (list: T[]) => [...list.slice(0, at), value, ...list.slice(at + 1)];
+    const marks = memory?.loadMarks?.()[drawnQuestion.id] ?? NO_MARKS;
+    keptMarks.current = put(marks)(keptMarks.current);
+    kept.current = put<(typeof kept.current)[number]>(undefined!)(kept.current);
+    setDrawn(put(drawnQuestion));
+    setAnswers(put<string | null>(null));
+    setGraded(put<Graded | undefined>(undefined));
+    setCrossedOut(put(marks.crossedOut));
+    setBookmarked(put(marks.flagged));
+    setHighlights(put(marks.highlights));
+    setSeconds(put(0));
+    goTo(at);
+  };
+
+  const drawTo = (at: number, level?: Level) => {
+    if (waiting) return;
+    const arrive = (next: Question | undefined) => {
+      setWaiting(false);
+      if (next) place(at, next);
+      else setStuck(true);
+    };
+    const next = draw!.next(level);
+    if (!(next instanceof Promise)) return arrive(next);
+    setWaiting(true);
+    void next.then(arrive);
+  };
+
+  /** Drawn questions that were skipped are not part of the results: they come again another time */
+  const dropSkipped = (all: Array<Graded | undefined>) => {
+    const done = all.flatMap((g, i) => (g ? [i] : []));
+    const places = done.length > 0 ? done : [index];
+    const only = <T,>(list: T[]) => places.map((i) => list[i]);
+    kept.current = only(kept.current);
+    keptMarks.current = only(keptMarks.current);
+    setDrawn(only);
+    setAnswers(only);
+    setGraded(only(all));
+    setCrossedOut(only);
+    setBookmarked(only);
+    setHighlights(only);
+    setSeconds(only);
+    setIndex(places.length - 1);
+    lastAnswered.current = done.length - 1;
   };
 
   const finish = () => {
-    gradeAll();
+    const all = gradeAll();
+    if (draw) dropSkipped(all);
     setRandom(null);
     setFinished(true);
     window.scrollTo?.({ top: 0 });
@@ -302,23 +380,27 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
   };
 
   /** The level's questions without an answer. One already shown comes again only when no other is left. */
-  const leftOf = (level: (typeof LEVELS)[number]) => {
+  const leftOf = (level: Level) => {
     const left = questions.flatMap((q, i) => (q.difficulty === level && i !== index && !graded[i] && !isAnswered(answers[i]) ? [i] : []));
     const unseen = left.filter((i) => !random?.trail.includes(i));
     return unseen.length > 0 ? unseen : left;
   };
-  const goRandom = (level: (typeof LEVELS)[number]) => {
+  const goRandom = (level: Level) => {
     const left = leftOf(level);
     setRandom({ level, trail: [...(random?.trail ?? []), index] });
     goTo(left[Math.floor(Math.random() * left.length)]);
   };
 
-  const atEnd = random ? leftOf(random.level).length === 0 : isLast;
+  const left = draw?.left();
+  const level = wanted && left?.[wanted] ? wanted : undefined;
+  const noneLeft = !left || LEVELS.every((one) => left[one] === 0);
+  const atEnd = random ? leftOf(random.level).length === 0 : isLast && (noneLeft || Boolean(looking));
 
   const next = () => {
     if (single) (after?.go ?? onExit)();
     else if (atEnd) toResults();
     else if (random) goRandom(random.level);
+    else if (isLast) drawTo(index + 1, level);
     else goTo(index + 1);
   };
 
@@ -336,6 +418,7 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
         questions={again}
         finishLabel="Finish practice"
         lesson={lesson}
+        mixed={mixed}
         onExit={onExit}
         after={after}
         onResult={() => {
@@ -391,7 +474,18 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
             window.scrollTo?.({ top: 0, behavior: "instant" });
           }}
           nextSkill={nextSkill}
-          after={after}
+          after={
+            noneLeft
+              ? after
+              : {
+                  label: "Keep going",
+                  go: () => {
+                    setFinished(false);
+                    setLooked(false);
+                    drawTo(questions.length, level);
+                  },
+                }
+          }
           onExit={onExit}
         />
       </PlayerFrame>
@@ -410,7 +504,12 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
       section={question.section}
       single={single}
       seconds={seconds[index]}
-      about={`${question.domain} · ${random ? `Random ${random.level}` : DIFFICULTY[question.difficulty]}`}
+      about={[
+        mixed ? result && topic?.skill : question.domain,
+        random ? `Random ${random.level}` : DIFFICULTY[question.difficulty],
+      ]
+        .filter(Boolean)
+        .join(" · ")}
       index={index}
       items={questions.map((q, i) => ({
         id: q.id,
@@ -439,6 +538,18 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
         goRandom(level);
         pillRef.current?.focus();
       }}
+      nextLevel={
+        left && {
+          value: level,
+          left,
+          onChange: (to) => {
+            setWanted(to);
+            pillRef.current?.focus();
+            const untouched = isLast && !looking && !result && !answered && !bookmarked[index];
+            if (to && untouched && question.difficulty !== to) drawTo(index, to);
+          },
+        }
+      }
       onSelect={(at) => {
         setRandom(null);
         goTo(at);
@@ -447,10 +558,15 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
       onFinish={toResults}
       onExit={leave}
       answered={questions.some((_, i) => graded[i] || (i !== index && isAnswered(answers[i])))}
-      lessonOpen={lesson ? lessonOpen : undefined}
+      lessonOpen={lessonSlug ? lessonOpen : undefined}
       onToggleLesson={() => setLessonOpen(!lessonOpen)}
       actions={
         <>
+          {stuck && (
+            <p className="a-test-stuck" role="alert">
+              The next question didn't load. Check your internet, then try again.
+            </p>
+          )}
           {/* In the place of Check while there is nothing to check, so a phone's bar never holds four buttons */}
           {looking && !isLast && (result || !answered) ? (
             <button type="button" className="a-test-btn" aria-label="Back to results" onClick={backToResults}>
@@ -472,6 +588,7 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
               type="button"
               className="a-test-btn a-test-btn-main"
               aria-label={random && !atEnd ? "Next random question" : undefined}
+              aria-busy={waiting || undefined}
               onClick={next}
             >
               {single || atEnd ? finishLabel : "Next"}
@@ -548,6 +665,7 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
                   answer={answer}
                   correct={result.correct}
                   note={result.note}
+                  skill={topic?.skill}
                   learned={result.learned && <Learned count={1} total={result.learned} fresh={justLearned === index} />}
                 />
               </div>
@@ -555,7 +673,7 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
           </>
         }
       />
-      {lesson && lessonOpen && <LessonPanel slug={lesson} beside={lessonPlace !== null} onClose={closeLesson} />}
+      {lessonSlug && lessonOpen && <LessonPanel slug={lessonSlug} beside={lessonPlace !== null} onClose={closeLesson} />}
       <GraphingCalculator
         isOpen={calculatorOpen && isMath}
         state={calculatorState}

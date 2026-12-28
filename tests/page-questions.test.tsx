@@ -85,6 +85,19 @@ describe("a page loads only the questions it shows", () => {
     cleanup();
   });
 
+  it("loads only small parts for random questions, and the next one ahead of time", async () => {
+    const app = await freshApp();
+    app.open("/practice/random/rw");
+    await screen.findAllByRole("radio");
+    await waitFor(() => expect(loadedCount(app)).toBeGreaterThan(0));
+    expect(loadedCount(app)).toBeLessThanOrEqual(30);
+    for (const n of [2, 3, 4]) {
+      fireEvent.click(screen.getByRole("button", { name: "Next" }));
+      await screen.findByRole("button", { name: `Question ${n}` });
+    }
+    expect(loadedCount(app)).toBeLessThanOrEqual(60);
+  });
+
   it.each(["2026-12-22", "2026-12-23", "2026-12-24", "2026-12-25"])("loads no more than one set for the daily question of %s", async (day) => {
     vi.useFakeTimers({ toFake: ["Date"], now: new Date(`${day}T12:00:00`) });
     const app = await freshApp();

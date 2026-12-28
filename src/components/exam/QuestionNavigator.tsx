@@ -27,6 +27,8 @@ export interface QuestionNavigatorProps {
   doneLabel?: string;
   /** Skill practice only: goes to a question of this level that has no answer yet */
   onRandom?: (level: Level) => void;
+  /** Random practice only: the level of the questions to come */
+  nextLevel?: { value?: Level; left: Record<Level, number>; onChange: (level?: Level) => void };
 }
 
 export function QuestionNavigator({
@@ -40,6 +42,7 @@ export function QuestionNavigator({
   triggerRef,
   doneLabel = "Go to Check Your Work",
   onRandom,
+  nextLevel,
 }: QuestionNavigatorProps) {
   const headingId = useId();
   const [picked, setPicked] = useState<Level>();
@@ -163,6 +166,28 @@ export function QuestionNavigator({
               </button>
             );
           })}
+        </div>
+      )}
+
+      {nextLevel && (
+        <div className="q-next">
+          <p id={`${headingId}-next`}>Next questions</p>
+          <div className="v-switch" role="group" aria-labelledby={`${headingId}-next`}>
+            {[undefined, ...LEVELS].map((one) => (
+              <button
+                key={one ?? "any"}
+                type="button"
+                aria-pressed={one === nextLevel.value}
+                disabled={one && nextLevel.left[one] === 0}
+                onClick={() => {
+                  nextLevel.onChange(one);
+                  onClose();
+                }}
+              >
+                {one ? DIFFICULTY[one] : "Any"}
+              </button>
+            ))}
+          </div>
         </div>
       )}
 

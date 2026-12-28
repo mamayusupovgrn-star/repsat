@@ -11,6 +11,7 @@ import { MistakesPage } from "./pages/MistakesPage";
 import { MistakeReviewPage } from "./pages/MistakeReviewPage";
 import { DailyPage } from "./pages/DailyPage";
 import { TopicPracticePage } from "./pages/TopicPracticePage";
+import { RandomPracticePage } from "./pages/RandomPracticePage";
 import { AboutPage } from "./pages/AboutPage";
 import { LessonPage } from "./pages/LessonPage";
 import { PrivacyPage } from "./pages/PrivacyPage";
@@ -46,8 +47,8 @@ export function loader({ request }: { request: Request }): Promise<unknown> | nu
   // First, so the mistakes of older runs are in the queue when their text is picked
   if (!backfilled) backfilled = backfillFromHistory();
   const url = new URL(request.url);
-  // Inside a topic, an answer that wasn't checked can still be changed
-  if (!matchPath("/practice/topic/:slug", url.pathname)) settleTopicAnswers();
+  // While practicing, an answer that wasn't checked can still be changed
+  if (!matchPath("/practice/:kind/:name", url.pathname)) settleTopicAnswers();
   if (!matchPath("/mistakes/review", url.pathname) && url.searchParams.get("view") !== "fix") settleReviewAnswers();
   return loadPageQuestions(url) ?? null;
 }
@@ -101,6 +102,22 @@ export default function App() {
         element={
           <PageTransition>
             <TopicPracticePage />
+          </PageTransition>
+        }
+      />
+      <Route
+        path="/practice/random/rw"
+        element={
+          <PageTransition>
+            <RandomPracticePage key="rw" section="rw" title="Random Reading and Writing" />
+          </PageTransition>
+        }
+      />
+      <Route
+        path="/practice/random/math"
+        element={
+          <PageTransition>
+            <RandomPracticePage key="math" section="math" title="Random Math" />
           </PageTransition>
         }
       />

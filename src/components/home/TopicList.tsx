@@ -1,4 +1,5 @@
 import { Row } from "../app/Row";
+import { RandomPiles } from "./RandomPiles";
 import { POOL_TOPICS } from "../../data/pool";
 import type { CompletedRunRecord } from "../../storage/storage-schema";
 import { loadDailyAnswers } from "../../progress/daily-answers";
@@ -12,7 +13,7 @@ export function TopicList({ runs }: { runs: CompletedRunRecord[] }) {
   const graded = gradeAll(runs, answers, loadDailyAnswers());
   const stats = statsOf(graded);
 
-  return SECTION_DOMAINS.map(({ title, domains }) => (
+  const sections = SECTION_DOMAINS.map(({ title, domains }) => (
     <section key={title} className="pr-section" aria-label={`${title} skills`}>
       <h2 className="a-section-title">{title}</h2>
       {domains.map((domain) => {
@@ -47,4 +48,10 @@ export function TopicList({ runs }: { runs: CompletedRunRecord[] }) {
       })}
     </section>
   ));
+  return (
+    <>
+      <RandomPiles />
+      {sections}
+    </>
+  );
 }
