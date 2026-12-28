@@ -205,28 +205,45 @@ export function dueMistakeIds(queue: MistakeQueue, today: string): string[] {
 
 /** About as many reviews as a day has room for next to a test */
 export const DAILY_REVIEWS = 10;
+/** With more than this many due, reviews take the place of some new questions */
+const MANY_DUE = 20;
 
-/** How many reviews a day asks for: few on the day before the SAT, and none on test day */
-export function reviewsFor(today: string): number {
-  const moment = satMoment(loadTestDate(), today);
-  return moment === "before" ? 5 : moment === "test" ? 0 : DAILY_REVIEWS;
+function answeredToday(queue: MistakeQueue, today: string): number {
+  const waiting = Object.entries(queue).filter(([id, { reviewedOn }]) => reviewedOn === today && findQuestionInfo(id)).length;
+  return waiting + learnedMistakes().filter(({ learnedOn }) => learnedOn === today).length;
 }
 
-/** Today's reviews: at most the day's number with the ones already answered today, longest due first. The rest wait. */
+/**
+ * How many reviews and skill questions a day asks for: 10 and 10, or 15 and 5 while many reviews are due.
+ * Few reviews on the day before the SAT, and none on test day.
+ */
+export function dayShare(queue: MistakeQueue, today: string): { reviews: number; practice: number } {
+  // With the ones already answered today, or the numbers would change in the middle of a day
+  const due = dueMistakeIds(queue, today).filter(findQuestionInfo).length + answeredToday(queue, today);
+  const swapped = due > MANY_DUE ? 5 : 0;
+  const moment = satMoment(loadTestDate(), today);
+  return { reviews: moment === "before" ? 5 : moment === "test" ? 0 : DAILY_REVIEWS + swapped, practice: 10 - swapped };
+}
+
+/** Today's reviews: at most the day's number with the ones already answered today. The rest wait. */
 export function todaysReviews(queue: MistakeQueue, today: string): { ids: string[]; done: number; waiting: number } {
-  const answered = Object.entries(queue).filter(([id, { reviewedOn }]) => reviewedOn === today && findQuestionInfo(id)).length;
-  const done = answered + learnedMistakes().filter(({ learnedOn }) => learnedOn === today).length;
+  const done = answeredToday(queue, today);
   // The sections take turns within a day, or one test's Reading and Writing would hold back its Math
   const seen: Record<string, number> = {};
   const due = dueMistakeIds(queue, today)
     .flatMap((id) => {
-      const { dueOn } = queue[id];
+      const { dueOn, reviewedOn, box } = queue[id];
       const section = findQuestionInfo(id)?.section;
-      return section ? [{ id, dueOn, turn: (seen[dueOn + section] = (seen[dueOn + section] ?? 0) + 1) }] : [];
+      return section ? [{ id, dueOn, isNew: !reviewedOn && box === 1, turn: (seen[dueOn + section] = (seen[dueOn + section] ?? 0) + 1) }] : [];
     })
-    .sort((a, b) => a.dueOn.localeCompare(b.dueOn) || a.turn - b.turn)
+    .sort((a, b) => a.dueOn.localeCompare(b.dueOn) || a.turn - b.turn);
+  // New mistakes and ones reviewed before take turns too, longest due first, or a new one would wait for weeks
+  const turns = { new: 0, before: 0 };
+  const ids = due
+    .map(({ id, isNew }) => ({ id, turn: isNew ? 2 * turns.new++ : 2 * turns.before++ + 1 }))
+    .sort((a, b) => a.turn - b.turn)
+    .slice(0, Math.max(0, dayShare(queue, today).reviews - done))
     .map(({ id }) => id);
-  const ids = due.slice(0, Math.max(0, reviewsFor(today) - done));
   return { ids, done, waiting: due.length - ids.length };
 }
 

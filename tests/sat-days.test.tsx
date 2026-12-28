@@ -197,6 +197,12 @@ describe("the week after", () => {
   });
 });
 
+it("reviews stay few around the SAT, also when many are due", () => {
+  const many = POOL_TOPICS[0].questions.slice(0, 30).map(({ id }) => id);
+  addMistakes(many, "2027-03-01");
+  expect([4, 5, 6, 7].map((day) => todaysReviews(loadMistakes(), `2027-03-0${day}`).ids.length)).toEqual([15, 5, 0, 15]);
+});
+
 it("reviews are ten again on other days", () => {
   addMistakes(ids, "2027-03-01");
   expect([4, 5, 6, 7].map((day) => todaysReviews(loadMistakes(), `2027-03-0${day}`).ids.length)).toEqual([10, 5, 0, 10]);

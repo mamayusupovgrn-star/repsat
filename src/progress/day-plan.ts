@@ -8,16 +8,13 @@ import { loadActiveRun, loadRunHistory, loadTestDate } from "../storage/storage-
 import { loadDailyAttempts } from "./daily";
 import { loadDailyAnswers } from "./daily-answers";
 import { toIsoDay } from "./dates";
-import { loadMistakes, todaysReviews } from "./mistakes";
+import { dayShare, loadMistakes, todaysReviews } from "./mistakes";
 import { nextUp } from "./next-test";
 import { loadSatDays, satMoment } from "./sat-days";
 import { gradeAll } from "./stats";
 import { isTaken, listTests, testResult } from "./test-list";
 import { lastGiven, loadTopicAnswers, nextLeft, type SavedTopicAnswers } from "./topic-answers";
 import { skillToPractice } from "./weak-skills";
-
-/** How many skill questions a day asks for */
-export const DAILY_PRACTICE = 10;
 
 export interface PlanStep {
   key: "test" | "daily" | "mistakes" | "skill";
@@ -55,7 +52,7 @@ function practicedOn(day: string, answers: SavedTopicAnswers) {
   }).sort((a, b) => b.last - a.last);
 }
 
-/** The day's questions of a skill: the ones answered today, and as many more as ten still needs */
+/** The day's questions of a skill: the ones answered today, and as many more as the day still asks for */
 export function todaysQuestions(topic: PoolTopic, now: Date): QuestionInfo[] {
   const today = toIsoDay(now);
   const answers = loadTopicAnswers();
@@ -68,7 +65,7 @@ export function todaysQuestions(topic: PoolTopic, now: Date): QuestionInfo[] {
   return [...topic.questions.keys()]
     .map((i) => (start + i) % topic.questions.length)
     .filter((i) => !saved[i] || isToday[i])
-    .slice(0, Math.max(0, DAILY_PRACTICE - elsewhere))
+    .slice(0, Math.max(0, dayShare(loadMistakes(), today).practice - elsewhere))
     .sort((a, b) => a - b)
     .map((i) => topic.questions[i]);
 }
@@ -101,7 +98,8 @@ export function dayPlan(runs: CompletedRunRecord[], now: Date): { steps: PlanSte
     to: "/daily",
   });
 
-  const reviews = todaysReviews(loadMistakes(), today);
+  const queue = loadMistakes();
+  const reviews = todaysReviews(queue, today);
   const reviewTotal = reviews.done + reviews.ids.length;
   if (reviewTotal > 0) {
     steps.push({
@@ -144,7 +142,8 @@ export function dayPlan(runs: CompletedRunRecord[], now: Date): { steps: PlanSte
   const practiced = practicedOn(today, answers);
   const count = practiced.reduce((sum, skill) => sum + skill.count, 0);
   const lastSkill = practiced.at(0)?.topic;
-  const finished = count >= DAILY_PRACTICE;
+  const { practice } = dayShare(queue, today);
+  const finished = count >= practice;
   // Goes on with the skill that was started today
   const skill =
     lastSkill && (finished || lastSkill.questions.some(({ id }) => !answers[id]))
@@ -158,9 +157,9 @@ export function dayPlan(runs: CompletedRunRecord[], now: Date): { steps: PlanSte
   steps.push({
     key: "skill",
     title: skill.skill,
-    side: sideOf(count, DAILY_PRACTICE, `${count} done`),
+    side: sideOf(count, practice, `${count} done`),
     done: count,
-    total: DAILY_PRACTICE,
+    total: practice,
     to: `/practice/topic/${skill.slug}${finished ? "" : "?today=1"}`,
   });
   return { steps, more };

@@ -124,7 +124,7 @@ describe("Today after every set", () => {
 describe("reviews a day", () => {
   const ids = POOL_TOPICS[0].questions.slice(0, 13).map(({ id }) => id);
 
-  it("are ten at most, the oldest first, and the rest wait", () => {
+  it("are ten at most, the oldest first among the new ones, and the rest wait", () => {
     addMistakes(ids.slice(3), today);
     addMistakes(ids.slice(0, 3), "2020-01-01");
     const { ids: first, done, waiting } = todaysReviews(loadMistakes(), today);
@@ -141,6 +141,20 @@ describe("reviews a day", () => {
     addMistakes([rw[0], math[5]], "2020-01-01");
     const share = todaysReviews(loadMistakes(), today).ids;
     expect(share).toEqual([rw[0], math[5], rw[1], math[0], rw[2], math[1], rw[3], math[2], rw[4], math[3]]);
+  });
+
+  it("are half new ones and half that were reviewed before, or one kind when the other runs out", () => {
+    const [old, fresh] = [ids.slice(0, 7), ids.slice(7)];
+    addMistakes(old, "2020-01-01");
+    for (const id of old) answerMistake(id, false, "2020-01-01");
+    // From before the day of a review was kept: a right answer shows that there was one
+    const queue = loadMistakes();
+    delete queue[old[0]].reviewedOn;
+    queue[old[0]].box = 2;
+    addMistakes(fresh, "2020-02-01");
+    const share = todaysReviews({ ...queue, ...Object.fromEntries(fresh.map((id) => [id, loadMistakes()[id]])) }, today).ids;
+    expect(share).toEqual([0, 1, 2, 3, 4].flatMap((i) => [fresh[i], old[i]]));
+    expect(todaysReviews(Object.fromEntries(Object.entries(queue).filter(([id]) => old.includes(id))), today).ids).toEqual(old);
   });
 
   it("count the ones answered today, right, wrong or learned", () => {
@@ -168,7 +182,7 @@ describe("reviews a day", () => {
 
     show("/mistakes/review?today=1");
     expect(screen.getByRole("heading", { level: 1, name: "Done for today. Nice work." })).toBeInTheDocument();
-    expect(screen.getByText("The rest come up in the days after, the oldest first.")).toBeInTheDocument();
+    expect(screen.getByText("The rest come up in the days after.")).toBeInTheDocument();
   });
 
   it("open as ten questions", () => {
@@ -182,5 +196,19 @@ describe("reviews a day", () => {
     show("/mistakes");
     expect(screen.getByText("13 due today")).toBeInTheDocument();
     expect(screen.getByText("13 in your queue · 10 a day is enough")).toBeInTheDocument();
+  });
+
+  it("are fifteen with more than twenty due, on every page", () => {
+    const many = POOL_TOPICS[0].questions.slice(0, 21).map(({ id }) => id);
+    addMistakes(many.slice(0, 20), today);
+    expect(todaysReviews(loadMistakes(), today)).toMatchObject({ ids: { length: 10 }, waiting: 10 });
+    addMistakes(many, today);
+    expect(todaysReviews(loadMistakes(), today)).toMatchObject({ ids: { length: 15 }, waiting: 6 });
+    show("/mistakes");
+    expect(screen.getByText("21 in your queue · 15 a day is enough")).toBeInTheDocument();
+    expect(screen.getByLabelText("15 due")).toBeInTheDocument();
+    cleanup();
+    show("/mistakes/review?today=1");
+    expect(screen.getByText(/of 15$/)).toBeInTheDocument();
   });
 });

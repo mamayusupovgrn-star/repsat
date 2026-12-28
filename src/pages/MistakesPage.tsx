@@ -4,7 +4,7 @@ import { ChevronDown, X } from "lucide-react";
 import { findQuestion } from "../data/questions";
 import type { Question } from "../data/schemas/question-schema";
 import { toIsoDay } from "../progress/dates";
-import { DAILY_REVIEWS, learnedMistakes, loadMistakes, removeMistake, reviewsFor, restoreMistake, type MistakeEntry } from "../progress/mistakes";
+import { DAILY_REVIEWS, dayShare, learnedMistakes, loadMistakes, removeMistake, restoreMistake, type MistakeEntry } from "../progress/mistakes";
 import { Liquid } from "../components/app/Liquid";
 import { DIFFICULTY } from "../components/practice/difficulty";
 import { snippet } from "../components/practice/snippet";
@@ -52,7 +52,7 @@ export function MistakesPage() {
   ].filter(({ rows }) => rows.length > 0);
   const dueIn = (section: string) => due.filter((row) => row.question.section === section).length;
 
-  const enough = reviewsFor(view.today);
+  const { reviews: enough } = dayShare(loadMistakes(), view.today);
   const calm = enough === 0 ? "they can wait today" : enough < DAILY_REVIEWS ? `${enough} is enough today` : `${enough} a day is enough`;
 
   const remove = (id: string) => {

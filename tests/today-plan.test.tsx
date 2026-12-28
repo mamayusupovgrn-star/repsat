@@ -80,6 +80,30 @@ describe("today's practice", () => {
     expect(within(box()).getByRole("link", { name: "Continue Mistakes" })).toHaveAttribute("href", "/mistakes/review?today=1");
   });
 
+  it("swaps five skill questions for five mistakes while many are due, and stays as long", () => {
+    practiced("linear-functions", 0, 10, 4);
+    const missed = of("transitions").slice(0, 21).map(({ id }) => id);
+    addMistakes(missed, "2027-01-10");
+    show("/app");
+    expect(steps()).toEqual(["Daily question1 question", "Mistakes15 questions", "Linear functions5 questions"]);
+    expect(box()).toHaveTextContent("0 of 21 questions done");
+    daily();
+    // The day keeps its numbers, though fewer than twenty are left now
+    missed.slice(0, 15).forEach((id, i) => answerMistake(id, i % 2 === 0, TODAY));
+    show("/app");
+    expect(steps().slice(1)).toEqual(["Mistakes (done)15 reviewed", "Linear functions5 questions"]);
+    fireEvent.click(within(box()).getByRole("link", { name: "Continue Linear functions" }));
+    for (const q of of("linear-functions").slice(10, 15)) {
+      expect(screen.getByText(/of 5$/)).toBeInTheDocument();
+      answer(q);
+      press("Check");
+      fireEvent.click(screen.getByRole("button", { name: /^(Next|See results)$/ }));
+    }
+    press("Back to Today");
+    expect(screen.getByRole("heading", { name: "Done for today" })).toBeInTheDocument();
+    expect(box()).toHaveTextContent("21 of 21 questions done");
+  });
+
   it("counts any skill, and only today's answers", () => {
     practiced("linear-functions", 0, 10, 4);
     practiced("boundaries", 0, 4, 4, NOW - 3_600_000);

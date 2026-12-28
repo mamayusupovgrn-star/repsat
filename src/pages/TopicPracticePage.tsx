@@ -61,7 +61,7 @@ function countAnswer(question: { id: string }, _answer: string | null, correct: 
 
 const KEPT = { load: loadTopicAnswers, save: saveTopicAnswers, loadMarks: loadTopicMarks, saveMarks: saveTopicMarks };
 
-/** The day's ten questions of a skill, from where the student left off */
+/** The day's questions of a skill, from where the student left off */
 function TodaysPractice({ topic }: { topic: PoolTopic }) {
   const navigate = useNavigate();
   const [{ questions, after }] = useState(() => ({ questions: textOf(todaysQuestions(topic, new Date())), after: partAfter("skill") }));
@@ -83,7 +83,7 @@ function TodaysPractice({ topic }: { topic: PoolTopic }) {
 
 /**
  * /practice/topic/<slug>    where the student left off
- *   ?today=1                today's ten questions of it
+ *   ?today=1                today's questions of it
  *   ?view=results           its results, also when questions are left
  *   ?view=fix               the missed questions once more
  */

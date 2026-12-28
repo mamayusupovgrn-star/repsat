@@ -56,7 +56,7 @@ export function MistakeReviewPage() {
           </h1>
           <p className="a-lede">
             {session.waiting > 0
-              ? "The rest come up in the days after, the oldest first."
+              ? "The rest come up in the days after."
               : "Missed questions come back the next day, 3 days later, then 7 days after that."}
           </p>
           <Link to={from.to} className="a-btn a-btn-primary">
