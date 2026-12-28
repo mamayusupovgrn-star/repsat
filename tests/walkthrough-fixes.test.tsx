@@ -128,7 +128,7 @@ describe("the missed questions of a skill", () => {
     visit(PAGE);
     choose(first, false);
     press("Check");
-    expect(screen.getByText("Added to your mistakes. It comes back tomorrow.")).toBeInTheDocument();
+    expect(screen.getByText("Added to your mistakes. It comes back in a day or two.")).toBeInTheDocument();
     expect(loadMistakes()[first.id]).toMatchObject({ box: 1, dueOn: tomorrow });
     expect(todaysReviews(loadMistakes(), today)).toEqual({ ids: [], done: 0, waiting: 0 });
     // Reviews that were answered do count, right or wrong

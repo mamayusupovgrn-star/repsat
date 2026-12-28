@@ -6,7 +6,9 @@ import { skillOf } from "../src/data/pool";
 import { getBankInfo } from "../src/data/questions";
 import type { Question } from "../src/data/schemas/question-schema";
 import { pickDailyQuestion, saveDailyAttempt } from "../src/progress/daily";
+import { recordActivity } from "../src/progress/activity";
 import { addMistakes, answerMistake } from "../src/progress/mistakes";
+import { countAnswer } from "../src/pages/TopicPracticePage";
 import { loadTopicAnswers } from "../src/progress/topic-answers";
 import { DAILY_STORAGE_KEY, MISTAKES_STORAGE_KEY, TOPIC_ANSWERS_STORAGE_KEY, WORDS_STORAGE_KEY } from "../src/storage/storage-schema";
 import { saveCompletedRun, saveTestDate } from "../src/storage/storage-service";
@@ -264,6 +266,73 @@ describe("both subjects", () => {
     practiced("linear-functions", 0, 10, 10, YESTERDAY - 86_400_000);
     show("/app");
     expect(steps()[1]).toBe("Boundaries10 questions");
+  });
+});
+
+describe("the second day", () => {
+  const set = "Math · Set 1";
+  const missed = of("boundaries").slice(0, 4).map(({ id }) => id);
+  /** Yesterday was the first day: Reading and Writing is known, and left four mistakes */
+  const firstDay = () => {
+    practiced("words-in-context", 0, 10, 10);
+    recordActivity("2027-01-13", 10);
+    addMistakes(missed, "2027-01-13", TODAY);
+  };
+
+  it("leaves the first mistakes for the day after, next to a set", () => {
+    firstDay();
+    show("/app");
+    expect(steps()).toEqual(["Daily question1 question", `${set}22 questions`]);
+    expect(screen.queryByLabelText(/ due$/)).toBeNull();
+    // Whoever wants to can still review them
+    show("/mistakes");
+    expect(screen.getByText("4 in your queue · they can wait today")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Review R&W (4)" })).toBeInTheDocument();
+  });
+
+  it("doesn't get longer once the set is taken, and the day after brings them", () => {
+    firstDay();
+    saveCompletedRun({ ...mathSet(1, []), completedAtEpochMs: NOW - 3_600_000 });
+    recordActivity(TODAY, 22);
+    show("/app");
+    expect(steps()).toHaveLength(2);
+    expect(steps()[1]).toContain("(done)");
+    vi.setSystemTime(NOW + 86_400_000);
+    show("/app");
+    expect(steps()[1]).toBe("Mistakes4 questions");
+  });
+
+  it("has them when both subjects are known already, and any later day does too", () => {
+    firstDay();
+    practiced("linear-functions", 0, 10, 4);
+    show("/app");
+    expect(steps()[1]).toBe("Mistakes4 questions");
+    localStorage.removeItem(TOPIC_ANSWERS_STORAGE_KEY);
+    show("/app");
+    expect(steps()[1]).not.toBe("Mistakes4 questions");
+    recordActivity("2027-01-10", 1);
+    show("/app");
+    expect(steps()[1]).toBe("Mistakes4 questions");
+  });
+
+  it("still has a few on the day before the SAT", () => {
+    firstDay();
+    saveTestDate("2027-01-15");
+    show("/app");
+    expect(screen.getByLabelText("4 due")).toBeInTheDocument();
+  });
+
+  it("isn't promised for them on the first one", () => {
+    const [q] = of("boundaries");
+    expect(countAnswer(q, null, false)).toBe("Added to your mistakes. It comes back in a day or two.");
+    saveDailyAttempt(TODAY, { questionId: pickDailyQuestion(TODAY).id, answer: "A", correct: false });
+    show("/app");
+    expect(steps()[0]).toContain("Back soon");
+    show("/mistakes");
+    expect(screen.getByText(/^A miss comes back in a day or two, 3 days later/)).toBeInTheDocument();
+    // From the second day on, tomorrow is true
+    vi.setSystemTime(NOW + 86_400_000);
+    expect(countAnswer(q, null, false)).toBe("Added to your mistakes. It comes back tomorrow.");
   });
 });
 

@@ -8,7 +8,7 @@ import { loadActiveRun, loadRunHistory, loadTestDate } from "../storage/storage-
 import { loadDailyAttempts } from "./daily";
 import { loadDailyAnswers } from "./daily-answers";
 import { toIsoDay } from "./dates";
-import { dayShare, isPiledUp, loadMistakes, todaysReviews } from "./mistakes";
+import { dayShare, loadMistakes, missReturns, todaysReviews } from "./mistakes";
 import { nextSet, nextUp } from "./next-test";
 import { loadSatDays, satMoment } from "./sat-days";
 import { gradeAll } from "./stats";
@@ -118,7 +118,7 @@ function dayQuestions(runs: CompletedRunRecord[], now: Date): { steps: PlanStep[
   steps.push({
     key: "daily",
     title: "Daily question",
-    side: daily ? (daily.correct ? "Right" : isPiledUp(queue, today) ? "Back later" : "Back tomorrow") : questions(1),
+    side: daily ? (daily.correct ? "Right" : { tomorrow: "Back tomorrow", "in a day or two": "Back soon", later: "Back later" }[missReturns(today)]) : questions(1),
     done: daily ? 1 : 0,
     total: 1,
     to: "/daily",

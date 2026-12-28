@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router";
 import App from "../src/App";
 import { getBankInfo } from "../src/data/questions";
 import { currentPracticeTest, loadPracticeTests, practiceTestResult, recordPracticeModule, startPracticeTest } from "../src/practice-test/store";
+import { recordActivity } from "../src/progress/activity";
 import { pickDailyQuestion } from "../src/progress/daily";
 import { addDays, toIsoDay } from "../src/progress/dates";
 import { loadMistakes, todaysReviews } from "../src/progress/mistakes";
@@ -133,6 +134,7 @@ describe("the change since an earlier test", () => {
 
 describe("a missed daily question", () => {
   it("comes back tomorrow, and isn't a review done today", () => {
+    recordActivity(addDays(today, -3), 10);
     show("/daily");
     const question = pickDailyQuestion(today);
     if (question.type === "mcq") fireEvent.click(screen.getAllByRole("radio")[("ABCD".indexOf(question.correctAnswer) + 1) % 4]);

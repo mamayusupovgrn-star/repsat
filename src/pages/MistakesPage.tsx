@@ -4,7 +4,7 @@ import { ChevronDown, X } from "lucide-react";
 import { findQuestion } from "../data/questions";
 import type { Question } from "../data/schemas/question-schema";
 import { dayLabel, toIsoDay } from "../progress/dates";
-import { DAILY_REVIEWS, dayShare, isPiledUp, learnedMistakes, loadMistakes, removeMistake, restoreMistake, todaysReviews, type MistakeEntry } from "../progress/mistakes";
+import { DAILY_REVIEWS, dayShare, isPiledUp, learnedMistakes, loadMistakes, missReturns, removeMistake, restoreMistake, todaysReviews, type MistakeEntry } from "../progress/mistakes";
 import { Liquid } from "../components/app/Liquid";
 import { DIFFICULTY } from "../components/practice/difficulty";
 import { snippet } from "../components/practice/snippet";
@@ -75,7 +75,7 @@ export function MistakesPage() {
           <p className="a-lede">
             {piledUp
               ? "Get a question right three times and it's learned. With this many, each one waits its turn."
-              : "A miss comes back the next day, 3 days later, then 7 days after that. Get it right all three times and it's learned."}
+              : `A miss comes back ${missReturns(view.today) === "tomorrow" ? "the next day" : "in a day or two"}, 3 days later, then 7 days after that. Get it right all three times and it's learned.`}
           </p>
         </div>
       </div>

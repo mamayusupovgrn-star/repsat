@@ -6,7 +6,7 @@ import { recordActivity } from "../progress/activity";
 import { loadDailyAttempts, pickDailyQuestion, saveDailyAttempt } from "../progress/daily";
 import { addDays, toIsoDay } from "../progress/dates";
 import { partAfter } from "../progress/day-plan";
-import { addMistakes, isPiledUp, loadMistakes } from "../progress/mistakes";
+import { addMistakes, missReturns } from "../progress/mistakes";
 import { usePageMeta } from "../components/app/usePageMeta";
 import { PAGES } from "../config/pages";
 
@@ -51,7 +51,7 @@ export function DailyPage() {
         recordActivity(day.today, 1);
         if (!correct) {
           addMistakes([question.id], day.today, addDays(day.today, 1));
-          return `Added to your mistakes. It comes back ${isPiledUp(loadMistakes(), day.today) ? "later" : "tomorrow"} for another try. Your streak still counts.`;
+          return `Added to your mistakes. It comes back ${missReturns(day.today)} for another try. Your streak still counts.`;
         }
         return "Today counts toward your streak.";
       }}

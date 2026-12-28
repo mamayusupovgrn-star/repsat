@@ -53,7 +53,7 @@ export function AboutPage() {
           </li>
           <li>
             Come back for your mistakes. A question you miss returns the next day, then 3 days later, then 7 days
-            after that, until you know it. When a lot of them wait, you get up to 20 a day.
+            after that, until you know it. Your very first ones can wait a day longer. When a lot of them wait, you get up to 20 a day.
           </li>
           <li>
             Take a <Link to="/practice#test">full practice test</Link> to see where you stand: 98 questions in 2 h 14
