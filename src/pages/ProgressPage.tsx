@@ -18,12 +18,13 @@ import { loadReviewAnswers } from "../progress/review-answers";
 import { isTaken, listTests } from "../progress/test-list";
 import { loadTopicAnswers } from "../progress/topic-answers";
 import { usePageMeta } from "../components/app/usePageMeta";
+import { PAGES } from "../config/pages";
 import { forceKeys } from "../sync/runtime";
 import { savedToAccount } from "../sync/status";
 import { useSync } from "../sync/useSync";
 
 export function ProgressPage() {
-  usePageMeta("Progress");
+  usePageMeta(...PAGES["/progress"]);
   const [runs, setRuns] = useState<CompletedRunRecord[]>(() => loadRunHistory().runs);
   const [tests] = useState(loadPracticeTests);
   const [clearDialogOpen, setClearDialogOpen] = useState(false);

@@ -15,7 +15,8 @@
       ]
     }
   ],
-  "rewrites": [{ "source": "/((?!assets/).*)", "destination": "/index.html" }],
+  "trailingSlash": false,
+  "rewrites": [{ "source": "/review/:runId", "destination": "/index.html" }],
   "functions": { "api/keep-awake.js": { "experimentalTriggers": [{ "type": "schedule/v1beta" }] } },
   "schedules": { "keep-awake": { "schedule": "17 */4 * * *", "function": "api/keep-awake" } }
 }

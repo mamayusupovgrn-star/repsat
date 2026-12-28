@@ -9,6 +9,7 @@ import { Liquid } from "../components/app/Liquid";
 import { DIFFICULTY } from "../components/practice/difficulty";
 import { snippet } from "../components/practice/snippet";
 import { usePageMeta } from "../components/app/usePageMeta";
+import { PAGES } from "../config/pages";
 
 function dayLabel(day: string, weekday?: "short"): string {
   const [y, m, d] = day.split("-").map(Number);
@@ -27,7 +28,7 @@ interface Row {
 }
 
 export function MistakesPage() {
-  usePageMeta("Mistakes");
+  usePageMeta(...PAGES["/mistakes"]);
   const [view] = useState(() => {
     const today = toIsoDay(new Date());
     const rows: Row[] = Object.entries(loadMistakes())

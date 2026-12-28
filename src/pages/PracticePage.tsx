@@ -2,6 +2,7 @@ import { useState } from "react";
 import { Link, useLocation } from "react-router";
 import { useRunStarter } from "../components/app/useRunStarter";
 import { usePageMeta } from "../components/app/usePageMeta";
+import { PAGES } from "../config/pages";
 import { ModulePicker } from "../components/home/ModulePicker";
 import { PracticeTestCard } from "../components/home/PracticeTestCard";
 import { TestBuilder } from "../components/home/TestBuilder";
@@ -19,7 +20,7 @@ const TABS = [
 
 /** Four ways to practice, one at a time. The address remembers which, so Back and shared links work. */
 export function PracticePage() {
-  usePageMeta("Practice", "Take a full adaptive digital SAT practice test with a score estimate, build a test at one difficulty, take a timed Reading and Writing or Math module, or drill one of 29 skills with original questions.");
+  usePageMeta(...PAGES["/practice"]);
   const { runs, start, resumeBanner, dialogs } = useRunStarter();
   const { hash } = useLocation();
   // A practice test in progress is what you came back for

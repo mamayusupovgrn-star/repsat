@@ -7,6 +7,7 @@ import { BreakScreen, ModuleOver, ModuleStart, SCREEN_HEADING_ID } from "../comp
 import { PracticeNext } from "../components/summary/PracticeNext";
 import { ScoreHero } from "../components/summary/ScoreHero";
 import { usePageMeta } from "../components/app/usePageMeta";
+import { PAGES } from "../config/pages";
 import { useRunStarter } from "../components/app/useRunStarter";
 import { moduleRunUrl } from "../data/questions";
 import { isLost } from "../engine/timer-engine";
@@ -111,7 +112,7 @@ function Results({ test, fresh }: { test: PracticeTest; fresh: boolean }) {
 }
 
 export function PracticeTestPage() {
-  usePageMeta("Practice test");
+  usePageMeta(...PAGES["/test"]);
   const navigate = useNavigate();
   const [searchParams] = useSearchParams();
   // A module takes this page's place in the history and gives it back at its end, so Back leaves the results at once

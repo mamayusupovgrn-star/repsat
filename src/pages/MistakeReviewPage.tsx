@@ -7,6 +7,7 @@ import { recordActivity } from "../progress/activity";
 import { toIsoDay } from "../progress/dates";
 import { dueMistakeIds, loadMistakes, openReview, PRACTICE_ONLY, todaysReviews } from "../progress/mistakes";
 import { usePageMeta } from "../components/app/usePageMeta";
+import { PAGES } from "../config/pages";
 
 /**
  * /mistakes/review            everything due (moves steps)
@@ -16,7 +17,7 @@ import { usePageMeta } from "../components/app/usePageMeta";
  *   ?id=<id,id>               these queued questions, practice only before their day
  */
 export function MistakeReviewPage() {
-  usePageMeta("Review mistakes");
+  usePageMeta(...PAGES["/mistakes/review"]);
   const navigate = useNavigate();
   const [params] = useSearchParams();
   const [review] = useState(openReview);

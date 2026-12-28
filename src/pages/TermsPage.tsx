@@ -1,9 +1,10 @@
 import { DocLayout, DocSection } from "../components/layout/DocLayout";
 import { usePageMeta } from "../components/app/usePageMeta";
+import { PAGES } from "../config/pages";
 import { SYNC_CONFIGURED } from "../sync/config";
 
 export function TermsPage() {
-  usePageMeta("Terms");
+  usePageMeta(...PAGES["/terms"]);
   return (
     <DocLayout
       title="Terms of Use"

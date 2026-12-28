@@ -7,9 +7,10 @@ import { loadDailyAttempts, pickDailyQuestion, saveDailyAttempt } from "../progr
 import { addDays, toIsoDay } from "../progress/dates";
 import { addMistakes } from "../progress/mistakes";
 import { usePageMeta } from "../components/app/usePageMeta";
+import { PAGES } from "../config/pages";
 
 export function DailyPage() {
-  usePageMeta("Daily question", "One original digital SAT question a day, about two minutes, with the explanation right after you answer.");
+  usePageMeta(...PAGES["/daily"]);
   const navigate = useNavigate();
   // Read once: answering today's question must not swap the screen mid-flow
   const [day] = useState(() => {

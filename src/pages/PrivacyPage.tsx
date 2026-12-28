@@ -1,16 +1,12 @@
 import { DocLayout, DocSection } from "../components/layout/DocLayout";
 import { usePageMeta } from "../components/app/usePageMeta";
+import { PAGES } from "../config/pages";
 import { MAX_SAVED_RUNS } from "../storage/storage-schema";
 import { DESMOS_KEY } from "../config/desmos";
 import { SYNC_CONFIGURED } from "../sync/config";
 
 export function PrivacyPage() {
-  usePageMeta(
-    "Privacy",
-    SYNC_CONFIGURED
-      ? "Repset works without an account and keeps your practice in your own browser. If you sign in, your progress is saved so it follows you. No ads, no tracking of your answers."
-      : "Repset keeps your practice in your own browser. No account, no ads, no tracking of your answers.",
-  );
+  usePageMeta(...PAGES["/privacy"]);
   return (
     <DocLayout
       title="Privacy Note"

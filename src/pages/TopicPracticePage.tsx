@@ -10,6 +10,7 @@ import { gradeAnswer, topicLink } from "../progress/stats";
 import { forgetTopicAnswers, loadTopicAnswers, saveTopicAnswers } from "../progress/topic-answers";
 import { forgetTopicMarks, loadTopicMarks, saveTopicMarks } from "../progress/topic-marks";
 import { usePageMeta } from "../components/app/usePageMeta";
+import { PAGES, TOPIC_PAGES } from "../config/pages";
 
 /** The next skill of the section with questions left, first from the same part of the test */
 function nextSkillAfter(topic: PoolTopic): PoolTopic | undefined {
@@ -58,7 +59,7 @@ export function TopicPracticePage() {
   const topic = findPoolTopic(slug);
   // A new round is a new player, without the answers of the last one
   const [round, setRound] = useState(0);
-  usePageMeta(topic ? `${topic.skill} practice` : null, `${topic ? topic.skill : "Topic"} practice for the digital SAT: ${topic?.questions.length ?? 30} original questions, easy to hard, with an explanation for every answer.`);
+  usePageMeta(...(topic ? TOPIC_PAGES[slug] : PAGES["/practice"]));
   if (!topic) return <Navigate to="/practice" replace />;
 
   const view = params.get("view");

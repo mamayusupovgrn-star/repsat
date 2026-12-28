@@ -1,5 +1,6 @@
 import { createHash } from "node:crypto";
-import { resolve } from "node:path";
+import { mkdir, writeFile } from "node:fs/promises";
+import { dirname, resolve } from "node:path";
 import { defineConfig, runnerImport, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
@@ -95,12 +96,12 @@ self.addEventListener("fetch", (event) => {
   const url = new URL(request.url);
   if (request.method !== "GET" || url.origin !== location.origin) return;
 
-  // Every route is the same single-page app: fresh from the network, the saved copy when offline
+  // Fresh from the network. Offline, every address opens with the saved homepage file: the app draws the rest
   if (request.mode === "navigate") {
     event.respondWith(
       fetch(request)
         .then((response) => {
-          if (response.ok) {
+          if (response.ok && url.pathname === "/") {
             const copy = response.clone();
             caches.open(CACHE).then((cache) => cache.put("/", copy));
           }
@@ -139,11 +140,12 @@ self.addEventListener("fetch", (event) => {
   };
 }
 
-/** Draws the homepage into the built index.html (src/prerender.tsx), so it shows before the app's code loads */
-function prerenderHome(): Plugin {
+/** Draws the homepage into the built index.html, and writes a file for every other page (src/prerender.tsx) */
+function prerender(): Plugin {
   let env: Record<string, unknown> = {};
+  let pages: Record<string, string> = {};
   return {
-    name: "repset-prerender-home",
+    name: "repset-prerender",
     apply: "build",
     configResolved(config) {
       env = config.env;
@@ -158,15 +160,25 @@ function prerenderHome(): Plugin {
             .filter(([key]) => key.startsWith("VITE_"))
             .map(([key, value]) => [`import.meta.env.${key}`, JSON.stringify(value)]),
         );
-        const { module } = await runnerImport<{ prerenderIndexHtml(html: string): string }>(resolve("src/prerender.tsx"), { define });
+        const { module } = await runnerImport<typeof import("./src/prerender")>(resolve("src/prerender.tsx"), { define });
+        pages = module.prerenderPages(html);
         return module.prerenderIndexHtml(html);
       },
+    },
+    async writeBundle({ dir }) {
+      await Promise.all(
+        Object.entries(pages).map(async ([name, html]) => {
+          const file = resolve(dir!, name);
+          await mkdir(dirname(file), { recursive: true });
+          await writeFile(file, html);
+        }),
+      );
     },
   };
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), questionParts(), searchFiles(SITE_URL), serviceWorker(), prerenderHome()],
+  plugins: [react(), tailwindcss(), questionParts(), searchFiles(SITE_URL), serviceWorker(), prerender()],
   test: {
     environment: "jsdom",
     globals: true,

@@ -1,8 +1,9 @@
 import { Link } from "react-router";
 import { usePageMeta } from "../components/app/usePageMeta";
+import { NOT_FOUND_TITLE } from "../config/pages";
 
 export function NotFoundPage() {
-  usePageMeta("Page not found");
+  usePageMeta(NOT_FOUND_TITLE);
   return (
     <div className="a-page a-doc">
       <header>

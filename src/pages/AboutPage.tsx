@@ -6,6 +6,7 @@ import { LegalDisclaimer } from "../components/layout/LegalDisclaimer";
 import { FaqSection } from "../components/home/FaqSection";
 import { feedbackPath, SECONDARY_PHRASE } from "../config/site";
 import { usePageMeta } from "../components/app/usePageMeta";
+import { PAGES } from "../config/pages";
 import { DESMOS_KEY } from "../config/desmos";
 import { CATALOG_TOPICS, POOL_QUESTION_COUNT, TOTAL_QUESTION_COUNT } from "../data/catalog";
 import { MODULE_NUMBERS } from "../data/questions";
@@ -23,7 +24,7 @@ const TOOLS = [
 ];
 
 export function AboutPage() {
-  usePageMeta("How it works", "How Repset works: original digital SAT questions, the test-day tools, and a mistakes list that brings every miss back until you get it right.");
+  usePageMeta(...PAGES["/about"]);
   const { start, notice, dialogs } = useRunStarter();
   return (
     <DocLayout

@@ -1,6 +1,7 @@
 import { type FormEvent, useId, useState } from "react";
 import { Link, useSearchParams } from "react-router";
 import { usePageMeta } from "../components/app/usePageMeta";
+import { PAGES } from "../config/pages";
 import { FEEDBACK_KEY, FEEDBACK_URL } from "../config/feedback";
 
 const TOPICS = ["Something isn't working", "A question looks wrong", "An idea", "Something else"] as const;
@@ -10,7 +11,7 @@ const TOPICS = ["Something isn't working", "A question looks wrong", "An idea", 
  * these four fields and nothing else: a field added here must be added there (supabase/migrations).
  */
 export function FeedbackPage() {
-  usePageMeta("Send feedback");
+  usePageMeta(...PAGES["/feedback"]);
   const [params] = useSearchParams();
   const question = params.get("question") ?? "";
   const id = useId();

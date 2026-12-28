@@ -22,12 +22,13 @@ import { nextUp } from "../progress/next-test";
 import { greetingFor, testsThisWeek } from "../progress/today";
 import { loadTestDate } from "../storage/storage-service";
 import { usePageMeta } from "../components/app/usePageMeta";
+import { PAGES } from "../config/pages";
 
 const SECTION_SIZES = { rw: "27 questions", math: "22 questions" } as const;
 const SECTION_TIMES = { rw: "32 minutes", math: "35 minutes" } as const;
 
 export function TodayPage() {
-  usePageMeta("Today");
+  usePageMeta(...PAGES["/app"]);
   const { activeRun, runs, start, resumeBanner, dialogs } = useRunStarter();
   const [testDate, setTestDate] = useState(loadTestDate);
   const [dateOpen, setDateOpen] = useState(false);
