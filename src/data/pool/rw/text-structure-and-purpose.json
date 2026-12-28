@@ -2254,6 +2254,186 @@
       "explanation": "Choice A is the best answer. The uncle says that the key is lost, yet he unlocks the piano on the same day each year, when the hotel is empty, to play the same few notes. The text suggests that the piano has a meaning that he keeps to himself. Choice B is incorrect because the narrator hears him open and lock the piano every year, so he has the key. Choice C is incorrect because the uncle plays eleven notes once a year, and nothing in the text says that he was ever a musician. Choice D is incorrect because the uncle puts guests off with stories about a lost key, and the scene in March suggests a reason other than strictness."
     },
     {
+      "id": "RW-1365",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Crush a ripe blueberry, and its juice is dark red. There is no blue coloring anywhere in the fruit. What makes the berry look blue is a thin coat of wax on its skin, in which tiny structures scatter blue light. Rub the wax off, and the berry looks almost black. When scientists removed the wax and let it dry on a card, the card itself turned blue.",
+      "prompt": "Which choice best describes the overall structure of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It describes a common belief about a fruit, tests it, and then reports that the belief has been confirmed."
+        },
+        {
+          "id": "B",
+          "text": "It presents two explanations of a fruit's color, compares them, and then argues that both are wrong."
+        },
+        {
+          "id": "C",
+          "text": "It presents a surprising fact about a fruit, explains it, and then gives evidence for the explanation."
+        },
+        {
+          "id": "D",
+          "text": "It explains how a fruit ripens, describes its parts, and then lists several of the ways in which it is used."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The text begins with the surprise that a blueberry contains nothing blue. It then explains that wax scatters blue light, and it ends with evidence: what happens when the wax is removed. Choice A is incorrect because the text shows that the fruit has no blue coloring, and it does not confirm any common belief. Choice B is incorrect because the text gives only one explanation, and it supports that explanation. Choice D is incorrect because the text says nothing about how blueberries ripen or are used."
+    },
+    {
+      "id": "RW-1366",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "The first dictionaries of English listed only difficult words. Their authors saw no reason to explain \"dog\" or \"water\" to people who used these words every day. Later editors decided that a dictionary should contain the whole language, and they soon learned that the common words were the hardest to define. A rare word may need a single line, but a small word such as \"set\" can fill several pages.",
+      "prompt": "Which choice best describes the function of the second sentence in the overall structure of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It criticizes the authors of the first dictionaries for working carelessly."
+        },
+        {
+          "id": "B",
+          "text": "It gives examples of words that later editors would find the hardest to define."
+        },
+        {
+          "id": "C",
+          "text": "It gives the reason that common words were left out of the first dictionaries."
+        },
+        {
+          "id": "D",
+          "text": "It describes a change in what readers wanted from a dictionary over time."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The first sentence says that the first dictionaries listed only difficult words. The second gives the authors' reason: people already knew the common ones. Choice A is incorrect because the sentence reports the authors' thinking, and the text does not call their work careless. Choice B is incorrect because \"dog\" and \"water\" are examples of words that everyone knew. The word that proved hard to define is \"set.\" Choice D is incorrect because the sentence is about the first authors only. The change, which was made by later editors, comes in the third sentence."
+    },
+    {
+      "id": "RW-1367",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Puppet maker Yusra Kallenberg gives every one of her puppets a fault. One has an arm that is too short, and another has a knee that sticks. An audience, she says, soon stops watching a puppet that can do anything. But when a puppet has to struggle to pick up a cup, the whole room leans forward to see whether it will succeed.",
+      "prompt": "Which choice best describes the main purpose of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To show how an artist's audience helped her correct a mistake"
+        },
+        {
+          "id": "B",
+          "text": "To explain why an artist gives her puppets faults on purpose"
+        },
+        {
+          "id": "C",
+          "text": "To argue that puppets hold an audience better than actors do"
+        },
+        {
+          "id": "D",
+          "text": "To describe the steps an artist follows to make a puppet move"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The text says that each puppet has a fault and then gives Kallenberg's reason: an audience pays closer attention to a puppet that has to struggle. Choice A is incorrect because the faults are not mistakes, because Kallenberg gives them to the puppets on purpose. Choice C is incorrect because the text compares two kinds of puppets and does not mention actors. Choice D is incorrect because the text says what the puppets are like, but it does not describe how they are made or moved."
+    },
+    {
+      "id": "RW-1368",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "The following text is from a short story.\n\nEvery morning, Bertil climbed the hill and wound the station clock, although the last train had left nine years before. Nobody had asked him to go on, and nobody had asked him to stop. The children in the village thought it was funny. Then, one January, the power failed for six days, and every telephone in the village went dark. By the second evening, people were coming up the hill, stamping the snow from their boots, to ask Bertil for the time.",
+      "prompt": "Which choice best describes the overall structure of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It describes a disagreement in a village and then the event that finally brings it to an end."
+        },
+        {
+          "id": "B",
+          "text": "It describes a problem in a village and then the different ways in which people try to solve it."
+        },
+        {
+          "id": "C",
+          "text": "It describes a daily habit and then explains how a character first came to have the habit."
+        },
+        {
+          "id": "D",
+          "text": "It describes a habit that seems to have no purpose and then an event that makes it useful."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Bertil winds the clock at a station with no trains, which seems pointless. When the power fails and the telephones go dark, his clock is what tells the village the time. Choice A is incorrect because the children think that Bertil's habit is funny, but the text does not describe a disagreement. Choice B is incorrect because the text begins with Bertil's habit, not with a problem, and people do only one thing: they ask him the time. Choice C is incorrect because the text does not tell how Bertil began to wind the clock."
+    },
+    {
+      "id": "RW-1369",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Since last year, street musicians in the city of Calder Bay have needed a permit. The permits cost nothing, and the city has never refused anyone who applied. Even so, two-thirds of the musicians have disappeared from the streets. The form, it turns out, is nine pages long, must be handed in at an office that closes at three, and has to be filled out again every month.",
+      "prompt": "Which choice best describes the function of the last sentence in the overall structure of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It suggests a reason for the change described in the sentence before it."
+        },
+        {
+          "id": "B",
+          "text": "It gives evidence that the city has refused to give permits to musicians."
+        },
+        {
+          "id": "C",
+          "text": "It explains why the city decided that musicians should need a permit."
+        },
+        {
+          "id": "D",
+          "text": "It describes a change that the city plans to make to its permits."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The third sentence says that most of the musicians have disappeared, even though permits are free. The last sentence suggests why: getting a permit takes a great deal of trouble. Choice B is incorrect because the second sentence says that the city \"has never refused anyone who applied.\" Choice C is incorrect because the text never says why the city began to require permits. Choice D is incorrect because the sentence describes how the permits work now, not a plan to change them."
+    },
+    {
+      "id": "RW-1370",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "A woodpecker may strike a tree twenty times in a second. For years, scientists said that the bird's skull works like a cushion that softens each blow, and some helmets were even designed to copy it. But a cushion would also take away much of the force that the bird needs to break the wood. Recent videos of woodpeckers show that the skull hardly softens the blow at all. It moves as one stiff piece, like the head of a hammer.",
+      "prompt": "Which choice best describes the main purpose of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To describe how the study of woodpeckers has led to better helmets"
+        },
+        {
+          "id": "B",
+          "text": "To explain why woodpeckers strike trees more quickly than other birds"
+        },
+        {
+          "id": "C",
+          "text": "To describe how scientists film the fast movements of woodpeckers"
+        },
+        {
+          "id": "D",
+          "text": "To explain why a long-held idea about woodpeckers seems to be wrong"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The text presents the idea that the skull works like a cushion, gives a reason to doubt it, and then describes videos that show something different. Choice A is incorrect because the text mentions helmets only to show how widely the idea about cushions was accepted. Choice B is incorrect because the text does not compare woodpeckers with other birds. Choice C is incorrect because the text says what the videos show, not how they were made."
+    },
+    {
       "id": "RW-0031",
       "section": "rw",
       "domain": "Craft and Structure",

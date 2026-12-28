@@ -3145,6 +3145,660 @@
       "explanation": "Choice C is the best answer. The passage explains that display structures in living animals develop as an animal nears breeding age. Choice C shows that the crests followed this same pattern: they were small or missing in the young and grew quickly only near adulthood, rather than growing along with the body as a whole. Choice A is incorrect because blood vessel channels like those in heat-releasing structures would support the competing idea that the crests helped shed heat, not Chen's hypothesis. Choice B is incorrect because crests that were already full-sized in young animals don't fit the pattern of display structures described in the passage, so this would weaken Chen's hypothesis. Choice D is incorrect because where the fossils have been found says nothing about what the crests were used for."
     },
     {
+      "id": "RW-1333",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Gray squirrels bury nuts in hundreds of places and dig them up later. Now and then, a squirrel digs a hole, pushes its nose into it, and covers it again while still holding the nut in its mouth. Zoologist Ilmari Tuovinen hypothesizes that these false burials are meant to mislead other squirrels, which steal buried nuts when they can.",
+      "prompt": "Which finding, if true, would most directly support Tuovinen's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Squirrels stole more buried nuts in years when the trees produced few nuts than in years when they produced many."
+        },
+        {
+          "id": "B",
+          "text": "Squirrels made false burials with large nuts about as often as they made false burials with small nuts."
+        },
+        {
+          "id": "C",
+          "text": "Squirrels made false burials far more often when another squirrel was near enough to watch than when they were alone."
+        },
+        {
+          "id": "D",
+          "text": "Squirrels that made many false burials buried about as many nuts in a season as squirrels that made few."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. If false burials are meant to mislead other squirrels, they should happen mostly when another squirrel can see them. This finding shows that pattern. Choice A is incorrect because it shows when squirrels steal the most, but it says nothing about false burials. Choice B is incorrect because the size of the nut does not show whether a false burial is meant to mislead other squirrels. Choice D is incorrect because the number of real burials does not show why squirrels make false ones."
+    },
+    {
+      "id": "RW-1334",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Hundreds of low stone walls cross the hillsides of the island of Sorrel. The slopes between the walls were once planted with barley, and sheep grazed on the land above. Archaeologist Ffion Treharne hypothesizes that farmers built the walls to keep the sheep out of the barley.",
+      "prompt": "Which finding, if true, would most directly weaken Treharne's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Soil trapped under the walls shows that they were built centuries before sheep were first brought to the island."
+        },
+        {
+          "id": "B",
+          "text": "Many of the walls have fallen down in places since farmers stopped growing barley on the slopes of the island."
+        },
+        {
+          "id": "C",
+          "text": "Written records from the island mention the planting of barley more often than they mention the raising of sheep."
+        },
+        {
+          "id": "D",
+          "text": "The stones in the walls came from the same hillsides on which the walls were built."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Farmers could not have built the walls to keep out sheep if there were no sheep on the island at the time. This finding would therefore weaken the hypothesis. Choice B is incorrect because walls that are no longer needed may fall down, whatever they were built for. Choice C is incorrect because how often records mention barley and sheep does not show why the walls were built. Choice D is incorrect because where the stones came from does not show what the walls were for."
+    },
+    {
+      "id": "RW-1335",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Some languages are spoken much faster than others. To find out whether listeners in fast languages receive more information, linguist Tadeo Arriaga recorded speakers of four languages. For each language, he measured the number of syllables spoken per second and the average amount of information, in bits, that each syllable carried. Arriaga concluded that the faster a language is spoken, the less each of its syllables tells a listener, noting that ______",
+      "prompt": "Which choice most effectively uses data from the table to complete the statement?",
+      "assets": [
+        {
+          "id": "RW-1335-T1",
+          "kind": "table",
+          "title": "Speed and Information in Four Languages",
+          "altText": "Table listing four languages with the number of syllables spoken per second, the bits of information per syllable, and the number of speakers recorded.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Speed and Information in Four Languages",
+            "headers": [
+              "Language",
+              "Syllables per second",
+              "Information per syllable (bits)",
+              "Speakers recorded"
+            ],
+            "rows": [
+              [
+                "Language A",
+                "5.2",
+                "8.0",
+                "12"
+              ],
+              [
+                "Language B",
+                "6.1",
+                "6.9",
+                "15"
+              ],
+              [
+                "Language C",
+                "7.0",
+                "5.9",
+                "10"
+              ],
+              [
+                "Language D",
+                "7.8",
+                "5.1",
+                "14"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "the number of speakers who were recorded for Language B, 15, was higher than the number recorded for any of the other three languages."
+        },
+        {
+          "id": "B",
+          "text": "Language A was spoken at 5.2 syllables per second, while Language D was spoken at 7.8 syllables per second, the highest speed of the four."
+        },
+        {
+          "id": "C",
+          "text": "Language C carried 5.9 bits of information per syllable, which is less than the 6.9 bits carried by each syllable of Language B."
+        },
+        {
+          "id": "D",
+          "text": "the language with the most syllables per second, Language D, had the least information per syllable, while the slowest, Language A, had the most."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Arriaga's conclusion connects two things: speed and information per syllable. This choice shows that the fastest language had the least information per syllable (5.1 bits) and the slowest had the most (8.0 bits). Choice A is incorrect because the number of speakers recorded has nothing to do with speed or information. Choice B is incorrect because it compares the speeds of two languages but says nothing about the information in their syllables. Choice C is incorrect because it compares the information in two languages' syllables but says nothing about how fast the languages are spoken."
+    },
+    {
+      "id": "RW-1336",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Builders sometimes replace part of the cement in concrete with ash left over from burning coal. Engineer Marisela Quint made two sets of concrete blocks, one with ash and one without, and measured how much pressure the blocks could bear at three ages. She concluded that concrete with ash gains strength more slowly at first but becomes stronger in the end, noting that ______",
+      "prompt": "Which choice most effectively uses data from the table to complete the statement?",
+      "assets": [
+        {
+          "id": "RW-1336-T1",
+          "kind": "table",
+          "title": "Strength of Concrete With and Without Ash",
+          "altText": "Table listing the strength, in megapascals, of ordinary concrete blocks and concrete blocks with ash at 7, 28, and 365 days.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Strength of Concrete With and Without Ash",
+            "headers": [
+              "Age (days)",
+              "Ordinary blocks (megapascals)",
+              "Blocks with ash (megapascals)"
+            ],
+            "rows": [
+              [
+                "7",
+                "24",
+                "15"
+              ],
+              [
+                "28",
+                "35",
+                "31"
+              ],
+              [
+                "365",
+                "41",
+                "52"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "at 28 days, the strength of the blocks with ash (31 megapascals) was close to the strength of the ordinary blocks (35 megapascals)."
+        },
+        {
+          "id": "B",
+          "text": "the blocks with ash were weaker than the ordinary blocks at 7 days (15 and 24 megapascals) but stronger at 365 days (52 and 41 megapascals)."
+        },
+        {
+          "id": "C",
+          "text": "at 365 days, the blocks with ash could bear 52 megapascals of pressure, compared with only 41 megapascals for the ordinary blocks."
+        },
+        {
+          "id": "D",
+          "text": "both sets of blocks became stronger over the year, with the ordinary blocks reaching 35 megapascals at 28 days and 41 megapascals at 365 days."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Quint's conclusion has two parts: the concrete with ash is weaker at first and stronger in the end. This choice gives data for both parts. Choice A is incorrect because it compares the blocks at only one age, so it doesn't show a slow start followed by greater strength. Choice C is incorrect because it shows only that the blocks with ash were stronger in the end. It leaves out the slower start. Choice D is incorrect because it does not compare the blocks with ash with the ordinary blocks."
+    },
+    {
+      "id": "RW-1337",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Last year, the Paragon Theater moved the start of its evening shows from 8:00 to 7:00. The owner, Casimir Obuya, claims that the earlier shows have attracted new visitors every night and that the greatest increases in attendance have come on Fridays and Saturdays, the theater's busiest nights.",
+      "prompt": "Which choice best describes data from the table that weaken Obuya's claim?",
+      "assets": [
+        {
+          "id": "RW-1337-T1",
+          "kind": "table",
+          "title": "Average Attendance at the Paragon Theater",
+          "altText": "Table listing four nights of the week with average attendance before and after the start time was changed.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Average Attendance at the Paragon Theater",
+            "headers": [
+              "Night",
+              "Before the change",
+              "After the change"
+            ],
+            "rows": [
+              [
+                "Thursday",
+                "140",
+                "171"
+              ],
+              [
+                "Friday",
+                "260",
+                "268"
+              ],
+              [
+                "Saturday",
+                "310",
+                "322"
+              ],
+              [
+                "Sunday",
+                "120",
+                "133"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Average attendance was higher on Fridays and Saturdays than on Thursdays and Sundays, even before the change."
+        },
+        {
+          "id": "B",
+          "text": "Average attendance on Saturdays rose from 310 people to 322 people, and Saturday was still the busiest night."
+        },
+        {
+          "id": "C",
+          "text": "Average attendance rose by 31 people on Thursdays but by only 8 people on Fridays and 12 people on Saturdays."
+        },
+        {
+          "id": "D",
+          "text": "Average attendance rose on all four nights, from Thursday to Sunday, after the theater changed its starting time."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Obuya claims that the greatest increases came on Fridays and Saturdays. The increase on Thursdays (from 140 to 171) was greater than either of these. Choice A is incorrect because it shows that Fridays and Saturdays are the busiest nights, which Obuya says too. Choice B is incorrect because it does not compare the increase on Saturdays with the increases on other nights. Choice D is incorrect because it supports the part of the claim that says there were new visitors every night."
+    },
+    {
+      "id": "RW-1338",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "“Letter to the Tide” is a poem by Anouk Barrowe. In the poem, the speaker addresses the sea as though it were a neighbor who borrows things and never returns them.",
+      "prompt": "Which quotation from the poem most effectively illustrates the claim?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "“You leave me shells and bottles, bits of glass, / like gifts that I should thank you for, or keep.”"
+        },
+        {
+          "id": "B",
+          "text": "“You took the rope, the boat, my father's shoe, / and swore each time you meant to bring them back.”"
+        },
+        {
+          "id": "C",
+          "text": "“I know your voice the way I know the stairs, / each step, each turn, in darkness or by day.”"
+        },
+        {
+          "id": "D",
+          "text": "“You come in gray at dawn and leave in gold, / and all day long the gulls complain of you.”"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The sea takes things that belong to the speaker's family and promises to return them, just as a neighbor who borrows and never returns things would do. Choice A is incorrect because it shows the sea leaving things for the speaker, not taking things and failing to return them. Choice C is incorrect because it shows how well the speaker knows the sea, but it does not mention borrowing. Choice D is incorrect because it describes how the sea looks and sounds, not anything that it takes."
+    },
+    {
+      "id": "RW-1339",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "The Lamp Ledger is a novel by Tobias Renwick. The narrator, Hester, pretends that she has no interest in her brother's letters from abroad, but she is in fact eager to read them.",
+      "prompt": "Which quotation from the novel most effectively illustrates the claim?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "“I have never cared for letters, and I once said as much to the postman, who told me that he had never cared for dogs.”"
+        },
+        {
+          "id": "B",
+          "text": "“My brother wrote, as he always did, about the weather and the price of rope, and he signed his full name, as though we might confuse him with another.”"
+        },
+        {
+          "id": "C",
+          "text": "“When the letter had been read aloud, Father laughed twice, and then he folded it and put it into the tin box with all of the others.”"
+        },
+        {
+          "id": "D",
+          "text": "“I told Mother that the letter could wait until supper, and I spent the afternoon finding reasons to walk past the table where it lay.”"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Hester says that the letter can wait, which hides her interest, but she keeps walking past it all afternoon, which shows how eager she is. Choice A is incorrect because it shows Hester claiming to have no interest in letters but gives no sign that she is eager to read them. Choice B is incorrect because it describes what the brother writes, not how Hester feels about his letters. Choice C is incorrect because it shows the father's reaction to a letter, not Hester's."
+    },
+    {
+      "id": "RW-1340",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Travelers often feel that the trip home takes less time than the trip out, even when the two trips are equally long. Psychologist Wendeline Achterberg hypothesizes that the trip out seems long because the route is unfamiliar, while the trip home follows a route that the traveler has now seen.",
+      "prompt": "Which finding, if true, would most directly support Achterberg's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "People who already knew a route well before they set out felt that the trip out and the trip home took equally long."
+        },
+        {
+          "id": "B",
+          "text": "People who traveled by bus were about as likely as people who traveled by car to feel that the trip home was shorter."
+        },
+        {
+          "id": "C",
+          "text": "People who looked at a clock during the trip home were able to say exactly how long the trip had taken."
+        },
+        {
+          "id": "D",
+          "text": "People who came home by a different route, one that they had never seen, still felt that the trip home was shorter."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. If an unfamiliar route is what makes the trip out seem long, the effect should disappear when the route is already familiar. This finding shows that it does. Choice B is incorrect because the kind of vehicle does not show whether the familiarity of the route matters. Choice C is incorrect because it concerns how people measure time with a clock, not why the trip out seems longer. Choice D is incorrect because it would weaken the hypothesis, because the trip home seemed shorter even though its route was unfamiliar."
+    },
+    {
+      "id": "RW-1341",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Houses built in the city of Dunmere after 1720 have fewer windows than houses built there earlier. In 1720, the city began to tax houses according to the number of windows they had. Historian Lambert Belmonte hypothesizes that builders in Dunmere used fewer windows after 1720 so that the owners would pay less tax.",
+      "prompt": "Which finding, if true, would most directly weaken Belmonte's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The tax on windows brought in more money in its first year than officials in Dunmere had expected."
+        },
+        {
+          "id": "B",
+          "text": "Houses built in Dunmere after 1720 are about as large, on average, as houses built there before 1720."
+        },
+        {
+          "id": "C",
+          "text": "In nearby cities that never taxed windows, houses built after 1720 also have fewer windows than earlier houses."
+        },
+        {
+          "id": "D",
+          "text": "Owners of some older houses in Dunmere filled in several of their windows with brick in the 1720s."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. If houses lost windows in the same years in cities without the tax, something other than the tax probably caused the change. Choice A is incorrect because the amount of money that the tax raised does not show why builders used fewer windows. Choice B is incorrect because it rules out smaller houses as the reason for fewer windows, so it does not weaken the hypothesis. Choice D is incorrect because it would support the hypothesis, because it suggests that people in Dunmere were trying to lower the tax."
+    },
+    {
+      "id": "RW-1342",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Bats often gather around lamps at night. Ecologist Noor Vandermeer wanted to know what draws them. Along a forest path, she set up lamps with white, amber, and red light. She counted the insects and the bats near each kind of lamp and on a stretch of path with no lamp. Vandermeer concluded that bats come to lamps for the insects that gather there, noting that ______",
+      "prompt": "Which choice most effectively uses data from the table to complete the statement?",
+      "assets": [
+        {
+          "id": "RW-1342-T1",
+          "kind": "table",
+          "title": "Insects and Bats Counted Near Lamps",
+          "altText": "Table listing white, amber, and red lamps and places with no lamp, with the average number of insects and bats counted per night.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Insects and Bats Counted Near Lamps",
+            "headers": [
+              "Light",
+              "Insects per night",
+              "Bats per night"
+            ],
+            "rows": [
+              [
+                "White lamp",
+                "210",
+                "34"
+              ],
+              [
+                "Amber lamp",
+                "90",
+                "15"
+              ],
+              [
+                "Red lamp",
+                "22",
+                "4"
+              ],
+              [
+                "No lamp",
+                "18",
+                "3"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "insects were far more common near the white lamps, with 210 per night, than near the amber lamps, with 90 per night, or the red lamps, with 22."
+        },
+        {
+          "id": "B",
+          "text": "the white lamps drew 34 bats per night, which is more than twice as many as the amber lamps, which drew only 15 bats per night."
+        },
+        {
+          "id": "C",
+          "text": "the red lamps drew about as many bats per night (4) as were counted each night on parts of the path that had no lamp at all (3)."
+        },
+        {
+          "id": "D",
+          "text": "the lamps that drew more insects also drew more bats, from 22 insects and 4 bats at the red lamps to 210 insects and 34 bats at the white lamps."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Vandermeer's conclusion links bats to insects. This choice shows that the numbers of insects and bats rose together from one kind of lamp to another. Choice A is incorrect because it shows which lamps draw insects but says nothing about bats. Choice B is incorrect because it shows that bats prefer some lamps, but it does not mention insects as a reason. Choice C is incorrect because it compares numbers of bats but says nothing about insects."
+    },
+    {
+      "id": "RW-1343",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "In the ruins of an ancient town on the coast of Ushara, archaeologists have found hundreds of small clay rings, each about as wide as a plum and too heavy to wear comfortably. Archaeologist Delphine Kerrigan-Boateng hypothesizes that the rings were weights that held fishing nets underwater.",
+      "prompt": "Which finding, if true, would most directly support Kerrigan-Boateng's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Old stories from the region describe fishing nets that were held underwater by flat stones with holes in them."
+        },
+        {
+          "id": "B",
+          "text": "Rows of evenly spaced rings were found in the mud of the old harbor, with traces of knotted cord in their holes."
+        },
+        {
+          "id": "C",
+          "text": "The rings were made of the same kind of clay as the bowls and lamps found in the houses of the town."
+        },
+        {
+          "id": "D",
+          "text": "The rings were made in only two sizes, and each of the larger ones weighs twice as much as a smaller one."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The place, the even spacing, and the traces of knotted cord are what one would expect if the rings had been tied to nets that sank in the harbor. Choice A is incorrect because it suggests that nets in the region had weights, but the weights were stones, not clay rings. Choice C is incorrect because it shows where the clay may have come from, not how the rings were used. Choice D is incorrect because rings of two sizes could have had many uses, so this does not point to fishing nets."
+    },
+    {
+      "id": "RW-1344",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "In 2023, the Larkspur Café began to charge 50 cents for a paper cup. Customers who brought cups of their own paid nothing extra. The owner's business partner had predicted that the café would lose many customers and use almost as many paper cups as before. Economist Lettice Quarmby compared 2023 with the year before and concluded that the partner had been wrong on both points, noting that ______",
+      "prompt": "Which choice most effectively uses data from the table to complete the statement?",
+      "assets": [
+        {
+          "id": "RW-1344-T1",
+          "kind": "table",
+          "title": "A Typical Day at the Larkspur Café",
+          "altText": "Table listing the café's customers per day, paper cups used per day, and average spending per customer in 2022 and 2023.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "A Typical Day at the Larkspur Café",
+            "headers": [
+              "Measure",
+              "2022",
+              "2023"
+            ],
+            "rows": [
+              [
+                "Customers per day",
+                "412",
+                "409"
+              ],
+              [
+                "Paper cups used per day",
+                "367",
+                "88"
+              ],
+              [
+                "Average spending per customer",
+                "$5.10",
+                "$5.15"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "the café used only 88 paper cups a day in 2023, although it had used 367 paper cups a day in the year before."
+        },
+        {
+          "id": "B",
+          "text": "the café had 409 customers a day in 2023, which is almost the same as the 412 a day that it had in 2022."
+        },
+        {
+          "id": "C",
+          "text": "the café had almost as many customers a day as before (409 and 412) but used far fewer paper cups (88 and 367)."
+        },
+        {
+          "id": "D",
+          "text": "customers spent about as much at the café in 2023 ($5.15 on average) as they had in the year before ($5.10)."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The partner made two predictions: that many customers would leave and that few cups would be saved. These data show that both were wrong. Choice A is incorrect because it shows that only one of the two predictions was wrong. It says nothing about the number of customers. Choice B is incorrect because it shows that only one of the two predictions was wrong. It says nothing about the number of paper cups. Choice D is incorrect because neither of the partner's predictions was about how much customers would spend."
+    },
+    {
+      "id": "RW-1345",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Potato beetles find the plants they eat partly by smell. Agronomist Ines Falkenrath planted potatoes beside four other kinds of plants, and volunteers rated how strongly each of those plants smelled. She concluded that neighbors with a strong smell can hide potato plants from beetles.",
+      "prompt": "Which choice best describes data from the table that support Falkenrath's conclusion?",
+      "assets": [
+        {
+          "id": "RW-1345-T1",
+          "kind": "table",
+          "title": "Beetles on Potatoes Planted Beside Other Plants",
+          "altText": "Table listing four neighboring plants with their smell rating, the number of beetles per potato plant, and the kilograms of potatoes per plant.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Beetles on Potatoes Planted Beside Other Plants",
+            "headers": [
+              "Neighboring plant",
+              "Smell rating (1 to 10)",
+              "Beetles per potato plant",
+              "Potatoes per plant (kilograms)"
+            ],
+            "rows": [
+              [
+                "Clover",
+                "1",
+                "14",
+                "0.9"
+              ],
+              [
+                "Beans",
+                "2",
+                "13",
+                "1.1"
+              ],
+              [
+                "Garlic",
+                "7",
+                "6",
+                "1.2"
+              ],
+              [
+                "Tansy",
+                "9",
+                "3",
+                "1.0"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Potatoes beside garlic and tansy, rated 7 and 9 for smell, had fewer beetles per plant than potatoes beside clover and beans, rated 1 and 2."
+        },
+        {
+          "id": "B",
+          "text": "Potatoes beside garlic and beans produced more kilograms per plant, 1.2 and 1.1, than potatoes beside tansy and clover did, 1.0 and 0.9."
+        },
+        {
+          "id": "C",
+          "text": "Tansy was rated 9 for smell, the highest rating that the volunteers gave to a plant, while clover was rated only 1, the lowest rating of the four."
+        },
+        {
+          "id": "D",
+          "text": "Potatoes beside clover had 14 beetles per plant, more than any others, while potatoes beside beans had 13 beetles per plant, almost as many."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. It connects a strong smell with few beetles (6 and 3 per plant) and a weak smell with many (14 and 13 per plant), as Falkenrath's conclusion does. Choice B is incorrect because it is about the size of the harvest, not about beetles or smell. Choice C is incorrect because it compares the smell of two plants but says nothing about beetles. Choice D is incorrect because it compares numbers of beetles but says nothing about how strongly the neighboring plants smelled."
+    },
+    {
+      "id": "RW-1346",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "The people in Josse Tellier's portraits often hold something unexpected: a key, a wooden spoon, a single glove. Many critics have assumed that the painter picked these objects to say something about each sitter. Art historian Lidia Kovanen claims instead that the sitters chose the objects themselves.",
+      "prompt": "Which finding, if true, would most directly support Kovanen's claim?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Tellier kept a key, a spoon, and a glove in the studio and drew them many times over the years."
+        },
+        {
+          "id": "B",
+          "text": "In letters to Tellier, several sitters named the object that they had decided to bring to the studio."
+        },
+        {
+          "id": "C",
+          "text": "In their letters, several sitters complained that Tellier took many months to finish a portrait."
+        },
+        {
+          "id": "D",
+          "text": "Several sitters asked to keep the objects that they had held once their portraits were finished."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. If the sitters wrote that they had decided which object to bring, then they, and not the painter, made the choice. Choice A is incorrect because it would suggest that the objects belonged to the painter, which counts against Kovanen's claim. Choice C is incorrect because how long the portraits took does not show who chose the objects in them. Choice D is incorrect because it suggests that the objects did not belong to the sitters, and it does not show who chose them."
+    },
+    {
       "id": "RW-0165",
       "section": "rw",
       "domain": "Information and Ideas",

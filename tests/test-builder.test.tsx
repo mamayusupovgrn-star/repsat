@@ -86,7 +86,7 @@ describe("practice test picker", () => {
 
   it("lets you pick any test by number, and starts over when the kind of test changes", () => {
     renderAt("/practice#build");
-    pick("Medium tests: 0 of 31 finished", "Test 4");
+    pick("Medium tests: 0 of 45 finished", "Test 4");
     expect(startLink()).toHaveAttribute("href", "/run/rw?mode=timed&build=medium-short-4");
     expect(within(ticket()).getByText("Reading & Writing · Medium · Short 4")).toBeInTheDocument();
     pick("Difficulty", "Easy");
@@ -108,7 +108,7 @@ describe("practice test picker", () => {
     expect(screen.getAllByText("7 easy · 11 medium · 4 hard").length).toBeGreaterThan(0);
     cleanup();
     renderAt("/practice");
-    expect(screen.getAllByText("129 questions").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("134 questions").length).toBeGreaterThan(0);
   });
 
   it("reviews a finished test with the questions it had, also after one of them was swapped", () => {

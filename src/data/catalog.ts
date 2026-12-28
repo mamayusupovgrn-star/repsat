@@ -4,10 +4,10 @@ import type { SectionType } from "./schemas/question-schema";
  * What the homepage says about the question bank, kept apart from the questions themselves
  * so the homepage downloads none of them. tests/catalog.test.ts fails if this drifts from the banks.
  */
-export const POOL_QUESTION_COUNT = 3001;
+export const POOL_QUESTION_COUNT = 3055;
 
 /** Topic questions plus the fixed R&W, Math and intro sets */
-export const TOTAL_QUESTION_COUNT = 3152;
+export const TOTAL_QUESTION_COUNT = 3206;
 
 export const CATALOG_TOPICS: { slug: string; skill: string; section: SectionType; count: number }[] = [
   { slug: "area-and-volume", skill: "Area and volume", section: "math", count: 84 },
@@ -31,12 +31,12 @@ export const CATALOG_TOPICS: { slug: string; skill: string; section: SectionType
   { slug: "two-variable-data-models-and-scatterplots", skill: "Two-variable data: models and scatterplots", section: "math", count: 84 },
   { slug: "boundaries", skill: "Boundaries", section: "rw", count: 152 },
   { slug: "central-ideas-and-details", skill: "Central Ideas and Details", section: "rw", count: 130 },
-  { slug: "command-of-evidence", skill: "Command of Evidence", section: "rw", count: 120 },
-  { slug: "cross-text-connections", skill: "Cross-Text Connections", section: "rw", count: 129 },
+  { slug: "command-of-evidence", skill: "Command of Evidence", section: "rw", count: 134 },
+  { slug: "cross-text-connections", skill: "Cross-Text Connections", section: "rw", count: 134 },
   { slug: "form-structure-and-sense", skill: "Form, Structure, and Sense", section: "rw", count: 162 },
-  { slug: "inferences", skill: "Inferences", section: "rw", count: 124 },
-  { slug: "rhetorical-synthesis", skill: "Rhetorical Synthesis", section: "rw", count: 122 },
-  { slug: "text-structure-and-purpose", skill: "Text Structure and Purpose", section: "rw", count: 127 },
+  { slug: "inferences", skill: "Inferences", section: "rw", count: 132 },
+  { slug: "rhetorical-synthesis", skill: "Rhetorical Synthesis", section: "rw", count: 132 },
+  { slug: "text-structure-and-purpose", skill: "Text Structure and Purpose", section: "rw", count: 133 },
   { slug: "transitions", skill: "Transitions", section: "rw", count: 127 },
-  { slug: "words-in-context", skill: "Words in Context", section: "rw", count: 128 },
+  { slug: "words-in-context", skill: "Words in Context", section: "rw", count: 139 },
 ];
