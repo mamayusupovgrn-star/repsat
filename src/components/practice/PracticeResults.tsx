@@ -8,9 +8,8 @@ import { nextLeft } from "../../progress/topic-answers";
 import { Liquid } from "../app/Liquid";
 import { ConfirmDialog } from "../exam/ConfirmDialog";
 import { SyncNudge } from "../sync/SyncNudge";
-import { DIFFICULTY } from "./difficulty";
+import { DIFFICULTY, LEVELS } from "./difficulty";
 
-const LEVELS = ["easy", "medium", "hard"] as const;
 const WORDS = { correct: "Correct", incorrect: "Incorrect", fixed: "Fixed", unanswered: "Not done" } as const;
 
 export interface PracticeResultsProps {
@@ -22,6 +21,8 @@ export interface PracticeResultsProps {
   learned?: ReactNode;
   /** Opens a question to look at, and the results wait */
   onOpen: (index: number) => void;
+  /** The place of the question answered last, or -1 */
+  lastGiven: number;
   /** Leaves the results for the next question to do */
   onKeepGoing: (index: number) => void;
   /** The question the student comes back from */
@@ -37,7 +38,7 @@ export interface PracticeResultsProps {
 }
 
 /** After a practice set: the score of what was answered, the next step, and every question on a map by level */
-export function PracticeResults({ title, questions, results, learned, onOpen, onKeepGoing, returnTo, onStartOver, onFix, onTryAgain, nextSkill, onExit }: PracticeResultsProps) {
+export function PracticeResults({ title, questions, results, learned, lastGiven, onOpen, onKeepGoing, returnTo, onStartOver, onFix, onTryAgain, nextSkill, onExit }: PracticeResultsProps) {
   // A missed question that was answered right in a review since
   const [fixed] = useState(() => (onFix ? fixedMistakeIds() : new Set<string>()));
   const outcomes = results.map((r) => (r.outcome === "incorrect" && fixed.has(r.questionId) ? "fixed" : r.outcome));
@@ -49,7 +50,7 @@ export function PracticeResults({ title, questions, results, learned, onOpen, on
   const marked = results.filter((r) => r.flagged).length;
   const answered = right + missed.length + fixedCount;
 
-  const next = nextLeft(results.map((r) => r.outcome !== "unanswered"));
+  const next = nextLeft(results.map((r) => r.outcome !== "unanswered"), lastGiven);
 
   const returnRef = useRef<HTMLButtonElement>(null);
   useEffect(() => returnRef.current?.focus({ preventScroll: true }), []);

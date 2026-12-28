@@ -1,5 +1,8 @@
-import { useEffect, useId, useRef } from "react";
-import { Flag, X } from "lucide-react";
+import { useEffect, useId, useRef, useState } from "react";
+import { Flag, Shuffle, X } from "lucide-react";
+import { DIFFICULTY, LEVELS } from "../practice/difficulty";
+
+type Level = (typeof LEVELS)[number];
 
 export interface QuestionNavigatorItem {
   id: string;
@@ -8,6 +11,8 @@ export interface QuestionNavigatorItem {
   flagged: boolean;
   /** Practice only: how a checked answer turned out */
   result?: "correct" | "incorrect";
+  /** Skill practice only: the list then shows one level at a time */
+  level?: Level;
 }
 
 export interface QuestionNavigatorProps {
@@ -20,6 +25,8 @@ export interface QuestionNavigatorProps {
   onClose: () => void;
   triggerRef: React.RefObject<HTMLButtonElement | null>;
   doneLabel?: string;
+  /** Skill practice only: goes to a question of this level that has no answer yet */
+  onRandom?: (level: Level) => void;
 }
 
 export function QuestionNavigator({
@@ -32,8 +39,10 @@ export function QuestionNavigator({
   onClose,
   triggerRef,
   doneLabel = "Go to Check Your Work",
+  onRandom,
 }: QuestionNavigatorProps) {
   const headingId = useId();
+  const [picked, setPicked] = useState<Level>();
   const popoverRef = useRef<HTMLDivElement>(null);
   const currentTileRef = useRef<HTMLButtonElement>(null);
   const onCloseRef = useRef(onClose);
@@ -72,6 +81,8 @@ export function QuestionNavigator({
     return () => {
       document.removeEventListener("keydown", handleKeyDown);
       document.removeEventListener("pointerdown", handlePointerDown);
+      // Opened again, it starts from the level of the question on the screen
+      setPicked(undefined);
     };
   }, [isOpen, triggerRef]);
 
@@ -79,7 +90,9 @@ export function QuestionNavigator({
     return null;
   }
 
-  const count = (test: (item: QuestionNavigatorItem) => unknown) => items.filter(test).length;
+  const level = picked ?? items[currentIndex]?.level;
+  const shown = items.filter((item) => item.level === level);
+  const count = (test: (item: QuestionNavigatorItem) => unknown) => shown.filter(test).length;
   const blank = count((item) => !item.answered);
   const marked = count((item) => item.flagged);
   const right = count((item) => item.result === "correct");
@@ -134,8 +147,28 @@ export function QuestionNavigator({
         </button>
       </div>
 
-      <ol className="v-map" aria-label="Questions">
+      {level && (
+        <div className="v-switch" role="group" aria-label="Difficulty">
+          {LEVELS.map((one) => {
+            const all = items.filter((item) => item.level === one);
+            return (
+              <button key={one} type="button" aria-pressed={one === level} disabled={all.length === 0} onClick={() => setPicked(one)}>
+                {DIFFICULTY[one]} <small>{all.length}</small>
+                {all.some((item) => item.flagged) && (
+                  <>
+                    <i className="v-flag" aria-hidden="true" />
+                    <span className="sr-only">, with a question marked for review</span>
+                  </>
+                )}
+              </button>
+            );
+          })}
+        </div>
+      )}
+
+      <ol key={level} className="v-map" aria-label="Questions">
         {items.map((item, idx) => {
+          if (item.level !== level) return null;
           const isCurrent = idx === currentIndex;
           const state = item.result
             ? { correct: "Correct", incorrect: "Incorrect" }[item.result]
@@ -171,16 +204,34 @@ export function QuestionNavigator({
         })}
       </ol>
 
-      <button
-        type="button"
-        className="a-test-btn"
-        onClick={() => {
-          onGoToCheckYourWork();
-          onClose();
-        }}
-      >
-        {doneLabel}
-      </button>
+      <div className="q-actions">
+        {level && onRandom && (
+          <button
+            type="button"
+            className="a-test-btn a-test-btn-main"
+            aria-label={`Random ${level} question`}
+            // The question on the screen is not one to go to
+            disabled={items.every((item, idx) => item.level !== level || idx === currentIndex || item.answered || item.result)}
+            onClick={() => {
+              onRandom(level);
+              onClose();
+            }}
+          >
+            <Shuffle size={16} strokeWidth={2.2} aria-hidden="true" />
+            Random {level}
+          </button>
+        )}
+        <button
+          type="button"
+          className="a-test-btn"
+          onClick={() => {
+            onGoToCheckYourWork();
+            onClose();
+          }}
+        >
+          {doneLabel}
+        </button>
+      </div>
     </div>
   );
 }

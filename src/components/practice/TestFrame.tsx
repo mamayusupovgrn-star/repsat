@@ -1,6 +1,6 @@
 import { useEffect, useRef, useState, type ReactNode, type RefObject } from "react";
 import { BookOpen, Calculator, ChevronDown, ChevronUp, Clock, Highlighter, LogOut, X } from "lucide-react";
-import { QuestionNavigator, type QuestionNavigatorItem } from "../exam/QuestionNavigator";
+import { QuestionNavigator, type QuestionNavigatorItem, type QuestionNavigatorProps } from "../exam/QuestionNavigator";
 import { TestTitle } from "../exam/TestTitle";
 import { ToolButton } from "../exam/ToolButton";
 import { formatClock } from "../../engine/timer-engine";
@@ -28,6 +28,8 @@ export interface TestFrameProps {
   onToggleCalculator: () => void;
   onToggleReference: () => void;
   onSelect: (index: number) => void;
+  /** Goes to a random question of a level */
+  onRandom: QuestionNavigatorProps["onRandom"];
   onFinish: () => void;
   onExit: () => void;
   /** An answer was checked, or left behind */
@@ -59,6 +61,7 @@ export function TestFrame({
   onToggleCalculator,
   onToggleReference,
   onSelect,
+  onRandom,
   onFinish,
   onExit,
   answered,
@@ -203,6 +206,7 @@ export function TestFrame({
               items={items}
               doneLabel={finishLabel}
               onSelectQuestion={onSelect}
+              onRandom={onRandom}
               onGoToCheckYourWork={onFinish}
               onClose={() => setListOpen(false)}
               triggerRef={pillRef}

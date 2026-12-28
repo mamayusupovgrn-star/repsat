@@ -4,14 +4,14 @@ import { loadTestDate } from "../storage/storage-service";
 import { ACTIVE_RUN_STORAGE_KEY } from "../storage/storage-schema";
 import { toIsoDay } from "./dates";
 import { loadSatDays, satMoment } from "./sat-days";
-import { loadTopicAnswers, nextLeft, type SavedTopicAnswers } from "./topic-answers";
+import { lastGiven, loadTopicAnswers, nextLeft, type SavedTopicAnswers } from "./topic-answers";
 
 /** The topics with answers and questions left, the one practiced last first */
 export function startedTopics(answers: SavedTopicAnswers) {
   return POOL_TOPICS.flatMap(({ slug, skill, questions }) => {
     const saved = questions.map(({ id }) => answers[id]);
     const given = saved.filter(Boolean);
-    const next = nextLeft(saved.map(Boolean));
+    const next = nextLeft(saved.map(Boolean), lastGiven(saved));
     if (given.length === 0 || next === undefined) return [];
     return [{ slug, skill, next, done: given.length, total: questions.length, at: Math.max(...given.map(({ at }) => at)) }];
   }).sort((a, b) => b.at - a.at);

@@ -73,6 +73,7 @@ export function TopicPracticePage() {
       questions={textOf(topic.questions)}
       finishLabel="See results"
       lesson={slug}
+      byLevel
       memory={{
         load: loadTopicAnswers,
         save: saveTopicAnswers,

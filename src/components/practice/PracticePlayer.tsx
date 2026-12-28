@@ -6,7 +6,7 @@ import { gradeSingleQuestion } from "../../engine/scoring-engine";
 import { recordActivity } from "../../progress/activity";
 import { toIsoDay } from "../../progress/dates";
 import { PRACTICE_ONLY } from "../../progress/mistakes";
-import { nextLeft, type TopicAnswers } from "../../progress/topic-answers";
+import { lastGiven, nextLeft, type TopicAnswer, type TopicAnswers } from "../../progress/topic-answers";
 import type { CrossedOut, TopicMarks } from "../../progress/topic-marks";
 import { DiagramZoomModal } from "../exam/DiagramZoomModal";
 import { GridInInput } from "../exam/GridInInput";
@@ -25,7 +25,7 @@ import { dockHeight, type PanelPlace } from "../tools/FloatingPanel";
 import { GraphingCalculator } from "../tools/GraphingCalculator";
 import { ReferenceSheetModal } from "../tools/ReferenceSheetModal";
 import { useKeptGraph } from "../tools/useKeptGraph";
-import { DIFFICULTY } from "./difficulty";
+import { DIFFICULTY, type LEVELS } from "./difficulty";
 import { useReviewStep } from "../summary/useReviewStep";
 import { PracticeResults, type PracticeResultsProps } from "./PracticeResults";
 
@@ -111,7 +111,7 @@ export interface PracticePlayerProps {
   finishLabel: string;
   /** Keeps the answers for the next visit. The set then opens where it was left, or on the results when all is done. */
   memory?: {
-    load: () => TopicAnswers;
+    load: () => Record<string, TopicAnswer & { at?: number }>;
     /** Gets only the answers that changed */
     save: (answers: TopicAnswers) => void;
     loadMarks?: () => Record<string, TopicMarks>;
@@ -125,6 +125,8 @@ export interface PracticePlayerProps {
   nextSkill?: PracticeResultsProps["nextSkill"];
   /** The skill whose lesson can be opened here (data/lessons.ts) */
   lesson?: string;
+  /** Lists the questions by difficulty, with a way to a random one of a level */
+  byLevel?: boolean;
 }
 
 interface Graded {
@@ -140,7 +142,7 @@ const isAnswered = (answer: string | null | undefined) => Boolean(answer && answ
  * unchecked are graded when the set ends or is left, and unanswered ones are skipped.
  * A one-question set (the daily question) is Check, then finish.
  */
-export function PracticePlayer({ title, questions, onResult, onExit, finishLabel, memory, onFix, nextSkill, lesson }: PracticePlayerProps) {
+export function PracticePlayer({ title, questions, onResult, onExit, finishLabel, memory, onFix, nextSkill, lesson, byLevel }: PracticePlayerProps) {
   const [remembered] = useState(() => {
     const saved = memory?.load() ?? {};
     return questions.map(({ id }) => saved[id]);
@@ -150,7 +152,7 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
     return questions.map(({ id }): TopicMarks => saved[id] ?? { flagged: false, crossedOut: [], highlights: [] });
   });
   const [index, setIndex] = useState(
-    () => nextLeft(remembered.map(Boolean)) ?? Math.max(0, remembered.findIndex((entry) => !entry.checked)),
+    () => nextLeft(remembered.map(Boolean), lastGiven(remembered)) ?? Math.max(0, remembered.findIndex((entry) => !entry.checked)),
   );
   const [answers, setAnswers] = useState<Array<string | null>>(() => remembered.map((entry) => entry?.answer ?? null));
   const [graded, setGraded] = useState<Array<Graded | undefined>>(() =>
@@ -163,6 +165,9 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
   const [seconds, setSeconds] = useState<number[]>(() => remembered.map((entry) => entry?.seconds ?? 0));
   const [crossOutMode, setCrossOutMode] = useState(false);
   const [finished, setFinished] = useState(() => remembered.every((entry) => (entry ? entry.checked : memory?.atResults)));
+  const lastAnswered = useRef(lastGiven(remembered));
+  // Random questions of one level, until a number is chosen from the list. `trail` is the way back.
+  const [random, setRandom] = useState<{ level: (typeof LEVELS)[number]; trail: number[] } | null>(null);
   // Where a mistake was just learned: its animation plays there once
   const [justLearned, setJustLearned] = useState<number | "end" | null>(null);
   // A question opened from the results is a step of its own, so the browser's Back button returns to them
@@ -240,6 +245,11 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
 
   const update = <T,>(list: T[], at: number, value: T) => list.map((item, i) => (i === at ? value : item));
 
+  const answerWith = (value: string | null) => {
+    lastAnswered.current = index;
+    setAnswers(update(answers, index, value));
+  };
+
   const grade = (at: number): Graded => {
     const correct = gradeSingleQuestion(questions[at], answers[at]).outcome === "correct";
     const result = onResult(questions[at], answers[at], correct) ?? undefined;
@@ -270,6 +280,7 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
 
   const finish = () => {
     gradeAll();
+    setRandom(null);
     setFinished(true);
     window.scrollTo?.({ top: 0 });
   };
@@ -288,10 +299,32 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
     onExit();
   };
 
+  /** The level's questions without an answer. One already shown comes again only when no other is left. */
+  const leftOf = (level: (typeof LEVELS)[number]) => {
+    const left = questions.flatMap((q, i) => (q.difficulty === level && i !== index && !graded[i] && !isAnswered(answers[i]) ? [i] : []));
+    const unseen = left.filter((i) => !random?.trail.includes(i));
+    return unseen.length > 0 ? unseen : left;
+  };
+  const goRandom = (level: (typeof LEVELS)[number]) => {
+    const left = leftOf(level);
+    setRandom({ level, trail: [...(random?.trail ?? []), index] });
+    goTo(left[Math.floor(Math.random() * left.length)]);
+  };
+
+  const atEnd = random ? leftOf(random.level).length === 0 : isLast;
+
   const next = () => {
     if (single) onExit();
-    else if (isLast) toResults();
+    else if (atEnd) toResults();
+    else if (random) goRandom(random.level);
     else goTo(index + 1);
+  };
+
+  const back = () => {
+    if (!random) return goTo(index - 1);
+    const trail = random.trail.slice(0, -1);
+    setRandom(trail.length > 0 ? { ...random, trail } : null);
+    goTo(random.trail.at(-1)!);
   };
 
   if (again) {
@@ -334,8 +367,10 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
           learned={
             learned.length > 0 && <Learned count={learned.length} total={Math.max(...learned)} fresh={justLearned === "end"} />
           }
+          lastGiven={lastAnswered.current}
           returnTo={looked ? index : undefined}
           onOpen={(at) => {
+            setRandom(null);
             setIndex(at);
             setCrossOutMode(false);
             setLooked(true);
@@ -371,7 +406,7 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
       section={question.section}
       single={single}
       seconds={seconds[index]}
-      about={`${question.domain} · ${DIFFICULTY[question.difficulty]}`}
+      about={`${question.domain} · ${random ? `Random ${random.level}` : DIFFICULTY[question.difficulty]}`}
       index={index}
       items={questions.map((q, i) => ({
         id: q.id,
@@ -379,6 +414,7 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
         answered: isAnswered(answers[i]),
         flagged: bookmarked[i],
         result: graded[i] && (graded[i].correct ? "correct" : "incorrect"),
+        level: byLevel ? q.difficulty : undefined,
       }))}
       finishLabel={finishLabel}
       pillRef={pillRef}
@@ -395,7 +431,12 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
         setReferenceOpen(!referenceOpen);
         setTopPanel("reference");
       }}
+      onRandom={(level) => {
+        goRandom(level);
+        pillRef.current?.focus();
+      }}
       onSelect={(at) => {
+        setRandom(null);
         goTo(at);
         pillRef.current?.focus();
       }}
@@ -416,15 +457,20 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
               Check
             </button>
           )}
-          {index > 0 && (
-            <button type="button" className="a-test-btn a-test-btn-main" onClick={() => goTo(index - 1)}>
+          {(random || index > 0) && (
+            <button type="button" className="a-test-btn a-test-btn-main" onClick={back}>
               <ArrowLeft size={18} aria-hidden="true" />
               <span>Back</span>
             </button>
           )}
           {(!single || result) && (
-            <button type="button" className="a-test-btn a-test-btn-main" onClick={next}>
-              {single || isLast ? finishLabel : "Next"}
+            <button
+              type="button"
+              className="a-test-btn a-test-btn-main"
+              aria-label={random && !atEnd ? "Next random question" : undefined}
+              onClick={next}
+            >
+              {single || atEnd ? finishLabel : "Next"}
             </button>
           )}
         </>
@@ -473,7 +519,7 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
                 disabled={Boolean(result)}
                 crossOutMode={crossOutMode}
                 crossedOutChoices={crossedOut[index]}
-                onSelect={(choice) => setAnswers(update(answers, index, choice))}
+                onSelect={answerWith}
                 onToggleCrossOut={(choice) => {
                   const current = crossedOut[index];
                   const nextList = current.includes(choice) ? current.filter((c) => c !== choice) : [...current, choice];
@@ -486,7 +532,7 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
                 questionId={question.id}
                 value={answer}
                 disabled={Boolean(result)}
-                onChange={(value) => setAnswers(update(answers, index, value))}
+                onChange={answerWith}
                 onEnter={() => answered && !result && check()}
               />
             )}

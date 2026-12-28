@@ -3862,9 +3862,57 @@ button.v-tile:active {
   overflow-y: auto;
 }
 
-.q-list > .a-test-btn {
+.q-actions {
+  display: flex;
   flex: none;
+  gap: 10px;
   margin-top: 16px;
+}
+
+.q-actions .a-test-btn {
+  display: flex;
+  flex: 1;
+  align-items: center;
+  justify-content: center;
+  gap: 8px;
+  padding-inline: 8px;
+}
+
+.q-actions .a-test-btn svg {
+  display: block;
+}
+
+/* By difficulty: the same height for every level, so the switch stays under the finger */
+.q-list:has(.v-switch) {
+  height: 640px;
+}
+
+.q-list .v-switch {
+  flex: none;
+  margin-top: 12px;
+}
+
+.q-list .v-switch button {
+  position: relative;
+  flex: 1;
+  padding-inline: 4px;
+}
+
+.q-list .v-switch small {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.q-list .v-switch .v-flag {
+  top: 3px;
+  right: 8px;
+  width: 8px;
+  height: 8px;
+}
+
+.q-list .v-switch ~ .v-map {
+  flex-grow: 1;
+  align-content: start;
 }
 
 :is(.c-check, .q-list, .p-results) .v-flag {
@@ -5052,7 +5100,7 @@ button.v-tile:active {
     overflow: visible;
   }
 
-  .q-list > .a-test-btn {
-    width: 100%;
+  .q-list:has(.v-switch) {
+    height: auto;
   }
 }

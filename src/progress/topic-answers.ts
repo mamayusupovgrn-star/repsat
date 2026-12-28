@@ -49,10 +49,15 @@ export function loadTopicAnswers(): SavedTopicAnswers {
   );
 }
 
-/** Where to go on: after the last answer, or back to the first question left out when the end was reached */
-export function nextLeft(done: boolean[]): number | undefined {
-  const after = done.lastIndexOf(true) + 1;
-  const next = after < done.length ? after : done.indexOf(false);
+/** Which of a skill's questions was answered last: its place, or -1 before the first answer */
+export function lastGiven(saved: Array<{ at?: number } | undefined>): number {
+  return saved.reduce((last, entry, i) => (entry && (entry.at ?? 0) >= (saved[last]?.at ?? 0) ? i : last), -1);
+}
+
+/** Where to go on: the first question left after the last answer, or the first one left out before it */
+export function nextLeft(done: boolean[], last: number): number | undefined {
+  const after = done.indexOf(false, last + 1);
+  const next = after < 0 ? done.indexOf(false) : after;
   return next < 0 ? undefined : next;
 }
 
