@@ -1,5 +1,6 @@
 import { Row } from "../app/Row";
 import { RandomPiles } from "./RandomPiles";
+import { WordsCard } from "./WordsCard";
 import { POOL_TOPICS } from "../../data/pool";
 import type { CompletedRunRecord } from "../../storage/storage-schema";
 import { loadDailyAnswers } from "../../progress/daily-answers";
@@ -51,6 +52,7 @@ export function TopicList({ runs }: { runs: CompletedRunRecord[] }) {
   return (
     <>
       <RandomPiles />
+      <WordsCard />
       {sections}
     </>
   );

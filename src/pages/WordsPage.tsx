@@ -1,5 +1,5 @@
 import { useEffect, useRef, useState } from "react";
-import { Link, useNavigate } from "react-router";
+import { Link, useLocation, useNavigate } from "react-router";
 import { Liquid } from "../components/app/Liquid";
 import { useToday } from "../components/app/useToday";
 import { usePageMeta } from "../components/app/usePageMeta";
@@ -110,6 +110,7 @@ function WordGap({
 export function WordsPage() {
   usePageMeta(...PAGES["/words"]);
   const navigate = useNavigate();
+  const { state } = useLocation();
   // Read once: answering must not change the words on the way
   const [day, setDay] = useState(readDay);
   const [index, setIndex] = useState(0);
@@ -171,7 +172,8 @@ export function WordsPage() {
       Undo
     </button>
   );
-  const exit = () => navigate("/app");
+  // Back to where the cards were opened
+  const exit = () => navigate(state?.from ?? "/app");
 
   if (index >= day.left.length) {
     const now = new Date();

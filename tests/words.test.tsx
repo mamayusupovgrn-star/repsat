@@ -312,3 +312,37 @@ describe("words in Today's practice", () => {
     expect(screen.getByRole("region", { name: "Start a streak" })).toHaveTextContent("One question a day is enough.");
   });
 });
+
+describe("the word cards on Practice", () => {
+  const card = () => screen.getByRole("link", { name: /Word cards/ });
+  const level = () => Number(card().querySelector<HTMLElement>(".a-liquid")!.style.getPropertyValue("--fill"));
+
+  it("tell how many words are learned, and fill with them", () => {
+    show("/practice");
+    expect(card()).toHaveAccessibleName("Words Word cards 10 a day 0 of 400 learned");
+    const empty = level();
+    // Known at first sight is learned, a miss isn't
+    for (const name of first.slice(0, 100)) answerWord(name, true, NOW);
+    answerWord(first[100], false, NOW);
+    show("/practice");
+    expect(card()).toHaveAccessibleName("Words Word cards 10 a day 100 of 400 learned");
+    expect(level()).toBeGreaterThan(empty);
+  });
+
+  it("don't ask for ten a day once every word is learned", () => {
+    for (const name of first) answerWord(name, true, NOW);
+    show("/practice");
+    expect(card()).toHaveAccessibleName("Words Word cards 400 of 400 learned");
+  });
+
+  it("open the words, and closing them goes back to Practice", () => {
+    show("/practice");
+    fireEvent.click(card());
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent(first[0]);
+    press("Close practice");
+    expect(screen.getByRole("heading", { level: 1 })).toHaveTextContent("Practice");
+    show("/words");
+    press("Close practice");
+    expect(screen.queryByRole("heading", { level: 1, name: "Practice" })).toBeNull();
+  });
+});
