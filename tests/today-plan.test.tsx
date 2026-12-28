@@ -100,7 +100,7 @@ describe("today's practice", () => {
     expect(steps().slice(1)).toEqual(["Mistakes (done)15 reviewed", "Linear functions5 questions"]);
     fireEvent.click(within(box()).getByRole("link", { name: "Continue Linear functions" }));
     for (const q of of("linear-functions").slice(10, 15)) {
-      expect(screen.getByText(/of 5$/)).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: /of 5$/ })).toBeInTheDocument();
       answer(q);
       press("Check");
       fireEvent.click(screen.getByRole("button", { name: /^(Next|See results)$/ }));
@@ -166,7 +166,7 @@ describe("one button for all of today", () => {
     press("Next: Practice");
     // The ten after the ones done before
     for (const q of of("linear-functions").slice(10, 20)) {
-      expect(screen.getByText(/of 10$/)).toBeInTheDocument();
+      expect(screen.getByRole("button", { name: /of 10$/ })).toBeInTheDocument();
       answer(q);
       press("Check");
       fireEvent.click(screen.getByRole("button", { name: /^(Next|See results)$/ }));

@@ -78,38 +78,40 @@ export function TopicMap({ rows }: { rows: TopicRow[] }) {
         return (
           <section key={title} className="a-card a-map-card" aria-label={`${title} topics`}>
             <h2 className="a-h2">{title}</h2>
-            <table className="a-map a-num">
-              <thead>
-                <tr>
-                  <th scope="col">
-                    <span className="sr-only">Topic</span>
-                  </th>
-                  {LEVELS.map((level) => (
-                    <th key={level} scope="col">
-                      {DIFFICULTY[level]}
+            <div className="a-map-scroll">
+              <table className="a-map a-num">
+                <thead>
+                  <tr>
+                    <th scope="col">
+                      <span className="sr-only">Topic</span>
                     </th>
-                  ))}
-                </tr>
-              </thead>
-              <tbody>
-                {[...new Set([...tried, ...domains])].map((domain) => {
-                  const row = rows.find((r) => r.domain === domain);
-                  return (
-                    <tr key={domain}>
-                      <th scope="row">
-                        <Link to={topicLink(domain)}>{domain}</Link>
-                        <small>
-                          <Lately row={row} />
-                        </small>
+                    {LEVELS.map((level) => (
+                      <th key={level} scope="col">
+                        {DIFFICULTY[level]}
                       </th>
-                      {LEVELS.map((level) => (
-                        <LevelCell key={level} {...(row?.levels[level] ?? UNTRIED)} />
-                      ))}
-                    </tr>
-                  );
-                })}
-              </tbody>
-            </table>
+                    ))}
+                  </tr>
+                </thead>
+                <tbody>
+                  {[...new Set([...tried, ...domains])].map((domain) => {
+                    const row = rows.find((r) => r.domain === domain);
+                    return (
+                      <tr key={domain}>
+                        <th scope="row">
+                          <Link to={topicLink(domain)}>{domain}</Link>
+                          <small>
+                            <Lately row={row} />
+                          </small>
+                        </th>
+                        {LEVELS.map((level) => (
+                          <LevelCell key={level} {...(row?.levels[level] ?? UNTRIED)} />
+                        ))}
+                      </tr>
+                    );
+                  })}
+                </tbody>
+              </table>
+            </div>
           </section>
         );
       })}

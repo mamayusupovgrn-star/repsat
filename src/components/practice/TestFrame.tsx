@@ -18,6 +18,9 @@ export interface TestFrameProps {
   items: QuestionNavigatorItem[];
   finishLabel: string;
   pillRef: RefObject<HTMLButtonElement | null>;
+  mainRef: RefObject<HTMLElement | null>;
+  /** The question on the screen, for a screen reader */
+  mainLabel?: string;
   calculatorOpen: boolean;
   referenceOpen: boolean;
   /** Highlighting is on; undefined when there is no passage */
@@ -55,6 +58,8 @@ export function TestFrame({
   items,
   finishLabel,
   pillRef,
+  mainRef,
+  mainLabel,
   calculatorOpen,
   referenceOpen,
   highlighting,
@@ -181,7 +186,7 @@ export function TestFrame({
       </header>
       <WelcomeLine answered={answered} />
 
-      <main id="main" className="a-test-main">
+      <main ref={mainRef} id="main" className="a-test-main" aria-label={mainLabel}>
         {children}
       </main>
 

@@ -177,7 +177,7 @@ export function AboutPage() {
         </ul>
         <p>
           Full pinned package versions and license attributions are recorded in{" "}
-          <code>THIRD_PARTY_NOTICES.txt</code>.
+          <code className="break-words">THIRD_PARTY_NOTICES.txt</code>.
         </p>
       </DocSection>
 

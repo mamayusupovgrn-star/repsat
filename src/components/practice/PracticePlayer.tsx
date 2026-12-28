@@ -1,4 +1,4 @@
-import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode, type Ref } from "react";
 import { ArrowLeft, X } from "lucide-react";
 import { findPoolTopic, skillOf } from "../../data/pool";
 import type { Question, QuestionAsset } from "../../data/schemas/question-schema";
@@ -34,10 +34,14 @@ import { PracticeResults, type PracticeResultsProps } from "./PracticeResults";
 export function PlayerFrame({
   title,
   onExit,
+  mainRef,
+  mainLabel,
   children,
 }: {
   title: string;
   onExit: () => void;
+  mainRef?: Ref<HTMLElement>;
+  mainLabel?: string;
   children: ReactNode;
 }) {
   return (
@@ -48,7 +52,7 @@ export function PlayerFrame({
         </button>
         <p className="a-player-title">{title}</p>
       </header>
-      <main id="main" className="a-player-main">
+      <main ref={mainRef} id="main" className="a-player-main" aria-label={mainLabel}>
         {children}
       </main>
     </div>
@@ -411,6 +415,27 @@ export function PracticePlayer({ title, questions: given, onResult, onExit, fini
     goTo(random.trail.at(-1)!);
   };
 
+  const questionName = single ? undefined : left ? `Question ${index + 1}` : `Question ${index + 1} of ${questions.length}`;
+  const mainRef = useRef<HTMLElement>(null);
+  const announcementRef = useRef<HTMLParagraphElement>(null);
+  const shownNow = onResults ? "results" : `${question.id} ${result ? "checked" : ""}`;
+  const shownRef = useRef(shownNow);
+  useLayoutEffect(() => {
+    const justChecked = shownNow === `${shownRef.current}checked`;
+    if (shownRef.current === shownNow) return;
+    shownRef.current = shownNow;
+    // The button that was pressed is often gone (Check, Back), and a checked answer box is switched off: focus
+    // then goes to what is new, which reads out its name. Next keeps the focus, so the question is announced.
+    const focused = document.activeElement;
+    const lost = !focused || focused === document.body || focused.matches(":disabled");
+    if (announcementRef.current && !justChecked) announcementRef.current.textContent = lost ? "" : (questionName ?? "");
+    if (!lost) return;
+    const target = justChecked ? resultRef.current : mainRef.current;
+    if (!target) return;
+    target.tabIndex = -1;
+    target.focus({ preventScroll: true });
+  });
+
   if (again) {
     return (
       <PracticePlayer
@@ -432,7 +457,7 @@ export function PracticePlayer({ title, questions: given, onResult, onExit, fini
   if (onResults) {
     const learned = graded.flatMap((g) => g?.learned ?? []);
     return (
-      <PlayerFrame title={title} onExit={onExit}>
+      <PlayerFrame title={title} onExit={onExit} mainRef={mainRef} mainLabel="Results">
         <PracticeResults
           title={title}
           questions={questions}
@@ -521,6 +546,8 @@ export function PracticePlayer({ title, questions: given, onResult, onExit, fini
       }))}
       finishLabel={finishLabel}
       pillRef={pillRef}
+      mainRef={mainRef}
+      mainLabel={questionName}
       calculatorOpen={calculatorOpen}
       referenceOpen={referenceOpen}
       highlighting={question.passage && !isMath ? highlighting : undefined}
@@ -597,6 +624,7 @@ export function PracticePlayer({ title, questions: given, onResult, onExit, fini
         </>
       }
     >
+      <p ref={announcementRef} className="sr-only" aria-live="polite" data-testid="question-announcement" />
       <p className="sr-only" role="status">
         {result ? `${resultSentence(question, answer, result.correct)}${result.learned ? " Learned." : ""}` : ""}
       </p>
@@ -659,7 +687,7 @@ export function PracticePlayer({ title, questions: given, onResult, onExit, fini
             )}
 
             {result && (
-              <div ref={resultRef} className="a-open">
+              <div ref={resultRef} className="a-open" role="group" aria-label="Explanation">
                 <Feedback
                   question={question}
                   answer={answer}

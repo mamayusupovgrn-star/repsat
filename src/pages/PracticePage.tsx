@@ -47,13 +47,15 @@ export function PracticePage() {
         {resumeBanner}
 
         <div className="pr-tabs">
-          <nav aria-label="Ways to practice" className="pr-seg" style={{ "--n": TABS.length, "--s": active } as React.CSSProperties}>
-            {TABS.map(({ hash: to, label }, i) => (
-              <Link key={to} to={{ hash: to }} replace preventScrollReset className="pr-option" aria-current={i === active ? "true" : undefined}>
-                {label}
-              </Link>
-            ))}
-          </nav>
+          <div className="pr-seg-scroll">
+            <nav aria-label="Ways to practice" className="pr-seg" style={{ "--n": TABS.length, "--s": active } as React.CSSProperties}>
+              {TABS.map(({ hash: to, label }, i) => (
+                <Link key={to} to={{ hash: to }} replace preventScrollReset className="pr-option" aria-current={i === active ? "true" : undefined}>
+                  {label}
+                </Link>
+              ))}
+            </nav>
+          </div>
         </div>
 
         <div key={tab} ref={content} className="pr-tab">
