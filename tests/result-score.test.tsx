@@ -48,6 +48,14 @@ describe("the estimated score of a whole section, both modules", () => {
     }
   });
 
+  it("changes little with the route for a student right at the line", () => {
+    // About as many more right on the easier Module 2 as a student at that level gets
+    for (const [section, easier, harder, total] of [["rw", 37, 28, 54], ["math", 30, 23, 44]] as const) {
+      const gap = estimateSectionScore(section, harder, total, "harder").score - estimateSectionScore(section, easier, total, "easier").score;
+      expect(Math.abs(gap)).toBeLessThanOrEqual(50);
+    }
+  });
+
   it("puts a single module between the two routes for the same share right", () => {
     for (const section of ["rw", "math"] as const) {
       for (const share of [0.4, 0.6, 0.75]) {

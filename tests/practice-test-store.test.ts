@@ -1,4 +1,5 @@
 import { beforeEach, describe, expect, it } from "vitest";
+import { POOL_TOPICS } from "../src/data/pool";
 import { getQuestionBank } from "../src/data/questions";
 import { poolQuestion } from "../src/practice-test/assemble";
 import {
@@ -9,6 +10,7 @@ import {
   skipPracticeBreak,
   startPracticeTest,
 } from "../src/practice-test/store";
+import { MISTAKES_STORAGE_KEY, TOPIC_ANSWERS_STORAGE_KEY } from "../src/storage/storage-schema";
 
 const allRight = (ids: string[]) =>
   Object.fromEntries(
@@ -51,6 +53,18 @@ describe("a full practice test", () => {
     expect(saved.completedAtEpochMs).toBe(t0 + 8);
     expect(currentPracticeTest()).toBeNull();
     expect(loadPracticeTests()).toHaveLength(1);
+  });
+
+  it("gives a student who has met everything the oldest questions again", () => {
+    // Every Math question answered in topic practice, the first ones longest ago; the daily question and a mistake came later
+    const ids = POOL_TOPICS.filter((topic) => topic.section === "math").flatMap((topic) => topic.questions.map((q) => q.id));
+    const at = (i: number) => Date.UTC(2026, 0, 1) + i;
+    const recent = new Set(ids.filter((_, i) => i % 2 === 0));
+    const answers = Object.fromEntries(ids.map((id, i) => [id, { answer: "A", checked: true, seconds: 1, at: at(i) }]));
+    localStorage.setItem(TOPIC_ANSWERS_STORAGE_KEY, JSON.stringify(answers));
+    localStorage.setItem(MISTAKES_STORAGE_KEY, JSON.stringify(Object.fromEntries([...recent].map((id) => [id, { box: 1, dueOn: "2026-06-04", addedOn: "2026-06-01" }]))));
+    const test = startPracticeTest(["math"], "timed");
+    expect(test.modules["math-1"]!.questionIds.filter((id) => recent.has(id))).toEqual([]);
   });
 
   it("ignores a repeat submit of the same module", () => {

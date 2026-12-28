@@ -1,6 +1,7 @@
 import { readdirSync, readFileSync } from "node:fs";
 import { resolve } from "node:path";
 import type { Plugin } from "vite";
+import { lookalikes } from "./vite-lookalikes";
 
 /** Questions in one part of a topic. A test takes a few from many topics, so small parts mean small downloads */
 const PART_SIZE = 10;
@@ -34,6 +35,8 @@ export function questionParts(): Plugin {
     load(id) {
       if (id === INDEX) {
         const imports: string[] = [];
+        const pool = [...list("pool/math"), ...list("pool/rw")];
+        const like = lookalikes(pool.flatMap((file) => read(file).questions as unknown as Parameters<typeof lookalikes>[0]));
         const withoutText = (file: string, partSize: number) => {
           this.addWatchFile(path(file));
           const { questions, ...rest } = read(file);
@@ -52,11 +55,12 @@ export function questionParts(): Plugin {
               type,
               correctAnswer,
               acceptedAnswers,
+              like: like.get(id as string),
             })),
           };
         };
         // The slug is the file name, used in the URL: /practice/topic/<slug>
-        const topics = [...list("pool/math"), ...list("pool/rw")].map((file) => ({
+        const topics = pool.map((file) => ({
           ...withoutText(file, PART_SIZE),
           slug: file.slice(file.lastIndexOf("/") + 1),
         }));

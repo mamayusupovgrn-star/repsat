@@ -16,13 +16,25 @@ const CURVE: Record<SectionType, readonly number[]> = {
   math: [200, 215, 315, 365, 400, 455, 520, 580, 645, 740, 800],
 };
 
+export type Route = "harder" | "easier";
+
+/** Share of easy, medium and hard questions in Module 1 and in each Module 2 */
+export const LEVEL_MIX: Record<"first" | Route, [number, number, number]> = {
+  first: [1 / 3, 1 / 3, 1 / 3],
+  harder: [0, 1 / 3, 2 / 3],
+  easier: [1 / 2, 1 / 2, 0],
+};
+
 /**
- * How much a right answer counts against a wrong one once the second module is harder or easier than
- * the tables' mix. Set from scores the official app gave (30 and 43 right in Reading and Writing, 15 in
- * Math), so a 560 on either route comes out within 30 points.
+ * How far apart the three levels are, on the scale of ability below. Set from scores the official app gave (30 and
+ * 43 right in Reading and Writing, 15 in Math), so that each comes out within 30 points.
  * shortcut: three real results; refit when more are known.
  */
-const ROUTE_WEIGHT = { harder: 1.6, easier: 0.5 } as const;
+const LEVEL_GAP = 2.1;
+
+/** The share a student of this ability gets right in a mix of levels */
+const shareRight = (ability: number, mix: readonly number[]): number =>
+  mix.reduce((sum, part, level) => sum + part / (1 + Math.exp((level - 1) * LEVEL_GAP - ability)), 0);
 
 function estimate(section: SectionType, share: number, eitherWay: number): ScoreEstimate {
   const curve = CURVE[section];
@@ -37,13 +49,22 @@ export function estimateModuleScore(section: SectionType, correct: number, total
   return estimate(section, total > 0 ? correct / total : 0, 40);
 }
 
-/** Both modules of a section. Twice the questions, so a narrower range than one module */
+/**
+ * Both modules of a section. Finds the ability that gets this many right in Module 1 and the Module 2 taken, then
+ * scores it as if both had been the mix of the tables: the same student gets about the same score on either route.
+ */
 export function estimateSectionScore(
   section: SectionType,
   correct: number,
   total: number,
-  route: keyof typeof ROUTE_WEIGHT,
+  route: Route,
 ): ScoreEstimate {
-  const right = correct * ROUTE_WEIGHT[route];
-  return estimate(section, total > 0 ? right / (right + total - correct) : 0, 30);
+  const share = total > 0 ? correct / total : 0;
+  let [low, high] = [-20, 20];
+  for (let i = 0; i < 40; i++) {
+    const middle = (low + high) / 2;
+    if ((shareRight(middle, LEVEL_MIX.first) + shareRight(middle, LEVEL_MIX[route])) / 2 < share) low = middle;
+    else high = middle;
+  }
+  return estimate(section, shareRight(high, LEVEL_MIX.first), 30);
 }

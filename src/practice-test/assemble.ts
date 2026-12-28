@@ -1,9 +1,9 @@
 import { POOL_TOPICS } from "../data/pool";
 import type { DifficultyLevel, QuestionInfo, SectionType } from "../data/schemas/question-schema";
 import { gradeSingleQuestion } from "../engine/scoring-engine";
-import { estimateSectionScore } from "../progress/sat-estimate";
+import { estimateSectionScore, LEVEL_MIX, type Route } from "../progress/sat-estimate";
 
-export type Route = "harder" | "easier";
+export type { Route };
 export type ModuleStage = 1 | 2;
 
 /** One module's size and time, as on the digital SAT */
@@ -30,12 +30,24 @@ const DOMAIN_MIX: Record<SectionType, Array<[string, number]>> = {
   ],
 };
 
-/** Share of easy / medium / hard questions in each kind of module */
-const DIFFICULTY_MIX: Record<"first" | Route, [number, number, number]> = {
-  first: [1 / 3, 1 / 3, 1 / 3],
-  harder: [0, 1 / 3, 2 / 3],
-  easier: [1 / 2, 1 / 2, 0],
+/**
+ * The order of the skills in a Reading and Writing module, and how often each comes next to the others in its domain.
+ * The rest share their domain evenly. The two grammar skills are mixed on the SAT, so they aren't in the order.
+ */
+const SKILL_SHARE: Record<string, number> = {
+  "Words in Context": 5,
+  "Text Structure and Purpose": 2,
+  "Cross-Text Connections": 1,
+  "Central Ideas and Details": 2,
+  "Command of Evidence": 3,
+  Inferences: 2,
+  Transitions: 1,
+  "Rhetorical Synthesis": 1,
 };
+const SKILL_ORDER = Object.keys(SKILL_SHARE);
+
+/** Math questions with a typed answer: a quarter of the section, as on the SAT */
+const TYPED: Record<"first" | Route, number> = { first: 6, harder: 5, easier: 5 };
 
 const LEVELS: DifficultyLevel[] = ["easy", "medium", "hard"];
 
@@ -67,8 +79,9 @@ function levelCounts(n: number, shares: [number, number, number]): number[] {
 }
 
 /**
- * Picks one module's question ids. Every domain gets its share and every level its share;
- * unseen questions come first, and seen ones fill in only once a level of a domain runs out.
+ * Picks one module's question ids. Every domain, skill, level and way of answering gets its share, and no two
+ * questions of a section look alike. Unseen questions come first. Once a level of a domain runs out, the seen ones
+ * come back, longest ago first: `seen` lists them in that order. `exclude` is the section's first module.
  */
 export function pickModule(
   section: SectionType,
@@ -80,36 +93,50 @@ export function pickModule(
   const mix = DOMAIN_MIX[section];
   const total = mix.reduce((sum, [, n]) => sum + n, 0);
   const levels = shuffle(
-    levelCounts(total, DIFFICULTY_MIX[kind]).flatMap((count, i) => Array<DifficultyLevel>(count).fill(LEVELS[i])),
+    levelCounts(total, LEVEL_MIX[kind]).flatMap((count, i) => Array<DifficultyLevel>(count).fill(LEVELS[i])),
     random,
   );
   const slots = mix.flatMap(([domain, n]) => Array<string>(n).fill(domain));
+  const types = shuffle(slots.map((_, i) => (section === "math" && i < TYPED[kind] ? "grid-in" : "mcq")), random);
 
-  const taken = new Set<string>();
+  const lastSeen = new Map([...seen].map((id, i) => [id, i]));
+  const taken = new Set(exclude);
+  const skillCount = new Map<string | undefined, number>();
+  const take = (question: QuestionInfo) => {
+    taken.add(question.id);
+    skillCount.set(question.skill, (skillCount.get(question.skill) ?? 0) + 1);
+  };
+  exclude.forEach((id) => {
+    const question = poolQuestion(id);
+    if (question) take(question);
+  });
+
   const picked: QuestionInfo[] = [];
   slots.forEach((domain, i) => {
-    const candidates = POOL_TOPICS.filter((t) => t.section === section && t.domain === domain)
+    const topics = shuffle(POOL_TOPICS.filter((t) => t.section === section && t.domain === domain), random);
+    // The skill furthest behind its share is next
+    const behind = (skill: string) => ((skillCount.get(skill) ?? 0) + 1) / (SKILL_SHARE[skill] ?? 1);
+    const { skill } = topics.reduce((a, b) => (behind(b.skill) < behind(a.skill) ? b : a));
+    const candidates = topics
       .flatMap((t) => t.questions)
-      .filter((q) => !taken.has(q.id) && !exclude.has(q.id));
-    const level = levels[i];
-    const tiers = [
-      candidates.filter((q) => q.difficulty === level && !seen.has(q.id)),
-      // The level comes before being new: the score is counted for this mix of levels
-      candidates.filter((q) => q.difficulty === level),
-      candidates.filter((q) => !seen.has(q.id) && Math.abs(LEVELS.indexOf(q.difficulty) - LEVELS.indexOf(level)) === 1),
-      candidates,
-    ];
-    const tier = tiers.find((list) => list.length > 0);
-    if (!tier) return;
-    const question = tier[Math.floor(random() * tier.length)];
-    taken.add(question.id);
+      .filter((q) => !taken.has(q.id) && !q.like?.some((id) => taken.has(id)));
+    // The level comes before everything else, being new too: the score is counted for this mix of levels
+    const level = candidates.filter((q) => q.difficulty === levels[i]);
+    const fresh = level.filter((q) => !seen.has(q.id));
+    const typed = fresh.filter((q) => q.type === types[i]);
+    const tier = [typed.filter((q) => q.skill === skill), typed, fresh].find((list) => list.length > 0);
+    const question = tier
+      ? tier[Math.floor(random() * tier.length)]
+      : [...level].sort((a, b) => lastSeen.get(a.id)! - lastSeen.get(b.id)!)[0];
+    if (!question) return;
+    take(question);
     picked.push(question);
   });
 
-  // RW runs domain by domain and easy to hard within each; Math runs easy to hard
+  // RW runs domain by domain, skill by skill but for grammar, and easy to hard within each; Math runs easy to hard
   const domainOrder = mix.map(([domain]) => domain);
   const rank = (q: QuestionInfo) =>
-    (section === "rw" ? domainOrder.indexOf(q.domain) * 10 : 0) + LEVELS.indexOf(q.difficulty);
+    (section === "rw" ? domainOrder.indexOf(q.domain) * 100 + SKILL_ORDER.indexOf(q.skill ?? "") * 10 : 0) + LEVELS.indexOf(q.difficulty);
   return picked.sort((a, b) => rank(a) - rank(b)).map((q) => q.id);
 }
 

@@ -78,9 +78,13 @@ export type Question = McqQuestion | GridInQuestion;
 type InfoFields = "id" | "section" | "domain" | "skill" | "difficulty" | "type";
 
 /** What is known about every question without downloading its text: enough to pick, count and grade it */
-export type QuestionInfo =
+export type QuestionInfo = (
   | Pick<McqQuestion, InfoFields | "correctAnswer">
-  | Pick<GridInQuestion, InfoFields | "acceptedAnswers">;
+  | Pick<GridInQuestion, InfoFields | "acceptedAnswers">
+) & {
+  /** Practice questions much like this one: the same Math question with other numbers, or a text on the same subject */
+  like?: string[];
+};
 
 export interface QuestionBank {
   bankId: RunType;

@@ -78,25 +78,32 @@ function saveCurrent(test: PracticeTest): void {
   saveTests([test, ...loadPracticeTests().filter((t) => t.id !== test.id)]);
 }
 
-/** Every question this student has met: in a test, a topic, a daily question or their mistakes, learned ones too */
+/**
+ * Every question this student has met: in a test, a topic, a daily question or their mistakes, learned ones too.
+ * The one met longest ago is first.
+ */
 function seenQuestionIds(): Set<string> {
+  const lastMet = new Map<string, number>();
+  const meet = (id: string, at: number) => lastMet.set(id, Math.max(at || 0, lastMet.get(id) ?? 0));
   // Read directly: importing the mistakes module would loop back to the question index through its stats
-  const seen = new Set<string>();
   for (const key of [MISTAKES_STORAGE_KEY, LEARNED_STORAGE_KEY]) {
     try {
-      const list: unknown = JSON.parse(localStorage.getItem(key) ?? "{}");
-      if (list && typeof list === "object") Object.keys(list).forEach((id) => seen.add(id));
+      const list = JSON.parse(localStorage.getItem(key) ?? "{}") as Record<string, string | { addedOn?: string; reviewedOn?: string } | null> | null;
+      // A learned one has just its day
+      for (const [id, entry] of Object.entries(list ?? {})) {
+        meet(id, Date.parse(typeof entry === "string" ? entry : (entry?.reviewedOn ?? entry?.addedOn ?? "")));
+      }
     } catch {
       // A broken list just means nothing is skipped for it
     }
   }
-  Object.keys(loadTopicAnswers()).forEach((id) => seen.add(id));
-  Object.values(loadDailyAttempts()).forEach(({ questionId }) => seen.add(questionId));
-  for (const run of loadRunHistory().runs) Object.keys(run.submittedAnswers).forEach((id) => seen.add(id));
+  Object.entries(loadTopicAnswers()).forEach(([id, { at }]) => meet(id, at));
+  Object.entries(loadDailyAttempts()).forEach(([day, { questionId }]) => meet(questionId, Date.parse(day)));
+  for (const run of loadRunHistory().runs) Object.keys(run.submittedAnswers).forEach((id) => meet(id, run.completedAtEpochMs));
   for (const test of loadPracticeTests()) {
-    Object.values(test.modules).forEach((m) => m?.questionIds.forEach((id) => seen.add(id)));
+    Object.values(test.modules).forEach((m) => m?.questionIds.forEach((id) => meet(id, test.completedAtEpochMs ?? test.startedAtEpochMs)));
   }
-  return seen;
+  return new Set([...lastMet].sort(([, a], [, b]) => a - b).map(([id]) => id));
 }
 
 /** The modules in the order they're taken */

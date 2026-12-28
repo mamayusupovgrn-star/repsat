@@ -1,4 +1,5 @@
 import { describe, expect, it } from "vitest";
+import { POOL_TOPICS } from "../src/data/pool";
 import {
   MODULE_SPEC,
   countCorrect,
@@ -56,6 +57,81 @@ describe("practice test modules", () => {
       Array.from({ length: 20 }, (_, i) => pickModule("rw", "first", new Set(), new Set(), seeded(i + 10))).flat(),
     );
     expect(pickModule("rw", "first", everything, new Set(), seeded(3))).toHaveLength(27);
+  });
+
+  /** Both modules of a section, the second on the given route */
+  const sectionOf = (section: "rw" | "math", route: "harder" | "easier", seed: number) => {
+    const random = seeded(seed);
+    const first = pickModule(section, "first", new Set(), new Set(), random);
+    return [first, pickModule(section, route, new Set(), new Set(first), random)];
+  };
+  const routes = ["harder", "easier"] as const;
+  const count = (ids: string[], test: (q: QuestionInfo) => boolean) => ids.filter((id) => test(poolQuestion(id)!)).length;
+
+  it("keeps questions of one skill together, easy to hard, as on the SAT", () => {
+    for (let seed = 1; seed <= 20; seed++) {
+      for (const ids of routes.flatMap((route) => sectionOf("rw", route, seed))) {
+        const questions = ids.map((id) => poolQuestion(id)!);
+        const grammar = "Standard English Conventions";
+        // Grammar questions go by difficulty alone, whatever the skill
+        const groups = questions.map((q) => (q.domain === grammar ? grammar : q.skill)).filter((group, i, all) => group !== all[i - 1]);
+        expect(groups).toEqual([
+          "Words in Context",
+          "Text Structure and Purpose",
+          "Cross-Text Connections",
+          "Central Ideas and Details",
+          "Command of Evidence",
+          "Inferences",
+          grammar,
+          "Transitions",
+          "Rhetorical Synthesis",
+        ]);
+        for (const group of groups) {
+          const levels = questions.filter((q) => q.skill === group || q.domain === group).map((q) => ["easy", "medium", "hard"].indexOf(q.difficulty));
+          expect(levels).toEqual([...levels].sort());
+        }
+      }
+    }
+  });
+
+  it("gives every skill its share of a section", () => {
+    for (let seed = 1; seed <= 20; seed++) {
+      for (const route of routes) {
+        const rw = sectionOf("rw", route, seed).flat();
+        expect(count(rw, (q) => q.skill === "Words in Context")).toBe(10);
+        expect(count(rw, (q) => q.skill === "Cross-Text Connections")).toBe(2);
+        const math = sectionOf("math", route, seed).flat();
+        for (const { skill, domain } of math.map((id) => poolQuestion(id)!)) {
+          const most = domain === "Advanced Math" ? 6 : domain === "Algebra" ? 4 : 2;
+          expect(count(math, (q) => q.skill === skill)).toBeLessThanOrEqual(most);
+        }
+      }
+    }
+  });
+
+  it("has a typed answer in a quarter of the Math questions", () => {
+    for (let seed = 1; seed <= 20; seed++) {
+      for (const route of routes) {
+        expect(sectionOf("math", route, seed).map((ids) => count(ids, (q) => q.type === "grid-in"))).toEqual([6, 5]);
+      }
+    }
+  });
+
+  it("never has two lookalikes in one section", () => {
+    for (let seed = 1; seed <= 60; seed++) {
+      for (const section of ["rw", "math"] as const) {
+        const ids = sectionOf(section, routes[seed % 2], seed).flat();
+        for (const id of ids) expect(poolQuestion(id)!.like?.filter((other) => ids.includes(other)) ?? []).toEqual([]);
+      }
+    }
+  });
+
+  it("brings back the questions met longest ago first", () => {
+    const all = POOL_TOPICS.filter((topic) => topic.section === "math").flatMap((topic) => topic.questions.map((q) => q.id));
+    const recent = all.filter((_, i) => i % 2 === 0);
+    const ids = pickModule("math", "first", new Set([...all.filter((_, i) => i % 2 === 1), ...recent]), new Set(), seeded(9));
+    expect(ids).toHaveLength(22);
+    expect(ids.filter((id) => recent.includes(id))).toEqual([]);
   });
 
   it("routes to the harder Module 2 at 60% right", () => {
