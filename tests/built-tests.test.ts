@@ -32,12 +32,12 @@ describe("tests built from the topic pool", () => {
   it("counts how many tests each level and length can fill", () => {
     expect(buildTestCount("rw", "module")).toBe(13);
     expect(buildTestCount("rw", "short")).toBe(36);
-    expect(buildTestCount("math", "module")).toBe(24);
-    expect(buildTestCount("math", "short")).toBe(53);
+    expect(buildTestCount("math", "module")).toBe(27);
+    expect(buildTestCount("math", "short")).toBe(60);
   });
 
   it("spreads every test across all skills, even when some skills have more questions than others", () => {
-    for (const [level, tests] of [["easy", 53], ["medium", 60], ["hard", 60]] as const) {
+    for (const [level, tests] of [["easy", 60], ["medium", 60], ["hard", 60]] as const) {
       expect(buildTestCount("math", "short", level)).toBe(tests);
       for (let n = 1; n <= tests; n++) {
         const { questions } = getQuestionBank("math", 1, `${level}-short-${n}`);

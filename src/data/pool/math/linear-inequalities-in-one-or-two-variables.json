@@ -730,6 +730,110 @@
       "explanation": "Choice A is correct. At least $15$ of the $120$ spaces are empty, so at most $120 - 15 = 105$ spaces are taken. The number of spaces taken is $c + m$, so $c + m \\le 105$.\n\nChoice B is incorrect. This means that at least $105$ spaces are taken, so at most $15$ spaces are empty.\n\nChoice C is incorrect. This allows all $120$ spaces to be taken, which would leave no empty spaces.\n\nChoice D is incorrect. This adds $15$ to the number of spaces instead of subtracting it."
     },
     {
+      "id": "M-1849",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "A rectangular garden is $12$ feet long. The perimeter of the garden is at most $40$ feet. What is the greatest possible width of the garden, in feet?",
+      "acceptedAnswers": {
+        "exactRational": "8",
+        "acceptedDecimals": [
+          "8"
+        ],
+        "displayAnswer": "8"
+      },
+      "explanation": "If $w$ is the width of the garden, then $2(12) + 2w \\le 40$. Subtracting $24$ from both sides gives $2w \\le 16$, so $w \\le 8$. The greatest possible width is $8$ feet."
+    },
+    {
+      "id": "M-1850",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Which of the following values of $x$ satisfies both $x > 3$ and $x \\le 8$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2$"
+        },
+        {
+          "id": "B",
+          "text": "$3$"
+        },
+        {
+          "id": "C",
+          "text": "$8$"
+        },
+        {
+          "id": "D",
+          "text": "$9$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The number $8$ is greater than $3$, so it satisfies $x > 3$. It also satisfies $x \\le 8$, because $x \\le 8$ includes the values of $x$ that are equal to $8$.\n\nChoice A is incorrect. The number $2$ is not greater than $3$, so it does not satisfy $x > 3$.\n\nChoice B is incorrect. The number $3$ is not greater than itself, so it does not satisfy $x > 3$.\n\nChoice D is incorrect. The number $9$ is greater than $8$, so it does not satisfy $x \\le 8$."
+    },
+    {
+      "id": "M-1851",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Which of the following describes all solutions to the inequality $6x > 4x + 10$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$x < 1$"
+        },
+        {
+          "id": "B",
+          "text": "$x < 5$"
+        },
+        {
+          "id": "C",
+          "text": "$x > 1$"
+        },
+        {
+          "id": "D",
+          "text": "$x > 5$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Subtracting $4x$ from both sides gives $2x > 10$. Dividing both sides by $2$ gives $x > 5$.\n\nChoice A is incorrect. This adds $4x$ to $6x$ instead of subtracting it, and it also reverses the inequality sign.\n\nChoice B is incorrect. This reverses the inequality sign. The sign changes direction only when both sides are multiplied or divided by a negative number.\n\nChoice C is incorrect. This adds $4x$ to $6x$ instead of subtracting it: $10x > 10$."
+    },
+    {
+      "id": "M-1852",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Lea has $\\$40$ to spend at a store. She buys a hat for $\\$13$ and wants to buy $s$ pairs of socks that cost $\\$4$ per pair. Which inequality represents this situation?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$13 + 4s \\le 40$"
+        },
+        {
+          "id": "B",
+          "text": "$13 + 4s \\ge 40$"
+        },
+        {
+          "id": "C",
+          "text": "$13s + 4 \\le 40$"
+        },
+        {
+          "id": "D",
+          "text": "$4s - 13 \\le 40$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The hat costs $13$ dollars and $s$ pairs of socks cost $4s$ dollars, so Lea spends $13 + 4s$ dollars in total. She can spend at most $40$ dollars, so $13 + 4s \\le 40$.\n\nChoice B is incorrect. This says that Lea spends at least $\\$40$. She has only $\\$40$, so she can spend at most that amount.\n\nChoice C is incorrect. This switches the two prices. The hat costs $\\$13$ once, and each of the $s$ pairs of socks costs $\\$4$.\n\nChoice D is incorrect. This subtracts the price of the hat from the cost of the socks. The two costs must be added."
+    },
+    {
       "id": "M-0061",
       "section": "math",
       "domain": "Algebra",

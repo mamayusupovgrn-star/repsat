@@ -730,6 +730,110 @@
       "explanation": "Choice C is correct. The first equation gives the value of $x$. Substituting $-4$ for $x$ in the second equation gives $y = (-4)^2 + 3(-4) = 16 - 12 = 4$.\n\nChoice A is incorrect. This results from using $-16$ instead of $16$ for $(-4)^2$.\n\nChoice B is incorrect. This is the value of $x$, not the value of $y$.\n\nChoice D is incorrect. This results from using $12$ instead of $-12$ for $3(-4)$."
     },
     {
+      "id": "M-1857",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "What is the greatest solution to the equation $(x - 4)(x + 1)(x + 6) = 0$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-6$"
+        },
+        {
+          "id": "B",
+          "text": "$-1$"
+        },
+        {
+          "id": "C",
+          "text": "$4$"
+        },
+        {
+          "id": "D",
+          "text": "$6$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The product is equal to $0$ when at least one of the factors is equal to $0$. The solutions are $4$, $-1$, and $-6$. The greatest of them is $4$.\n\nChoice A is incorrect. This is a solution to the equation, but it is the least one.\n\nChoice B is incorrect. This is a solution to the equation, but it is not the greatest one.\n\nChoice D is incorrect. The factor $x + 6$ is equal to $0$ when $x = -6$, not when $x = 6$."
+    },
+    {
+      "id": "M-1858",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "In the $xy$-plane, the graphs of $y = x^2 - 4$ and $y = 5$ intersect at the points $(3, 5)$ and $(k, 5)$, where $k \\ne 3$. What is the value of $k$?",
+      "acceptedAnswers": {
+        "exactRational": "-3",
+        "acceptedDecimals": [
+          "-3"
+        ],
+        "displayAnswer": "-3"
+      },
+      "explanation": "At a point where the graphs intersect, $x^2 - 4 = 5$, so $x^2 = 9$. The solutions are $x = 3$ and $x = -3$. The first is the $x$-coordinate of $(3, 5)$, so $k = -3$."
+    },
+    {
+      "id": "M-1859",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Which of the following values of $x$ satisfies the equation $x(x + 3) = 40$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$4$"
+        },
+        {
+          "id": "B",
+          "text": "$5$"
+        },
+        {
+          "id": "C",
+          "text": "$8$"
+        },
+        {
+          "id": "D",
+          "text": "$10$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. When $x = 5$, the left side of the equation is $5(5 + 3) = 5(8) = 40$, which is equal to the right side.\n\nChoice A is incorrect. When $x = 4$, the left side of the equation is $4(7) = 28$, not $40$.\n\nChoice C is incorrect. When $x = 8$, the left side of the equation is $8(11) = 88$. The number $8$ is the value of $x + 3$, not of $x$.\n\nChoice D is incorrect. When $x = 10$, the left side of the equation is $10(13) = 130$, not $40$."
+    },
+    {
+      "id": "M-1860",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear equations in one variable and systems of equations in two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "If $\\frac{3}{x + 2} = \\frac{1}{4}$, what is the value of $x$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$1$"
+        },
+        {
+          "id": "B",
+          "text": "$10$"
+        },
+        {
+          "id": "C",
+          "text": "$12$"
+        },
+        {
+          "id": "D",
+          "text": "$14$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Multiplying both sides of the equation by $4(x + 2)$ gives $12 = x + 2$. Subtracting $2$ from both sides gives $x = 10$. For this value, $\\frac{3}{10 + 2} = \\frac{3}{12} = \\frac{1}{4}$.\n\nChoice A is incorrect. This makes the denominator equal to $3$, so the left side is $1$, not $\\frac{1}{4}$.\n\nChoice C is incorrect. This is the value of $x + 2$, not of $x$.\n\nChoice D is incorrect. This adds $2$ to $12$ instead of subtracting it."
+    },
+    {
       "id": "M-0131",
       "section": "math",
       "domain": "Advanced Math",

@@ -812,6 +812,108 @@
       "explanation": "Choice A is correct. Each side of triangle $DEF$ is $\\frac{1}{3}$ as long as the corresponding side of triangle $ABC$, so the sum of its sides is also $\\frac{1}{3}$ as great. The perimeter is $\\frac{1}{3}(24) = 8$.\n\nChoice B is incorrect. This is $24 - 3$. The sides are $\\frac{1}{3}$ as long, not $1$ unit shorter each.\n\nChoice C is incorrect. This is $24 + 3$. It adds $3$ instead of multiplying by $\\frac{1}{3}$.\n\nChoice D is incorrect. This is $24 \\cdot 3$. It would be correct if each side of triangle $DEF$ were $3$ times as long as the corresponding side of triangle $ABC$."
     },
     {
+      "id": "M-1853",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "In the figure, three segments meet at point $O$. What is the value of $x$?",
+      "assets": [
+        {
+          "id": "M-1853-SVG1",
+          "kind": "svg",
+          "title": "Three angles around a point",
+          "altText": "Three segments meet at point O and form three angles around it. The angles are labeled x degrees, 110 degrees, and 95 degrees.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 400 280\" width=\"400\" height=\"280\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"400\" height=\"280\" fill=\"#FAFAFA\"/><line x1=\"200\" y1=\"140\" x2=\"240.4\" y2=\"29.1\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"200\" y1=\"140\" x2=\"306.9\" y2=\"189.9\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"200\" y1=\"140\" x2=\"116.6\" y2=\"223.4\" stroke=\"#1B2264\" stroke-width=\"2\"/><path d=\"M 211.6 108.1 A 34 34 0 0 0 176.0 164.0\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><path d=\"M 171.7 168.3 A 40 40 0 0 0 236.3 156.9\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><path d=\"M 230.8 154.4 A 34 34 0 0 0 211.6 108.1\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><circle cx=\"200\" cy=\"140\" r=\"3\" fill=\"#1B2264\"/><text x=\"156.1\" y=\"117.1\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">x°</text><text x=\"210.4\" y=\"204.1\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">110°</text><text x=\"251.7\" y=\"123.6\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">95°</text><text x=\"185\" y=\"141\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">O</text></svg>"
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "155",
+        "acceptedDecimals": [
+          "155"
+        ],
+        "displayAnswer": "155"
+      },
+      "explanation": "The three angles around point $O$ make a full turn, so their measures add up to $360^\\circ$. This gives $x + 110 + 95 = 360$, so $x = 360 - 205 = 155$."
+    },
+    {
+      "id": "M-1854",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "Triangle $ABC$ is equilateral, with $AB = 3x$ and $BC = 24$. What is the value of $x$?",
+      "acceptedAnswers": {
+        "exactRational": "8",
+        "acceptedDecimals": [
+          "8"
+        ],
+        "displayAnswer": "8"
+      },
+      "explanation": "All three sides of an equilateral triangle have the same length, so $AB = BC$. This gives $3x = 24$, so $x = 8$."
+    },
+    {
+      "id": "M-1855",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Point $B$ lies on $\\overline{AC}$ between $A$ and $C$. The length of $\\overline{AC}$ is $30$, and $BC$ is twice $AB$. What is the length of $\\overline{AB}$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$10$"
+        },
+        {
+          "id": "B",
+          "text": "$15$"
+        },
+        {
+          "id": "C",
+          "text": "$20$"
+        },
+        {
+          "id": "D",
+          "text": "$60$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. If $AB = x$, then $BC = 2x$. The two lengths add up to $AC$, so $x + 2x = 30$. This gives $3x = 30$, so $x = 10$.\n\nChoice B is incorrect. This is half of $30$. It would be correct only if $AB$ and $BC$ were equal.\n\nChoice C is incorrect. This is the length of $\\overline{BC}$, not of $\\overline{AB}$.\n\nChoice D is incorrect. This is twice the length of $\\overline{AC}$. The segment $\\overline{AB}$ is only a part of $\\overline{AC}$."
+    },
+    {
+      "id": "M-1856",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In triangle $ABC$, the measure of angle $A$ is $35^\\circ$ and the measure of angle $B$ is $55^\\circ$. Which of the following describes triangle $ABC$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It is an equilateral triangle."
+        },
+        {
+          "id": "B",
+          "text": "It is an isosceles triangle."
+        },
+        {
+          "id": "C",
+          "text": "It is an obtuse triangle."
+        },
+        {
+          "id": "D",
+          "text": "It is a right triangle."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The measures of the three angles of a triangle add up to $180^\\circ$. The measure of angle $C$ is $180^\\circ - 35^\\circ - 55^\\circ = 90^\\circ$, so angle $C$ is a right angle and the triangle is a right triangle.\n\nChoice A is incorrect. All three angles of an equilateral triangle measure $60^\\circ$.\n\nChoice B is incorrect. An isosceles triangle has two angles with equal measures. The angles of this triangle measure $35^\\circ$, $55^\\circ$, and $90^\\circ$.\n\nChoice C is incorrect. An obtuse triangle has an angle that measures more than $90^\\circ$. The largest angle of this triangle measures exactly $90^\\circ$."
+    },
+    {
       "id": "M-0431",
       "section": "math",
       "domain": "Geometry and Trigonometry",

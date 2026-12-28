@@ -913,6 +913,148 @@
       "explanation": "Choice B is correct. The member is selected only from the $20$ members who sing soprano, and $5$ of them joined this year. The probability is $\\frac{5}{20} = \\frac{1}{4}$.\n\nChoice A is incorrect. This is $\\frac{5}{50}$. It uses all $50$ members of the choir, but the member is selected only from those who sing soprano.\n\nChoice C is incorrect. This is $\\frac{20}{50}$, the probability that a member selected at random from the whole choir sings soprano.\n\nChoice D is incorrect. This is the probability that the selected member did NOT join the choir this year."
     },
     {
+      "id": "M-1873",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A box contains $24$ chocolates, and $\\frac{1}{3}$ of them are dark chocolates. If one chocolate is selected at random from the box, what is the probability that it is NOT a dark chocolate?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{1}{24}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{1}{8}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{1}{3}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{2}{3}$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. There are $\\frac{1}{3}(24) = 8$ dark chocolates in the box, so $24 - 8 = 16$ of the chocolates are not dark. The probability is $\\frac{16}{24} = \\frac{2}{3}$.\n\nChoice A is incorrect. This is the probability of selecting one particular chocolate.\n\nChoice B is incorrect. There are $8$ dark chocolates in the box, but the probability is not $1$ out of $8$.\n\nChoice C is incorrect. This is the probability that the chocolate is a dark chocolate."
+    },
+    {
+      "id": "M-1874",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The table shows the $40$ books on a shelf by type and by cover. If one of these books is selected at random, what is the probability that it is a novel with a hard cover?",
+      "assets": [
+        {
+          "id": "M-1874-T1",
+          "kind": "table",
+          "title": "Books on a shelf",
+          "altText": "A table of books by type and cover. Novels: 6 hard cover, 18 soft cover, 24 total. Travel guides: 10 hard cover, 6 soft cover, 16 total. Total: 16 hard cover, 24 soft cover, 40 total.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Books on a shelf",
+            "headers": [
+              "Type",
+              "Hard cover",
+              "Soft cover",
+              "Total"
+            ],
+            "rows": [
+              [
+                "Novels",
+                "6",
+                "18",
+                "24"
+              ],
+              [
+                "Travel guides",
+                "10",
+                "6",
+                "16"
+              ],
+              [
+                "Total",
+                "16",
+                "24",
+                "40"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{3}{20}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{1}{4}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{3}{8}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{3}{5}$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. There are $6$ novels with a hard cover among the $40$ books on the shelf. The probability is $\\frac{6}{40} = \\frac{3}{20}$.\n\nChoice B is incorrect. This is $\\frac{6}{24}$, the probability that a book is a hardcover if it is selected from only the novels.\n\nChoice C is incorrect. This is $\\frac{6}{16}$, the probability that a book is a novel if it is selected from only the hardcover books.\n\nChoice D is incorrect. This is $\\frac{24}{40}$, the probability that the book is a novel with either kind of cover."
+    },
+    {
+      "id": "M-1875",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "A bag contained $6$ white tiles and $4$ black tiles. Then $10$ more white tiles were put into the bag. If one tile is now selected at random from the bag, what is the probability that it is black?",
+      "acceptedAnswers": {
+        "exactRational": "1/5",
+        "acceptedDecimals": [
+          "0.2"
+        ],
+        "displayAnswer": "1/5 (or 0.2)"
+      },
+      "explanation": "The bag now contains $6 + 10 = 16$ white tiles and $4$ black tiles, for a total of $20$ tiles. The probability that the selected tile is black is $\\frac{4}{20} = \\frac{1}{5}$."
+    },
+    {
+      "id": "M-1876",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A fair number cube has faces numbered $1$ through $6$. When the cube is rolled once, which of the following results is most likely?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An even number"
+        },
+        {
+          "id": "B",
+          "text": "A number less than $5$"
+        },
+        {
+          "id": "C",
+          "text": "A number greater than $4$"
+        },
+        {
+          "id": "D",
+          "text": "The number $6$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Each face is equally likely, so the most likely result is the one with the most faces. The numbers $1$, $2$, $3$, and $4$ are less than $5$, so the probability of a number less than $5$ is $\\frac{4}{6}$. Each of the other results has fewer faces.\n\nChoice A is incorrect. The even numbers are $2$, $4$, and $6$, so the probability is $\\frac{3}{6}$, which is less than $\\frac{4}{6}$.\n\nChoice C is incorrect. Only $5$ and $6$ are greater than $4$, so the probability is $\\frac{2}{6}$, which is less than $\\frac{4}{6}$.\n\nChoice D is incorrect. This is only one of the faces, so the probability is $\\frac{1}{6}$, which is less than $\\frac{4}{6}$."
+    },
+    {
       "id": "M-0311",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",

@@ -770,6 +770,120 @@
       "explanation": "Choice C is correct. The radius is the distance from $(0, 0)$ to $(0, -7)$, which is $7$. A circle with its center at the origin and a radius of $r$ has the equation $x^2 + y^2 = r^2$, so the equation is $x^2 + y^2 = 49$.\n\nChoice A is incorrect. This uses the radius, $7$, instead of its square.\n\nChoice B is incorrect. This uses the diameter, $14$, instead of the square of the radius.\n\nChoice D is incorrect. This circle has its center at $(0, -7)$, not at the origin."
     },
     {
+      "id": "M-1825",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In the figure, points $A$, $B$, and $C$ lie on the circle with center $O$, and $\\overline{AB}$ passes through $O$. If $AB = 26$, what is the length of $\\overline{OC}$?",
+      "assets": [
+        {
+          "id": "M-1825-SVG1",
+          "kind": "svg",
+          "title": "Circle with center O",
+          "altText": "A circle with center O. Segment AB goes from point A on the left side of the circle through O to point B on the right side. Segment OC goes from O to point C on the upper right part of the circle.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 400 270\" width=\"400\" height=\"270\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"400\" height=\"270\" fill=\"#FAFAFA\"/><circle cx=\"200\" cy=\"135\" r=\"105\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"101.3\" y1=\"170.9\" x2=\"298.7\" y2=\"99.1\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"200\" y1=\"135\" x2=\"227.2\" y2=\"33.6\" stroke=\"#1B2264\" stroke-width=\"2\"/><circle cx=\"200\" cy=\"135\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"101.3\" cy=\"170.9\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"298.7\" cy=\"99.1\" r=\"3\" fill=\"#1B2264\"/><circle cx=\"227.2\" cy=\"33.6\" r=\"3\" fill=\"#1B2264\"/><text x=\"87.3\" y=\"178.9\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"312.7\" y=\"99.1\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"233.2\" y=\"24.6\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"204\" y=\"156\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">O</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$6.5$"
+        },
+        {
+          "id": "B",
+          "text": "$13$"
+        },
+        {
+          "id": "C",
+          "text": "$26$"
+        },
+        {
+          "id": "D",
+          "text": "$52$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The segment $\\overline{AB}$ passes through the center, so it is a diameter of the circle. The radius is half of the diameter, $\\frac{26}{2} = 13$. The segment $\\overline{OC}$ goes from the center to a point on the circle, so it is a radius, and its length is $13$.\n\nChoice A is incorrect. This is half of the radius. The length of $\\overline{OC}$ is half of the diameter, not one fourth of it.\n\nChoice C is incorrect. This is the length of the diameter $\\overline{AB}$. The segment $\\overline{OC}$ is a radius.\n\nChoice D is incorrect. This is twice the diameter. The radius is half of the diameter."
+    },
+    {
+      "id": "M-1826",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, circle P has its center at $(1, 3)$. Circle Q is the result of moving circle P down $4$ units. What are the coordinates of the center of circle Q?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$(-3, 3)$"
+        },
+        {
+          "id": "B",
+          "text": "$(1, -1)$"
+        },
+        {
+          "id": "C",
+          "text": "$(1, 7)$"
+        },
+        {
+          "id": "D",
+          "text": "$(5, 3)$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Moving a circle down $4$ units moves its center down $4$ units. This subtracts $4$ from the $y$-coordinate of the center and does not change the $x$-coordinate. The center of circle Q is $(1, 3 - 4)$, or $(1, -1)$.\n\nChoice A is incorrect. This is the center after a move of $4$ units to the left, not down.\n\nChoice C is incorrect. This is the center after a move of $4$ units up, not down.\n\nChoice D is incorrect. This is the center after a move of $4$ units to the right, not down."
+    },
+    {
+      "id": "M-1827",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "A Ferris wheel turns at a constant speed and makes one full turn every $12$ minutes. How many degrees does the wheel turn in $2$ minutes?",
+      "acceptedAnswers": {
+        "exactRational": "60",
+        "acceptedDecimals": [
+          "60"
+        ],
+        "displayAnswer": "60"
+      },
+      "explanation": "One full turn is $360$ degrees. In $2$ minutes, the wheel makes $\\frac{2}{12} = \\frac{1}{6}$ of a full turn, which is $\\frac{1}{6}(360) = 60$ degrees."
+    },
+    {
+      "id": "M-1828",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A string fits exactly once around a tree trunk whose cross section is a circle. The string is $90$ centimeters long. Which expression gives the diameter of the trunk, in centimeters?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{45}{\\pi}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{90}{\\pi}$"
+        },
+        {
+          "id": "C",
+          "text": "$45\\pi$"
+        },
+        {
+          "id": "D",
+          "text": "$90\\pi$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The length of the string is the circumference of the circle. The circumference is $\\pi d$, where $d$ is the diameter, so $\\pi d = 90$. Dividing both sides by $\\pi$ gives $d = \\frac{90}{\\pi}$.\n\nChoice A is incorrect. This is the radius of the trunk, which is half of its diameter.\n\nChoice C is incorrect. This multiplies half of the length by $\\pi$. The circumference must be divided by $\\pi$ to give the diameter.\n\nChoice D is incorrect. This multiplies the circumference by $\\pi$ instead of dividing it by $\\pi$."
+    },
+    {
       "id": "M-0491",
       "section": "math",
       "domain": "Geometry and Trigonometry",

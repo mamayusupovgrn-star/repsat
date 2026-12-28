@@ -798,6 +798,120 @@
       "explanation": "Choice C is correct. The student did not answer $40 - 24 = 16$ questions correctly. This is $\\frac{16}{40} = 0.4$, or $40\\%$, of the questions.\n\nChoice A is incorrect. This is the number of questions that the student did not answer correctly, not the percent.\n\nChoice B is incorrect. This is the number of questions that the student answered correctly, not a percent.\n\nChoice D is incorrect. This is the percent of the questions that the student answered correctly."
     },
     {
+      "id": "M-1869",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The value of a painting increased by $5\\%$. The new value is equal to the original value multiplied by which number?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$0.05$"
+        },
+        {
+          "id": "B",
+          "text": "$0.95$"
+        },
+        {
+          "id": "C",
+          "text": "$1.05$"
+        },
+        {
+          "id": "D",
+          "text": "$1.5$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The new value is $100\\%$ of the original value plus $5\\%$ of it, or $105\\%$ of the original value. As a decimal, $105\\%$ is $1.05$.\n\nChoice A is incorrect. This gives only the increase, $5\\%$ of the original value, not the new value.\n\nChoice B is incorrect. This gives the value after a decrease of $5\\%$, not an increase.\n\nChoice D is incorrect. This gives the value after an increase of $50\\%$. As a decimal, $5\\%$ is $0.05$, not $0.5$."
+    },
+    {
+      "id": "M-1870",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "A runner ran $250$ kilometers in March. In April, the runner ran $10\\%$ more kilometers than in March. How many kilometers did the runner run in April?",
+      "acceptedAnswers": {
+        "exactRational": "275",
+        "acceptedDecimals": [
+          "275"
+        ],
+        "displayAnswer": "275"
+      },
+      "explanation": "The increase is $10\\%$ of $250$, which is $0.1(250) = 25$ kilometers. The runner ran $250 + 25 = 275$ kilometers in April."
+    },
+    {
+      "id": "M-1871",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In a movie theater, $\\frac{5}{8}$ of the seats are taken. What percent of the seats are taken?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$5.8\\%$"
+        },
+        {
+          "id": "B",
+          "text": "$37.5\\%$"
+        },
+        {
+          "id": "C",
+          "text": "$58\\%$"
+        },
+        {
+          "id": "D",
+          "text": "$62.5\\%$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Dividing gives $\\frac{5}{8} = 0.625$. Multiplying by $100$ gives the percent, $62.5\\%$.\n\nChoice A is incorrect. This puts the digits of the fraction into a decimal. The fraction means $5$ divided by $8$.\n\nChoice B is incorrect. This is $\\frac{3}{8}$ as a percent. It is the percent of the seats that are empty.\n\nChoice C is incorrect. This puts the digits of the fraction together. The fraction means $5$ divided by $8$."
+    },
+    {
+      "id": "M-1872",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The circle graph shows how a family spends its monthly budget of $\\$3{,}000$. How much more does the family spend on rent than on food each month?",
+      "assets": [
+        {
+          "id": "M-1872-SVG1",
+          "kind": "svg",
+          "title": "Monthly budget of a family",
+          "altText": "A circle graph with four parts: Rent 40%, Food 25%, Other 20%, and Travel 15%.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 290 280\" width=\"290\" height=\"280\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"290\" height=\"280\" fill=\"#FAFAFA\"/><path d=\"M 145 140 L 145.0 35.0 A 105 105 0 0 1 206.7 224.9 Z\" fill=\"#C9D6F2\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"206.9\" y=\"116.9\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">Rent</text><text x=\"206.9\" y=\"133.9\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">40%</text><path d=\"M 145 140 L 206.7 224.9 A 105 105 0 0 1 60.1 201.7 Z\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"134.8\" y=\"201.3\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">Food</text><text x=\"134.8\" y=\"218.3\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">25%</text><path d=\"M 145 140 L 60.1 201.7 A 105 105 0 0 1 60.1 78.3 Z\" fill=\"#FFFFFF\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"79.9\" y=\"137\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">Other</text><text x=\"79.9\" y=\"154\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">20%</text><path d=\"M 145 140 L 60.1 78.3 A 105 105 0 0 1 145.0 35.0 Z\" fill=\"#DCE4F5\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><text x=\"115.4\" y=\"79\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">Travel</text><text x=\"115.4\" y=\"96\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">15%</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\$450$"
+        },
+        {
+          "id": "B",
+          "text": "$\\$750$"
+        },
+        {
+          "id": "C",
+          "text": "$\\$1{,}200$"
+        },
+        {
+          "id": "D",
+          "text": "$\\$1{,}950$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The family spends $40\\%$ of the budget on rent and $25\\%$ on food. The difference is $40\\% - 25\\% = 15\\%$ of the budget, which is $0.15(3{,}000) = 450$ dollars.\n\nChoice B is incorrect. This is the amount for food, $25\\%$ of $\\$3{,}000$.\n\nChoice C is incorrect. This is the amount for rent, $40\\%$ of $\\$3{,}000$.\n\nChoice D is incorrect. This is the amount for rent and food together, $65\\%$ of $\\$3{,}000$."
+    },
+    {
       "id": "M-0221",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",

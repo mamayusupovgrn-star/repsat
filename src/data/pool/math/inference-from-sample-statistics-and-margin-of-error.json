@@ -737,6 +737,144 @@
       "explanation": "Choice A is correct. A larger random sample generally gives a smaller margin of error. A random sample of $800$ adults is larger than a random sample of $200$ adults.\n\nChoice B is incorrect. A smaller random sample generally gives a larger margin of error, not a smaller one.\n\nChoice C is incorrect. These adults are not a random sample of the city’s adults. Adults who are waiting for a bus are more likely than others to use buses.\n\nChoice D is incorrect. Asking the same adults again gives no information about any other adults, so the estimate is not more precise."
     },
     {
+      "id": "M-1833",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Based on a random sample of the calls to a help center, the mean length of all the calls is estimated to be between $44$ and $52$ seconds. This interval is the sample mean plus or minus the margin of error. What is the margin of error, in seconds?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$4$"
+        },
+        {
+          "id": "B",
+          "text": "$8$"
+        },
+        {
+          "id": "C",
+          "text": "$48$"
+        },
+        {
+          "id": "D",
+          "text": "$96$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The sample mean is in the middle of the interval, at $\\frac{44 + 52}{2} = 48$ seconds. The margin of error is the distance from the middle to either end, which is $52 - 48 = 4$ seconds.\n\nChoice B is incorrect. This is $52 - 44$, the length of the whole interval. The margin of error is half of it.\n\nChoice C is incorrect. This is the sample mean, the middle of the interval, not the margin of error.\n\nChoice D is incorrect. This is $44 + 52$, the sum of the two ends of the interval."
+    },
+    {
+      "id": "M-1834",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In a random sample of $50$ students at a large school, $20$ students said that they have a cat. Based on the sample, which of the following is the best estimate of the percent of all students at the school who have a cat?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$20\\%$"
+        },
+        {
+          "id": "B",
+          "text": "$30\\%$"
+        },
+        {
+          "id": "C",
+          "text": "$40\\%$"
+        },
+        {
+          "id": "D",
+          "text": "$60\\%$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. In the sample, $\\frac{20}{50} = 0.4$, or $40\\%$, of the students have a cat. The sample was selected at random, so the best estimate for the whole school is also $40\\%$.\n\nChoice A is incorrect. This uses the number of students in the sample who have a cat, $20$, as if it were a percent.\n\nChoice B is incorrect. This uses $50 - 20 = 30$, the number of students in the sample who don't have a cat, as if it were a percent.\n\nChoice D is incorrect. This is the percent of the students in the sample who do not have a cat."
+    },
+    {
+      "id": "M-1835",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "A library asked a random sample of $100$ of its visitors last month for the main reason for their visit. The table shows the results. The library had $2{,}000$ visitors last month. Based on the sample, what is the best estimate of the total number of these visitors whose main reason was to study?",
+      "assets": [
+        {
+          "id": "M-1835-T1",
+          "kind": "table",
+          "title": "Main reason for the visit",
+          "altText": "A table with two columns, the main reason for a visit and the number of visitors. To borrow books: 48. To study: 35. To attend an event: 17. Total: 100.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Main reason for the visit",
+            "headers": [
+              "Main reason",
+              "Number of visitors"
+            ],
+            "rows": [
+              [
+                "To borrow books",
+                "48"
+              ],
+              [
+                "To study",
+                "35"
+              ],
+              [
+                "To attend an event",
+                "17"
+              ],
+              [
+                "Total",
+                "100"
+              ]
+            ]
+          }
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "700",
+        "acceptedDecimals": [
+          "700"
+        ],
+        "displayAnswer": "700"
+      },
+      "explanation": "In the sample, $35$ of the $100$ visitors came mainly to study, which is $\\frac{35}{100} = 0.35$ of the sample. The best estimate for all $2{,}000$ visitors is $0.35(2{,}000) = 700$."
+    },
+    {
+      "id": "M-1836",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The mean weight of a random sample of $40$ of the parcels that a post office received in one week was $5.2$ pounds. Which of the following is the most appropriate conclusion about all the parcels that the post office received that week?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Each parcel weighed $5.2$ pounds."
+        },
+        {
+          "id": "B",
+          "text": "Half of the parcels weighed more than $5.2$ pounds."
+        },
+        {
+          "id": "C",
+          "text": "The mean weight of the parcels was about $5.2$ pounds."
+        },
+        {
+          "id": "D",
+          "text": "No parcel weighed more than $5.2$ pounds."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The parcels in the sample were selected at random, so the mean of the sample is a good estimate of the mean for all the parcels that week. The estimate is about $5.2$ pounds.\n\nChoice A is incorrect. A mean doesn't give the weight of each parcel. Some parcels weighed more than the mean and some weighed less.\n\nChoice B is incorrect. This describes a median. The mean doesn't tell how many parcels weighed more.\n\nChoice D is incorrect. The number $5.2$ is a mean, not a greatest value."
+    },
+    {
       "id": "M-0341",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",

@@ -816,6 +816,156 @@
       "explanation": "Choice C is correct. The student wants to know the effect of temperature. If only the temperature of the water is different, then a difference in the times can be explained by the temperature.\n\nChoice A is incorrect. If the amount of sugar is different too, it could be the reason for a difference in the times. It should be the same in every cup.\n\nChoice B is incorrect. If the amount of water is different too, it could be the reason for a difference in the times. It should be the same in every cup.\n\nChoice D is incorrect. If the type of sugar is different too, it could be the reason for a difference in the times. It should be the same in every cup."
     },
     {
+      "id": "M-1829",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Two students want to estimate the percent of all $900$ students at their school who ride a bus to school. Amir asks $60$ students who are waiting at the school's bus stop. Bela asks $60$ students who were selected at random from a list of all the students. Whose estimate is likely to be better, and why?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Amir's, because the students at the bus stop know the most about the buses"
+        },
+        {
+          "id": "B",
+          "text": "Amir's, because all of the students are asked at the same place and time"
+        },
+        {
+          "id": "C",
+          "text": "Bela's, because this sample has more students in it than Amir's sample"
+        },
+        {
+          "id": "D",
+          "text": "Bela's, because the students are selected from the whole school at random"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Every student at the school has the same chance of being in a random sample from the list, so Bela's sample is likely to represent the whole school. Amir's sample contains mostly students who ride a bus.\n\nChoice A is incorrect. Almost all of the students at the bus stop ride a bus, so Amir's estimate is likely to be much too high for the whole school.\n\nChoice B is incorrect. Asking students at one place doesn't make a sample better. The students at the bus stop are not like the whole school.\n\nChoice C is incorrect. Bela asks $60$ students, the same number as Amir."
+    },
+    {
+      "id": "M-1830",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "To test whether a new spray keeps apple trees free of insects, a farmer randomly assigned $100$ apple trees to two groups. The trees in one group were sprayed with the new spray, and the trees in the other group were sprayed with plain water. What is the main purpose of the group that was sprayed with plain water?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To make the total number of trees in the study larger"
+        },
+        {
+          "id": "B",
+          "text": "To make sure that all the trees in the study get enough water"
+        },
+        {
+          "id": "C",
+          "text": "To show how many insects similar trees have without the new spray"
+        },
+        {
+          "id": "D",
+          "text": "To show that plain water keeps insects away from apple trees"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Some trees may stay free of insects even without the new spray. The group sprayed with plain water shows how often that happens, so the farmer can compare the two groups and see whether the new spray makes a difference.\n\nChoice A is incorrect. The farmer could use the new spray on all $100$ trees and have the same number of trees in the study.\n\nChoice B is incorrect. The trees can be watered in the usual way. The plain water is there so that the two groups can be compared.\n\nChoice D is incorrect. The study tests the new spray. The plain water is there for a comparison, not as the treatment that is tested."
+    },
+    {
+      "id": "M-1831",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Two researchers each want to estimate the percent of the adults in a city who own a bicycle. Each of them asks $200$ adults selected at random from all the adults in the city. The first researcher finds that $42\\%$ own a bicycle, and the second finds that $45\\%$ do. Which of the following is the most likely reason for the different results?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Two random samples from the same city usually contain different people."
+        },
+        {
+          "id": "B",
+          "text": "One of the researchers must have made a mistake in counting the answers."
+        },
+        {
+          "id": "C",
+          "text": "A random sample cannot be used to make an estimate about a whole city."
+        },
+        {
+          "id": "D",
+          "text": "The second researcher asked a greater number of adults than the first."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The adults in each sample were selected at random, so the two samples contain mostly different people. Because of this, the results of random samples usually differ a little from each other and from the percent for the whole city.\n\nChoice B is incorrect. The results can be different even when both researchers count correctly, because they asked different people.\n\nChoice C is incorrect. A random sample is a good way to make an estimate about the whole group that it is selected from.\n\nChoice D is incorrect. Each of the researchers asked $200$ adults."
+    },
+    {
+      "id": "M-1832",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A town wants to know what percent of all its adults would use a new library. The table shows how four groups of adults could be selected for a survey. Which group is most likely to represent all the adults in the town?",
+      "assets": [
+        {
+          "id": "M-1832-T1",
+          "kind": "table",
+          "title": "Four groups of adults",
+          "altText": "A table with two columns. Group 1: the first 200 adults who enter the old library on a Monday. Group 2: 200 adults selected at random from a list of all the adults in the town. Group 3: 1,000 adults who follow the library online. Group 4: all 150 adults who live on the street of the new library.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Four groups of adults",
+            "headers": [
+              "Group",
+              "Adults in the group"
+            ],
+            "rows": [
+              [
+                "1",
+                "The first 200 adults who enter the old library on a Monday"
+              ],
+              [
+                "2",
+                "200 adults selected at random from a list of all the adults in the town"
+              ],
+              [
+                "3",
+                "1,000 adults who follow the library online"
+              ],
+              [
+                "4",
+                "All 150 adults who live on the street of the new library"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Group 1"
+        },
+        {
+          "id": "B",
+          "text": "Group 2"
+        },
+        {
+          "id": "C",
+          "text": "Group 3"
+        },
+        {
+          "id": "D",
+          "text": "Group 4"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Group 2 is selected at random from all the adults in the town, so every adult has the same chance of being selected. The other groups are each selected from only a part of the town's adults.\n\nChoice A is incorrect. People who are already at a library are more likely than others to use a new one.\n\nChoice C is incorrect. This group is large, but people who follow the library online are more likely than others to use a new library.\n\nChoice D is incorrect. The adults on one street may differ from the adults in the rest of the town. For example, they may live closer to the new library."
+    },
+    {
       "id": "M-0374",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",

@@ -758,6 +758,108 @@
       "explanation": "Choice A is correct. If the side length is $s$ centimeters, then $s^2 = 50$. So $s = \\sqrt{50} = \\sqrt{25 \\cdot 2} = 5\\sqrt{2}$.\n\nChoice B is incorrect. This is $50 \\div 4$. That would be the side length if $50$ were the perimeter.\n\nChoice C is incorrect. The square of this number is $25 \\cdot 10 = 250$, not $50$.\n\nChoice D is incorrect. This is half of $50$, not the square root of $50$."
     },
     {
+      "id": "M-1821",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "The figure shows the floor of a room. All of the angles are right angles, and all lengths are in meters. What is the area of the floor, in square meters?",
+      "assets": [
+        {
+          "id": "M-1821-SVG1",
+          "kind": "svg",
+          "title": "Floor of a room",
+          "altText": "An L-shaped floor with six right angles. The bottom side is 10 m long and the left side is 8 m long. The top side is 6 m long. From its right end the outline goes down 3 m, then right, and then down 5 m to the bottom side.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 400 300\" width=\"400\" height=\"300\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"400\" height=\"300\" fill=\"#FAFAFA\"/><polygon points=\"60,254 340,254 340,114 228,114 228,30 60,30\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polyline points=\"71,254 71,243 60,243\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><polyline points=\"329,254 329,243 340,243\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><polyline points=\"340,125 329,125 329,114\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><polyline points=\"217,30 217,41 228,41\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><polyline points=\"60,41 71,41 71,30\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"144\" y=\"21\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">6 m</text><text x=\"200\" y=\"276\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">10 m</text><text x=\"36\" y=\"147\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">8 m</text><text x=\"250\" y=\"77\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">3 m</text><text x=\"362\" y=\"189\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">5 m</text></svg>"
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "68",
+        "acceptedDecimals": [
+          "68"
+        ],
+        "displayAnswer": "68"
+      },
+      "explanation": "A segment that continues the side labeled $5$ m down to the bottom side splits the floor into two rectangles. The left rectangle is $6$ meters wide and $8$ meters tall, so its area is $6(8) = 48$ square meters. The right rectangle is $10 - 6 = 4$ meters wide and $8 - 3 = 5$ meters tall, so its area is $4(5) = 20$ square meters. The area of the floor is $48 + 20 = 68$ square meters."
+    },
+    {
+      "id": "M-1822",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The base of a right circular cylinder has an area of $12$ square inches. The height of the cylinder is $7$ inches. What is the volume of the cylinder, in cubic inches?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$19$"
+        },
+        {
+          "id": "B",
+          "text": "$28$"
+        },
+        {
+          "id": "C",
+          "text": "$84$"
+        },
+        {
+          "id": "D",
+          "text": "$84\\pi$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The volume of a right circular cylinder is the area of its base times its height. The volume is $12(7) = 84$ cubic inches.\n\nChoice A is incorrect. This is $12 + 7$. The volume is the product of the area of the base and the height, not their sum.\n\nChoice B is incorrect. This is $\\frac{1}{3}(12)(7)$, the volume of a cone with this base and height.\n\nChoice D is incorrect. This multiplies by an extra factor of $\\pi$. The given area of the base, $12$ square inches, already includes the factor of $\\pi$."
+    },
+    {
+      "id": "M-1823",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "A cube has a volume of $27$ cubic centimeters. How long is each edge of the cube, in centimeters?",
+      "acceptedAnswers": {
+        "exactRational": "3",
+        "acceptedDecimals": [
+          "3"
+        ],
+        "displayAnswer": "3"
+      },
+      "explanation": "The volume of a cube with edge length $s$ is $s^3$, so $s^3 = 27$. Since $3^3 = 27$, each edge of the cube is $3$ centimeters long."
+    },
+    {
+      "id": "M-1824",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The inside of a box is a right rectangular prism that is $10$ inches long, $5$ inches wide, and $4$ inches tall. Sand fills exactly half of the box. What is the volume of the sand, in cubic inches?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$100$"
+        },
+        {
+          "id": "B",
+          "text": "$110$"
+        },
+        {
+          "id": "C",
+          "text": "$200$"
+        },
+        {
+          "id": "D",
+          "text": "$400$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The volume of the inside of the box is $10(5)(4) = 200$ cubic inches. The sand fills half of it, so the volume of the sand is $\\frac{1}{2}(200) = 100$ cubic inches.\n\nChoice B is incorrect. This is half of the surface area of the prism, $\\frac{1}{2}(220)$, not half of its volume.\n\nChoice C is incorrect. This is the volume of the whole box. The sand fills only half of it.\n\nChoice D is incorrect. This is twice the volume of the box. The volume of the sand is half of the volume of the box."
+    },
+    {
       "id": "M-0401",
       "section": "math",
       "domain": "Geometry and Trigonometry",

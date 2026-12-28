@@ -922,6 +922,148 @@
       "explanation": "Choice A is correct. In order from least to greatest, the list is $1, 3, 8, 9, 10$. The middle number is $8$, so the median is $8$.\n\nChoice B is incorrect. This list is already in order, and its middle number is $9$. The mean of this list is $8$, but the median is $9$.\n\nChoice C is incorrect. The number $8$ is in the middle of the list as it is written, but the numbers must first be put in order. In order, the list is $1, 2, 5, 8, 20$, and the median is $5$.\n\nChoice D is incorrect. The mean of this list is $8$. The median is the mean of the two middle numbers, $3$ and $7$, which is $5$."
     },
     {
+      "id": "M-1865",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The table shows the high temperature in a town on each of five days. On which day was the high temperature equal to the median of the five temperatures?",
+      "assets": [
+        {
+          "id": "M-1865-T1",
+          "kind": "table",
+          "title": "High temperatures",
+          "altText": "A table with two columns, the day and the high temperature in degrees Celsius. Monday: 18. Tuesday: 24. Wednesday: 21. Thursday: 15. Friday: 27.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "High temperatures",
+            "headers": [
+              "Day",
+              "High temperature (degrees Celsius)"
+            ],
+            "rows": [
+              [
+                "Monday",
+                "18"
+              ],
+              [
+                "Tuesday",
+                "24"
+              ],
+              [
+                "Wednesday",
+                "21"
+              ],
+              [
+                "Thursday",
+                "15"
+              ],
+              [
+                "Friday",
+                "27"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Monday"
+        },
+        {
+          "id": "B",
+          "text": "Tuesday"
+        },
+        {
+          "id": "C",
+          "text": "Wednesday"
+        },
+        {
+          "id": "D",
+          "text": "Thursday"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. In order from least to greatest, the temperatures are $15$, $18$, $21$, $24$, and $27$. The median is the middle value, $21$, which was the high temperature on Wednesday.\n\nChoice A is incorrect. The temperature on Monday was $18$ degrees, which is the second lowest of the five temperatures.\n\nChoice B is incorrect. The temperature on Tuesday was $24$ degrees, which is the second highest of the five temperatures.\n\nChoice D is incorrect. The temperature on Thursday was $15$ degrees, the lowest of the five."
+    },
+    {
+      "id": "M-1866",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The range of the ages of the people in a family is $12$ years. What will be the range, in years, of the ages of the same people $5$ years from now?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$7$"
+        },
+        {
+          "id": "B",
+          "text": "$12$"
+        },
+        {
+          "id": "C",
+          "text": "$17$"
+        },
+        {
+          "id": "D",
+          "text": "$60$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The range is the greatest age minus the least age. In $5$ years, both the oldest and the youngest person will be $5$ years older, so the difference between their ages will still be $12$ years.\n\nChoice A is incorrect. This is $12 - 5$. The oldest and the youngest person will still be the same number of years apart.\n\nChoice C is incorrect. This is $12 + 5$. Each person will be $5$ years older, but the difference between their ages will not change.\n\nChoice D is incorrect. This is $12(5)$. The ages increase by $5$ years, and nothing is multiplied."
+    },
+    {
+      "id": "M-1867",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A data set consists of $9$ different values, listed in order from least to greatest. Which value in the list is the median of the data set?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The third value"
+        },
+        {
+          "id": "B",
+          "text": "The fourth value"
+        },
+        {
+          "id": "C",
+          "text": "The fifth value"
+        },
+        {
+          "id": "D",
+          "text": "The ninth value"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The median of an odd number of values is the middle value when the values are in order. The fifth of $9$ values has $4$ values before it and $4$ values after it, so it is the middle value.\n\nChoice A is incorrect. There are $2$ values before the third value and $6$ values after it, so it is not in the middle.\n\nChoice B is incorrect. There are $3$ values before the fourth value and $5$ values after it, so it is not in the middle.\n\nChoice D is incorrect. This is the greatest value in the data set, not the middle one."
+    },
+    {
+      "id": "M-1868",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "The first quartile of a data set is $24$, and the interquartile range of the data set is $10$. What is the third quartile of the data set?",
+      "acceptedAnswers": {
+        "exactRational": "34",
+        "acceptedDecimals": [
+          "34"
+        ],
+        "displayAnswer": "34"
+      },
+      "explanation": "The interquartile range is the third quartile minus the first quartile. If the third quartile is $q$, then $q - 24 = 10$, so $q = 34$."
+    },
+    {
       "id": "M-0251",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",

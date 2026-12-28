@@ -792,6 +792,108 @@
       "explanation": "Choice B is correct. Since $\\tan A = \\frac{BC}{AC} = 1$, the two legs have equal lengths. So the triangle is an isosceles right triangle, and angles $A$ and $B$ each measure $45^\\circ$.\n\nChoice A is incorrect. If angle $B$ measured $30^\\circ$, angle $A$ would measure $60^\\circ$, and $\\tan A$ would be $\\sqrt{3}$.\n\nChoice C is incorrect. If angle $B$ measured $60^\\circ$, angle $A$ would measure $30^\\circ$, and $\\tan A$ would be $\\frac{\\sqrt{3}}{3}$.\n\nChoice D is incorrect. Angle $C$ is the right angle, and a triangle cannot have two right angles."
     },
     {
+      "id": "M-1877",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "What is the value of $x$ in the right triangle shown?",
+      "assets": [
+        {
+          "id": "M-1877-SVG1",
+          "kind": "svg",
+          "title": "Right triangle",
+          "altText": "A right triangle with a horizontal leg labeled 24, a vertical leg labeled x, and a hypotenuse labeled 25. The right angle is between the two legs.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 400 180\" width=\"400\" height=\"180\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"400\" height=\"180\" fill=\"#FAFAFA\"/><polygon points=\"70,50 334,127 70,127\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polyline points=\"70,116 81,116 81,127\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"54\" y=\"93\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">x</text><text x=\"202\" y=\"149\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">24</text><text x=\"214\" y=\"78\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">25</text></svg>"
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "7",
+        "acceptedDecimals": [
+          "7"
+        ],
+        "displayAnswer": "7"
+      },
+      "explanation": "By the Pythagorean theorem, $x^2 + 24^2 = 25^2$. This gives $x^2 = 625 - 576 = 49$. A length is positive, so $x = 7$."
+    },
+    {
+      "id": "M-1878",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "In right triangle $ABC$, angle $C$ is the right angle. Which ratio is equal to $\\sin B$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{BC}{AB}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{AC}{BC}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{AC}{AB}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{AB}{AC}$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The sine of an acute angle in a right triangle is the length of the opposite leg divided by the length of the hypotenuse. The leg opposite angle $B$ is $\\overline{AC}$, and the hypotenuse is the side opposite the right angle, $\\overline{AB}$. Therefore, $\\sin B = \\frac{AC}{AB}$.\n\nChoice A is incorrect. This is $\\cos B$, the length of the leg next to angle $B$ divided by the length of the hypotenuse.\n\nChoice B is incorrect. This is $\\tan B$, the length of the leg opposite angle $B$ divided by the length of the leg next to it.\n\nChoice D is incorrect. This is the reciprocal of $\\sin B$. The length of the hypotenuse goes in the denominator."
+    },
+    {
+      "id": "M-1879",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Each side of a square is $5$ inches long. What is the length, in inches, of a diagonal of the square?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$5$"
+        },
+        {
+          "id": "B",
+          "text": "$5\\sqrt{2}$"
+        },
+        {
+          "id": "C",
+          "text": "$5\\sqrt{3}$"
+        },
+        {
+          "id": "D",
+          "text": "$10$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. A diagonal divides the square into two right triangles with legs that are each $5$ inches long. The diagonal is the hypotenuse of each triangle, so its length is $\\sqrt{5^2 + 5^2} = \\sqrt{50} = 5\\sqrt{2}$ inches.\n\nChoice A is incorrect. This is the side length of the square. A diagonal is longer than a side.\n\nChoice C is incorrect. This uses the ratio for a triangle with angles of $30^\\circ$, $60^\\circ$, and $90^\\circ$. A diagonal and two sides of a square form a triangle with angles of $45^\\circ$, $45^\\circ$, and $90^\\circ$.\n\nChoice D is incorrect. This is the sum of the lengths of two sides. The diagonal is shorter than the path along two sides."
+    },
+    {
+      "id": "M-1880",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "A straight cable runs from the top of a vertical pole to a point on level ground that is $6$ meters from the base of the pole. The pole is $8$ meters tall. How long is the cable, in meters?",
+      "acceptedAnswers": {
+        "exactRational": "10",
+        "acceptedDecimals": [
+          "10"
+        ],
+        "displayAnswer": "10"
+      },
+      "explanation": "The pole, the ground, and the cable form a right triangle, and the cable is its hypotenuse. By the Pythagorean theorem, the length of the cable is $\\sqrt{8^2 + 6^2} = \\sqrt{100} = 10$ meters."
+    },
+    {
       "id": "M-0461",
       "section": "math",
       "domain": "Geometry and Trigonometry",

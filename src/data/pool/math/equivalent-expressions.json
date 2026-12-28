@@ -756,6 +756,110 @@
       "explanation": "Choice D is correct. Both terms in the numerator have a factor of $x$, so $x^2 + 7x = x(x + 7)$. Then $\\frac{x(x + 7)}{x + 7} = x$.\n\nChoice A is incorrect. This results from crossing out $7x$ and $7$. Only a factor of the whole numerator and the whole denominator can be canceled.\n\nChoice B is incorrect. This is the factor that cancels, not the factor that is left.\n\nChoice C is incorrect. This results from dividing $x^2$ by $x$ and $7x$ by $7$ and adding the results. The whole numerator must be divided by the whole denominator."
     },
     {
+      "id": "M-1889",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Which expression is equivalent to $(x^2y)(xy^3)$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$x^2y^3$"
+        },
+        {
+          "id": "B",
+          "text": "$x^3y^3$"
+        },
+        {
+          "id": "C",
+          "text": "$x^3y^4$"
+        },
+        {
+          "id": "D",
+          "text": "$2x^3y^4$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. When powers of the same variable are multiplied, their exponents are added. The exponent of $x$ is $2 + 1 = 3$, and the exponent of $y$ is $1 + 3 = 4$. The product is $x^3y^4$.\n\nChoice A is incorrect. This multiplies the exponents of $x$ and the exponents of $y$. When powers of the same variable are multiplied, their exponents are added.\n\nChoice B is incorrect. This leaves out the factor $y$ in $x^2y$, which has an exponent of $1$.\n\nChoice D is incorrect. This has an extra factor of $2$. The two expressions are multiplied, not added, and each has a coefficient of $1$."
+    },
+    {
+      "id": "M-1890",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "Which expression is equivalent to $(3x^2 + 8x) - (x^2 - 5x)$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2x^2 + 3x$"
+        },
+        {
+          "id": "B",
+          "text": "$2x^2 + 13x$"
+        },
+        {
+          "id": "C",
+          "text": "$4x^2 + 3x$"
+        },
+        {
+          "id": "D",
+          "text": "$4x^2 + 13x$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Subtracting $x^2 - 5x$ is the same as adding $-x^2 + 5x$. This gives $3x^2 + 8x - x^2 + 5x$. Combining like terms gives $2x^2 + 13x$.\n\nChoice A is incorrect. This subtracts $5x$ from $8x$. Subtracting $-5x$ is the same as adding $5x$.\n\nChoice C is incorrect. This adds the two expressions instead of subtracting the second one.\n\nChoice D is incorrect. This adds $x^2$ to $3x^2$ instead of subtracting it."
+    },
+    {
+      "id": "M-1891",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "The expression $6x + 15$ is equivalent to $3(2x + c)$, where $c$ is a constant. What is the value of $c$?",
+      "acceptedAnswers": {
+        "exactRational": "5",
+        "acceptedDecimals": [
+          "5"
+        ],
+        "displayAnswer": "5"
+      },
+      "explanation": "Distributing the $3$ gives $3(2x + c) = 6x + 3c$. This is equivalent to $6x + 15$, so $3c = 15$ and $c = 5$."
+    },
+    {
+      "id": "M-1892",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A rectangle has a length of $2x + 3$ and a width of $x$. Which expression represents the perimeter of the rectangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2x^2 + 3x$"
+        },
+        {
+          "id": "B",
+          "text": "$3x + 3$"
+        },
+        {
+          "id": "C",
+          "text": "$6x + 3$"
+        },
+        {
+          "id": "D",
+          "text": "$6x + 6$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The perimeter of a rectangle is twice the sum of its length and its width. The perimeter is $2(2x + 3 + x) = 2(3x + 3) = 6x + 6$.\n\nChoice A is incorrect. This is $x(2x + 3)$, the area of the rectangle, not its perimeter.\n\nChoice B is incorrect. This is the sum of one length and one width. A rectangle has two of each.\n\nChoice C is incorrect. This doubles the $x$-terms but not the $3$."
+    },
+    {
       "id": "M-0102",
       "section": "math",
       "domain": "Advanced Math",
