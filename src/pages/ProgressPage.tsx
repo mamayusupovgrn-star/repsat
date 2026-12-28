@@ -15,7 +15,7 @@ import { type CompletedRunRecord, RUN_HISTORY_STORAGE_KEY } from "../storage/sto
 import { clearRunHistory, loadRunHistory } from "../storage/storage-service";
 import { loadDailyAnswers } from "../progress/daily-answers";
 import { isTaken, listTests } from "../progress/test-list";
-import { loadTopicAnswers } from "../progress/topic-answers";
+import { loadTopicAnswers, practiceSeconds } from "../progress/topic-answers";
 import { usePageMeta } from "../components/app/usePageMeta";
 import { PAGES } from "../config/pages";
 import { forceKeys } from "../sync/runtime";
@@ -34,6 +34,7 @@ export function ProgressPage() {
   const [daily] = useState(loadDailyAnswers);
   const entries = listTests(runs, tests);
   const streak = computeStreak(log, today);
+  const stats = buildPracticeStats(runs);
 
   return (
     <div className="a-page a-progress-page">
@@ -46,7 +47,7 @@ export function ProgressPage() {
 
       <ScoreCard history={buildScoreHistory(runs, tests)} />
       <TopicMap rows={buildTopicMap(runs, practice, daily, today)} />
-      <StatsRow stats={{ ...buildPracticeStats(runs), runs: entries.filter(isTaken).length }} streak={streak.current} />
+      <StatsRow stats={{ ...stats, runs: entries.filter(isTaken).length, seconds: stats.seconds + practiceSeconds(practice) }} streak={streak.current} />
       <ActivityCalendar log={log} today={today} longest={streak.longest} />
       <RecentRunsList tests={entries} onRequestClear={() => setClearDialogOpen(true)} />
       <BackupCard />

@@ -49,6 +49,10 @@ export function loadTopicAnswers(): SavedTopicAnswers {
   );
 }
 
+/** The time spent on these answers. A question left open on the screen counts for ten minutes at most. */
+export const practiceSeconds = (answers: SavedTopicAnswers): number =>
+  Object.values(answers).reduce((sum, { seconds }) => sum + Math.min(seconds, 600), 0);
+
 /** Which of a skill's questions was answered last: its place, or -1 before the first answer */
 export function lastGiven(saved: Array<{ at?: number } | undefined>): number {
   return saved.reduce((last, entry, i) => (entry && (entry.at ?? 0) >= (saved[last]?.at ?? 0) ? i : last), -1);

@@ -103,6 +103,24 @@ describe("Progress page", () => {
     expect(practice).not.toHaveTextContent("hours");
   });
 
+  it("counts the time of skill practice in the hours, and says so", () => {
+    const [first, second, left] = FULL_TOPICS.find((topic) => topic.domain === "Algebra")!.questions;
+    const spent = (seconds: number) => ({ answer: "A", checked: true, seconds });
+    saveTopicAnswers({ [first.id]: spent(300), [second.id]: spent(420) });
+    renderProgress();
+    const practice = () => screen.getByRole("region", { name: "Your practice" });
+    // Before the first test too: 12 minutes
+    expect(practice()).toHaveTextContent("0.2hours");
+    expect(practice()).toHaveTextContent("Hours count tests and skill practice.");
+    cleanup();
+
+    // A question left open overnight counts for ten minutes
+    saveTopicAnswers({ [left.id]: spent(30_000) });
+    saveCompletedRun({ ...validRun("r1", Date.now()), elapsedSeconds: 1800 });
+    renderProgress();
+    expect(practice()).toHaveTextContent("0.9hours");
+  });
+
   it("fills the map from topic practice alone, the same on Progress, Practice and Today", () => {
     const questions = FULL_TOPICS.find((topic) => topic.domain === "Algebra")!.questions.filter((q) => q.type === "mcq").slice(0, 5);
     saveTopicAnswers(Object.fromEntries(questions.map((q, i) => [q.id, { answer: i < 3 ? q.correctAnswer : "ABCD".replace(q.correctAnswer as string, "")[0], checked: true, seconds: 20 }])));
@@ -134,8 +152,14 @@ describe("Progress page", () => {
 
     fireEvent.click(within(tests).getByRole("button", { name: "See all 5" }));
     expect(names()).toHaveLength(5);
-    fireEvent.click(within(tests).getByRole("button", { name: "Show fewer" }));
-    expect(names()).toHaveLength(3);
+
+    // An older test and back: the list is still open
+    fireEvent.click(within(tests).getByRole("link", { name: /^Review Test 1/ }));
+    fireEvent.click(screen.getByRole("link", { name: "Back to Progress" }));
+    const again = screen.getByRole("region", { name: "Tests" });
+    expect(within(again).getAllByRole("link")).toHaveLength(5);
+    fireEvent.click(within(again).getByRole("button", { name: "Show fewer" }));
+    expect(within(again).getAllByRole("link")).toHaveLength(3);
   });
 
   it("Clear History says it only affects this browser when signed out", () => {

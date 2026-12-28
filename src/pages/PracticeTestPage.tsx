@@ -82,7 +82,7 @@ function Results({ test, fresh }: { test: PracticeTest; fresh: boolean }) {
               {([1, 2] as const).map((stage) => {
                 const runId = test.modules[`${s.section}-${stage}`]?.runId;
                 return runId ? (
-                  <Link key={stage} to={`/review/${runId}`} state={{ fromScore: true }} className="a-btn a-btn-ghost">
+                  <Link key={stage} to={`/review/${runId}`} state={{ goBack: true }} className="a-btn a-btn-ghost">
                     Review Module {stage}
                   </Link>
                 ) : null;

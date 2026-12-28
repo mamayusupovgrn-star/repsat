@@ -7,6 +7,16 @@ import { Liquid } from "../app/Liquid";
 
 /** Shown until the rest are asked for */
 const FIRST = 3;
+/** Still open after a look at an older test */
+const OPEN_KEY = "repsat:v1:all-tests";
+
+function wasOpen(): boolean {
+  try {
+    return sessionStorage.getItem(OPEN_KEY) !== null;
+  } catch {
+    return false;
+  }
+}
 
 export interface RecentRunsListProps {
   tests: TestEntry[];
@@ -22,7 +32,16 @@ function formatSavedDate(epochMs: number): string {
 /** Finished tests, newest first: the result as a small tank, and the whole row opens its review */
 export function RecentRunsList({ tests, onRequestClear }: RecentRunsListProps) {
   const signedIn = savedToAccount(useSync());
-  const [all, setAll] = useState(false);
+  const [all, setAll] = useState(wasOpen);
+  const toggle = () => {
+    setAll(!all);
+    try {
+      if (all) sessionStorage.removeItem(OPEN_KEY);
+      else sessionStorage.setItem(OPEN_KEY, "1");
+    } catch {
+      // storage blocked: the list closes again
+    }
+  };
   if (tests.length === 0) return null;
 
   return (
@@ -32,7 +51,7 @@ export function RecentRunsList({ tests, onRequestClear }: RecentRunsListProps) {
           Tests
         </h2>
         {tests.length > FIRST && (
-          <button type="button" className="a-link" aria-expanded={all} onClick={() => setAll(!all)}>
+          <button type="button" className="a-link" aria-expanded={all} onClick={toggle}>
             {all ? "Show fewer" : `See all ${tests.length}`}
           </button>
         )}
@@ -49,7 +68,7 @@ export function RecentRunsList({ tests, onRequestClear }: RecentRunsListProps) {
                 </ViewTransition>
               </span>
               <div className="m-body">
-                <Link to={test.url} className="m-text" aria-label={`Review ${test.title}, ${date}`}>
+                <Link to={test.url} state={{ goBack: true }} className="m-text" aria-label={`Review ${test.title}, ${date}`}>
                   {test.title}
                 </Link>
                 <p className="a-sub a-num">

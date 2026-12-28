@@ -85,6 +85,9 @@ describe("the score on the pages", () => {
     expect(within(score).getByText("Reading and Writing")).toBeInTheDocument();
     expect(within(score).getByText(String(math(12)))).toBeInTheDocument();
 
+    // The first and last day of the line, under it
+    expect([...score.querySelectorAll(".a-tide-days span")].map((day) => day.textContent)).toEqual(["Dec 3", "Dec 4"]);
+
     const first = rw(20) + math(12);
     fireEvent.click(within(score).getByRole("button", { name: `Dec 3: ${first}` }));
     expect(within(score).getByText(String(first))).toBeInTheDocument();

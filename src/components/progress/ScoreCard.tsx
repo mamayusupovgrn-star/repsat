@@ -61,6 +61,12 @@ function LiquidHistory({ points, picked, onPick }: { points: ScorePoint[]; picke
           onFocus={() => onPick(point)}
         />
       ))}
+      {/* The dots say their day too */}
+      <p className="a-tide-days" aria-hidden="true">
+        {[...new Set([day(shown[0]), day(shown[shown.length - 1])])].map((text) => (
+          <span key={text}>{text}</span>
+        ))}
+      </p>
     </div>
   );
 }

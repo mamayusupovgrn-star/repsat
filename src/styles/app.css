@@ -3561,6 +3561,16 @@ html:has(.t-break) {
   to { transform: translateY(-9px); }
 }
 
+.a-tide-days {
+  position: absolute;
+  inset: auto 36px 14px;
+  display: flex;
+  justify-content: space-between;
+  color: var(--ink);
+  font-size: 15px;
+  pointer-events: none;
+}
+
 .a-tide button {
   position: absolute;
   display: grid;
@@ -4520,6 +4530,10 @@ button.v-tile:active {
   .a-tide {
     height: 170px;
     margin: 0 -26px;
+  }
+
+  .a-tide-days {
+    inset-inline: 26px;
   }
 
   .a-next .a-btn,

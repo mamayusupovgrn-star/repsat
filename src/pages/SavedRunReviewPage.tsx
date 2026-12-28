@@ -107,8 +107,8 @@ export function SavedRunReviewPage() {
             <Link
               to={fullTest ? `/test?id=${fullTest.id}` : "/progress"}
               onClick={(event) => {
-                // Opened from the score: go back to it, where it was left, instead of opening it once more
-                if (!fullTest || !state?.fromScore) return;
+                // Opened from there: go back to it, where it was left, instead of opening it once more
+                if (!state?.goBack) return;
                 event.preventDefault();
                 navigate(-1);
               }}
