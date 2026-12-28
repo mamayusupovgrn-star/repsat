@@ -43,10 +43,11 @@ export function questionParts(): Plugin {
           }
           return {
             ...rest,
-            questions: questions.map(({ id, section, domain, difficulty, type, correctAnswer, acceptedAnswers }) => ({
+            questions: questions.map(({ id, section, domain, skill, difficulty, type, correctAnswer, acceptedAnswers }) => ({
               id,
               section,
               domain,
+              skill,
               difficulty,
               type,
               correctAnswer,

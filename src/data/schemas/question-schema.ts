@@ -51,6 +51,8 @@ export interface BaseQuestion {
   id: string;
   section: SectionType;
   domain: RWDomain | MathDomain;
+  /** The slug of its skill, in the numbered sets. In a skill's own file, the file says it. */
+  skill?: string;
   difficulty: DifficultyLevel;
   type: QuestionType;
   prompt: string;
@@ -73,7 +75,7 @@ export interface GridInQuestion extends BaseQuestion {
 
 export type Question = McqQuestion | GridInQuestion;
 
-type InfoFields = "id" | "section" | "domain" | "difficulty" | "type";
+type InfoFields = "id" | "section" | "domain" | "skill" | "difficulty" | "type";
 
 /** What is known about every question without downloading its text: enough to pick, count and grade it */
 export type QuestionInfo =

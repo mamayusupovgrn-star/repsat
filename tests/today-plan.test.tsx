@@ -2,6 +2,7 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import App from "../src/App";
+import { skillOf } from "../src/data/pool";
 import { getBankInfo } from "../src/data/questions";
 import type { Question } from "../src/data/schemas/question-schema";
 import { pickDailyQuestion, saveDailyAttempt } from "../src/progress/daily";
@@ -19,8 +20,13 @@ const of = (slug: string) => FULL_TOPICS.find((topic) => topic.slug === slug)!.q
 const right = (q: Question) => (q.type === "mcq" ? q.correctAnswer : String(q.acceptedAnswers.exactRational ?? q.acceptedAnswers.acceptedDecimals[0]));
 const wrong = (q: Question) => (q.type === "mcq" ? "ABCD".replace(q.correctAnswer, "")[0] : "98761");
 
-/** A Math set with every Algebra question missed */
-const BANK_ALGEBRA_WRONG = Object.fromEntries(getBankInfo("math").questions.filter(({ domain }) => domain === "Algebra").map(({ id }) => [id, null]));
+/** A Math set, everything right but the questions of these skills */
+const mathSet = (number: 1 | 2 | 3, missed: string[]) => ({
+  ...validRun(`set-${number}`, YESTERDAY),
+  runType: "math" as const,
+  moduleNumber: number,
+  submittedAnswers: Object.fromEntries((getBankInfo("math", number).questions as Question[]).map((q) => [q.id, missed.includes(skillOf(q.id)!) ? null : right(q)])),
+});
 
 /** Skill practice: the places from..to of a skill, the first `correct` of them right */
 function practiced(slug: string, from: number, to: number, correct: number, at = YESTERDAY) {
@@ -116,12 +122,11 @@ describe("today's practice", () => {
     expect(box()).toHaveTextContent("10 of 11 questions done");
   });
 
-  it("takes a skill of the weakest topic for a student who only took modules", () => {
-    const algebra = FULL_TOPICS.filter(({ domain }) => domain === "Algebra");
-    // Bank questions have no skill
-    saveCompletedRun({ ...validRun("set", YESTERDAY), runType: "math", moduleNumber: 1, submittedAnswers: BANK_ALGEBRA_WRONG });
+  it("takes the skill missed most in the weakest topic while a module says too little about a skill", () => {
+    saveCompletedRun(mathSet(1, ["systems-of-two-linear-equations-in-two-variables", "linear-functions"]));
     show("/app");
-    expect(steps()[1]).toBe(`${algebra[0].skill}10 questions`);
+    expect(steps()[1]).toBe("Systems of two linear equations in two variables10 questions");
+    // One strong skill is known by now, which doesn't hide the weak topic
     expect(within(screen.getByRole("region", { name: "Your weakest topics" })).getByRole("link", { name: /^Algebra/ })).toHaveAttribute("href", "/practice#algebra");
   });
 
@@ -239,6 +244,17 @@ describe("the weakest skills", () => {
     expect(links.map((link) => link.getAttribute("href"))).toEqual(["linear-functions", "transitions", "inferences"].map((slug) => `/practice/topic/${slug}`));
     expect(links[0]).toHaveTextContent("Linear functions40%4 of 10 right");
     expect(within(card()).getByRole("link", { name: "All skills" })).toHaveAttribute("href", "/practice#skills");
+  });
+
+  it("are known from modules alone", () => {
+    const systems = "systems-of-two-linear-equations-in-two-variables";
+    for (const number of [1, 2, 3] as const) saveCompletedRun(mathSet(number, [systems]));
+    show("/app");
+    expect(within(card()).getAllByRole("listitem")).toHaveLength(1);
+    expect(card()).toHaveTextContent("Systems of two linear equations in two variables0%0 of 6 right");
+    expect(steps()[1]).toBe("Systems of two linear equations in two variables10 questions");
+    show("/practice");
+    expect(screen.getByRole("link", { name: /^Practice Systems of two linear equations/ })).toHaveAccessibleName(/, 0% right$/);
   });
 
   it("say so when there are none, or too few answers", () => {

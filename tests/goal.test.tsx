@@ -139,8 +139,8 @@ describe("a weak topic leads to its skills", () => {
   it("from the results, for the topic missed most", () => {
     show("/review/run-math", [weakRun]);
     const next = screen.getByRole("region", { name: "Practice next" });
-    expect(next).toHaveTextContent(`You missed ${algebra} of ${algebra} Algebra questions.`);
-    expect(within(next).getByRole("link", { name: "Practice Algebra" })).toHaveAttribute("href", "/practice#algebra");
+    expect(next).toHaveTextContent(`You missed ${algebra} of ${algebra} Algebra questions, 3 of them in Linear equations in two variables.`);
+    expect(within(next).getByRole("link", { name: "Practice Linear equations in two variables" })).toHaveAttribute("href", "/practice/topic/linear-equations-in-two-variables");
   });
 
   it("from a full practice test's results, across all its modules", () => {

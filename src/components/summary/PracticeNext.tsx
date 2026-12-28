@@ -1,8 +1,8 @@
 import { Link } from "react-router";
-import { POOL_TOPICS } from "../../data/pool";
+import { POOL_TOPICS, skillOf } from "../../data/pool";
 import { topicLink } from "../../progress/stats";
 
-/** One clear next step after a test: the topic with the most missed questions, and its skill where that is known */
+/** One clear next step after a test: the topic with the most missed questions, and its skill */
 export function PracticeNext({ answers }: { answers: Array<{ questionId: string; domain: string; correct: boolean }> }) {
   const topics = new Map<string, { domain: string; missed: number; asked: number }>();
   for (const { domain, correct } of answers) {
@@ -14,9 +14,8 @@ export function PracticeNext({ answers }: { answers: Array<{ questionId: string;
   const [most] = [...topics.values()].sort((a, b) => b.missed - a.missed || a.asked - b.asked);
   if (!most?.missed) return null;
 
-  // The questions of the numbered sets belong to a topic, but to no skill
-  const missed = new Set(answers.flatMap(({ questionId, domain, correct }) => (!correct && domain === most.domain ? [questionId] : [])));
-  const [skill] = POOL_TOPICS.map((topic) => ({ ...topic, missed: topic.questions.filter((q) => missed.has(q.id)).length }))
+  const missed = answers.flatMap(({ questionId, domain, correct }) => (!correct && domain === most.domain ? [skillOf(questionId)] : []));
+  const [skill] = POOL_TOPICS.map((topic) => ({ ...topic, missed: missed.filter((slug) => slug === topic.slug).length }))
     .filter((topic) => topic.missed > 0)
     .sort((a, b) => b.missed - a.missed);
   const where = !skill ? "" : skill.missed === most.missed ? `, in ${skill.skill}` : `, ${skill.missed} of them in ${skill.skill}`;

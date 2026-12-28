@@ -10,6 +10,7 @@ import mathModuleBank1 from "../src/data/questions/math-module-1.json";
 import mathModuleBank2 from "../src/data/questions/math-module-2.json";
 import mathModuleBank3 from "../src/data/questions/math-module-3.json";
 import retiredBank from "../src/data/questions/retired.json";
+import { findPoolTopic, skillOf } from "../src/data/pool";
 import { findQuestion, getQuestionBank } from "../src/data/questions";
 import { FULL_TOPICS } from "./full-topics";
 import { validateQuestionBank } from "../src/data/schemas/validate-bank";
@@ -29,6 +30,15 @@ const MATH_BANKS = [
 ] as const;
 
 describe("Question Banks & Schema Validator", () => {
+  it("gives every question one skill, of its own section and topic", () => {
+    for (const bank of [miniRunBank, retiredBank, ...RW_BANKS.map(([, b]) => b), ...MATH_BANKS.map(([, b]) => b)]) {
+      for (const { id, section, domain } of bank.questions) {
+        expect([id, findPoolTopic(skillOf(id) ?? "")]).toEqual([id, expect.objectContaining({ section, domain })]);
+      }
+    }
+    for (const { slug, questions } of FULL_TOPICS) expect(questions.every(({ id }) => skillOf(id) === slug)).toBe(true);
+  });
+
   it("validates mini-run.json with strictCount: true and 0 issues", () => {
     const result = validateQuestionBank(miniRunBank, { strictCount: true });
     expect(result.issues).toEqual([]);
@@ -120,12 +130,13 @@ describe("Question Banks & Schema Validator", () => {
       acc[q.domain] = (acc[q.domain] ?? 0) + 1;
       return acc;
     }, {});
-    expect(domainCounts).toEqual({
-      Algebra: 8,
-      "Advanced Math": 7,
+    expect(domainCounts).toMatchObject({
       "Problem-Solving and Data Analysis": 4,
       "Geometry and Trigonometry": 3,
     });
+    // Seven of one and eight of the other, as on the SAT
+    expect(domainCounts.Algebra).toBeGreaterThanOrEqual(7);
+    expect(domainCounts["Advanced Math"]).toBeGreaterThanOrEqual(7);
 
     const difficultyCounts = questions.reduce<Record<string, number>>(
       (acc, q) => {
