@@ -1084,6 +1084,306 @@
       "explanation": "Choice A is the best answer. The names \"Petra Vos and Oumar Sylla\" give extra information about the two musicians. A dash comes before this information, so a dash must come after it too. Choice B is incorrect because the extra information begins with a dash, so it must end with a dash instead of a colon. Choice C is incorrect because the dash before \"Petra\" begins a piece of extra information, and a second dash is needed to end it. Choice D is incorrect because the extra information begins with a dash, so it must end with a dash instead of a comma."
     },
     {
+      "id": "RW-1426",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "A rhinoceros can't see very well, but its hearing is ______ can turn each of its ears in a different direction to listen for danger.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "excellent and, it"
+        },
+        {
+          "id": "B",
+          "text": "excellent, it"
+        },
+        {
+          "id": "C",
+          "text": "excellent it"
+        },
+        {
+          "id": "D",
+          "text": "excellent. It"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. There are two complete sentences here, one about how well the animal hears and one about its ears. A period is a correct way to separate them. Choice A is incorrect because a comma does not belong after \"and\" here. It would have to come before \"and.\" Choice B is incorrect because a comma alone can't join two complete sentences. Choice C is incorrect because two complete sentences can't be joined without any punctuation."
+    },
+    {
+      "id": "RW-1427",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Rosa's Pizza has one of the shortest menus in the city. The little shop sells only three ______ cheese, mushroom, and pineapple.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "kinds:"
+        },
+        {
+          "id": "B",
+          "text": "kinds"
+        },
+        {
+          "id": "C",
+          "text": "kinds;"
+        },
+        {
+          "id": "D",
+          "text": "kinds. Such as"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The words before the blank are a complete sentence, and the words after it are a list of the three kinds. A colon is used to introduce a list like this one. Choice B is incorrect because without punctuation, the list runs into the sentence that introduces it. Choice C is incorrect because a semicolon joins two complete sentences, but the words after it here are only a list. Choice D is incorrect because the words after the period would not be a complete sentence."
+    },
+    {
+      "id": "RW-1428",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "The orange trees beside the old train ______ fruit only in the winter. The people who live nearby are welcome to pick as much of it as they can carry.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "station give"
+        },
+        {
+          "id": "B",
+          "text": "station: give"
+        },
+        {
+          "id": "C",
+          "text": "station; give"
+        },
+        {
+          "id": "D",
+          "text": "station, give"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. \"The orange trees beside the old train station\" is the subject, and \"give\" is its verb. No punctuation should come between a subject and its verb. Choice B is incorrect because a colon should not separate the subject from its verb. Choice C is incorrect because a semicolon should not separate the subject from its verb. Choice D is incorrect because a comma should not separate the subject from its verb."
+    },
+    {
+      "id": "RW-1429",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "In summer, a moose eats leaves and water plants. When the ground is covered with ______ eats twigs and the bark of trees until spring comes.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "snow. It"
+        },
+        {
+          "id": "B",
+          "text": "snow; it"
+        },
+        {
+          "id": "C",
+          "text": "snow it"
+        },
+        {
+          "id": "D",
+          "text": "snow, it"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. \"When the ground is covered with snow\" can't stand alone as a sentence. A comma joins this opening part to the main part of the sentence. Choice A is incorrect because \"When the ground is covered with snow\" is not a complete sentence, so it can't end with a period. Choice B is incorrect because a semicolon must have a complete sentence on each side, but the words before it here are not one. Choice C is incorrect because a comma is needed after the opening part that begins with \"When.\""
+    },
+    {
+      "id": "RW-1430",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "From the road, the field of black lava looks completely ______ a visitor who walks across it will find small green ferns growing in the cracks.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "empty,"
+        },
+        {
+          "id": "B",
+          "text": "empty, but"
+        },
+        {
+          "id": "C",
+          "text": "empty but,"
+        },
+        {
+          "id": "D",
+          "text": "empty"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. There is a complete sentence on each side of the blank. A comma with the word \"but\" joins them correctly and shows the contrast between them. Choice A is incorrect because a comma alone can't join two complete sentences. Choice C is incorrect because the comma has to come before \"but,\" not after it. Choice D is incorrect because two complete sentences can't be joined without punctuation."
+    },
+    {
+      "id": "RW-1431",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "When you stay in a swimming pool for a long time, the skin on your fingers gets wrinkles. Why does this ______ scientists think that the wrinkles help wet fingers hold on to smooth things.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "happen. Some"
+        },
+        {
+          "id": "B",
+          "text": "happen some"
+        },
+        {
+          "id": "C",
+          "text": "happen? Some"
+        },
+        {
+          "id": "D",
+          "text": "happen, some"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. \"Why does this happen\" is a question, so it must end with a question mark. The next sentence then gives an answer. Choice A is incorrect because \"Why does this happen\" is a question, so it can't end with a period. Choice B is incorrect because the question and the sentence after it must be separated by a question mark. Choice D is incorrect because a comma can't join a question to the complete sentence that follows it."
+    },
+    {
+      "id": "RW-1432",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "The tambourine, a small drum with metal disks around its ______ played in many parts of the world. A player can hit it, shake it, or do both at once.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "edge; is"
+        },
+        {
+          "id": "B",
+          "text": "edge, is"
+        },
+        {
+          "id": "C",
+          "text": "edge is"
+        },
+        {
+          "id": "D",
+          "text": "edge. Is"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. \"A small drum with metal disks around its edge\" is extra information about the tambourine. It begins with a comma, so it has to end with a comma, too. Choice A is incorrect because a semicolon can't be used to end extra information that begins with a comma. Choice C is incorrect because the extra information begins with a comma, so another comma is needed where it ends. Choice D is incorrect because neither part would be a complete sentence if they were separated by a period."
+    },
+    {
+      "id": "RW-1433",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Zoe usually rides her scooter to school, even on rainy days. This week, the scooter has a flat ______ is taking the bus with her brother instead.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "tire, she"
+        },
+        {
+          "id": "B",
+          "text": "tire she"
+        },
+        {
+          "id": "C",
+          "text": "tire so, she"
+        },
+        {
+          "id": "D",
+          "text": "tire; she"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. There is a complete sentence on each side of the blank, and the two ideas are closely connected. A semicolon is a correct way to join them. Choice A is incorrect because a comma alone can't join two complete sentences. Choice B is incorrect because two complete sentences can't be joined without punctuation. Choice C is incorrect because the comma has to come before \"so,\" not after it."
+    },
+    {
+      "id": "RW-1434",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "A big storm was on its way to Port Halloway. The shopkeepers took in their signs, covered their ______ moved their cars to higher ground.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "windows. And"
+        },
+        {
+          "id": "B",
+          "text": "windows; and"
+        },
+        {
+          "id": "C",
+          "text": "windows, and"
+        },
+        {
+          "id": "D",
+          "text": "windows and,"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The sentence lists three things that the shopkeepers did. A comma comes before \"and\" and the last thing in the list. Choice A is incorrect because the words after the period would not be a complete sentence, because they do not say who moved the cars. Choice B is incorrect because the things in this short list are separated by commas, so a semicolon does not belong before the last one. Choice D is incorrect because the comma has to come before \"and,\" not after it."
+    },
+    {
+      "id": "RW-1435",
+      "section": "rw",
+      "domain": "Standard English Conventions",
+      "skill": "Boundaries",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "The toucan is a bird with a huge, colorful beak. Even though the beak is big, it is very light. The toucan uses it to reach ______ at the ends of thin branches.",
+      "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "fruits that grow"
+        },
+        {
+          "id": "B",
+          "text": "fruits: that grow"
+        },
+        {
+          "id": "C",
+          "text": "fruits; that grow"
+        },
+        {
+          "id": "D",
+          "text": "fruits. That grow"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The words \"that grow at the ends of thin branches\" tell which fruits the sentence is about. No punctuation should separate \"fruits\" from words that are needed in this way. Choice B is incorrect because a colon does not belong between \"fruits\" and the words that tell which fruits they are. Choice C is incorrect because the words after the semicolon would not be a complete sentence. Choice D is incorrect because the words after the period would not be a complete sentence."
+    },
+    {
       "id": "RW-0065",
       "section": "rw",
       "domain": "Standard English Conventions",

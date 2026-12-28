@@ -82,7 +82,7 @@ describe("a page loads only the questions it shows", () => {
     const topicApp = await freshApp();
     topicApp.open("/practice/topic/boundaries");
     await screen.findAllByRole("radio");
-    expect(loadedCount(topicApp)).toBe(152);
+    expect(loadedCount(topicApp)).toBe(162);
     cleanup();
   });
 

@@ -1674,6 +1674,481 @@
       "explanation": "Choice D is the best answer. Traders carry goods and money. Old coins and jars from distant cities would show that people from those places, or people who traded with them, used the road. Choice A is incorrect because the width of the road does not show who used it. Choice B is incorrect because this shows where the stone may have come from, not who traveled on the road. Choice C is incorrect because this shows who uses the road now, not who used it long ago."
     },
     {
+      "id": "RW-1396",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Animals that are hunted by other animals usually sleep very little, since they have to watch for danger. Animals that hunt can safely sleep much longer. For example, a tiger sleeps for about ______",
+      "prompt": "Which choice most effectively uses data from the table to complete the example?",
+      "assets": [
+        {
+          "id": "RW-1396-T1",
+          "kind": "table",
+          "title": "About How Long Four Animals Sleep",
+          "altText": "Table listing four animals, whether each one hunts or is hunted, and about how many hours it sleeps in a day.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "About How Long Four Animals Sleep",
+            "headers": [
+              "Animal",
+              "Hunts or is hunted",
+              "Hours of sleep a day"
+            ],
+            "rows": [
+              [
+                "Tiger",
+                "Hunts",
+                "16"
+              ],
+              [
+                "Lion",
+                "Hunts",
+                "13"
+              ],
+              [
+                "Goat",
+                "Is hunted",
+                "5"
+              ],
+              [
+                "Horse",
+                "Is hunted",
+                "3"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "3 hours a day, while a horse sleeps for about 16 hours."
+        },
+        {
+          "id": "B",
+          "text": "16 hours a day, while a goat sleeps for only about 3 hours."
+        },
+        {
+          "id": "C",
+          "text": "5 hours a day, while a goat sleeps for about 16 hours."
+        },
+        {
+          "id": "D",
+          "text": "16 hours a day, while a goat sleeps for only about 5 hours."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The table shows about 16 hours for the tiger, which hunts, and about 5 hours for the goat, which is hunted. This is an example of a hunter that sleeps much longer. Choice A is incorrect because it switches the numbers for the tiger and the horse. Choice B is incorrect because the table shows about 5 hours for the goat. The number 3 is for the horse. Choice C is incorrect because it switches the numbers for the tiger and the goat."
+    },
+    {
+      "id": "RW-1397",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Ilse Quint owns a barber shop. At the start of June, she began to open the shop on Sundays. She claims that this change brought in many more customers.",
+      "prompt": "Which choice best describes data from the table that support Quint's claim?",
+      "assets": [
+        {
+          "id": "RW-1397-T1",
+          "kind": "table",
+          "title": "Haircuts at Quint's Barber Shop",
+          "altText": "Table listing the number of haircuts given at Quint's barber shop in each month from April to July.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Haircuts at Quint's Barber Shop",
+            "headers": [
+              "Month",
+              "Number of haircuts"
+            ],
+            "rows": [
+              [
+                "April",
+                "210"
+              ],
+              [
+                "May",
+                "215"
+              ],
+              [
+                "June",
+                "320"
+              ],
+              [
+                "July",
+                "335"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "The shop gave 320 haircuts in June and 335 haircuts in July."
+        },
+        {
+          "id": "B",
+          "text": "The shop gave 335 haircuts in May but 210 haircuts in July."
+        },
+        {
+          "id": "C",
+          "text": "The shop gave 215 haircuts in May but 320 haircuts in June."
+        },
+        {
+          "id": "D",
+          "text": "The shop gave 210 haircuts in April and 215 haircuts in May."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The shop began to open on Sundays at the start of June. The number of haircuts was 215 in May, just before the change, and 320 in June, just after it. This jump supports the claim. Choice A is incorrect because both of these months came after the change, so they do not show how it was different before. Choice B is incorrect because these numbers do not match the table, and they would mean that the shop lost customers. Choice D is incorrect because both of these months came before the change, so they can't show what the change did."
+    },
+    {
+      "id": "RW-1398",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Students at Linwood School are choosing an animal for the front of the team's shirts. In the first vote, they could pick from four animals. Only the two animals with the most votes will be in the second vote. The students will therefore choose between ______",
+      "prompt": "Which choice most effectively uses data from the table to complete the text?",
+      "assets": [
+        {
+          "id": "RW-1398-T1",
+          "kind": "table",
+          "title": "Results of the First Vote",
+          "altText": "Table listing four animals and the number of votes that each one got.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Results of the First Vote",
+            "headers": [
+              "Animal",
+              "Votes"
+            ],
+            "rows": [
+              [
+                "Hippo",
+                "59"
+              ],
+              [
+                "Moose",
+                "112"
+              ],
+              [
+                "Owl",
+                "37"
+              ],
+              [
+                "Tiger",
+                "84"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "the tiger and the owl."
+        },
+        {
+          "id": "B",
+          "text": "the moose and the tiger."
+        },
+        {
+          "id": "C",
+          "text": "the hippo and the owl."
+        },
+        {
+          "id": "D",
+          "text": "the moose and the hippo."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The moose got 112 votes and the tiger got 84, which are the two highest numbers in the table. Choice A is incorrect because the owl got only 37 votes, the fewest of all. Choice C is incorrect because these two animals got the fewest votes, 59 and 37. Choice D is incorrect because the hippo got 59 votes, which is fewer than the tiger's 84."
+    },
+    {
+      "id": "RW-1399",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Baker Yusuf Lindqvist put the same bread dough in four rooms and wrote down how long the dough took to double in size. He claims that dough rises faster in a warm room than in a cool one.",
+      "prompt": "Which choice most effectively uses data from the table to support Lindqvist's claim?",
+      "assets": [
+        {
+          "id": "RW-1399-T1",
+          "kind": "table",
+          "title": "Time Needed for Bread Dough to Double in Size",
+          "altText": "Table listing the temperature of four rooms and the number of minutes the dough needed to double in size in each one.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Time Needed for Bread Dough to Double in Size",
+            "headers": [
+              "Room temperature (°C)",
+              "Time (minutes)"
+            ],
+            "rows": [
+              [
+                "15",
+                "180"
+              ],
+              [
+                "20",
+                "120"
+              ],
+              [
+                "25",
+                "75"
+              ],
+              [
+                "30",
+                "50"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "The dough doubled in size in 50 minutes at 30°C but needed 180 minutes at 15°C."
+        },
+        {
+          "id": "B",
+          "text": "The dough doubled in size in 50 minutes at 15°C but needed 180 minutes at 30°C."
+        },
+        {
+          "id": "C",
+          "text": "The dough doubled in size in all four rooms, even in the one that was only 15°C."
+        },
+        {
+          "id": "D",
+          "text": "The dough needed 120 minutes to double in size in the room that was 20°C."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The table shows that the dough took much less time in the warmest room (30°C) than in the coolest one (15°C), just as Lindqvist claims. Choice B is incorrect because it switches the two times, and it would mean that dough rises faster in a cool room. Choice C is incorrect because it does not say how long the dough took, so it does not show where the dough rose faster. Choice D is incorrect because it gives the time for only one room, so it does not compare a warm room with a cool one."
+    },
+    {
+      "id": "RW-1400",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Noor Abernathy sells tickets at the Blue Ice Cave. She is planning for the summer, and she claims that the cave always has the most visitors on weekends. To check this claim, her boss looked at the numbers for one week in June.",
+      "prompt": "Which choice best describes data from the table that weaken Abernathy's claim?",
+      "assets": [
+        {
+          "id": "RW-1400-T1",
+          "kind": "table",
+          "title": "Visitors to the Blue Ice Cave",
+          "altText": "Table listing the number of visitors to the Blue Ice Cave on four days of one week in June.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Visitors to the Blue Ice Cave",
+            "headers": [
+              "Day",
+              "Number of visitors"
+            ],
+            "rows": [
+              [
+                "Thursday",
+                "88"
+              ],
+              [
+                "Friday",
+                "130"
+              ],
+              [
+                "Saturday",
+                "92"
+              ],
+              [
+                "Sunday",
+                "90"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "The cave had more visitors on Saturday than on Thursday."
+        },
+        {
+          "id": "B",
+          "text": "The cave had more visitors on Saturday than on Sunday."
+        },
+        {
+          "id": "C",
+          "text": "The cave had fewer visitors on Friday than on Sunday."
+        },
+        {
+          "id": "D",
+          "text": "The cave was busier on Friday than on either weekend day."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Abernathy claims that weekends always have the most visitors. In this week, Friday had 130 visitors, while Saturday had 92 and Sunday had 90. Choice A is incorrect because this is true, but it fits the claim that weekends are busier. Choice B is incorrect because both of these days are part of the weekend, so this does not show whether weekends are the busiest. Choice C is incorrect because the table shows 130 visitors on Friday and only 90 on Sunday."
+    },
+    {
+      "id": "RW-1401",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "\"Kitchen Song\" is a poem by Amadi Rourke. In the poem, the speaker shows how much fun it is to have a kitchen that is full of people.",
+      "prompt": "Which quotation from \"Kitchen Song\" most effectively illustrates the claim?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "\"I wash the cups and dry them well / and put them in a row.\""
+        },
+        {
+          "id": "B",
+          "text": "\"Come in, there's room for ten! / I love this noisy floor.\""
+        },
+        {
+          "id": "C",
+          "text": "\"The window shows a bit of moon / above the garden wall.\""
+        },
+        {
+          "id": "D",
+          "text": "\"The kettle sits without a sound. / The clock is all I hear.\""
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The speaker asks many people to come in and says \"I love this noisy floor,\" which shows that a full kitchen is fun for the speaker. Choice A is incorrect because these lines describe a chore. They do not mention other people. Choice C is incorrect because these lines describe what the speaker sees outside, not people in the kitchen. Choice D is incorrect because these lines describe a quiet kitchen, not one that is full of people."
+    },
+    {
+      "id": "RW-1402",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Biologist Teodor Nakai studies goats. Goats spend a lot of time with the farmers who care for them. Nakai hypothesizes that goats like happy human faces more than angry ones.",
+      "prompt": "Which finding, if true, would most directly support Nakai's hypothesis?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "When goats saw a photo of a smiling person and a photo of an angry person, most of them walked to the smiling one."
+        },
+        {
+          "id": "B",
+          "text": "When goats saw a photo of a smiling person and a photo of an angry person, they walked to each one equally often."
+        },
+        {
+          "id": "C",
+          "text": "When goats saw a photo of a smiling person and a bowl of food, most of them walked to the bowl of food."
+        },
+        {
+          "id": "D",
+          "text": "When goats saw photos of farmers they knew, they looked at them longer than at photos of people they had never met."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The goats could choose between a happy face and an angry face, and most of them chose the happy one. This is what the hypothesis says. Choice B is incorrect because this would mean that the goats did not like one kind of face more than the other. Choice C is incorrect because this shows that goats like food. It does not compare happy faces with angry ones. Choice D is incorrect because this is about faces that goats know. It does not compare happy faces with angry ones."
+    },
+    {
+      "id": "RW-1403",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Last year, many students at Ferncliff School were late every morning. In January, the principal, Tomas Aldana, put a large clock above the school's front door. After that, far fewer students were late. Aldana claims that the clock solved the problem.",
+      "prompt": "Which finding, if true, would most directly weaken Aldana's claim?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The new clock can be seen from the far end of the street in front of the school."
+        },
+        {
+          "id": "B",
+          "text": "The new clock cost less than the old clock that hung in the school's lunchroom."
+        },
+        {
+          "id": "C",
+          "text": "In January, the city fixed a road that had been making the school's buses late."
+        },
+        {
+          "id": "D",
+          "text": "In January, many students said that they looked at the new clock every morning."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. This finding gives a different reason for the change. If the buses began to come on time in January, the clock may not be what solved the problem. Choice A is incorrect because this fits the claim, since a clock that is easy to see could help students hurry. Choice B is incorrect because the price of the clock has nothing to do with why fewer students were late. Choice D is incorrect because this fits the claim that the clock helped students come on time."
+    },
+    {
+      "id": "RW-1404",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Archaeologist Edda Whitcombe studies clay pots that were made three thousand years ago in the town of Tell Varun. She claims that children made some of the pots.",
+      "prompt": "Which finding, if true, would most directly support Whitcombe's claim?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Some of the pots have finger marks too small to be an adult's."
+        },
+        {
+          "id": "B",
+          "text": "Some of the pots were found in the room where a family ate its meals."
+        },
+        {
+          "id": "C",
+          "text": "Some of the pots are painted with pictures of children and their pets."
+        },
+        {
+          "id": "D",
+          "text": "Some of the pots are so light that a young child could carry them."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. A person who shapes wet clay can leave finger marks in it. Marks from very small fingers are direct evidence that children worked on the pots. Choice B is incorrect because this tells where the pots were used, not who made them. Choice C is incorrect because an adult could have painted pictures of children, so this does not show who made the pots. Choice D is incorrect because this tells who could carry the pots, not who made them."
+    },
+    {
+      "id": "RW-1405",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "\"The Long Way to Pine Point\" is a short story by Oksana Bell. In the story, a girl named Ines takes part in a boat race across a lake. She is very tired, but she is determined to finish the race.",
+      "prompt": "Which quotation from \"The Long Way to Pine Point\" most effectively illustrates the claim?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "\"Ines chose the red boat because it was light, and because her brother had won a race in it once.\""
+        },
+        {
+          "id": "B",
+          "text": "\"Ines put down her paddle, lay back in the boat, and let the wind turn her slowly toward home.\""
+        },
+        {
+          "id": "C",
+          "text": "\"Ines waved to the people on the dock, who had brought sandwiches and a radio and a big striped umbrella.\""
+        },
+        {
+          "id": "D",
+          "text": "\"Ines could hardly lift her arms, but she pulled again, and again, and kept her eyes on the shore.\""
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Ines \"could hardly lift her arms,\" which shows that she is tired. She keeps pulling anyway and watches the shore, which shows that she is determined to finish. Choice A is incorrect because it tells how Ines chose her boat. It does not show that she is tired or determined. Choice B is incorrect because it shows Ines giving up, not trying to finish the race. Choice C is incorrect because it describes the people who are watching. It does not show how Ines feels about the race."
+    },
+    {
       "id": "RW-0155",
       "section": "rw",
       "domain": "Information and Ideas",

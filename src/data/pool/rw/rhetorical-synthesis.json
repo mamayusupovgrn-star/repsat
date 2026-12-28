@@ -1084,6 +1084,306 @@
       "explanation": "Choice D is the best answer. It tells what Brandvik found out when she compared the chickens in the two henhouses. Choice A is incorrect because it gives the question that Brandvik asked, not the result of her study. Choice B is incorrect because it tells how Brandvik did the study, not what she found. Choice C is incorrect because it tells how Brandvik did the study, not what she found."
     },
     {
+      "id": "RW-1416",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "While researching musical instruments, a student has taken the following notes:\n\n• The accordion is an instrument that was invented in Europe in the 1800s.\n• A player pulls the accordion open and pushes it closed.\n• This moves air past thin strips of metal called reeds.\n• The moving air makes the reeds shake, which produces sound.\n• Accordions are used in folk music in many countries.",
+      "prompt": "The student wants to explain how an accordion produces sound. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The accordion, an instrument that is used in folk music in many countries, was invented in Europe in the 1800s."
+        },
+        {
+          "id": "B",
+          "text": "When a player opens and closes an accordion, air moves past thin metal reeds and makes them shake, which produces sound."
+        },
+        {
+          "id": "C",
+          "text": "A player pulls an accordion open and pushes it closed, and people in many countries use accordions to play folk music."
+        },
+        {
+          "id": "D",
+          "text": "Inside an accordion, which is an instrument from the 1800s, there are thin strips of metal that are called reeds."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. It uses the notes about the moving air and the shaking reeds, which explain where the sound comes from. Choice A is incorrect because it tells where and when the accordion was invented, not how it produces sound. Choice C is incorrect because it tells how a player moves the accordion, but it does not explain how this produces sound. Choice D is incorrect because it says what is inside an accordion, but it does not explain what makes the sound."
+    },
+    {
+      "id": "RW-1417",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "While researching rabbits and hares, a student has taken the following notes:\n\n• Rabbits and hares look alike, but they are different animals.\n• A newborn rabbit has no fur, and its eyes are closed.\n• A newborn hare is covered with fur, and its eyes are open.\n• Many rabbits live in holes under the ground.\n• Hares are usually larger than rabbits.",
+      "prompt": "The student wants to emphasize a difference between newborn rabbits and newborn hares. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "A newborn rabbit has no fur, but a newborn hare is covered with it."
+        },
+        {
+          "id": "B",
+          "text": "A newborn rabbit has no fur, and its eyes are closed at first."
+        },
+        {
+          "id": "C",
+          "text": "Hares are usually larger than rabbits, although the two animals look alike."
+        },
+        {
+          "id": "D",
+          "text": "Many rabbits live in holes under the ground, and hares are usually larger."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. It compares newborn rabbits with newborn hares and names one way in which they are different: only the hare has fur. Choice B is incorrect because it describes only newborn rabbits, so it does not show a difference from hares. Choice C is incorrect because it gives a difference between the two animals in general, not between newborn ones. Choice D is incorrect because it tells where many rabbits live and that hares are larger. It does not mention newborn animals."
+    },
+    {
+      "id": "RW-1418",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "While researching animals with antlers, a student has taken the following notes:\n\n• Moose live in forests in the north.\n• Male moose lose their antlers every winter and grow new ones.\n• Caribou live in large groups in the far north.\n• Male caribou lose their antlers every year and grow new ones.\n• Female caribou have antlers, but female moose do not.",
+      "prompt": "The student wants to emphasize a similarity between male moose and male caribou. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Female caribou have antlers, but female moose do not have antlers at any time of year."
+        },
+        {
+          "id": "B",
+          "text": "Male moose lose their antlers every winter, but they always grow new ones after that."
+        },
+        {
+          "id": "C",
+          "text": "Both male moose and male caribou lose their antlers each year and then grow new ones."
+        },
+        {
+          "id": "D",
+          "text": "Moose live in forests in the north, while caribou live in large groups in the far north."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. It names something that is true of both animals: they lose their antlers every year and grow new ones. Choice A is incorrect because it gives a difference, and it is about females, not males. Choice B is incorrect because it describes only moose, so it does not show a similarity between the two animals. Choice D is incorrect because it tells how the lives of the two animals are different, not how the males are alike."
+    },
+    {
+      "id": "RW-1419",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "While researching how music changes the way people move, a student has taken the following notes:\n\n• Haruto Eskelin studies the way people walk.\n• Eskelin wanted to know whether music changes how fast people walk.\n• Sixty people walked in a park for ten minutes with slow music and for ten minutes with fast music.\n• They walked about 700 meters with slow music.\n• They walked about 900 meters with fast music.",
+      "prompt": "The student wants to present the result of Eskelin's study. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In Eskelin's study, people walked about the same distance with slow music as they did with fast music."
+        },
+        {
+          "id": "B",
+          "text": "Eskelin, who studies the way people walk, wanted to know whether music changes how fast people walk."
+        },
+        {
+          "id": "C",
+          "text": "In Eskelin's study, sixty people walked in a park with slow music and then walked there with fast music."
+        },
+        {
+          "id": "D",
+          "text": "In Eskelin's study, people walked farther in ten minutes with fast music than they did with slow music."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The result is what the study found. People walked about 900 meters with fast music and only about 700 meters with slow music. Choice A is incorrect because it does not match the notes, which give 700 meters for slow music and 900 meters for fast music. Choice B is incorrect because it gives the question that Eskelin asked, not the answer that the study found. Choice C is incorrect because it tells how the study was done, not what it found."
+    },
+    {
+      "id": "RW-1420",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "While researching the artist Wilma Oduya, a student has taken the following notes:\n\n• Wilma Oduya is a sculptor from Ghana.\n• She makes large animals out of old bicycle parts.\n• Her best-known work is a rhinoceros called Gray Rider.\n• Gray Rider is four meters long.\n• It took her fourteen months to finish it.",
+      "prompt": "The student wants to introduce Oduya to readers who have never heard of her. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Although Gray Rider is only four meters long, it took Oduya fourteen months to finish it."
+        },
+        {
+          "id": "B",
+          "text": "Wilma Oduya is a sculptor from Ghana who makes large animals out of old bicycle parts."
+        },
+        {
+          "id": "C",
+          "text": "Gray Rider, which is four meters long, is better known than Oduya's other works are."
+        },
+        {
+          "id": "D",
+          "text": "Old bicycle parts can be used to make many things, including a large rhinoceros."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. It tells new readers who Oduya is, where she is from, and what kind of art she makes. Choice A is incorrect because it does not explain who Oduya is or what Gray Rider is, so new readers would be confused. Choice C is incorrect because it does not tell new readers who Oduya is or what kind of work Gray Rider is. Choice D is incorrect because it does not mention Oduya at all."
+    },
+    {
+      "id": "RW-1421",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "While researching unusual plants, a student has taken the following notes:\n\n• Rafflesia arnoldii is a plant that grows in the rain forests of Indonesia.\n• It has no leaves of its own.\n• Its flower can be one meter wide.\n• No other single flower in the world is larger.\n• The flower smells like old meat, and the smell brings flies to it.",
+      "prompt": "The student wants to emphasize how large the flower is. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The flower of Rafflesia arnoldii smells like old meat, and flies come to it because of the smell."
+        },
+        {
+          "id": "B",
+          "text": "Rafflesia arnoldii, a plant that has no leaves of its own, grows in the rain forests of Indonesia."
+        },
+        {
+          "id": "C",
+          "text": "Rafflesia arnoldii has a flower that is unusual, and people can find it in the rain forests of Indonesia."
+        },
+        {
+          "id": "D",
+          "text": "The flower of Rafflesia arnoldii, which can be one meter wide, is the largest single flower in the world."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. It gives the flower's width and says that no other single flower is larger. Both facts show how large the flower is. Choice A is incorrect because it describes the flower's smell, not its size. Choice B is incorrect because it tells where the plant grows and that it has no leaves. It does not mention the flower's size. Choice C is incorrect because it says that the flower is unusual but does not say how large it is."
+    },
+    {
+      "id": "RW-1422",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "While researching the airport in Santo Vale, a student has taken the following notes:\n\n• The airport in Santo Vale is surrounded by steep hills.\n• Dry bushes on the hills can easily catch fire.\n• The hills are too steep for machines to cut the bushes safely.\n• Every summer, the airport borrows 200 goats from farmers.\n• The goats eat the bushes.",
+      "prompt": "The student wants to explain why the airport uses goats instead of machines. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The airport uses goats to clear away dry bushes because the hills are too steep for machines to work safely."
+        },
+        {
+          "id": "B",
+          "text": "The airport uses goats because farmers in Santo Vale have more goats than they need in the summer."
+        },
+        {
+          "id": "C",
+          "text": "Every summer, the airport borrows 200 goats from farmers, and the goats eat the bushes on the hills around it."
+        },
+        {
+          "id": "D",
+          "text": "The steep hills around the airport are covered with dry bushes, and dry bushes can easily catch fire."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. It gives the reason for using goats and not machines: machines can't work safely on such steep hills. Choice B is incorrect because the notes do not say that farmers have more goats than they need. Choice C is incorrect because it tells what the airport does, but it does not say why machines are not used. Choice D is incorrect because it explains why the bushes are a problem. It does not mention goats or machines."
+    },
+    {
+      "id": "RW-1423",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "While researching unusual races, a student has taken the following notes:\n\n• A pancake race is held every year in Olney, England.\n• Runners must carry a pancake in a pan.\n• The race is said to have started in 1445.\n• The runners go from the center of the town to a church.\n• A town in Kansas began to hold its own pancake race in 1950.",
+      "prompt": "The student wants to emphasize how old the race in Olney is. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Every year in Olney, England, runners in an unusual race must carry a pancake in a pan."
+        },
+        {
+          "id": "B",
+          "text": "A town in Kansas began to hold its own pancake race in 1950, but the race in Olney is held in England."
+        },
+        {
+          "id": "C",
+          "text": "The pancake race in Olney is said to have started in 1445, more than five hundred years ago."
+        },
+        {
+          "id": "D",
+          "text": "In the pancake race in Olney, runners go from the center of the town to a church every year."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. It gives the year in which the race is said to have started and says how long ago that was, so it shows that the race is very old. Choice A is incorrect because it tells what the runners carry, not how old the race is. Choice B is incorrect because it tells when the race in Kansas began, but it does not tell when the race in Olney began. Choice D is incorrect because it tells where the runners go, not how old the race is."
+    },
+    {
+      "id": "RW-1424",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "While researching tall waterfalls, a student has taken the following notes:\n\n• Angel Falls is a waterfall in Venezuela.\n• It is about 979 meters tall.\n• Yosemite Falls is a waterfall in California.\n• It is about 739 meters tall.\n• Both waterfalls get smaller in the dry part of the year.",
+      "prompt": "The student wants to compare the heights of the two waterfalls. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Angel Falls, which is in Venezuela, and Yosemite Falls, which is in California, both get smaller in the dry part of the year."
+        },
+        {
+          "id": "B",
+          "text": "Angel Falls, which is about 979 meters tall, is taller than Yosemite Falls, which is about 739 meters tall."
+        },
+        {
+          "id": "C",
+          "text": "Yosemite Falls, which is a waterfall in California, is about 739 meters tall and gets smaller in the dry part of the year."
+        },
+        {
+          "id": "D",
+          "text": "Angel Falls is a waterfall that is in Venezuela, while Yosemite Falls is a waterfall that is in California."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. It gives the height of each waterfall and says which one is taller. Choice A is incorrect because it tells how the waterfalls are alike. It does not mention their heights. Choice C is incorrect because it gives the height of only one of the waterfalls. Choice D is incorrect because it tells where the waterfalls are, not how tall they are."
+    },
+    {
+      "id": "RW-1425",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Rhetorical Synthesis",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "While researching homes made of snow, a student has taken the following notes:\n\n• An igloo is a small round house made of blocks of snow.\n• Inuit hunters built igloos when they traveled in winter.\n• Snow is full of tiny spaces that hold air.\n• The air in these spaces keeps heat from getting out.\n• Two people can build a small igloo in a few hours.",
+      "prompt": "The student wants to explain why it stays warm inside an igloo. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "An igloo is small and round, and it kept Inuit hunters warm when they were traveling far from home in the winter."
+        },
+        {
+          "id": "B",
+          "text": "An igloo is made of blocks of snow, and two people who work together can build a small one in only a few hours."
+        },
+        {
+          "id": "C",
+          "text": "An igloo stays warm because its blocks of snow are full of tiny spaces that hold air, and this air keeps heat from getting out."
+        },
+        {
+          "id": "D",
+          "text": "An igloo is a small house that Inuit hunters built out of blocks of snow when they had to travel in the cold winter months."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. It gives the reason that heat stays inside: the air in the tiny spaces in the snow keeps the heat from getting out. Choice A is incorrect because it says that igloos are warm, but it does not explain why. Choice B is incorrect because it tells how long it takes to build an igloo, not why it stays warm inside. Choice D is incorrect because it tells who built igloos and when, not why it stays warm inside them."
+    },
+    {
       "id": "RW-0215",
       "section": "rw",
       "domain": "Expression of Ideas",

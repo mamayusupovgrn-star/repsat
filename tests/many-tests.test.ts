@@ -1,5 +1,7 @@
 import { afterEach, beforeEach, expect, it, vi } from "vitest";
+import { TOTAL_QUESTION_COUNT } from "../src/data/catalog";
 import { getBankInfo } from "../src/data/questions";
+import { WORDS } from "../src/data/words";
 import { loadPracticeTests, moduleBuild, recordPracticeModule, startPracticeTest } from "../src/practice-test/store";
 import { nextSet } from "../src/progress/next-test";
 import { buildScoreHistory } from "../src/progress/score-history";
@@ -40,8 +42,12 @@ it("a student with 25 full tests keeps the first score, every test, and is not o
 });
 
 it("everything that can be saved still fits an account's 1 MB", () => {
-  // The sizes of a real full module, a full test, an answer and a mistake, as the account stores them, and every question of the site
-  const [run, test, entry] = [1400, 3200, 2 * 95];
+  // Measured on test students, as the account stores them: text inside JSON, so each quote mark counts twice
+  const [run, test, answer, mistake, learned, word, day] = [1420, 3470, 86, 107, 28, 75, 100];
+  // Every question answered with half of them still waiting as mistakes, every word, and a year of daily questions.
+  // It takes eight out of ten waiting to reach the limit.
+  const half = TOTAL_QUESTION_COUNT / 2;
+  const questions = TOTAL_QUESTION_COUNT * answer + half * mistake + half * learned;
   expect(MAX_SAVED_TESTS * 4).toBeGreaterThanOrEqual(MAX_SAVED_RUNS);
-  expect(MAX_SAVED_RUNS * run + MAX_SAVED_TESTS * test + 3418 * entry).toBeLessThan(1_048_576 - 50_000);
+  expect(MAX_SAVED_RUNS * run + MAX_SAVED_TESTS * test + questions + WORDS.length * word + 365 * day).toBeLessThan(1_048_576 - 50_000);
 });

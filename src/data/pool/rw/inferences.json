@@ -1084,6 +1084,306 @@
       "explanation": "Choice C is the best answer. Wind and rain wear footprints away on Earth, but the Moon has no wind or rain. The footprints from 1969 have therefore probably not been worn away. Choice A is incorrect because nothing in the text suggests that the footprints would grow. Choice B is incorrect because nothing in the text suggests that sand could travel from Earth to the Moon. Choice D is incorrect because the text says that the Moon has no rain."
     },
     {
+      "id": "RW-1386",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Marisela dries her family's shirts on a rope behind the house. On dry, windy days, the shirts are ready in about two hours. On damp days without any wind, they can take all day. Yesterday, she hung up the shirts at nine in the morning, and at five in the afternoon they were still wet. The weather yesterday was therefore probably ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "dry but still."
+        },
+        {
+          "id": "B",
+          "text": "dry and windy."
+        },
+        {
+          "id": "C",
+          "text": "damp and still."
+        },
+        {
+          "id": "D",
+          "text": "better than usual for drying shirts."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Shirts dry quickly on dry, windy days and slowly on damp days without wind. Yesterday's shirts were still wet after eight hours, so the day was probably damp and had no wind. Choice A is incorrect because the text says that shirts take all day on damp days, so dry weather does not match what happened. Choice B is incorrect because shirts dry in about two hours on dry, windy days, but yesterday's shirts were still wet after eight hours. Choice D is incorrect because the shirts took much longer than two hours to dry, so the weather was bad for drying them."
+    },
+    {
+      "id": "RW-1387",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "A lion can run very fast, but only for a short distance. After less than a minute, it has to stop and rest. An ostrich can't fly, but it can run fast for many minutes without getting tired. It is also so tall that it can see across the open grassland where it lives. If an ostrich sees a lion while the lion is still far away, the ostrich will most likely ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "get away by flying."
+        },
+        {
+          "id": "B",
+          "text": "get away by running."
+        },
+        {
+          "id": "C",
+          "text": "wait until the lion comes closer."
+        },
+        {
+          "id": "D",
+          "text": "get tired before the lion does."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The lion can run fast only for a short distance, but the ostrich can keep running for many minutes. An ostrich that sees the lion early can stay ahead until the lion has to stop. Choice A is incorrect because the text says that an ostrich can't fly. Choice C is incorrect because the ostrich has the best chance to escape if it runs while the lion is still far away. Choice D is incorrect because the text says that a lion has to rest after less than a minute, while an ostrich can run for many minutes."
+    },
+    {
+      "id": "RW-1388",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "The cherry trees in Mirova bloom only after a few weeks of warm weather. Every year on the first weekend of April, the city holds a festival so that people can walk under the pink flowers. This year, March was as cold as the middle of winter. On the first of April, all the buds on the trees were still tightly closed. People who came to this year's festival probably ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "walked under trees that had lost their flowers."
+        },
+        {
+          "id": "B",
+          "text": "saw few flowers on the trees."
+        },
+        {
+          "id": "C",
+          "text": "came on a different weekend than usual."
+        },
+        {
+          "id": "D",
+          "text": "saw flowers that had opened too early."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. The trees need a few weeks of warm weather to bloom, but March was very cold, and the buds were still closed just before the festival. Choice A is incorrect because the trees had not bloomed yet, so they had no flowers to lose. Choice C is incorrect because the text says that the festival is on the first weekend of April every year. It does not say that this year was different. Choice D is incorrect because the buds were still closed on the first of April, so the flowers were late, not early."
+    },
+    {
+      "id": "RW-1389",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "A shop is selling an old letter that has no date. The owner says that the letter was written in 1790. Paper expert Ingrid Thorsby looked at the letter through a microscope and found that its paper was made from wood. Before the 1840s, all the paper in the region was made from old cloth. Thorsby told the owner that the letter ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "was written on a piece of old cloth."
+        },
+        {
+          "id": "B",
+          "text": "must be older than the owner thinks."
+        },
+        {
+          "id": "C",
+          "text": "must be newer than the owner thinks."
+        },
+        {
+          "id": "D",
+          "text": "was copied from a book that was printed in 1790."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. The letter's paper was made from wood, and paper in the region was not made from wood before the 1840s. The letter can't have been written there in 1790. Choice A is incorrect because the text says that the letter's paper was made from wood. Choice B is incorrect because paper made from wood appeared only in the 1840s, which is after 1790, not before it. Choice D is incorrect because the text does not mention a book or a copy."
+    },
+    {
+      "id": "RW-1390",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Things with dark colors take in more heat from the sun than things with light colors do. One sunny morning, Farida parked her black car beside a white car of the same size and kind. Neither car was in the shade, and all the windows were closed. When Farida came back that afternoon, the air inside her car was probably ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "hotter than the air inside the white car."
+        },
+        {
+          "id": "B",
+          "text": "as cool as it had been in the morning."
+        },
+        {
+          "id": "C",
+          "text": "cooler than the air inside the white car."
+        },
+        {
+          "id": "D",
+          "text": "exactly as hot as the air inside the white car."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The two cars were the same except for their color. Farida's car was black, and dark colors take in more heat, so her car probably got hotter. Choice B is incorrect because the car stood in the sun with its windows closed, so it would get warmer during the day. Choice C is incorrect because dark colors take in more heat than light colors do, so the black car would be hotter, not cooler. Choice D is incorrect because the two cars had different colors, and the text says that color changes how much heat something takes in."
+    },
+    {
+      "id": "RW-1391",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Every night, a raccoon opened the trash can behind Mr. Obi's house and pulled everything out. First, Mr. Obi put a brick on the lid, but the raccoon pushed the brick off. Next, he tied the lid down with a rope, but the raccoon untied it. Then he bought a new can with a metal lock on the lid. In the morning, there were muddy paw prints all over the can, but the trash was still inside. This suggests that the raccoon ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "was no longer hungry enough to look for food."
+        },
+        {
+          "id": "B",
+          "text": "did not visit the house that night."
+        },
+        {
+          "id": "C",
+          "text": "opened the lock more easily than the rope."
+        },
+        {
+          "id": "D",
+          "text": "tried to open the new can but couldn't."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The muddy paw prints show that the raccoon had been at the can. The trash was still inside, so the raccoon did not get the lid open. Choice A is incorrect because the paw prints all over the can show that the raccoon was still trying to get the trash. Choice B is incorrect because the muddy paw prints on the can show that the raccoon was there. Choice C is incorrect because the trash was still inside the can, so the raccoon did not open the lock."
+    },
+    {
+      "id": "RW-1392",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "On a sunny day, a tree's shadow is long in the early morning. It gets shorter until noon, when the sun is high in the sky. Then it grows longer again until the sun goes down. In an old photo of the park in Verley, the shadow of a small tree stretches all the way across the wide path. The photo was therefore probably taken ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "early or late in the day."
+        },
+        {
+          "id": "B",
+          "text": "when the tree was very tall."
+        },
+        {
+          "id": "C",
+          "text": "in the middle of the day."
+        },
+        {
+          "id": "D",
+          "text": "on a day without any sun."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The shadow of a tree is long in the early morning and again before the sun goes down. The small tree's shadow in the photo is very long, so the sun was probably low in the sky. Choice B is incorrect because the text says that the tree in the photo is small. Choice C is incorrect because the text says that a tree's shadow is short at noon, but the shadow in the photo is very long. Choice D is incorrect because the tree in the photo has a clear shadow, so the sun must have been shining."
+    },
+    {
+      "id": "RW-1393",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Snow fell on the town all evening and stopped at midnight. Early the next morning, a police officer looked at the smooth snow around an old house on Birch Lane. A single line of footprints led from the front door to the street. There were no footprints that led to the house. The officer decided that the person who made the footprints ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "walked into the house early in the morning."
+        },
+        {
+          "id": "B",
+          "text": "left the house before the snow began to fall."
+        },
+        {
+          "id": "C",
+          "text": "had never been inside the house."
+        },
+        {
+          "id": "D",
+          "text": "was in the house when the snow stopped."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. The footprints only lead away from the house. If the person had walked to the house after the snow stopped, there would be footprints that led to it. Choice A is incorrect because there are no footprints that led to the house. Choice B is incorrect because the snow that fell all evening would have covered footprints made before it. Choice C is incorrect because the footprints lead from the front door, so the person came out of the house."
+    },
+    {
+      "id": "RW-1394",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Turkey vultures have an excellent sense of smell. They can find a dead animal even when it is hidden under thick trees. Black vultures can't smell nearly as well. Still, when turkey vultures land beside food that is hidden under trees, a group of black vultures often lands there a few minutes later. Black vultures most likely find hidden food by ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "waiting for turkey vultures to bring it to them."
+        },
+        {
+          "id": "B",
+          "text": "looking for it under trees by themselves."
+        },
+        {
+          "id": "C",
+          "text": "watching where turkey vultures go."
+        },
+        {
+          "id": "D",
+          "text": "smelling it before turkey vultures do."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is the best answer. Black vultures can't smell well enough to find hidden food on their own, but they arrive soon after turkey vultures land. They are probably following the other birds. Choice A is incorrect because the text says that black vultures land beside the food. It does not say that any bird carries food to them. Choice B is incorrect because the text says that black vultures arrive just after turkey vultures land, which suggests that they do not find the food by themselves. Choice D is incorrect because the text says that black vultures can't smell nearly as well as turkey vultures, and they arrive later."
+    },
+    {
+      "id": "RW-1395",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Inferences",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "For years, a small ferry has carried both cars and people on foot to Tamsin Island. Last spring, a new bridge to the island opened. Since then, the ferry has carried almost no cars. However, it carries just as many people on foot as it did before. This is probably because ______",
+      "prompt": "Which choice most logically completes the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "drivers do not want to visit the island anymore."
+        },
+        {
+          "id": "B",
+          "text": "people are not allowed to walk across the bridge."
+        },
+        {
+          "id": "C",
+          "text": "the ferry is too small to carry people on foot."
+        },
+        {
+          "id": "D",
+          "text": "the bridge is closed to cars for most of the year."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Drivers stopped using the ferry when the bridge opened, but people on foot did not. This makes sense if the bridge is only for cars. Choice A is incorrect because the text says that cars stopped using the ferry after a bridge opened, so drivers are probably using the bridge. Choice C is incorrect because the text says that the ferry still carries just as many people on foot as before. Choice D is incorrect because if the bridge were closed to cars, drivers would still need the ferry."
+    },
+    {
       "id": "RW-0185",
       "section": "rw",
       "domain": "Information and Ideas",
