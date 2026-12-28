@@ -263,14 +263,17 @@ export function todaysReviews(queue: MistakeQueue, today: string): { ids: string
   const done = answeredToday(queue, today);
   // The sections take turns within a day, or one test's Reading and Writing would hold back its Math
   const seen: Record<string, number> = {};
+  const turnIn = (group: string) => (seen[group] = (seen[group] ?? 0) + 1);
   const due = dueMistakeIds(queue, today)
     .flatMap((id) => {
       const { dueOn, reviewedOn, box } = queue[id];
       const section = findQuestionInfo(id)?.section;
-      return section ? [{ id, dueOn, isNew: !reviewedOn && box === 1, turn: (seen[dueOn + section] = (seen[dueOn + section] ?? 0) + 1) }] : [];
+      const isNew = !reviewedOn && box === 1;
+      return section ? [{ id, dueOn, box, isNew, turn: turnIn(`${dueOn}${section}${box}${isNew}`) }] : [];
     })
-    .sort((a, b) => a.dueOn.localeCompare(b.dueOn) || a.turn - b.turn);
-  // New mistakes and ones reviewed before take turns too, longest due first, or a new one would wait for weeks
+    // The nearest to learned first: with a pile of them, every one would be started and few finished
+    .sort((a, b) => b.box - a.box || a.dueOn.localeCompare(b.dueOn) || a.turn - b.turn);
+  // New mistakes and ones reviewed before take turns too, or a new one would wait for weeks
   const turns = { new: 0, before: 0 };
   const ids = due
     .map(({ id, isNew }) => ({ id, turn: isNew ? 2 * turns.new++ : 2 * turns.before++ + 1 }))

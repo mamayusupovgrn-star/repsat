@@ -159,6 +159,23 @@ describe("reviews a day", () => {
     expect(todaysReviews(Object.fromEntries(Object.entries(queue).filter(([id]) => old.includes(id))), today).ids).toEqual(old);
   });
 
+  it("finish the ones nearest to learned first, next to the new ones, and mix their sections", () => {
+    const entry = (box: 1 | 2 | 3, dueOn: string, reviewedOn?: string) => ({ box, dueOn, addedOn: "2020-01-01", ...(reviewedOn && { reviewedOn }) });
+    const math = POOL_TOPICS.find(({ section }) => section === "math")!.questions.slice(0, 5).map(({ id }) => id);
+    const rw = POOL_TOPICS.find(({ section }) => section === "rw")!.questions.slice(0, 9).map(({ id }) => id);
+    const [fresh, missedAgain, once, twice] = [rw.slice(0, 5), rw.slice(5, 7), math.slice(0, 1), [rw[7], rw[8], math[1], math[2]]];
+    const queue = Object.fromEntries([
+      ...fresh.map((id) => [id, entry(1, "2020-03-01")]),
+      ...missedAgain.map((id) => [id, entry(1, "2020-01-05", "2020-01-04")]),
+      ...once.map((id) => [id, entry(2, "2020-02-01", "2020-01-29")]),
+      ...twice.map((id) => [id, entry(3, "2020-02-20", "2020-02-13")]),
+    ]);
+    const { ids: share, waiting } = todaysReviews(queue, today);
+    expect(share.filter((_, i) => i % 2 === 0)).toEqual(fresh);
+    expect(share.filter((_, i) => i % 2 === 1)).toEqual([rw[7], math[1], rw[8], math[2], math[0]]);
+    expect(waiting).toBe(2);
+  });
+
   it("count the ones answered today, right, wrong or learned", () => {
     addMistakes(ids, "2020-01-01");
     answerMistake(ids[0], true, today);
