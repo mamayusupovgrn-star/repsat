@@ -30,8 +30,8 @@ afterEach(() => {
 });
 
 describe("the word list", () => {
-  it("has 240 different words, each with a short meaning and a sentence that uses it", () => {
-    expect(new Set(first).size).toBe(240);
+  it("has 400 different words, each with a short meaning and a sentence that uses it", () => {
+    expect(new Set(first).size).toBe(400);
     for (const [word, meaning, sentence] of WORDS) {
       expect(meaning, word).toMatch(/^[A-Z].*[^.]$/);
       expect(meaning.length, word).toBeLessThanOrEqual(70);
@@ -41,7 +41,7 @@ describe("the word list", () => {
       // The meaning may not give the word itself
       expect(meaning.toLowerCase(), word).not.toContain(word);
     }
-    expect(PAGES["/words"][1]).toContain("240 words");
+    expect(PAGES["/words"][1]).toContain("400 words");
   });
 
   it("knows the questions each word answers", () => {
@@ -89,6 +89,12 @@ describe("the words of a day", () => {
     const missed = WORDS.filter(([, , , id]) => id).at(-1)!;
     addMistakes([missed[3]!], TODAY);
     expect(names(NOW)).toEqual([missed[0], ...first.slice(0, 9)]);
+  });
+
+  it("go on with the new words for someone who had learned them all", () => {
+    localStorage.setItem(WORDS_STORAGE_KEY, JSON.stringify(Object.fromEntries(first.slice(0, 240).map((name) => [name, { right: 3, dueOn: "2027-01-01", at: 5 }]))));
+    expect(names(NOW)).toEqual(first.slice(240, 250));
+    expect(wordsToday(NOW)).toMatchObject({ done: 0, learned: 240 });
   });
 
   it("survive a broken save", () => {
@@ -164,7 +170,7 @@ describe("the word page", () => {
     expect(word()).toBe("10 words done");
     const back = screen.getByRole("region", { name: "Back tomorrow" });
     expect(within(back).getAllByRole("listitem").map((item) => item.textContent)).toEqual(WORDS.slice(0, 2).map(([name, meaning]) => name + meaning));
-    expect(screen.getByText("You have learned 8 of 240 words.")).toBeInTheDocument();
+    expect(screen.getByText("You have learned 8 of 400 words.")).toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Next: Daily question" })).toHaveAttribute("href", "/daily");
     press("10 more words");
     expect(word()).toBe(first[10]);
@@ -208,7 +214,7 @@ describe("the word page", () => {
   it("says so when every word is learned, and asks for none on Today", () => {
     localStorage.setItem(WORDS_STORAGE_KEY, JSON.stringify(Object.fromEntries(first.map((name) => [name, { right: 3, dueOn: "2027-01-01", at: 5 }]))));
     show("/words");
-    expect(word()).toBe("You know all 240 words");
+    expect(word()).toBe("You know all 400 words");
     expect(screen.queryByRole("button", { name: /more word/ })).toBeNull();
     show("/app");
     expect(within(screen.getByRole("region", { name: "Today's practice" })).queryByText("Word cards")).toBeNull();
