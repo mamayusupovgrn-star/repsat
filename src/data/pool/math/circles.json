@@ -2430,6 +2430,108 @@
       ],
       "correctAnswer": "D",
       "explanation": "Choice D is correct. The sector is $\\frac{s}{2\\pi r}$ of the circle, because its arc has a length of $s$ and the circumference is $2\\pi r$. The area of the sector is $\\frac{s}{2\\pi r} \\cdot \\pi r^2 = \\frac{1}{2}rs$.\n\nChoice A is incorrect. This is twice the area of the sector. For a full circle, $s = 2\\pi r$ and this expression gives $2\\pi r^2$, not $\\pi r^2$.\n\nChoice B is incorrect. For a full circle, $s = 2\\pi r$ and this expression gives $2\\pi^2r^2$, not $\\pi r^2$.\n\nChoice C is incorrect. This would be correct if $s$ were the measure of the central angle in radians, but $s$ is the length of the arc."
+    },
+    {
+      "id": "M-1757",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "Points $A$, $B$, and $C$ lie on a circle. Segment $\\overline{AB}$ is a diameter of the circle, and the length of $\\overline{AC}$ is twice the length of $\\overline{BC}$. The area of the circle is $45\\pi$. What is the area of triangle $ABC$?",
+      "acceptedAnswers": {
+        "exactRational": "36",
+        "acceptedDecimals": [
+          "36"
+        ],
+        "displayAnswer": "36"
+      },
+      "explanation": "Since $\\overline{AB}$ is a diameter, angle $C$ is a right angle. The area of the circle gives $r^2 = 45$, so $AB^2 = (2r)^2 = 4(45) = 180$. Let $BC = x$ and $AC = 2x$. By the Pythagorean theorem, $x^2 + 4x^2 = 180$, so $x^2 = 36$ and $x = 6$. The area of the triangle is $\\frac{1}{2}(6)(12) = 36$."
+    },
+    {
+      "id": "M-1758",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, the graph of $x^2 + y^2 + 4x - 10y = 20$ is a circle. The circle is translated $6$ units to the right and $3$ units down. Which of the following is an equation of the resulting circle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$x^2 + y^2 - 8x - 4y = 20$"
+        },
+        {
+          "id": "B",
+          "text": "$x^2 + y^2 - 8x - 4y = 29$"
+        },
+        {
+          "id": "C",
+          "text": "$x^2 + y^2 - 8x - 4y = 49$"
+        },
+        {
+          "id": "D",
+          "text": "$x^2 + y^2 + 16x - 16y = -79$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Completing the square gives $(x + 2)^2 + (y - 5)^2 = 20 + 4 + 25 = 49$. So the center is $(-2, 5)$ and the radius is $7$. The translation moves the center to $(-2 + 6, 5 - 3) = (4, 2)$ and does not change the radius. The new equation is $(x - 4)^2 + (y - 2)^2 = 49$, or $x^2 + y^2 - 8x - 4y + 20 = 49$, which is $x^2 + y^2 - 8x - 4y = 29$.\n\nChoice A is incorrect. This circle has the correct center, but its radius is $\\sqrt{40}$. The constant on the right side does not stay the same.\n\nChoice C is incorrect. This results from leaving out the $16 + 4 = 20$ that comes from expanding the two squares.\n\nChoice D is incorrect. This circle has its center at $(-8, 8)$, which is $6$ units to the left and $3$ units up."
+    },
+    {
+      "id": "M-1759",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "Sector $P$ of one circle and sector $Q$ of another circle have equal areas. The radius of sector $Q$ is $1.5$ times the radius of sector $P$. If the length of the arc of sector $P$ is $s$, which expression gives the length of the arc of sector $Q$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{4}{9}s$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{2}{3}s$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{3}{2}s$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{9}{4}s$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The area of a sector with a radius of $r$ and an arc length of $s$ is $\\frac{1}{2}rs$, because the sector is the fraction $\\frac{s}{2\\pi r}$ of the circle and $\\frac{s}{2\\pi r} \\cdot \\pi r^2 = \\frac{1}{2}rs$. Let $r$ be the radius of sector $P$, and let $t$ be the arc length of sector $Q$. Then $\\frac{1}{2}rs = \\frac{1}{2}(1.5r)t$, so $t = \\frac{s}{1.5} = \\frac{2}{3}s$.\n\nChoice A is incorrect. This is the relationship between the central angles. The central angle of sector $Q$ is $\\frac{4}{9}$ of the central angle of sector $P$, but the arc of $Q$ is part of a larger circle.\n\nChoice C is incorrect. This would be true if the two sectors had equal central angles. Their areas would then not be equal.\n\nChoice D is incorrect. This is how many times as great as the central angle of $Q$ the central angle of $P$ is."
+    },
+    {
+      "id": "M-1760",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In the figure, arc $AB$ is one fourth of a circle with center $O$, and the length of arc $AB$ is $\\frac{13\\pi}{2}$. Rectangle $OPQR$ has point $P$ on $\\overline{OA}$, point $R$ on $\\overline{OB}$, and point $Q$ on arc $AB$. If $OP = 5$, what is the area of rectangle $OPQR$?",
+      "assets": [
+        {
+          "id": "M-1760-SVG1",
+          "kind": "svg",
+          "title": "Quarter circle with rectangle OPQR",
+          "altText": "A quarter of a circle with center O. Radius O A goes to the right and radius O B goes up. Rectangle O P Q R lies inside it, with P on radius O A, R on radius O B, and Q on arc A B. Segment O P is labeled 5.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 275 275\" width=\"275\" height=\"275\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"275\" height=\"275\" fill=\"#FAFAFA\"/><path d=\"M45,235 L240,235 A195,195 0 0 0 45,40 Z\" fill=\"#FAFAFA\" stroke=\"#1B2264\" stroke-width=\"2\"/><polygon points=\"45,235 120,235 120,55 45,55\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><circle cx=\"120\" cy=\"55\" r=\"3\" fill=\"#1B2264\"/><text x=\"35\" y=\"251\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">O</text><text x=\"120\" y=\"253\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">P</text><text x=\"129\" y=\"48\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">Q</text><text x=\"32\" y=\"63\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">R</text><text x=\"244\" y=\"253\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"41\" y=\"33\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"82.5\" y=\"228\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">5</text></svg>"
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "60",
+        "acceptedDecimals": [
+          "60"
+        ],
+        "displayAnswer": "60"
+      },
+      "explanation": "The arc is one fourth of the circumference, so $\\frac{1}{4}(2\\pi r) = \\frac{13\\pi}{2}$, which gives $r = 13$. Since $Q$ lies on the arc, diagonal $\\overline{OQ}$ of the rectangle is a radius, and $OQ = 13$. Triangle $OPQ$ has a right angle at $P$, so $PQ = \\sqrt{13^2 - 5^2} = \\sqrt{144} = 12$. The area of the rectangle is $5 \\cdot 12 = 60$."
     }
   ]
 }

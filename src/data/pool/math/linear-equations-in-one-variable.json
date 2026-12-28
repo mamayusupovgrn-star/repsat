@@ -2228,6 +2228,98 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is correct. Subtracting $b(x - 2)$ from both sides gives $(a - b)(x - 2) = 12$. Since $a < b$, $a - b$ is negative. The product is positive, so $x - 2$ must be negative too. Therefore, $x < 2$.\n\nChoice A is incorrect. This is not always true. If $a = 1$ and $b = 13$, the equation gives $-12(x - 2) = 12$, so $x = 1$.\n\nChoice C is incorrect. If $x = 2$, the left side is $0$ and the right side is $12$, so $2$ cannot be the solution.\n\nChoice D is incorrect. If $x > 2$, then $x - 2$ is positive. The product $(a - b)(x - 2)$ would be negative, not $12$."
+    },
+    {
+      "id": "M-1769",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "Two candles have the same height. When lit, each candle gets shorter at a constant rate. The first candle would burn down completely in $4$ hours, and the second candle would burn down completely in $6$ hours. Both candles are lit at the same time. While both candles are still burning, after how many hours will the height of the second candle be exactly twice the height of the first candle?",
+      "acceptedAnswers": {
+        "exactRational": "3",
+        "acceptedDecimals": [
+          "3"
+        ],
+        "displayAnswer": "3"
+      },
+      "explanation": "Let the starting height of each candle be $1$ unit. After $t$ hours, the height of the first candle is $1 - \\frac{t}{4}$, and the height of the second candle is $1 - \\frac{t}{6}$. The second height is twice the first when $1 - \\frac{t}{6} = 2\\left(1 - \\frac{t}{4}\\right)$, or $1 - \\frac{t}{6} = 2 - \\frac{t}{2}$. This gives $\\frac{t}{2} - \\frac{t}{6} = 1$, or $\\frac{t}{3} = 1$, so $t = 3$. After $3$ hours, the heights are $\\frac{1}{4}$ and $\\frac{1}{2}$."
+    },
+    {
+      "id": "M-1770",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "$$5x - c = 2x + 4$$ In the given equation, $c$ is a constant. The solution to the equation is greater than $c$. Which of the following describes all possible values of $c$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$c < -2$"
+        },
+        {
+          "id": "B",
+          "text": "$c < 1$"
+        },
+        {
+          "id": "C",
+          "text": "$c < 2$"
+        },
+        {
+          "id": "D",
+          "text": "$c > 2$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Subtracting $2x$ from both sides and adding $c$ gives $3x = c + 4$, so the solution is $x = \\frac{c + 4}{3}$. This solution is greater than $c$ when $\\frac{c + 4}{3} > c$, or $c + 4 > 3c$. Subtracting $c$ from both sides gives $4 > 2c$, so $c < 2$.\n\nChoice A is incorrect. This results from using $\\frac{c - 4}{3}$ as the solution to the equation.\n\nChoice B is incorrect. This results from adding $c$ to both sides of $c + 4 > 3c$ incorrectly to get $4 > 4c$.\n\nChoice D is incorrect. This results from reversing the inequality. For example, if $c = 5$, the solution is $x = 3$, which is less than $c$."
+    },
+    {
+      "id": "M-1771",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "$$\\frac{x}{a + 1} + \\frac{x}{a - 1} = 4$$ In the given equation, $a$ is a constant and $a > 1$. Which expression represents the solution to the equation in terms of $a$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2a$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{2(a^2 - 1)}{a}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{4(a^2 - 1)}{a}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{a^2 - 1}{2a}$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Multiplying both sides by $(a + 1)(a - 1) = a^2 - 1$ gives $x(a - 1) + x(a + 1) = 4(a^2 - 1)$. The left side is $ax - x + ax + x = 2ax$, so $2ax = 4(a^2 - 1)$. Dividing by $2a$ gives $x = \\frac{2(a^2 - 1)}{a}$.\n\nChoice A is incorrect. This results from adding the denominators to get $\\frac{2x}{2a} = 4$ and then dividing incorrectly. Fractions with different denominators cannot be added this way.\n\nChoice C is incorrect. This results from dividing $4(a^2 - 1)$ by $a$ instead of by $2a$.\n\nChoice D is incorrect. This is the solution if the right side of the equation is $1$ instead of $4$."
+    },
+    {
+      "id": "M-1772",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "Nadia spent $\\frac{1}{3}$ of the money in a wallet on a book and then spent $\\$8$ on lunch. Next, Nadia gave $\\frac{1}{4}$ of the money that was left to a friend. The wallet then held $\\frac{2}{5}$ of the amount that it held at the start. How much money, in dollars, was in the wallet at the start?",
+      "acceptedAnswers": {
+        "exactRational": "60",
+        "acceptedDecimals": [
+          "60"
+        ],
+        "displayAnswer": "60"
+      },
+      "explanation": "Let $x$ be the amount, in dollars, at the start. After the book, $\\frac{2}{3}x$ was left. After lunch, $\\frac{2}{3}x - 8$ was left. Giving away $\\frac{1}{4}$ of this left $\\frac{3}{4}\\left(\\frac{2}{3}x - 8\\right) = \\frac{1}{2}x - 6$. So $\\frac{1}{2}x - 6 = \\frac{2}{5}x$, which gives $\\frac{1}{10}x = 6$ and $x = 60$."
     }
   ]
 }

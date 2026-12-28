@@ -2477,6 +2477,110 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is correct. The greatest plausible percent is the estimate plus the margin of error. It is not greater than $5\\%$ if the estimate is at most $5\\% - 2\\% = 3\\%$. The estimate is the percent of the bulbs in the sample that are defective, so at most $0.03(200) = 6$ of the bulbs can be defective.\n\nChoice A is incorrect. This is the greatest estimate, $3\\%$, not the number of defective bulbs in the sample. Three percent of $200$ bulbs is $6$ bulbs.\n\nChoice B is incorrect. This is $2\\%$ of $200$. It uses the margin of error as the percent of the bulbs that are defective.\n\nChoice D is incorrect. This is $5\\%$ of $200$. It leaves out the margin of error. With $10$ defective bulbs, the plausible percents go up to $7\\%$, so the shipment is rejected."
+    },
+    {
+      "id": "M-1765",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A pollster surveyed a random sample of the adults in a town. Based on the sample, the percent of all the adults in the town who support a new park was estimated, with a margin of error of $3$ percentage points. Based on this estimate and its margin of error, it is plausible that between $4{,}350$ and $5{,}250$ of the adults in the town support the park. How many adults live in the town?",
+      "acceptedAnswers": {
+        "exactRational": "15000",
+        "acceptedDecimals": [
+          "15000"
+        ],
+        "displayAnswer": "15000"
+      },
+      "explanation": "The numbers $4{,}350$ and $5{,}250$ are $900$ apart. They come from percents that are $3$ percentage points below and $3$ percentage points above the estimate, so the percents are $6$ percentage points apart. If $N$ is the number of adults in the town, then $0.06N = 900$, so $N = 15{,}000$. (The estimate itself is $\\frac{4{,}800}{15{,}000} = 32\\%$.)"
+    },
+    {
+      "id": "M-1766",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In a random sample of the households in a county, $24\\%$ of the households own at least one electric bicycle. The households in the sample that own electric bicycles own a mean of $1.5$ electric bicycles each. Based on the sample, the best estimate of the total number of electric bicycles owned by all the households in the county is $4{,}320$. How many households are in the county?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2{,}880$"
+        },
+        {
+          "id": "B",
+          "text": "$12{,}000$"
+        },
+        {
+          "id": "C",
+          "text": "$18{,}000$"
+        },
+        {
+          "id": "D",
+          "text": "$27{,}000$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Let $N$ be the number of households in the county. Based on the sample, about $0.24N$ households own electric bicycles, and they own about $1.5(0.24N) = 0.36N$ electric bicycles in all. So $0.36N = 4{,}320$, and $N = \\frac{4{,}320}{0.36} = 12{,}000$.\n\nChoice A is incorrect. This is $\\frac{4{,}320}{1.5}$, the estimated number of households that own at least one electric bicycle.\n\nChoice C is incorrect. This is $\\frac{4{,}320}{0.24}$, which results from treating each household that owns electric bicycles as owning only one.\n\nChoice D is incorrect. This results from multiplying $\\frac{4{,}320}{0.24}$ by $1.5$ instead of dividing by $1.5$."
+    },
+    {
+      "id": "M-1767",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A library has $4{,}000$ members. In a random sample of $120$ of the members, $48$ were under $18$ years old, and $36$ of these $48$ had borrowed an e-book. Of the other $72$ members in the sample, $18$ had borrowed an e-book. The library’s records show that exactly $1{,}000$ of its members are under $18$ years old. Based on the records and the percents within each age group of the sample, what is the best estimate of the number of the library’s members who have borrowed an e-book?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$750$"
+        },
+        {
+          "id": "B",
+          "text": "$1{,}500$"
+        },
+        {
+          "id": "C",
+          "text": "$1{,}800$"
+        },
+        {
+          "id": "D",
+          "text": "$2{,}000$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. In the sample, $\\frac{36}{48} = 75\\%$ of the members under $18$ and $\\frac{18}{72} = 25\\%$ of the other members had borrowed an e-book. The records show that $1{,}000$ members are under $18$ and $4{,}000 - 1{,}000 = 3{,}000$ are not. The estimate is $0.75(1{,}000) + 0.25(3{,}000) = 750 + 750 = 1{,}500$ members.\n\nChoice A is incorrect. This is the estimate for only one of the two age groups.\n\nChoice C is incorrect. This results from using the percent for the whole sample, $\\frac{54}{120} = 45\\%$, of $4{,}000$. Members under $18$ make up $40\\%$ of the sample but only $25\\%$ of the library’s members.\n\nChoice D is incorrect. This results from using the mean of $75\\%$ and $25\\%$, which is $50\\%$, for all $4{,}000$ members. The two age groups do not have the same number of members."
+    },
+    {
+      "id": "M-1768",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A warehouse has $N$ boxes. The total mass of a random sample of $n$ of the boxes is $T$ kilograms. Based on the sample, the mean mass of all the boxes in the warehouse is estimated with a margin of error of $e$ kilograms. Which expression gives the greatest plausible total mass, in kilograms, of all the boxes in the warehouse?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$T + Ne$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{NT}{n} + e$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{N(T + e)}{n}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{NT}{n} + Ne$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The mean mass of the boxes in the sample is $\\frac{T}{n}$ kilograms. The greatest plausible mean mass of all the boxes is the estimate plus the margin of error, $\\frac{T}{n} + e$. The total mass of $N$ boxes with this mean is $N\\left(\\frac{T}{n} + e\\right) = \\frac{NT}{n} + Ne$.\n\nChoice A is incorrect. This uses $T$, the total mass of only the $n$ boxes in the sample, as the estimate for all $N$ boxes.\n\nChoice B is incorrect. The margin of error is for the mean mass of one box, so it must also be multiplied by $N$.\n\nChoice C is incorrect. This adds the margin of error for the mean to the total mass $T$ of the sample. It would have to be added to $\\frac{T}{n}$."
     }
   ]
 }

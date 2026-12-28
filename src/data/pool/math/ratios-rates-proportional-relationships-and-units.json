@@ -2404,6 +2404,110 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is correct. The cubes have the same density, so the ratio of their volumes is the same as the ratio of their masses, $\\frac{54}{16} = \\frac{27}{8}$. The ratio of the lengths of their edges is the cube root of this, $\\frac{3}{2}$. The ratio of their surface areas is $\\left(\\frac{3}{2}\\right)^2 = \\frac{9}{4}$, so the surface area of the larger cube is $\\frac{9}{4}(96) = 216$ square centimeters.\n\nChoice A is incorrect. This is $96 + 38$. It adds the difference between the masses, $54 - 16 = 38$, to the surface area.\n\nChoice B is incorrect. This is $\\frac{3}{2}(96)$. It uses the ratio of the lengths of the edges instead of the square of that ratio.\n\nChoice D is incorrect. This is $\\frac{27}{8}(96)$. The surface areas are not in the same ratio as the masses."
+    },
+    {
+      "id": "M-1801",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In a factory, $m$ identical machines working together make $p$ parts in $h$ hours. All of the machines work at the same constant rate. Which expression gives the number of parts that $n$ of these machines working together make in $t$ minutes?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{pmt}{60nh}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{pnt}{60mh}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{pnt}{mh}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{60pnt}{mh}$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. In $h$ hours, one machine makes $\\frac{p}{m}$ parts. So one machine makes $\\frac{p}{mh}$ parts per hour, or $\\frac{p}{60mh}$ parts per minute. In $t$ minutes, $n$ machines make $\\frac{p}{60mh} \\cdot n \\cdot t = \\frac{pnt}{60mh}$ parts.\n\nChoice A is incorrect. This switches $m$ and $n$. With more machines working, the number of parts must be greater, not less.\n\nChoice C is incorrect. This would be the number of parts made in $t$ hours, not $t$ minutes.\n\nChoice D is incorrect. This multiplies by $60$ instead of dividing by $60$ to change from hours to minutes."
+    },
+    {
+      "id": "M-1802",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "For the positive numbers $x$ and $y$, the ratio of $x + y$ to $x - y$ is $7$ to $3$. What is the ratio of $x^2 + y^2$ to $xy$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$5$ to $2$"
+        },
+        {
+          "id": "B",
+          "text": "$29$ to $7$"
+        },
+        {
+          "id": "C",
+          "text": "$29$ to $10$"
+        },
+        {
+          "id": "D",
+          "text": "$49$ to $10$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The ratio gives $\\frac{x + y}{x - y} = \\frac{7}{3}$, so $3x + 3y = 7x - 7y$. This gives $10y = 4x$, so $\\frac{x}{y} = \\frac{5}{2}$. Let $x = 5k$ and $y = 2k$ for a positive number $k$. Then $x^2 + y^2 = 25k^2 + 4k^2 = 29k^2$ and $xy = 10k^2$. The ratio is $29$ to $10$.\n\nChoice A is incorrect. This is the ratio of $x$ to $y$.\n\nChoice B is incorrect. This compares $29$, from $5^2 + 2^2$, with the sum $5 + 2$ instead of the product $5 \\cdot 2$.\n\nChoice D is incorrect. This is the ratio of $(x + y)^2$ to $xy$. The square of a sum is not the sum of the squares."
+    },
+    {
+      "id": "M-1803",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "Towns A and B are connected by a straight road that is $180$ kilometers long. At 8:00 a.m., a bus leaves Town A and travels toward Town B at a constant speed of $60$ kilometers per hour. At 8:30 a.m., a car leaves Town B and travels toward Town A on the same road at a constant speed of $90$ kilometers per hour. How many kilometers from Town A are the bus and the car when they meet?",
+      "acceptedAnswers": {
+        "exactRational": "90",
+        "acceptedDecimals": [
+          "90"
+        ],
+        "displayAnswer": "90"
+      },
+      "explanation": "By 8:30 a.m., the bus has traveled $60(0.5) = 30$ kilometers, so the bus and the car are $180 - 30 = 150$ kilometers apart. From then on, the distance between them decreases by $60 + 90 = 150$ kilometers each hour, so they meet $1$ hour later. In that hour, the bus travels $60$ more kilometers, so they meet $30 + 60 = 90$ kilometers from Town A."
+    },
+    {
+      "id": "M-1804",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A machine has four gears. Gear A has $24$ teeth, gear B has $36$ teeth, gear C has $20$ teeth, and gear D has $50$ teeth. The teeth of gear A push the teeth of gear B, so the same number of teeth of A and B pass the point where the gears meet. Gears B and C are fixed to the same rod, so they always turn together. The teeth of gear C push the teeth of gear D in the same way. If gear A makes $90$ turns per minute, how many turns per minute does gear D make?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$24$"
+        },
+        {
+          "id": "B",
+          "text": "$43.2$"
+        },
+        {
+          "id": "C",
+          "text": "$60$"
+        },
+        {
+          "id": "D",
+          "text": "$150$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. In one minute, $90(24) = 2{,}160$ teeth of gear A pass the point where A and B meet, so $2{,}160$ teeth of gear B also pass it. Gear B makes $\\frac{2{,}160}{36} = 60$ turns per minute. Gear C turns together with gear B, so it also makes $60$ turns per minute, and $60(20) = 1{,}200$ of its teeth push gear D each minute. So gear D makes $\\frac{1{,}200}{50} = 24$ turns per minute.\n\nChoice B is incorrect. This is $\\frac{90(24)}{50}$, which would be correct if gear A pushed gear D directly. Gears B and C have different numbers of teeth, so they change the result.\n\nChoice C is incorrect. This is the number of turns per minute that gears B and C make.\n\nChoice D is incorrect. This is $60 \\cdot \\frac{50}{20}$. Gear D has more teeth than gear C, so it must turn more slowly than gear C, not faster."
     }
   ]
 }

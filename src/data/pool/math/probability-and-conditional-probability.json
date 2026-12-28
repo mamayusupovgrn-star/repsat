@@ -3021,6 +3021,132 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is correct. The probability of selecting a red ball is $\\frac{3}{8}$ from box 1 and $\\frac{x}{x + 4}$ from box 2. The two selections are independent, so $\\frac{3}{8} \\cdot \\frac{x}{x + 4} = \\frac{1}{4}$. Multiplying both sides by $\\frac{8}{3}$ gives $\\frac{x}{x + 4} = \\frac{2}{3}$. So $3x = 2x + 8$ and $x = 8$.\n\nChoice A is incorrect. If $x = 2$, the probability is $\\frac{3}{8} \\cdot \\frac{2}{6} = \\frac{1}{8}$.\n\nChoice B is incorrect. If $x = 4$, the probability is $\\frac{3}{8} \\cdot \\frac{4}{8} = \\frac{3}{16}$.\n\nChoice D is incorrect. This is the total number of balls in box 2, not the number of red balls."
+    },
+    {
+      "id": "M-1797",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A bag contains only red, blue, and green marbles, with at least one marble of each color. If a marble is selected at random from the bag, the probability that it is red is $\\frac{3}{8}$, and the probability that it is blue is $\\frac{5}{12}$. What is the least possible number of green marbles in the bag?",
+      "acceptedAnswers": {
+        "exactRational": "5",
+        "acceptedDecimals": [
+          "5"
+        ],
+        "displayAnswer": "5"
+      },
+      "explanation": "Let $n$ be the total number of marbles. The number of red marbles, $\\frac{3}{8}n$, and the number of blue marbles, $\\frac{5}{12}n$, must both be whole numbers, so $n$ must be a multiple of both $8$ and $12$. The least such number is $24$. With $24$ marbles, $9$ are red and $10$ are blue, so $24 - 9 - 10 = 5$ are green. A greater total gives more green marbles, since the green marbles are always $\\frac{5}{24}$ of the total."
+    },
+    {
+      "id": "M-1798",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A point is selected at random inside a rectangle that is $10$ inches long and $6$ inches wide. What is the probability that the point is less than $2$ inches from at least one side of the rectangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{1}{5}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{7}{15}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{8}{15}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{4}{5}$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The points that are $2$ inches or more from every side form a smaller rectangle in the center. Its length is $10 - 2 - 2 = 6$ inches, and its width is $6 - 2 - 2 = 2$ inches, so its area is $12$ square inches. The area of the whole rectangle is $60$ square inches. The probability that the point is less than $2$ inches from at least one side is $1 - \\frac{12}{60} = \\frac{4}{5}$.\n\nChoice A is incorrect. This is the probability that the point is NOT less than $2$ inches from any side.\n\nChoice B is incorrect. This results from subtracting $2$ inches only once from the length and once from the width: $1 - \\frac{8 \\cdot 4}{60} = \\frac{7}{15}$.\n\nChoice C is incorrect. This is $\\frac{8 \\cdot 4}{60}$, which results from subtracting $2$ inches only once from the length and once from the width and not subtracting from $1$."
+    },
+    {
+      "id": "M-1799",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "Of the $150$ people in an apartment building, $60$ own a cat and $45$ own a dog. If one of the cat owners is selected at random, the probability that the person also owns a dog is equal to the probability that a person selected at random from all $150$ people owns a dog. How many of the $150$ people own neither a cat nor a dog?",
+      "acceptedAnswers": {
+        "exactRational": "63",
+        "acceptedDecimals": [
+          "63"
+        ],
+        "displayAnswer": "63"
+      },
+      "explanation": "The probability that a person selected from all $150$ people owns a dog is $\\frac{45}{150} = 0.3$. So $0.3$ of the $60$ cat owners, or $18$ people, own both a cat and a dog. The number of people who own a cat, a dog, or both is $60 + 45 - 18 = 87$. So $150 - 87 = 63$ people own neither."
+    },
+    {
+      "id": "M-1800",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The table shows, for each age group of a store’s customers, the percent of all the customers who are in that group and the percent of the customers in that group who shop online. If a customer who shops online is selected at random, what is the probability that the customer is under $30$ years old?",
+      "assets": [
+        {
+          "id": "M-1800-T1",
+          "kind": "table",
+          "title": "Customers by age group",
+          "altText": "A table with three rows. Under 30: 25 percent of all customers, and 80 percent of the group shop online. 30 to 59: 50 percent of all customers, and 50 percent of the group shop online. 60 or older: 25 percent of all customers, and 20 percent of the group shop online.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Customers of the store",
+            "headers": [
+              "Age (years)",
+              "Percent of all customers",
+              "Percent of group who shop online"
+            ],
+            "rows": [
+              [
+                "Under 30",
+                "25%",
+                "80%"
+              ],
+              [
+                "30 to 59",
+                "50%",
+                "50%"
+              ],
+              [
+                "60 or older",
+                "25%",
+                "20%"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{1}{5}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{1}{4}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{2}{5}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{4}{5}$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Suppose that there are $100$ customers. Of the $25$ customers under $30$, $80\\%$, or $20$, shop online. Of the $50$ customers from $30$ to $59$, $50\\%$, or $25$, shop online. Of the $25$ customers who are $60$ or older, $20\\%$, or $5$, shop online. In all, $20 + 25 + 5 = 50$ customers shop online, and $20$ of them are under $30$. The probability is $\\frac{20}{50} = \\frac{2}{5}$.\n\nChoice A is incorrect. This is the probability that a customer selected from all the customers is under $30$ and shops online: $0.25(0.8) = 0.2$.\n\nChoice B is incorrect. This is the probability that a customer selected from all the customers is under $30$.\n\nChoice D is incorrect. This is the probability that a customer under $30$ shops online. The question asks for the reverse."
     }
   ]
 }

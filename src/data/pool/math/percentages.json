@@ -2507,6 +2507,110 @@
       ],
       "correctAnswer": "D",
       "explanation": "Choice D is correct. Each lamp sold at $40\\%$ off brought in $60\\%$ of the regular price. If $k\\%$ of the lamps were sold at the regular price, then $(100 - k)\\%$ were sold at the lower price, so $k + 0.6(100 - k) = 85$. This gives $0.4k + 60 = 85$, so $0.4k = 25$ and $k = 62.5$.\n\nChoice A is incorrect. This is the percent of the lamps that were sold at $40\\%$ off.\n\nChoice B is incorrect. This is $85 - 40$. The two percents cannot be subtracted, because they are not percents of the same amount.\n\nChoice C is incorrect. This is $60\\%$ of $85$. It does not take into account that some lamps were sold at each price."
+    },
+    {
+      "id": "M-1793",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "When the positive number $x$ is increased by $25\\%$, the result is equal to the number $y$ decreased by $20\\%$. The number $x$ is $p\\%$ less than $y$. What is the value of $p$?",
+      "acceptedAnswers": {
+        "exactRational": "36",
+        "acceptedDecimals": [
+          "36"
+        ],
+        "displayAnswer": "36"
+      },
+      "explanation": "Increasing $x$ by $25\\%$ gives $1.25x$, and decreasing $y$ by $20\\%$ gives $0.8y$. So $1.25x = 0.8y$, and $x = \\frac{0.8}{1.25}y = 0.64y$. So $x$ is $64\\%$ of $y$, which means that $x$ is $100\\% - 64\\% = 36\\%$ less than $y$. The value of $p$ is $36$."
+    },
+    {
+      "id": "M-1794",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "Two stores sell the same tent. The regular price at Store B is $10\\%$ greater than the regular price at Store A. Store A takes $34\\%$ off its regular price. Store B takes $20\\%$ off its regular price and then takes $p\\%$ off the result. The final prices at the two stores are equal. What is the value of $p$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$14$"
+        },
+        {
+          "id": "B",
+          "text": "$17.5$"
+        },
+        {
+          "id": "C",
+          "text": "$24$"
+        },
+        {
+          "id": "D",
+          "text": "$25$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Let $a$ be the regular price at Store A. The final price at Store A is $0.66a$. At Store B, the regular price is $1.1a$, and after $20\\%$ off it is $0.8(1.1a) = 0.88a$. Taking $p\\%$ off gives $0.88a\\left(1 - \\frac{p}{100}\\right)$. Setting this equal to $0.66a$ gives $1 - \\frac{p}{100} = \\frac{0.66}{0.88} = 0.75$, so $p = 25$.\n\nChoice A is incorrect. This is $34 - 20$. Percents of different amounts cannot be subtracted, and this ignores the greater regular price at Store B.\n\nChoice B is incorrect. This results from ignoring that the regular price at Store B is $10\\%$ greater: $\\frac{0.66}{0.8} = 0.825$.\n\nChoice C is incorrect. This is $34 + 10 - 20$. The percents are taken of different amounts, so they cannot be added and subtracted."
+    },
+    {
+      "id": "M-1795",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A company sells its products only online and in stores. From last year to this year, its online sales increased by $80\\%$, its store sales increased by $20\\%$, and its total sales increased by $50\\%$. What percent of the company’s total sales this year were online sales?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$40\\%$"
+        },
+        {
+          "id": "B",
+          "text": "$50\\%$"
+        },
+        {
+          "id": "C",
+          "text": "$60\\%$"
+        },
+        {
+          "id": "D",
+          "text": "$80\\%$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Let the total sales last year be $1$, and let $a$ be the part that were online. Then $1.8a + 1.2(1 - a) = 1.5$, so $0.6a = 0.3$ and $a = 0.5$. This year, online sales were $1.8(0.5) = 0.9$, and total sales were $1.5$. The percent that were online is $\\frac{0.9}{1.5} = 60\\%$.\n\nChoice A is incorrect. This is the percent of the total sales this year that were store sales.\n\nChoice B is incorrect. This is the percent of the total sales last year that were online sales.\n\nChoice D is incorrect. This is the percent increase in online sales, not the share of total sales that were online."
+    },
+    {
+      "id": "M-1796",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The price of an item was increased by $r\\%$, and then the new price was increased by $s\\%$. Which expression gives the total percent increase from the original price to the final price?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$r + s$"
+        },
+        {
+          "id": "B",
+          "text": "$r + s - \\frac{rs}{100}$"
+        },
+        {
+          "id": "C",
+          "text": "$r + s + \\frac{rs}{100}$"
+        },
+        {
+          "id": "D",
+          "text": "$r + s + rs$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The final price is the original price times $\\left(1 + \\frac{r}{100}\\right)\\left(1 + \\frac{s}{100}\\right) = 1 + \\frac{r}{100} + \\frac{s}{100} + \\frac{rs}{10{,}000}$. The increase, as a percent of the original price, is $100$ times the part added to $1$, which is $r + s + \\frac{rs}{100}$. For example, increases of $10\\%$ and $20\\%$ give $1.1(1.2) = 1.32$, and $10 + 20 + \\frac{200}{100} = 32$.\n\nChoice A is incorrect. The second increase is taken of the greater, new price, so the total is more than $r + s$ percent.\n\nChoice B is incorrect. This has the wrong sign on the last term. It would give a total that is less than $r + s$ percent.\n\nChoice D is incorrect. This results from not dividing $rs$ by $100$. For increases of $10\\%$ and $20\\%$, it gives $230\\%$."
     }
   ]
 }

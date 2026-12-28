@@ -2270,6 +2270,98 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is correct. Subtracting $bx$ and $b$ from both sides gives $ax - bx > a - b$, or $(a - b)x > a - b$. Since $a < b$, $a - b$ is negative. Dividing both sides by a negative number changes the direction of the inequality sign, so $x < 1$.\n\nChoice A is incorrect. This does not change the direction of the inequality sign when both sides are divided by $a - b$, which is negative.\n\nChoice B is incorrect. If $a = 0$ and $b = 1$, the inequality is $1 > x$. The value $x = 2$ is greater than $-1$, but it is not a solution.\n\nChoice D is incorrect. This leaves out solutions such as $x = 0$. When $x = 0$, the inequality is $b > a$, which is true."
+    },
+    {
+      "id": "M-1781",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "If $2x + y = 20$ and $3 < x < 7$, how many integers are possible values of $y$?",
+      "acceptedAnswers": {
+        "exactRational": "7",
+        "acceptedDecimals": [
+          "7"
+        ],
+        "displayAnswer": "7"
+      },
+      "explanation": "Solving for $y$ gives $y = 20 - 2x$. When $x = 3$, $y = 14$, and when $x = 7$, $y = 6$. As $x$ increases, $y$ decreases, so $6 < y < 14$. The value of $x$ does not have to be an integer, so $y$ can be any number between $6$ and $14$. The integers between them are $7, 8, 9, 10, 11, 12$, and $13$, which is $7$ integers."
+    },
+    {
+      "id": "M-1782",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A student’s grade in a class is the mean of $6$ numbers: the scores on $4$ tests and the score on a final exam, which is counted twice. Each score is from $0$ to $100$. The student’s scores on the first three tests are $84$, $88$, and $91$. What is the least score on the fourth test that makes it possible for the student to have a grade of at least $90$?",
+      "acceptedAnswers": {
+        "exactRational": "77",
+        "acceptedDecimals": [
+          "77"
+        ],
+        "displayAnswer": "77"
+      },
+      "explanation": "For the mean of the $6$ numbers to be at least $90$, their sum must be at least $6(90) = 540$. Let $t$ be the score on the fourth test and $e$ be the score on the final exam. Then $84 + 88 + 91 + t + 2e \\ge 540$, or $t + 2e \\ge 277$. The greatest possible value of $2e$ is $2(100) = 200$. So $t$ must be at least $277 - 200 = 77$."
+    },
+    {
+      "id": "M-1783",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A gardener will plant roses and tulips. The gardener will plant at least $15$ roses, at least $3$ times as many tulips as roses, and no more than $100$ plants in all. Which of the following could be the number of tulips that the gardener plants?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$36$"
+        },
+        {
+          "id": "B",
+          "text": "$44$"
+        },
+        {
+          "id": "C",
+          "text": "$80$"
+        },
+        {
+          "id": "D",
+          "text": "$88$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Let $r$ be the number of roses and $t$ be the number of tulips. Since $r \\ge 15$ and $t \\ge 3r$, $t$ is at least $45$. Since $r + t \\le 100$ and $r \\ge 15$, $t$ is at most $85$. Only $80$ is between $45$ and $85$. For example, $15$ roses and $80$ tulips meet all of the conditions: $80 \\ge 3(15)$ and $15 + 80 = 95 \\le 100$.\n\nChoice A is incorrect. With at least $15$ roses, there must be at least $3(15) = 45$ tulips.\n\nChoice B is incorrect. With at least $15$ roses, there must be at least $3(15) = 45$ tulips, so $44$ is one too few.\n\nChoice D is incorrect. With $88$ tulips, there can be at most $12$ roses, but the gardener will plant at least $15$."
+    },
+    {
+      "id": "M-1784",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "For every value of $x$ that is greater than $4$, the inequality $3x + k > 20$ is true, where $k$ is a constant. Which of the following describes all possible values of $k$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$k < 8$"
+        },
+        {
+          "id": "B",
+          "text": "$k \\le 8$"
+        },
+        {
+          "id": "C",
+          "text": "$k > 8$"
+        },
+        {
+          "id": "D",
+          "text": "$k \\ge 8$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. If $x > 4$, then $3x > 12$, so $3x + k > 12 + k$. The values of $3x + k$ can be as close to $12 + k$ as desired, but they are always greater than $12 + k$. So the inequality is true for every $x > 4$ exactly when $12 + k \\ge 20$, or $k \\ge 8$. If $k = 8$, then $3x + 8 > 20$ whenever $x > 4$, so $8$ is included.\n\nChoice A is incorrect. If $k$ is less than $8$, some values of $x$ just above $4$ make $3x + k$ less than $20$.\n\nChoice B is incorrect. This includes values that do not work. For example, if $k = 0$ and $x = 5$, then $3x + k = 15$, which is not greater than $20$.\n\nChoice C is incorrect. This leaves out $k = 8$. If $k = 8$, the inequality is $3x > 12$, which is true for every $x$ greater than $4$."
     }
   ]
 }

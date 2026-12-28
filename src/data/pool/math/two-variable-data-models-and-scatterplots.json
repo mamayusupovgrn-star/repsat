@@ -2813,6 +2813,142 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is correct. The slope of the line is $\\frac{5a - 3a}{2a - a} = 2$. From $(a, 3a)$ to $x = 10a$, the value of $x$ increases by $9a$, so the predicted value of $y$ increases by $2(9a) = 18a$. The predicted value is $3a + 18a = 21a$.\n\nChoice A is incorrect. This is the slope, $2$, times $10a$. It leaves out the $y$-intercept, which is $a$.\n\nChoice C is incorrect. This adds $2(10a)$ to $3a$. The change in $x$ from the point $(a, 3a)$ is $9a$, not $10a$.\n\nChoice D is incorrect. This is $3(10a)$. It would be correct if $y$ were always $3$ times $x$, but the point $(2a, 5a)$ shows that it is not."
+    },
+    {
+      "id": "M-1813",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: models and scatterplots",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The scatterplot shows $7$ data points and a line of best fit for the data. For the data point that is the greatest vertical distance above the line, the actual $y$-value is $p\\%$ greater than the $y$-value that the line predicts. What is the value of $p$?",
+      "assets": [
+        {
+          "id": "M-1813-SVG1",
+          "kind": "svg",
+          "title": "Scatterplot with a line of best fit",
+          "altText": "A scatterplot of 7 points: (1, 10), (2, 15), (4, 15), (5, 25), (6, 20), (8, 30), and (9, 25). A line of best fit rises from (0, 10) to (10, 30).",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 400 340\" width=\"400\" height=\"340\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"400\" height=\"340\" fill=\"#FAFAFA\"/><line x1=\"66\" y1=\"276\" x2=\"66\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"66\" y=\"294\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">0</text><line x1=\"97\" y1=\"276\" x2=\"97\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"97\" y=\"294\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">1</text><line x1=\"128\" y1=\"276\" x2=\"128\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"128\" y=\"294\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">2</text><line x1=\"159\" y1=\"276\" x2=\"159\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"159\" y=\"294\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">3</text><line x1=\"190\" y1=\"276\" x2=\"190\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"190\" y=\"294\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">4</text><line x1=\"221\" y1=\"276\" x2=\"221\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"221\" y=\"294\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">5</text><line x1=\"252\" y1=\"276\" x2=\"252\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"252\" y=\"294\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">6</text><line x1=\"283\" y1=\"276\" x2=\"283\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"283\" y=\"294\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">7</text><line x1=\"314\" y1=\"276\" x2=\"314\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"314\" y=\"294\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">8</text><line x1=\"345\" y1=\"276\" x2=\"345\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"345\" y=\"294\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">9</text><line x1=\"376\" y1=\"276\" x2=\"376\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"376\" y=\"294\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">10</text><line x1=\"66\" y1=\"276\" x2=\"376\" y2=\"276\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"57\" y=\"280\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">0</text><line x1=\"66\" y1=\"242.9\" x2=\"376\" y2=\"242.9\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"57\" y=\"246.9\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">5</text><line x1=\"66\" y1=\"209.7\" x2=\"376\" y2=\"209.7\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"57\" y=\"213.7\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">10</text><line x1=\"66\" y1=\"176.6\" x2=\"376\" y2=\"176.6\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"57\" y=\"180.6\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">15</text><line x1=\"66\" y1=\"143.4\" x2=\"376\" y2=\"143.4\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"57\" y=\"147.4\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">20</text><line x1=\"66\" y1=\"110.3\" x2=\"376\" y2=\"110.3\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"57\" y=\"114.3\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">25</text><line x1=\"66\" y1=\"77.1\" x2=\"376\" y2=\"77.1\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"57\" y=\"81.1\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">30</text><line x1=\"66\" y1=\"44\" x2=\"376\" y2=\"44\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><text x=\"57\" y=\"48\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">35</text><line x1=\"66\" y1=\"276\" x2=\"376\" y2=\"276\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"66\" y1=\"276\" x2=\"66\" y2=\"44\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"66\" y1=\"209.7\" x2=\"376\" y2=\"77.1\" stroke=\"#324DC7\" stroke-width=\"2.5\"/><circle cx=\"97\" cy=\"209.7\" r=\"4.5\" fill=\"#1B2264\"/><circle cx=\"128\" cy=\"176.6\" r=\"4.5\" fill=\"#1B2264\"/><circle cx=\"190\" cy=\"176.6\" r=\"4.5\" fill=\"#1B2264\"/><circle cx=\"221\" cy=\"110.3\" r=\"4.5\" fill=\"#1B2264\"/><circle cx=\"252\" cy=\"143.4\" r=\"4.5\" fill=\"#1B2264\"/><circle cx=\"314\" cy=\"77.1\" r=\"4.5\" fill=\"#1B2264\"/><circle cx=\"345\" cy=\"110.3\" r=\"4.5\" fill=\"#1B2264\"/><text x=\"200\" y=\"24\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\">Scatterplot with a line of best fit</text><text x=\"221\" y=\"320\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">x</text><text x=\"20\" y=\"160\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\" transform=\"rotate(-90 20 160)\">y</text></svg>"
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "25",
+        "acceptedDecimals": [
+          "25"
+        ],
+        "displayAnswer": "25"
+      },
+      "explanation": "The line passes through $(0, 10)$ and $(10, 30)$, so its equation is $y = 2x + 10$. The points above the line are $(2, 15)$, $(5, 25)$, and $(8, 30)$. The line predicts $14$, $20$, and $26$ for them, so they are $1$, $5$, and $4$ units above the line. The point that is farthest above is $(5, 25)$. The actual value, $25$, is $5$ greater than the predicted value, $20$, and $\\frac{5}{20} = 25\\%$."
+    },
+    {
+      "id": "M-1814",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: models and scatterplots",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The number of bacteria in a sample doubles every $8$ hours. At noon, the sample contained $5{,}000$ bacteria. Which function models the number of bacteria in the sample $t$ hours after 4:00 p.m. on the same day?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$f(t) = 5{,}000(2)^{\\frac{t}{8} - 4}$"
+        },
+        {
+          "id": "B",
+          "text": "$f(t) = 5{,}000(2)^{\\frac{t}{8} + 4}$"
+        },
+        {
+          "id": "C",
+          "text": "$f(t) = 5{,}000(2)^{\\frac{t - 4}{8}}$"
+        },
+        {
+          "id": "D",
+          "text": "$f(t) = 5{,}000(2)^{\\frac{t + 4}{8}}$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. If $h$ is the number of hours after noon, the number of bacteria is $5{,}000(2)^{\\frac{h}{8}}$, because the number doubles each time $h$ increases by $8$. The time $t$ hours after 4:00 p.m. is $t + 4$ hours after noon, so $h = t + 4$. The model is $f(t) = 5{,}000(2)^{\\frac{t + 4}{8}}$.\n\nChoice A is incorrect. This subtracts $4$ whole doubling periods, or $32$ hours, instead of adding $4$ hours.\n\nChoice B is incorrect. This adds $4$ whole doubling periods, or $32$ hours, instead of $4$ hours. The $4$ must be divided by $8$.\n\nChoice C is incorrect. This gives $5{,}000$ bacteria at $t = 4$, which is 8:00 p.m. There were $5{,}000$ bacteria at noon, which is $t = -4$."
+    },
+    {
+      "id": "M-1815",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: models and scatterplots",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "The table shows four data points. Model A for the data is $y = 4x + 6$, and Model B for the data is $y = 6(b)^x$, where $b$ is a constant. For $x = 1$, Model B predicts exactly the actual $y$-value. For how many of the four data points is the prediction of Model B closer to the actual $y$-value than the prediction of Model A?",
+      "assets": [
+        {
+          "id": "M-1815-T1",
+          "kind": "table",
+          "title": "Four data points",
+          "altText": "A table of four data points: (1, 9), (2, 15), (3, 20), and (4, 25).",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Values of x and y",
+            "headers": [
+              "$x$",
+              "$y$"
+            ],
+            "rows": [
+              [
+                "1",
+                "9"
+              ],
+              [
+                "2",
+                "15"
+              ],
+              [
+                "3",
+                "20"
+              ],
+              [
+                "4",
+                "25"
+              ]
+            ]
+          }
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "2",
+        "acceptedDecimals": [
+          "2"
+        ],
+        "displayAnswer": "2"
+      },
+      "explanation": "For $x = 1$, the actual value is $9$, so $6b = 9$ and $b = 1.5$. For $x = 1, 2, 3$, and $4$, Model B predicts $9$, $13.5$, $20.25$, and $30.375$. These are $0$, $1.5$, $0.25$, and $5.375$ units from the actual values. Model A predicts $10$, $14$, $18$, and $22$. These are $1$, $1$, $2$, and $3$ units from the actual values. Model B is closer for $x = 1$ and $x = 3$, which is $2$ of the data points."
+    },
+    {
+      "id": "M-1816",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: models and scatterplots",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A linear model predicts the height of a burning candle $x$ hours after it was lit. The height that the model predicts for $x = 4$ is $20\\%$ less than the height that it predicts for $x = 0$. According to the model, how many hours after it was lit will the candle have burned down completely?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$5$"
+        },
+        {
+          "id": "B",
+          "text": "$16$"
+        },
+        {
+          "id": "C",
+          "text": "$20$"
+        },
+        {
+          "id": "D",
+          "text": "$80$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Let $h$ be the height that the model predicts for $x = 0$. The model is linear, so the height decreases by the same amount each hour. It decreases by $0.2h$ in $4$ hours, so it decreases by $0.05h$ per hour. The height is $0$ when the total decrease is $h$, which takes $\\frac{h}{0.05h} = 20$ hours.\n\nChoice A is incorrect. This is the number of $4$-hour periods that it takes. Since $5(20\\%) = 100\\%$, the number of hours is $5(4) = 20$.\n\nChoice B is incorrect. This is the number of hours after $x = 4$ until the candle has burned down, not the number of hours after it was lit.\n\nChoice D is incorrect. This results from multiplying $4$ by $20$. The candle loses $20\\%$ of its height in $4$ hours, not $5\\%$ of its height."
     }
   ]
 }

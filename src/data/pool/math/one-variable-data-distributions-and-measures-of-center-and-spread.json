@@ -2835,6 +2835,120 @@
         "displayAnswer": "41"
       },
       "explanation": "The greatest integer is $20$ more than the least integer, so it is as great as possible when the least integer is as great as possible. The median, $25$, is the fifth integer in order, so four different integers are less than $25$. The least of them is at most $21$, as in $21, 22, 23, 24, 25$. The greatest integer is at most $21 + 20 = 41$, and the integers from $21$ to $28$ together with $41$ show that $41$ is possible."
+    },
+    {
+      "id": "M-1789",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The box plots summarize data sets A and B. All the values in the two data sets are combined to form data set C. Based on the box plots, which of the following must be true about data set C?",
+      "assets": [
+        {
+          "id": "M-1789-SVG1",
+          "kind": "svg",
+          "title": "Data sets A and B",
+          "altText": "Two box plots on a number line from 0 to 60. Data set A: minimum 10, first quartile 20, median 30, third quartile 35, maximum 50. Data set B: minimum 15, first quartile 25, median 30, third quartile 40, maximum 45.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 440 240\" width=\"440\" height=\"240\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"440\" height=\"240\" fill=\"#FAFAFA\"/><text x=\"220\" y=\"28\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\">Data sets A and B</text><line x1=\"90\" y1=\"48\" x2=\"90\" y2=\"184\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"90\" y1=\"184\" x2=\"90\" y2=\"190\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"90\" y=\"206\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">0</text><line x1=\"116.2\" y1=\"48\" x2=\"116.2\" y2=\"184\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"116.2\" y1=\"184\" x2=\"116.2\" y2=\"190\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"116.2\" y=\"206\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">5</text><line x1=\"142.5\" y1=\"48\" x2=\"142.5\" y2=\"184\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"142.5\" y1=\"184\" x2=\"142.5\" y2=\"190\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"142.5\" y=\"206\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">10</text><line x1=\"168.8\" y1=\"48\" x2=\"168.8\" y2=\"184\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"168.8\" y1=\"184\" x2=\"168.8\" y2=\"190\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"168.8\" y=\"206\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">15</text><line x1=\"195\" y1=\"48\" x2=\"195\" y2=\"184\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"195\" y1=\"184\" x2=\"195\" y2=\"190\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"195\" y=\"206\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">20</text><line x1=\"221.2\" y1=\"48\" x2=\"221.2\" y2=\"184\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"221.2\" y1=\"184\" x2=\"221.2\" y2=\"190\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"221.2\" y=\"206\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">25</text><line x1=\"247.5\" y1=\"48\" x2=\"247.5\" y2=\"184\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"247.5\" y1=\"184\" x2=\"247.5\" y2=\"190\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"247.5\" y=\"206\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">30</text><line x1=\"273.8\" y1=\"48\" x2=\"273.8\" y2=\"184\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"273.8\" y1=\"184\" x2=\"273.8\" y2=\"190\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"273.8\" y=\"206\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">35</text><line x1=\"300\" y1=\"48\" x2=\"300\" y2=\"184\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"300\" y1=\"184\" x2=\"300\" y2=\"190\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"300\" y=\"206\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">40</text><line x1=\"326.2\" y1=\"48\" x2=\"326.2\" y2=\"184\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"326.2\" y1=\"184\" x2=\"326.2\" y2=\"190\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"326.2\" y=\"206\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">45</text><line x1=\"352.5\" y1=\"48\" x2=\"352.5\" y2=\"184\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"352.5\" y1=\"184\" x2=\"352.5\" y2=\"190\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"352.5\" y=\"206\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">50</text><line x1=\"378.8\" y1=\"48\" x2=\"378.8\" y2=\"184\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"378.8\" y1=\"184\" x2=\"378.8\" y2=\"190\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"378.8\" y=\"206\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">55</text><line x1=\"405\" y1=\"48\" x2=\"405\" y2=\"184\" stroke=\"#C8CCD2\" stroke-width=\"1\"/><line x1=\"405\" y1=\"184\" x2=\"405\" y2=\"190\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"405\" y=\"206\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">60</text><line x1=\"90\" y1=\"184\" x2=\"405\" y2=\"184\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"142.5\" y1=\"82\" x2=\"195\" y2=\"82\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"273.8\" y1=\"82\" x2=\"352.5\" y2=\"82\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"142.5\" y1=\"74\" x2=\"142.5\" y2=\"90\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"352.5\" y1=\"74\" x2=\"352.5\" y2=\"90\" stroke=\"#1B2264\" stroke-width=\"2\"/><rect x=\"195\" y=\"66\" width=\"78.8\" height=\"32\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"247.5\" y1=\"66\" x2=\"247.5\" y2=\"98\" stroke=\"#1B2264\" stroke-width=\"2\"/><text x=\"78\" y=\"87\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">A</text><line x1=\"168.8\" y1=\"144\" x2=\"221.2\" y2=\"144\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"300\" y1=\"144\" x2=\"326.2\" y2=\"144\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"168.8\" y1=\"136\" x2=\"168.8\" y2=\"152\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"326.2\" y1=\"136\" x2=\"326.2\" y2=\"152\" stroke=\"#1B2264\" stroke-width=\"2\"/><rect x=\"221.2\" y=\"128\" width=\"78.8\" height=\"32\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"247.5\" y1=\"128\" x2=\"247.5\" y2=\"160\" stroke=\"#1B2264\" stroke-width=\"2\"/><text x=\"78\" y=\"149\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"end\">B</text><text x=\"247.5\" y=\"228\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">Value</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "Its median is $30$, and its range is $40$."
+        },
+        {
+          "id": "B",
+          "text": "Its median is $30$, and its range is $35$."
+        },
+        {
+          "id": "C",
+          "text": "Its mean is $30$, and its range is $40$."
+        },
+        {
+          "id": "D",
+          "text": "Its median is $30$, and its interquartile range is $15$."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The least value in data set C is the lesser of the two minimums, $10$, and the greatest value is the greater of the two maximums, $50$. So the range is $50 - 10 = 40$. The median of each data set is $30$, so in each data set, at least half of the values are $30$ or less and at least half are $30$ or greater. This is also true when the values are combined, and the middle of the combined list is still $30$.\n\nChoice B is incorrect. This is the mean of the two ranges, $40$ and $30$. The range of data set C depends only on its least and greatest values.\n\nChoice C is incorrect. A box plot does not show the mean, so the mean of data set C cannot be found.\n\nChoice D is incorrect. Both data sets have an interquartile range of $15$, but their quartiles are different, so the quartiles of data set C cannot be found from the box plots."
+    },
+    {
+      "id": "M-1790",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A data set consists of $8$ different numbers with a mean of $15$. The mean of the $5$ least numbers is $11$, and the mean of the $5$ greatest numbers is $20$. What is the median of the data set?",
+      "acceptedAnswers": {
+        "exactRational": "35/2",
+        "acceptedDecimals": [
+          "17.5"
+        ],
+        "displayAnswer": "35/2 (or 17.5)"
+      },
+      "explanation": "The sum of all $8$ numbers is $8(15) = 120$. The sum of the $5$ least numbers is $5(11) = 55$, and the sum of the $5$ greatest numbers is $5(20) = 100$. Adding these gives $155$, which counts the fourth and fifth numbers in order twice. So the sum of the fourth and fifth numbers is $155 - 120 = 35$. The median is the mean of these two numbers, $\\frac{35}{2} = 17.5$."
+    },
+    {
+      "id": "M-1791",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The mean of $n$ numbers is $m$. When the number $c$ is added to the data set, the mean of the $n + 1$ numbers is $m + 2$. Which expression is equal to $c$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$m + 2$"
+        },
+        {
+          "id": "B",
+          "text": "$m + 2n$"
+        },
+        {
+          "id": "C",
+          "text": "$m + 2n + 2$"
+        },
+        {
+          "id": "D",
+          "text": "$2m + n + 2$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The sum of the $n$ numbers is $nm$. The sum of the $n + 1$ numbers is $(n + 1)(m + 2) = nm + 2n + m + 2$. The number $c$ is the difference between the two sums, so $c = (nm + 2n + m + 2) - nm = m + 2n + 2$.\n\nChoice A is incorrect. This is the new mean. Adding a number equal to $m + 2$ would raise the mean by less than $2$.\n\nChoice B is incorrect. This raises each of the $n$ old numbers to the new mean, but $c$ must also be $2$ greater than $m$ itself.\n\nChoice D is incorrect. This results from switching $m$ and $n$. For example, if $n = 1$ and $m = 10$, then $c$ must be $14$, but this expression gives $23$."
+    },
+    {
+      "id": "M-1792",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A data set consists of $21$ different numbers, and its median is $m$. The $5$ least numbers and the $3$ greatest numbers are removed from the data set. Which of the following must be true about the median of the $13$ numbers that remain?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It is less than $m$."
+        },
+        {
+          "id": "B",
+          "text": "It is equal to $m$."
+        },
+        {
+          "id": "C",
+          "text": "It is greater than $m$."
+        },
+        {
+          "id": "D",
+          "text": "It is $2$ greater than $m$."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. When the $21$ numbers are listed from least to greatest, the median $m$ is the $11$th number. After the $5$ least and $3$ greatest numbers are removed, the $6$th through $18$th numbers remain. The median of these $13$ numbers is the $7$th of them, which is the $12$th number in the original list. Since the numbers are all different, the $12$th number is greater than the $11$th number, $m$.\n\nChoice A is incorrect. More numbers are removed from the low end than from the high end, so the median moves up, not down.\n\nChoice B is incorrect. This would be true if equal numbers of values were removed from each end.\n\nChoice D is incorrect. The new median is the next number in the list after $m$. How much greater it is depends on the numbers."
     }
   ]
 }

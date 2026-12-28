@@ -2568,6 +2568,120 @@
         "displayAnswer": "7"
       },
       "explanation": "The interior angles of a polygon with $n$ sides have a sum of $180(n - 2)$ degrees. For $n + 5$ sides, the sum is $180(n + 3)$ degrees. So $180(n + 3) = 2 \\cdot 180(n - 2)$, or $n + 3 = 2n - 4$. Then $n = 7$."
+    },
+    {
+      "id": "M-1785",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In a regular polygon with $9$ sides, points $A$, $B$, $C$, and $D$ are four vertices in a row. Sides $\\overline{AB}$ and $\\overline{DC}$ are extended past $B$ and $C$ until they meet at point $P$. What is the measure, in degrees, of angle $BPC$?",
+      "acceptedAnswers": {
+        "exactRational": "100",
+        "acceptedDecimals": [
+          "100"
+        ],
+        "displayAnswer": "100"
+      },
+      "explanation": "Each exterior angle of a regular polygon with $9$ sides measures $\\frac{360^\\circ}{9} = 40^\\circ$. Angle $PBC$ is an exterior angle at $B$, and angle $PCB$ is an exterior angle at $C$, so each of them measures $40^\\circ$. The angles of triangle $BPC$ have a sum of $180^\\circ$, so angle $BPC$ measures $180^\\circ - 40^\\circ - 40^\\circ = 100^\\circ$."
+    },
+    {
+      "id": "M-1786",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In triangle $ABC$, point $D$ lies on $\\overline{AB}$ and point $E$ lies on $\\overline{AC}$ so that $\\overline{DE}$ is parallel to $\\overline{BC}$. The ratio of $AD$ to $DB$ is $2$ to $3$. If the area of quadrilateral $DBCE$ is $63$, what is the area of triangle $ADE$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$12$"
+        },
+        {
+          "id": "B",
+          "text": "$25.2$"
+        },
+        {
+          "id": "C",
+          "text": "$28$"
+        },
+        {
+          "id": "D",
+          "text": "$42$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Since $AD:DB = 2:3$, $\\frac{AD}{AB} = \\frac{2}{5}$. Triangles $ADE$ and $ABC$ are similar, so the ratio of their areas is $\\left(\\frac{2}{5}\\right)^2 = \\frac{4}{25}$. If the area of triangle $ABC$ is $25k$, the area of triangle $ADE$ is $4k$, and the area of quadrilateral $DBCE$ is $21k$. So $21k = 63$, $k = 3$, and the area of triangle $ADE$ is $4(3) = 12$.\n\nChoice B is incorrect. This is $\\frac{2}{5}$ of $63$. The ratio of the side lengths must be squared, and $63$ is not the area of triangle $ABC$.\n\nChoice C is incorrect. This is $\\left(\\frac{2}{3}\\right)^2$ of $63$. The ratio $2$ to $3$ compares $AD$ with $DB$, not with a side of a similar triangle.\n\nChoice D is incorrect. This is $\\frac{2}{3}$ of $63$. Areas do not have the same ratio as the lengths $AD$ and $DB$."
+    },
+    {
+      "id": "M-1787",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "In quadrilateral $ABCD$ shown, $\\overline{AP}$ bisects angle $DAB$ and $\\overline{BP}$ bisects angle $ABC$. The measure of angle $C$ is $c^\\circ$, and the measure of angle $D$ is $d^\\circ$. Which expression gives the measure, in degrees, of angle $APB$?",
+      "assets": [
+        {
+          "id": "M-1787-SVG1",
+          "kind": "svg",
+          "title": "Quadrilateral ABCD with point P",
+          "altText": "Quadrilateral A B C D with side A B at the bottom. Point P lies inside the quadrilateral. Segments A P and B P are drawn.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 340 245\" width=\"340\" height=\"245\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"340\" height=\"245\" fill=\"#FAFAFA\"/><polygon points=\"50,215 290,215 255,80 110,50\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"50\" y1=\"215\" x2=\"176\" y2=\"126.8\" stroke=\"#1B2264\" stroke-width=\"2\"/><line x1=\"290\" y1=\"215\" x2=\"176\" y2=\"126.8\" stroke=\"#1B2264\" stroke-width=\"2\"/><circle cx=\"176\" cy=\"126.8\" r=\"3\" fill=\"#1B2264\"/><text x=\"37\" y=\"227\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"303\" y=\"227\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"267\" y=\"76\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"104\" y=\"41\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">D</text><text x=\"176\" y=\"116.8\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">P</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{c + d}{2}$"
+        },
+        {
+          "id": "B",
+          "text": "$180 - \\frac{c + d}{2}$"
+        },
+        {
+          "id": "C",
+          "text": "$c + d - 180$"
+        },
+        {
+          "id": "D",
+          "text": "$360 - (c + d)$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The angles of a quadrilateral have a sum of $360^\\circ$, so angles $DAB$ and $ABC$ have a sum of $(360 - c - d)^\\circ$. Angles $PAB$ and $PBA$ are half of these angles, so their sum is $\\left(180 - \\frac{c + d}{2}\\right)^\\circ$. In triangle $APB$, the measure of angle $APB$ is $180 - \\left(180 - \\frac{c + d}{2}\\right) = \\frac{c + d}{2}$ degrees.\n\nChoice B is incorrect. This is the sum of the measures of angles $PAB$ and $PBA$. It must be subtracted from $180$.\n\nChoice C is incorrect. This results from subtracting the sum of the whole angles $DAB$ and $ABC$, not the sum of their halves, from $180$.\n\nChoice D is incorrect. This is the sum of the measures of angles $DAB$ and $ABC$ of the quadrilateral."
+    },
+    {
+      "id": "M-1788",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "At night, a person who is $6$ feet tall walks in a straight line away from a streetlight that is $18$ feet tall. The ground is level, and the streetlight is the only light. When the person has walked $8$ feet farther from the streetlight, by how many feet has the length of the person’s shadow increased?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{8}{3}$"
+        },
+        {
+          "id": "B",
+          "text": "$4$"
+        },
+        {
+          "id": "C",
+          "text": "$8$"
+        },
+        {
+          "id": "D",
+          "text": "$12$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Let $d$ be the distance from the person to the streetlight and $s$ be the length of the shadow, in feet. The person and the streetlight are both vertical, so they form similar right triangles that share the angle at the tip of the shadow. So $\\frac{s}{6} = \\frac{d + s}{18}$, which gives $3s = d + s$ and $s = \\frac{d}{2}$. When $d$ increases by $8$ feet, $s$ increases by $\\frac{8}{2} = 4$ feet.\n\nChoice A is incorrect. This results from using $\\frac{s}{6} = \\frac{d}{18}$. The larger triangle has a base of $d + s$, not $d$.\n\nChoice C is incorrect. This is how much farther the person has walked. The shadow grows more slowly than that.\n\nChoice D is incorrect. This is how far the tip of the shadow has moved: $8 + 4 = 12$ feet."
     }
   ]
 }

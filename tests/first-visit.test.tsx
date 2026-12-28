@@ -30,7 +30,10 @@ describe("a student who comes straight to a question", () => {
   it.each([SKILL, "/daily"])("reads on %s what the site is, until the first answer is checked", (path) => {
     visit(path);
     expect(line()).toHaveTextContent("Repset Free SAT practice. Your answers are saved.");
-    fireEvent.click(screen.queryAllByRole("radio")[0]);
+    // The daily question changes with the date: some have choices, some take a typed answer
+    const choice = screen.queryAllByRole("radio")[0];
+    if (choice) fireEvent.click(choice);
+    else fireEvent.change(screen.getByLabelText("Your Answer"), { target: { value: "7" } });
     // Nothing moves under the finger that is choosing
     expect(line()).toBeInTheDocument();
     press("Check");
