@@ -33,7 +33,7 @@ export interface FloatingPanelProps {
 const VIEWPORT_MARGIN = 8;
 const MIN_HEADER_VISIBLE_HEIGHT = 56;
 /** Narrower than this there is no room for a question beside a panel */
-const DOCK_BELOW = 1000;
+export const DOCK_BELOW = 1000;
 /** A phone on its side is as wide as a small tablet, but has no height to share */
 const PHONE = { width: 768, height: 520 };
 

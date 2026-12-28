@@ -12,6 +12,7 @@ import { MistakeReviewPage } from "./pages/MistakeReviewPage";
 import { DailyPage } from "./pages/DailyPage";
 import { TopicPracticePage } from "./pages/TopicPracticePage";
 import { AboutPage } from "./pages/AboutPage";
+import { LessonPage } from "./pages/LessonPage";
 import { PrivacyPage } from "./pages/PrivacyPage";
 import { TermsPage } from "./pages/TermsPage";
 import { PracticeTestPage } from "./pages/PracticeTestPage";
@@ -79,6 +80,7 @@ export default function App() {
         <Route path="/mistakes" element={<MistakesPage key={fresh} />} />
         <Route path="/progress" element={<ProgressPage key={fresh} />} />
         <Route path="/review/:runId" element={<SavedRunReviewPage key={drawnVersion} />} />
+        <Route path="/lessons/:slug" element={<LessonPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/terms" element={<TermsPage />} />

@@ -2,7 +2,7 @@ import { renderToString } from "react-dom/server";
 import { createMemoryRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import { DEFAULT_DESCRIPTION, fullTitle } from "./components/app/usePageMeta";
-import { NOT_FOUND_TITLE, PAGES, TOPIC_PAGES } from "./config/pages";
+import { LESSON_PAGES, NOT_FOUND_TITLE, PAGES, TOPIC_PAGES } from "./config/pages";
 import { SITE_URL } from "./config/site";
 import { routes } from "./routes";
 import { THEME_STORAGE_KEY } from "./storage/storage-schema";
@@ -52,7 +52,8 @@ function pageFile(html: string, title: string, description: string, headTags: st
 /** The files the host answers every address but the homepage's with, by file name */
 export function prerenderPages(html: string): Record<string, string> {
   const topics = Object.entries(TOPIC_PAGES).map(([slug, meta]) => [`/practice/topic/${slug}`, meta] as const);
-  const files = [...Object.entries(PAGES), ...topics].map(([path, [title, description = DEFAULT_DESCRIPTION]]) => [
+  const lessons = Object.entries(LESSON_PAGES).map(([slug, meta]) => [`/lessons/${slug}`, meta] as const);
+  const files = [...Object.entries(PAGES), ...topics, ...lessons].map(([path, [title, description = DEFAULT_DESCRIPTION]]) => [
     `${path.slice(1)}/index.html`,
     pageFile(html, title, description, addressTags(path)),
   ]);

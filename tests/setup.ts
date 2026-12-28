@@ -12,3 +12,11 @@ await loadQuestions([...topics, ...Object.values(sets)].flatMap((group) => group
 afterEach(() => {
   window.localStorage.clear();
 });
+
+// jsdom knows <dialog> but not how to open one
+HTMLDialogElement.prototype.show = HTMLDialogElement.prototype.showModal = function () {
+  this.open = true;
+};
+HTMLDialogElement.prototype.close = function () {
+  this.open = false;
+};

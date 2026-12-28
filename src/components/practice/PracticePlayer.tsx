@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
+import { useCallback, useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { ArrowLeft, X } from "lucide-react";
 import type { Question, QuestionAsset } from "../../data/schemas/question-schema";
 import { addOrReplaceHighlight, deleteHighlight, updateHighlight, type HighlightRecord } from "../../engine/highlight-engine";
@@ -17,6 +17,7 @@ import { PassagePane } from "../exam/PassagePane";
 import { QuestionStrip } from "../exam/QuestionStrip";
 import { SplitPane } from "../exam/SplitPane";
 import { Learned } from "./Learned";
+import { LessonPanel, useLessonPlace } from "./LessonPanel";
 import { ReportQuestion } from "./ReportQuestion";
 import { TestFrame } from "./TestFrame";
 import { INITIAL_CALCULATOR_STATE } from "../tools/calculator-state";
@@ -122,6 +123,8 @@ export interface PracticePlayerProps {
   };
   onFix?: PracticeResultsProps["onFix"];
   nextSkill?: PracticeResultsProps["nextSkill"];
+  /** The skill whose lesson can be opened here (data/lessons.ts) */
+  lesson?: string;
 }
 
 interface Graded {
@@ -137,7 +140,7 @@ const isAnswered = (answer: string | null | undefined) => Boolean(answer && answ
  * unchecked are graded when the set ends or is left, and unanswered ones are skipped.
  * A one-question set (the daily question) is Check, then finish.
  */
-export function PracticePlayer({ title, questions, onResult, onExit, finishLabel, memory, onFix, nextSkill }: PracticePlayerProps) {
+export function PracticePlayer({ title, questions, onResult, onExit, finishLabel, memory, onFix, nextSkill, lesson }: PracticePlayerProps) {
   const [remembered] = useState(() => {
     const saved = memory?.load() ?? {};
     return questions.map(({ id }) => saved[id]);
@@ -180,6 +183,9 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
   const [highlighting, setHighlighting] = useState(true);
   const [zoomed, setZoomed] = useState<{ asset: QuestionAsset; from: HTMLElement | null } | null>(null);
   const pillRef = useRef<HTMLButtonElement>(null);
+  const [lessonOpen, setLessonOpen] = useState(false);
+  const lessonPlace = useLessonPlace();
+  const closeLesson = useCallback(() => setLessonOpen(false), []);
 
   // The missed questions, once the student wants another try
   const [again, setAgain] = useState<Question[] | null>(null);
@@ -190,14 +196,15 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
   const isLast = index === questions.length - 1;
   const single = questions.length === 1;
 
-  // A stopwatch per question, paused once it's graded
+  // A stopwatch per question, paused once it's graded and while the lesson hides it
+  const hidden = lessonOpen && !lessonPlace;
   useEffect(() => {
-    if (onResults || result) return;
+    if (onResults || result || hidden) return;
     const timer = window.setInterval(() => {
       setSeconds((prev) => prev.map((value, i) => (i === index ? value + 1 : value)));
     }, 1000);
     return () => window.clearInterval(timer);
-  }, [index, onResults, result]);
+  }, [index, onResults, result, hidden]);
 
   // Every answer is kept as it is given, so closing the page at any moment loses nothing
   const kept = useRef(remembered);
@@ -293,6 +300,7 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
         title={title}
         questions={again}
         finishLabel="Finish practice"
+        lesson={lesson}
         onExit={onExit}
         onResult={() => {
           recordActivity(toIsoDay(new Date()), 1);
@@ -394,6 +402,8 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
       onFinish={toResults}
       onExit={leave}
       answered={questions.some((_, i) => graded[i] || (i !== index && isAnswered(answers[i])))}
+      lessonOpen={lesson ? lessonOpen : undefined}
+      onToggleLesson={() => setLessonOpen(!lessonOpen)}
       actions={
         <>
           {/* In the place of Check while there is nothing to check, so a phone's bar never holds four buttons */}
@@ -425,7 +435,7 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
       </p>
       <SplitPane
         id={question.id}
-        beside={[calculatorPlace, referencePlace]}
+        beside={[calculatorPlace, referencePlace, lessonOpen ? lessonPlace : null]}
         leftLabel={isMath ? "Figure" : "Passage"}
         left={
           hasLeft && (
@@ -495,6 +505,7 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
           </>
         }
       />
+      {lesson && lessonOpen && <LessonPanel slug={lesson} beside={lessonPlace !== null} onClose={closeLesson} />}
       <GraphingCalculator
         isOpen={calculatorOpen && isMath}
         state={calculatorState}

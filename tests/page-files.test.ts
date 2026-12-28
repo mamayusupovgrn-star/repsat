@@ -3,6 +3,7 @@ import { describe, expect, it } from "vitest";
 import appSource from "../src/App.tsx?raw";
 import indexHtml from "../index.html?raw";
 import { CATALOG_TOPICS } from "../src/data/catalog";
+import { LESSONS } from "../src/data/lessons";
 import { SITE_URL } from "../src/config/site";
 import { prerenderPages } from "../src/prerender";
 import config from "../vercel.json";
@@ -42,6 +43,7 @@ describe("the file each address is answered with", () => {
     expect(paths.length).toBeGreaterThan(14);
     for (const path of paths) {
       if (path === "/practice/topic/:slug") for (const { slug } of CATALOG_TOPICS) expect(files).toHaveProperty([topicFile(slug)]);
+      else if (path === "/lessons/:slug") for (const slug of Object.keys(LESSONS)) expect(files).toHaveProperty([`lessons/${slug}/index.html`]);
       else if (path.includes(":")) expect(config.rewrites).toContainEqual({ source: path, destination: "/index.html" });
       else expect(files).toHaveProperty([`${path.slice(1)}/index.html`]);
     }

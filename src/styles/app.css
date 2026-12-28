@@ -2080,6 +2080,240 @@ a.a-topic:hover {
   text-underline-offset: 3px;
 }
 
+.a-test-help {
+  display: flex;
+  flex-wrap: wrap;
+  column-gap: 16px;
+}
+
+/* A skill's lesson beside the question, or over it where there is no room */
+.a-lesson-panel {
+  position: absolute;
+  inset: 0 0 0 50%;
+  overflow-y: auto;
+  overscroll-behavior: contain;
+  width: auto;
+  max-width: none;
+  height: auto;
+  max-height: none;
+  margin: 0;
+  padding: 0;
+  border: 0;
+  border-left: 1px solid var(--line);
+  outline: none;
+  background-color: var(--ground);
+  color: var(--ink);
+  animation: uiFade 0.35s var(--move) backwards;
+}
+
+.a-lesson-panel > div {
+  max-width: 640px;
+  margin-inline: auto;
+  padding: 24px clamp(24px, 3.4vw, 56px) 36px;
+}
+
+.a-lesson-panel header {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+
+.a-lesson-panel header .a-icon-btn {
+  margin-right: -12px;
+}
+
+.a-lesson-panel h2 {
+  font-size: 24px;
+  font-weight: 600;
+  letter-spacing: -0.028em;
+}
+
+.a-lesson-panel .a-link {
+  margin-top: 28px;
+  font-size: 15px;
+}
+
+.a-lesson-panel:modal {
+  position: fixed;
+  inset: auto 0 0;
+  max-width: 640px;
+  max-height: calc(100dvh - 60px);
+  margin-inline: auto;
+  border: 0;
+  border-radius: 26px 26px 0 0;
+  animation: lessonUp 0.45s var(--move) backwards;
+}
+
+.a-lesson-panel:modal > div {
+  padding: 16px 20px calc(28px + env(safe-area-inset-bottom));
+}
+
+/* It stays in reach however far the lesson is read */
+.a-lesson-panel:modal header {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  margin: -16px -20px 0;
+  padding: 16px 20px 6px;
+  background-color: var(--ground);
+}
+
+.a-lesson-panel::backdrop {
+  background-color: rgb(0 0 0 / 0.36);
+  animation: uiFade 0.3s;
+}
+
+html:has(.a-lesson-panel:modal) {
+  overflow: hidden;
+}
+
+@keyframes lessonUp {
+  from { transform: translateY(100%); }
+}
+
+/* The lesson itself, there and on its own page */
+.a-lesson {
+  display: grid;
+  gap: 30px;
+  font-size: 16.5px;
+  line-height: 1.5;
+}
+
+.a-lesson-ask {
+  margin: 4px 0 22px;
+  color: var(--ink-soft);
+  font-size: 16.5px;
+}
+
+.a-lesson-steps {
+  display: grid;
+  gap: 14px;
+  counter-reset: step;
+}
+
+.a-lesson-steps li {
+  position: relative;
+  min-height: 28px;
+  padding: 1px 0 0 42px;
+  counter-increment: step;
+}
+
+.a-lesson-steps li::before {
+  content: counter(step);
+  position: absolute;
+  top: 0;
+  left: 0;
+  display: grid;
+  place-items: center;
+  width: 28px;
+  height: 28px;
+  border-radius: 9px;
+  background-color: var(--tint);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.a-lesson :is(h2, h3) {
+  margin-bottom: 8px;
+  font-size: 18px;
+  font-weight: 600;
+  letter-spacing: -0.015em;
+}
+
+.a-lesson > section > p {
+  color: var(--ink-soft);
+}
+
+.a-lesson-try {
+  padding: 20px 22px 10px;
+  border-radius: 20px;
+  background-color: var(--tint);
+}
+
+.a-lesson .a-lesson-try > .font-reading {
+  color: var(--ink);
+  font-size: 16.5px;
+  line-height: 1.65;
+}
+
+.a-lesson-try > ul {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 2px 22px;
+  margin-top: 8px;
+}
+
+.a-lesson-try summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  min-height: 44px;
+  font-weight: 550;
+  cursor: pointer;
+}
+
+.a-lesson-try summary svg { transition: transform 0.3s var(--move); }
+.a-lesson-try [open] summary svg { transform: rotate(180deg); }
+
+.a-lesson-try strong {
+  font-weight: 600;
+}
+
+.a-lesson-try details p:last-child {
+  padding-bottom: 12px;
+}
+
+.a-lesson dl > div {
+  display: grid;
+  grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+  gap: 14px;
+  padding: 11px 0;
+  border-top: 1px solid var(--line);
+}
+
+.a-lesson dl > div:last-child {
+  border-bottom: 1px solid var(--line);
+}
+
+.a-lesson dt {
+  font-weight: 550;
+}
+
+.a-lesson dd {
+  color: var(--ink-soft);
+}
+
+.a-lesson-page .a-lesson {
+  gap: 48px;
+  max-width: 680px;
+  margin-top: 40px;
+  font-size: 18px;
+}
+
+.a-lesson-page .a-lesson h2 {
+  margin-bottom: 12px;
+  font-size: 26px;
+  letter-spacing: -0.028em;
+}
+
+.a-lesson-page .a-lesson .a-lesson-try > h2 {
+  margin-bottom: 8px;
+  font-size: 18px;
+  letter-spacing: -0.015em;
+}
+
+.a-lesson-page .a-lesson .a-lesson-try > .font-reading {
+  font-size: 18px;
+}
+
+.a-lesson-page > .a-btn {
+  margin-top: 40px;
+}
+
+.a-lesson-page > section {
+  margin-top: 72px;
+}
+
 .a-test-clock {
   display: grid;
   justify-items: center;
@@ -2196,6 +2430,7 @@ a.a-topic:hover {
 
 .a-test-main {
   flex: 1;
+  position: relative;
   min-height: 0;
   /* The space over the bottom bar that a docked calculator or reference sheet takes */
   margin-bottom: var(--dock, 0px);
@@ -4196,6 +4431,30 @@ button.v-tile:active {
     font-size: 15px;
   }
 
+  /* Two of them fit beside the clock without their arrows */
+  .a-test-help {
+    column-gap: 12px;
+  }
+
+  .a-test-help:has(> :nth-child(2)) svg {
+    display: none;
+  }
+
+  .a-lesson-try > ul {
+    display: grid;
+    grid-template-columns: repeat(2, max-content);
+  }
+
+  .a-lesson-page .a-lesson {
+    gap: 38px;
+    margin-top: 28px;
+    font-size: 17px;
+  }
+
+  .a-lesson-page .a-lesson h2 {
+    font-size: 22px;
+  }
+
   .a-welcome p {
     grid-template-columns: auto 1fr auto;
     gap: 7px;
@@ -4479,6 +4738,17 @@ button.v-tile:active {
 
 /* Small phones: Undo is its arrow alone, so the bar over the question stays one line */
 @media (max-width: 380px) {
+  /* "Lesson" for "How to solve", which screen readers still say */
+  .a-test-help > :nth-child(2) span {
+    font-size: 0;
+  }
+
+  .a-test-help > :nth-child(2) span::before {
+    content: "Lesson";
+    content: "Lesson" / "";
+    font-size: 14px;
+  }
+
   .c-check .v-map {
     column-gap: 8px;
   }

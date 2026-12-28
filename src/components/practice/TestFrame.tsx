@@ -32,6 +32,9 @@ export interface TestFrameProps {
   onExit: () => void;
   /** An answer was checked, or left behind */
   answered: boolean;
+  /** Whether the skill's lesson is open; undefined when it has none */
+  lessonOpen?: boolean;
+  onToggleLesson: () => void;
   /** Check, Back and Next */
   actions: ReactNode;
   children: ReactNode;
@@ -59,6 +62,8 @@ export function TestFrame({
   onFinish,
   onExit,
   answered,
+  lessonOpen,
+  onToggleLesson,
   actions,
   children,
 }: TestFrameProps) {
@@ -88,17 +93,37 @@ export function TestFrame({
           <h1>
             <TestTitle title={title} />
           </h1>
-          <button
-            ref={directionsRef}
-            type="button"
-            className="a-test-directions"
-            aria-expanded={directions}
-            aria-controls="practice-directions"
-            onClick={() => setDirections(!directions)}
-          >
-            Directions
-            {directions ? <ChevronUp size={16} aria-hidden="true" /> : <ChevronDown size={16} aria-hidden="true" />}
-          </button>
+          <div className="a-test-help">
+            <button
+              ref={directionsRef}
+              type="button"
+              className="a-test-directions"
+              aria-expanded={directions}
+              aria-controls="practice-directions"
+              onClick={() => {
+                setDirections(!directions);
+                if (lessonOpen) onToggleLesson();
+              }}
+            >
+              Directions
+              {directions ? <ChevronUp size={16} aria-hidden="true" /> : <ChevronDown size={16} aria-hidden="true" />}
+            </button>
+            {lessonOpen !== undefined && (
+              <button
+                type="button"
+                className="a-test-directions"
+                aria-expanded={lessonOpen}
+                aria-controls="practice-lesson"
+                onClick={() => {
+                  setDirections(false);
+                  onToggleLesson();
+                }}
+              >
+                <span>How to solve</span>
+                {lessonOpen ? <ChevronUp size={16} aria-hidden="true" /> : <ChevronDown size={16} aria-hidden="true" />}
+              </button>
+            )}
+          </div>
         </div>
 
         <div className="a-test-clock">

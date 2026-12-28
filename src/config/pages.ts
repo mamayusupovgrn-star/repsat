@@ -1,4 +1,5 @@
 import { CATALOG_TOPICS } from "../data/catalog";
+import { LESSONS } from "../data/lessons";
 import { SYNC_CONFIGURED } from "../sync/config";
 
 /** A page's title and its search-result description (the site's own when left out) */
@@ -44,6 +45,16 @@ export const TOPIC_PAGES: Record<string, PageMeta> = Object.fromEntries(
     [
       `${skill} SAT practice`,
       `${skill} practice for the digital SAT: ${count} original questions, easy to hard, with an explanation for every answer.`,
+    ],
+  ]),
+);
+
+export const LESSON_PAGES: Record<string, PageMeta> = Object.fromEntries(
+  CATALOG_TOPICS.filter(({ slug }) => slug in LESSONS).map(({ slug, skill }) => [
+    slug,
+    [
+      `How to solve ${skill} on the SAT`,
+      `${skill} on the digital SAT in about a minute: three steps, an example to try, and the usual trap. Then practice with original questions.`,
     ],
   ]),
 );
