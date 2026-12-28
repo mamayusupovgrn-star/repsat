@@ -19,12 +19,13 @@ async function freshApp() {
   const store = await import("../src/data/question-store");
   const questions = await import("../src/data/questions");
   const { POOL_TOPICS } = await import("../src/data/pool");
+  const math = await import("../src/components/exam/katex");
   const open = (url: string) => {
     const router = createMemoryRouter(routes, { initialEntries: [url] });
     render(<RouterProvider router={router} />);
     return router;
   };
-  return { ...store, ...questions, POOL_TOPICS, open };
+  return { ...store, ...questions, ...math, POOL_TOPICS, open };
 }
 
 type App = Awaited<ReturnType<typeof freshApp>>;
@@ -115,6 +116,35 @@ describe("a page loads only the questions it shows", () => {
       expect(loadedCount(app)).toBe(0);
       cleanup();
     }
+  });
+
+  it.each(["/app", "/practice/topic/transitions", "/lessons/transitions", "/practice/random/rw"])("leaves out the code that draws math on %s", async (url) => {
+    const app = await freshApp();
+    app.open(url);
+    await screen.findAllByRole(url === "/app" || url.startsWith("/lessons") ? "heading" : "radio");
+    expect(app.mathCode()).toBeUndefined();
+  });
+
+  it.each(["/practice/topic/linear-functions", "/lessons/linear-functions", "/run/math?mode=timed"])("has it before %s opens", async (url) => {
+    const app = await freshApp();
+    app.open(url);
+    await screen.findAllByRole("heading");
+    expect(app.mathCode()).toBeDefined();
+  });
+
+  it("asks again for the code that draws math after a failure", async () => {
+    vi.resetModules();
+    let calls = 0;
+    vi.doMock("katex", async (original) => {
+      if (calls++ === 0) throw new TypeError("Failed to fetch");
+      return original();
+    });
+    const { loadMath, mathCode } = await import("../src/components/exam/katex");
+    await expect(loadMath()).rejects.toThrow();
+    vi.doUnmock("katex");
+    await loadMath();
+    expect(mathCode()).toBeDefined();
+    expect(loadMath()).toBeUndefined();
   });
 
   it("shows the text of mistakes and learned questions, and reviews them", async () => {

@@ -1,11 +1,12 @@
 import { createHash } from "node:crypto";
 import { mkdir, writeFile } from "node:fs/promises";
 import { dirname, resolve } from "node:path";
-import { defineConfig, runnerImport, type Plugin } from "vite";
+import { defineConfig, runnerImport, type IndexHtmlTransformContext, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { SITE_URL } from "./src/config/site";
 import { CATALOG_TOPICS } from "./src/data/catalog";
+import type { BuiltFiles } from "./src/prerender";
 import { questionParts } from "./vite-questions";
 
 /** Public pages worth a search result; the app screens and runs depend on what is saved in the browser */
@@ -142,6 +143,33 @@ self.addEventListener("fetch", (event) => {
   };
 }
 
+type Bundle = NonNullable<IndexHtmlTransformContext["bundle"]>;
+
+/** The files that pages other than the homepage open with, for src/prerender.tsx to ask for early */
+function builtFiles(bundle: Bundle, html: string): BuiltFiles {
+  const chunks = Object.values(bundle).filter((file) => file.type === "chunk");
+  const from = (part: string) => chunks.filter(({ facadeModuleId }) => facadeModuleId?.replaceAll("\\", "/").includes(part));
+  /** With everything they import, but not what index.html asks for already */
+  const files = (starts: string[]) => {
+    const all = new Set(starts);
+    for (const name of all) for (const next of chunks.find(({ fileName }) => fileName === name)?.imports ?? []) all.add(next);
+    return [...all].map((name) => `/${name}`).filter((address) => !html.includes(address));
+  };
+  const names = (part: string) => {
+    const found = from(part).map(({ fileName }) => fileName);
+    // If the build ever names these differently, fail here instead of quietly losing the early download
+    if (found.length === 0) throw new Error(`No built file for ${part}`);
+    return found;
+  };
+  const app = files(names("/src/App.tsx"));
+  const rest = (part: string) => files(names(part)).filter((address) => !app.includes(address));
+  return {
+    app,
+    math: rest("/node_modules/katex/"),
+    questions: Object.fromEntries(CATALOG_TOPICS.map(({ slug, section }) => [slug, rest(`question-part/pool/${section}/${slug}:`)])),
+  };
+}
+
 /** Draws the homepage into the built index.html, and writes a file for every other page (src/prerender.tsx) */
 function prerender(): Plugin {
   let env: Record<string, unknown> = {};
@@ -154,7 +182,7 @@ function prerender(): Plugin {
     },
     transformIndexHtml: {
       order: "post",
-      async handler(html) {
+      async handler(html, { bundle }) {
         // runnerImport reads no .env files, so hand it the build's own settings: a homepage drawn
         // without them would not match the one the browser builds (for example the "Sign in" link)
         const define = Object.fromEntries(
@@ -163,7 +191,7 @@ function prerender(): Plugin {
             .map(([key, value]) => [`import.meta.env.${key}`, JSON.stringify(value)]),
         );
         const { module } = await runnerImport<typeof import("./src/prerender")>(resolve("src/prerender.tsx"), { define });
-        pages = module.prerenderPages(html);
+        pages = module.prerenderPages(html, builtFiles(bundle!, html));
         return module.prerenderIndexHtml(html);
       },
     },

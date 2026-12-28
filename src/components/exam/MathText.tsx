@@ -1,5 +1,6 @@
-import { Fragment, type ReactNode } from "react";
-import katex from "katex";
+import { Fragment, useEffect, useState, type ReactNode } from "react";
+import { plainMath } from "../practice/snippet";
+import { loadMath, mathCode } from "./katex";
 
 export interface MathTextProps {
   text: string;
@@ -67,6 +68,21 @@ function tokenizeMathText(input: string): TextSegment[] {
 const LONG_MATH = 24;
 
 function MathNode({ content, display }: { content: string; display: boolean }) {
+  // Pages with math wait for this code before they open, so it is nearly always here
+  const [katex, setKatex] = useState(mathCode);
+  useEffect(() => {
+    if (katex) return;
+    let left = false;
+    const show = () => !left && setKatex(mathCode);
+    const wait = loadMath();
+    if (wait) wait.then(show, () => {});
+    else show();
+    return () => {
+      left = true;
+    };
+  }, [katex]);
+  if (!katex) return <span className={display ? "math-line" : undefined}>{plainMath(content)}</span>;
+
   const long = !display && content.length > LONG_MATH;
   let html = katex.renderToString(content, {
     displayMode: display,

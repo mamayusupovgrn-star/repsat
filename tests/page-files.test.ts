@@ -38,6 +38,19 @@ describe("the file each address is answered with", () => {
     expect(titles.every((title) => title.endsWith(" · Repset"))).toBe(true);
   });
 
+  it("asks for the app's code, and a skill's questions, right away instead of one after another", () => {
+    const built = { app: ["/assets/App-1.js", "/assets/shared-1.js"], math: ["/assets/katex-1.js"], questions: { transitions: ["/assets/transitions_0-10.js"], circles: ["/assets/circles_0-10.js"] } };
+    const page = prerenderPages(indexHtml, built);
+    const early = (file: string) =>
+      [...new DOMParser().parseFromString(page[file], "text/html").querySelectorAll('head link[rel="modulepreload"][crossorigin]')].map((link) => link.getAttribute("href"));
+    expect(early("app/index.html")).toEqual(built.app);
+    expect(early("404.html")).toEqual(built.app);
+    expect(early(topicFile("transitions"))).toEqual([...built.app, "/assets/transitions_0-10.js"]);
+    expect(early(topicFile("circles"))).toEqual([...built.app, "/assets/katex-1.js", "/assets/circles_0-10.js"]);
+    expect(early("lessons/transitions/index.html")).toEqual(built.app);
+    for (const file of ["lessons/circles", "run/math", "practice/random/math"]) expect(early(`${file}/index.html`)).toEqual([...built.app, "/assets/katex-1.js"]);
+  });
+
   it("exists for every address in the app, or the host sends the address to the app", () => {
     const paths = [...appSource.matchAll(/path="([^"]+)"/g)].map(([, path]) => path).filter((path) => path !== "*" && path !== "/");
     expect(paths.length).toBeGreaterThan(14);

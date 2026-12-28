@@ -4,6 +4,7 @@ import { RouterProvider } from "react-router/dom";
 import { DEFAULT_DESCRIPTION, fullTitle } from "./components/app/usePageMeta";
 import { LESSON_PAGES, NOT_FOUND_TITLE, PAGES, TOPIC_PAGES } from "./config/pages";
 import { SITE_URL } from "./config/site";
+import { CATALOG_TOPICS } from "./data/catalog";
 import { routes } from "./routes";
 import { THEME_STORAGE_KEY } from "./storage/storage-schema";
 
@@ -49,17 +50,43 @@ function pageFile(html: string, title: string, description: string, headTags: st
   return fill(page, ROOT, `${ROOT}<noscript><h1>${escapeHtml(title)}</h1><p>${about}</p><p><a href="/">Repset</a></p></noscript>`);
 }
 
+/** The built files that pages open with (vite.config.ts) */
+export interface BuiltFiles {
+  /** The app's code: every page but the homepage */
+  app: string[];
+  /** The code that draws math */
+  math: string[];
+  /** Each skill's questions, by its slug */
+  questions: Record<string, string[]>;
+}
+
+const MATH_PAGES = new Set([
+  "/run/math",
+  "/practice/random/math",
+  ...CATALOG_TOPICS.filter(({ section }) => section === "math").flatMap(({ slug }) => [`/practice/topic/${slug}`, `/lessons/${slug}`]),
+]);
+
+/**
+ * Asks for a page's files together. Without these the browser finds out about each only once the one before it
+ * is here and has run: first the app, then the questions. Not the fonts: they would slow the app down.
+ */
+function earlyTags(path: string, { app, math, questions }: BuiltFiles): string {
+  const slug = /^\/practice\/topic\/(.+)$/.exec(path)?.[1];
+  const files = [...app, ...(MATH_PAGES.has(path) ? math : []), ...((slug && questions[slug]) || [])];
+  return files.map((file) => `<link rel="modulepreload" crossorigin href="${file}" />`).join("");
+}
+
 /** The files the host answers every address but the homepage's with, by file name */
-export function prerenderPages(html: string): Record<string, string> {
+export function prerenderPages(html: string, built: BuiltFiles = { app: [], math: [], questions: {} }): Record<string, string> {
   const topics = Object.entries(TOPIC_PAGES).map(([slug, meta]) => [`/practice/topic/${slug}`, meta] as const);
   const lessons = Object.entries(LESSON_PAGES).map(([slug, meta]) => [`/lessons/${slug}`, meta] as const);
   const files = [...Object.entries(PAGES), ...topics, ...lessons].map(([path, [title, description = DEFAULT_DESCRIPTION]]) => [
     `${path.slice(1)}/index.html`,
-    pageFile(html, title, description, addressTags(path)),
+    pageFile(html, title, description, addressTags(path) + earlyTags(path, built)),
   ]);
   return {
     ...Object.fromEntries(files),
     // The host sends this one, with an error status, for any address that has no file
-    "404.html": pageFile(html, NOT_FOUND_TITLE, DEFAULT_DESCRIPTION, '<meta name="robots" content="noindex" />'),
+    "404.html": pageFile(html, NOT_FOUND_TITLE, DEFAULT_DESCRIPTION, `<meta name="robots" content="noindex" />${earlyTags("", built)}`),
   };
 }

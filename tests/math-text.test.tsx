@@ -1,5 +1,5 @@
-import { cleanup, render } from "@testing-library/react";
-import { afterEach, describe, expect, it } from "vitest";
+import { cleanup, render, waitFor } from "@testing-library/react";
+import { afterEach, describe, expect, it, vi } from "vitest";
 import { MathText } from "../src/components/exam/MathText";
 
 const POOL = import.meta.glob<{ questions: { id: string; prompt: string; explanation: string }[] }>("../src/data/pool/math/*.json", { eager: true, import: "default" });
@@ -61,5 +61,15 @@ describe("MathText line breaks", () => {
       [...`${q.prompt}\n${q.explanation}`.matchAll(/(?<!\\)\$([^$\n]+)\$/g)].some((m) => m[1].split(", ").length > 6),
     );
     expect(tooLong.map((q) => q.id)).toEqual([]);
+  });
+});
+
+describe("before the code that draws math is here", () => {
+  it("shows the math as plain text, then draws it", async () => {
+    vi.resetModules();
+    const { MathText: Early } = await import("../src/components/exam/MathText");
+    const { container } = render(<Early text="The slope is $\frac{x+1}{2}$ here." />);
+    expect(container).toHaveTextContent("The slope is (x+1)/2 here.");
+    await waitFor(() => expect(container.querySelector(".katex")).not.toBeNull());
   });
 });

@@ -11,7 +11,7 @@ const RAISED = "⁰¹²³⁴⁵⁶⁷⁸⁹";
 const group = (part: string) => (/^[\w.π√]*$/.test(part.trim()) ? part.trim() : `(${part.trim()})`);
 
 /** Math code as plain characters: \frac{x+1}{2} becomes (x+1)/2 */
-function plainMath(code: string): string {
+export function plainMath(code: string): string {
   let text = code.replace(/\\(sin|cos|tan)\b/g, "$1").replace(/\\([a-zA-Z]+)/g, (all, name) => SIGNS[name] ?? all);
   // Innermost braces first, until nothing changes
   for (let before = ""; before !== text; ) {

@@ -1,6 +1,8 @@
 import { matchPath } from "react-router";
+import { loadMath } from "./components/exam/katex";
+import { CATALOG_TOPICS } from "./data/catalog";
 import { findPoolTopic } from "./data/pool";
-import { loadQuestions } from "./data/question-store";
+import { findQuestionInfo, loadQuestions } from "./data/question-store";
 import { getBankInfo, savedRunBank } from "./data/questions";
 import type { RunType } from "./data/schemas/question-schema";
 import { currentPracticeTest } from "./practice-test/store";
@@ -38,13 +40,22 @@ function shownOn({ pathname, search }: { pathname: string; search: string }): st
   return record ? ids(savedRunBank(record).questions) : [];
 }
 
+/** The text of these questions, and the code that draws math if any of them is a Math question */
+function loadText(ids: string[]): Promise<unknown> | undefined {
+  const waits = [loadQuestions(ids), ids.some((id) => findQuestionInfo(id)?.section === "math") ? loadMath() : undefined];
+  return waits.some(Boolean) ? Promise.all(waits) : undefined;
+}
+
 /** Downloads what a page shows. Returns undefined when the page can open right away. */
 export function loadPageQuestions(url: { pathname: string; search: string }): Promise<unknown> | undefined {
   // The start page of a practice test module is read for a while: its questions come in meanwhile
   if (matchPath("/test", url.pathname)) {
     const modules = Object.values(currentPracticeTest()?.modules ?? {});
-    loadQuestions(modules.filter((module) => !module.answers).flatMap((module) => module.questionIds))?.catch(() => {});
+    loadText(modules.filter((module) => !module.answers).flatMap((module) => module.questionIds))?.catch(() => {});
   }
   if (matchPath("/words", url.pathname)) return loadWordGaps();
-  return loadQuestions(shownOn(url));
+  const lesson = matchPath("/lessons/:slug", url.pathname)?.params.slug;
+  if (lesson) return CATALOG_TOPICS.find(({ slug }) => slug === lesson)?.section === "math" ? loadMath() : undefined;
+  // The list of mistakes shows its math as plain text
+  return matchPath("/mistakes", url.pathname) ? loadQuestions(shownOn(url)) : loadText(shownOn(url));
 }
