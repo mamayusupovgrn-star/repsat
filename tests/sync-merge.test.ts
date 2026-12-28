@@ -44,13 +44,13 @@ describe("reconcile", () => {
     expect(out[T]).toBeUndefined();
   });
 
-  it("keeps every set from both devices, newest first, up to 50", () => {
+  it("keeps every set from both devices, newest first, up to 150", () => {
     const out = JSON.parse(
       reconcile({ local: { [H]: runs(["a", 30], ["b", 10]) }, remote: { [H]: runs(["c", 20], ["b", 10]) }, base: {}, forced: [] })[H]!,
     );
     expect(out.map((r: { runId: string }) => r.runId)).toEqual(["a", "c", "b"]);
-    const many = (p: string) => runs(...Array.from({ length: 40 }, (_, i) => [`${p}${i}`, i] as [string, number]));
-    expect(JSON.parse(reconcile({ local: { [H]: many("l") }, remote: { [H]: many("r") }, base: {}, forced: [] })[H]!)).toHaveLength(50);
+    const many = (p: string) => runs(...Array.from({ length: 90 }, (_, i) => [`${p}${i}`, i] as [string, number]));
+    expect(JSON.parse(reconcile({ local: { [H]: many("l") }, remote: { [H]: many("r") }, base: {}, forced: [] })[H]!)).toHaveLength(150);
   });
 
   it("merges mistakes toward the earlier review", () => {

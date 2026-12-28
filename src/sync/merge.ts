@@ -4,6 +4,7 @@ import {
   GOAL_STORAGE_KEY,
   LEARNED_STORAGE_KEY,
   MAX_SAVED_RUNS,
+  MAX_SAVED_TESTS,
   MISTAKES_STORAGE_KEY,
   PRACTICE_TESTS_STORAGE_KEY,
   RUN_HISTORY_STORAGE_KEY,
@@ -12,7 +13,7 @@ import {
   TOPIC_MARKS_STORAGE_KEY,
   WORDS_STORAGE_KEY,
 } from "../storage/storage-schema";
-import { type Bundle, isValidValue, MAX_SYNCED_TESTS, SYNC_KEYS, type SyncKey } from "./keys";
+import { type Bundle, isValidValue, SYNC_KEYS, type SyncKey } from "./keys";
 
 /** A short stand-in for a value, to tell later whether it changed (FNV-1a; not for security) */
 export function fingerprint(value: string | null): string {
@@ -111,7 +112,7 @@ function combine(key: SyncKey, local: string, remote: string, before: string | u
     case RUN_HISTORY_STORAGE_KEY:
       return unionNewestFirst(JSON.parse(local), JSON.parse(remote), "runId", MAX_SAVED_RUNS);
     case PRACTICE_TESTS_STORAGE_KEY:
-      return unionNewestFirst(JSON.parse(local), JSON.parse(remote), "id", MAX_SYNCED_TESTS);
+      return unionNewestFirst(JSON.parse(local), JSON.parse(remote), "id", MAX_SAVED_TESTS);
     case MISTAKES_STORAGE_KEY:
       return combineEntries(JSON.parse(local), JSON.parse(remote), was ?? {}, sooner);
     case LEARNED_STORAGE_KEY:

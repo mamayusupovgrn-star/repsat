@@ -6,7 +6,7 @@ import { textOf } from "../data/question-store";
 import { recordActivity } from "../progress/activity";
 import { addDays, toIsoDay } from "../progress/dates";
 import { partAfter, todaysQuestions } from "../progress/day-plan";
-import { addMistakes, fixedMistakeIds, openReview } from "../progress/mistakes";
+import { addMistakes, fixedMistakeIds, isPiledUp, loadMistakes, openReview } from "../progress/mistakes";
 import { gradeAnswer, topicLink } from "../progress/stats";
 import { forgetTopicAnswers, loadTopicAnswers, saveTopicAnswers } from "../progress/topic-answers";
 import { forgetTopicMarks, loadTopicMarks, saveTopicMarks } from "../progress/topic-marks";
@@ -55,7 +55,7 @@ export function countAnswer(question: { id: string }, _answer: string | null, co
   recordActivity(today, 1);
   if (!correct) {
     addMistakes([question.id], today, addDays(today, 1));
-    return "Added to your mistakes. It comes back tomorrow.";
+    return `Added to your mistakes. It comes back ${isPiledUp(loadMistakes(), today) ? "later" : "tomorrow"}.`;
   }
 }
 

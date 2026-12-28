@@ -1,7 +1,7 @@
 import type { BankInfo, SectionType } from "../data/schemas/question-schema";
 import { loadDailyAttempts } from "../progress/daily";
 import { loadTopicAnswers } from "../progress/topic-answers";
-import { LEARNED_STORAGE_KEY, MISTAKES_STORAGE_KEY, PRACTICE_TESTS_STORAGE_KEY, type CompletedRunRecord, type TimingMode } from "../storage/storage-schema";
+import { LEARNED_STORAGE_KEY, MAX_SAVED_TESTS, MISTAKES_STORAGE_KEY, PRACTICE_TESTS_STORAGE_KEY, type CompletedRunRecord, type TimingMode } from "../storage/storage-schema";
 import { loadRunHistory } from "../storage/storage-service";
 import {
   MODULE_SPEC,
@@ -36,8 +36,6 @@ export interface PracticeTest {
   breakStartedAtEpochMs?: number;
   completedAtEpochMs?: number;
 }
-
-const MAX_SAVED_TESTS = 20;
 
 export const SECTION_NAMES: Record<SectionType, string> = { rw: "Reading and Writing", math: "Math" };
 

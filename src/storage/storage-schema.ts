@@ -4,7 +4,10 @@ import type { HighlightRecord } from "../engine/highlight-engine";
 
 export const ACTIVE_RUN_STORAGE_KEY = "repsat:v1:active-run";
 export const RUN_HISTORY_STORAGE_KEY = "repsat:v1:history";
-export const MAX_SAVED_RUNS = 50;
+/** Modules and built tests. A full test is four of them. With every question of the site answered too, it fits an account's 1 MB. */
+export const MAX_SAVED_RUNS = 150;
+/** Practice tests, enough for every saved module of one */
+export const MAX_SAVED_TESTS = 40;
 export const TEST_DATE_STORAGE_KEY = "repsat:v1:test-date";
 export const GOAL_STORAGE_KEY = "repsat:v1:goal";
 export const THEME_STORAGE_KEY = "repsat:v1:theme";

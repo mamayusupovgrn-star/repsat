@@ -4,6 +4,7 @@ import { MemoryRouter } from "react-router";
 import App from "../src/App";
 import { getQuestionBank } from "../src/data/questions";
 import { addDays, toIsoDay } from "../src/progress/dates";
+import { answerMistake, dayShare, loadMistakes, todaysReviews } from "../src/progress/mistakes";
 import { MISTAKES_STORAGE_KEY } from "../src/storage/storage-schema";
 
 const today = toIsoDay(new Date());
@@ -59,6 +60,47 @@ describe("the list on the Mistakes page", () => {
     show({ [first.id]: [1, 3] });
     expect(screen.queryByRole("region", { name: "Today" })).not.toBeInTheDocument();
     expect(rows("Coming back")).toEqual([first.id]);
+  });
+
+  const many = getQuestionBank("rw").questions.concat(getQuestionBank("math").questions, getQuestionBank("math", 2).questions).map(({ id }) => id);
+
+  it("starts with the ones Today asks for, and shows the others when asked", () => {
+    show(Object.fromEntries(many.slice(0, 40).map((id, i) => [id, [0, -(i % 5)]])));
+    const share = todaysReviews(loadMistakes(), today).ids;
+    expect(share).toHaveLength(15);
+    expect(rows("Today")).toEqual(share);
+    expect(part("Today")).toHaveTextContent(/^TodaySee all 40/);
+    fireEvent.click(within(part("Today")).getByRole("button", { name: "See all 40" }));
+    expect(rows("Today").slice(0, 15)).toEqual(share);
+    expect(new Set(rows("Today"))).toEqual(new Set(many.slice(0, 40)));
+    fireEvent.click(within(part("Today")).getByRole("button", { name: "Show fewer" }));
+    expect(rows("Today")).toEqual(share);
+  });
+
+  it("shortens the ones that come back later too, and leaves a short list whole", () => {
+    show(Object.fromEntries(many.slice(0, 26).map((id, i) => [id, [1, i < 10 ? 0 : i]])));
+    expect(rows("Today")).toHaveLength(10);
+    expect(within(part("Today")).queryByRole("button", { name: /^See all/ })).toBeNull();
+    expect(rows("Coming back")).toEqual(many.slice(10, 20));
+    fireEvent.click(within(part("Coming back")).getByRole("button", { name: "See all 16" }));
+    expect(rows("Coming back")).toHaveLength(16);
+  });
+
+  it("still shows some once today's are done", () => {
+    show(Object.fromEntries(many.slice(0, 40).map((id) => [id, [0, 0]])));
+    cleanup();
+    many.slice(0, 15).forEach((id) => answerMistake(id, false, today));
+    render(<MemoryRouter initialEntries={["/mistakes"]}><App /></MemoryRouter>);
+    expect(rows("Today")).toHaveLength(10);
+    expect(part("Today")).toHaveTextContent(/^TodaySee all 25/);
+  });
+
+  it("says what really happens with a big pile", () => {
+    show(Object.fromEntries(many.slice(0, 65).map((id) => [id, [0, 0]])));
+    expect(screen.queryByText(/comes back the next day/)).toBeNull();
+    expect(screen.getByText("Get a question right three times and it's learned. With this many, each one waits its turn.")).toBeInTheDocument();
+    const { reviews } = dayShare(loadMistakes(), today);
+    expect(screen.getByText(`65 in your queue · ${reviews} today, the rest wait`)).toBeInTheDocument();
   });
 
   it("counts what is left when one is removed, and again after Undo", () => {

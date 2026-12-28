@@ -116,6 +116,46 @@ describe("today's practice", () => {
     expect(box()).toHaveTextContent("21 of 21 done");
   });
 
+  it("is mistakes instead of new skill questions while a big pile of them waits, and stays as long", () => {
+    practiced("linear-functions", 0, 10, 4);
+    const missed = of("transitions").slice(0, 61).map(({ id }) => id);
+    addMistakes(missed, "2027-01-10");
+    show("/app");
+    expect(steps()).toEqual(["Daily question1 question", "Mistakes20 questions"]);
+    expect(box()).toHaveTextContent("0 of 21 done");
+    expect(screen.getByText(/Time for more/)).toBeInTheDocument();
+    daily();
+    // The day keeps its numbers, though fewer than sixty are left now
+    missed.slice(0, 20).forEach((id) => answerMistake(id, true, TODAY));
+    show("/app");
+    expect(screen.getByRole("heading", { name: "Done for today" })).toBeInTheDocument();
+    expect(box()).toHaveTextContent("21 of 21 done");
+    // Below that, skills are back
+    vi.setSystemTime(NOW + 86_400_000);
+    show("/app");
+    expect(steps().slice(1)).toEqual(["Mistakes15 questions", "Linear functions5 questions"]);
+  });
+
+  it("brings a skill back every third day, also when the pile never gets smaller", () => {
+    practiced("linear-functions", 0, 10, 4);
+    addMistakes(of("transitions").slice(0, 90).map(({ id }) => id), "2027-01-10");
+    const days = [0, 1, 2, 3, 4, 5].map((day) => {
+      vi.setSystemTime(NOW + day * 86_400_000);
+      show("/app");
+      return steps().slice(1).join(", ");
+    });
+    const [pause, skill] = ["Mistakes20 questions", "Mistakes15 questions, Linear functions5 questions"];
+    expect(days).toEqual([pause, pause, skill, pause, pause, skill]);
+  });
+
+  it("asks for a set of a subject it knows nothing about also with a big pile", () => {
+    localStorage.removeItem(TOPIC_ANSWERS_STORAGE_KEY);
+    practiced("boundaries", 0, 10, 4);
+    addMistakes(of("transitions").slice(0, 61).map(({ id }) => id), "2027-01-10");
+    show("/app");
+    expect(steps().slice(1)).toEqual(["Mistakes20 questions", "Math · Set 122 questions"]);
+  });
+
   it("counts any skill, and only today's answers", () => {
     practiced("linear-functions", 0, 10, 4);
     practiced("boundaries", 0, 4, 4, NOW - 3_600_000);
@@ -188,6 +228,35 @@ describe("both subjects", () => {
     vi.setSystemTime(NOW + 86_400_000);
     show("/app");
     expect(steps()[1]).toBe("Boundaries10 questions");
+  });
+
+  it("bring the weakest three skills in turn, so none of them takes every day", () => {
+    const weak = ["linear-functions", "circles", "percentages", "area-and-volume"];
+    // Weakest first, and the weakest was practiced last
+    weak.forEach((slug, i) => practiced(slug, 0, 10, i + 2, YESTERDAY - i * 86_400_000));
+    practiced("words-in-context", 0, 10, 10, NOW - 9 * 86_400_000);
+    const days = [0, 1, 2, 3].map((day) => {
+      vi.setSystemTime(NOW + day * 86_400_000);
+      show("/app");
+      const name = steps()[1].replace("10 questions", "");
+      const { slug } = FULL_TOPICS.find(({ skill }) => skill === name)!;
+      practiced(slug, 10 + 10 * day, 20 + 10 * day, 2, NOW + day * 86_400_000);
+      return slug;
+    });
+    expect(days).toEqual(["percentages", "circles", "linear-functions", "percentages"]);
+  });
+
+  it("change to the next lowest skill when only one is weak", () => {
+    practiced("linear-functions", 0, 10, 4);
+    practiced("circles", 0, 10, 9, YESTERDAY - 86_400_000);
+    practiced("percentages", 0, 10, 10, YESTERDAY - 2 * 86_400_000);
+    practiced("words-in-context", 0, 10, 10, NOW - 9 * 86_400_000);
+    show("/app");
+    expect(steps()[1]).toBe("Circles10 questions");
+    practiced("circles", 10, 20, 9, NOW);
+    vi.setSystemTime(NOW + 86_400_000);
+    show("/app");
+    expect(steps()[1]).toBe("Linear functions10 questions");
   });
 
   it("leave the day to the weak one while the other is strong", () => {

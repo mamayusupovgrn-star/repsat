@@ -154,8 +154,10 @@ export function reviewMistake(id: string, correct: boolean, today: string): stri
   const lost = (loadMistakes()[id]?.box ?? 1) > 1;
   const outcome = answerMistake(id, correct, today);
   if (outcome === "mastered") return { note: "Learned", learned: learnedMistakes().length };
-  if (outcome === "reset") return `${lost ? "Back to 0 of 3. " : ""}It returns tomorrow.`;
+  const late = isPiledUp(loadMistakes(), today) && "It comes back later.";
+  if (outcome === "reset") return `${lost ? "Back to 0 of 3. " : ""}${late || "It returns tomorrow."}`;
   const right = loadMistakes()[id].box - 1;
+  if (late) return `Right ${right} of 3 times. ${late}`;
   return `Right ${right} of 3 times. Next review in ${right === 1 ? 3 : 7} days.`;
 }
 
@@ -228,20 +230,30 @@ export function dueMistakeIds(queue: MistakeQueue, today: string): string[] {
 export const DAILY_REVIEWS = 10;
 /** With more than this many due, reviews take the place of some new questions */
 const MANY_DUE = 20;
+/**
+ * With more than this many, they take the place of all new skill questions on two days of three, and no day can be
+ * promised for one to return. Not on every day: a student who misses a lot would never meet a new skill question again.
+ */
+const PILE = 60;
 
 function answeredToday(queue: MistakeQueue, today: string): number {
   const waiting = Object.entries(queue).filter(([id, { reviewedOn }]) => reviewedOn === today && findQuestionInfo(id)).length;
   return waiting + learnedMistakes().filter(({ learnedOn }) => learnedOn === today).length;
 }
 
+/** How many a day started with: the ones already answered count too, or the numbers would change in the middle of it */
+const dueThisMorning = (queue: MistakeQueue, today: string) => dueMistakeIds(queue, today).filter(findQuestionInfo).length + answeredToday(queue, today);
+
+export const isPiledUp = (queue: MistakeQueue, today: string): boolean => dueThisMorning(queue, today) > PILE;
+
 /**
- * How many reviews and skill questions a day asks for: 10 and 10, or 15 and 5 while many reviews are due.
+ * How many reviews and skill questions a day asks for: 10 and 10, 15 and 5 while many reviews are due, or 20 and none
+ * on most days with a pile of them.
  * Few reviews on the day before the SAT, and none on test day.
  */
 export function dayShare(queue: MistakeQueue, today: string): { reviews: number; practice: number } {
-  // With the ones already answered today, or the numbers would change in the middle of a day
-  const due = dueMistakeIds(queue, today).filter(findQuestionInfo).length + answeredToday(queue, today);
-  const swapped = due > MANY_DUE ? 5 : 0;
+  const due = dueThisMorning(queue, today);
+  const swapped = due > PILE && (Date.parse(today) / 86_400_000) % 3 !== 2 ? 10 : due > MANY_DUE ? 5 : 0;
   const moment = satMoment(loadTestDate(), today);
   return { reviews: moment === "before" ? 5 : moment === "test" ? 0 : DAILY_REVIEWS + swapped, practice: 10 - swapped };
 }

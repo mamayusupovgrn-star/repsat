@@ -9,6 +9,7 @@ import { addDays, toIsoDay } from "../src/progress/dates";
 import { addMistakes, answerMistake, loadMistakes, reviewMistake } from "../src/progress/mistakes";
 import { settleReviewAnswers } from "../src/progress/settle";
 import { saveTopicAnswers } from "../src/progress/topic-answers";
+import { countAnswer } from "../src/pages/TopicPracticePage";
 import { routes } from "../src/routes";
 import { MISTAKES_STORAGE_KEY } from "../src/storage/storage-schema";
 import { toStored, toSynced } from "../src/sync/keys";
@@ -160,6 +161,14 @@ describe("what a review says", () => {
     expect(reviewMistake(first.id, true, today)).toBe("Right 1 of 3 times. Next review in 3 days.");
     expect(reviewMistake(first.id, true, today)).toBe("Right 2 of 3 times. Next review in 7 days.");
     expect(reviewMistake(first.id, false, today)).toBe("Back to 0 of 3. It returns tomorrow.");
+  });
+
+  it("promises no day while a big pile waits", () => {
+    const pile = FULL_TOPICS.find((t) => t.slug === "transitions")!.questions.slice(0, 70).map(({ id }) => id);
+    addMistakes([first.id, ...pile], today);
+    expect(reviewMistake(first.id, true, today)).toBe("Right 1 of 3 times. It comes back later.");
+    expect(reviewMistake(first.id, false, today)).toBe("Back to 0 of 3. It comes back later.");
+    expect(countAnswer(second, "A", false)).toBe("Added to your mistakes. It comes back later.");
   });
 });
 

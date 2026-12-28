@@ -8,7 +8,7 @@ import { loadActiveRun, loadRunHistory, loadTestDate } from "../storage/storage-
 import { loadDailyAttempts } from "./daily";
 import { loadDailyAnswers } from "./daily-answers";
 import { toIsoDay } from "./dates";
-import { dayShare, loadMistakes, todaysReviews } from "./mistakes";
+import { dayShare, isPiledUp, loadMistakes, todaysReviews } from "./mistakes";
 import { nextSet, nextUp } from "./next-test";
 import { loadSatDays, satMoment } from "./sat-days";
 import { gradeAll } from "./stats";
@@ -113,17 +113,17 @@ function dayQuestions(runs: CompletedRunRecord[], now: Date): { steps: PlanStep[
     steps.push({ key: "test", title: testName(current), side: sideOf(done, sum(order), ""), done, total: sum(order), to: "/test", underway: true });
   }
 
+  const queue = loadMistakes();
   const daily = loadDailyAttempts()[today];
   steps.push({
     key: "daily",
     title: "Daily question",
-    side: daily ? (daily.correct ? "Right" : "Back tomorrow") : questions(1),
+    side: daily ? (daily.correct ? "Right" : isPiledUp(queue, today) ? "Back later" : "Back tomorrow") : questions(1),
     done: daily ? 1 : 0,
     total: 1,
     to: "/daily",
   });
 
-  const queue = loadMistakes();
   const reviews = todaysReviews(queue, today);
   const reviewTotal = reviews.done + reviews.ids.length;
   if (reviewTotal > 0) {
@@ -171,12 +171,14 @@ function dayQuestions(runs: CompletedRunRecord[], now: Date): { steps: PlanStep[
   const count = practiced.reduce((sum, skill) => sum + skill.count, 0);
   const lastSkill = practiced.at(0)?.topic;
   const { practice } = dayShare(queue, today);
+  // A pile of mistakes leaves no room for new skill questions
+  if (practice === 0 && !unknown) return { steps, more };
   const finished = count >= practice;
   // Goes on with the skill that was started today. The sections take turns, a day each, or the weaker one would take
   // every day; with nothing weak in its turn, the other one goes on.
   const turn = lastSection(today, answers);
   const skill =
-    lastSkill && (finished || lastSkill.questions.some(({ id }) => !answers[id]))
+    practice > 0 && lastSkill && (finished || lastSkill.questions.some(({ id }) => !answers[id]))
       ? lastSkill
       : unknown
         ? undefined

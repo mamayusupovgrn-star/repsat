@@ -395,7 +395,7 @@ export function acknowledgeHistoryReset(): void {
 
 /**
  * Prepends a completed scored run (ignoring unscored intro runs), caps history
- * to 10 entries, persists safely, and returns the updated history list.
+ * to MAX_SAVED_RUNS entries, persists safely, and returns the updated history list.
  */
 export function saveCompletedRun(
   record: CompletedRunRecord,

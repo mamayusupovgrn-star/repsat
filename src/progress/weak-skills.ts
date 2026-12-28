@@ -48,11 +48,22 @@ export function weakSpots(graded: GradedAnswer[]): { of: "skills" | "topics"; me
 /** Whether there are enough answers in a section to tell what is weak in it */
 export const isMeasured = (graded: GradedAnswer[], section: SectionType) => statsOf(graded).some((stat) => stat.section === section && stat.attempted >= MIN_ANSWERS);
 
-/** The skill to practice next: the weakest with questions left, or the one missed most in the weakest topic */
+/** So many of the weakest skills take turns, or the very weakest one would take every day for weeks */
+const TAKING_TURNS = 3;
+
+/**
+ * The skill to practice next: of the weakest with questions left, the one practiced longest ago. A single weak one
+ * takes turns with the next lowest of its section. While no skill is known, the one missed most in the weakest topic.
+ */
 export function skillToPractice(graded: GradedAnswer[], answers: SavedTopicAnswers): PoolTopic | undefined {
   const hasLeft = ({ questions }: PoolTopic) => questions.some(({ id }) => !answers[id]);
-  const weakest = measuredSkills(graded).find((skill) => isWeak(skill) && hasLeft(skill.topic));
-  if (weakest) return weakest.topic;
+  const skills = measuredSkills(graded).filter(({ topic }) => hasLeft(topic));
+  const weak = skills.filter(isWeak);
+  if (weak.length > 0) {
+    const turns = weak.length > 1 ? weak.slice(0, TAKING_TURNS) : skills.filter(({ topic }) => topic.section === weak[0].topic.section).slice(0, 2);
+    const last = ({ questions }: PoolTopic) => Math.max(0, ...questions.map(({ id }) => answers[id]?.at ?? 0));
+    return turns.map(({ topic }) => ({ topic, at: last(topic) })).sort((a, b) => a.at - b.at)[0].topic;
+  }
   for (const { domain } of weakTopics(graded)) {
     const [most] = POOL_TOPICS.filter((topic) => topic.domain === domain && hasLeft(topic))
       .map((topic) => ({ topic, ...tallySkill(topic, graded) }))

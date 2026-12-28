@@ -34,8 +34,6 @@ export type SyncKey = (typeof SYNC_KEYS)[number];
 /** Each key's value as the app stores it */
 export type Bundle = Partial<Record<SyncKey, string>>;
 
-export const MAX_SYNCED_TESTS = 20;
-
 function parse(value: string): unknown {
   try {
     return JSON.parse(value);
