@@ -606,7 +606,99 @@ label.a-row {
   margin-top: 20px;
 }
 
-/* Topics to go on with: one tank takes the whole width, two or three share it */
+/* All of today: its parts in order, then one button */
+.a-next.a-day {
+  display: block;
+}
+
+.a-steps {
+  margin-top: 14px;
+}
+
+.a-step {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 44px;
+  color: var(--ink);
+  font-size: 17px;
+  line-height: 1.3;
+  text-align: left;
+  cursor: pointer;
+  transition: padding 0.4s var(--move);
+}
+
+.a-step:hover {
+  padding-left: 6px;
+}
+
+.a-step-mark {
+  display: grid;
+  flex-shrink: 0;
+  place-items: center;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--ground);
+  font-size: 13px;
+  font-weight: 600;
+}
+
+.a-steps li[data-done="true"] .a-step-mark {
+  background-color: var(--brand);
+  color: var(--on-brand);
+}
+
+.a-steps li[aria-current] {
+  font-weight: 600;
+}
+
+.a-step-name {
+  flex: 1;
+  min-width: 0;
+}
+
+.a-step-side,
+.a-steps li[data-done="true"] .a-step-name {
+  color: color-mix(in srgb, var(--ink) 82%, var(--wave));
+}
+
+.a-step-side {
+  flex-shrink: 0;
+  font-size: 15px;
+}
+
+.a-day > .a-btn {
+  margin-top: 20px;
+}
+
+.a-more {
+  margin-top: 14px;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+.a-more + .a-more {
+  margin-top: 4px;
+}
+
+.a-more :is(a, button) {
+  /* Room for a finger, without pushing the lines apart */
+  margin-block: -10px;
+  padding-block: 10px;
+  color: var(--ink);
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+  cursor: pointer;
+}
+
+.a-more :is(a, button):hover {
+  text-decoration-color: currentColor;
+}
+
+/* The weakest skills: one tank takes the whole width, two or three share it */
 .a-tanks {
   display: flex;
   gap: 16px;
@@ -653,14 +745,9 @@ label.a-row {
   font-size: 15px;
 }
 
-.a-tank > .a-tank-next.a-num {
-  display: flex;
-  align-items: center;
-  justify-content: space-between;
+.a-tank > .a-big {
   margin-top: auto;
-  padding-top: 20px;
-  color: var(--ink);
-  font-weight: 550;
+  padding-top: 16px;
 }
 
 .a-due-actions,
@@ -4321,13 +4408,21 @@ button.v-tile:active {
   }
 
   .a-tanks {
-    flex-direction: column;
     gap: 12px;
   }
 
+  /* Two fit side by side, and the rest is a tap away */
+  .a-tanks > li:nth-child(3) {
+    display: none;
+  }
+
   .a-tank {
-    min-height: 128px;
-    padding: 18px 20px;
+    min-height: 168px;
+    padding: 16px;
+  }
+
+  .a-tank strong {
+    font-size: 17px;
   }
 
   .a-map {

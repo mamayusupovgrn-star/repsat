@@ -3,7 +3,8 @@ import { POOL_TOPICS } from "../../data/pool";
 import type { CompletedRunRecord } from "../../storage/storage-schema";
 import { loadDailyAnswers } from "../../progress/daily-answers";
 import { loadTopicAnswers } from "../../progress/topic-answers";
-import { gradeAll, rightText, SECTION_DOMAINS, statsOf, tally, topicLink } from "../../progress/stats";
+import { gradeAll, rightText, SECTION_DOMAINS, statsOf, topicLink } from "../../progress/stats";
+import { tallySkill } from "../../progress/weak-skills";
 
 /** Every skill, grouped the way the SAT groups them */
 export function TopicList({ runs }: { runs: CompletedRunRecord[] }) {
@@ -26,8 +27,7 @@ export function TopicList({ runs }: { runs: CompletedRunRecord[] }) {
               {POOL_TOPICS.filter((topic) => topic.domain === domain).map((topic) => {
                 const done = topic.questions.filter(({ id }) => answers[id]).length;
                 const progress = `${done} of ${topic.questions.length} done`;
-                const ids = new Set(topic.questions.map(({ id }) => id));
-                const own = tally(graded.filter(({ questionId }) => ids.has(questionId)));
+                const own = tallySkill(topic, graded);
                 const right = own.attempted > 0 && rightText(own);
                 return (
                   <li key={topic.slug}>

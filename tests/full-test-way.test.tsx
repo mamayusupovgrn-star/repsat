@@ -88,24 +88,24 @@ describe("the review of a full test's module", () => {
 });
 
 describe("Today while a full test is underway", () => {
-  const upNext = () => screen.getByText(/^Up next/).closest("section")!;
+  const box = () => screen.getByRole("region", { name: "Today's practice" });
+  const steps = () => within(box()).getAllByRole("listitem");
 
   it("puts it first", () => {
     startPracticeTest(["rw", "math"], "timed");
     for (const stage of [1, 2] as const) recordPracticeModule("rw", stage, {});
     show("/app");
-    expect(upNext()).toHaveTextContent("Full practice test");
-    expect(within(upNext()).getByRole("link", { name: /^Continue/ })).toHaveAttribute("href", "/test");
-    const rest = within(screen.getByRole("list", { name: "The rest of today" })).getAllByRole("listitem");
-    expect(rest[0]).toHaveTextContent("Daily question");
+    expect(within(box()).getByRole("link", { name: "Continue Full practice test" })).toHaveAttribute("href", "/test");
+    expect(steps()[0]).toHaveTextContent("Full practice test54 of 98");
+    expect(steps()[1]).toHaveTextContent("Daily question");
   });
 
   it("keeps it there after another test was finished today", () => {
     saveCompletedRun(validRun("today", Date.now()));
     startPracticeTest(["rw", "math"], "timed");
     show("/app");
-    expect(upNext()).toHaveTextContent("Go on where you stopped");
-    expect(screen.getByRole("list", { name: "The rest of today" })).toHaveTextContent("Done today");
+    expect(steps()[0]).toHaveTextContent("Full practice test98 questions");
+    expect(steps().at(-1)).toHaveTextContent("(done)");
   });
 
   it("doesn't show it twice while one of its modules is open", () => {
@@ -116,6 +116,7 @@ describe("Today while a full test is underway", () => {
     cleanup();
     show("/app");
     expect(screen.getByRole("button", { name: "Resume" })).toBeInTheDocument();
-    expect(upNext()).toHaveTextContent("Daily question");
+    expect(steps()[0]).toHaveTextContent("Daily question");
+    expect(box()).not.toHaveTextContent("Full practice test");
   });
 });

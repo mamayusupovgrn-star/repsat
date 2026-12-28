@@ -5,6 +5,7 @@ import { findQuestion } from "../data/questions";
 import type { Question } from "../data/schemas/question-schema";
 import { recordActivity } from "../progress/activity";
 import { toIsoDay } from "../progress/dates";
+import { partAfter } from "../progress/day-plan";
 import { dueMistakeIds, loadMistakes, openReview, PRACTICE_ONLY, todaysReviews } from "../progress/mistakes";
 import { usePageMeta } from "../components/app/usePageMeta";
 import { PAGES } from "../config/pages";
@@ -38,11 +39,12 @@ export function MistakeReviewPage() {
       .map(findQuestion)
       .filter((question): question is Question => question !== undefined)
       .filter((question) => !section || question.section === section);
-    return { questions, practiceOnly, waiting: share?.waiting ?? 0 };
+    return { questions, practiceOnly, waiting: share?.waiting ?? 0, after: share && partAfter("mistakes") };
   });
   // Today's share was started on Today, and the next task is there
   const from = params.get("today") === "1" ? { to: "/app", name: "Today" } : { to: "/mistakes", name: "Mistakes" };
   const exit = () => navigate(from.to);
+  const { after } = session;
   const title = session.practiceOnly ? "Mistakes practice" : "Mistakes review";
 
   if (session.questions.length === 0) {
@@ -69,8 +71,9 @@ export function MistakeReviewPage() {
     <PracticePlayer
       title={title}
       questions={session.questions}
-      finishLabel={session.practiceOnly ? "Finish practice" : "Finish review"}
+      finishLabel={after && session.questions.length === 1 ? after.short : session.practiceOnly ? "Finish practice" : "Finish review"}
       onExit={exit}
+      after={after ? { label: after.label, go: () => navigate(after.to) } : undefined}
       memory={session.practiceOnly ? undefined : review}
       onResult={(question, _answer, correct) => {
         if (!session.practiceOnly) return review.grade(question.id, correct);

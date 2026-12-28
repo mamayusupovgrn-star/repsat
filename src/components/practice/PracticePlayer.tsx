@@ -109,6 +109,8 @@ export interface PracticePlayerProps {
   onResult: (question: Question, answer: string | null, correct: boolean) => string | { note: string; learned: number } | void;
   onExit: () => void;
   finishLabel: string;
+  /** Where the end of the set leads, when it is more than leaving */
+  after?: PracticeResultsProps["after"];
   /** Keeps the answers for the next visit. The set then opens where it was left, or on the results when all is done. */
   memory?: {
     load: () => Record<string, TopicAnswer & { at?: number }>;
@@ -142,7 +144,7 @@ const isAnswered = (answer: string | null | undefined) => Boolean(answer && answ
  * unchecked are graded when the set ends or is left, and unanswered ones are skipped.
  * A one-question set (the daily question) is Check, then finish.
  */
-export function PracticePlayer({ title, questions, onResult, onExit, finishLabel, memory, onFix, nextSkill, lesson, byLevel }: PracticePlayerProps) {
+export function PracticePlayer({ title, questions, onResult, onExit, finishLabel, after, memory, onFix, nextSkill, lesson, byLevel }: PracticePlayerProps) {
   const [remembered] = useState(() => {
     const saved = memory?.load() ?? {};
     return questions.map(({ id }) => saved[id]);
@@ -314,7 +316,7 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
   const atEnd = random ? leftOf(random.level).length === 0 : isLast;
 
   const next = () => {
-    if (single) onExit();
+    if (single) (after?.go ?? onExit)();
     else if (atEnd) toResults();
     else if (random) goRandom(random.level);
     else goTo(index + 1);
@@ -335,6 +337,7 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
         finishLabel="Finish practice"
         lesson={lesson}
         onExit={onExit}
+        after={after}
         onResult={() => {
           recordActivity(toIsoDay(new Date()), 1);
           return PRACTICE_ONLY;
@@ -388,6 +391,7 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
             window.scrollTo?.({ top: 0, behavior: "instant" });
           }}
           nextSkill={nextSkill}
+          after={after}
           onExit={onExit}
         />
       </PlayerFrame>

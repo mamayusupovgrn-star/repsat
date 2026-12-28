@@ -1,0 +1,178 @@
+import { POOL_TOPICS, type PoolTopic } from "../data/pool";
+import { getBankInfo, moduleRunUrl } from "../data/questions";
+import type { QuestionInfo } from "../data/schemas/question-schema";
+import { MODULE_SPEC } from "../practice-test/assemble";
+import { loadPracticeTests, moduleOrder, testName } from "../practice-test/store";
+import type { CompletedRunRecord } from "../storage/storage-schema";
+import { loadActiveRun, loadRunHistory, loadTestDate } from "../storage/storage-service";
+import { loadDailyAttempts } from "./daily";
+import { loadDailyAnswers } from "./daily-answers";
+import { toIsoDay } from "./dates";
+import { loadMistakes, todaysReviews } from "./mistakes";
+import { nextUp } from "./next-test";
+import { loadSatDays, satMoment } from "./sat-days";
+import { gradeAll } from "./stats";
+import { isTaken, listTests, testResult } from "./test-list";
+import { lastGiven, loadTopicAnswers, nextLeft, type SavedTopicAnswers } from "./topic-answers";
+import { skillToPractice } from "./weak-skills";
+
+/** How many skill questions a day asks for */
+export const DAILY_PRACTICE = 10;
+
+export interface PlanStep {
+  key: "test" | "daily" | "mistakes" | "skill";
+  title: string;
+  /** How far it is, in a word or two */
+  side: string;
+  /** Questions */
+  done: number;
+  total: number;
+  to?: string;
+  /** A test, which may need to ask about an unfinished one first */
+  run?: string;
+  /** A test left in the middle */
+  underway?: boolean;
+}
+
+/** A test to take, for a day with more time */
+export interface MoreToDo {
+  title: string;
+  time: string;
+  to?: string;
+  run?: string;
+}
+
+export const isDone = ({ done, total }: PlanStep) => done >= total;
+
+const questions = (count: number) => `${count} ${count === 1 ? "question" : "questions"}`;
+const sideOf = (done: number, total: number, finished: string) => (done === 0 ? questions(total) : done < total ? `${done} of ${total}` : finished);
+
+/** The skill questions answered on a day, whichever the skill */
+function practicedOn(day: string, answers: SavedTopicAnswers) {
+  return POOL_TOPICS.flatMap((topic) => {
+    const given = topic.questions.flatMap(({ id }) => (answers[id] && toIsoDay(new Date(answers[id].at)) === day ? [answers[id].at] : []));
+    return given.length > 0 ? [{ topic, count: given.length, last: Math.max(...given) }] : [];
+  }).sort((a, b) => b.last - a.last);
+}
+
+/** The day's questions of a skill: the ones answered today, and as many more as ten still needs */
+export function todaysQuestions(topic: PoolTopic, now: Date): QuestionInfo[] {
+  const today = toIsoDay(now);
+  const answers = loadTopicAnswers();
+  const elsewhere = practicedOn(today, answers).reduce((sum, { topic: { slug }, count }) => (slug === topic.slug ? sum : sum + count), 0);
+  const saved = topic.questions.map(({ id }) => answers[id]);
+  const isToday = saved.map((entry) => entry !== undefined && toIsoDay(new Date(entry.at)) === today);
+  // From the first one answered today, so a question that was left out stays among them
+  const start = isToday.includes(true) ? isToday.indexOf(true) : nextLeft(saved.map(Boolean), lastGiven(saved));
+  if (start === undefined) return [];
+  return [...topic.questions.keys()]
+    .map((i) => (start + i) % topic.questions.length)
+    .filter((i) => !saved[i] || isToday[i])
+    .slice(0, Math.max(0, DAILY_PRACTICE - elsewhere))
+    .sort((a, b) => a - b)
+    .map((i) => topic.questions[i]);
+}
+
+/** What today asks for, in order, and a test for when there is time for more */
+export function dayPlan(runs: CompletedRunRecord[], now: Date): { steps: PlanStep[]; more: MoreToDo | null } {
+  const today = toIsoDay(now);
+  const tests = loadPracticeTests();
+  const answers = loadTopicAnswers();
+  const steps: PlanStep[] = [];
+
+  // A full test is taken in one go, so it comes first, unless the page already offers its open module
+  const current = tests.find((test) => test.completedAtEpochMs === undefined);
+  const left = loadActiveRun().run;
+  if (current && !left?.build?.startsWith("pt-")) {
+    const size = (key: string) => MODULE_SPEC[key.split("-")[0] as "rw" | "math"].questions;
+    const sum = (keys: string[]) => keys.reduce((total, key) => total + size(key), 0);
+    const order = moduleOrder(current);
+    const done = sum(order.filter((key) => current.modules[key]?.answers));
+    steps.push({ key: "test", title: testName(current), side: sideOf(done, sum(order), ""), done, total: sum(order), to: "/test", underway: true });
+  }
+
+  const daily = loadDailyAttempts()[today];
+  steps.push({
+    key: "daily",
+    title: "Daily question",
+    side: daily ? (daily.correct ? "Right" : "Back tomorrow") : questions(1),
+    done: daily ? 1 : 0,
+    total: 1,
+    to: "/daily",
+  });
+
+  const reviews = todaysReviews(loadMistakes(), today);
+  const reviewTotal = reviews.done + reviews.ids.length;
+  if (reviewTotal > 0) {
+    steps.push({
+      key: "mistakes",
+      title: "Mistakes",
+      side: sideOf(reviews.done, reviewTotal, `${reviews.done} reviewed`),
+      done: reviews.done,
+      total: reviewTotal,
+      to: reviews.ids.length > 0 ? "/mistakes/review?today=1" : "/mistakes",
+    });
+  }
+
+  // A test taken today counts in place of the skill. A full test doesn't while it has modules left.
+  const open = Object.values(current?.modules ?? {}).map((module) => module.runId);
+  const taken = listTests(runs, tests).find((test) => isTaken(test) && !open.includes(test.id) && toIsoDay(new Date(test.atEpochMs)) === today);
+  if (taken) {
+    steps.push({
+      key: "test",
+      title: taken.title,
+      side: `${taken.score === null ? "" : "About "}${testResult(taken)}`,
+      done: taken.total,
+      total: taken.total,
+      to: taken.url,
+    });
+    return { steps, more: null };
+  }
+  if (current) return { steps, more: null };
+
+  const next = nextUp(runs, tests, now);
+  const size = next.kind === "full" ? 2 * (MODULE_SPEC.rw.questions + MODULE_SPEC.math.questions) : MODULE_SPEC[next.section].questions;
+  const more: MoreToDo =
+    next.kind === "full"
+      ? { title: "Full practice test", time: "2 h 14 min", to: "/practice#test" }
+      : {
+          title: getBankInfo(next.section, next.moduleNumber, next.build).title,
+          time: `${MODULE_SPEC[next.section].seconds / 60} min`,
+          run: moduleRunUrl(next.section, "timed", next.moduleNumber, next.build),
+        };
+
+  const practiced = practicedOn(today, answers);
+  const count = practiced.reduce((sum, skill) => sum + skill.count, 0);
+  const lastSkill = practiced.at(0)?.topic;
+  const finished = count >= DAILY_PRACTICE;
+  // Goes on with the skill that was started today
+  const skill =
+    lastSkill && (finished || lastSkill.questions.some(({ id }) => !answers[id]))
+      ? lastSkill
+      : skillToPractice(gradeAll(runs, answers, loadDailyAnswers()), answers);
+  if (!skill) {
+    // Nothing is known to be weak yet: a module shows where the student stands
+    const underway = left !== null && more.run === moduleRunUrl(left.runType, left.timingMode, left.moduleNumber, left.build);
+    return { steps: [...steps, { key: "test", title: more.title, side: questions(size), done: 0, total: size, to: more.to, run: more.run, underway }], more: null };
+  }
+  steps.push({
+    key: "skill",
+    title: skill.skill,
+    side: sideOf(count, DAILY_PRACTICE, `${count} done`),
+    done: count,
+    total: DAILY_PRACTICE,
+    to: `/practice/topic/${skill.slug}${finished ? "" : "?today=1"}`,
+  });
+  return { steps, more };
+}
+
+/** Where a part of the day leads once it is done: the next part, or back to Today */
+export function partAfter(key: PlanStep["key"]): { label: string; short: string; to: string } {
+  const now = new Date();
+  const testDate = loadTestDate();
+  // The days around the SAT ask for little, one thing at a time
+  const resting = satMoment(testDate, toIsoDay(now)) !== null && !loadSatDays(testDate).over;
+  const next = resting ? undefined : dayPlan(loadRunHistory().runs, now).steps.find((step) => step.key !== key && step.key !== "test" && !isDone(step));
+  if (!next?.to) return { label: "Back to Today", short: "Back to Today", to: "/app" };
+  return { label: `Next: ${next.title}`, short: next.key === "skill" ? "Next: Practice" : `Next: ${next.title}`, to: next.to };
+}

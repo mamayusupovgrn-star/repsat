@@ -5,6 +5,7 @@ import { findQuestion, textOf } from "../data/question-store";
 import { recordActivity } from "../progress/activity";
 import { loadDailyAttempts, pickDailyQuestion, saveDailyAttempt } from "../progress/daily";
 import { addDays, toIsoDay } from "../progress/dates";
+import { partAfter } from "../progress/day-plan";
 import { addMistakes } from "../progress/mistakes";
 import { usePageMeta } from "../components/app/usePageMeta";
 import { PAGES } from "../config/pages";
@@ -17,6 +18,7 @@ export function DailyPage() {
     const today = toIsoDay(new Date());
     return { today, question: textOf([pickDailyQuestion(today)])[0], attempt: loadDailyAttempts()[today] };
   });
+  const [after] = useState(() => partAfter("daily"));
   const exit = () => navigate("/app");
 
   if (day.attempt) {
@@ -41,7 +43,8 @@ export function DailyPage() {
     <PracticePlayer
       title="Daily question"
       questions={[day.question]}
-      finishLabel="Back to Today"
+      finishLabel={after.short}
+      after={{ label: after.label, go: () => navigate(after.to) }}
       onExit={exit}
       onResult={(question, answer, correct) => {
         saveDailyAttempt(day.today, { questionId: question.id, answer, correct });

@@ -5,6 +5,7 @@ import { findPoolTopic, POOL_TOPICS, type PoolTopic } from "../data/pool";
 import { textOf } from "../data/question-store";
 import { recordActivity } from "../progress/activity";
 import { addDays, toIsoDay } from "../progress/dates";
+import { partAfter, todaysQuestions } from "../progress/day-plan";
 import { addMistakes, fixedMistakeIds, openReview } from "../progress/mistakes";
 import { gradeAnswer, topicLink } from "../progress/stats";
 import { forgetTopicAnswers, loadTopicAnswers, saveTopicAnswers } from "../progress/topic-answers";
@@ -48,8 +49,41 @@ function FixMissed({ topic, onExit }: { topic: PoolTopic; onExit: () => void }) 
   );
 }
 
+/** Counts a checked answer for the day, and keeps a miss for the next one */
+function countAnswer(question: { id: string }, _answer: string | null, correct: boolean) {
+  const today = toIsoDay(new Date());
+  recordActivity(today, 1);
+  if (!correct) {
+    addMistakes([question.id], today, addDays(today, 1));
+    return "Added to your mistakes. It comes back tomorrow.";
+  }
+}
+
+const KEPT = { load: loadTopicAnswers, save: saveTopicAnswers, loadMarks: loadTopicMarks, saveMarks: saveTopicMarks };
+
+/** The day's ten questions of a skill, from where the student left off */
+function TodaysPractice({ topic }: { topic: PoolTopic }) {
+  const navigate = useNavigate();
+  const [{ questions, after }] = useState(() => ({ questions: textOf(todaysQuestions(topic, new Date())), after: partAfter("skill") }));
+  if (questions.length === 0) return <Navigate to="?" replace />;
+
+  return (
+    <PracticePlayer
+      title={topic.skill}
+      questions={questions}
+      finishLabel={questions.length === 1 ? after.short : "See results"}
+      lesson={topic.slug}
+      memory={KEPT}
+      onExit={() => navigate("/app")}
+      after={{ label: after.label, go: () => navigate(after.to) }}
+      onResult={countAnswer}
+    />
+  );
+}
+
 /**
  * /practice/topic/<slug>    where the student left off
+ *   ?today=1                today's ten questions of it
  *   ?view=results           its results, also when questions are left
  *   ?view=fix               the missed questions once more
  */
@@ -66,6 +100,8 @@ export function TopicPracticePage() {
   const view = params.get("view");
   if (view === "fix") return <FixMissed key={slug} topic={topic} onExit={() => navigate("?view=results", { replace: true })} />;
 
+  if (params.get("today") === "1") return <TodaysPractice key={slug} topic={topic} />;
+
   return (
     <PracticePlayer
       key={`${slug} ${round}`}
@@ -75,10 +111,7 @@ export function TopicPracticePage() {
       lesson={slug}
       byLevel
       memory={{
-        load: loadTopicAnswers,
-        save: saveTopicAnswers,
-        loadMarks: loadTopicMarks,
-        saveMarks: saveTopicMarks,
+        ...KEPT,
         startOver: () => {
           const ids = topic.questions.map(({ id }) => id);
           forgetTopicAnswers(ids);
@@ -91,14 +124,7 @@ export function TopicPracticePage() {
       onFix={() => navigate("?view=fix")}
       nextSkill={nextSkillAfter(topic)}
       onExit={() => navigate(topicLink(topic.domain))}
-      onResult={(question, _answer, correct) => {
-        const today = toIsoDay(new Date());
-        recordActivity(today, 1);
-        if (!correct) {
-          addMistakes([question.id], today, addDays(today, 1));
-          return "Added to your mistakes. It comes back tomorrow.";
-        }
-      }}
+      onResult={countAnswer}
     />
   );
 }

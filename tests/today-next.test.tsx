@@ -74,7 +74,7 @@ describe("a module left in the middle", () => {
     fireEvent.click(screen.getByRole("button", { name: "Next" }));
     cleanup();
     show("/app");
-    fireEvent.click(within(screen.getByRole("region", { name: /Reading & Writing/ })).getByRole("button", { name: /^Continue/ }));
+    fireEvent.click(within(screen.getByRole("region", { name: "Today's practice" })).getByRole("button", { name: /^Continue/ }));
     expect(screen.getByRole("button", { name: "Question 2 of 27" })).toBeInTheDocument();
   });
 });
@@ -84,8 +84,8 @@ describe("Today after every set", () => {
 
   it("sends the student to the full practice test", () => {
     show("/app");
-    const link = screen.getByRole("link", { name: /Full practice test/ });
-    expect(link).toHaveTextContent("98 questions · 2 h 14 min");
+    const link = screen.getByRole("link", { name: "A full practice test" });
+    expect(link.parentElement).toHaveTextContent("Time for more? A full practice test, 2 h 14 min");
     expect(link).toHaveAttribute("href", "/practice#test");
     expect(screen.queryByRole("button", { name: /module/ })).toBeNull();
   });
@@ -93,15 +93,14 @@ describe("Today after every set", () => {
   it("goes back into one that was started", () => {
     startPracticeTest(["rw", "math"], "timed");
     show("/app");
-    expect(screen.getByRole("link", { name: /Full practice test/ })).toHaveAttribute("href", "/test");
-    expect(screen.getByRole("region", { name: "Full practice test" })).toHaveTextContent("Go on where you stopped");
+    expect(screen.getByRole("link", { name: "Continue Full practice test" })).toHaveAttribute("href", "/test");
   });
 
   it("says Continue on one that is underway, and Start on a new one", () => {
+    localStorage.clear();
     saveDailyAttempt(today, { questionId: "RW-0001", answer: "A", correct: true });
-    localStorage.setItem("repsat:v1:mistakes", "{}");
     show("/app");
-    expect(screen.getByRole("link", { name: "Start Full practice test" })).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: "Start Reading & Writing · Set 1" })).toBeInTheDocument();
     cleanup();
     startPracticeTest(["rw", "math"], "timed");
     show("/app");
@@ -156,18 +155,14 @@ describe("reviews a day", () => {
   it("show on Today as ten, and then as done", () => {
     addMistakes(ids, today);
     show("/app");
-    const link = screen.getByRole("link", { name: /Review 10 mistakes/ });
-    // Tomorrow has ten again, not all the rest
-    expect(link).toHaveTextContent("10 a day is enough, the oldest first");
+    const link = screen.getByRole("link", { name: /^Mistakes ?10 questions/ });
     expect(link).toHaveAttribute("href", "/mistakes/review?today=1");
     expect(screen.getByLabelText("10 due")).toBeInTheDocument();
     cleanup();
 
     for (const id of ids.slice(0, 10)) answerMistake(id, true, today);
     show("/app");
-    const done = within(screen.getByRole("list", { name: "The rest of today" })).getByRole("link", { name: /10 mistakes reviewed/ });
-    expect(done).toHaveTextContent("That's enough for today");
-    expect(screen.getByText("Up next · 1 of 3 done")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /^Mistakes ?\(done\)/ })).toHaveTextContent("10 reviewed");
     expect(screen.queryByLabelText(/ due$/)).toBeNull();
     cleanup();
 

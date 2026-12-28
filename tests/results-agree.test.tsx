@@ -65,8 +65,8 @@ describe("a finished full practice test", () => {
     const test = loadPracticeTests()[0];
     const score = practiceTestResult(test).total!.score;
     show("/app");
-    const done = within(screen.getByRole("list", { name: "The rest of today" })).getByRole("link", { name: /Full practice test/ });
-    expect(done).toHaveTextContent(`Done today · about ${score}`);
+    const done = within(region("Today's practice")).getByRole("link", { name: /Full practice test ?\(done\)/ });
+    expect(done).toHaveTextContent(`About ${score}`);
     expect(done).toHaveAttribute("href", `/test?id=${test.id}`);
     expect(within(region("Last test")).getByRole("link")).toHaveTextContent(new RegExp(`Full practice test.*${score}`));
   });
@@ -75,10 +75,9 @@ describe("a finished full practice test", () => {
     startPracticeTest(["rw", "math"], "timed");
     handIn(ALL.slice(0, 1));
     show("/app");
-    expect(screen.getByRole("list", { name: "The rest of today" })).not.toHaveTextContent("Done today");
-    const upNext = screen.getByRole("region", { name: "Full practice test" });
-    expect(upNext).toHaveTextContent("Go on where you stopped");
-    expect(within(upNext).getByRole("link")).toHaveAttribute("href", "/test");
+    const [step] = within(region("Today's practice")).getAllByRole("listitem");
+    expect(step).toHaveTextContent("Full practice test27 of 98");
+    expect(within(step).getByRole("link")).toHaveAttribute("href", "/test");
   });
 
   it("is named by its section when it had only one", () => {
@@ -144,8 +143,8 @@ describe("a missed daily question", () => {
     expect(todaysReviews(loadMistakes(), today)).toEqual({ ids: [], done: 0, waiting: 0 });
     cleanup();
     show("/app");
-    expect(screen.getByRole("link", { name: /Daily question/ })).toHaveTextContent("Done. It comes back tomorrow");
-    expect(screen.queryByText(/mistakes? reviewed/)).toBeNull();
+    expect(screen.getByRole("link", { name: /Daily question/ })).toHaveTextContent("Back tomorrow");
+    expect(screen.queryByRole("link", { name: /^Mistakes ?\(done\)/ })).toBeNull();
   });
 });
 

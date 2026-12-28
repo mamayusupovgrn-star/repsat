@@ -4,6 +4,7 @@ import { createMemoryRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import type { Question } from "../src/data/schemas/question-schema";
 import { loadActivity } from "../src/progress/activity";
+import { saveDailyAttempt } from "../src/progress/daily";
 import { addDays, toIsoDay } from "../src/progress/dates";
 import { addMistakes, answerMistake, loadMistakes, reviewMistake } from "../src/progress/mistakes";
 import { settleReviewAnswers } from "../src/progress/settle";
@@ -165,20 +166,22 @@ describe("a review started from Today", () => {
   const TODAY = `${REVIEW}?today=1`;
 
   it("ends on Today, after its results and after Exit", async () => {
+    // The other parts are done, so nothing comes after the review
+    saveDailyAttempt(today, { questionId: first.id, answer: "A", correct: true });
     addMistakes([first.id, second.id], today);
     const router = await open("/app", TODAY);
     choose(first, true);
     press("Next");
     choose(second, true);
     press("Finish review");
-    press("Done");
-    await screen.findByRole("list", { name: "The rest of today" });
+    press("Back to Today");
+    await screen.findByRole("region", { name: "Today's practice" });
     expect(router.state.location.pathname).toBe("/app");
 
     addMistakes([third.id], today);
     await act(() => router.navigate(TODAY));
     press("Exit practice");
-    await screen.findByRole("list", { name: "The rest of today" });
+    await screen.findByRole("region", { name: "Today's practice" });
     expect(router.state.location.pathname).toBe("/app");
   });
 

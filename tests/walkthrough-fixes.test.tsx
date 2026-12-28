@@ -139,18 +139,18 @@ describe("the missed questions of a skill", () => {
   });
 });
 
-describe("Focus next", () => {
-  it("leaves out a topic with only a few answers", () => {
+describe("the weakest skills", () => {
+  it("leave out a skill with only a few answers", () => {
     const algebra = FULL_TOPICS.find((t) => t.slug === "linear-functions")!.questions.slice(0, 2);
     saveTopicAnswers(Object.fromEntries(algebra.map((q) => [q.id, { answer: "9876", checked: true, seconds: 9 }])));
     visit("/app");
-    const card = screen.getByRole("region", { name: "Focus next" });
-    expect(card).not.toHaveTextContent("Algebra");
-    expect(card).toHaveTextContent("Answer at least 5 questions in a topic to see how it's going");
+    const card = screen.getByRole("region", { name: "Your weakest skills" });
+    expect(within(card).queryByRole("listitem")).toBeNull();
+    expect(card).toHaveTextContent("Answer at least 5 questions in a skill to see how it's going");
     saveTopicAnswers(Object.fromEntries(topic.questions.slice(0, 5).map((q, i) => [q.id, entry(q, i < 3)])));
     visit("/app");
-    expect(within(screen.getByRole("region", { name: "Focus next" })).getAllByRole("listitem")).toHaveLength(1);
-    expect(screen.getByRole("region", { name: "Focus next" })).toHaveTextContent("3 of 5 right");
+    expect(within(screen.getByRole("region", { name: "Your weakest skills" })).getAllByRole("listitem")).toHaveLength(1);
+    expect(screen.getByRole("region", { name: "Your weakest skills" })).toHaveTextContent("3 of 5 right");
   });
 });
 

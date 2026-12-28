@@ -52,7 +52,7 @@ describe("the day before", () => {
     expect(card).toHaveTextContent("Your SAT is tomorrow");
     expect(card).toHaveTextContent("5 questions, then rest");
     expect(within(card).getByRole("link", { name: "Start a light review" })).toHaveAttribute("href", "/mistakes/review?today=1");
-    for (const gone of ["Focus next", "Keep going", "Last test"]) expect(screen.queryByRole("region", { name: gone })).toBeNull();
+    for (const gone of ["Today's practice", "Your weakest skills", "Last test"]) expect(screen.queryByRole("region", { name: gone })).toBeNull();
     expect(screen.queryByText(/Set 1/)).toBeNull();
     // The date line asks for no modules either
     expect(screen.queryByText(/modules/)).toBeNull();
@@ -117,7 +117,7 @@ describe("test day", () => {
     show();
     expect(screen.getByRole("region", { name: "Good luck" })).toHaveTextContent(/^Your SAT is todayGood luckNothing to do here\.$/);
     expect(screen.getByRole("link", { name: "Practice anyway" })).toHaveAttribute("href", "/practice");
-    expect(screen.queryByText(/Daily question|Review \d+/)).toBeNull();
+    expect(screen.queryByText(/Daily question|\d+ questions/)).toBeNull();
     expect(screen.queryByLabelText(/ due$/)).toBeNull();
     show("/mistakes");
     expect(screen.getByText("12 in your queue · they can wait today")).toBeInTheDocument();
@@ -150,8 +150,8 @@ describe("test day", () => {
     press("Change date");
     press(/^Sat, May 1/);
     expect(screen.queryByRole("region", { name: "Good luck" })).toBeNull();
-    expect(screen.getByRole("region", { name: "Daily question" })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Review 10 mistakes/ })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Today's practice" })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /^Mistakes ?10 questions/ })).toBeInTheDocument();
   });
 });
 
@@ -175,7 +175,7 @@ describe("the week after", () => {
     expect(screen.getByRole("button", { name: "Set your SAT date" })).toHaveFocus();
     press(/^Sat, May 1/);
     expect(loadTestDate()).toBe("2027-05-01");
-    expect(screen.getByRole("region", { name: "Daily question" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Today's practice" })).toBeInTheDocument();
   });
 
   it("lets a student stop, and asks for nothing more", () => {
@@ -185,13 +185,13 @@ describe("the week after", () => {
     expect(screen.getByRole("region", { name: "Enjoy the break" })).toHaveTextContent("Your progress stays here for when you want it.");
     expect(screen.queryByText(/Answer one question today/)).toBeNull();
     show();
-    expect(screen.getByRole("region", { name: "Daily question" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Today's practice" })).toBeInTheDocument();
   });
 
   it("lets a student go on", () => {
     show();
     press("Keep practicing");
-    expect(screen.getByRole("region", { name: "Daily question" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "Today's practice" })).toBeInTheDocument();
     show();
     expect(screen.queryByRole("region", { name: "Well done" })).toBeNull();
   });

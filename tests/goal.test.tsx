@@ -132,7 +132,7 @@ describe("a weak topic leads to its skills", () => {
 
   it("from Today", () => {
     show("/app", [weakRun]);
-    const topics = screen.getByRole("region", { name: "Focus next" });
+    const topics = screen.getByRole("region", { name: "Your weakest topics" });
     expect(within(topics).getByRole("link", { name: /^Algebra/ })).toHaveAttribute("href", "/practice#algebra");
   });
 

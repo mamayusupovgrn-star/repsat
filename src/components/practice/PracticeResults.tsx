@@ -34,11 +34,13 @@ export interface PracticeResultsProps {
   onTryAgain: () => void;
   /** Where to go on once the set is done */
   nextSkill?: { skill: string; slug: string };
+  /** The first thing to press in place of Done, as when the day has another part */
+  after?: { label: string; go: () => void };
   onExit: () => void;
 }
 
 /** After a practice set: the score of what was answered, the next step, and every question on a map by level */
-export function PracticeResults({ title, questions, results, learned, lastGiven, onOpen, onKeepGoing, returnTo, onStartOver, onFix, onTryAgain, nextSkill, onExit }: PracticeResultsProps) {
+export function PracticeResults({ title, questions, results, learned, lastGiven, onOpen, onKeepGoing, returnTo, onStartOver, onFix, onTryAgain, nextSkill, after, onExit }: PracticeResultsProps) {
   // A missed question that was answered right in a review since
   const [fixed] = useState(() => (onFix ? fixedMistakeIds() : new Set<string>()));
   const outcomes = results.map((r) => (r.outcome === "incorrect" && fixed.has(r.questionId) ? "fixed" : r.outcome));
@@ -101,10 +103,15 @@ export function PracticeResults({ title, questions, results, learned, lastGiven,
               {answered > 0 ? "Keep going" : "Start"} from {next + 1}
             </button>
           )}
+          {next === undefined && after && (
+            <button type="button" className="a-btn a-btn-primary" onClick={after.go}>
+              {after.label}
+            </button>
+          )}
           {missed.length > 0 && (
             <button
               type="button"
-              className={next === undefined ? "a-btn a-btn-primary" : "a-btn a-btn-ghost"}
+              className={next === undefined && !after ? "a-btn a-btn-primary" : "a-btn a-btn-ghost"}
               onClick={onFix ?? onTryAgain}
             >
               Fix {missed.length} missed
@@ -115,7 +122,7 @@ export function PracticeResults({ title, questions, results, learned, lastGiven,
               Next skill: {nextSkill.skill}
             </Link>
           )}
-          {next === undefined && (
+          {next === undefined && !after && (
             <button type="button" className={missed.length > 0 || nextSkill ? "a-btn a-btn-ghost" : "a-btn a-btn-primary"} onClick={onExit}>
               Done
             </button>

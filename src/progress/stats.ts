@@ -13,12 +13,6 @@ export function accuracyTone(pct: number): AccuracyTone {
   return "high";
 }
 
-const TONE_LABELS = { low: "Needs work", mid: "On track", high: "Strong" } as const;
-
-export function accuracyLabel(pct: number): (typeof TONE_LABELS)[AccuracyTone] {
-  return TONE_LABELS[accuracyTone(pct)];
-}
-
 /** Test-day seconds per question: 32 min / 27 and 35 min / 22 */
 export const TEST_DAY_PACE = { rw: 71, math: 95 } as const;
 

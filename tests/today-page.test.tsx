@@ -50,29 +50,28 @@ describe("Today page", () => {
   it("greets the student and links the daily question", () => {
     renderAt("/app");
     expect(screen.getByRole("heading", { level: 1, name: /Good (morning|afternoon|evening)/ })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /Daily question/ })).toHaveAttribute("href", "/daily");
-    expect(screen.getByText("No mistakes due")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /^Daily question/ })).toHaveAttribute("href", "/daily");
+    expect(screen.queryByText("No mistakes due")).toBeNull();
     expect(screen.getByRole("heading", { level: 2, name: "When is your SAT?" })).toBeInTheDocument();
   });
 
-  it("puts the next thing to do first and the rest of the plan under it", () => {
+  it("has one button, for the next thing to do", () => {
     renderAt("/app");
-    const next = screen.getByRole("region", { name: "Daily question" });
-    expect(within(next).getByRole("link", { name: "Start Daily question" })).toHaveAttribute("href", "/daily");
-    expect(within(next).getByText("One question, about two minutes")).toBeInTheDocument();
-    expect(within(next).queryByText(/module/)).toBeNull();
-    expect(screen.getByRole("button", { name: /Reading & Writing · Set 1/ })).toBeInTheDocument();
+    const box = within(screen.getByRole("region", { name: "Today's practice" }));
+    expect(box.getByRole("link", { name: "Start Daily question" })).toHaveAttribute("href", "/daily");
+    expect(box.getAllByRole("listitem").map((item) => item.getAttribute("aria-current"))).toEqual(["step", null]);
+    expect(box.getByRole("button", { name: /Reading & Writing · Set 1/ })).toBeInTheDocument();
   });
 
   it("counts only real tasks, and counts one more after the daily question", () => {
     // Nothing is due yet, so there are two things to do, and none is done for you
     renderAt("/app");
-    expect(within(screen.getByRole("region", { name: "Daily question" })).getByText("Up next · 0 of 2 done")).toBeInTheDocument();
+    expect(screen.getByText("0 of 28 questions done")).toBeInTheDocument();
     cleanup();
 
     saveDailyAttempt(toIsoDay(new Date()), { questionId: "RW1-01", answer: "A", correct: true });
     renderAt("/app");
-    expect(screen.getByText("Up next · 1 of 2 done")).toBeInTheDocument();
+    expect(screen.getByText("1 of 28 questions done")).toBeInTheDocument();
   });
 
   it("tells a new student nothing untrue, and offers the intro tour until their first test", () => {
@@ -80,23 +79,21 @@ describe("Today page", () => {
     vi.useFakeTimers({ toFake: ["Date"] });
     vi.setSystemTime(new Date(2027, 0, 14, 12));
     renderAt("/app");
-    const rest = screen.getByRole("list", { name: "The rest of today" });
-    expect(rest).toHaveTextContent("27 questions · 32 minutes");
-    expect(rest).not.toHaveTextContent("Practiced least");
-    expect(rest).not.toHaveTextContent("(done)");
-    expect(within(rest).getByRole("button", { name: /Intro tour/ })).toHaveTextContent("4 questions, no clock");
+    expect(screen.getByRole("region", { name: "Today's practice" })).not.toHaveTextContent("(done)");
+    expect(screen.queryByText(/Time for more/)).toBeNull();
+    expect(screen.getByRole("button", { name: "intro tour" }).parentElement).toHaveTextContent("New to the test? Take the intro tour, 3 to 5 minutes.");
     cleanup();
 
-    // A Math module this week and no Reading and Writing: now it is true
+    // A Math module this week and no Reading and Writing
     saveCompletedRun({ ...validRun("a", Date.now() - 2 * 86_400_000), runType: "math", moduleNumber: 1 });
     renderAt("/app");
-    expect(screen.getByRole("list", { name: "The rest of today" })).toHaveTextContent("Practiced least this week · 27 questions");
-    expect(screen.queryByText(/Intro tour/)).toBeNull();
+    expect(screen.getByRole("button", { name: /^Reading & Writing · Set 1/ })).toBeInTheDocument();
+    expect(screen.queryByText(/intro tour/)).toBeNull();
   });
 
   it("shows the weak-topic empty state with no history", () => {
     renderAt("/app");
-    expect(screen.getByText("Finish a module or practice a topic to see your weak spots")).toBeInTheDocument();
+    expect(screen.getByText("Practice a skill or finish a module to see your weak spots")).toBeInTheDocument();
   });
 });
 
@@ -110,7 +107,7 @@ describe("Today page edge cases", () => {
   it("does not count queued mistakes whose question left the bank", () => {
     addMistakes(["NOT-IN-BANK"], toIsoDay(new Date()));
     renderAt("/app");
-    expect(screen.queryByText(/Review 1 mistake/)).not.toBeInTheDocument();
+    expect(screen.queryByRole("link", { name: /^Mistakes ?1 question/ })).not.toBeInTheDocument();
     expect(screen.getByRole("link", { name: "Mistakes" })).toBeInTheDocument();
   });
 });

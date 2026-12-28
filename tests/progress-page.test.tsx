@@ -112,7 +112,7 @@ describe("Progress page", () => {
     fireEvent.click(screen.getByRole("link", { name: "Algebra" }));
     expect(screen.getByRole("heading", { level: 3, name: "Algebra" }).parentElement).toHaveTextContent("60% right");
     fireEvent.click(screen.getAllByRole("link", { name: "Today" })[0]);
-    expect(screen.getByRole("region", { name: "Focus next" })).toHaveTextContent("3 of 5 right");
+    expect(screen.getByRole("region", { name: "Your weakest skills" })).toHaveTextContent("3 of 5 right");
   });
 
   it("shows the newest three tests, and the rest when asked", () => {

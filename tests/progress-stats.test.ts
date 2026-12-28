@@ -3,7 +3,6 @@ import { getQuestionBank } from "../src/data/questions";
 import { FULL_TOPICS } from "./full-topics";
 import type { CompletedRunRecord } from "../src/storage/storage-schema";
 import {
-  accuracyLabel,
   accuracyTone,
   buildDomainStats,
   buildPracticeStats,
@@ -89,14 +88,12 @@ describe("topic practice", () => {
   });
 });
 
-describe("accuracy tone and label", () => {
+describe("accuracy tone", () => {
   it("uses the 60 / 80 thresholds", () => {
     expect(accuracyTone(59)).toBe("low");
     expect(accuracyTone(60)).toBe("mid");
     expect(accuracyTone(80)).toBe("high");
-    expect(accuracyLabel(59)).toBe("Needs work");
-    expect(accuracyLabel(79)).toBe("On track");
-    expect(accuracyLabel(80)).toBe("Strong");
+    expect(accuracyTone(79)).toBe("mid");
   });
 });
 

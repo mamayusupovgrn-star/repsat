@@ -9,11 +9,9 @@ import { mondayOf } from "../src/progress/dates";
 import { addMistakes, loadMistakes } from "../src/progress/mistakes";
 import { recordRunPractice } from "../src/progress/record";
 import { testsThisWeek } from "../src/progress/today";
-import { saveTopicAnswers } from "../src/progress/topic-answers";
 import type { RunSubmissionResult } from "../src/engine/scoring-engine";
 import type { CompletedRunRecord } from "../src/storage/storage-schema";
 import { loadActiveRun, loadRunHistory, saveCompletedRun, saveTestDate } from "../src/storage/storage-service";
-import { FULL_TOPICS } from "./full-topics";
 import { pressStart } from "./press-start";
 import { validRun } from "./sync-helpers";
 
@@ -151,33 +149,5 @@ describe("a test that goes past midnight", () => {
     const result = { totalQuestions: 2, correctCount: 2, questionResults: [{ questionId: "Q1", outcome: "correct" }, { questionId: "Q2", outcome: "correct" }] } as unknown as RunSubmissionResult;
     recordRunPractice(result, new Date(2027, 0, 13, 0, 10), new Date(2027, 0, 12, 23, 45));
     expect(loadActivity()).toEqual({ "2027-01-13": 2 });
-  });
-});
-
-describe("Focus next", () => {
-  const card = () => screen.getByRole("region", { name: "Focus next" });
-  /** `right` of five questions of a topic */
-  const answers = (domain: string, right: number) =>
-    Object.fromEntries(
-      FULL_TOPICS.find((topic) => topic.domain === domain)!
-        .questions.filter((q) => q.type === "mcq")
-        .slice(0, 5)
-        .map((q, i) => [q.id, { answer: i < right ? q.correctAnswer : "ABCD".replace(q.correctAnswer as string, "")[0], checked: true, seconds: 20 }]),
-    );
-
-  it("leaves strong topics out", () => {
-    saveTopicAnswers({ ...answers("Algebra", 3), ...answers("Craft and Structure", 4) });
-    show("/app");
-    expect(within(card()).getAllByRole("listitem")).toHaveLength(1);
-    expect(card()).toHaveTextContent("Algebra");
-    expect(card()).not.toHaveTextContent("Strong");
-  });
-
-  it("says so when no topic is weak", () => {
-    saveTopicAnswers({ ...answers("Algebra", 5), ...answers("Craft and Structure", 4) });
-    show("/app");
-    expect(within(card()).queryByRole("listitem")).toBeNull();
-    expect(card()).toHaveTextContent("No weak spots right now. Topics under 80% show up here.");
-    expect(within(card()).getByRole("link", { name: "All topics" })).toHaveAttribute("href", "/progress");
   });
 });

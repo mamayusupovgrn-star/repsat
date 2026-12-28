@@ -73,7 +73,7 @@ describe("a topic's percentage", () => {
     visit("/practice");
     expect(screen.getByRole("heading", { level: 3, name: "Geometry and Trigonometry" }).parentElement).toHaveTextContent("40% right");
     visit("/app");
-    expect(screen.getByText("Needs work · 4 of 10 right")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: /, 40%, 4 of 10 right$/ })).toBeInTheDocument();
   });
 
   it("counts the daily questions, which are new ones", () => {
