@@ -8,6 +8,7 @@ import { addDays, ISO_DAY, toIsoDay } from "./dates";
 import { satMoment } from "./sat-days";
 import { gradeAll, gradeRun } from "./stats";
 import { loadTopicAnswers, type TopicAnswers } from "./topic-answers";
+import { isLastDays, testToAsk } from "./test-days";
 import { isMeasured } from "./weak-skills";
 
 export interface MistakeEntry {
@@ -157,7 +158,10 @@ export function reviewMistake(id: string, correct: boolean, today: string): stri
   const outcome = answerMistake(id, correct, today);
   if (outcome === "mastered") return { note: "Learned", learned: learnedMistakes().length };
   const late = isPiledUp(loadMistakes(), today) && "It comes back later.";
-  if (outcome === "reset") return `${lost ? "Back to 0 of 3. " : ""}${late || "It returns tomorrow."}`;
+  if (outcome === "reset") {
+    const back = missReturns(today);
+    return `${lost ? "Back to 0 of 3. " : ""}${back === "tomorrow" ? "It returns tomorrow." : `It comes back ${back}.`}`;
+  }
   const right = loadMistakes()[id].box - 1;
   if (late) return `Right ${right} of 3 times. ${late}`;
   return `Right ${right} of 3 times. Next review in ${right === 1 ? 3 : 7} days.`;
@@ -249,11 +253,12 @@ const dueThisMorning = (queue: MistakeQueue, today: string) => dueMistakeIds(que
 export const isPiledUp = (queue: MistakeQueue, today: string): boolean => dueThisMorning(queue, today) > PILE;
 
 /**
- * On a student's second day of practice the mistakes wait one more, while the day asks for a module of the section
- * nothing is known about: with both, it would take most of an hour. Told by the days before, so that the day doesn't
- * grow once the module is done.
+ * On a day with a test the mistakes wait one more: with both, it would take most of an hour. On a student's second day
+ * that is the module of the section nothing is known about. Told by the days before, so that the day doesn't grow once
+ * the test is done.
  */
 function waitOn(day: string): boolean {
+  if (testToAsk(day)) return true;
   const before = Object.entries(loadActivity()).filter(([on, count]) => count > 0 && on < day);
   if (before.length !== 1) return false;
   const graded = gradeAll(loadRunHistory().runs, loadTopicAnswers(), loadDailyAnswers()).filter((answer) => answer.day < day);
@@ -261,7 +266,8 @@ function waitOn(day: string): boolean {
 }
 
 /** When a question that is missed today comes back */
-export function missReturns(today: string): "tomorrow" | "in a day or two" | "later" {
+export function missReturns(today: string): "tomorrow" | "in a day or two" | "later" | "after your SAT" {
+  if (satMoment(loadTestDate(), today) === "before") return "after your SAT";
   if (isPiledUp(loadMistakes(), today)) return "later";
   return waitOn(addDays(today, 1)) ? "in a day or two" : "tomorrow";
 }
@@ -269,12 +275,13 @@ export function missReturns(today: string): "tomorrow" | "in a day or two" | "la
 /**
  * How many reviews and skill questions a day asks for: 10 and 10, 15 and 5 while many reviews are due, or 20 and none
  * on most days with a pile of them.
- * Few reviews on the day before the SAT, and none on test day or while the first ones wait.
+ * Fewer of both in the last days before the SAT. No reviews on test day or while they wait for a test.
  */
 export function dayShare(queue: MistakeQueue, today: string): { reviews: number; practice: number } {
   const due = dueThisMorning(queue, today);
   const swapped = due > PILE && (Date.parse(today) / 86_400_000) % 3 !== 2 ? 10 : due > MANY_DUE ? 5 : 0;
   const moment = satMoment(loadTestDate(), today);
+  if (isLastDays(today) && moment === null) return { reviews: waitOn(today) ? 0 : DAILY_REVIEWS, practice: 5 };
   return { reviews: moment === "before" ? 5 : moment === "test" || waitOn(today) ? 0 : DAILY_REVIEWS + swapped, practice: 10 - swapped };
 }
 

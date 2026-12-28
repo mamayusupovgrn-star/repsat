@@ -1,5 +1,6 @@
 import { POOL_TOPICS, type PoolTopic, skillOf } from "../data/pool";
 import type { SectionType } from "../data/schemas/question-schema";
+import { toIsoDay } from "./dates";
 import { accuracyTone, type DomainStat, type GradedAnswer, statsOf, tally, topicLink } from "./stats";
 import type { SavedTopicAnswers } from "./topic-answers";
 
@@ -53,16 +54,29 @@ const TAKING_TURNS = 3;
 
 /**
  * The skill to practice next: of the weakest with questions left, the one practiced longest ago. A single weak one
- * takes turns with the next lowest of its section. While no skill is known, the one missed most in the weakest topic.
+ * takes turns with the next lowest of its section. Every other time it is a skill too little is known about, or most of
+ * them would never come up. While no skill is known, the one missed most in the weakest topic.
  */
 export function skillToPractice(graded: GradedAnswer[], answers: SavedTopicAnswers): PoolTopic | undefined {
   const hasLeft = ({ questions }: PoolTopic) => questions.some(({ id }) => !answers[id]);
   const skills = measuredSkills(graded).filter(({ topic }) => hasLeft(topic));
   const weak = skills.filter(isWeak);
   if (weak.length > 0) {
+    const { section } = weak[0].topic;
+    const days = POOL_TOPICS.filter((topic) => topic.section === section).flatMap(({ questions }) => {
+      const given = questions.flatMap(({ id }) => (answers[id] ? [toIsoDay(new Date(answers[id].at))] : [])).sort();
+      return given.length > 0 ? [{ first: given[0], last: given.at(-1)! }] : [];
+    });
+    const last = (key: "first" | "last") => days.map((day) => day[key]).sort().at(-1) ?? "";
+    const [unknown] = POOL_TOPICS.filter((topic) => topic.section === section && hasLeft(topic))
+      .map((topic) => ({ topic, ...tallySkill(topic, graded) }))
+      .filter(({ attempted }) => attempted < MIN_ANSWERS)
+      .sort((a, b) => b.attempted - b.correct - (a.attempted - a.correct) || a.attempted - b.attempted);
+    // The last time, a skill that had been practiced before went on
+    if (unknown && last("first") < last("last")) return unknown.topic;
     const turns = weak.length > 1 ? weak.slice(0, TAKING_TURNS) : skills.filter(({ topic }) => topic.section === weak[0].topic.section).slice(0, 2);
-    const last = ({ questions }: PoolTopic) => Math.max(0, ...questions.map(({ id }) => answers[id]?.at ?? 0));
-    return turns.map(({ topic }) => ({ topic, at: last(topic) })).sort((a, b) => a.at - b.at)[0].topic;
+    const lastAt = ({ questions }: PoolTopic) => Math.max(0, ...questions.map(({ id }) => answers[id]?.at ?? 0));
+    return turns.map(({ topic }) => ({ topic, at: lastAt(topic) })).sort((a, b) => a.at - b.at)[0].topic;
   }
   for (const { domain } of weakTopics(graded)) {
     const [most] = POOL_TOPICS.filter((topic) => topic.domain === domain && hasLeft(topic))

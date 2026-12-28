@@ -1,4 +1,4 @@
-import { cleanup, render, screen } from "@testing-library/react";
+import { cleanup, render, screen, waitFor } from "@testing-library/react";
 import { createMemoryRouter, RouterProvider } from "react-router";
 import { afterEach, beforeEach, describe, expect, it } from "vitest";
 import { buildTestCount, DIFFICULTY_LEVELS, getBankInfo, runPlace, savedRunBank } from "../src/data/questions";
@@ -88,7 +88,8 @@ describe("a test begun before it had that order", () => {
     await screen.findByRole("main", { name: `Question ${place + 1} of 27` });
     expect(place).not.toBe(11);
     expect(screen.getAllByRole("radio").findIndex((choice) => choice.getAttribute("aria-checked") === "true" || (choice as HTMLInputElement).checked)).toBe(2);
-    expect(loadActiveRun().run).toMatchObject({ currentIndex: place, currentQuestionId: id });
+    // It is saved after the page is drawn
+    await waitFor(() => expect(loadActiveRun().run).toMatchObject({ currentIndex: place, currentQuestionId: id }));
   });
 
   it("shows a finished one with the questions it had, in the new order", () => {

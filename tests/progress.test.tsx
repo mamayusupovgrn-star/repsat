@@ -91,9 +91,9 @@ describe("Test-day countdown and since-last-run", () => {
       </MemoryRouter>,
     );
 
-    // Two days: the day before the SAT counts no modules
+    // Five days: the last three count no modules
     const soon = new Date();
-    soon.setDate(soon.getDate() + 2);
+    soon.setDate(soon.getDate() + 5);
     const iso = [
       soon.getFullYear(),
       String(soon.getMonth() + 1).padStart(2, "0"),
@@ -107,8 +107,8 @@ describe("Test-day countdown and since-last-run", () => {
     });
 
     expect(screen.getByText(/days to go/)).toBeInTheDocument();
-    expect(screen.getByText(/0 of 3 modules/)).toBeInTheDocument();
-    expect(screen.getByRole("button", { name: /2 days to your SAT/ })).toHaveAttribute("aria-expanded", "true");
+    expect(screen.getByText(/0 of 1 module/)).toBeInTheDocument();
+    expect(screen.getByRole("button", { name: /5 days to your SAT/ })).toHaveAttribute("aria-expanded", "true");
     expect(window.localStorage.getItem(TEST_DATE_STORAGE_KEY)).toBe(iso);
 
     fireEvent.click(screen.getByRole("button", { name: "Change date" }));
@@ -124,7 +124,7 @@ describe("Test-day countdown and since-last-run", () => {
       { completedAtEpochMs: now.getTime() - 3 * 86_400_000 },
       { completedAtEpochMs: now.getTime() - 9 * 86_400_000 },
     ];
-    expect(buildPracticePlan(56, runs, now)).toEqual({ runsThisWeek: 2, runsAhead: 24 });
+    expect(buildPracticePlan(56, runs, now)).toEqual({ runsThisWeek: 2, runsAhead: 8 });
     expect(buildPracticePlan(1, [], now)).toEqual({ runsThisWeek: 0, runsAhead: 1 });
   });
 

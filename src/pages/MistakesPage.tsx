@@ -75,7 +75,7 @@ export function MistakesPage() {
           <p className="a-lede">
             {piledUp
               ? "Get a question right three times and it's learned. With this many, each one waits its turn."
-              : `A miss comes back ${missReturns(view.today) === "tomorrow" ? "the next day" : "in a day or two"}, 3 days later, then 7 days after that. Get it right all three times and it's learned.`}
+              : `A miss comes back ${missReturns(view.today) === "in a day or two" ? "in a day or two" : "the next day"}, 3 days later, then 7 days after that. Get it right all three times and it's learned.`}
           </p>
         </div>
       </div>

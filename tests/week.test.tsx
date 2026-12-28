@@ -105,8 +105,14 @@ describe("this week", () => {
     saveCompletedRun({ ...validRun("short", at(12)), build: "easy-short-1" });
     saveCompletedRun(validRun("set", at(12)));
     show("/app");
-    expect(screen.getByText("1 of 3 modules")).toBeInTheDocument();
-    expect(screen.getByText("At 3 full modules a week, about 23 more fit before test day.")).toBeInTheDocument();
+    expect(screen.getByText("1 module done")).toBeInTheDocument();
+    expect(screen.getByText("At one full module a week, about 8 more fit before test day.")).toBeInTheDocument();
+    // The last days are for a light review
+    cleanup();
+    saveTestDate("2027-01-15");
+    show("/app");
+    expect(screen.queryByText("This week")).toBeNull();
+    expect(screen.getByText("Registration")).toBeInTheDocument();
   });
 });
 

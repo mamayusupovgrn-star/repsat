@@ -3,6 +3,7 @@ import { WORDS } from "../data/words";
 import { WORDS_STORAGE_KEY } from "../storage/storage-schema";
 import { addDays, ISO_DAY, toIsoDay } from "./dates";
 import { loadMistakes, NEXT_GAP } from "./mistakes";
+import { isLastDays } from "./test-days";
 
 export interface WordEntry {
   /** Times it was known in a row; learned at 3, or when it was known at first sight */
@@ -60,9 +61,13 @@ export function answerWord(word: string, knew: boolean, now: Date): WordEntry {
   return entry;
 }
 
-/** The words answered today, and the ones left up to the limit: those that come back first, then new ones */
-export function wordsToday(now: Date, limit = WORDS_A_DAY) {
+/**
+ * The words answered today, and the ones left up to the limit: those that come back first, then new ones. In the last
+ * days before the SAT, new ones are only for whoever asks for more.
+ */
+export function wordsToday(now: Date, asked?: number) {
   const today = toIsoDay(now);
+  const limit = asked ?? WORDS_A_DAY;
   const saved = loadWords();
   const answered = WORDS.filter(([word]) => saved[word] && toIsoDay(new Date(saved[word].at)) === today);
   const due = WORDS.filter(([word]) => saved[word] && saved[word].right < 3 && saved[word].dueOn <= today).sort(
@@ -74,7 +79,7 @@ export function wordsToday(now: Date, limit = WORDS_A_DAY) {
   const mistakes = loadMistakes();
   const missed = ([, , , ...ids]: (typeof WORDS)[number]) => ids.some((id) => id in mistakes);
   // The words of missed questions before the others
-  const fresh = WORDS.filter(([word]) => !saved[word]).sort((a, b) => Number(missed(b)) - Number(missed(a)));
+  const fresh = asked === undefined && isLastDays(today) ? [] : WORDS.filter(([word]) => !saved[word]).sort((a, b) => Number(missed(b)) - Number(missed(a)));
   return {
     done: answered.length,
     /** What the words that come back ask */

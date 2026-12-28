@@ -232,8 +232,13 @@ describe("both subjects", () => {
     expect(steps()[1]).toBe("Boundaries10 questions");
   });
 
+  /** No skill of Math is new: the others are known and strong */
+  const knowsMath = (...but: string[]) =>
+    FULL_TOPICS.filter(({ section, slug }) => section === "math" && !but.includes(slug)).forEach(({ slug }) => practiced(slug, 0, 10, 10, NOW - 20 * 86_400_000));
+
   it("bring the weakest three skills in turn, so none of them takes every day", () => {
     const weak = ["linear-functions", "circles", "percentages", "area-and-volume"];
+    knowsMath(...weak);
     // Weakest first, and the weakest was practiced last
     weak.forEach((slug, i) => practiced(slug, 0, 10, i + 2, YESTERDAY - i * 86_400_000));
     practiced("words-in-context", 0, 10, 10, NOW - 9 * 86_400_000);
@@ -248,7 +253,25 @@ describe("both subjects", () => {
     expect(days).toEqual(["percentages", "circles", "linear-functions", "percentages"]);
   });
 
+  it("are weak skills and ones not practiced yet in turn", () => {
+    const at = (days: number) => NOW - days * 86_400_000;
+    practiced("linear-functions", 0, 10, 2, at(9));
+    practiced("circles", 0, 10, 3, at(7));
+    practiced("percentages", 0, 10, 3, at(5));
+    practiced("words-in-context", 0, 10, 10, YESTERDAY);
+    show("/app");
+    // The last one was new: a weak one has its turn
+    expect(steps()[1]).toBe("Linear functions10 questions");
+    practiced("linear-functions", 10, 20, 2, at(3));
+    show("/app");
+    // The last one was not: a new one
+    const next = steps()[1].replace("10 questions", "");
+    expect(["Linear functions", "Circles", "Percentages"]).not.toContain(next);
+    expect(FULL_TOPICS.find(({ skill }) => skill === next)!.section).toBe("math");
+  });
+
   it("change to the next lowest skill when only one is weak", () => {
+    knowsMath("linear-functions", "circles", "percentages");
     practiced("linear-functions", 0, 10, 4);
     practiced("circles", 0, 10, 9, YESTERDAY - 86_400_000);
     practiced("percentages", 0, 10, 10, YESTERDAY - 2 * 86_400_000);

@@ -67,14 +67,16 @@ const WEEK_MS = 7 * 86_400_000;
 /**
  * The test to take today, never one already taken: the sets, then a full practice test. In the week after a full
  * one, medium tests, which are nearest to the real mix. It starts with the section taken least, unless told another.
+ * `kind` asks for a full one before the sets are done, or for a module after them.
  */
-export function nextUp(runs: CompletedRunRecord[], tests: PracticeTest[], now: Date, first = suggestSection(runs, now)): NextUp {
+export function nextUp(runs: CompletedRunRecord[], tests: PracticeTest[], now: Date, first = suggestSection(runs, now), kind?: "module" | "full" | null): NextUp {
   if (tests.some((test) => test.completedAtEpochMs === undefined)) return { kind: "full", underway: true };
+  if (kind === "full") return { kind, underway: false };
   const sections: SectionType[] = [first, otherSection(first)];
   const tookFull = tests.some(
     (test) => test.sections.length === 2 && (test.completedAtEpochMs ?? 0) >= now.getTime() - WEEK_MS,
   );
-  for (const build of tookFull ? [null, "medium-module-1"] : [null]) {
+  for (const build of tookFull || kind === "module" ? [null, "medium-module-1"] : [null]) {
     for (const section of sections) {
       const test = nextTest(runs, section, build);
       if (test) return { kind: "test", section, moduleNumber: test.moduleNumber, build: test.build };

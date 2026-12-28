@@ -8,8 +8,8 @@ import {
   saveTestDate,
 } from "../../storage/storage-service";
 
-/** Full modules a week the plan aims for */
-export const WEEKLY_RUN_GOAL = 3;
+/** Full modules a week the plan aims for: the one Today asks for */
+export const WEEKLY_RUN_GOAL = 1;
 
 export interface PracticePlan {
   /** Full modules finished since Monday; a full practice test has four */
@@ -110,7 +110,7 @@ export function TestDateCard({ runs, testDate, onTestDate, open, onOpen, chipRef
       >
         <CalendarDays size={16} strokeWidth={1.75} aria-hidden="true" />
         {chipLabel}
-        {plan && days !== null && days > 1 && <WeekDots done={plan.runsThisWeek} />}
+        {plan && days !== null && days > 3 && <WeekDots done={plan.runsThisWeek} />}
         <ChevronDown size={16} strokeWidth={1.75} aria-hidden="true" className="rs-chip-chev" />
       </button>
 
@@ -139,18 +139,19 @@ export function TestDateCard({ runs, testDate, onTestDate, open, onOpen, chipRef
               {/* The day before is for rest, not for one more module */}
               {days > 1 && plan && (
                 <>
-                  <div className="rs-panel-stat">
-                    <p className="rs-label">This week</p>
-                    <p className="rs-stat">
-                      <WeekDots done={plan.runsThisWeek} />
-                      {Math.min(plan.runsThisWeek, WEEKLY_RUN_GOAL)} of {WEEKLY_RUN_GOAL} modules
-                    </p>
-                    <p className="rs-panel-note">
-                      At {WEEKLY_RUN_GOAL} full modules a week, about {plan.runsAhead} more{" "}
-                      {plan.runsAhead === 1 ? "fits" : "fit"} before test day.
-                    </p>
-                  </div>
-
+                  {/* The last days are for a light review */}
+                  {days > 3 && (
+                    <div className="rs-panel-stat">
+                      <p className="rs-label">This week</p>
+                      <p className="rs-stat">
+                        <WeekDots done={plan.runsThisWeek} />
+                        {plan.runsThisWeek === 0 ? "0 of 1 module" : `${plan.runsThisWeek} ${plan.runsThisWeek === 1 ? "module" : "modules"} done`}
+                      </p>
+                      <p className="rs-panel-note">
+                        At one full module a week, about {plan.runsAhead} more {plan.runsAhead === 1 ? "fits" : "fit"} before test day.
+                      </p>
+                    </div>
+                  )}
                   <RegistrationStat testDate={testDate} now={now} />
                 </>
               )}

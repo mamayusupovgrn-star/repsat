@@ -13,6 +13,7 @@ import { nextSet, nextUp } from "./next-test";
 import { loadSatDays, satMoment } from "./sat-days";
 import { gradeAll } from "./stats";
 import { isTaken, listTests, testResult } from "./test-list";
+import { isFullTestTime, isLastDays, testToAsk } from "./test-days";
 import { lastGiven, loadTopicAnswers, nextLeft, type SavedTopicAnswers } from "./topic-answers";
 import { otherSection, suggestSection } from "./today";
 import { isMeasured, skillToPractice } from "./weak-skills";
@@ -118,7 +119,7 @@ function dayQuestions(runs: CompletedRunRecord[], now: Date): { steps: PlanStep[
   steps.push({
     key: "daily",
     title: "Daily question",
-    side: daily ? (daily.correct ? "Right" : { tomorrow: "Back tomorrow", "in a day or two": "Back soon", later: "Back later" }[missReturns(today)]) : questions(1),
+    side: daily ? (daily.correct ? "Right" : { tomorrow: "Back tomorrow", "in a day or two": "Back soon", later: "Back later", "after your SAT": "Back later" }[missReturns(today)]) : questions(1),
     done: daily ? 1 : 0,
     total: 1,
     to: "/daily",
@@ -156,9 +157,10 @@ function dayQuestions(runs: CompletedRunRecord[], now: Date): { steps: PlanStep[
   const graded = gradeAll(runs, answers, loadDailyAnswers());
   const least = suggestSection(runs, now);
   const unknown = [least, otherSection(least)].find((section) => !isMeasured(graded, section) && nextSet(runs, section));
-  const next = nextUp(runs, tests, now, unknown);
+  const ask = testToAsk(today);
+  const next = nextUp(runs, tests, now, unknown, ask ?? (!unknown && isFullTestTime(today) ? "full" : null));
   const size = next.kind === "full" ? 2 * (MODULE_SPEC.rw.questions + MODULE_SPEC.math.questions) : MODULE_SPEC[next.section].questions;
-  const more: MoreToDo =
+  const test: MoreToDo =
     next.kind === "full"
       ? { title: "Full practice test", time: "2 h 14 min", to: "/practice#test" }
       : {
@@ -167,12 +169,14 @@ function dayQuestions(runs: CompletedRunRecord[], now: Date): { steps: PlanStep[
           run: moduleRunUrl(next.section, "timed", next.moduleNumber, next.build),
         };
 
+  const more = isLastDays(today) ? null : test;
+
   const practiced = practicedOn(today, answers);
   const count = practiced.reduce((sum, skill) => sum + skill.count, 0);
   const lastSkill = practiced.at(0)?.topic;
   const { practice } = dayShare(queue, today);
   // A pile of mistakes leaves no room for new skill questions
-  if (practice === 0 && !unknown) return { steps, more };
+  if (practice === 0 && !unknown && !ask) return { steps, more };
   const finished = count >= practice;
   // Goes on with the skill that was started today. The sections take turns, a day each, or the weaker one would take
   // every day; with nothing weak in its turn, the other one goes on.
@@ -180,13 +184,14 @@ function dayQuestions(runs: CompletedRunRecord[], now: Date): { steps: PlanStep[
   const skill =
     practice > 0 && lastSkill && (finished || lastSkill.questions.some(({ id }) => !answers[id]))
       ? lastSkill
-      : unknown
+      : unknown || ask
         ? undefined
         : ((turn && skillToPractice(graded.filter(({ section }) => section !== turn), answers)) ?? skillToPractice(graded, answers));
   if (!skill) {
-    // Too little is known about a section, or nothing is weak: a module shows where the student stands
-    const underway = left !== null && more.run === moduleRunUrl(left.runType, left.timingMode, left.moduleNumber, left.build);
-    return { steps: [...steps, { key: "test", title: more.title, side: questions(size), done: 0, total: size, to: more.to, run: more.run, underway }], more: null };
+    if (!unknown && !more) return { steps, more };
+    // The week's test. Or too little is known about a section, or nothing is weak: a module shows where the student stands.
+    const underway = left !== null && test.run === moduleRunUrl(left.runType, left.timingMode, left.moduleNumber, left.build);
+    return { steps: [...steps, { key: "test", title: test.title, side: questions(size), done: 0, total: size, to: test.to, run: test.run, underway }], more: null };
   }
   steps.push({
     key: "skill",
