@@ -13,7 +13,7 @@ import { loadDailyAttempts } from "../progress/daily";
 import { toIsoDay } from "../progress/dates";
 import { findQuestionInfo, getBankInfo, moduleRunUrl } from "../data/questions";
 import { loadPracticeTests, testName } from "../practice-test/store";
-import { loadMistakes, todaysReviews } from "../progress/mistakes";
+import { DAILY_REVIEWS, loadMistakes, todaysReviews } from "../progress/mistakes";
 import { buildDomainStats } from "../progress/stats";
 import { loadDailyAnswers } from "../progress/daily-answers";
 import { isTaken, listTests, testResult } from "../progress/test-list";
@@ -71,7 +71,6 @@ export function TodayPage() {
   const moment = over ? null : satMoment(testDate, view.today);
   // Read again when the date changes: the days around the SAT ask for fewer
   const { ids, done, waiting } = todaysReviews(view.queue, view.today);
-  const wait = waiting > 0 ? `${waiting} more can wait until tomorrow` : null;
   const mistakes = (count: number) => `${count} ${count === 1 ? "mistake" : "mistakes"}`;
   let reviews: PlanItem = {
     key: "mistakes",
@@ -84,12 +83,12 @@ export function TodayPage() {
     reviews = {
       key: "mistakes",
       title: `Review ${mistakes(ids.length)}`,
-      note: wait ?? "Questions you missed, back for another try",
+      note: waiting > 0 ? `${DAILY_REVIEWS} a day is enough, the oldest first` : "Questions you missed, back for another try",
       done: false,
       to: "/mistakes/review?today=1",
     };
   } else if (done > 0) {
-    reviews = { key: "mistakes", title: `${mistakes(done)} reviewed`, note: wait ?? "Nothing else is due today", done: true, to: "/mistakes" };
+    reviews = { key: "mistakes", title: `${mistakes(done)} reviewed`, note: waiting > 0 ? "That's enough for today" : "Nothing else is due today", done: true, to: "/mistakes" };
   }
 
   const { next } = view;

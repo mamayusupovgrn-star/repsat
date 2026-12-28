@@ -157,7 +157,8 @@ describe("reviews a day", () => {
     addMistakes(ids, today);
     show("/app");
     const link = screen.getByRole("link", { name: /Review 10 mistakes/ });
-    expect(link).toHaveTextContent("3 more can wait until tomorrow");
+    // Tomorrow has ten again, not all the rest
+    expect(link).toHaveTextContent("10 a day is enough, the oldest first");
     expect(link).toHaveAttribute("href", "/mistakes/review?today=1");
     expect(screen.getByLabelText("10 due")).toBeInTheDocument();
     cleanup();
@@ -165,9 +166,14 @@ describe("reviews a day", () => {
     for (const id of ids.slice(0, 10)) answerMistake(id, true, today);
     show("/app");
     const done = within(screen.getByRole("list", { name: "The rest of today" })).getByRole("link", { name: /10 mistakes reviewed/ });
-    expect(done).toHaveTextContent("3 more can wait until tomorrow");
+    expect(done).toHaveTextContent("That's enough for today");
     expect(screen.getByText("Up next · 1 of 3 done")).toBeInTheDocument();
     expect(screen.queryByLabelText(/ due$/)).toBeNull();
+    cleanup();
+
+    show("/mistakes/review?today=1");
+    expect(screen.getByRole("heading", { level: 1, name: "Done for today. Nice work." })).toBeInTheDocument();
+    expect(screen.getByText("The rest come up in the days after, the oldest first.")).toBeInTheDocument();
   });
 
   it("open as ten questions", () => {
