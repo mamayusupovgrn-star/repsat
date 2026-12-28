@@ -11,7 +11,7 @@
       "skill": "words-in-context",
       "difficulty": "easy",
       "type": "mcq",
-      "passage": "For years, the botanical illustrations of nineteenth-century naturalist Ellen Hutchins remained largely forgotten in provincial archives, overshadowed by collections published under the names of male correspondents. Only after curators compiled letters showing how closely taxonomists had relied on her drawings did museums begin to grant her work overdue ______.",
+      "passage": "For many years, few people outside botany knew the name of Ellen Hutchins, an Irish botanist who died in 1815, even though a leading expert on seaweeds had included seven of her drawings in one of his books. More recently, Hutchins has received wider ______: a festival is held in her memory every year, and in 2022 a university building was named after her.",
       "prompt": "Which choice completes the text with the most logical and precise word?",
       "choices": [
         {
@@ -32,7 +32,7 @@
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Choice B (\"recognition,\" meaning public acknowledgment of achievement) directly contrasts with Hutchins's work being \"largely forgotten\" and \"overshadowed.\" Choices A, C, and D do not fit the sense of scholarly credit being restored."
+      "explanation": "Choice B (\"recognition,\" meaning public acknowledgment of achievement) fits because a yearly festival and a building named after Hutchins both honor a botanist whom few people once knew. Choices A, C, and D do not describe honors of this kind."
     },
     {
       "id": "RW2-02",
@@ -71,7 +71,7 @@
       "skill": "words-in-context",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "Art historians reviewing teaching notes from Bauhaus weaver Anni Albers observe that she wrote in an unusually ______ style when describing industrial looms: rather than cluttering her notes with florid metaphors, she laid out warp tensions and fiber counts in crisp, plain steps.",
+      "passage": "Art historians reviewing teaching notes from weaver Greta Halloran observe that she wrote in an unusually ______ style when describing industrial looms: rather than cluttering her notes with florid metaphors, she laid out warp tensions and fiber counts in crisp, plain steps.",
       "prompt": "Which choice completes the text with the most logical and precise word?",
       "choices": [
         {
@@ -131,7 +131,7 @@
       "skill": "text-structure-and-purpose",
       "difficulty": "easy",
       "type": "mcq",
-      "passage": "Before electric refrigerators reached rural dairies in the 1920s, Vermont farmsteads carved foot-thick blocks from frozen ponds every January, dragging them by sled into sawdust-insulated icehouses. Because melting slowed inside compacted pine shavings, ice harvested in deep winter kept butter firm well into August heat waves.",
+      "passage": "Before electric refrigerators became common on farms, Vermont farmsteads carved foot-thick blocks from frozen ponds every January, dragging them by sled into sawdust-insulated icehouses. Because melting slowed inside compacted pine shavings, ice harvested in deep winter kept butter firm well into August heat waves.",
       "prompt": "Which choice best states the main purpose of the text?",
       "choices": [
         {
@@ -144,7 +144,7 @@
         },
         {
           "id": "C",
-          "text": "To argue that Vermont farmers resisted adopting mechanical refrigeration during the 1920s"
+          "text": "To argue that Vermont farmers resisted adopting mechanical refrigeration"
         },
         {
           "id": "D",
@@ -221,7 +221,7 @@
       "skill": "text-structure-and-purpose",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Every spring, millions of painted lady butterflies undertake a multigenerational flight stretching from tropical West Africa across the Sahara and the Mediterranean into northern Europe. Because individual butterflies live only a few weeks, no single insect completes the entire circuit alone. Yet captive butterflies reared under constant European laboratory temperatures still orient consistently northward when placed inside flight simulators, suggesting that migratory compass direction is encoded genetically rather than learned from older cohorts.",
+      "passage": "Every year, painted lady butterflies undertake a multigenerational migration from Africa across the Mediterranean into northern Europe and back. Because individual butterflies live only a few weeks, no single insect completes the entire circuit alone. Yet butterflies that were reared in a laboratory and placed inside flight simulators in autumn headed south, suggesting that the direction of migration is inherited rather than learned from older butterflies.",
       "prompt": "Which choice best states the function of the second sentence (\"Because individual... circuit alone\") in the text as a whole?",
       "choices": [
         {
@@ -657,7 +657,7 @@
       "skill": "boundaries",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "Early astronomers observing Saturn through brass telescopes struggled to interpret the glowing ovals flanking the ______ it was Christiaan Huygens who realized in 1655 that those shifting projections formed a flat, detached ring.",
+      "passage": "Early astronomers observing Saturn through telescopes struggled to interpret the glowing ovals flanking the ______ it was Christiaan Huygens who explained in 1659 that those shifting projections were parts of a flat, detached ring.",
       "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
       "choices": [
         {
@@ -678,7 +678,7 @@
         }
       ],
       "correctAnswer": "C",
-      "explanation": "Two full independent clauses (\"Early astronomers...\" and \"it was Christiaan Huygens who realized...\") cannot be joined by a comma alone (Choice B), by \"and\" without a comma (Choice A), or without punctuation (Choice D). Choice C properly separates the two related independent clauses with a semicolon."
+      "explanation": "Two full independent clauses (\"Early astronomers...\" and \"it was Christiaan Huygens who explained...\") cannot be joined by a comma alone (Choice B), by \"and\" without a comma (Choice A), or without punctuation (Choice D). Choice C properly separates the two related independent clauses with a semicolon."
     },
     {
       "id": "RW2-21",
@@ -747,7 +747,7 @@
       "skill": "transitions",
       "difficulty": "easy",
       "type": "mcq",
-      "passage": "In East Africa, birds called honeyguides lead people to wild bees' nests that are hidden high in trees. The people drive the bees away with smoke and take the honey. ______ they leave some of the wax behind for the birds, which like to eat it.",
+      "passage": "In northern Mozambique, birds called honeyguides lead people to wild bees' nests that are hidden high in trees. The people drive the bees away with smoke and take the honey. ______ they leave some of the wax behind for the birds, which like to eat it.",
       "prompt": "Which choice completes the text with the most logical transition?",
       "choices": [
         {
@@ -777,7 +777,7 @@
       "skill": "transitions",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "Classical violin luthiers have spent three centuries admiring the varnish formulas of Antonio Stradivari, often crediting secret spruce sap mixtures for a violin's concert-hall projection. ______ X-ray tomography tests in 2021 revealed that wood density uniformity from slow alpine tree growth accounts for most tonal clarity, regardless of surface polish.",
+      "passage": "Violin makers have long admired the varnish that Antonio Stradivari used in the seventeenth and eighteenth centuries, often crediting a secret recipe for the rich sound of his violins. ______ a 2008 study that used CT scans found that the wood of several old Italian violins was unusually even in density, which suggests that the wood itself may matter more than the varnish.",
       "prompt": "Which choice completes the text with the most logical transition?",
       "choices": [
         {
@@ -798,7 +798,7 @@
         }
       ],
       "correctAnswer": "D",
-      "explanation": "Choice D (\"However,\") signals the sharp contrast between traditional focus on varnish recipes and modern X-ray evidence pointing to wood density instead. Choices A, C, and B incorrectly imply continuation, addition, or consequence."
+      "explanation": "Choice D (\"However,\") signals the sharp contrast between traditional focus on varnish recipes and modern evidence from CT scans pointing to the wood instead. Choices A, C, and B incorrectly imply continuation, addition, or consequence."
     },
     {
       "id": "RW2-25",
@@ -837,12 +837,12 @@
       "skill": "rhetorical-synthesis",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "While researching urban canopy programs, a student has taken the following notes:\n\n• Between 2016 and 2022, city foresters planted 14,000 shade trees across two heat-prone neighborhoods in Phoenix, Arizona.\n• Satellite thermal imagery showed street-level asphalt temperatures dropped by 3.4 °C along blocks shaded by mature mesquite trees.\n• Newly planted saplings along barren avenues cut asphalt temperatures by less than 0.4 °C during their first three summers.\n• Researchers advise cities that plant saplings to build shaded shelters for pedestrians as well.",
+      "passage": "While researching urban canopy programs, a student has taken the following notes:\n\n• Between 2016 and 2022, city foresters planted 14,000 shade trees across two heat-prone neighborhoods in the desert city of Palo Seco.\n• Satellite thermal imagery showed street-level asphalt temperatures dropped by 3.4 °C along blocks shaded by mature mesquite trees.\n• Newly planted saplings along barren avenues cut asphalt temperatures by less than 0.4 °C during their first three summers.\n• Researchers say that cities planting saplings should also build shaded shelters for pedestrians.",
       "prompt": "The student wants to contrast the immediate cooling effect of mature trees with that of newly planted saplings. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
       "choices": [
         {
           "id": "A",
-          "text": "Foresters planted 14,000 shade trees in two hot neighborhoods in Phoenix, and researchers advised building shelters as well."
+          "text": "Foresters planted 14,000 shade trees in two hot neighborhoods in Palo Seco, and researchers advised building shelters as well."
         },
         {
           "id": "B",

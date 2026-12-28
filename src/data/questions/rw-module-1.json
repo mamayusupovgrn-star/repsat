@@ -130,7 +130,7 @@
       "skill": "boundaries",
       "difficulty": "easy",
       "type": "mcq",
-      "passage": "Astrophysicist Dr. Carmen Delgado spent six years cataloging faint dwarf galaxies orbiting the Andromeda ______ her survey eventually doubled the count of known satellite systems in that neighborhood.",
+      "passage": "Astrophysicist Dr. Carmen Delgado spent six years cataloging faint dwarf galaxies orbiting the Lantern ______ her survey eventually doubled the count of known satellite systems in that neighborhood.",
       "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
       "choices": [
         {
@@ -250,7 +250,7 @@
       "skill": "words-in-context",
       "difficulty": "easy",
       "type": "mcq",
-      "passage": "Biologists once assumed drifting larvae of deep-sea vent tube worms settled onto ocean-floor rocks purely by random currents. Yet submersible video traps revealed that microscopic larvae attach exclusively after warm hydrogen sulfide plumes begin seeping from fresh basalt cracks, indicating that larval colonization is far from ______.",
+      "passage": "It might seem that the drifting larvae of deep-sea tube worms settle wherever random currents happen to carry them. Yet when researchers placed blocks of rock near vents on the ocean floor, the larvae of two species settled only on blocks where a third species of tube worm was already living, indicating that their choice of a home is far from ______.",
       "prompt": "Which choice completes the text with the most logical and precise word?",
       "choices": [
         {
@@ -271,7 +271,7 @@
         }
       ],
       "correctAnswer": "D",
-      "explanation": "Choice D (\"haphazard,\" meaning occurring by pure chance) logically completes \"far from ______,\" reinforcing the passage's contrast between \"purely by random currents\" and chemical targeting of sulfide plumes. Choices A, B, and C fail to contrast with randomness."
+      "explanation": "Choice D (\"haphazard,\" meaning occurring by pure chance) logically completes \"far from ______,\" reinforcing the passage's contrast between larvae that settle \"wherever random currents happen to carry them\" and larvae that settle only on certain blocks. Choices A, B, and C fail to contrast with randomness."
     },
     {
       "id": "RW1-09",
@@ -280,28 +280,28 @@
       "skill": "cross-text-connections",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "Text 1\nHistorian Hannah Lindqvist contends that iron nails and blades recovered from medieval Norse farmsteads in southern Greenland must have come overwhelmingly from European trade ships. Because timber was scarce across Greenland's treeless fjords, she reasons that local households lacked enough charcoal to smelt bog iron reliably.\n\nText 2\nMetallurgist Tariq Al-Mansoor has excavated two smithies in Greenland. The waste that smelting left there contains traces of titanium that are unique to local bog ore. Nearby are underground pits in which the smiths slowly turned willow roots into charcoal. Al-Mansoor concludes that domestic smelting supplied a substantial share of everyday farm tools.",
+      "passage": "Text 1\nHistorian Hannah Lindqvist contends that iron nails and blades recovered from medieval Norse farmsteads on the island of Hvaley must have come overwhelmingly from European trade ships. Because timber was scarce across Hvaley's treeless fjords, she reasons that local households lacked enough charcoal to smelt bog iron reliably.\n\nText 2\nMetallurgist Tariq Al-Mansoor has excavated two smithies on Hvaley. The waste that smelting left there contains traces of titanium that are unique to local bog ore. Nearby are underground pits in which the smiths slowly turned willow roots into charcoal. Al-Mansoor concludes that domestic smelting supplied a substantial share of everyday farm tools.",
       "prompt": "Based on the texts, how would Al-Mansoor (Text 2) most likely respond to Lindqvist's claim (Text 1)?",
       "choices": [
         {
           "id": "A",
-          "text": "Smiths in Greenland probably worked with iron ore that had been brought from Europe rather than with local ore."
+          "text": "Smiths on Hvaley probably worked with iron ore that had been brought from Europe rather than with local ore."
         },
         {
           "id": "B",
-          "text": "Households in Greenland may have had enough charcoal, but they lacked the iron ore that smelting requires."
+          "text": "Households on Hvaley may have had enough charcoal, but they lacked the iron ore that smelting requires."
         },
         {
           "id": "C",
-          "text": "Households in Greenland were able to smelt local iron, since they had a source of charcoal other than timber."
+          "text": "Households on Hvaley were able to smelt local iron, since they had a source of charcoal other than timber."
         },
         {
           "id": "D",
-          "text": "Farms in Greenland needed so few iron tools that trade ships could easily supply almost all of them."
+          "text": "Farms on Hvaley needed so few iron tools that trade ships could easily supply almost all of them."
         }
       ],
       "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. Lindqvist reasons that households without timber could not have had enough charcoal to smelt iron. Al-Mansoor found pits in which charcoal was made from willow roots, along with waste from smelting local ore. Choice A is incorrect because the traces of titanium are unique to ore from Greenland. Choice B is incorrect because Text 2 shows that both charcoal and local ore were used. Choice D is incorrect because Al-Mansoor concludes that many everyday farm tools were made in Greenland."
+      "explanation": "Choice C is the best answer. Lindqvist reasons that households without timber could not have had enough charcoal to smelt iron. Al-Mansoor found pits in which charcoal was made from willow roots, along with waste from smelting local ore. Choice A is incorrect because the traces of titanium are unique to ore from Hvaley. Choice B is incorrect because Text 2 shows that both charcoal and local ore were used. Choice D is incorrect because Al-Mansoor concludes that many everyday farm tools were made on Hvaley."
     },
     {
       "id": "RW1-10",
@@ -340,7 +340,7 @@
       "skill": "words-in-context",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "On several eighteenth-century orchestral manuscripts, heavy black carbon smudges completely hid scratched-out violin passages underneath, leaving editors unable to tell what the composer originally drafted. By scanning the paper with X-ray fluorescence to map trace copper in the earlier ink, conservation scientists made those buried melodic phrases clearly ______ once again.",
+      "passage": "On several eighteenth-century orchestral manuscripts, heavy black carbon smudges completely hid scratched-out violin passages underneath, leaving editors unable to tell what the composer originally drafted. By scanning the paper with X-ray fluorescence to map the iron in the earlier ink, conservation scientists made those buried melodic phrases clearly ______ once again.",
       "prompt": "Which choice completes the text with the most logical and precise word?",
       "choices": [
         {
@@ -430,7 +430,7 @@
       "skill": "central-ideas-and-details",
       "difficulty": "easy",
       "type": "mcq",
-      "passage": "Along rocky Pacific coves, sea otters dive repeatedly to pry spiny purple sea urchins from crevices between boulders. Where local otter populations remain abundant, urchins stay tucked inside shelters eating drifting seaweed scraps rather than mowing down living kelp stalks. When otters disappear from a cove, hungry urchins swarm open reef rock and strip tall kelp canopies down to bare stone within months.",
+      "passage": "Along rocky Pacific coves, sea otters dive repeatedly to pry spiny purple sea urchins from crevices between boulders. Where local otter populations remain abundant, urchins stay tucked inside shelters eating drifting seaweed scraps rather than mowing down living kelp stalks. When otters disappear from a cove, hungry urchins swarm open reef rock and can strip tall kelp canopies down to bare stone within a few years.",
       "prompt": "According to the text, how do sea otters help preserve rocky-reef kelp canopies?",
       "choices": [
         {
@@ -658,7 +658,7 @@
       "skill": "boundaries",
       "difficulty": "easy",
       "type": "mcq",
-      "passage": "First patented in 1903 by inventor Mary Anderson, the mechanical windshield ______ initially dismissed by skeptics as an unnecessary distraction, soon became indispensable equipment on nearly every motorcar.",
+      "passage": "Patented in 1903 by inventor Mary Anderson, the mechanical windshield ______ initially dismissed by skeptics as an unnecessary distraction, became standard equipment on many cars within two decades.",
       "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
       "choices": [
         {
@@ -679,7 +679,7 @@
         }
       ],
       "correctAnswer": "B",
-      "explanation": "The nonessential participial phrase \"initially dismissed by skeptics as an unnecessary distraction\" separates the subject (\"the mechanical windshield wiper\") from its verb (\"soon became\") and ends with a comma. Standard punctuation requires a matching opening comma after \"wiper\" (Choice B)."
+      "explanation": "The nonessential participial phrase \"initially dismissed by skeptics as an unnecessary distraction\" separates the subject (\"the mechanical windshield wiper\") from its verb (\"became\") and ends with a comma. Standard punctuation requires a matching opening comma after \"wiper\" (Choice B)."
     },
     {
       "id": "RW1-20",

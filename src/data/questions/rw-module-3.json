@@ -41,7 +41,7 @@
       "skill": "words-in-context",
       "difficulty": "easy",
       "type": "mcq",
-      "passage": "Glaciologists studying Antarctica's Dry Valleys observe that seasonal winds descending from polar plateaus blow so dry that exposed snowbanks vanish directly into water vapor without passing through a liquid state—an abrupt phase transition that leaves gravelly valley floors almost ______ of standing puddles.",
+      "passage": "Glaciologists studying Antarctica's Dry Valleys observe that seasonal winds descending from polar plateaus blow so dry that exposed snowbanks vanish directly into water vapor without passing through a liquid state—an abrupt phase transition that leaves gravelly valley floors almost ______ of snow.",
       "prompt": "Which choice completes the text with the most logical and precise word?",
       "choices": [
         {
@@ -62,7 +62,7 @@
         }
       ],
       "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. The snow turns directly into vapor without melting, so there is almost no liquid water, and the valley floors are nearly \"devoid of,\" or without, puddles. Choice A is incorrect because snow that never melts would not fill the valleys with puddles. Choice B is incorrect because it makes no sense to say that valley floors are typical of puddles. Choice D is incorrect because the text explains why there are no puddles, not what the valley floors are able to do."
+      "explanation": "Choice C is the best answer. The snowbanks turn directly into vapor and vanish, so the valley floors are nearly \"devoid of,\" or without, snow. Choice A is incorrect because snow that vanishes would not leave the valley floors full of it. Choice B is incorrect because it makes no sense to say that valley floors are typical of snow. Choice D is incorrect because the text explains why there is so little snow, not what the valley floors are able to do."
     },
     {
       "id": "RW3-03",
@@ -544,7 +544,7 @@
       "skill": "boundaries",
       "difficulty": "easy",
       "type": "mcq",
-      "passage": "Self-taught engineer Emily Warren Roebling stepped in to manage daily structural inspections on the Brooklyn Bridge after her husband became bedridden in ______ her steady leadership kept the work going until the bridge opened in 1883.",
+      "passage": "Self-taught engineer Emily Warren Roebling stepped in to help direct the construction of the Brooklyn Bridge after her husband became bedridden in ______ her steady leadership kept the work going until the bridge opened in 1883.",
       "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
       "choices": [
         {
@@ -694,7 +694,7 @@
       "skill": "boundaries",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "The 1952 X-ray diffraction photograph known as Photo 51—captured by chemist Rosalind Franklin and doctoral researcher Raymond Gosling at King's College ______ the crisp X-shaped pattern proving DNA adopts a helical geometry.",
+      "passage": "The 1952 X-ray diffraction photograph known as Photo 51—captured by chemist Rosalind Franklin and doctoral researcher Raymond Gosling at King's College ______ a crisp X-shaped pattern that was strong evidence that DNA is a helix.",
       "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
       "choices": [
         {
@@ -784,7 +784,7 @@
       "skill": "transitions",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "Building inspectors traditionally assumed heavy timber columns lose structural strength rapidly during high-rise fires. ______ full-scale furnace trials show that a thin outer crust chars into dense carbon insulation, protecting the load-bearing wood core for hours.",
+      "passage": "Many people assume that heavy timber columns lose their strength quickly in a building fire. ______ furnace tests show that the outer layer of a thick column turns into char, which can protect the wood inside for an hour or more.",
       "prompt": "Which choice completes the text with the most logical transition?",
       "choices": [
         {
@@ -805,7 +805,7 @@
         }
       ],
       "correctAnswer": "C",
-      "explanation": "Choice C (\"However,\") signals the direct contrast between inspectors' traditional assumption of rapid failure and furnace data showing outer charring actually insulates and preserves structural strength. Choices A, B, and D express result, similarity, or example rather than opposition."
+      "explanation": "Choice C (\"However,\") signals the direct contrast between the common assumption that the columns fail quickly and the furnace tests, which show that a layer of char protects the wood inside. Choices A, B, and D express result, similarity, or example rather than opposition."
     },
     {
       "id": "RW3-25",
@@ -844,12 +844,12 @@
       "skill": "rhetorical-synthesis",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "While researching sound in the ocean, a student has taken the following notes:\n\n• Biologists recorded the sounds of fifteen coral reefs in Panama.\n• Healthy reefs crackled loudly with the sounds of snapping shrimp.\n• Reefs that had been bleached were over seventy percent quieter.\n• Young fish use the sounds of a reef to find a place to settle.\n• Far fewer young fish settled on the bleached reefs than on the healthy ones.",
+      "passage": "While researching sound in the ocean, a student has taken the following notes:\n\n• Biologists recorded the sounds of fifteen coral reefs around the island of Santa Oria.\n• Healthy reefs crackled loudly with the sounds of snapping shrimp.\n• Reefs that had been bleached were over seventy percent quieter.\n• Young fish use the sounds of a reef to find a place to settle.\n• Far fewer young fish settled on the bleached reefs than on the healthy ones.",
       "prompt": "The student wants to explain how damage to reefs affects young fish. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
       "choices": [
         {
           "id": "A",
-          "text": "Biologists who recorded fifteen reefs in Panama found that healthy ones crackled loudly with the sounds of snapping shrimp."
+          "text": "Biologists who recorded fifteen reefs around Santa Oria found that healthy ones crackled loudly with the sounds of snapping shrimp."
         },
         {
           "id": "B",
