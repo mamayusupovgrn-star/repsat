@@ -65,7 +65,7 @@ describe("review answers given without Check", () => {
     await twoWithoutCheck();
     await open(REVIEW);
     expect(step(first)).toBe(1);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveAccessibleName("Question 3");
+    expect(screen.getByRole("heading", { level: 2, name: "Question 3" })).toBeInTheDocument();
     press("Back");
     expect(screen.getAllByRole("radio")[(letter(second) + 1) % 4]).toBeChecked();
     choose(second, true);

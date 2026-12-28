@@ -75,20 +75,20 @@ describe("the results of a practice set", () => {
   it("goes on after the last answered question", () => {
     finish(set, [null, true]);
     press("Keep going from 3");
-    expect(screen.getByRole("heading", { level: 1, name: "Question 3" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Question 3" })).toBeInTheDocument();
   });
 
   it("goes back to a skipped question when the end was reached", () => {
     finish(set, [true, null, true, true, true]);
     expect(heading()).toHaveTextContent("4 of 4 right so far, 1 question left");
     press("Keep going from 2");
-    expect(screen.getByRole("heading", { level: 1, name: "Question 2" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Question 2" })).toBeInTheDocument();
   });
 
   it("opens a question from the map", () => {
     finish(set, [true, false]);
     press("Question 2, Incorrect");
-    expect(screen.getByRole("heading", { level: 1, name: "Question 2" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Question 2" })).toBeInTheDocument();
     expect(screen.getByText("Explanation")).toBeInTheDocument();
   });
 
@@ -161,6 +161,6 @@ describe("the results of a practice set", () => {
     finish(set, [null]);
     expect(heading()).toHaveTextContent("No answers yet");
     press("Start from 1");
-    expect(screen.getByRole("heading", { level: 1, name: "Question 1" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Question 1" })).toBeInTheDocument();
   });
 });

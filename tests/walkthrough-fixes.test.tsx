@@ -90,7 +90,7 @@ describe("the missed questions of a skill", () => {
     visit(`${PAGE}?view=results`);
     expect(heading()).toHaveTextContent("1 of 3 right so far");
     press("Fix 2 missed");
-    expect(heading()).toHaveAccessibleName("Question 1");
+    expect(screen.getByRole("heading", { level: 2, name: "Question 1" })).toBeInTheDocument();
     expect(screen.queryByText("Explanation")).toBeNull();
     choose(second, true);
     press("Check");
@@ -159,7 +159,7 @@ describe("the next step", () => {
     saveTopicAnswers(Object.fromEntries(topic.questions.map((q) => [q.id, entry(q)])));
     visit(PAGE);
     fireEvent.click(screen.getByRole("link", { name: "Next skill: Form, Structure, and Sense" }));
-    expect(heading()).toHaveAccessibleName("Question 1");
+    expect(screen.getByRole("heading", { level: 2, name: "Question 1" })).toBeInTheDocument();
     visit(PAGE);
     press("Done");
     expect(screen.getByRole("heading", { level: 1, name: "Practice" })).toBeInTheDocument();
@@ -202,7 +202,7 @@ describe("marks and highlights in a skill", () => {
   it("are there on the next visit, also without an answer, until the skill is started over", () => {
     mark();
     visit(PAGE);
-    expect(heading()).toHaveAccessibleName("Question 1");
+    expect(screen.getByRole("heading", { level: 2, name: "Question 1" })).toBeInTheDocument();
     expect(screen.getByRole("button", { name: /Mark(ed)? for Review/i })).toHaveAttribute("aria-pressed", "true");
     expect(loadTopicAnswers()).toEqual({});
     choose(first, false);

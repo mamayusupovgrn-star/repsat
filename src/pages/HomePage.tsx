@@ -35,6 +35,9 @@ export function HomePage() {
           <Link to="/app" className="a-btn a-btn-primary">
             Start practicing
           </Link>
+          <Link to="/practice#test" className="a-link">
+            Take a full practice test
+          </Link>
           <div className="l-bars" aria-hidden="true">
             {[0.2, 0.52, 0.86].map((level) => (
               <i key={level}>

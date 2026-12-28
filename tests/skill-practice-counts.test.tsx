@@ -61,7 +61,7 @@ describe("answers given without Check", () => {
     expect(Object.keys(loadMistakes())).toEqual([second.id]);
     // Back in the skill: the next question, with the results of the earlier ones
     await open(PAGE);
-    expect(screen.getByRole("heading", { level: 1 })).toHaveAccessibleName("Question 4");
+    expect(screen.getByRole("heading", { level: 2, name: "Question 4" })).toBeInTheDocument();
     press("Back");
     press("Back");
     expect(screen.getByText("Incorrect.")).toBeInTheDocument();

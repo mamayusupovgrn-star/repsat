@@ -393,6 +393,7 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
       }}
       onFinish={toResults}
       onExit={leave}
+      answered={questions.some((_, i) => graded[i] || (i !== index && isAnswered(answers[i])))}
       actions={
         <>
           {/* In the place of Check while there is nothing to check, so a phone's bar never holds four buttons */}
@@ -445,7 +446,6 @@ export function PracticePlayer({ title, questions, onResult, onExit, finishLabel
           <>
             <QuestionStrip
               number={index + 1}
-              heading="h1"
               marked={bookmarked[index]}
               onToggleMark={() => setBookmarked(update(bookmarked, index, !bookmarked[index]))}
               crossOut={question.type === "mcq" && !result ? { on: crossOutMode, onToggle: () => setCrossOutMode(!crossOutMode) } : undefined}

@@ -38,7 +38,7 @@ describe("practice in the real test's layout", () => {
     fireEvent.click(within(list()).getByRole("button", { name: "Question 3, Unanswered" }));
     expect(screen.queryByRole("dialog")).not.toBeInTheDocument();
     expect(screen.getByRole("button", { name: "Question 3 of 3" })).toHaveFocus();
-    expect(screen.getByRole("heading", { level: 1, name: "Question 3" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 2, name: "Question 3" })).toBeInTheDocument();
   });
 
   it("shows in the list what was right, wrong, answered and marked", () => {

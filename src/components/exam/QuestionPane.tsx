@@ -51,7 +51,6 @@ export function QuestionPane({
     <>
       <QuestionStrip
         number={questionNumber}
-        heading="h2"
         marked={flagged}
         onToggleMark={onToggleFlag}
         crossOut={

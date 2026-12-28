@@ -51,7 +51,7 @@ describe("a topic remembers your place", () => {
     press("Check");
 
     visit();
-    expect(heading()).toHaveAccessibleName("Question 3");
+    expect(screen.getByRole("heading", { level: 2, name: "Question 3" })).toBeInTheDocument();
     press("Back");
     expect(screen.getByText("Incorrect.")).toBeInTheDocument();
     seeResults();
@@ -76,7 +76,7 @@ describe("a topic remembers your place", () => {
     choose(first, false);
     press("Next");
     visit();
-    expect(heading()).toHaveAccessibleName("Question 2");
+    expect(screen.getByRole("heading", { level: 2, name: "Question 2" })).toBeInTheDocument();
     expect(loadMistakes()).toEqual({});
     press("Back");
     expect(screen.getAllByRole("radio")[letter(first, false)]).toHaveAttribute("aria-checked", "true");
@@ -102,11 +102,11 @@ describe("a topic remembers your place", () => {
     expect(heading()).toHaveTextContent("0 of 1");
     press("Start over");
     fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Start over" }));
-    expect(heading()).toHaveAccessibleName("Question 1");
+    expect(screen.getByRole("heading", { level: 2, name: "Question 1" })).toBeInTheDocument();
     expect(screen.queryByText("Incorrect.")).not.toBeInTheDocument();
     expect(Object.keys(loadMistakes())).toEqual([first.id]);
     visit();
-    expect(heading()).toHaveAccessibleName("Question 1");
+    expect(screen.getByRole("heading", { level: 2, name: "Question 1" })).toBeInTheDocument();
   });
 
   it("shows how far each topic is on the Practice page", () => {

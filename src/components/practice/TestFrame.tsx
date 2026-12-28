@@ -4,6 +4,7 @@ import { QuestionNavigator, type QuestionNavigatorItem } from "../exam/QuestionN
 import { TestTitle } from "../exam/TestTitle";
 import { ToolButton } from "../exam/ToolButton";
 import { formatClock } from "../../engine/timer-engine";
+import { WelcomeLine } from "./WelcomeLine";
 
 export interface TestFrameProps {
   title: string;
@@ -29,6 +30,8 @@ export interface TestFrameProps {
   onSelect: (index: number) => void;
   onFinish: () => void;
   onExit: () => void;
+  /** An answer was checked, or left behind */
+  answered: boolean;
   /** Check, Back and Next */
   actions: ReactNode;
   children: ReactNode;
@@ -55,6 +58,7 @@ export function TestFrame({
   onSelect,
   onFinish,
   onExit,
+  answered,
   actions,
   children,
 }: TestFrameProps) {
@@ -81,9 +85,9 @@ export function TestFrame({
     <div className="app theme-auto a-test" style={{ ["--dock" as string]: `${dock}px` }}>
       <header className="a-test-top">
         <div className="a-test-name">
-          <p>
+          <h1>
             <TestTitle title={title} />
-          </p>
+          </h1>
           <button
             ref={directionsRef}
             type="button"
@@ -144,6 +148,7 @@ export function TestFrame({
           </section>
         )}
       </header>
+      <WelcomeLine answered={answered} />
 
       <main id="main" className="a-test-main">
         {children}
