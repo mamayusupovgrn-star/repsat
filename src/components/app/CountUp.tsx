@@ -1,4 +1,5 @@
 import { useLayoutEffect, useRef } from "react";
+import { canMove } from "./can-move";
 
 const DURATION_MS = 1100;
 
@@ -10,8 +11,7 @@ export function CountUp({ value, decimals = 0, suffix = "" }: { value: number; d
   // Writes to the text itself, so sixty steps a second don't redraw the page around it
   useLayoutEffect(() => {
     const node = ref.current?.firstChild;
-    if (!node || value === 0) return;
-    if (typeof window.matchMedia !== "function" || !window.matchMedia("(prefers-reduced-motion: no-preference)").matches) return;
+    if (!node || value === 0 || !canMove()) return;
     const start = performance.now();
     let frame = 0;
     const step = () => {

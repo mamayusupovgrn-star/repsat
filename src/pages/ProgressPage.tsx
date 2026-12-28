@@ -3,6 +3,7 @@ import { ConfirmDialog } from "../components/exam/ConfirmDialog";
 import { RecentRunsList } from "../components/home/RecentRunsList";
 import { BackupCard } from "../components/progress/BackupCard";
 import { ActivityCalendar } from "../components/progress/ActivityCalendar";
+import { MistakeRings } from "../components/progress/MistakeRings";
 import { ScoreCard } from "../components/progress/ScoreCard";
 import { StatsRow } from "../components/progress/StatsRow";
 import { TopicMap } from "../components/progress/TopicMap";
@@ -47,6 +48,7 @@ export function ProgressPage() {
 
       <ScoreCard history={buildScoreHistory(runs, tests)} />
       <TopicMap rows={buildTopicMap(runs, practice, daily, today)} />
+      <MistakeRings />
       <StatsRow stats={{ ...stats, runs: entries.filter(isTaken).length, seconds: stats.seconds + practiceSeconds(practice) }} streak={streak.current} />
       <ActivityCalendar log={log} today={today} longest={streak.longest} />
       <RecentRunsList tests={entries} onRequestClear={() => setClearDialogOpen(true)} />

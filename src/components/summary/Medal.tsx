@@ -1,13 +1,11 @@
 import { useEffect, useRef } from "react";
 import { BrandMark } from "../app/BrandMark";
+import { canMove } from "../app/can-move";
 
 /** How thick the coin is, as a stack of thin discs */
 const EDGE = Array.from({ length: 13 }, (_, i) => i - 6);
 const ARRIVE_MS = 2700;
 const SETTLE_MS = 1300;
-
-const canMove = () =>
-  typeof window.matchMedia === "function" && window.matchMedia("(prefers-reduced-motion: no-preference)").matches;
 
 /** A coin for a top score. It spins in once, then it can be dragged round or pressed; the score always ends in front. */
 export function Medal({ face, perfect, arrive }: { face: string; perfect: boolean; arrive: boolean }) {

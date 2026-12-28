@@ -11,6 +11,12 @@ export function addDays(isoDay: string, days: number): string {
   return toIsoDay(new Date(y, m - 1, d + days));
 }
 
+/** A day as the student reads it, like "Dec 27" */
+export function dayLabel(isoDay: string, weekday?: "short"): string {
+  const [y, m, d] = isoDay.split("-").map(Number);
+  return new Date(y, m - 1, d).toLocaleDateString("en-US", { weekday, month: "short", day: "numeric" });
+}
+
 /** The Monday of a day's week */
 export function mondayOf(isoDay: string): string {
   const [y, m, d] = isoDay.split("-").map(Number);

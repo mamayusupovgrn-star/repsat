@@ -3,18 +3,13 @@ import { Link } from "react-router";
 import { ChevronDown, X } from "lucide-react";
 import { findQuestion } from "../data/questions";
 import type { Question } from "../data/schemas/question-schema";
-import { toIsoDay } from "../progress/dates";
+import { dayLabel, toIsoDay } from "../progress/dates";
 import { DAILY_REVIEWS, dayShare, learnedMistakes, loadMistakes, removeMistake, restoreMistake, type MistakeEntry } from "../progress/mistakes";
 import { Liquid } from "../components/app/Liquid";
 import { DIFFICULTY } from "../components/practice/difficulty";
 import { snippet } from "../components/practice/snippet";
 import { usePageMeta } from "../components/app/usePageMeta";
 import { PAGES } from "../config/pages";
-
-function dayLabel(day: string, weekday?: "short"): string {
-  const [y, m, d] = day.split("-").map(Number);
-  return new Date(y, m - 1, d).toLocaleDateString("en-US", { weekday, month: "short", day: "numeric" });
-}
 
 const SECTIONS = [
   { id: "rw", label: "R&W" },

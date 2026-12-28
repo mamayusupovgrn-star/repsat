@@ -95,6 +95,27 @@ export function learnedMistakes(): Array<{ question: QuestionInfo; learnedOn: st
     .sort((a, b) => b.learnedOn.localeCompare(a.learnedOn));
 }
 
+/** How far the mistakes are, each counted by its right answers since the last miss, and the one to show with them */
+export function mistakeProgress() {
+  const learned = learnedMistakes();
+  const live = Object.entries(loadMistakes()).flatMap(([id, { box, dueOn }]) => {
+    const question = findQuestionInfo(id);
+    return question ? [{ id, domain: question.domain, right: box - 1, dueOn }] : [];
+  });
+  const rightBy = (times: number) => live.filter(({ right }) => right >= times).length + learned.length;
+  const [closest] = live.filter(({ right }) => right > 0).sort((a, b) => b.right - a.right || a.dueOn.localeCompare(b.dueOn));
+  const last = learned[0];
+  return {
+    total: rightBy(0),
+    once: rightBy(1),
+    twice: rightBy(2),
+    learned: learned.length,
+    card: last
+      ? { id: last.question.id, domain: last.question.domain, learnedOn: last.learnedOn, right: 3, more: learned.length - 1 }
+      : closest && { id: closest.id, domain: closest.domain, learnedOn: undefined, right: closest.right, more: rightBy(1) - 1 },
+  };
+}
+
 export function addMistakes(ids: string[], today: string, dueOn = today): void {
   const queue = loadMistakes();
   for (const id of ids) {
