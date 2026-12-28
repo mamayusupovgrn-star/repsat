@@ -3257,8 +3257,16 @@ html:has(.a-lesson-panel:modal) {
   }
 
   .wd-duo {
-    height: 180px;
-    margin-top: 16px;
+    height: 136px;
+    margin-top: 12px;
+  }
+
+  /* The meaning of a wrong word needs the whole width */
+  .wd-end {
+    flex-direction: column;
+    align-items: stretch;
+    justify-content: start;
+    min-height: 196px;
   }
 }
 

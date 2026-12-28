@@ -52,6 +52,8 @@ describe("the word list", () => {
       expect(sentence, word).toMatch(/^[A-Z"][^_]* _[^_]*[.?!]"?$/);
       expect(sentence.toLowerCase(), word).not.toContain(word);
       expect(new Set([word, ...wrong]).size, word).toBe(4);
+      // The card tells what the wrong word means, too
+      expect(first, word).toEqual(expect.arrayContaining(wrong));
       // "a" or "an" before the gap may not give the word away
       const article = sentence.match(/\b(an?) _/i)?.[1].toLowerCase();
       if (article) for (const choice of [word, ...wrong]) expect(/^(?!uni|ubi|uti)[aeiou]/.test(choice) ? "an" : "a", `${word}: ${choice}`).toBe(article);
@@ -279,10 +281,11 @@ describe("a word that comes back", () => {
     expect(screen.queryByRole("button", { name: "Undo" })).toBeNull();
   });
 
-  it("comes back the next day after a wrong answer", () => {
+  it("comes back the next day after a wrong answer, and tells what the wrong word means", () => {
     const picked = wrong();
+    const means = WORDS.find(([name]) => name === picked)![1];
     press(picked);
-    expect(screen.getByText(`You picked ${picked}. Back tomorrow.`)).toBeInTheDocument();
+    expect(screen.getByText(`You picked ${picked}: ${means[0].toLowerCase()}${means.slice(1)}. Back tomorrow.`)).toBeInTheDocument();
     expect(sentence()).toHaveAccessibleName(WORD_GAPS[word][0].replace("_", word));
     // The other word can't be tried after it
     expect(screen.getByRole("button", { name: word })).toBeDisabled();

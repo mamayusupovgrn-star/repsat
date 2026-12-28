@@ -50,7 +50,8 @@ function WordGap({
   const pick = (choice: string) => {
     moved.current = true;
     const back = onAnswer(choice === word);
-    setNote(choice === word ? `Right. ${back}.` : `You picked ${choice}. ${back}.`);
+    const means = WORDS.find(([name]) => name === choice)![1];
+    setNote(choice === word ? `Right. ${back}.` : `You picked ${choice}: ${means[0].toLowerCase()}${means.slice(1)}. ${back}.`);
   };
   const [before, rest] = gap.sentence.split("_");
   // A comma stays on the gap's line

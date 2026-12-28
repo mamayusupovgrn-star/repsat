@@ -385,7 +385,7 @@ export const WORD_GAPS: Readonly<Record<string, readonly [sentence: string, ...w
   articulate: ["A small child cannot always _ what hurts.", "inhibit", "forfeit", "commend"],
   arduous: ["The _ trek across the desert took forty days.", "fleeting", "trivial", "tacit"],
   allude: ["He likes to _ to his rich family without naming them.", "converge", "revert", "disperse"],
-  affinity: ["The two musicians felt an _ at once and have been friends ever since.", "animosity", "aversion", "incentive"],
+  affinity: ["The two musicians felt a strong _ at once and have been friends ever since.", "dissent", "constraint", "discrepancy"],
   aesthetic: ["The tower has no use; its value is only _.", "utilitarian", "pragmatic", "empirical"],
   adhere: ["New paint will not _ to a wet wall.", "converge", "revert", "allude"],
   avert: ["Quick thinking helped the pilot _ a disaster.", "exacerbate", "commemorate", "induce"],
