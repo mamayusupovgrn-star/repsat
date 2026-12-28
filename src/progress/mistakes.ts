@@ -5,7 +5,7 @@ import { loadRunHistory, loadTestDate } from "../storage/storage-service";
 import { loadActivity, recordActivity } from "./activity";
 import { loadDailyAnswers } from "./daily-answers";
 import { addDays, ISO_DAY, toIsoDay } from "./dates";
-import { satMoment } from "./sat-days";
+import { isResting, satMoment } from "./sat-days";
 import { gradeAll, gradeRun } from "./stats";
 import { loadTopicAnswers, type TopicAnswers } from "./topic-answers";
 import { isLastDays, testToAsk } from "./test-days";
@@ -157,14 +157,15 @@ export function reviewMistake(id: string, correct: boolean, today: string): stri
   const lost = (loadMistakes()[id]?.box ?? 1) > 1;
   const outcome = answerMistake(id, correct, today);
   if (outcome === "mastered") return { note: "Learned", learned: learnedMistakes().length };
-  const late = isPiledUp(loadMistakes(), today) && "It comes back later.";
+  const testDate = loadTestDate();
+  // Of a pile, it is an active one now. Those come back within days, but not on a day that can be promised.
+  const active = isPiledUp(loadMistakes(), today) && !isResting(testDate, today);
   if (outcome === "reset") {
-    const back = missReturns(today);
+    const back = active ? "in a few days" : missReturns(today);
     return `${lost ? "Back to 0 of 3. " : ""}${back === "tomorrow" ? "It returns tomorrow." : `It comes back ${back}.`}`;
   }
   const right = loadMistakes()[id].box - 1;
-  if (late) return `Right ${right} of 3 times. ${late}`;
-  return `Right ${right} of 3 times. Next review in ${right === 1 ? 3 : 7} days.`;
+  return `Right ${right} of 3 times. Next review in ${active ? "about " : ""}${right === 1 ? 3 : 7} days.`;
 }
 
 /** What a try outside the schedule tells the student */
@@ -268,21 +269,23 @@ function waitOn(day: string): boolean {
 /** When a question that is missed today comes back */
 export function missReturns(today: string): "tomorrow" | "in a day or two" | "later" | "after your SAT" {
   if (satMoment(loadTestDate(), today) === "before") return "after your SAT";
-  if (isPiledUp(loadMistakes(), today)) return "later";
+  if (isResting(loadTestDate(), today) || isPiledUp(loadMistakes(), today)) return "later";
   return waitOn(addDays(today, 1)) ? "in a day or two" : "tomorrow";
 }
 
 /**
  * How many reviews and skill questions a day asks for: 10 and 10, 15 and 5 while many reviews are due, or 20 and none
  * on most days with a pile of them.
- * Fewer of both in the last days before the SAT. No reviews on test day or while they wait for a test.
+ * Fewer of both in the last days before the SAT. No reviews while they wait for a test, or from test day until
+ * the student goes on.
  */
 export function dayShare(queue: MistakeQueue, today: string): { reviews: number; practice: number } {
   const due = dueThisMorning(queue, today);
   const swapped = due > PILE && (Date.parse(today) / 86_400_000) % 3 !== 2 ? 10 : due > MANY_DUE ? 5 : 0;
-  const moment = satMoment(loadTestDate(), today);
+  const testDate = loadTestDate();
+  const moment = satMoment(testDate, today);
   if (isLastDays(today) && moment === null) return { reviews: waitOn(today) ? 0 : DAILY_REVIEWS, practice: 5 };
-  return { reviews: moment === "before" ? 5 : moment === "test" || waitOn(today) ? 0 : DAILY_REVIEWS + swapped, practice: 10 - swapped };
+  return { reviews: moment === "before" ? 5 : moment === "test" || isResting(testDate, today) || waitOn(today) ? 0 : DAILY_REVIEWS + swapped, practice: 10 - swapped };
 }
 
 /**

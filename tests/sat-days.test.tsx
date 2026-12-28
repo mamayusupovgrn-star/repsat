@@ -5,8 +5,8 @@ import App from "../src/App";
 import { POOL_TOPICS } from "../src/data/pool";
 import { computeStreak, loadActivity, recordActivity } from "../src/progress/activity";
 import { saveDailyAttempt } from "../src/progress/daily";
-import { addMistakes, answerMistake, loadMistakes, todaysReviews } from "../src/progress/mistakes";
-import { satMoment } from "../src/progress/sat-days";
+import { addMistakes, answerMistake, loadMistakes, reviewMistake, todaysReviews } from "../src/progress/mistakes";
+import { satMoment, saveSatDays } from "../src/progress/sat-days";
 import { loadTestDate, saveTestDate } from "../src/storage/storage-service";
 
 /** An official weekend date, a Saturday */
@@ -123,6 +123,32 @@ describe("test day", () => {
     expect(screen.getByText("12 in your queue · they can wait today")).toBeInTheDocument();
   });
 
+  it("says well done once the test is over", () => {
+    on(6, 12);
+    show();
+    expect(screen.getByRole("region", { name: "Good luck" })).toBeInTheDocument();
+    on(6, 13);
+    show();
+    expect(screen.queryByText(/Good luck/)).toBeNull();
+    expect(screen.getByRole("region", { name: "Well done" })).toHaveTextContent("Your SAT is behind youWell doneRest today. Most scores come in 2 to 4 weeks.");
+    expect(screen.getByRole("link", { name: "Practice anyway" })).toBeInTheDocument();
+  });
+
+  it("waits longer on a School Day, which can start later", () => {
+    saveTestDate("2027-03-10");
+    on(10, 14);
+    show();
+    expect(screen.getByRole("region", { name: "Good luck" })).toBeInTheDocument();
+    on(10, 16);
+    show();
+    expect(screen.getByRole("region", { name: "Well done" })).toHaveTextContent(/Rest today\.$/);
+  });
+
+  it("promises no day for a question missed then", () => {
+    addMistakes(ids, "2027-03-01");
+    expect(reviewMistake(ids[0], false, SAT)).toBe("It comes back later.");
+  });
+
   it("keeps the streak without practice, also after a new date is set", () => {
     for (const day of ["2027-03-03", "2027-03-04", "2027-03-05"]) recordActivity(day, 3);
     show();
@@ -188,6 +214,26 @@ describe("the week after", () => {
     expect(screen.getByRole("region", { name: "Today's practice" })).toBeInTheDocument();
   });
 
+  it("asks for no reviews until the student goes on", () => {
+    addMistakes(ids, "2027-03-01");
+    show();
+    expect(screen.queryByLabelText(/ due$/)).toBeNull();
+    show("/mistakes");
+    expect(screen.getByText("12 in your queue · they can wait today")).toBeInTheDocument();
+    show();
+    press("Keep practicing");
+    expect(screen.getByRole("link", { name: /^Mistakes ?10 questions/ })).toBeInTheDocument();
+    expect(screen.getByLabelText("10 due")).toBeInTheDocument();
+  });
+
+  it("asks for them again with a new date", () => {
+    addMistakes(ids, "2027-03-01");
+    show();
+    press("Set a new date");
+    press(/^Sat, May 1/);
+    expect(screen.getByLabelText("10 due")).toBeInTheDocument();
+  });
+
   it("lets a student go on", () => {
     show();
     press("Keep practicing");
@@ -200,10 +246,14 @@ describe("the week after", () => {
 it("reviews stay few around the SAT, also when many are due", () => {
   const many = POOL_TOPICS[0].questions.slice(0, 30).map(({ id }) => id);
   addMistakes(many, "2027-03-01");
-  expect([4, 5, 6, 7].map((day) => todaysReviews(loadMistakes(), `2027-03-0${day}`).ids.length)).toEqual([10, 5, 0, 15]);
+  const reviews = () => [4, 5, 6, 7].map((day) => todaysReviews(loadMistakes(), `2027-03-0${day}`).ids.length);
+  expect(reviews()).toEqual([10, 5, 0, 0]);
+  saveSatDays(SAT, { over: true });
+  expect(reviews()).toEqual([10, 5, 0, 15]);
 });
 
 it("reviews are ten again on other days", () => {
   addMistakes(ids, "2027-03-01");
+  saveSatDays(SAT, { over: true });
   expect([4, 5, 6, 7].map((day) => todaysReviews(loadMistakes(), `2027-03-0${day}`).ids.length)).toEqual([10, 5, 0, 10]);
 });

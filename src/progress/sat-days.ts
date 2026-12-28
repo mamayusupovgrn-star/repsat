@@ -1,3 +1,4 @@
+import { SAT_TEST_DATES } from "../config/sat-dates";
 import { addDays } from "./dates";
 
 /** The days around the SAT, when Today asks for little or nothing */
@@ -10,6 +11,12 @@ export function satMoment(testDate: string | null, today: string): SatMoment | n
   if (testDate === addDays(today, 1)) return "before";
   return testDate < today && testDate >= addDays(today, -7) ? "after" : null;
 }
+
+/** A weekend SAT is in the morning; any other date is a School Day */
+export const isWeekendSat = (testDate: string): boolean => SAT_TEST_DATES.some(({ date }) => date === testDate);
+
+/** On test day: whether everyone is done by now, extra time too. A School Day can start later. */
+export const isSatOver = (testDate: string, now: Date): boolean => now.getHours() >= (isWeekendSat(testDate) ? 13 : 16);
 
 /** What was ticked and closed around one test date, in this browser only */
 const SAT_DAYS_KEY = "repsat:v1:sat-days";
@@ -29,6 +36,10 @@ export function loadSatDays(testDate: string | null): SatDays {
   }
   return { packed: [], over: false };
 }
+
+/** The SAT is tomorrow, today or just behind, and the student hasn't gone on: Repset asks for little or nothing */
+export const isResting = (testDate: string | null, today: string): boolean =>
+  satMoment(testDate, today) !== null && !loadSatDays(testDate).over;
 
 export function saveSatDays(testDate: string, changes: Partial<SatDays>): void {
   try {

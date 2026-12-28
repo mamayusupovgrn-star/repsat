@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
-import { SAT_TEST_DATES } from "../../config/sat-dates";
-import { loadSatDays, saveSatDays, type SatMoment } from "../../progress/sat-days";
+import { isSatOver, isWeekendSat, loadSatDays, saveSatDays, type SatMoment } from "../../progress/sat-days";
 import { Liquid } from "../app/Liquid";
 import { Row } from "../app/Row";
 
@@ -59,6 +58,7 @@ function PackingList({ testDate, list }: { testDate: string; list: typeof WEEKEN
 export interface SatDayProps {
   moment: SatMoment;
   testDate: string;
+  now: Date;
   /** Today's few reviews: still to do, and done */
   reviews: { left: number; done: number };
   dailyDone: boolean;
@@ -73,20 +73,25 @@ export interface SatDayProps {
 }
 
 /** Today on the days around the SAT: a light review and a packing list, then good luck, then well done */
-export function SatDay({ moment, testDate, reviews, dailyDone, practiced, finished, onFinish, onNewDate, onGoOn }: SatDayProps) {
-  const weekend = SAT_TEST_DATES.some((entry) => entry.date === testDate);
+export function SatDay({ moment, testDate, now, reviews, dailyDone, practiced, finished, onFinish, onNewDate, onGoOn }: SatDayProps) {
+  const weekend = isWeekendSat(testDate);
 
   if (moment === "test") {
+    const isOver = isSatOver(testDate, now);
     return (
       <>
         <section className="a-panel a-next a-luck" aria-labelledby="next-title">
           <Liquid level={1} />
           <div>
-            <p className="a-sub">Your SAT is today</p>
+            <p className="a-sub">{isOver ? "Your SAT is behind you" : "Your SAT is today"}</p>
             <h2 id="next-title" className="a-panel-title">
-              Good luck
+              {isOver ? "Well done" : "Good luck"}
             </h2>
-            <p className="a-sub">Nothing to do here.{practiced && " You've put in the practice."}</p>
+            {isOver ? (
+              <p className="a-sub">Rest today.{weekend && " Most scores come in 2 to 4 weeks."}</p>
+            ) : (
+              <p className="a-sub">Nothing to do here.{practiced && " You've put in the practice."}</p>
+            )}
           </div>
         </section>
         <ul className="a-list">

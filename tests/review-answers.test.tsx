@@ -166,8 +166,8 @@ describe("what a review says", () => {
   it("promises no day while a big pile waits", () => {
     const pile = FULL_TOPICS.find((t) => t.slug === "transitions")!.questions.slice(0, 70).map(({ id }) => id);
     addMistakes([first.id, ...pile], today);
-    expect(reviewMistake(first.id, true, today)).toBe("Right 1 of 3 times. It comes back later.");
-    expect(reviewMistake(first.id, false, today)).toBe("Back to 0 of 3. It comes back later.");
+    expect(reviewMistake(first.id, true, today)).toBe("Right 1 of 3 times. Next review in about 3 days.");
+    expect(reviewMistake(first.id, false, today)).toBe("Back to 0 of 3. It comes back in a few days.");
     expect(countAnswer(second, "A", false)).toBe("Added to your mistakes. It comes back later.");
   });
 });

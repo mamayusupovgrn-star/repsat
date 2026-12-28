@@ -3,7 +3,7 @@ import { currentPracticeTest } from "../practice-test/store";
 import { loadTestDate } from "../storage/storage-service";
 import { ACTIVE_RUN_STORAGE_KEY } from "../storage/storage-schema";
 import { toIsoDay } from "./dates";
-import { loadSatDays, satMoment } from "./sat-days";
+import { isResting } from "./sat-days";
 import { lastGiven, loadTopicAnswers, nextLeft, type SavedTopicAnswers } from "./topic-answers";
 
 /** The topics with answers and questions left, the one practiced last first */
@@ -21,6 +21,6 @@ export function startedTopics(answers: SavedTopicAnswers) {
 export function topicToContinue() {
   const testDate = loadTestDate();
   if (localStorage.getItem(ACTIVE_RUN_STORAGE_KEY) !== null || currentPracticeTest()) return undefined;
-  if (satMoment(testDate, toIsoDay(new Date())) && !loadSatDays(testDate).over) return undefined;
+  if (isResting(testDate, toIsoDay(new Date()))) return undefined;
   return startedTopics(loadTopicAnswers()).at(0);
 }

@@ -10,7 +10,7 @@ import { loadDailyAnswers } from "./daily-answers";
 import { toIsoDay } from "./dates";
 import { dayShare, loadMistakes, missReturns, todaysReviews } from "./mistakes";
 import { nextSet, nextUp } from "./next-test";
-import { loadSatDays, satMoment } from "./sat-days";
+import { isResting } from "./sat-days";
 import { gradeAll } from "./stats";
 import { isTaken, listTests, testResult } from "./test-list";
 import { isFullTestTime, isLastDays, testToAsk } from "./test-days";
@@ -209,7 +209,7 @@ export function partAfter(key: PlanStep["key"]): { label: string; short: string;
   const now = new Date();
   const testDate = loadTestDate();
   // The days around the SAT ask for little, one thing at a time
-  const resting = satMoment(testDate, toIsoDay(now)) !== null && !loadSatDays(testDate).over;
+  const resting = isResting(testDate, toIsoDay(now));
   const next = resting ? undefined : dayPlan(loadRunHistory().runs, now).steps.find((step) => step.key !== key && step.key !== "test" && !isDone(step));
   if (!next?.to) return { label: "Back to Today", short: "Back to Today", to: "/app" };
   return { label: `Next: ${next.title}`, short: next.key === "skill" ? "Next: Practice" : `Next: ${next.title}`, to: next.to };

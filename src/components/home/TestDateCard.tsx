@@ -2,6 +2,7 @@ import { useId, useState, type Ref } from "react";
 import { CalendarDays, ChevronDown } from "lucide-react";
 import { SAT_TEST_DATES } from "../../config/sat-dates";
 import { isThisWeek } from "../../progress/dates";
+import { isSatOver } from "../../progress/sat-days";
 import { type CompletedRunRecord, isFinished } from "../../storage/storage-schema";
 import {
   daysUntilTestDate,
@@ -123,7 +124,7 @@ export function TestDateCard({ runs, testDate, onTestDate, open, onOpen, chipRef
                   Your SAT
                 </h2>
                 {days === 0 ? (
-                  <p className="rs-today">Your SAT is today. Good luck.</p>
+                  <p className="rs-today">Your SAT is today. {isSatOver(testDate, now) ? "Well done." : "Good luck."}</p>
                 ) : (
                   <p className="rs-count">
                     <span className="rs-days">{days}</span>

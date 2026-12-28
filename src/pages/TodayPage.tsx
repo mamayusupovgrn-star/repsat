@@ -1,5 +1,5 @@
 import { useRef, useState } from "react";
-import { Link } from "react-router";
+import { Link, useNavigate } from "react-router";
 import { Row } from "../components/app/Row";
 import { useRunStarter } from "../components/app/useRunStarter";
 import { SyncNudge } from "../components/sync/SyncNudge";
@@ -32,6 +32,9 @@ export function TodayPage() {
   const { runs, start, resumeBanner, dialogs } = useRunStarter();
   const [testDate, setTestDate] = useState(loadTestDate);
   const [dateOpen, setDateOpen] = useState(false);
+  const navigate = useNavigate();
+  // The number of due mistakes in the bar changes with the days around the SAT, and the bar is drawn outside this page
+  const redrawBar = () => navigate("/app", { replace: true, preventScrollReset: true });
   const chipRef = useRef<HTMLButtonElement>(null);
   const [over, setOver] = useState(() => loadSatDays(testDate).over);
   const [finished, setFinished] = useState(false);
@@ -70,6 +73,7 @@ export function TodayPage() {
             onTestDate={(iso) => {
               setTestDate(iso);
               setOver(false);
+              redrawBar();
             }}
             open={dateOpen}
             onOpen={setDateOpen}
@@ -81,6 +85,7 @@ export function TodayPage() {
           <SatDay
             moment={moment}
             testDate={testDate}
+            now={view.now}
             reviews={{ left: ids.length, done }}
             dailyDone={Boolean(view.daily)}
             practiced={view.streak.longest > 0}
@@ -96,6 +101,7 @@ export function TodayPage() {
             onGoOn={() => {
               saveSatDays(testDate, { over: true });
               setOver(true);
+              redrawBar();
             }}
           />
         ) : (
