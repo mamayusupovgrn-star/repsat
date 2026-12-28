@@ -2140,7 +2140,7 @@
       "skill": "Rhetorical Synthesis",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "While researching space telescopes, a student has taken the following notes:\n\n• The Hubble Space Telescope was launched in 1990, and the James Webb Space Telescope was launched in 2021.\n• Both telescopes observe distant galaxies, stars and planets.\n• Hubble observes mainly visible and ultraviolet light.\n• Webb observes mainly infrared light.\n• Infrared light can pass through clouds of dust that block visible light.\n• Hubble orbits about 540 kilometers above Earth, while Webb orbits the Sun about 1.5 million kilometers from Earth.",
+      "passage": "While researching space telescopes, a student has taken the following notes:\n\n• The Hubble Space Telescope was launched in 1990, and the James Webb Space Telescope was launched in 2021.\n• Both telescopes observe distant galaxies, stars and planets.\n• Hubble observes mainly visible and ultraviolet light.\n• Webb observes mainly infrared light.\n• Infrared light can pass through clouds of dust that block visible light.\n• Hubble orbits a few hundred kilometers above Earth, while Webb orbits the Sun about 1.5 million kilometers from Earth.",
       "prompt": "The student wants to emphasize a difference in the light the two telescopes observe and explain an advantage that difference gives Webb. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
       "choices": [
         {
@@ -2153,7 +2153,7 @@
         },
         {
           "id": "C",
-          "text": "Unlike Hubble, which orbits about 540 kilometers above Earth, Webb, which observes mainly infrared light, orbits the Sun about 1.5 million kilometers from Earth."
+          "text": "Unlike Hubble, which orbits a few hundred kilometers above Earth, Webb, which observes mainly infrared light, orbits the Sun about 1.5 million kilometers from Earth."
         },
         {
           "id": "D",
@@ -3040,7 +3040,7 @@
       "skill": "Rhetorical Synthesis",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "While researching why geese fly in a V, a student has taken the following notes:\n\n• Some scientists think that flying in a V saves geese energy.\n• Others think that a V helps the geese see one another.\n• Geese can also see one another when they fly side by side in a line.\n• A bird's heart beats more slowly when the bird is using less energy.\n• A study found that geese's hearts beat more slowly in a V than when the birds flew alone.\n• It found that their hearts beat as fast in a side-by-side line as when they flew alone.",
+      "passage": "While researching why geese fly in a V, a student has taken the following notes:\n\n• Some scientists think that flying in a V saves geese energy.\n• Others think that a V helps the geese see one another.\n• Geese can also see one another when they fly side by side in a line.\n• A bird's heart beats more slowly when the bird is using less energy.\n• In a study, biologist Marit Solvang found that geese's hearts beat more slowly in a V than when the birds flew alone.\n• Solvang found that their hearts beat as fast in a side-by-side line as when they flew alone.",
       "prompt": "The student wants to use the study's findings to support one explanation over the other. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
       "choices": [
         {
@@ -3280,7 +3280,7 @@
       "skill": "Rhetorical Synthesis",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "While researching three studies of tree planting in cities, a student has taken the following notes:\n\n• A study in Lisbon found that streets with trees were 3°C cooler at noon than streets without them.\n• A study in Phoenix found a difference of 5°C at noon.\n• A study in Bergen found a difference of less than 1°C at noon.\n• Noon temperatures in the Lisbon study averaged 31°C.\n• Those in the Phoenix study averaged 41°C.\n• Those in the Bergen study averaged 17°C.",
+      "passage": "While researching three studies of tree planting in cities, a student has taken the following notes:\n\n• A study in Tessaro found that streets with trees were 3°C cooler at noon than streets without them.\n• A study in Calderra found a difference of 5°C at noon.\n• A study in Norvik found a difference of less than 1°C at noon.\n• Noon temperatures in the Tessaro study averaged 31°C.\n• Those in the Calderra study averaged 41°C.\n• Those in the Norvik study averaged 17°C.",
       "prompt": "The student wants to make a generalization that is supported by all three studies. Which choice most effectively uses relevant information from the notes to accomplish this goal?",
       "choices": [
         {
@@ -3293,7 +3293,7 @@
         },
         {
           "id": "C",
-          "text": "Trees cooled the streets of Phoenix, where noon temperatures averaged 41°C, more than they cooled the streets of Lisbon."
+          "text": "Trees cooled the streets of Calderra, where noon temperatures averaged 41°C, more than they cooled the streets of Tessaro."
         },
         {
           "id": "D",
@@ -3301,7 +3301,7 @@
         }
       ],
       "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. The order of the cities by temperature (Bergen, Lisbon, Phoenix) matches their order by the cooling that was found (less than 1°C, 3°C, and 5°C). Choice A is incorrect because the studies compared streets within each city, and the notes don't say how many trees each city has. Choice B is incorrect because the difference in Bergen was less than 1°C. Choice C is incorrect because it reports results from two of the studies instead of making a generalization based on all three."
+      "explanation": "Choice D is the best answer. The order of the cities by temperature (Norvik, Tessaro, Calderra) matches their order by the cooling that was found (less than 1°C, 3°C, and 5°C). Choice A is incorrect because the studies compared streets within each city, and the notes don't say how many trees each city has. Choice B is incorrect because the difference in Norvik was less than 1°C. Choice C is incorrect because it reports results from two of the studies instead of making a generalization based on all three."
     },
     {
       "id": "RW-0709",
