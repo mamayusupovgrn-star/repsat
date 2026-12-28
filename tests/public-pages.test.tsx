@@ -44,7 +44,7 @@ describe("Public Pages & Routing", () => {
 
     // Timing and tool demos now live on How It Works
     expect(
-      screen.queryByRole("heading", { level: 2, name: "What You'll Rehearse" }),
+      screen.queryByRole("heading", { level: 2, name: "Tools From Test Day" }),
     ).toBeNull();
 
     const footer = screen.getByRole("contentinfo");
@@ -129,7 +129,7 @@ describe("Public Pages & Routing", () => {
       screen.getByRole("heading", { level: 2, name: "Open-Source Notices" }),
     ).toBeInTheDocument();
     expect(
-      screen.getByRole("heading", { level: 2, name: "What You'll Rehearse" }),
+      screen.getByRole("heading", { level: 2, name: "Tools From Test Day" }),
     ).toBeInTheDocument();
     expect(screen.getByText(/THIRD_PARTY_NOTICES\.txt/)).toBeInTheDocument();
 

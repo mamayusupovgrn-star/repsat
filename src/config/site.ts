@@ -2,8 +2,6 @@ export const SITE_NAME = "Repset" as const;
 
 export const PRIMARY_SLOGAN = "One more rep." as const;
 
-export const SECONDARY_PHRASE = "Do it again." as const;
-
 /** The site's own feedback form, opened with a question's ID filled in when the report is about one */
 export const feedbackPath = (questionId?: string) =>
   questionId ? `/feedback?question=${encodeURIComponent(questionId)}` : "/feedback";

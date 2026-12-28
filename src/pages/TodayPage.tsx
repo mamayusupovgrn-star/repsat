@@ -1,6 +1,7 @@
 import { useRef, useState } from "react";
 import { Row } from "../components/app/Row";
 import { runUrl, useRunStarter } from "../components/app/useRunStarter";
+import { SyncNudge } from "../components/sync/SyncNudge";
 import { TestDateCard } from "../components/home/TestDateCard";
 import { KeepGoingCard } from "../components/today/KeepGoingCard";
 import { TodayPlan, type PlanItem } from "../components/today/TodayPlan";
@@ -23,6 +24,9 @@ import { greetingFor, testsThisWeek } from "../progress/today";
 import { loadTestDate } from "../storage/storage-service";
 import { usePageMeta } from "../components/app/usePageMeta";
 import { PAGES } from "../config/pages";
+
+/** Questions answered before losing them would hurt */
+const WORTH_KEEPING = 10;
 
 const SECTION_SIZES = { rw: "27 questions", math: "22 questions" } as const;
 const SECTION_TIMES = { rw: "32 minutes", math: "35 minutes" } as const;
@@ -208,6 +212,7 @@ export function TodayPage() {
         )}
         {!moment && (
           <>
+            {Object.values(view.log).reduce((sum, count) => sum + count, 0) >= WORTH_KEEPING && <SyncNudge keep="your progress" />}
             <WeakTopicsCard stats={view.stats} />
             <section className="a-card" aria-labelledby="last-run">
               <h2 id="last-run" className="a-h2">

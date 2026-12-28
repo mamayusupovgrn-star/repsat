@@ -1,3 +1,4 @@
+import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { Liquid } from "../components/app/Liquid";
 import { Row } from "../components/app/Row";
@@ -5,6 +6,7 @@ import { TopBar } from "../components/app/TopBar";
 import { usePageMeta } from "../components/app/usePageMeta";
 import { PublicFooter } from "../components/layout/PublicFooter";
 import { CATALOG_TOPICS, POOL_QUESTION_COUNT } from "../data/catalog";
+import { loadTopicAnswers } from "../progress/topic-answers";
 import { SYNC_CONFIGURED } from "../sync/config";
 
 const RW = CATALOG_TOPICS.filter((topic) => topic.section === "rw");
@@ -12,7 +14,29 @@ const MATH = CATALOG_TOPICS.filter((topic) => topic.section === "math");
 /** Long skill names would break the column's rhythm, so the short ones stand for Math and the last line leads to them all */
 const MATH_SHOWN = MATH.filter((topic) => topic.skill.length <= 44).slice(0, RW.length - 1);
 
-/** Drawn at build time (prerender.tsx), so nothing here may depend on the visitor's browser or date */
+/** The first button. A returning student goes on with their last skill, known only once the page is in their browser */
+function StartButton() {
+  const [topic, setTopic] = useState<{ slug: string; skill: string }>();
+  useEffect(() => {
+    // The list of questions is big: only a student with saved answers needs it here
+    if (Object.keys(loadTopicAnswers()).length === 0) return;
+    let left = false;
+    import("../progress/started-topics").then(
+      ({ topicToContinue }) => !left && setTopic(topicToContinue()),
+      () => {}, // offline: the button still leads to Today
+    );
+    return () => {
+      left = true;
+    };
+  }, []);
+  return (
+    <Link to={topic ? `/practice/topic/${topic.slug}` : "/app"} className="a-btn a-btn-primary">
+      {topic ? `Continue ${topic.skill.length <= 28 ? topic.skill : "practicing"}` : "Start practicing"}
+    </Link>
+  );
+}
+
+/** Drawn at build time (prerender.tsx), so the first drawing may not depend on the visitor's browser or date */
 export function HomePage() {
   usePageMeta(null);
   return (
@@ -32,9 +56,7 @@ export function HomePage() {
         <section className="l-hero">
           <h1>SAT practice, one question at a time.</h1>
           <p>Choose a skill, answer, and see why. The ones you miss come back until you know them.</p>
-          <Link to="/app" className="a-btn a-btn-primary">
-            Start practicing
-          </Link>
+          <StartButton />
           <Link to="/practice#test" className="a-link">
             Take a full practice test
           </Link>

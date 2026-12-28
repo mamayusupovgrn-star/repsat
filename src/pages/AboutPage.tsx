@@ -4,7 +4,7 @@ import { useRunStarter } from "../components/app/useRunStarter";
 import { DocLayout, DocSection } from "../components/layout/DocLayout";
 import { LegalDisclaimer } from "../components/layout/LegalDisclaimer";
 import { FaqSection } from "../components/home/FaqSection";
-import { feedbackPath, SECONDARY_PHRASE } from "../config/site";
+import { feedbackPath } from "../config/site";
 import { usePageMeta } from "../components/app/usePageMeta";
 import { PAGES } from "../config/pages";
 import { DESMOS_KEY } from "../config/desmos";
@@ -29,18 +29,14 @@ export function AboutPage() {
   return (
     <DocLayout
       title="About Repset & How It Works"
-      lead="A free rehearsal room for the digital SAT: the timer, the split screen and the tools, so none of them is new on test day."
+      lead="Free practice for the digital SAT: original questions, full practice tests, and a list that brings back what you miss."
     >
       {notice}
       <DocSection id="why-repsat-heading" heading="Why Repset Exists">
         <p>
-          Repset means <strong>a set of reps</strong>: practice the
-          test&rsquo;s mechanics in short, repeatable sets until the digital
-          testing environment feels natural. Most SAT
-          preparation focuses on content knowledge and question volume. Repset
-          focuses on the mechanics of taking a digital exam (timing,
-          split-screen reading, navigation and the built-in tools) so interface
-          friction disappears on test day.
+          Repset means <strong>a set of reps</strong>: answer a few questions, see why each answer is right or wrong,
+          and meet the ones you missed again the next day. It has original questions for all{" "}
+          {CATALOG_TOPICS.length} skills, on a screen that works like the real test, so nothing is new on test day.
         </p>
         <p>
           Repset is an independent, free practice tool designed to complement
@@ -51,21 +47,20 @@ export function AboutPage() {
       <DocSection id="how-to-start-heading" heading="How to Start">
         <ol>
           <li>
-            Take the 4-question untimed intro tour to get used to
-            split-screen passages, highlighting, Cross-Out Mode, the
-            calculator and Grid-In entry.
+            <Link to="/practice">Choose one of the {CATALOG_TOPICS.length} skills</Link> and answer a question. The
+            answer and a short explanation come right after.
           </li>
           <li>
-            Practice by skill: pick one of the {CATALOG_TOPICS.length} skills and work through its questions, with
-            the answer and a short explanation after each one.
+            Come back for your mistakes. A question you miss returns the next day, then 3 days later, then 7 days
+            after that, until you know it.
           </li>
           <li>
-            Take a timed or untimed practice test: a full module of Reading &amp; Writing (27 questions, 32:00) or
-            Math (22 questions, 35:00), or a short 10-question test.
+            Take a <Link to="/practice#test">full practice test</Link> to see where you stand: 98 questions in 2 h 14
+            min, with an estimated score at the end. For less time, take one module of Reading &amp; Writing (27
+            questions, 32:00) or Math (22 questions, 35:00), or a short 10-question test.
           </li>
           <li>
-            Review your answers on the end-of-test summary. Questions you miss go to your Mistakes list and come
-            back until you get them right. Then &ldquo;{SECONDARY_PHRASE}&rdquo;
+            Never seen the digital test? The intro tour shows its tools in 4 questions, with no clock.
           </li>
         </ol>
       </DocSection>
@@ -83,7 +78,11 @@ export function AboutPage() {
             Writing), each at three levels of difficulty.
           </li>
           <li>
-            Practice tests, timed or untimed: {MODULE_NUMBERS.length} ready-made Reading &amp; Writing modules,{" "}
+            A full practice test, with two modules per section. The second gets harder or easier depending on how you
+            do in the first, like the real SAT.
+          </li>
+          <li>
+            Shorter tests, timed or untimed: {MODULE_NUMBERS.length} ready-made Reading &amp; Writing modules,{" "}
             {MODULE_NUMBERS.length} ready-made Math modules, tests built from the skill questions at the difficulty
             and length you choose, and the 4-question intro tour.
           </li>
@@ -122,7 +121,7 @@ export function AboutPage() {
         </dl>
       </DocSection>
 
-      <DocSection id="rehearse-heading" heading="What You&apos;ll Rehearse">
+      <DocSection id="tools-heading" heading="Tools From Test Day">
         <ul className="a-list">
           {TOOLS.map((tool) => (
             <li key={tool.title}>

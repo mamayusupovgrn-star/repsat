@@ -13,7 +13,7 @@ export function TermsPage() {
       <DocSection id="independent-tool-heading" heading="Independent Practice Tool">
         <p>
           Repset is an independent, free educational web application built to
-          help students rehearse digital test mechanics. Repset is not
+          help students practice for the digital SAT. Repset is not
           affiliated with, endorsed by, or sponsored by the College Board, and
           it is designed to complement official Bluebook™ practice rather than
           replace it.
