@@ -20,6 +20,8 @@ function visit(path: string) {
   );
 }
 
+const geometry = () => screen.getByRole("link", { name: "Geometry and Trigonometry" }).closest("tr");
+
 beforeEach(() => {
   localStorage.clear();
   // Ten circles questions: four right, six wrong
@@ -38,7 +40,7 @@ describe("a topic's percentage", () => {
     answerMistake(c, false, "2026-12-02");
 
     visit("/progress");
-    expect(screen.getByRole("link", { name: "Geometry and Trigonometry 40% 4 of 10 right" })).toBeInTheDocument();
+    expect(geometry()).toHaveTextContent("4 of 10 right");
     visit("/practice");
     expect(screen.getByText("40% right")).toBeInTheDocument();
     visit("/app");
@@ -49,6 +51,6 @@ describe("a topic's percentage", () => {
     const q = questions[20];
     saveDailyAttempt("2026-12-03", { questionId: q.id, answer: right(q), correct: true });
     visit("/progress");
-    expect(screen.getByRole("link", { name: "Geometry and Trigonometry 45% 5 of 11 right" })).toBeInTheDocument();
+    expect(geometry()).toHaveTextContent("5 of 11 right");
   });
 });

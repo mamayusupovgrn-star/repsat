@@ -2,7 +2,8 @@ import { findQuestionInfo } from "../data/questions";
 import type { DifficultyLevel, SectionType } from "../data/schemas/question-schema";
 import { gradeSingleQuestion } from "../engine/scoring-engine";
 import { type CompletedRunRecord, isFinished } from "../storage/storage-schema";
-import type { TopicAnswers } from "./topic-answers";
+import { addDays, toIsoDay } from "./dates";
+import type { SavedTopicAnswers } from "./topic-answers";
 
 export type AccuracyTone = "low" | "mid" | "high";
 
@@ -38,6 +39,11 @@ export interface GradedAnswer {
   correct: boolean;
 }
 
+/** With the local day it was given */
+export interface DatedAnswer extends GradedAnswer {
+  day: string;
+}
+
 /** null when the question left the bank */
 export function gradeAnswer(questionId: string, answer: string | null): GradedAnswer | null {
   const question = findQuestionInfo(questionId);
@@ -60,9 +66,16 @@ export function gradeRun(run: Pick<CompletedRunRecord, "submittedAnswers"> & { c
 }
 
 /** Every answer from the tests, from topic practice once it was checked (until then it can still change), and from the daily questions */
-function gradeAll(runs: CompletedRunRecord[], practice: TopicAnswers, daily: GradedAnswer[]): GradedAnswer[] {
-  const checked = Object.entries(practice).flatMap(([id, { answer, checked }]) => (checked ? [[id, answer] as const] : []));
-  return [...runs.flatMap(gradeRun), ...gradeRun({ submittedAnswers: Object.fromEntries(checked) }), ...daily];
+function gradeAll(runs: CompletedRunRecord[], practice: SavedTopicAnswers, daily: DatedAnswer[]): DatedAnswer[] {
+  const on = (epochMs: number, answers: GradedAnswer[]) => {
+    const day = toIsoDay(new Date(epochMs));
+    return answers.map((answer) => ({ ...answer, day }));
+  };
+  return [
+    ...runs.flatMap((run) => on(run.completedAtEpochMs, gradeRun(run))),
+    ...Object.entries(practice).flatMap(([id, { answer, checked, at }]) => (checked ? on(at, gradeRun({ submittedAnswers: { [id]: answer } })) : [])),
+    ...daily,
+  ];
 }
 
 const percent = (correct: number, attempted: number) => Math.round((correct / attempted) * 100);
@@ -75,9 +88,12 @@ export interface DomainStat {
   accuracy: number;
 }
 
-export function buildDomainStats(runs: CompletedRunRecord[], practice: TopicAnswers, daily: GradedAnswer[] = []): DomainStat[] {
+export const buildDomainStats = (runs: CompletedRunRecord[], practice: SavedTopicAnswers, daily: DatedAnswer[] = []): DomainStat[] =>
+  statsOf(gradeAll(runs, practice, daily));
+
+function statsOf(answers: GradedAnswer[]): DomainStat[] {
   const byDomain = new Map<string, DomainStat>();
-  for (const answer of gradeAll(runs, practice, daily)) {
+  for (const answer of answers) {
     const stat = byDomain.get(answer.domain) ?? {
       section: answer.section,
       domain: answer.domain,
@@ -94,22 +110,57 @@ export function buildDomainStats(runs: CompletedRunRecord[], practice: TopicAnsw
     .sort((a, b) => a.accuracy - b.accuracy || b.attempted - a.attempted);
 }
 
-export type DifficultyStats = Record<DifficultyLevel, { attempted: number; correct: number; accuracy: number | null }>;
+export interface Tally {
+  attempted: number;
+  correct: number;
+}
 
-export function buildDifficultyStats(runs: CompletedRunRecord[], practice: TopicAnswers, daily: GradedAnswer[] = []): DifficultyStats {
-  const stats: DifficultyStats = {
-    easy: { attempted: 0, correct: 0, accuracy: null },
-    medium: { attempted: 0, correct: 0, accuracy: null },
-    hard: { attempted: 0, correct: 0, accuracy: null },
-  };
-  for (const answer of gradeAll(runs, practice, daily)) {
-    stats[answer.difficulty].attempted += 1;
-    if (answer.correct) stats[answer.difficulty].correct += 1;
-  }
-  for (const level of Object.values(stats)) {
-    level.accuracy = level.attempted > 0 ? percent(level.correct, level.attempted) : null;
-  }
-  return stats;
+export interface TopicRow extends DomainStat {
+  levels: Record<DifficultyLevel, Tally>;
+  /** Points up or down lately, 0 for no clear change */
+  change: number;
+}
+
+const tally = (answers: GradedAnswer[]): Tally => ({ attempted: answers.length, correct: answers.filter((answer) => answer.correct).length });
+
+const atLevel = <T extends GradedAnswer>(answers: T[], level: DifficultyLevel) => answers.filter((answer) => answer.difficulty === level);
+
+/**
+ * The last 14 days against the time before, level by level, so that going on to harder questions doesn't look
+ * like getting worse. 0 when there is too little to compare, or when the difference could easily be luck.
+ */
+function changeLately(answers: DatedAnswer[], today: string): number {
+  const since = addDays(today, -13);
+  const levels = (["easy", "medium", "hard"] as const)
+    .map((level) => {
+      const own = atLevel(answers, level);
+      return { before: tally(own.filter(({ day }) => day < since)), late: tally(own.filter(({ day }) => day >= since)) };
+    })
+    .filter(({ before, late }) => before.attempted >= 3 && late.attempted >= 3);
+  const sum = (of: (level: (typeof levels)[number]) => number) => levels.reduce((total, level) => total + of(level), 0);
+
+  const before = sum((level) => level.before.attempted);
+  const late = sum((level) => level.late.attempted);
+  if (before < 10 || late < 10) return 0;
+  const right = sum((level) => level.before.correct + level.late.correct) / (before + late);
+  const change =
+    sum(({ before: b, late: l }) => (b.attempted + l.attempted) * (l.correct / l.attempted - b.correct / b.attempted)) / (before + late);
+  // One and a half standard errors
+  const luck = 1.5 * Math.sqrt(right * (1 - right) * (1 / before + 1 / late));
+  return Math.abs(change) < Math.max(0.1, luck) ? 0 : Math.round(change * 100);
+}
+
+/** The topics tried so far, the weakest first */
+export function buildTopicMap(runs: CompletedRunRecord[], practice: SavedTopicAnswers, daily: DatedAnswer[], today: string): TopicRow[] {
+  const answers = gradeAll(runs, practice, daily);
+  return statsOf(answers).map((stat) => {
+    const own = answers.filter((answer) => answer.domain === stat.domain);
+    return {
+      ...stat,
+      levels: { easy: tally(atLevel(own, "easy")), medium: tally(atLevel(own, "medium")), hard: tally(atLevel(own, "hard")) },
+      change: changeLately(own, today),
+    };
+  });
 }
 
 export interface PracticeStats {

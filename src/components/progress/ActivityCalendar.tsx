@@ -14,7 +14,7 @@ export function ActivityCalendar({ log, today, longest }: { log: ActivityLog; to
   const total = weeks.flat().reduce((sum, cell) => sum + cell.count, 0);
 
   return (
-    <section aria-labelledby="activity-title">
+    <section className="a-card" aria-labelledby="activity-title">
       <div className="a-card-head">
         <h2 id="activity-title" className="a-h2">
           Last 12 weeks

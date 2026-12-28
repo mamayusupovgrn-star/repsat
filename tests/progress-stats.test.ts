@@ -5,9 +5,9 @@ import type { CompletedRunRecord } from "../src/storage/storage-schema";
 import {
   accuracyLabel,
   accuracyTone,
-  buildDifficultyStats,
   buildDomainStats,
   buildPracticeStats,
+  buildTopicMap,
 } from "../src/progress/stats";
 
 const mathQuestions = getQuestionBank("math").questions;
@@ -84,8 +84,8 @@ describe("topic practice", () => {
   });
 
   it("counts for its level", () => {
-    const levels = Object.values(buildDifficultyStats([], practiced));
-    expect(levels.reduce((sum, level) => sum + level.attempted, 0)).toBe(2);
+    const [{ levels }] = buildTopicMap([], practiced, [], "2026-12-28");
+    expect(Object.values(levels).reduce((sum, level) => sum + level.attempted, 0)).toBe(2);
   });
 });
 
@@ -114,11 +114,3 @@ describe("buildPracticeStats", () => {
   });
 });
 
-describe("buildDifficultyStats", () => {
-  it("has null accuracy for every level with no history", () => {
-    const stats = buildDifficultyStats([], {});
-    expect(stats.easy.accuracy).toBeNull();
-    expect(stats.medium.accuracy).toBeNull();
-    expect(stats.hard.accuracy).toBeNull();
-  });
-});

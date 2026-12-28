@@ -33,13 +33,14 @@ describe("Progress page", () => {
     expect(screen.getByRole("heading", { level: 1, name: "Progress" })).toBeInTheDocument();
     expect(screen.getByText(/No tests yet/)).toBeInTheDocument();
     expect(screen.queryByText("day streak")).toBeNull();
-    // Something to press from the first day: where to begin, then a tank a topic
-    const first = screen.getByRole("region", { name: "Fill your first tank" });
+    // Something to press from the first day: where to begin, then a row a topic
+    const first = screen.getByRole("region", { name: "Start with one topic" });
     expect(within(first).getByRole("link", { name: "Choose a skill" })).toHaveAttribute("href", "/practice#skills");
     expect(within(first).getByRole("link", { name: "Take a module" })).toHaveAttribute("href", "/practice#modules");
-    const tanks = screen.getAllByRole("link", { name: /Not tried yet$/ });
-    expect(tanks).toHaveLength(8);
-    expect(tanks[0]).toHaveAttribute("href", "/practice#craft-and-structure");
+    const rows = screen.getAllByRole("rowheader");
+    expect(rows).toHaveLength(8);
+    rows.forEach((row) => expect(row).toHaveTextContent("Not tried yet"));
+    expect(within(rows[0]).getByRole("link")).toHaveAttribute("href", "/practice#craft-and-structure");
     expect(container.textContent).not.toMatch(/NaN/);
   });
 
@@ -75,18 +76,17 @@ describe("Progress page", () => {
     const math = screen.getByRole("region", { name: "Math topics" });
     expect(within(math).getByText("Algebra")).toBeInTheDocument();
     expect(within(math).getAllByText(/\d+%/).length).toBeGreaterThan(0);
-    // One tank a topic, always in the same place, each opening its skills in Practice
-    expect(within(math).getAllByRole("link").map((tank) => tank.getAttribute("href"))).toEqual([
-      "/practice#algebra",
+    // One row a topic, each opening its skills in Practice
+    expect(within(math).getAllByRole("link").map((link) => link.getAttribute("href")).sort()).toEqual([
       "/practice#advanced-math",
-      "/practice#problem-solving-and-data-analysis",
+      "/practice#algebra",
       "/practice#geometry-and-trigonometry",
+      "/practice#problem-solving-and-data-analysis",
     ]);
-    expect(within(math).getByRole("link", { name: /^Algebra \d+% \d+ of \d+ right$/ })).toBeInTheDocument();
-    // No Reading and Writing test yet: its four tanks are there, empty
+    // No Reading and Writing test yet: its four rows are there, empty
     const rw = screen.getByRole("region", { name: "Reading and Writing topics" });
     expect(within(rw).getAllByText("Not tried yet")).toHaveLength(4);
-    expect(screen.queryByRole("region", { name: "Fill your first tank" })).toBeNull();
+    expect(screen.queryByRole("region", { name: "Start with one topic" })).toBeNull();
     expect(container.querySelector(`[title^="${toIsoDay(new Date())}:"]`)).not.toBeNull();
     const practice = screen.getByRole("region", { name: "Your practice" });
     expect(practice).toHaveTextContent("day streak");
@@ -103,13 +103,13 @@ describe("Progress page", () => {
     expect(practice).not.toHaveTextContent("hours");
   });
 
-  it("fills a tank from topic practice alone, the same on Progress, Practice and Today", () => {
+  it("fills the map from topic practice alone, the same on Progress, Practice and Today", () => {
     const questions = FULL_TOPICS.find((topic) => topic.domain === "Algebra")!.questions.filter((q) => q.type === "mcq").slice(0, 5);
     saveTopicAnswers(Object.fromEntries(questions.map((q, i) => [q.id, { answer: i < 3 ? q.correctAnswer : "ABCD".replace(q.correctAnswer as string, "")[0], checked: true, seconds: 20 }])));
     renderProgress();
-    expect(screen.getByRole("link", { name: "Algebra 60% 3 of 5 right" })).toBeInTheDocument();
+    expect(screen.getByRole("rowheader", { name: /^Algebra/ })).toHaveTextContent("3 of 5 right");
     expect(screen.queryByRole("region", { name: "Tests" })).toBeNull();
-    fireEvent.click(screen.getByRole("link", { name: /^Algebra / }));
+    fireEvent.click(screen.getByRole("link", { name: "Algebra" }));
     expect(screen.getByRole("heading", { level: 3, name: "Algebra" }).parentElement).toHaveTextContent("60% right");
     fireEvent.click(screen.getAllByRole("link", { name: "Today" })[0]);
     expect(screen.getByRole("region", { name: "Focus next" })).toHaveTextContent("3 of 5 right");

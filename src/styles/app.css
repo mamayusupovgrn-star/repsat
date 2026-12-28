@@ -1432,35 +1432,82 @@ label.a-row {
 }
 
 /* ---------- Progress ---------- */
-.a-tanks-four {
-  display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+/* The topics by difficulty: the greener a box, the stronger */
+.a-map-card + .a-map-card {
+  margin-top: 36px;
 }
 
-.a-tanks-four .a-tank {
-  padding: 18px;
+.a-map {
+  width: calc(100% + 12px);
+  margin: 12px -6px 0;
+  border-collapse: separate;
+  border-spacing: 6px;
 }
 
-.a-tanks-four strong {
+.a-map thead th {
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.a-map th[scope="row"] {
+  position: relative;
+  padding-right: 12px;
   font-size: 17px;
+  font-weight: 600;
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  text-align: left;
+}
+
+/* The whole cell opens the topic */
+.a-map a::after {
+  position: absolute;
+  inset: 0;
+  content: "";
+}
+
+.a-map a:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 1.5px;
+  text-underline-offset: 4px;
+}
+
+.a-map small {
+  display: block;
+  margin-top: 3px;
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 400;
+  letter-spacing: 0;
+}
+
+.a-map td {
+  width: 104px;
+  height: 58px;
+  border-radius: 14px;
+  background-color: color-mix(in srgb, var(--wave) var(--fill), var(--surface-2));
+  font-size: 17px;
+  font-weight: 600;
+  text-align: center;
+}
+
+.a-map td[data-few] {
+  box-shadow: inset 0 0 0 1px var(--line);
+  background-color: transparent;
+  color: var(--ink-soft);
+  font-weight: 400;
+}
+
+.a-map-note {
+  margin-top: 14px;
 }
 
 /* A big number over its name */
-.a-tank-foot,
 .a-stats p {
   display: flex;
   flex-direction: column;
   font-size: 15px;
-}
-
-.a-tank .a-tank-foot {
-  margin-top: auto;
-  padding-top: 20px;
-  color: color-mix(in srgb, var(--ink) 82%, var(--wave));
-}
-
-.a-tank-foot .a-big {
-  color: var(--ink);
 }
 
 .a-stats {
@@ -1477,35 +1524,6 @@ label.a-row {
 
 .a-pace {
   margin-top: 18px;
-}
-
-/* The calendar beside the levels */
-.a-halves {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 56px;
-  margin-top: 56px;
-}
-
-.a-levels {
-  margin-top: 10px;
-}
-
-.a-topic.a-level {
-  grid-template-columns: 1fr 130px 44px;
-  grid-template-areas: "name bar pct" "meta bar pct";
-  gap: 0 16px;
-  padding: 9px 0;
-  border-top: 0;
-}
-
-.a-topic.a-level .a-bar {
-  height: 12px;
-  background-color: var(--tint);
-}
-
-.a-topic.a-level .a-bar > span {
-  background-color: var(--wave);
 }
 
 .a-cal-note {
@@ -4312,21 +4330,34 @@ button.v-tile:active {
     padding: 18px 20px;
   }
 
-  .a-tanks-four {
-    grid-template-columns: repeat(2, minmax(0, 1fr));
+  .a-map {
+    width: calc(100% + 8px);
+    margin-inline: -4px;
+    border-spacing: 4px;
   }
 
-  .a-tanks-four .a-tank {
-    min-height: 176px;
-    padding: 16px;
+  .a-map thead th {
+    font-size: 12px;
+  }
+
+  .a-map th[scope="row"] {
+    padding-right: 6px;
+    font-size: 15px;
+  }
+
+  .a-map small {
+    font-size: 13px;
+  }
+
+  .a-map td {
+    width: 52px;
+    height: 56px;
+    border-radius: 11px;
+    font-size: 14px;
   }
 
   .a-stats {
     grid-template-columns: repeat(2, minmax(0, 1fr));
-  }
-
-  .a-halves {
-    grid-template-columns: minmax(0, 1fr);
   }
 
   /* A blurred bar would hold the fixed menu inside itself */

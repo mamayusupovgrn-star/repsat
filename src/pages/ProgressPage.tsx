@@ -3,15 +3,14 @@ import { ConfirmDialog } from "../components/exam/ConfirmDialog";
 import { RecentRunsList } from "../components/home/RecentRunsList";
 import { BackupCard } from "../components/progress/BackupCard";
 import { ActivityCalendar } from "../components/progress/ActivityCalendar";
-import { DifficultySplit } from "../components/progress/DifficultySplit";
 import { ScoreCard } from "../components/progress/ScoreCard";
 import { StatsRow } from "../components/progress/StatsRow";
-import { TopicTanks } from "../components/progress/TopicTanks";
+import { TopicMap } from "../components/progress/TopicMap";
 import { loadPracticeTests } from "../practice-test/store";
 import { buildScoreHistory } from "../progress/score-history";
 import { computeStreak, loadActivity } from "../progress/activity";
 import { toIsoDay } from "../progress/dates";
-import { buildDifficultyStats, buildDomainStats, buildPracticeStats } from "../progress/stats";
+import { buildPracticeStats, buildTopicMap } from "../progress/stats";
 import { type CompletedRunRecord, RUN_HISTORY_STORAGE_KEY } from "../storage/storage-schema";
 import { clearRunHistory, loadRunHistory } from "../storage/storage-service";
 import { loadDailyAnswers } from "../progress/daily-answers";
@@ -46,12 +45,9 @@ export function ProgressPage() {
       </div>
 
       <ScoreCard history={buildScoreHistory(runs, tests)} />
-      <TopicTanks stats={buildDomainStats(runs, practice, daily)} />
+      <TopicMap rows={buildTopicMap(runs, practice, daily, today)} />
       <StatsRow stats={{ ...buildPracticeStats(runs), runs: entries.filter(isTaken).length }} streak={streak.current} />
-      <div className="a-halves">
-        <ActivityCalendar log={log} today={today} longest={streak.longest} />
-        <DifficultySplit stats={buildDifficultyStats(runs, practice, daily)} />
-      </div>
+      <ActivityCalendar log={log} today={today} longest={streak.longest} />
       <RecentRunsList tests={entries} onRequestClear={() => setClearDialogOpen(true)} />
       <BackupCard />
 

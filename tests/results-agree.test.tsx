@@ -149,12 +149,12 @@ describe("a missed daily question", () => {
   });
 });
 
-describe("the topic tanks", () => {
+describe("the topic map", () => {
   it("count the daily question", () => {
     const question = pickDailyQuestion("2027-01-09");
     localStorage.setItem("repsat:v1:daily", JSON.stringify({ "2027-01-09": { questionId: question.id, answer: "987", correct: false } }));
     show("/progress");
-    expect(screen.getByRole("link", { name: `${question.domain} 0% 0 of 1 right` })).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: question.domain }).closest("tr")).toHaveTextContent("0 of 1 right");
   });
 });
 
