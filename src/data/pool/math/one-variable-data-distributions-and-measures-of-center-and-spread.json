@@ -1892,6 +1892,146 @@
       "explanation": "Choice B is correct. The least value is in the first interval, so it is an integer from $10$ to $19$. The greatest value is in the last interval, so it is an integer from $40$ to $49$. The range is at least $40 - 19 = 21$ and at most $49 - 10 = 39$. Of the choices, only $30$ is possible.\n\nChoice A is incorrect. The range must be greater than $20$, because the greatest value is at least $40$ and the least value is at most $19$.\n\nChoice C is incorrect. This would be possible only if the greatest value could be $50$. The last interval does not include $50$.\n\nChoice D is incorrect. This is the right end of the last interval, not a difference between two values in the data set."
     },
     {
+      "id": "M-1725",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "In a class, a student’s course score is the mean of $6$ scores: the scores on $4$ quizzes and the score on the final exam, which is counted twice. One student’s mean score on the $4$ quizzes is $82$. What score must this student get on the final exam to have a course score of $85$?",
+      "acceptedAnswers": {
+        "exactRational": "91",
+        "acceptedDecimals": [
+          "91"
+        ],
+        "displayAnswer": "91"
+      },
+      "explanation": "The sum of the $4$ quiz scores is $4(82) = 328$. If the score on the final exam is $f$, the course score is $\\frac{328 + 2f}{6}$. Setting this equal to $85$ gives $328 + 2f = 510$, so $2f = 182$ and $f = 91$."
+    },
+    {
+      "id": "M-1726",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The table summarizes a data set of $25$ values. Only one of the values is $40$. This value is replaced with $60$, and the other $24$ values do not change. Which of the following measures of the data set change?",
+      "assets": [
+        {
+          "id": "M-1726-T1",
+          "kind": "table",
+          "title": "Summary of a data set",
+          "altText": "A table with the five-number summary of a data set of 25 values.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Data set of 25 values",
+            "headers": [
+              "Measure",
+              "Value"
+            ],
+            "rows": [
+              [
+                "Minimum",
+                "$4$"
+              ],
+              [
+                "First quartile",
+                "$10$"
+              ],
+              [
+                "Median",
+                "$15$"
+              ],
+              [
+                "Third quartile",
+                "$22$"
+              ],
+              [
+                "Maximum",
+                "$40$"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "The range only"
+        },
+        {
+          "id": "B",
+          "text": "The median only"
+        },
+        {
+          "id": "C",
+          "text": "The interquartile range only"
+        },
+        {
+          "id": "D",
+          "text": "The range and the interquartile range"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The range is the greatest value minus the least value, so it increases from $40 - 4 = 36$ to $60 - 4 = 56$. The replaced value is still the greatest value, so the order of the values does not change. The median and the two quartiles stay the same, and so does the interquartile range, $22 - 10 = 12$.\n\nChoice B is incorrect. The median is the middle value. Making the greatest value larger does not change the middle value.\n\nChoice C is incorrect. The interquartile range depends on the first and third quartiles, which do not change.\n\nChoice D is incorrect. The range changes, but the interquartile range depends on the first and third quartiles, which do not change."
+    },
+    {
+      "id": "M-1727",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "The dot plot shows the number of goals that a soccer team scored in each of $20$ games. In $p\\%$ of the games, the number of goals was greater than the mean number of goals per game. What is the value of $p$?",
+      "assets": [
+        {
+          "id": "M-1727-SVG1",
+          "kind": "svg",
+          "title": "Goals per game",
+          "altText": "A dot plot of the number of goals that a team scored in each of 20 games. There are 3 dots at 0, 5 dots at 1, 4 dots at 2, 4 dots at 3, 2 dots at 4, and 2 dots at 5.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 420 216\" width=\"420\" height=\"216\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"420\" height=\"216\" fill=\"#FAFAFA\"/><text x=\"210\" y=\"28\" font-family=\"Roboto, sans-serif\" font-size=\"15\" fill=\"#1B2264\" text-anchor=\"middle\">Goals per game</text><line x1=\"30\" y1=\"160\" x2=\"390\" y2=\"160\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><line x1=\"50\" y1=\"160\" x2=\"50\" y2=\"166\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"50\" y=\"182\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">0</text><line x1=\"114\" y1=\"160\" x2=\"114\" y2=\"166\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"114\" y=\"182\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">1</text><line x1=\"178\" y1=\"160\" x2=\"178\" y2=\"166\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"178\" y=\"182\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">2</text><line x1=\"242\" y1=\"160\" x2=\"242\" y2=\"166\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"242\" y=\"182\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">3</text><line x1=\"306\" y1=\"160\" x2=\"306\" y2=\"166\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"306\" y=\"182\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">4</text><line x1=\"370\" y1=\"160\" x2=\"370\" y2=\"166\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"370\" y=\"182\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">5</text><circle cx=\"50\" cy=\"148\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"50\" cy=\"130\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"50\" cy=\"112\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"114\" cy=\"148\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"114\" cy=\"130\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"114\" cy=\"112\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"114\" cy=\"94\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"114\" cy=\"76\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"178\" cy=\"148\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"178\" cy=\"130\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"178\" cy=\"112\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"178\" cy=\"94\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"242\" cy=\"148\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"242\" cy=\"130\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"242\" cy=\"112\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"242\" cy=\"94\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"306\" cy=\"148\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"306\" cy=\"130\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"370\" cy=\"148\" r=\"7\" fill=\"#324DC7\"/><circle cx=\"370\" cy=\"130\" r=\"7\" fill=\"#324DC7\"/><text x=\"210\" y=\"204\" font-family=\"Roboto, sans-serif\" font-size=\"13\" fill=\"#202124\" text-anchor=\"middle\">Number of goals</text></svg>"
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "40",
+        "acceptedDecimals": [
+          "40"
+        ],
+        "displayAnswer": "40"
+      },
+      "explanation": "The total number of goals is $3(0) + 5(1) + 4(2) + 4(3) + 2(4) + 2(5) = 43$, so the mean is $\\frac{43}{20} = 2.15$ goals per game. The team scored more than $2.15$ goals in the games with $3$, $4$, or $5$ goals. There were $4 + 2 + 2 = 8$ of these games, and $\\frac{8}{20} = 0.40$. So $p = 40$."
+    },
+    {
+      "id": "M-1728",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The mean of the six numbers $4$, $9$, $9$, $12$, $15$, and $x$ is $11$. What is the median of the six numbers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$9$"
+        },
+        {
+          "id": "B",
+          "text": "$10.5$"
+        },
+        {
+          "id": "C",
+          "text": "$11$"
+        },
+        {
+          "id": "D",
+          "text": "$17$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The sum of the six numbers is $6(11) = 66$. The sum of the five known numbers is $49$, so $x = 66 - 49 = 17$. In order, the numbers are $4, 9, 9, 12, 15, 17$. The median of six numbers is the mean of the third and fourth numbers, so it is $\\frac{9 + 12}{2} = 10.5$.\n\nChoice A is incorrect. This is the median of the five known numbers, without $x$.\n\nChoice C is incorrect. This is the mean of the six numbers, not the median.\n\nChoice D is incorrect. This is the value of $x$, not the median."
+    },
+    {
       "id": "M-0261",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",

@@ -1565,6 +1565,110 @@
       "explanation": "Choice A is correct. Both $\\cos A$ and $\\sin B$ are equal to $\\frac{AC}{AB}$, because $\\overline{AC}$ is the leg adjacent to angle $A$ and opposite angle $B$. So $\\cos A = \\sin B$.\n\nChoice B is incorrect. This means $\\frac{BC}{AB} = \\frac{AC}{AB}$, so the two legs would have equal lengths and angles $A$ and $B$ would have equal measures.\n\nChoice C is incorrect. This means $\\frac{BC}{AC} = \\frac{AC}{BC}$, so the two legs would have equal lengths and angles $A$ and $B$ would have equal measures.\n\nChoice D is incorrect. This means $\\frac{BC + AC}{AB} = 1$, so the two legs together would be as long as the hypotenuse. Any two sides of a triangle together are longer than the third side."
     },
     {
+      "id": "M-1741",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "The diagonals of a rhombus are $10$ centimeters and $24$ centimeters long. What is the perimeter, in centimeters, of the rhombus?",
+      "acceptedAnswers": {
+        "exactRational": "52",
+        "acceptedDecimals": [
+          "52"
+        ],
+        "displayAnswer": "52"
+      },
+      "explanation": "The diagonals of a rhombus are perpendicular and cut each other in half. So they divide the rhombus into four right triangles, each with legs of $5$ centimeters and $12$ centimeters. The hypotenuse of each triangle is a side of the rhombus, and its length is $\\sqrt{5^2 + 12^2} = 13$ centimeters. The perimeter is $4(13) = 52$ centimeters."
+    },
+    {
+      "id": "M-1742",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The height of an equilateral triangle is $9$ inches. What is the length, in inches, of each side of the triangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$3\\sqrt{3}$"
+        },
+        {
+          "id": "B",
+          "text": "$6\\sqrt{3}$"
+        },
+        {
+          "id": "C",
+          "text": "$9\\sqrt{3}$"
+        },
+        {
+          "id": "D",
+          "text": "$18$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The height divides an equilateral triangle into two right triangles with angles of $30^\\circ$, $60^\\circ$, and $90^\\circ$. If the shortest leg is $x$ inches long, the height is $x\\sqrt{3}$ inches and the side of the equilateral triangle is $2x$ inches. So $x\\sqrt{3} = 9$, which gives $x = \\frac{9}{\\sqrt{3}} = 3\\sqrt{3}$. The side length is $2x = 6\\sqrt{3}$ inches.\n\nChoice A is incorrect. This is half of the side length. It is the length of the shortest leg of each right triangle.\n\nChoice C is incorrect. This results from multiplying the height by $\\sqrt{3}$. The height is $\\sqrt{3}$ times the shortest leg, so the height must be divided by $\\sqrt{3}$ first.\n\nChoice D is incorrect. This results from treating the height as the shortest leg of the right triangle and doubling it."
+    },
+    {
+      "id": "M-1743",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In right triangle $ABC$, angle $C$ is the right angle, $AB = 50$, and $\\sin A = 0.28$. What is the length of $\\overline{AC}$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$14$"
+        },
+        {
+          "id": "B",
+          "text": "$36$"
+        },
+        {
+          "id": "C",
+          "text": "$48$"
+        },
+        {
+          "id": "D",
+          "text": "$\\sqrt{2{,}696}$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The hypotenuse is $\\overline{AB}$, and the leg opposite angle $A$ is $\\overline{BC}$. So $\\sin A = \\frac{BC}{50} = 0.28$, which gives $BC = 14$. By the Pythagorean theorem, $AC = \\sqrt{50^2 - 14^2} = \\sqrt{2{,}304} = 48$.\n\nChoice A is incorrect. This is the length of $\\overline{BC}$, the leg opposite angle $A$.\n\nChoice B is incorrect. This is $50 - 14$. The squares of the lengths must be subtracted, not the lengths.\n\nChoice D is incorrect. This results from adding $50^2$ and $14^2$. The hypotenuse is $50$, so $14^2$ must be subtracted from $50^2$."
+    },
+    {
+      "id": "M-1744",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A person at the top of a vertical cliff that is $60$ meters tall looks down at a boat on the sea. The angle between a horizontal line from the person and the line from the person to the boat is $25^\\circ$. Which expression represents the horizontal distance, in meters, from the base of the cliff to the boat? (Ignore the height of the person.)",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{60}{\\tan 25^\\circ}$"
+        },
+        {
+          "id": "B",
+          "text": "$60\\tan 25^\\circ$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{60}{\\sin 25^\\circ}$"
+        },
+        {
+          "id": "D",
+          "text": "$60\\cos 25^\\circ$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The surface of the sea is parallel to the horizontal line from the person, so the angle at the boat between the sea and the line to the person also measures $25^\\circ$. In the right triangle, the cliff is the leg opposite this angle, and the horizontal distance $d$ is the leg next to it. So $\\tan 25^\\circ = \\frac{60}{d}$, and $d = \\frac{60}{\\tan 25^\\circ}$.\n\nChoice B is incorrect. This results from using $\\tan 25^\\circ = \\frac{d}{60}$, which switches the opposite leg and the adjacent leg.\n\nChoice C is incorrect. This is the straight-line distance from the person to the boat, which is the hypotenuse of the triangle.\n\nChoice D is incorrect. This would be the horizontal distance if the line from the person to the boat were $60$ meters long."
+    },
+    {
       "id": "M-0471",
       "section": "math",
       "domain": "Geometry and Trigonometry",

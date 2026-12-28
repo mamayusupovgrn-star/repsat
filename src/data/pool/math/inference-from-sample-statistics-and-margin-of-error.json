@@ -1651,6 +1651,110 @@
       "explanation": "Choice C is correct. The plausible percents are from $12\\% - 3\\% = 9\\%$ to $12\\% + 3\\% = 15\\%$. The plausible numbers of bruised apples are from $0.09(5{,}000) = 450$ to $0.15(5{,}000) = 750$. Of the choices, only $700$ is in this range.\n\nChoice A is incorrect. This is $3\\%$ of $5{,}000$. It uses only the margin of error.\n\nChoice B is incorrect. This is $8\\%$ of $5{,}000$, which is less than the least plausible percent, $9\\%$.\n\nChoice D is incorrect. This is $16\\%$ of $5{,}000$, which is greater than the greatest plausible percent, $15\\%$."
     },
     {
+      "id": "M-1697",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A warehouse worker weighed $25$ boxes selected at random from a large shipment. The mean mass of the $25$ boxes was $12.4$ kilograms. The total mass of the whole shipment is $4{,}960$ kilograms. Based on the sample, what is the best estimate of the number of boxes in the shipment?",
+      "acceptedAnswers": {
+        "exactRational": "400",
+        "acceptedDecimals": [
+          "400"
+        ],
+        "displayAnswer": "400"
+      },
+      "explanation": "Because the boxes were selected at random, the best estimate of the mean mass of all the boxes in the shipment is $12.4$ kilograms. If there are $n$ boxes, their total mass is about $12.4n$ kilograms. So $12.4n = 4{,}960$, and $n = \\frac{4{,}960}{12.4} = 400$."
+    },
+    {
+      "id": "M-1698",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A food scientist weighed a random sample of $100$ eggs from farm A and a random sample of $100$ eggs from farm B. Both samples have a mean of $58$ grams. The standard deviation is $2.1$ grams for the sample from farm A and $5.6$ grams for the sample from farm B. The same method is used to find the margin of error for the mean mass of all the eggs from each farm. Which of the following is true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The margin of error is greater for farm A, because its sample has less spread."
+        },
+        {
+          "id": "B",
+          "text": "The margins of error are equal, because the sample means are equal."
+        },
+        {
+          "id": "C",
+          "text": "The margins of error are equal, because the sample sizes are equal."
+        },
+        {
+          "id": "D",
+          "text": "The margin of error is greater for farm B, because its sample has more spread."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The margin of error for a mean depends on the size of the sample and on how spread out the data are. The two samples are the same size, but the masses of the eggs from farm B vary more. So the estimate for farm B is less precise, and its margin of error is greater.\n\nChoice A is incorrect. Less spread leads to a smaller margin of error, not a greater one.\n\nChoice B is incorrect. The value of the sample mean does not determine the margin of error.\n\nChoice C is incorrect. The sample size is only one of the things that affect the margin of error. The spread of the data also affects it, and the two samples have different spreads."
+    },
+    {
+      "id": "M-1699",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A biologist measured the lengths of $40$ fish selected at random from a lake and found a mean length of $31.4$ centimeters. The same day, the biologist selected another $40$ fish at random from the same lake, measured them in the same way, and found a mean length of $32.0$ centimeters. Which of the following best explains why the two means are different?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Different random samples from the same population usually have different means."
+        },
+        {
+          "id": "B",
+          "text": "The fish in the lake grew by about $0.6$ centimeter between the two samples."
+        },
+        {
+          "id": "C",
+          "text": "At least one of the samples cannot have been selected at random from the lake."
+        },
+        {
+          "id": "D",
+          "text": "The second mean is more accurate, because it comes from a later sample."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Each random sample contains different fish, so the sample means will usually differ a little from each other and from the mean of all the fish in the lake. A difference of $0.6$ centimeter between two samples of $40$ fish does not need any other explanation.\n\nChoice B is incorrect. The two samples were taken on the same day, so growth is not a reasonable explanation.\n\nChoice C is incorrect. Two random samples can have different means. A small difference does not show that a sample was not random.\n\nChoice D is incorrect. The two samples have the same size and were selected in the same way, so neither one is expected to be more accurate."
+    },
+    {
+      "id": "M-1700",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In a random sample of $250$ members of a gym, $130$ said that they would use a new swimming pool. The margin of error for the percent of all the members who would use the pool is $6$ percentage points. Based on the sample, which of the following is the range of plausible values for the percent of all the members who would use the pool?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "From $40\\%$ to $64\\%$"
+        },
+        {
+          "id": "B",
+          "text": "From $46\\%$ to $58\\%$"
+        },
+        {
+          "id": "C",
+          "text": "From $49\\%$ to $55\\%$"
+        },
+        {
+          "id": "D",
+          "text": "From $52\\%$ to $58\\%$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. In the sample, $\\frac{130}{250} = 0.52$, or $52\\%$, of the members would use the pool. The plausible values are within $6$ percentage points of this estimate, so they are from $52\\% - 6\\% = 46\\%$ to $52\\% + 6\\% = 58\\%$.\n\nChoice A is incorrect. This results from going $12$ percentage points, or twice the margin of error, below and above the estimate.\n\nChoice C is incorrect. This results from going only $3$ percentage points, or half the margin of error, below and above the estimate.\n\nChoice D is incorrect. This includes only the values above the estimate. The true percent could also be less than the estimate."
+    },
+    {
       "id": "M-0351",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",

@@ -1698,6 +1698,108 @@
       "explanation": "Choice D is correct. If angle $F$ measures $60^\\circ$, then angle $E$ measures $180^\\circ - 50^\\circ - 60^\\circ = 70^\\circ$. Then angles $A$ and $D$ are congruent and angles $B$ and $E$ are congruent. Two pairs of congruent corresponding angles are enough to prove that the triangles are similar.\n\nChoice A is incorrect. One pair of equal sides and one pair of congruent angles are not enough. Angle $E$ could have a measure other than $70^\\circ$.\n\nChoice B is incorrect. One pair of equal sides and one pair of congruent angles are not enough. Angle $E$ could have a measure other than $70^\\circ$.\n\nChoice C is incorrect. Angle $E$ corresponds to angle $B$, which measures $70^\\circ$. If angle $E$ measures $60^\\circ$, angles $B$ and $E$ are not congruent, so the triangles are not similar with $B$ corresponding to $E$."
     },
     {
+      "id": "M-1717",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "In parallelogram $ABCD$, the measure of angle $A$ is $(2x + 10)^\\circ$ and the measure of angle $B$ is $(3x - 5)^\\circ$. What is the measure, in degrees, of angle $C$?",
+      "acceptedAnswers": {
+        "exactRational": "80",
+        "acceptedDecimals": [
+          "80"
+        ],
+        "displayAnswer": "80"
+      },
+      "explanation": "Angles $A$ and $B$ are next to each other in the parallelogram, so the sum of their measures is $180^\\circ$. This gives $(2x + 10) + (3x - 5) = 180$, so $5x = 175$ and $x = 35$. The measure of angle $A$ is $2(35) + 10 = 80$ degrees. Opposite angles of a parallelogram have equal measures, so the measure of angle $C$ is also $80$ degrees."
+    },
+    {
+      "id": "M-1718",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Triangle $ABC$ is similar to triangle $DEF$, where $A$ corresponds to $D$ and $B$ corresponds to $E$. In these triangles, $AB = 12$ and $DE = 18$. The area of triangle $ABC$ is $40$. What is the area of triangle $DEF$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$46$"
+        },
+        {
+          "id": "B",
+          "text": "$60$"
+        },
+        {
+          "id": "C",
+          "text": "$90$"
+        },
+        {
+          "id": "D",
+          "text": "$135$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The ratio of corresponding side lengths is $\\frac{18}{12} = \\frac{3}{2}$. The areas of similar triangles have the square of this ratio, $\\left(\\frac{3}{2}\\right)^2 = \\frac{9}{4}$. So the area of triangle $DEF$ is $\\frac{9}{4}(40) = 90$.\n\nChoice A is incorrect. This results from adding the difference between the side lengths, $18 - 12 = 6$, to the area.\n\nChoice B is incorrect. This results from multiplying the area by $\\frac{3}{2}$. Both the base and the height are multiplied by $\\frac{3}{2}$, so the area is multiplied by $\\frac{9}{4}$.\n\nChoice D is incorrect. This results from multiplying the area by $\\left(\\frac{3}{2}\\right)^3$ instead of $\\left(\\frac{3}{2}\\right)^2$."
+    },
+    {
+      "id": "M-1719",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In triangle $ABC$, the measure of an exterior angle at vertex $A$ is $110^\\circ$, and the measure of an exterior angle at vertex $B$ is $130^\\circ$. What is the measure of angle $C$ of the triangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$50^\\circ$"
+        },
+        {
+          "id": "B",
+          "text": "$60^\\circ$"
+        },
+        {
+          "id": "C",
+          "text": "$70^\\circ$"
+        },
+        {
+          "id": "D",
+          "text": "$120^\\circ$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. An exterior angle and the interior angle at the same vertex form a straight angle. So the measure of angle $A$ is $180^\\circ - 110^\\circ = 70^\\circ$, and the measure of angle $B$ is $180^\\circ - 130^\\circ = 50^\\circ$. The measures of the angles of the triangle add up to $180^\\circ$, so the measure of angle $C$ is $180^\\circ - 70^\\circ - 50^\\circ = 60^\\circ$.\n\nChoice A is incorrect. This is the measure of angle $B$ of the triangle.\n\nChoice C is incorrect. This is the measure of angle $A$ of the triangle.\n\nChoice D is incorrect. This is the measure of an exterior angle at vertex $C$, not the measure of angle $C$."
+    },
+    {
+      "id": "M-1720",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "In the figure, $AB = AC$, and point $D$ lies on $\\overline{AC}$ so that $BD = BC$. What is the measure, in degrees, of angle $ABD$?",
+      "assets": [
+        {
+          "id": "M-1720-SVG1",
+          "kind": "svg",
+          "title": "Triangle ABC with point D on side AC",
+          "altText": "Triangle A B C with A at the top and side B C at the bottom. Point D lies on side A C, and segment B D is drawn. Angle A is labeled 40 degrees.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 240 280\" width=\"240\" height=\"280\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"240\" height=\"280\" fill=\"#FAFAFA\"/><polygon points=\"120,35.7 42,250 198,250\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"42\" y1=\"250\" x2=\"161.5\" y2=\"149.7\" stroke=\"#1B2264\" stroke-width=\"2\"/><text x=\"120\" y=\"27.7\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"30\" y=\"258\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"210\" y=\"258\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"175.5\" y=\"149.7\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">D</text><text x=\"122\" y=\"103.7\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">40°</text></svg>"
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "30",
+        "acceptedDecimals": [
+          "30"
+        ],
+        "displayAnswer": "30"
+      },
+      "explanation": "Since $AB = AC$, angles $ABC$ and $C$ have equal measures. Their measures add up to $180^\\circ - 40^\\circ = 140^\\circ$, so each measures $70^\\circ$. Since $BD = BC$, angle $BDC$ has the same measure as angle $C$, which is $70^\\circ$. So the measure of angle $DBC$ is $180^\\circ - 70^\\circ - 70^\\circ = 40^\\circ$. The measure of angle $ABD$ is $70^\\circ - 40^\\circ = 30^\\circ$."
+    },
+    {
       "id": "M-0441",
       "section": "math",
       "domain": "Geometry and Trigonometry",

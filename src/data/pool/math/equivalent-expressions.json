@@ -1547,6 +1547,110 @@
       "explanation": "Distribute the $3$ and the negative sign: $3(x^2 + 2x - 1) = 3x^2 + 6x - 3$ and $-(x^2 - 4x) = -x^2 + 4x$. Combining like terms gives $3x^2 - x^2 + 6x + 4x - 3 = 2x^2 + 10x - 3$. Matching coefficients, $a = 2$, $b = 10$, and $c = -3$, so $a + b + c = 2 + 10 + (-3) = 9$.\n\nAs a check, substituting $x = 1$ makes the right side equal to $a + b + c$, and the left side is $3(1 + 2 - 1) - (1 - 4) = 6 + 3 = 9$."
     },
     {
+      "id": "M-1689",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "When the expression $(2x - 3)(x^2 + kx - 1)$, where $k$ is a constant, is expanded and like terms are combined, the coefficient of $x^2$ is $5$. What is the value of $k$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$1$"
+        },
+        {
+          "id": "B",
+          "text": "$2.5$"
+        },
+        {
+          "id": "C",
+          "text": "$4$"
+        },
+        {
+          "id": "D",
+          "text": "$8$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. In the expanded expression, the terms with $x^2$ come from $(2x)(kx) = 2kx^2$ and $(-3)(x^2) = -3x^2$. So the coefficient of $x^2$ is $2k - 3$. This gives $2k - 3 = 5$, so $2k = 8$ and $k = 4$.\n\nChoice A is incorrect. This results from solving $2k + 3 = 5$. The $3$ is subtracted in the factor $2x - 3$.\n\nChoice B is incorrect. This results from solving $2k = 5$, which leaves out the product of $-3$ and $x^2$.\n\nChoice D is incorrect. This is the value of $2k$, not the value of $k$."
+    },
+    {
+      "id": "M-1690",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "The expression $x^2 + kx + 24$, where $k$ is a constant, can be written as $(x + 3)(x + r)$, where $r$ is a constant. What is the value of $k$?",
+      "acceptedAnswers": {
+        "exactRational": "11",
+        "acceptedDecimals": [
+          "11"
+        ],
+        "displayAnswer": "11"
+      },
+      "explanation": "Expanding gives $(x + 3)(x + r) = x^2 + (3 + r)x + 3r$. The constant terms must be equal, so $3r = 24$ and $r = 8$. The coefficients of $x$ must also be equal, so $k = 3 + 8 = 11$."
+    },
+    {
+      "id": "M-1691",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The equation $P = \\frac{W}{t + s}$ relates the positive numbers $P$, $W$, $t$, and $s$. Which equation correctly expresses $t$ in terms of $P$, $W$, and $s$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$t = PW - s$"
+        },
+        {
+          "id": "B",
+          "text": "$t = \\frac{W}{P} - s$"
+        },
+        {
+          "id": "C",
+          "text": "$t = \\frac{W - s}{P}$"
+        },
+        {
+          "id": "D",
+          "text": "$t = \\frac{W}{P - s}$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Multiplying both sides by $t + s$ gives $P(t + s) = W$. Dividing both sides by $P$ gives $t + s = \\frac{W}{P}$. Subtracting $s$ from both sides gives $t = \\frac{W}{P} - s$.\n\nChoice A is incorrect. This results from multiplying $W$ by $P$ instead of dividing $W$ by $P$.\n\nChoice C is incorrect. This results from subtracting $s$ from $W$ before dividing by $P$. Since $P$ multiplies the whole sum $t + s$, the division must come first.\n\nChoice D is incorrect. This results from subtracting $s$ from $P$ instead of from $\\frac{W}{P}$."
+    },
+    {
+      "id": "M-1692",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Which expression is equivalent to $\\frac{4x^2 - 12x}{2x^2 - 18}$, where $x > 3$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{2x}{x + 3}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{2x}{x - 3}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{4x}{x + 3}$"
+        },
+        {
+          "id": "D",
+          "text": "$2 + \\frac{2x}{3}$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Factor the numerator and the denominator: $4x^2 - 12x = 4x(x - 3)$, and $2x^2 - 18 = 2(x^2 - 9) = 2(x - 3)(x + 3)$. Dividing out the common factor $2(x - 3)$ gives $\\frac{2x}{x + 3}$.\n\nChoice B is incorrect. This results from canceling the factor $x + 3$ instead of the factor $x - 3$ in the denominator.\n\nChoice C is incorrect. This results from not dividing $4$ by the factor $2$ in the denominator.\n\nChoice D is incorrect. This results from dividing the first terms, dividing the second terms, and adding the results. The whole numerator must be divided by the whole denominator."
+    },
+    {
       "id": "M-0111",
       "section": "math",
       "domain": "Advanced Math",

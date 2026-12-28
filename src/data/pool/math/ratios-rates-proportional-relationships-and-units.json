@@ -1552,6 +1552,110 @@
       "explanation": "Choice A is correct. Car $P$ travels $270 \\div 9 = 30$ miles per gallon, so it uses $480 \\div 30 = 16$ gallons. Car $Q$ travels $160 \\div 5 = 32$ miles per gallon, so it uses $480 \\div 32 = 15$ gallons. Car $Q$ uses $16 - 15 = 1$ gallon less.\n\nChoice B is incorrect. This is the difference between $32$ and $30$, the numbers of miles that the cars can travel on one gallon.\n\nChoice C is incorrect. This is the number of gallons that car $Q$ uses.\n\nChoice D is incorrect. This is the number of gallons that car $P$ uses."
     },
     {
+      "id": "M-1737",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A runner ran the first $4$ miles of a $6$-mile race at a rate of $7$ minutes per mile and the last $2$ miles at a rate of $8.5$ minutes per mile. What was the runner’s average speed, in miles per hour, for the whole race?",
+      "acceptedAnswers": {
+        "exactRational": "8",
+        "acceptedDecimals": [
+          "8"
+        ],
+        "displayAnswer": "8"
+      },
+      "explanation": "The first $4$ miles took $4(7) = 28$ minutes, and the last $2$ miles took $2(8.5) = 17$ minutes. The whole race was $6$ miles long and took $28 + 17 = 45$ minutes, which is $\\frac{45}{60} = 0.75$ hour. The average speed was $\\frac{6}{0.75} = 8$ miles per hour."
+    },
+    {
+      "id": "M-1738",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Water flows from a hose at a constant rate of $9$ liters per minute. How many hours does it take the hose to fill an empty tank with a volume of $5.4$ cubic meters? ($1$ cubic meter is equal to $1{,}000$ liters.)",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$0.6$"
+        },
+        {
+          "id": "B",
+          "text": "$6$"
+        },
+        {
+          "id": "C",
+          "text": "$10$"
+        },
+        {
+          "id": "D",
+          "text": "$600$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The tank holds $5.4(1{,}000) = 5{,}400$ liters. Filling it takes $\\frac{5{,}400}{9} = 600$ minutes. Since there are $60$ minutes in an hour, this is $\\frac{600}{60} = 10$ hours.\n\nChoice A is incorrect. This is $\\frac{5.4}{9}$. The volume must be converted to liters, and the time must be converted to hours.\n\nChoice B is incorrect. This results from dividing $600$ minutes by $100$. There are $60$ minutes in an hour, not $100$.\n\nChoice D is incorrect. This is the time in minutes, not in hours."
+    },
+    {
+      "id": "M-1739",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Town A has an area of $18$ square miles and a population density of $420$ people per square mile. Town B has the same population as town A and an area of $30$ square miles. What is the population density, in people per square mile, of town B?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$252$"
+        },
+        {
+          "id": "B",
+          "text": "$408$"
+        },
+        {
+          "id": "C",
+          "text": "$700$"
+        },
+        {
+          "id": "D",
+          "text": "$7{,}560$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The population of town A is $18(420) = 7{,}560$ people. Town B also has $7{,}560$ people, so its population density is $\\frac{7{,}560}{30} = 252$ people per square mile.\n\nChoice B is incorrect. This results from subtracting the difference between the areas, $30 - 18 = 12$, from the population density of town A.\n\nChoice C is incorrect. This results from multiplying $420$ by $\\frac{30}{18}$. The same number of people in a larger area gives a smaller density, so $420$ must be multiplied by $\\frac{18}{30}$.\n\nChoice D is incorrect. This is the population of each town, not a population density."
+    },
+    {
+      "id": "M-1740",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A gear with $48$ teeth turns a gear with $18$ teeth. As the gears turn, the same number of teeth of each gear pass the point where the gears meet. When the larger gear makes $30$ full turns, how many full turns does the smaller gear make?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$11.25$"
+        },
+        {
+          "id": "B",
+          "text": "$60$"
+        },
+        {
+          "id": "C",
+          "text": "$80$"
+        },
+        {
+          "id": "D",
+          "text": "$1{,}440$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. When the larger gear makes $30$ full turns, $30(48) = 1{,}440$ of its teeth pass the point where the gears meet. The same number of teeth of the smaller gear pass this point, so the smaller gear makes $\\frac{1{,}440}{18} = 80$ full turns.\n\nChoice A is incorrect. This results from multiplying $30$ by $\\frac{18}{48}$. The smaller gear has fewer teeth, so it must make more turns than the larger gear, not fewer.\n\nChoice B is incorrect. This results from adding the difference between the numbers of teeth, $48 - 18 = 30$, to $30$.\n\nChoice D is incorrect. This is the number of teeth that pass the point where the gears meet, not the number of turns."
+    },
+    {
       "id": "M-0201",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",

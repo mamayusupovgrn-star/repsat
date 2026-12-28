@@ -1535,6 +1535,140 @@
       "explanation": "Substituting $(3, -4)$ gives $c = 5(3) + 2(-4) = 7$, so the equation is $5x + 2y = 7$. When $x = 0$, $2y = 7$, so $y = \\frac{7}{2}$. Therefore, $b = \\frac{7}{2}$, or $3.5$."
     },
     {
+      "id": "M-1705",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The equation $4x + 10y = 600$ gives all the ways that a food stand can take in exactly $\\$600$ by selling $x$ drinks and $y$ meals. The graph of this equation in the $xy$-plane crosses the $x$-axis at $(150, 0)$. What is the best interpretation of this point?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The stand takes in $\\$150$ if it sells no meals."
+        },
+        {
+          "id": "B",
+          "text": "The stand takes in $\\$600$ if it sells $150$ drinks and no meals."
+        },
+        {
+          "id": "C",
+          "text": "The stand takes in $\\$600$ if it sells $150$ meals and no drinks."
+        },
+        {
+          "id": "D",
+          "text": "The price of a drink is $\\$150$ if the price of a meal is $\\$0$."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. At the point $(150, 0)$, $x = 150$ and $y = 0$. Here $x$ is the number of drinks sold and $y$ is the number of meals sold. So selling $150$ drinks and no meals makes the equation true, which means that the stand takes in $\\$600$.\n\nChoice A is incorrect. The number $150$ is a value of $x$, which is a number of drinks, not an amount of money.\n\nChoice C is incorrect. This switches the meanings of $x$ and $y$. Selling $150$ meals would take in $\\$1{,}500$.\n\nChoice D is incorrect. The coordinates are numbers of items sold, not prices. The price of a drink is $\\$4$."
+    },
+    {
+      "id": "M-1706",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "In the $xy$-plane, line $k$ is perpendicular to the graph of $y = -\\frac{2}{5}x + 1$. Line $k$ passes through the points $(4, 3)$ and $(6, c)$, where $c$ is a constant. What is the value of $c$?",
+      "acceptedAnswers": {
+        "exactRational": "8",
+        "acceptedDecimals": [
+          "8"
+        ],
+        "displayAnswer": "8"
+      },
+      "explanation": "The slopes of perpendicular lines that are not horizontal or vertical have a product of $-1$, so the slope of line $k$ is $\\frac{5}{2}$. From $(4, 3)$ to $(6, c)$, the value of $x$ increases by $2$, so the value of $y$ increases by $\\frac{5}{2}(2) = 5$. So $c = 3 + 5 = 8$."
+    },
+    {
+      "id": "M-1707",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The table shows three values of $x$ and their corresponding values of $y$. There is a linear relationship between $x$ and $y$. Which equation represents this relationship?",
+      "assets": [
+        {
+          "id": "M-1707-T1",
+          "kind": "table",
+          "title": "Values of x and y",
+          "altText": "A table with three pairs of values of x and y.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Values of $x$ and $y$",
+            "headers": [
+              "$x$",
+              "$y$"
+            ],
+            "rows": [
+              [
+                "$-3$",
+                "$14$"
+              ],
+              [
+                "$1$",
+                "$6$"
+              ],
+              [
+                "$5$",
+                "$-2$"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2x - y = -20$"
+        },
+        {
+          "id": "B",
+          "text": "$x + 2y = 25$"
+        },
+        {
+          "id": "C",
+          "text": "$2x + y = 14$"
+        },
+        {
+          "id": "D",
+          "text": "$2x + y = 8$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. From the first row to the second row, $x$ increases by $4$ and $y$ decreases by $8$, so the slope is $\\frac{-8}{4} = -2$. Then $y = -2x + b$. Substituting $x = 1$ and $y = 6$ gives $6 = -2 + b$, so $b = 8$. The equation $y = -2x + 8$ can be written as $2x + y = 8$.\n\nChoice A is incorrect. The graph of this equation has a slope of $2$, not $-2$. Only the first pair of values in the table makes it true.\n\nChoice B is incorrect. The graph of this equation has a slope of $-\\frac{1}{2}$, which comes from dividing the change in $x$ by the change in $y$.\n\nChoice C is incorrect. This results from using $14$, the first value of $y$ in the table, as the $y$-intercept. That value goes with $x = -3$, not $x = 0$."
+    },
+    {
+      "id": "M-1708",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In the $xy$-plane, the graph of $5x + 2y = 40$, the $x$-axis, and the $y$-axis form a triangle. What is the area of the triangle?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$28$"
+        },
+        {
+          "id": "B",
+          "text": "$40$"
+        },
+        {
+          "id": "C",
+          "text": "$80$"
+        },
+        {
+          "id": "D",
+          "text": "$160$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. When $y = 0$, $5x = 40$ and $x = 8$, so the line crosses the $x$-axis at $(8, 0)$. When $x = 0$, $2y = 40$ and $y = 20$, so the line crosses the $y$-axis at $(0, 20)$. The axes are perpendicular, so the triangle has a base of $8$ and a height of $20$. Its area is $\\frac{1}{2}(8)(20) = 80$.\n\nChoice A is incorrect. This is $8 + 20$, the sum of the lengths of two sides of the triangle, not its area.\n\nChoice B is incorrect. This is the constant in the equation of the line. It is not the area of the triangle.\n\nChoice D is incorrect. This is $8 \\cdot 20$, which leaves out the factor $\\frac{1}{2}$ in the area of a triangle."
+    },
+    {
       "id": "M-0031",
       "section": "math",
       "domain": "Algebra",

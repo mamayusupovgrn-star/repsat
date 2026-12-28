@@ -1532,6 +1532,108 @@
       "explanation": "Choice C is correct. A diagonal divides the rectangle into two right triangles, each with a hypotenuse of $13$ inches and a leg of $5$ inches. The other leg is $\\sqrt{13^2 - 5^2} = \\sqrt{144} = 12$ inches, which is the length of the rectangle. The area is $12 \\cdot 5 = 60$ square inches.\n\nChoice A is incorrect. This is the area of only one of the two right triangles.\n\nChoice B is incorrect. This is the perimeter, in inches, of the rectangle: $2(12 + 5) = 34$.\n\nChoice D is incorrect. This is $5 \\cdot 13$. It uses the length of the diagonal as the length of the rectangle."
     },
     {
+      "id": "M-1681",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A tent has the shape of a right triangular prism. Each end of the tent is a triangle with a base that is $6$ feet long, and the tent is $8$ feet long from one end to the other. The volume of the tent is $132$ cubic feet. What is the height, in feet, of the tent?",
+      "acceptedAnswers": {
+        "exactRational": "11/2",
+        "acceptedDecimals": [
+          "5.5"
+        ],
+        "displayAnswer": "11/2 (or 5.5)"
+      },
+      "explanation": "The volume of a right prism is the area of its base times its length. Each triangular end has an area of $\\frac{1}{2}(6)h = 3h$ square feet, where $h$ is the height of the tent, in feet. So the volume is $3h \\cdot 8 = 24h$ cubic feet. This gives $24h = 132$, so $h = 5.5$."
+    },
+    {
+      "id": "M-1682",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A right pyramid has a square base. The height of the pyramid is $1.5$ times the length of a side of the base. The volume of the pyramid is $108$ cubic centimeters. What is the height, in centimeters, of the pyramid?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$6$"
+        },
+        {
+          "id": "B",
+          "text": "$9$"
+        },
+        {
+          "id": "C",
+          "text": "$24$"
+        },
+        {
+          "id": "D",
+          "text": "$36$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Let $s$ be the length, in centimeters, of a side of the base. The area of the base is $s^2$, and the height is $1.5s$. The volume of a pyramid is $\\frac{1}{3}$ of the area of its base times its height, so $\\frac{1}{3}s^2(1.5s) = 108$. This gives $0.5s^3 = 108$, so $s^3 = 216$ and $s = 6$. The height is $1.5(6) = 9$ centimeters.\n\nChoice A is incorrect. This is the length, in centimeters, of a side of the base, not the height.\n\nChoice C is incorrect. This is the perimeter, in centimeters, of the base.\n\nChoice D is incorrect. This is the area, in square centimeters, of the base."
+    },
+    {
+      "id": "M-1683",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In the figure, $ABCD$ is a parallelogram, and $\\overline{BE}$ is perpendicular to $\\overline{AD}$. The perpendicular distance from point $D$ to $\\overline{AB}$ is $8$. What is the length of $\\overline{BE}$?",
+      "assets": [
+        {
+          "id": "M-1683-SVG1",
+          "kind": "svg",
+          "title": "Parallelogram ABCD",
+          "altText": "Parallelogram A B C D with side A B at the bottom. Side A B is labeled 15 and side A D is labeled 10. A dashed segment from D meets side A B at a right angle and is labeled 8. A dashed segment from B meets side A D at a right angle at point E.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 430 225\" width=\"430\" height=\"225\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"430\" height=\"225\" fill=\"#FAFAFA\"/><polygon points=\"45,185 285,185 381,57 141,57\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"141\" y1=\"57\" x2=\"141\" y2=\"185\" stroke=\"#1B2264\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\"/><line x1=\"285\" y1=\"185\" x2=\"131.4\" y2=\"69.8\" stroke=\"#1B2264\" stroke-width=\"1.5\" stroke-dasharray=\"6 4\"/><polyline points=\"152,185 152,174 141,174\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><polyline points=\"124.8,78.6 133.6,85.2 140.2,76.4\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"33\" y=\"191\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"295\" y=\"201\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"393\" y=\"57\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"143\" y=\"48\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">D</text><text x=\"117.4\" y=\"69.8\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">E</text><text x=\"185\" y=\"207\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">15</text><text x=\"72.6\" y=\"122.6\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">10</text><text x=\"154\" y=\"146.6\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">8</text></svg>"
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{16}{3}$"
+        },
+        {
+          "id": "B",
+          "text": "$6$"
+        },
+        {
+          "id": "C",
+          "text": "$12$"
+        },
+        {
+          "id": "D",
+          "text": "$13$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The area of a parallelogram is the length of a side times the height drawn to that side. Using $\\overline{AB}$ as the base, the area is $15 \\cdot 8 = 120$. Using $\\overline{AD}$ as the base, the area is $10 \\cdot BE$. So $10 \\cdot BE = 120$, and $BE = 12$.\n\nChoice A is incorrect. This results from solving $\\frac{BE}{8} = \\frac{10}{15}$. The longer side has the shorter height, so the ratio must be reversed.\n\nChoice B is incorrect. This is the distance along $\\overline{AB}$ from point $A$ to the dashed segment from $D$, since $\\sqrt{10^2 - 8^2} = 6$.\n\nChoice D is incorrect. This results from adding the difference between the side lengths, $15 - 10 = 5$, to $8$. The product of side and height is constant, not the sum."
+    },
+    {
+      "id": "M-1684",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A right circular cylinder with an inside radius of $4$ centimeters is partly filled with water. A solid metal ball with a radius of $3$ centimeters is placed in the cylinder and sinks until it is completely under the water. No water spills out. By how many centimeters does the water level rise?",
+      "acceptedAnswers": {
+        "exactRational": "9/4",
+        "acceptedDecimals": [
+          "2.25"
+        ],
+        "displayAnswer": "9/4 (or 2.25)"
+      },
+      "explanation": "The water level rises as if the volume of the ball were added to the water. The volume of the ball is $\\frac{4}{3}\\pi(3)^3 = 36\\pi$ cubic centimeters. If the water rises $h$ centimeters, the added volume is $\\pi(4)^2h = 16\\pi h$ cubic centimeters. So $16\\pi h = 36\\pi$, and $h = \\frac{36}{16} = 2.25$."
+    },
+    {
       "id": "M-0411",
       "section": "math",
       "domain": "Geometry and Trigonometry",

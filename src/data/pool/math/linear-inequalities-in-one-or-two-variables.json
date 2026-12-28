@@ -1459,6 +1459,98 @@
       "explanation": "Choice B is correct. Substituting $2$ for $x$ and $k$ for $y$ gives $6 - 4k \\ge 18$. Subtracting $6$ from both sides gives $-4k \\ge 12$. Dividing both sides by $-4$ changes the direction of the inequality sign, so $k \\le -3$.\n\nChoice A is incorrect. This results from adding $6$ to $18$ instead of subtracting it, which gives $-4k \\ge 24$.\n\nChoice C is incorrect. This does not change the direction of the inequality sign when both sides are divided by $-4$.\n\nChoice D is incorrect. This leaves out the negative sign in $-4k$. When $k = 3$, the left side is $6 - 12 = -6$, which is less than $18$."
     },
     {
+      "id": "M-1713",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A camp will use vans and cars to take at least $60$ people to a lake. Each van holds $12$ people, and each car holds $4$ people. The camp can use a total of at most $8$ vehicles. What is the least number of vans that the camp can use?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$3$"
+        },
+        {
+          "id": "B",
+          "text": "$4$"
+        },
+        {
+          "id": "C",
+          "text": "$5$"
+        },
+        {
+          "id": "D",
+          "text": "$7$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. If the camp uses $v$ vans, it can use at most $8 - v$ cars. The vehicles must hold at least $60$ people, so $12v + 4(8 - v) \\ge 60$. This gives $8v + 32 \\ge 60$, so $8v \\ge 28$ and $v \\ge 3.5$. The number of vans must be a whole number, so the least number of vans is $4$. For example, $4$ vans and $4$ cars hold $48 + 16 = 64$ people.\n\nChoice A is incorrect. This results from rounding $3.5$ down. With $3$ vans and $5$ cars, the vehicles hold only $36 + 20 = 56$ people.\n\nChoice C is incorrect. This is the number of vans needed if the camp uses no cars, since $\\frac{60}{12} = 5$.\n\nChoice D is incorrect. This is $\\frac{28}{4}$. Using a van instead of a car makes room for $8$ more people, so $28$ must be divided by $8$."
+    },
+    {
+      "id": "M-1714",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "A taxi ride costs $\\$4.00$ plus $\\$2.50$ for each mile. A passenger will pay for the ride and add a tip equal to $20\\%$ of the cost of the ride. The passenger can spend at most $\\$30$, including the tip. What is the greatest whole number of miles that the passenger can ride?",
+      "acceptedAnswers": {
+        "exactRational": "8",
+        "acceptedDecimals": [
+          "8"
+        ],
+        "displayAnswer": "8"
+      },
+      "explanation": "For a ride of $m$ miles, the cost of the ride is $4 + 2.5m$ dollars. With the tip, the passenger pays $1.2(4 + 2.5m)$ dollars, so $1.2(4 + 2.5m) \\le 30$. Dividing both sides by $1.2$ gives $4 + 2.5m \\le 25$, so $2.5m \\le 21$ and $m \\le 8.4$. The greatest whole number of miles is $8$."
+    },
+    {
+      "id": "M-1715",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "In the inequality $5 - kx < 17$, $k$ is a positive constant. The solutions to the inequality are all values of $x$ such that $x > -4$. What is the value of $k$?",
+      "acceptedAnswers": {
+        "exactRational": "3",
+        "acceptedDecimals": [
+          "3"
+        ],
+        "displayAnswer": "3"
+      },
+      "explanation": "Subtracting $5$ from both sides gives $-kx < 12$. Dividing both sides by $-k$, which is negative, reverses the inequality sign and gives $x > -\\frac{12}{k}$. So $-\\frac{12}{k} = -4$, and $k = 3$."
+    },
+    {
+      "id": "M-1716",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear inequalities in one or two variables",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "$$y \\ge 2x + 1$$\n\n$$y \\le -x + 7$$\n\nIn the $xy$-plane, the point $(1, k)$ is a solution to the given system of inequalities, where $k$ is an integer. How many different values of $k$ are possible?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2$"
+        },
+        {
+          "id": "B",
+          "text": "$3$"
+        },
+        {
+          "id": "C",
+          "text": "$4$"
+        },
+        {
+          "id": "D",
+          "text": "$5$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Substituting $1$ for $x$ and $k$ for $y$ gives $k \\ge 2(1) + 1 = 3$ and $k \\le -1 + 7 = 6$. The integers from $3$ to $6$ are $3$, $4$, $5$, and $6$, so there are $4$ possible values of $k$.\n\nChoice A is incorrect. This counts only the integers between $3$ and $6$. Both inequalities include equality, so $3$ and $6$ also count.\n\nChoice B is incorrect. This is $6 - 3$. Subtracting the ends of the range leaves out one of the integers.\n\nChoice D is incorrect. This counts one integer too many. Only $3$, $4$, $5$, and $6$ satisfy both inequalities."
+    },
+    {
       "id": "M-0067",
       "section": "math",
       "domain": "Algebra",

@@ -1638,6 +1638,110 @@
       "explanation": "Choice C is correct. Let the town have $n$ homes. The number of homes with solar panels increased from $0.30n$ to $0.36n$, which is an increase of $0.06n$. The percent increase is $\\frac{0.06n}{0.30n} = 0.2$, or $20\\%$.\n\nChoice A is incorrect. This is the difference between the two percents. It is $6\\%$ of all the homes in the town, not of the homes that had solar panels in 2020.\n\nChoice B is incorrect. This is the increase as a percent of the number of homes with solar panels in 2024, $\\frac{0.06n}{0.36n}$, instead of the number in 2020.\n\nChoice D is incorrect. The number in 2024 is $120\\%$ of the number in 2020. That is an increase of $20\\%$, not $120\\%$."
     },
     {
+      "id": "M-1729",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "The number $x$ is $80\\%$ of the positive number $y$. The number $y$ is $p\\%$ of $x$. What is the value of $p$?",
+      "acceptedAnswers": {
+        "exactRational": "125",
+        "acceptedDecimals": [
+          "125"
+        ],
+        "displayAnswer": "125"
+      },
+      "explanation": "Since $x = 0.80y$, dividing both sides by $0.80$ gives $y = \\frac{x}{0.80} = 1.25x$. So $y$ is $125\\%$ of $x$, and $p = 125$."
+    },
+    {
+      "id": "M-1730",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Each month, a salesperson earns $\\$2{,}000$ plus $4\\%$ of the amount by which the salesperson’s total sales for the month are greater than $\\$10{,}000$. Last month, the salesperson earned $\\$2{,}900$. What were the salesperson’s total sales last month?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\$22{,}500$"
+        },
+        {
+          "id": "B",
+          "text": "$\\$32{,}500$"
+        },
+        {
+          "id": "C",
+          "text": "$\\$72{,}500$"
+        },
+        {
+          "id": "D",
+          "text": "$\\$82{,}500$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The salesperson earned $2{,}900 - 2{,}000 = 900$ dollars from the $4\\%$. So the amount over $\\$10{,}000$ was $\\frac{900}{0.04} = 22{,}500$ dollars, and the total sales were $10{,}000 + 22{,}500 = 32{,}500$ dollars.\n\nChoice A is incorrect. This is the amount of the sales over $\\$10{,}000$, not the total sales.\n\nChoice C is incorrect. This results from dividing all of the earnings, $\\$2{,}900$, by $0.04$. The $\\$2{,}000$ does not depend on sales.\n\nChoice D is incorrect. This results from dividing all of the earnings, $\\$2{,}900$, by $0.04$ and then adding $\\$10{,}000$."
+    },
+    {
+      "id": "M-1731",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The regular price of a jacket is $p$ dollars. During a sale, the price is $30\\%$ less than the regular price. A sales tax of $8\\%$ is then added to the sale price. Which expression represents the total amount, in dollars, that a customer pays for the jacket during the sale?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$0.78p$"
+        },
+        {
+          "id": "B",
+          "text": "$(1.08)(0.30)p$"
+        },
+        {
+          "id": "C",
+          "text": "$(1.08)(0.70)p$"
+        },
+        {
+          "id": "D",
+          "text": "$(0.92)(0.70)p$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. A price that is $30\\%$ less than $p$ dollars is $(1 - 0.30)p = 0.70p$ dollars. Adding a tax of $8\\%$ multiplies the sale price by $1.08$, so the total is $(1.08)(0.70)p$ dollars.\n\nChoice A is incorrect. This results from subtracting $30\\%$ and adding $8\\%$ of the regular price. The tax is $8\\%$ of the sale price.\n\nChoice B is incorrect. This uses $30\\%$ of the regular price as the sale price. The sale price is $30\\%$ less than the regular price, or $70\\%$ of it.\n\nChoice D is incorrect. This results from subtracting the tax of $8\\%$ instead of adding it."
+    },
+    {
+      "id": "M-1732",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Percentages",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The length of a rectangular garden is increased by $20\\%$, and its width is decreased by $10\\%$. Which of the following describes the change in the area of the garden?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It decreases by $2\\%$."
+        },
+        {
+          "id": "B",
+          "text": "It increases by $8\\%$."
+        },
+        {
+          "id": "C",
+          "text": "It increases by $10\\%$."
+        },
+        {
+          "id": "D",
+          "text": "It increases by $30\\%$."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. If the original length is $\\ell$ and the original width is $w$, the new length is $1.20\\ell$ and the new width is $0.90w$. The new area is $(1.20\\ell)(0.90w) = 1.08\\ell w$, which is $8\\%$ greater than the original area.\n\nChoice A is incorrect. This results from multiplying the two percent changes, $0.20$ and $-0.10$.\n\nChoice C is incorrect. This results from adding the two percent changes, $20\\% - 10\\%$. The $10\\%$ decrease applies to the garden after its length has changed.\n\nChoice D is incorrect. This results from adding $20\\%$ and $10\\%$ and treating both changes as increases."
+    },
+    {
       "id": "M-0231",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",

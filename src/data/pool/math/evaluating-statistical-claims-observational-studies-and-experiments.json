@@ -1728,6 +1728,122 @@
       "explanation": "Choice D is correct. A difference that is not statistically significant could reasonably be the result of chance in how the students were assigned to the groups. So the study does not give convincing evidence that one way of reviewing leads to different scores than the other.\n\nChoice A is incorrect. The difference of $1$ point could be the result of chance. Also, volunteers may not represent all students.\n\nChoice B is incorrect. The difference could be the result of chance, so it is not convincing evidence of an effect, even for these volunteers.\n\nChoice C is incorrect. A result that is not significant does not prove that there is no effect. There may be an effect that this study did not detect."
     },
     {
+      "id": "M-1693",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A student journalist wants to estimate the mean number of hours per week that the $1{,}500$ students at a school spend on homework. The journalist asked the $60$ students who were in the school library one afternoon. Which change to the method would most improve the estimate?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Asking $120$ students who are in the library that afternoon"
+        },
+        {
+          "id": "B",
+          "text": "Asking the same $60$ students again one week later"
+        },
+        {
+          "id": "C",
+          "text": "Asking $60$ students chosen at random from the honor roll"
+        },
+        {
+          "id": "D",
+          "text": "Asking $60$ students chosen at random from the whole school"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Students who are in the library after classes may spend more time on homework than other students do. Selecting students at random from all $1{,}500$ students gives a sample that is likely to represent the whole school.\n\nChoice A is incorrect. A larger sample from the library still leaves out the students who do not go there, so the same problem remains.\n\nChoice B is incorrect. Asking the same students again does not make them more like the rest of the school.\n\nChoice C is incorrect. Students on the honor roll may also spend more time on homework than other students do, so this sample would not represent the whole school."
+    },
+    {
+      "id": "M-1694",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A researcher selected $700$ adults at random from all the adults in a city. In the sample, the adults who own a dog walked significantly more per day, on average, than the adults who do not own a dog. Which of the following conclusions are supported by this study?\n\nI. Among all the adults in the city, owning a dog is associated with walking more.\n\nII. Getting a dog would cause an adult in the city to walk more.",
+      "choices": [
+        {
+          "id": "A",
+          "text": "I only"
+        },
+        {
+          "id": "B",
+          "text": "II only"
+        },
+        {
+          "id": "C",
+          "text": "I and II"
+        },
+        {
+          "id": "D",
+          "text": "Neither I nor II"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The adults were selected at random from all the adults in the city, so the association found in the sample can be generalized to all the adults in the city. This supports conclusion I. The adults were not assigned at random to own a dog or not, so the study cannot show cause and effect. For example, people who already like to walk may be more likely to get a dog. So conclusion II is not supported.\n\nChoice B is incorrect. Conclusion II is about cause and effect, which needs a study with random assignment. Conclusion I is supported.\n\nChoice C is incorrect. Conclusion II is about cause and effect, which needs a study with random assignment.\n\nChoice D is incorrect. The random selection of the adults supports conclusion I."
+    },
+    {
+      "id": "M-1695",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A dentist asked a random sample of $300$ of the patients of a clinic, in person, how often they floss their teeth. Of these patients, $78\\%$ said that they floss every day. Which of the following is the best reason to think that the true percent for all the patients of the clinic is less than $78\\%$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The sample did not include all of the patients of the clinic."
+        },
+        {
+          "id": "B",
+          "text": "The patients in the sample were chosen at random."
+        },
+        {
+          "id": "C",
+          "text": "Patients may tell a dentist that they floss more than they do."
+        },
+        {
+          "id": "D",
+          "text": "Patients of other clinics may floss less often than these patients."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The patients knew that a dentist wanted to hear that they floss. Some patients may have said that they floss every day when they do not. This would make the percent in the survey greater than the true percent.\n\nChoice A is incorrect. A random sample does not need to include every patient. Leaving patients out at random does not make the result more likely to be too high than too low.\n\nChoice B is incorrect. Random selection makes a sample more likely to represent all the patients. It does not make the result too high.\n\nChoice D is incorrect. The question is about the patients of this clinic, so patients of other clinics do not matter."
+    },
+    {
+      "id": "M-1696",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A scientist has $80$ tomato plants. To test a new kind of light, the scientist assigned $40$ of the plants at random to grow under the new light and the other $40$ to grow under the usual light. What is the main reason for assigning the plants to the two groups at random?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To make sure that the plants under the new light grow taller"
+        },
+        {
+          "id": "B",
+          "text": "To make the two groups similar, on average, before the test begins"
+        },
+        {
+          "id": "C",
+          "text": "To make the $80$ plants represent all of the tomato plants in the world"
+        },
+        {
+          "id": "D",
+          "text": "To make sure that every plant in the study grows by the same amount"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Random assignment spreads other differences, such as the size and health of the plants, evenly between the two groups, on average. Then a significant difference in growth at the end can be explained by the light.\n\nChoice A is incorrect. Random assignment does not decide the result. The new light might not help the plants at all.\n\nChoice C is incorrect. This is a reason for selecting plants at random from a larger group. The $80$ plants were not selected that way, and assigning them to groups does not change this.\n\nChoice D is incorrect. Random assignment does not make plants grow equally. Plants in the same group will still differ from one another."
+    },
+    {
       "id": "M-0381",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
