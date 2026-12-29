@@ -53,6 +53,9 @@ export function loadTopicAnswers(): SavedTopicAnswers {
   );
 }
 
+/** The questions that were checked, also the ones that starting over has cleared since */
+export const checkedTopicIds = (): string[] => Object.entries(load()).flatMap(([id, entry]) => (entry?.checked || entry?.was ? [id] : []));
+
 /** The time spent on these answers. A question left open on the screen counts for ten minutes at most. */
 export const practiceSeconds = (answers: SavedTopicAnswers): number =>
   Object.values(answers).reduce((sum, { seconds }) => sum + Math.min(seconds, 600), 0);

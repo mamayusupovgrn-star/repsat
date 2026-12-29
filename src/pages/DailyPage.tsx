@@ -8,6 +8,7 @@ import { dailyQuestion } from "../progress/daily-question";
 import { addDays, toIsoDay } from "../progress/dates";
 import { partAfter } from "../progress/day-plan";
 import { addMistakes, missReturns } from "../progress/mistakes";
+import { countFirstTries } from "../progress/question-counts";
 import { usePageMeta } from "../components/app/usePageMeta";
 import { useToday } from "../components/app/useToday";
 import { PAGES } from "../config/pages";
@@ -56,6 +57,7 @@ export function DailyPage() {
       onResult={(question, answer, correct) => {
         // The day it is answered, which isn't the one it was opened on when it was left open overnight
         const on = toIsoDay(new Date());
+        countFirstTries([{ id: question.id, correct }]);
         saveDailyAttempt(on, { questionId: question.id, answer, correct });
         recordActivity(on, 1);
         if (!correct) {

@@ -1,4 +1,5 @@
 import { CATALOG_TOPICS } from "../data/catalog";
+import { COUNT_URL } from "./counts";
 import { SYNC_CONFIGURED } from "../sync/config";
 
 /** A page's title and its search-result description (the site's own when left out) */
@@ -33,7 +34,7 @@ export const PAGES = {
   "/privacy": [
     "Privacy",
     SYNC_CONFIGURED
-      ? "Repset works without an account and keeps your practice in your own browser. If you sign in, your progress is saved so it follows you. No ads, no tracking of your answers."
+      ? `Repset works without an account and keeps your progress in your own browser. If you sign in, it is saved so it follows you. No ads. ${COUNT_URL ? "Right and wrong answers are counted without names, and you can turn that off." : "No tracking of your answers."}`
       : "Repset keeps your practice in your own browser. No account, no ads, no tracking of your answers.",
   ],
   "/terms": ["Terms"],

@@ -220,6 +220,7 @@ export default defineConfig({
       VITE_AUTH_EMAIL: "",
       VITE_FEEDBACK_URL: "https://db.test/rest/v1/feedback",
       VITE_FEEDBACK_KEY: "test-key",
+      VITE_COUNT_ANSWERS: "",
       VITE_DESMOS_KEY: "",
     },
   },

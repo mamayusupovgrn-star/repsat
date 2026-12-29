@@ -1926,6 +1926,11 @@ a.a-topic:hover {
   margin-top: 32px;
 }
 
+.a-count-switch {
+  max-width: 40em;
+  margin-top: 14px;
+}
+
 .a-doc section:not(.a-panel) :is(p, ul:not(.a-list), ol) {
   max-width: 40em;
   margin-top: 14px;

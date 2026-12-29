@@ -16,7 +16,7 @@ import {
   WORDS_STORAGE_KEY,
 } from "./storage-schema";
 
-/** Everything Repset keeps in this browser. A new storage key must be added here to be backed up. */
+/** Everything Repset keeps in this browser. A new storage key must be added here to be backed up. The switch of the answer count stays out: a backup without it would turn it on again. */
 const BACKUP_KEYS = [
   RUN_HISTORY_STORAGE_KEY,
   ACTIVE_RUN_STORAGE_KEY,

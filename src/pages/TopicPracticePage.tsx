@@ -7,6 +7,7 @@ import { recordActivity } from "../progress/activity";
 import { addDays, toIsoDay } from "../progress/dates";
 import { partAfter, todaysQuestions } from "../progress/day-plan";
 import { addMistakes, fixedMistakeIds, missReturns, openReview } from "../progress/mistakes";
+import { countFirstTries } from "../progress/question-counts";
 import { gradeAnswer, topicLink } from "../progress/stats";
 import { forgetTopicAnswers, loadTopicAnswers, saveTopicAnswers } from "../progress/topic-answers";
 import { forgetTopicMarks, loadTopicMarks, saveTopicMarks } from "../progress/topic-marks";
@@ -51,6 +52,7 @@ function FixMissed({ topic, onExit }: { topic: PoolTopic; onExit: () => void }) 
 
 /** Counts a checked answer for the day, and keeps a miss for the next one */
 export function countAnswer(question: { id: string }, _answer: string | null, correct: boolean) {
+  countFirstTries([{ id: question.id, correct }]);
   const today = toIsoDay(new Date());
   recordActivity(today, 1);
   if (!correct) {

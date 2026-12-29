@@ -56,11 +56,19 @@ describe("progress backup", () => {
     expect(readBackup(file({ [RUN_HISTORY_STORAGE_KEY]: runs(["r1", 10]), [MISTAKES_STORAGE_KEY]: "{}" })).ok).toBe(true);
   });
 
-  it("backs up every storage key the app defines", () => {
-    const keys = Object.entries(schema).filter(([name]) => name.endsWith("_STORAGE_KEY"));
+  it("backs up every storage key the app defines, but the switch of the answer count", () => {
+    const keys = Object.entries(schema).filter(([name]) => name.endsWith("_STORAGE_KEY") && name !== "COUNT_STORAGE_KEY");
+    localStorage.setItem(schema.COUNT_STORAGE_KEY, "off");
     keys.forEach(([, key], i) => localStorage.setItem(key as string, key === schema.THEME_STORAGE_KEY ? "dark" : `{"n":${i}}`));
     const data = JSON.parse(createBackup()).data;
     expect(Object.keys(data).sort()).toEqual(keys.map(([, key]) => key).sort());
+  });
+
+  it("leaves the answer count off when a backup is restored", () => {
+    const parsed = readBackup(createBackup());
+    localStorage.setItem(schema.COUNT_STORAGE_KEY, "off");
+    if (parsed.ok) restoreBackup(parsed.backup);
+    expect(localStorage.getItem(schema.COUNT_STORAGE_KEY)).toBe("off");
   });
 
   it.each([

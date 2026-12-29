@@ -58,6 +58,7 @@ import { CheckYourWorkScreen } from "../components/summary/CheckYourWorkScreen";
 import { ModuleSummaryScreen } from "../components/summary/ModuleSummaryScreen";
 import { MiniRunCompleteScreen } from "../components/summary/MiniRunCompleteScreen";
 import { toIsoDay } from "../progress/dates";
+import { countFirstTries } from "../progress/question-counts";
 import { recordRunPractice } from "../progress/record";
 import { recordPracticeModule } from "../practice-test/store";
 import { useOtherTabs } from "./useOtherTabs";
@@ -424,6 +425,11 @@ export function ExamRunPage({
           }
           if (item.seconds !== undefined) questionSeconds[item.questionId] = item.seconds;
         }
+        countFirstTries(
+          result.questionResults
+            .filter(({ outcome }) => outcome !== "unanswered")
+            .map(({ questionId, outcome }) => ({ id: questionId, correct: outcome === "correct" })),
+        );
         const savedRuns = saveCompletedRun({
           schemaVersion: 1,
           runId,

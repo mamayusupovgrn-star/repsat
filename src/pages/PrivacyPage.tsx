@@ -1,9 +1,47 @@
+import { useState } from "react";
 import { DocLayout, DocSection } from "../components/layout/DocLayout";
 import { usePageMeta } from "../components/app/usePageMeta";
 import { PAGES } from "../config/pages";
+import { countsAnswers, setCountsAnswers } from "../progress/question-counts";
 import { MAX_SAVED_RUNS } from "../storage/storage-schema";
+import { COUNT_URL } from "../config/counts";
 import { DESMOS_KEY } from "../config/desmos";
 import { SYNC_CONFIGURED } from "../sync/config";
+
+/** What the site counts, and the switch that stops it */
+function AnswerCount() {
+  const [on, setOn] = useState(countsAnswers);
+  return (
+    <DocSection id="counts-heading" heading="Counting Right and Wrong Answers">
+      <p>
+        Repset counts how many students got each question right and how many got it wrong. This shows which questions are
+        too easy, too hard or have a mistake in them.
+      </p>
+      <p>
+        The first time you answer a question, your browser sends the question&apos;s number and whether your answer was
+        right. A test&apos;s answers are sent together when you finish it. Repset adds one to the question&apos;s total
+        and keeps only the totals: not who answered, which answer you chose, or when. If you are signed in, your account
+        is not sent with it. Supabase, which runs the database, sees your IP address while it receives the count, as any
+        web service does.
+      </p>
+      <label className="a-row a-count-switch">
+        <input
+          type="checkbox"
+          className="a-check"
+          checked={on}
+          onChange={() => {
+            setCountsAnswers(!on);
+            setOn(countsAnswers());
+          }}
+        />
+        <span className="a-row-text">
+          Count my answers
+          <small>This choice is for this browser. Answers already in the totals can&apos;t be taken out, because nothing shows whose they are.</small>
+        </span>
+      </label>
+    </DocSection>
+  );
+}
 
 export function PrivacyPage() {
   usePageMeta(...PAGES["/privacy"]);
@@ -12,7 +50,7 @@ export function PrivacyPage() {
       title="Privacy Note"
       lead={
         SYNC_CONFIGURED
-          ? "Repset works without an account, and then your practice stays in this browser. Accounts are optional."
+          ? `Repset works without an account, and then your ${COUNT_URL ? "progress" : "practice"} stays in this browser. Accounts are optional.${COUNT_URL ? " Right and wrong answers are counted without names, and you can turn that off." : ""}`
           : "No account, no user database. Your practice stays in this browser."
       }
     >
@@ -38,7 +76,9 @@ export function PrivacyPage() {
           tests are stored in your browser&apos;s <code>localStorage</code> on
           this device only.{" "}
           {SYNC_CONFIGURED
-            ? "While you are signed out, nothing you do in Repset is sent to a user database."
+            ? COUNT_URL
+              ? "While you are signed out, none of this is sent to a server. Only a count without your name is, described below."
+              : "While you are signed out, nothing you do in Repset is sent to a user database."
             : "Repset has no user database and does not sync practice data across devices."}{" "}
           Clearing your browser site data, or
           using the in-app Clear History action, deletes saved tests from your
@@ -83,6 +123,8 @@ export function PrivacyPage() {
         </DocSection>
       )}
 
+      {COUNT_URL && <AnswerCount />}
+
       <DocSection id="analytics-heading" heading="Analytics">
         <p>
           Repset does not run undisclosed analytics scripts, behavioral
@@ -103,7 +145,8 @@ export function PrivacyPage() {
           {SYNC_CONFIGURED && (
             <li>
               <strong>Supabase:</strong> runs Repset&apos;s accounts and the database that holds signed-in students&apos;
-              progress. It is contacted only when you open the Account page or are signed in. If you choose Google
+              progress. It is contacted only when you open the Account page or are signed in
+              {COUNT_URL ? ", and when an answer is counted" : ""}. If you choose Google
               sign-in, Google confirms who you are; if you choose an emailed code, your address is passed to the service
               that delivers that email.
             </li>

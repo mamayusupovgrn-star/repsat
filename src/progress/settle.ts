@@ -1,6 +1,7 @@
 import { recordActivity } from "./activity";
 import { addDays, toIsoDay } from "./dates";
 import { addMistakes, answerMistake, loadMistakes } from "./mistakes";
+import { countFirstTries } from "./question-counts";
 import { gradeAnswer } from "./stats";
 import { loadTopicAnswers, markTopicAnswersChecked } from "./topic-answers";
 
@@ -8,6 +9,7 @@ import { loadTopicAnswers, markTopicAnswersChecked } from "./topic-answers";
 export function settleTopicAnswers(): void {
   const left = Object.entries(loadTopicAnswers()).filter(([, entry]) => !entry.checked);
   if (left.length === 0) return;
+  countFirstTries(left.flatMap(([id, { answer }]) => gradeAnswer(id, answer) ?? []).map(({ questionId, correct }) => ({ id: questionId, correct })));
   markTopicAnswersChecked(left.map(([id]) => id));
   for (const [id, { answer, at }] of left) {
     const graded = gradeAnswer(id, answer);
