@@ -95,12 +95,12 @@ export function PrivacyPage() {
             </li>
             <li>
               <strong>Your progress:</strong> your finished practice sets and practice tests with the answers you gave, your
-              mistakes list and the ones you learned, your answers, marks and highlights in topic practice, the days you practiced, your daily-question answers, the words you learned, your test date and your goal score. A test you are in the
+              mistakes list and the ones you learned, your answers, marks and highlights in topic practice, the days you practiced, your daily-question answers, the words you learned, your test date, your goal score and the name you go by. A test you are in the
               middle of, and your light or dark theme, stay on the device.
             </li>
             <li>
               <strong>With Google sign-in,</strong> the name and profile-picture address that Google sends. Your name
-              is shown on your Account page, to you only. The picture isn&apos;t used.
+              is shown to you only, on your Account page and in the greeting on Today. The picture isn&apos;t used.
             </li>
             <li>
               <strong>Sign-in records</strong> kept by the sign-in service: when you signed in, your IP address and your
@@ -109,7 +109,8 @@ export function PrivacyPage() {
           </ul>
           <p>
             In your browser, signing in also keeps a sign-in token, which keeps you signed in until you sign out, and
-            your account&apos;s ID, a code made from your email address, and a note of what has already synced.
+            your account&apos;s ID, a code made from your email address, a note of what has already synced, and the name
+            Google sent, which is taken out when you sign out.
           </p>
           <p>
             Repset does not sell this data, show ads against it, or share your answers with anyone. Other students cannot

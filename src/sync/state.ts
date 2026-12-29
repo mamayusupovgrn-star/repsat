@@ -8,6 +8,26 @@ export const SYNC_STATE_KEY = "repsat:v1:sync";
 /** When a student's progress was last removed from this browser: a tab that opened before then still shows it */
 export const CLEARED_KEY = "repsat:v1:cleared";
 
+/** The signed-in student's name as Google sent it, so the greeting has it before the sign-in code loads. Gone at sign-out. */
+const ACCOUNT_NAME_KEY = "repsat:v1:account-name";
+
+export function loadAccountName(): string | null {
+  try {
+    return localStorage.getItem(ACCOUNT_NAME_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function saveAccountName(name: string | null): void {
+  try {
+    if (name) localStorage.setItem(ACCOUNT_NAME_KEY, name);
+    else localStorage.removeItem(ACCOUNT_NAME_KEY);
+  } catch {
+    // storage blocked: the greeting gets the name a moment later
+  }
+}
+
 /** What this browser held when a value went up: the point from which later changes are counted */
 export interface SyncPoint {
   /** Fingerprint of each key's value */
@@ -144,7 +164,7 @@ export function hasLocalChanges(state: SyncState): boolean {
 export function clearLocalProgress(): void {
   for (const storage of ["localStorage", "sessionStorage"] as const) {
     try {
-      const kept = [THEME_STORAGE_KEY, COUNT_STORAGE_KEY, SYNC_STATE_KEY, CLEARED_KEY];
+      const kept = [THEME_STORAGE_KEY, COUNT_STORAGE_KEY, SYNC_STATE_KEY, CLEARED_KEY, ACCOUNT_NAME_KEY];
       const ours = Object.keys(window[storage]).filter((key) => key.startsWith("repsat:v1:") && !kept.includes(key));
       for (const key of ours) window[storage].removeItem(key);
     } catch {

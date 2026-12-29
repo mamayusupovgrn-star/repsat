@@ -6,6 +6,7 @@ import {
   MAX_SAVED_RUNS,
   MAX_SAVED_TESTS,
   MISTAKES_STORAGE_KEY,
+  NAME_STORAGE_KEY,
   PRACTICE_TESTS_STORAGE_KEY,
   RUN_HISTORY_STORAGE_KEY,
   TEST_DATE_STORAGE_KEY,
@@ -108,6 +109,7 @@ function combine(key: SyncKey, local: string, remote: string, before: string | u
   switch (key) {
     case TEST_DATE_STORAGE_KEY:
     case GOAL_STORAGE_KEY:
+    case NAME_STORAGE_KEY:
       return local;
     case RUN_HISTORY_STORAGE_KEY:
       return unionNewestFirst(JSON.parse(local), JSON.parse(remote), "runId", MAX_SAVED_RUNS);
@@ -142,6 +144,7 @@ const EMPTY: Partial<Record<SyncKey, string>> = {
   [WORDS_STORAGE_KEY]: "{}",
   [GOAL_STORAGE_KEY]: "{}",
   [TEST_DATE_STORAGE_KEY]: "",
+  [NAME_STORAGE_KEY]: "",
 };
 
 export interface ReconcileInput {

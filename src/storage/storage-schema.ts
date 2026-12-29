@@ -10,6 +10,8 @@ export const MAX_SAVED_RUNS = 150;
 export const MAX_SAVED_TESTS = 40;
 export const TEST_DATE_STORAGE_KEY = "repsat:v1:test-date";
 export const GOAL_STORAGE_KEY = "repsat:v1:goal";
+/** What the student asked to be called. Plain text; empty once removed. */
+export const NAME_STORAGE_KEY = "repsat:v1:name";
 export const THEME_STORAGE_KEY = "repsat:v1:theme";
 export const ACTIVITY_STORAGE_KEY = "repsat:v1:activity";
 export const MISTAKES_STORAGE_KEY = "repsat:v1:mistakes";

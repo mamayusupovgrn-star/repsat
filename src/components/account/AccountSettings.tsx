@@ -1,11 +1,12 @@
 import { type ReactNode, type RefObject, useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router";
-import { CalendarDays, ChartColumn, ChevronDown, SunMoon, Target } from "lucide-react";
+import { CalendarDays, ChartColumn, ChevronDown, SunMoon, Target, UserRound } from "lucide-react";
 import { COUNT_URL } from "../../config/counts";
 import { SAT_TEST_DATES } from "../../config/sat-dates";
 import { loadPracticeTests } from "../../practice-test/store";
 import { toIsoDay } from "../../progress/dates";
 import { type Goal, loadGoal, saveGoal, splitGoal } from "../../progress/goal";
+import { loadName, MAX_NAME, saveName } from "../../progress/name";
 import { countsAnswers, setCountsAnswers } from "../../progress/question-counts";
 import { buildScoreHistory } from "../../progress/score-history";
 import { daysUntilTestDate, loadRunHistory, loadTestDate, saveTestDate } from "../../storage/storage-service";
@@ -26,6 +27,7 @@ function OpenRow({
   open,
   onToggle,
   rowRef,
+  clip = false,
   children,
 }: {
   icon: ReactNode;
@@ -34,6 +36,8 @@ function OpenRow({
   open: boolean;
   onToggle: () => void;
   rowRef: RefObject<HTMLButtonElement | null>;
+  /** The value stays on one line, cut short if it must be */
+  clip?: boolean;
   children: ReactNode;
 }) {
   const editId = useId();
@@ -44,7 +48,7 @@ function OpenRow({
           {icon}
         </span>
         <span className="a-set-name">{title}</span>
-        <span className="a-set-val a-num">{value}</span>
+        <span className={clip ? "a-set-val a-set-clip" : "a-set-val a-num"}>{value}</span>
         <ChevronDown size={18} strokeWidth={1.8} aria-hidden="true" className="a-set-chev" />
       </button>
       <div id={editId} className="a-set-edit" hidden={!open}>
@@ -139,10 +143,57 @@ function GoalEdit({ goal, onSave, onCancel }: { goal: Goal | null; onSave: (goal
   );
 }
 
-/** The student's own settings in one place: the SAT date, the score goal, light or dark, and the answer count */
-export function AccountSettings() {
+function NameEdit({ start, chosen, onSave, onCancel }: { start: string; chosen: boolean; onSave: (name: string) => void; onCancel: () => void }) {
+  const id = useId();
+  const [draft, setDraft] = useState(start);
+  return (
+    <form
+      className="a-name-form"
+      onSubmit={(event) => {
+        event.preventDefault();
+        onSave(draft);
+      }}
+    >
+      <label htmlFor={id} className="r-label">
+        What should we call you?
+      </label>
+      <input
+        id={id}
+        className="rs-input"
+        type="text"
+        autoComplete="nickname"
+        maxLength={MAX_NAME}
+        autoFocus
+        value={draft}
+        onChange={(event) => setDraft(event.target.value)}
+      />
+      <p className="a-set-note">Only you see it: here, and in the greeting on Today.</p>
+      <div className="a-goal-actions">
+        <button type="submit" className="a-btn a-btn-primary">
+          Save name
+        </button>
+        <button type="button" className="a-btn a-btn-ghost" onClick={onCancel}>
+          Cancel
+        </button>
+        {chosen && (
+          <button type="button" className="a-link" onClick={() => onSave("")}>
+            Remove name
+          </button>
+        )}
+      </div>
+    </form>
+  );
+}
+
+/**
+ * The student's own settings in one place: the name, the SAT date, the score goal, light or dark, and the answer count.
+ * googleName is what the sign-in sent: it shows until the student chooses a name of their own.
+ */
+export function AccountSettings({ googleName = "", onName }: { googleName?: string; onName?: (name: string | null) => void }) {
   const countId = useId();
-  const [open, setOpen] = useState<"date" | "goal" | null>(null);
+  const [open, setOpen] = useState<"name" | "date" | "goal" | null>(null);
+  const [chosen, setChosen] = useState(loadName);
+  const nameRow = useRef<HTMLButtonElement>(null);
   const [testDate, setTestDate] = useState(loadTestDate);
   const [goal, setGoal] = useState(loadGoal);
   const [theme, setTheme] = useState(loadThemePreference);
@@ -169,10 +220,36 @@ export function AccountSettings() {
       ? "Not set"
       : days === 0
         ? "Today"
-        : `${formatDate(testDate, { month: "long", day: "numeric" })} · ${days} ${days === 1 ? "day" : "days"}`;
+        : // On a narrow phone the line breaks at the dot only, never inside the date or the count
+          `${formatDate(testDate, { month: "long", day: "numeric" }).replace(/ /g, "\u00a0")} · ${days}\u00a0${days === 1 ? "day" : "days"}`;
 
   return (
     <>
+      <ul className="a-set" aria-label="Profile">
+        <OpenRow
+          icon={<UserRound size={18} strokeWidth={1.8} />}
+          title="Name"
+          value={chosen ?? (googleName || "Not set")}
+          open={open === "name"}
+          onToggle={() => setOpen(open === "name" ? null : "name")}
+          rowRef={nameRow}
+          clip
+        >
+          <NameEdit
+            start={chosen ?? googleName}
+            chosen={chosen !== null}
+            onSave={(name) => {
+              saveName(name);
+              const kept = loadName();
+              setChosen(kept);
+              onName?.(kept);
+              close(nameRow);
+            }}
+            onCancel={() => close(nameRow)}
+          />
+        </OpenRow>
+      </ul>
+
       <ul className="a-set" aria-label="Study plan">
         <OpenRow
           icon={<CalendarDays size={18} strokeWidth={1.8} />}

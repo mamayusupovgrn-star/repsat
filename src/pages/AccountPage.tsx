@@ -1,9 +1,11 @@
 import { type FormEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
-import { Check } from "lucide-react";
+import { Check, ChevronRight } from "lucide-react";
 import { AccountSettings } from "../components/account/AccountSettings";
 import { usePageMeta } from "../components/app/usePageMeta";
 import { ConfirmDialog } from "../components/exam/ConfirmDialog";
+import { feedbackPath } from "../config/site";
+import { loadName } from "../progress/name";
 import { EMAIL_SIGN_IN } from "../sync/config";
 import {
   answerQuestion,
@@ -11,6 +13,7 @@ import {
   sendEmailCode,
   signInWithGoogle,
   signOut,
+  signOutEverywhere,
   start,
   syncNow,
   verifyEmailCode,
@@ -48,6 +51,35 @@ function initials(name: string, email: string): string {
   return letters.map((word) => [...word][0] ?? "").join("").toUpperCase();
 }
 
+/** "Member since December 2026", from the day the sign-in service made the account */
+function memberSince(since: string | null): string {
+  const day = since ? new Date(since) : null;
+  return day && !Number.isNaN(day.getTime()) ? `Member since ${day.toLocaleDateString("en-US", { month: "long", year: "numeric" })}` : "";
+}
+
+const HELP: Array<[string, string]> = [
+  ["/about", "How it works"],
+  [feedbackPath(), "Send feedback"],
+  ["/privacy", "Privacy"],
+  ["/terms", "Terms"],
+];
+
+/** Where to read more or say something, as the last group of the page */
+function Help() {
+  return (
+    <ul className="a-set" aria-label="Help">
+      {HELP.map(([to, label]) => (
+        <li key={to}>
+          <Link to={to} className="a-set-row">
+            <span className="a-set-name">{label}</span>
+            <ChevronRight size={18} strokeWidth={1.8} aria-hidden="true" className="a-set-chev" />
+          </Link>
+        </li>
+      ))}
+    </ul>
+  );
+}
+
 /** A choice the student must make, shown in the page; focus moves to it so it is not missed */
 function Panel({ title, body, children }: { title: string; body: string; children: ReactNode }) {
   const titleId = useId();
@@ -77,6 +109,8 @@ export function AccountPage() {
   /** "unsent": removing would lose practice the account doesn't have */
   const [signingOut, setSigningOut] = useState<"no" | "asking" | "unsent">("no");
   const [deleting, setDeleting] = useState(false);
+  const [everywhere, setEverywhere] = useState(false);
+  const [chosen, setChosen] = useState(loadName);
   // Google sends a cancelled or failed sign-in back here with the reason in the address
   const [error, setError] = useState(() =>
     new URLSearchParams(`${location.search.slice(1)}&${location.hash.slice(1)}`).has("error") ? "Sign-in didn't finish. Try again." : "",
@@ -234,12 +268,19 @@ export function AccountPage() {
             <Link to="/privacy">Privacy</Link> pages.
           </p>
         </section>
-        <AccountSettings />
+        <AccountSettings onName={setChosen} />
+        <Help />
       </div>
     );
   }
 
-  const name = (sync.name ?? "").trim().replace(/\s+/g, " ");
+  const googleName = (sync.name ?? "").trim().replace(/\s+/g, " ");
+  // The name the student chose comes before the one Google sent
+  const name = chosen ?? googleName;
+  const how = [
+    sync.provider === "google" ? "Signed in with Google" : sync.provider === "email" ? "Signed in with email" : "",
+    memberSince(sync.since),
+  ].filter(Boolean);
   const asking = sync.question !== null || signingOut !== "no";
 
   return (
@@ -251,6 +292,13 @@ export function AccountPage() {
         </span>
         {name && <p className="a-me-name">{name}</p>}
         {sync.email && <p className={name ? "a-me-mail" : "a-me-name a-me-only"}>{sync.email}</p>}
+        {how.length > 0 && (
+          <p className="a-me-how">
+            {how.map((part) => (
+              <span key={part}>{part}</span>
+            ))}
+          </p>
+        )}
         {sync.question === null && (
           <p className="a-me-status" role="status" data-state={sync.status === "idle" && sync.lastSyncedAt === null ? "new" : sync.status}>
             {syncStatusLine(sync)}
@@ -317,7 +365,7 @@ export function AccountPage() {
 
       {alert}
 
-      <AccountSettings />
+      <AccountSettings googleName={googleName} onName={setChosen} />
 
       {!asking && (
         <>
@@ -336,7 +384,13 @@ export function AccountPage() {
                 Sign out
               </button>
             </li>
+            <li>
+              <button type="button" className="a-set-row a-set-out" disabled={busy} onClick={() => setEverywhere(true)}>
+                Sign out everywhere
+              </button>
+            </li>
           </ul>
+          <Help />
           <p className="a-set-foot">
             <button type="button" className="rs-link rs-link-danger" onClick={() => setDeleting(true)}>
               Delete my account
@@ -344,6 +398,19 @@ export function AccountPage() {
           </p>
         </>
       )}
+
+      <ConfirmDialog
+        isOpen={everywhere}
+        title="Sign out on every device?"
+        body="This signs you out on every phone and computer, this one too. A device that is open now can take up to an hour to notice. Your progress stays in your account, and practice already on a device stays on it."
+        cancelLabel="Cancel"
+        confirmLabel="Sign out everywhere"
+        onCancel={() => setEverywhere(false)}
+        onConfirm={() => {
+          setEverywhere(false);
+          void attempt(signOutEverywhere);
+        }}
+      />
 
       <ConfirmDialog
         isOpen={deleting}

@@ -1,6 +1,6 @@
 // Sign-in and background sync, as one small store the pages read with useSync().
-import { ACTIVE_RUN_STORAGE_KEY, GOAL_STORAGE_KEY, PRACTICE_TESTS_STORAGE_KEY, TEST_DATE_STORAGE_KEY } from "../storage/storage-schema";
-import type { Backend } from "./client";
+import { ACTIVE_RUN_STORAGE_KEY, GOAL_STORAGE_KEY, NAME_STORAGE_KEY, PRACTICE_TESTS_STORAGE_KEY, TEST_DATE_STORAGE_KEY } from "../storage/storage-schema";
+import type { Account, Backend } from "./client";
 import { SYNC_CONFIGURED } from "./config";
 import { type RemoteStore, syncOnce } from "./engine";
 import { type Bundle, readLocalBundle, type SyncKey } from "./keys";
@@ -12,8 +12,10 @@ import {
   clearLocalProgress,
   clearSyncState,
   hasLocalChanges,
+  loadAccountName,
   loadSyncState,
   markLeftover,
+  saveAccountName,
   saveSyncState,
   type SyncState,
   tellCleared,
@@ -30,6 +32,10 @@ export interface SyncSnapshot {
   email: string | null;
   /** The name Google sent with the sign-in, when there is one */
   name: string | null;
+  /** How the student signed in: "google" or "email" */
+  provider: string | null;
+  /** When the account was made, as the sign-in service writes it */
+  since: string | null;
   status: "off" | "idle" | "syncing" | "offline" | "error" | "outdated";
   lastSyncedAt: number | null;
   question: Question;
@@ -50,7 +56,7 @@ const LAST_SYNC_MS = 5_000;
 /** Screens where a student is answering questions: sync sends from them, but changes nothing in the browser */
 const EXAM_PATH = /^\/(run\/|test(\/|$)|daily(\/|$)|practice\/topic\/|mistakes\/review(\/|$))/;
 
-type User = { id: string; email: string; name?: string };
+type User = Account;
 
 let loadBackend: () => Promise<Backend> | Backend = async () => (await import("./client")).createBackend();
 let backend: Backend | null = null;
@@ -83,7 +89,10 @@ function initialSnapshot(progressVersion: number): SyncSnapshot {
     configured: SYNC_CONFIGURED,
     signedIn: state?.signedIn ?? false,
     email: null,
-    name: null,
+    // Known from the last visit, so the greeting doesn't change a moment after the page opens
+    name: state?.signedIn ? loadAccountName() : null,
+    provider: null,
+    since: null,
     status: state?.signedIn ? "idle" : "off",
     lastSyncedAt: state?.lastSyncedAt ?? null,
     question: null,
@@ -116,9 +125,9 @@ const held = (value: string) => !["[]", "{}", ""].includes(value);
 /** True when a bundle holds anything a merge would carry over (a cleared list doesn't count) */
 const hasProgress = (bundle: Bundle) => Object.values(bundle).some(held);
 
-/** True when a bundle holds practice. A test date or a goal on its own is not worth a question. */
+/** True when a bundle holds practice. A test date, a goal or a name on its own is not worth a question. */
 const hasPractice = (bundle: Bundle) =>
-  Object.entries(bundle).some(([key, value]) => key !== TEST_DATE_STORAGE_KEY && key !== GOAL_STORAGE_KEY && held(value));
+  Object.entries(bundle).some(([key, value]) => !([TEST_DATE_STORAGE_KEY, GOAL_STORAGE_KEY, NAME_STORAGE_KEY] as string[]).includes(key) && held(value));
 
 /** True when a test is half finished in this browser. It never syncs, but it is still its student's. */
 const hasUnfinishedTest = () => [ACTIVE_RUN_STORAGE_KEY, PRACTICE_TESTS_STORAGE_KEY].some((key) => held(localStorage.getItem(key) ?? ""));
@@ -250,7 +259,8 @@ async function endSession(): Promise<void> {
 
 function becomeSignedOut(): void {
   dropUser();
-  set({ signedIn: false, email: null, name: null, status: "off", question: null });
+  saveAccountName(null);
+  set({ signedIn: false, email: null, name: null, provider: null, since: null, status: "off", question: null });
 }
 
 /** Finds out who is signed in, then syncs. Never throws: a failure only shows in the status. */
@@ -281,7 +291,15 @@ async function resolveUser(): Promise<void> {
   user = found;
   remote = service.remote(found.id);
   adoptedFor = null;
-  set({ signedIn: true, email: found.email, name: found.name ?? null, status: snapshot.status === "off" ? "idle" : snapshot.status });
+  saveAccountName(found.name ?? null);
+  set({
+    signedIn: true,
+    email: found.email,
+    name: found.name ?? null,
+    provider: found.provider ?? null,
+    since: found.since ?? null,
+    status: snapshot.status === "off" ? "idle" : snapshot.status,
+  });
   await sync();
 }
 
@@ -489,6 +507,20 @@ export async function signOut(keepProgress: boolean, evenUnsent = false): Promis
     tellCleared();
   }
   return true;
+}
+
+/**
+ * Ends the sign-in on every device, for a lost phone or a computer left signed in. This browser keeps its progress.
+ * Throws, with nothing changed, when the sign-in service can't be reached.
+ */
+export async function signOutEverywhere(): Promise<void> {
+  // Best effort: the latest practice goes up first, as it does before any sign-out
+  await Promise.race([sync(), new Promise((resolve) => setTimeout(resolve, LAST_SYNC_MS))]);
+  await (await getBackend()).signOutEverywhere();
+  dropUser();
+  saveSyncState({ ...loadSyncState(), signedIn: false });
+  forgetSession();
+  becomeSignedOut();
 }
 
 /** Erases the account and its saved copy. This browser keeps its progress, and asks before any other account takes it. */

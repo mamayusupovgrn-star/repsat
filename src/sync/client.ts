@@ -13,6 +13,8 @@ export interface Backend {
   sendEmailCode(email: string): Promise<void>;
   verifyEmailCode(email: string, code: string): Promise<void>;
   signOut(): Promise<void>;
+  /** Ends the sign-in on every device. Throws, with this browser still signed in, when the service can't be reached. */
+  signOutEverywhere(): Promise<void>;
   deleteAccount(): Promise<void>;
   remote(userId: string): RemoteStore;
 }
@@ -20,15 +22,33 @@ export interface Backend {
 const UNIQUE_VIOLATION = "23505";
 /** How long signing out waits for the library, which can hold on for half a minute without a connection */
 const SIGN_OUT_MS = 5_000;
+/** Signing out everywhere needs the service's answer, so it waits longer before saying it couldn't be reached */
+const EVERYWHERE_MS = 10_000;
 
 
-/** Who is signed in. The name is the one Google sent with the sign-in: the Account page shows it to the student. */
-export type Account = { id: string; email: string; name?: string };
+/**
+ * Who is signed in. The name is the one Google sent with the sign-in: the Account page shows it to the student.
+ * So are the way they signed in ("google" or "email") and the day the account was made.
+ */
+export type Account = { id: string; email: string; name?: string; provider?: string; since?: string };
 
-function account(user: { id: string; email?: string; user_metadata?: Record<string, unknown> }): Account {
+function account(user: {
+  id: string;
+  email?: string;
+  created_at?: string;
+  user_metadata?: Record<string, unknown>;
+  app_metadata?: Record<string, unknown>;
+}): Account {
   const given = user.user_metadata?.full_name ?? user.user_metadata?.name;
   const name = typeof given === "string" ? given.trim().slice(0, 80) : "";
-  return { id: user.id, email: user.email ?? "", ...(name && { name }) };
+  const provider = user.app_metadata?.provider;
+  return {
+    id: user.id,
+    email: user.email ?? "",
+    ...(name && { name }),
+    ...(typeof provider === "string" && provider && { provider }),
+    ...(user.created_at && { since: user.created_at }),
+  };
 }
 
 export function createBackend(): Backend {
@@ -87,6 +107,19 @@ export function createBackend(): Backend {
       } finally {
         forgetSession();
       }
+    },
+
+    async signOutEverywhere() {
+      // The service ends every sign-in of this account. A device that is open keeps working until its pass runs out, within the hour.
+      let timer: ReturnType<typeof setTimeout> | undefined;
+      const late = new Promise<never>((_, reject) => (timer = setTimeout(() => reject(new TypeError("Failed to fetch")), EVERYWHERE_MS)));
+      try {
+        const { error } = await Promise.race([client.auth.signOut({ scope: "global" }), late]);
+        if (error) throw new Error(error.message);
+      } finally {
+        clearTimeout(timer);
+      }
+      forgetSession();
     },
 
     async deleteAccount() {

@@ -3,10 +3,11 @@ import {
   ACTIVE_RUN_STORAGE_KEY,
   RUN_HISTORY_STORAGE_KEY,
   GOAL_STORAGE_KEY,
+  NAME_STORAGE_KEY,
   TEST_DATE_STORAGE_KEY,
 } from "../src/storage/storage-schema";
 import * as runtime from "../src/sync/runtime";
-import { CLEARED_KEY, clearLocalProgress, clearSyncState, loadSyncState, saveSyncState, SYNC_STATE_KEY, type SyncState } from "../src/sync/state";
+import { CLEARED_KEY, clearLocalProgress, clearSyncState, loadAccountName, loadSyncState, saveAccountName, saveSyncState, SYNC_STATE_KEY, type SyncState } from "../src/sync/state";
 import { startOver } from "../src/sync/start-over";
 import { fakeBackend, runs } from "./sync-helpers";
 
@@ -133,6 +134,72 @@ describe("sync runtime", () => {
     await runtime.start({ force: true });
     expect(runtime.getSnapshot()).toMatchObject({ signedIn: true, question: null });
     expect(backend.store.row!.doc.keys[GOAL_STORAGE_KEY]).toBe('{"rw":750,"math":650}');
+  });
+
+  it("does not ask about a name on its own, and takes it to the account", async () => {
+    localStorage.setItem(NAME_STORAGE_KEY, "Sam Lee");
+    const backend = fakeBackend({ user: U1, row: row({ [H]: runs(["theirs", 20]) }) });
+    boot(backend);
+    await runtime.start({ force: true });
+    expect(runtime.getSnapshot()).toMatchObject({ signedIn: true, question: null });
+    expect(backend.store.row!.doc.keys[NAME_STORAGE_KEY]).toBe("Sam Lee");
+  });
+
+  it("brings the name chosen on another device", async () => {
+    const backend = fakeBackend({ row: row({ [NAME_STORAGE_KEY]: "Sam Lee" }) });
+    signedIn(backend);
+    await runtime.start();
+    expect(localStorage.getItem(NAME_STORAGE_KEY)).toBe("Sam Lee");
+  });
+
+  it("knows the account's name, how it signed in and since when", async () => {
+    const backend = fakeBackend();
+    signedIn(backend);
+    backend.user = { ...U1, name: "Ada Park", provider: "google", since: "2026-12-22T10:00:00Z" };
+    await runtime.start();
+    expect(runtime.getSnapshot()).toMatchObject({ name: "Ada Park", provider: "google", since: "2026-12-22T10:00:00Z" });
+    expect(loadAccountName()).toBe("Ada Park");
+    await runtime.signOut(true);
+    expect(runtime.getSnapshot()).toMatchObject({ name: null, provider: null, since: null });
+    expect(loadAccountName()).toBeNull();
+  });
+
+  it("has the account's name at once on the next visit, for the greeting", async () => {
+    saveSyncState(state({ userId: "u1", signedIn: true }));
+    saveAccountName("Ada Park");
+    vi.resetModules();
+    // The first test of this file took the stand-in settings away for modules loaded afresh
+    vi.doMock("../src/sync/config", () => ({ SYNC_CONFIGURED: true, EMAIL_SIGN_IN: true, SUPABASE_URL: "https://accounts.test", SUPABASE_KEY: "k" }));
+    const fresh = await import("../src/sync/runtime");
+    expect(fresh.getSnapshot()).toMatchObject({ signedIn: true, name: "Ada Park" });
+    saveSyncState(state({ userId: "u1", signedIn: false }));
+    vi.resetModules();
+    expect((await import("../src/sync/runtime")).getSnapshot().name).toBeNull();
+    vi.doUnmock("../src/sync/config");
+  });
+
+  it("signs out on every device, and keeps this browser's progress", async () => {
+    const backend = fakeBackend();
+    signedIn(backend);
+    localStorage.setItem(H, runs(["mine", 30]));
+    await runtime.start();
+    localStorage.setItem(T, "2027-03-13"); // not synced yet
+    await runtime.signOutEverywhere();
+    expect(backend.store.row!.doc.keys[T]).toBe("2027-03-13"); // went up first
+    expect(backend.calls).toContain("signOutEverywhere");
+    expect(ids(localStorage.getItem(H))).toEqual(["mine"]);
+    expect(loadSyncState()).toMatchObject({ userId: "u1", signedIn: false });
+    expect(runtime.getSnapshot()).toMatchObject({ signedIn: false, status: "off" });
+  });
+
+  it("stays signed in when the other devices couldn't be signed out", async () => {
+    const backend = fakeBackend();
+    signedIn(backend);
+    await runtime.start();
+    backend.everywhereFails = true;
+    await expect(runtime.signOutEverywhere()).rejects.toThrow("Failed to fetch");
+    expect(loadSyncState()).toMatchObject({ signedIn: true });
+    expect(runtime.getSnapshot()).toMatchObject({ signedIn: true });
   });
 
   it("does not ask to replace a browser that holds nothing from the last account", async () => {

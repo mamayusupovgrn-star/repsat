@@ -69,15 +69,17 @@ export function fakeRemote(initial: Row | null = null) {
   return remote satisfies RemoteStore;
 }
 
-import type { Backend } from "../src/sync/client";
+import type { Account, Backend } from "../src/sync/client";
 
 /** A sign-in service and account row that live in memory */
-export function fakeBackend(options: { user?: { id: string; email: string } | null; row?: Row | null } = {}) {
+export function fakeBackend(options: { user?: Account | null; row?: Row | null } = {}) {
   const store = fakeRemote(options.row ?? null);
   const backend = {
-    user: options.user ?? null,
+    user: (options.user ?? null) as Account | null,
     /** Who a correct email code signs in */
-    nextUser: { id: "u1", email: "a@b.co" } as { id: string; email: string } | null,
+    nextUser: { id: "u1", email: "a@b.co" } as Account | null,
+    /** The sign-in service can't be reached for a sign-out on every device */
+    everywhereFails: false,
     store,
     calls: [] as string[],
     async getUser() {
@@ -95,6 +97,11 @@ export function fakeBackend(options: { user?: { id: string; email: string } | nu
     },
     async signOut() {
       backend.calls.push("signOut");
+      backend.user = null;
+    },
+    async signOutEverywhere() {
+      if (backend.everywhereFails) throw new TypeError("Failed to fetch");
+      backend.calls.push("signOutEverywhere");
       backend.user = null;
     },
     async deleteAccount() {

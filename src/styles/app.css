@@ -2027,6 +2027,33 @@ a.a-topic:hover {
   overflow-wrap: anywhere;
 }
 
+/* How and since when: the quietest line of the profile */
+.a-me-how {
+  display: flex;
+  justify-content: center;
+  gap: 0 6px;
+  margin-top: 2px;
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.a-me-how span + span::before {
+  margin-right: 6px;
+  content: "·";
+}
+
+/* Too long for one line on a phone: one under the other, each whole */
+@media (max-width: 419px) {
+  .a-me-how {
+    flex-direction: column;
+    align-items: center;
+  }
+
+  .a-me-how span + span::before {
+    content: none;
+  }
+}
+
 /* An email standing in for the name is long: smaller, so it stays on one line on a phone */
 .a-me-only {
   font-size: 18px;
@@ -2142,17 +2169,17 @@ a.a-topic:hover {
   text-align: left;
 }
 
-button.a-set-row {
+:is(button, a).a-set-row {
   cursor: pointer;
   transition: background-color 0.25s;
 }
 
-button.a-set-row:hover {
+:is(button, a).a-set-row:hover {
   background-color: var(--surface-3);
 }
 
 /* The group clips what sticks out of it, so the ring is drawn inside the row */
-button.a-set-row:focus-visible {
+:is(button, a).a-set-row:focus-visible {
   border-radius: 20px;
   outline-offset: -3px;
 }
@@ -2187,9 +2214,29 @@ button.a-set-row:focus-visible {
   text-underline-offset: 3px;
 }
 
+/* The narrowest phones: the words need the room more than the pictures do */
+@media (max-width: 339px) {
+  .a-set-ic {
+    display: none;
+  }
+}
+
+/* A row that opens keeps its short name whole: on a narrow phone it is the value that gives way */
+button.a-set-row > .a-set-name {
+  flex: 1 0 auto;
+}
+
 .a-set-val {
+  min-width: 0;
   color: var(--ink-soft);
   text-align: right;
+}
+
+/* A name can be one long word: it is cut short here, and shown whole at the top of the page and in its editor */
+.a-set-clip {
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
 }
 
 .a-set-chev {
@@ -2257,6 +2304,14 @@ button.a-set-row:focus-visible {
   margin-top: 10px;
   color: var(--ink-soft);
   font-size: 13px;
+}
+
+.a-name-form {
+  margin-top: 4px;
+}
+
+.a-name-form .rs-input {
+  margin-top: 8px;
 }
 
 .a-set .a-goal-form {

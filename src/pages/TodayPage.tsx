@@ -19,7 +19,9 @@ import { loadDailyAnswers } from "../progress/daily-answers";
 import { listTests, testResult } from "../progress/test-list";
 import { loadTopicAnswers } from "../progress/topic-answers";
 import { loadSatDays, satMoment, saveSatDays } from "../progress/sat-days";
+import { greetingName } from "../progress/name";
 import { greetingFor } from "../progress/today";
+import { useSync } from "../sync/useSync";
 import { loadTestDate } from "../storage/storage-service";
 import { usePageMeta } from "../components/app/usePageMeta";
 import { PAGES } from "../config/pages";
@@ -31,6 +33,7 @@ export function TodayPage() {
   usePageMeta(...PAGES["/app"]);
   const { runs, start, resumeBanner, dialogs } = useRunStarter();
   const [testDate, setTestDate] = useState(loadTestDate);
+  const who = greetingName(useSync().name);
   const [dateOpen, setDateOpen] = useState(false);
   const navigate = useNavigate();
   // The number of due mistakes in the bar changes with the days around the SAT, and the bar is drawn outside this page
@@ -66,7 +69,10 @@ export function TodayPage() {
       <div className="a-page">
         <header>
           <p className="a-sub">{view.now.toLocaleDateString("en-US", { weekday: "long", month: "long", day: "numeric" })}</p>
-          <h1 className="a-h1">{greetingFor(view.now)}</h1>
+          <h1 className="a-h1">
+            {greetingFor(view.now)}
+            {who && `, ${who}`}
+          </h1>
           <TestDateCard
             runs={runs}
             testDate={testDate}

@@ -5,8 +5,9 @@ import { createBackend } from "../src/sync/client";
 /** A stand-in for the Supabase client's sign-in half */
 const auth = vi.hoisted(() => ({
   session: null as { user: { id: string; email: string } } | null,
+  out: { error: null as unknown },
   server: { data: { user: null as { id: string; email: string } | null }, error: null as unknown },
-  signOut: vi.fn(async (): Promise<{ error: null }> => ({ error: null })),
+  signOut: vi.fn(async (_options?: unknown): Promise<{ error: unknown }> => auth.out),
   signInWithOAuth: vi.fn(async (_options: unknown) => ({ error: null })),
 }));
 
@@ -28,6 +29,7 @@ const SAVED = { id: "u1", email: "a@b.co" };
 beforeEach(() => {
   auth.session = { user: SAVED };
   auth.server = { data: { user: null }, error: null };
+  auth.out = { error: null };
   auth.signOut.mockClear();
   auth.signInWithOAuth.mockClear();
 });
@@ -48,6 +50,22 @@ describe("Google sign-in", () => {
     vi.stubGlobal("fetch", () => Promise.reject(new TypeError("Failed to fetch")));
     await expect(createBackend().signInWithGoogle("https://x.test/account")).rejects.toThrow("Failed to fetch");
     expect(auth.signInWithOAuth).not.toHaveBeenCalled();
+  });
+});
+
+describe("signing out everywhere", () => {
+  it("asks the service to end every device's sign-in, and forgets this one", async () => {
+    localStorage.setItem("sb-accounts-auth-token", "{}");
+    await createBackend().signOutEverywhere();
+    expect(auth.signOut).toHaveBeenCalledWith({ scope: "global" });
+    expect(localStorage.getItem("sb-accounts-auth-token")).toBeNull();
+  });
+
+  it("says so, and keeps this sign-in, when the service can't be reached", async () => {
+    localStorage.setItem("sb-accounts-auth-token", "{}");
+    auth.out = { error: new AuthRetryableFetchError("Failed to fetch", 0) };
+    await expect(createBackend().signOutEverywhere()).rejects.toThrow("Failed to fetch");
+    expect(localStorage.getItem("sb-accounts-auth-token")).toBe("{}");
   });
 });
 
@@ -77,6 +95,12 @@ describe("who is signed in", () => {
     expect(await createBackend().getUser()).toEqual({ id: "u1", email: "a@b.co", name: "Ada Park" });
     auth.server = { data: { user: { id: "u1", email: "a@b.co", user_metadata: { name: 7 } } as never }, error: null };
     expect((await createBackend().getUser())?.name).toBeUndefined();
+  });
+
+  it("carries how the student signed in and since when", async () => {
+    const user = { id: "u1", email: "a@b.co", created_at: "2026-12-22T10:00:00Z", app_metadata: { provider: "google" } };
+    auth.server = { data: { user: user as never }, error: null };
+    expect(await createBackend().getUser()).toEqual({ id: "u1", email: "a@b.co", provider: "google", since: "2026-12-22T10:00:00Z" });
   });
 
   it("is the student the server confirms", async () => {

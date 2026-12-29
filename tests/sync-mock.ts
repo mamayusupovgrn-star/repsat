@@ -9,6 +9,8 @@ const OFF: SyncSnapshot = {
   signedIn: false,
   email: null,
   name: null,
+  provider: null,
+  since: null,
   status: "off",
   lastSyncedAt: null,
   question: null,
@@ -33,6 +35,7 @@ export const runtimeMock = {
   syncNow: vi.fn(async () => {}),
   forceKeys: vi.fn((_keys: readonly string[]) => {}),
   signOut: vi.fn(async (_keep: boolean, _evenUnsent?: boolean) => true),
+  signOutEverywhere: vi.fn(async () => {}),
   deleteAccount: vi.fn(async () => {}),
 };
 
@@ -49,7 +52,7 @@ export function resetSync(): void {
     if (vi.isMockFunction(value)) value.mockReset();
   }
   runtimeMock.start.mockImplementation(async () => {});
-  for (const name of ["signInWithGoogle", "sendEmailCode", "verifyEmailCode", "answerQuestion", "syncNow", "deleteAccount"] as const) {
+  for (const name of ["signInWithGoogle", "sendEmailCode", "verifyEmailCode", "answerQuestion", "syncNow", "deleteAccount", "signOutEverywhere"] as const) {
     runtimeMock[name].mockImplementation(async () => {});
   }
   runtimeMock.signOut.mockImplementation(async () => true);

@@ -3,6 +3,7 @@ import { cleanup, fireEvent, render, screen, within } from "@testing-library/rea
 import { MemoryRouter } from "react-router";
 import App from "../src/App";
 import { loadGoal, saveGoal } from "../src/progress/goal";
+import { loadName, saveName } from "../src/progress/name";
 import { countsAnswers } from "../src/progress/question-counts";
 import { loadTestDate, saveTestDate } from "../src/storage/storage-service";
 import { loadThemePreference } from "../src/theme";
@@ -19,9 +20,9 @@ vi.mock("../src/config/counts", () => ({
   COUNT_KEY: "k",
 }));
 
-function open() {
+function open(path = "/account") {
   return render(
-    <MemoryRouter initialEntries={["/account"]}>
+    <MemoryRouter initialEntries={[path]}>
       <App />
     </MemoryRouter>,
   );
@@ -45,8 +46,9 @@ describe("the profile at the top of the account page", () => {
     setSync({ ...SIGNED_IN, name: "ada  lovelace park", lastSyncedAt: Date.now() });
     open();
     expect(screen.getByRole("heading", { level: 1, name: "Account" })).toBeInTheDocument();
-    expect(screen.getByText("ada lovelace park")).toBeInTheDocument();
-    expect(screen.getByText("AP")).toHaveAttribute("aria-hidden", "true");
+    const top = within(document.querySelector<HTMLElement>(".a-me")!);
+    expect(top.getByText("ada lovelace park")).toBeInTheDocument();
+    expect(top.getByText("AP")).toHaveAttribute("aria-hidden", "true");
     expect(screen.getByText("a@b.co")).toBeInTheDocument();
   });
 
@@ -70,6 +72,154 @@ describe("the profile at the top of the account page", () => {
     open();
     fireEvent.click(screen.getByRole("button", { name: "Try again" }));
     expect(runtimeMock.syncNow).toHaveBeenCalled();
+  });
+});
+
+describe("the account's details", () => {
+  it("says how the student signed in and since when", () => {
+    setSync({ ...SIGNED_IN, provider: "google", since: "2026-12-22T10:00:00Z" });
+    open();
+    const how = within(document.querySelector<HTMLElement>(".a-me-how")!);
+    expect(how.getByText("Signed in with Google")).toBeInTheDocument();
+    expect(how.getByText("Member since December 2026")).toBeInTheDocument();
+  });
+
+  it("leaves out what it doesn't know", () => {
+    setSync({ ...SIGNED_IN, provider: "email" });
+    open();
+    expect(screen.getByText("Signed in with email")).toBeInTheDocument();
+    expect(screen.queryByText(/Member since/)).toBeNull();
+  });
+});
+
+describe("the name on the account page", () => {
+  it("starts from Google's, is saved tidy, and shows at the top", () => {
+    setSync({ ...SIGNED_IN, name: "Maria Lopez" });
+    open();
+    const row = screen.getByRole("button", { name: /^Name/ });
+    expect(row).toHaveTextContent("Maria Lopez");
+    fireEvent.click(row);
+    const input = screen.getByRole("textbox", { name: "What should we call you?" });
+    expect(input).toHaveValue("Maria Lopez");
+    expect(input).toHaveAttribute("maxlength", "40");
+    expect(screen.queryByRole("button", { name: "Remove name" })).toBeNull();
+    fireEvent.change(input, { target: { value: "  Sam   Lee " } });
+    fireEvent.click(screen.getByRole("button", { name: "Save name" }));
+    expect(loadName()).toBe("Sam Lee");
+    expect(row).toHaveTextContent("Sam Lee");
+    expect(row).toHaveFocus();
+    const top = within(document.querySelector<HTMLElement>(".a-me")!);
+    expect(top.getByText("Sam Lee")).toBeInTheDocument();
+    expect(top.getByText("SL")).toHaveAttribute("aria-hidden", "true");
+    expect(screen.queryByText("Maria Lopez")).toBeNull();
+  });
+
+  it("goes back to Google's name when the chosen one is removed", () => {
+    saveName("Sam");
+    setSync({ ...SIGNED_IN, name: "Maria Lopez" });
+    open();
+    const row = screen.getByRole("button", { name: /^Name/ });
+    expect(row).toHaveTextContent("Sam");
+    fireEvent.click(row);
+    fireEvent.click(screen.getByRole("button", { name: "Remove name" }));
+    expect(loadName()).toBeNull();
+    expect(row).toHaveTextContent("Maria Lopez");
+  });
+
+  it("can be set without an account, and emptied again", () => {
+    setSync(SIGNED_OUT);
+    open();
+    const row = screen.getByRole("button", { name: /^Name/ });
+    expect(row).toHaveTextContent("Not set");
+    fireEvent.click(row);
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "Sam" } });
+    fireEvent.click(screen.getByRole("button", { name: "Save name" }));
+    expect(loadName()).toBe("Sam");
+    fireEvent.click(row);
+    fireEvent.change(screen.getByRole("textbox"), { target: { value: "   " } });
+    fireEvent.click(screen.getByRole("button", { name: "Save name" }));
+    expect(loadName()).toBeNull();
+    expect(row).toHaveTextContent("Not set");
+  });
+
+  it("keeps a name to forty letters, and ignores one that isn't text", () => {
+    saveName("x".repeat(60));
+    expect(loadName()).toBe("x".repeat(40));
+    localStorage.setItem("repsat:v1:name", "x".repeat(41));
+    expect(loadName()).toBeNull();
+  });
+});
+
+describe("the greeting on Today", () => {
+  const greeting = () => screen.getByRole("heading", { level: 1 }).textContent;
+
+  it("uses the name the student chose", () => {
+    saveName("Sam Lee");
+    setSync({ ...SIGNED_IN, name: "Maria Lopez" });
+    open("/app");
+    expect(greeting()).toBe("Good afternoon, Sam Lee");
+  });
+
+  it("uses the first name from Google when none was chosen", () => {
+    setSync({ ...SIGNED_IN, name: "Ada Lovelace Park" });
+    open("/app");
+    expect(greeting()).toBe("Good afternoon, Ada");
+  });
+
+  it("stays as it was without a name", () => {
+    setSync(SIGNED_OUT);
+    open("/app");
+    expect(greeting()).toBe("Good afternoon");
+  });
+});
+
+describe("signing out on every device", () => {
+  it("asks first, and says what it does", () => {
+    setSync(SIGNED_IN);
+    open();
+    fireEvent.click(screen.getByRole("button", { name: "Sign out everywhere" }));
+    const dialog = screen.getByRole("dialog", { name: "Sign out on every device?" });
+    expect(within(dialog).getByText(/this one too/)).toBeInTheDocument();
+    expect(within(dialog).getByText(/up to an hour/)).toBeInTheDocument();
+    expect(runtimeMock.signOutEverywhere).not.toHaveBeenCalled();
+    fireEvent.click(within(dialog).getByRole("button", { name: "Sign out everywhere" }));
+    expect(runtimeMock.signOutEverywhere).toHaveBeenCalled();
+  });
+
+  it("can be cancelled", () => {
+    setSync(SIGNED_IN);
+    open();
+    fireEvent.click(screen.getByRole("button", { name: "Sign out everywhere" }));
+    fireEvent.click(screen.getByRole("button", { name: "Cancel" }));
+    expect(screen.queryByRole("dialog")).toBeNull();
+    expect(runtimeMock.signOutEverywhere).not.toHaveBeenCalled();
+  });
+
+  it("says so when the other devices couldn't be reached", async () => {
+    setSync(SIGNED_IN);
+    runtimeMock.signOutEverywhere.mockRejectedValueOnce(new TypeError("Failed to fetch"));
+    open();
+    fireEvent.click(screen.getByRole("button", { name: "Sign out everywhere" }));
+    fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Sign out everywhere" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Couldn't reach the server");
+  });
+
+  it("is not offered to a signed-out student", () => {
+    setSync(SIGNED_OUT);
+    open();
+    expect(screen.queryByRole("button", { name: "Sign out everywhere" })).toBeNull();
+  });
+});
+
+describe("help on the account page", () => {
+  it.each([SIGNED_IN, SIGNED_OUT])("links to how it works, feedback, privacy and terms", (sync) => {
+    setSync(sync);
+    open();
+    const help = within(screen.getByRole("list", { name: "Help" }));
+    expect(help.getByRole("link", { name: "How it works" })).toHaveAttribute("href", "/about");
+    expect(help.getByRole("link", { name: "Send feedback" })).toHaveAttribute("href", "/feedback");
+    expect(help.getByRole("link", { name: "Privacy" })).toHaveAttribute("href", "/privacy");
+    expect(help.getByRole("link", { name: "Terms" })).toHaveAttribute("href", "/terms");
   });
 });
 
