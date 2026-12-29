@@ -43,7 +43,7 @@ const app = (
     <RouterProvider router={router} />
   </StrictMode>
 );
-// The homepage and the lessons arrive already drawn (prerender.tsx): take them over instead of drawing them again.
-// Not before the code of their page is here, and not at all without it: a lesson can still be read then
+// The homepage, the lessons and the word list arrive already drawn (prerender.tsx): take them over instead of drawing them again.
+// Not before the code of their page is here, and not at all without it: they can still be read then
 if (container.hasChildNodes()) whenReady(() => !router.state.errors && hydrateRoot(container, app));
 else createRoot(container).render(app);

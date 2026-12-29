@@ -3032,6 +3032,13 @@ html:has(.a-lesson-panel:modal) {
   margin: 0 auto;
 }
 
+.wd-top {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  width: 100%;
+}
+
 .wd-card {
   position: relative;
   isolation: isolate;
@@ -3127,6 +3134,163 @@ html:has(.a-lesson-panel:modal) {
 .a-summary .wd-actions {
   justify-content: flex-start;
   margin-top: 36px;
+}
+
+/* The list of all words. The search and the letters stay under the top bar */
+.wl {
+  --wl-bar: 122px;
+}
+
+.wl > header .a-btn {
+  margin-top: 28px;
+}
+
+.wl-bar {
+  position: sticky;
+  z-index: 2;
+  top: 56px;
+  margin-top: 36px;
+  padding: 12px 0 6px;
+  background-color: var(--ground);
+}
+
+/* Blue in some browsers */
+.wl-bar > input::-webkit-search-cancel-button {
+  filter: grayscale(1);
+}
+
+.wl-letters {
+  position: relative;
+  display: flex;
+  justify-content: space-between;
+  overflow-x: auto;
+  scrollbar-width: none;
+}
+
+.wl-letters a {
+  display: grid;
+  flex: 0 0 auto;
+  place-items: center;
+  min-width: 32px;
+  height: 44px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  transition: color 0.25s;
+}
+
+.wl-letters a:is(:hover, [aria-current="true"]) {
+  color: var(--brand);
+}
+
+.wl-letters a[aria-current="true"] {
+  font-weight: 650;
+}
+
+.wl-letters a:focus-visible {
+  outline-offset: -3px;
+}
+
+.wl-status:not(:empty) {
+  padding: 12px 0;
+}
+
+.wl :is(section, .wl-status) {
+  scroll-margin-top: calc(56px + var(--wl-bar));
+}
+
+.wl section {
+  padding-top: 20px;
+}
+
+.wl section > h2 {
+  padding-bottom: 10px;
+  color: var(--brand);
+  font-size: 21px;
+  font-weight: 600;
+}
+
+/* It takes the focus after a jump, and is nothing to press */
+.wl section > h2:focus-visible {
+  outline: none;
+}
+
+.wl-rows > div {
+  display: grid;
+  grid-template-columns: 210px minmax(0, 1fr);
+  gap: 3px 20px;
+  padding: 18px 0;
+  border-top: 1px solid var(--line);
+  line-height: 1.5;
+}
+
+.wl-rows dt {
+  grid-row: 1 / 3;
+  font-size: 19px;
+  font-weight: 600;
+  line-height: 1.35;
+  letter-spacing: -0.015em;
+}
+
+.wl-rows dd {
+  font-size: 16.5px;
+}
+
+.wl-rows dd.font-reading {
+  color: var(--ink-soft);
+  font-size: 15.5px;
+  line-height: 1.6;
+}
+
+.wl-rows dd strong {
+  color: var(--ink);
+  font-weight: 600;
+}
+
+.wl-learned {
+  display: block;
+  color: var(--brand);
+  font-size: 14px;
+  font-weight: 500;
+  letter-spacing: 0;
+}
+
+@media (max-width: 600px) {
+  .wl-rows > div {
+    grid-template-columns: minmax(0, 1fr);
+    gap: 4px;
+    padding: 16px 0;
+  }
+
+  .wl-rows dt {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: baseline;
+    justify-content: space-between;
+    grid-row: auto;
+    gap: 0 12px;
+  }
+
+  .wl-letters a {
+    min-width: 44px;
+  }
+}
+
+/* A low screen has no room for a bar that stays */
+@media (max-height: 520px) {
+  .wl {
+    --wl-bar: 8px;
+  }
+
+  .wl-bar {
+    position: static;
+  }
+}
+
+/* The search needs the app's code */
+@media (scripting: none) {
+  .wl-bar > input {
+    display: none;
+  }
 }
 
 /* A word that comes back: two halves, and the right one grows over the other */

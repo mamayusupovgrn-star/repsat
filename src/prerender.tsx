@@ -14,15 +14,15 @@ export function renderHomePage(): string {
   return renderToString(<RouterProvider router={createMemoryRouter(routes)} />);
 }
 
-/** Every lesson's page as HTML, by its slug, so it can be read before the app's code runs, or without it */
-export async function drawLessons(): Promise<Record<string, string>> {
+/** The lessons and the word list as HTML, by address, so they can be read before the app's code runs, or without it */
+export async function drawPages(): Promise<Record<string, string>> {
   const drawn: Record<string, string> = {};
-  for (const slug of Object.keys(LESSONS)) {
-    const router = createMemoryRouter(routes, { initialEntries: [`/lessons/${slug}`] });
+  for (const path of ["/words/list", ...Object.keys(LESSONS).map((slug) => `/lessons/${slug}`)]) {
+    const router = createMemoryRouter(routes, { initialEntries: [path] });
     // The app's code, and the code that draws math
     if (!router.state.initialized) await new Promise<void>((ready) => router.subscribe(({ initialized }) => initialized && ready()));
     if (router.state.errors) throw Object.values(router.state.errors)[0];
-    drawn[slug] = renderToString(<RouterProvider router={router} />);
+    drawn[path] = renderToString(<RouterProvider router={router} />);
     router.dispose();
   }
   return drawn;
@@ -92,13 +92,13 @@ function earlyTags(path: string, { app, math, questions }: BuiltFiles): string {
   return files.map((file) => `<link rel="modulepreload" crossorigin href="${file}" />`).join("");
 }
 
-/** The files the host answers every address but the homepage's with, by file name. `lessons` is from drawLessons. */
-export function prerenderPages(html: string, built: BuiltFiles = { app: [], math: [], questions: {} }, lessons: Record<string, string> = {}): Record<string, string> {
+/** The files the host answers every address but the homepage's with, by file name. `drawn` is from drawPages. */
+export function prerenderPages(html: string, built: BuiltFiles = { app: [], math: [], questions: {} }, drawn: Record<string, string> = {}): Record<string, string> {
   const topics = Object.entries(TOPIC_PAGES).map(([slug, meta]) => [`/practice/topic/${slug}`, meta] as const);
-  const lessonPages = Object.entries(LESSON_PAGES).map(([slug, meta]) => [`/lessons/${slug}`, meta, lessons[slug]] as const);
-  const files = [...Object.entries(PAGES), ...topics, ...lessonPages].map(([path, [title, description = DEFAULT_DESCRIPTION], drawn]) => [
+  const lessonPages = Object.entries(LESSON_PAGES).map(([slug, meta]) => [`/lessons/${slug}`, meta] as const);
+  const files = [...Object.entries(PAGES), ...topics, ...lessonPages].map(([path, [title, description = DEFAULT_DESCRIPTION]]) => [
     `${path.slice(1)}/index.html`,
-    pageFile(html, title, description, addressTags(path) + earlyTags(path, built), drawn),
+    pageFile(html, title, description, addressTags(path) + earlyTags(path, built), drawn[path]),
   ]);
   return {
     ...Object.fromEntries(files),

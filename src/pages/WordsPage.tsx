@@ -172,6 +172,11 @@ export function WordsPage() {
       Undo
     </button>
   );
+  const list = (
+    <Link to="/words/list" className="a-link">
+      All words
+    </Link>
+  );
   // Back to where the cards were opened
   const exit = () => navigate(state?.from ?? "/app");
 
@@ -221,6 +226,7 @@ export function WordsPage() {
                 {`${more.left.length} more ${more.left.length === 1 ? "word" : "words"}`}
               </button>
             )}
+            {list}
           </div>
           {undo}
         </section>
@@ -228,6 +234,12 @@ export function WordsPage() {
     );
   }
 
+  const top = (
+    <div className="wd-top">
+      <p className="a-sub a-num">{`${day.done + index + 1} of ${day.done + day.left.length}`}</p>
+      {list}
+    </div>
+  );
   const [word, meaning, sentence] = day.left[index];
   const [before, used, after] = sentence.split("*");
   const gap = day.gaps[word];
@@ -235,7 +247,7 @@ export function WordsPage() {
     return (
       <PlayerFrame title="Word cards" onExit={exit}>
         <div className="wd">
-          <p className="a-sub a-num">{`${day.done + index + 1} of ${day.done + day.left.length}`}</p>
+          {top}
           <WordGap
             key={word}
             word={word}
@@ -257,7 +269,7 @@ export function WordsPage() {
   return (
     <PlayerFrame title="Word cards" onExit={exit}>
       <div className="wd">
-        <p className="a-sub a-num">{`${day.done + index + 1} of ${day.done + day.left.length}`}</p>
+        {top}
         {/* A press anywhere on the card does what its button does */}
         <div className="wd-card" data-phase={phase} onClick={phase === "word" ? show : undefined}>
           <Liquid level={LEVEL[phase]} />

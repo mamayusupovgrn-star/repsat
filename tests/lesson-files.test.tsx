@@ -5,19 +5,19 @@ import { createMemoryRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import indexHtml from "../index.html?raw";
 import { LESSONS } from "../src/data/lessons";
-import { drawLessons, prerenderPages } from "../src/prerender";
+import { drawPages, prerenderPages } from "../src/prerender";
 import { toIsoDay } from "../src/progress/dates";
 import { addMistakes } from "../src/progress/mistakes";
 import { routes } from "../src/routes";
 import { FULL_TOPICS } from "./full-topics";
 
-let lessons: Record<string, string>;
+let drawn: Record<string, string>;
 let files: Record<string, string>;
 const read = (slug: string) => new DOMParser().parseFromString(files[`lessons/${slug}/index.html`], "text/html").getElementById("root")!;
 
 beforeAll(async () => {
-  lessons = await drawLessons();
-  files = prerenderPages(indexHtml, undefined, lessons);
+  drawn = await drawPages();
+  files = prerenderPages(indexHtml, undefined, drawn);
 }, 60_000);
 
 describe("a lesson's file", () => {
@@ -45,7 +45,7 @@ describe("a lesson's file", () => {
     expect(read("transitions").querySelector(".ui-route-enter")).toBeNull();
   });
 
-  it("is only for lessons: other pages stay empty until the app draws them", () => {
+  it("is only for reading pages: the others stay empty until the app draws them", () => {
     expect(new DOMParser().parseFromString(files["practice/topic/circles/index.html"], "text/html").getElementById("root")!.innerHTML).toBe("");
   });
 });
@@ -57,7 +57,7 @@ describe("the app taking over a drawn lesson", () => {
 
   async function takeOver(slug: string, first = () => {}) {
     container = document.createElement("div");
-    container.innerHTML = lessons[slug];
+    container.innerHTML = drawn[`/lessons/${slug}`];
     document.body.append(container);
     first();
     const router = createMemoryRouter(routes, { initialEntries: [`/lessons/${slug}`] });

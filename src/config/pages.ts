@@ -22,6 +22,10 @@ export const PAGES = {
     "SAT words",
     "Learn 400 words of digital SAT vocabulary, ten a day. Each has a short meaning and an example, and the ones you don't know come back.",
   ],
+  "/words/list": [
+    "400 SAT words with meanings and sentences",
+    "A list of 400 digital SAT vocabulary words, each with a short meaning and a sentence that uses it. Look one up, read through them all, or learn ten a day.",
+  ],
   "/mistakes": ["Mistakes"],
   "/mistakes/review": ["Review mistakes"],
   "/progress": ["Progress"],

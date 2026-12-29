@@ -10,6 +10,7 @@ import { ProgressPage } from "./pages/ProgressPage";
 import { MistakesPage } from "./pages/MistakesPage";
 import { MistakeReviewPage } from "./pages/MistakeReviewPage";
 import { DailyPage } from "./pages/DailyPage";
+import { WordListPage } from "./pages/WordListPage";
 import { WordsPage } from "./pages/WordsPage";
 import { TopicPracticePage } from "./pages/TopicPracticePage";
 import { RandomPracticePage } from "./pages/RandomPracticePage";
@@ -83,6 +84,7 @@ export default function App() {
         <Route path="/progress" element={<ProgressPage key={fresh} />} />
         <Route path="/review/:runId" element={<SavedRunReviewPage key={drawnVersion} />} />
         <Route path="/lessons/:slug" element={<LessonPage />} />
+        <Route path="/words/list" element={<WordListPage />} />
         <Route path="/about" element={<AboutPage />} />
         <Route path="/privacy" element={<PrivacyPage />} />
         <Route path="/terms" element={<TermsPage />} />

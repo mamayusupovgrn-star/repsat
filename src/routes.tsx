@@ -17,7 +17,7 @@ function KeepPlace() {
   return null;
 }
 
-/** The app's routes: the browser runs them (main.tsx), and the build draws the homepage and the lessons with them (prerender.tsx) */
+/** The app's routes: the browser runs them (main.tsx), and the build draws the homepage, the lessons and the word list with them (prerender.tsx) */
 export const routes: RouteObject[] = [
   {
     // New pages open at the top; Back returns to where you were. It stays before the Outlet: a test that
