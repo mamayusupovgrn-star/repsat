@@ -10,27 +10,27 @@
       "skill": "Evaluating statistical claims: observational studies and experiments",
       "difficulty": "easy",
       "type": "mcq",
-      "prompt": "A vineyard owner's records show that her vines watered by drip irrigation produced more grapes per vine, on average, than her vines watered by sprinklers. All the drip-irrigated vines grow on a sunny hillside, and all the others grow in a shaded valley. Which is a possible confounding variable?",
+      "prompt": "A vineyard owner's records show that her vines watered by drip irrigation produced more grapes per vine, on average, than her vines watered by sprinklers. All the drip-irrigated vines grow on a sunny hillside, and all the others grow in a shaded valley. Which is the best reason that drip irrigation may not be the cause of the difference?",
       "choices": [
         {
           "id": "A",
-          "text": "The type of irrigation used"
+          "text": "The records include only the owner's vines, not the vines at other vineyards."
         },
         {
           "id": "B",
-          "text": "The amount of sunlight the vines receive"
+          "text": "The drip-irrigated vines also get more sunlight than the other vines."
         },
         {
           "id": "C",
-          "text": "The number of grapes the vines produce"
+          "text": "The two groups may not have the same number of vines."
         },
         {
           "id": "D",
-          "text": "The number of vines in each group"
+          "text": "The drip-irrigated vines produced more grapes per vine only on average, not for every vine."
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Choice B is correct. A confounding variable is a variable other than the one being studied that is related to both the explanatory variable and the response variable. Here, the drip-irrigated vines also get more sunlight, and sunlight affects how many grapes a vine produces. So the extra grapes could be caused by the sunlight, the irrigation or both, and this observational study can't separate the two.\n\nChoice A is incorrect. The type of irrigation is the explanatory variable, the one whose possible effect is being studied. It isn't a confounding variable.\n\nChoice C is incorrect. The number of grapes is the response variable, the outcome being measured. It isn't a confounding variable.\n\nChoice D is incorrect. The number of vines in each group is about the size of the study. Because grapes were compared per vine, it doesn't explain why the vines in one group produced more grapes than the vines in the other."
+      "explanation": "Choice B is correct. The two groups of vines differ in two ways: how they are watered and how much sunlight they get. Sunlight affects how many grapes a vine produces, so the extra grapes could be caused by the sunlight, the irrigation, or both. These records can't separate the two.\n\nChoice A is incorrect. Leaving out other vineyards limits which vines the result applies to. It doesn't explain the difference between the owner's two groups.\n\nChoice C is incorrect. The grapes were compared per vine, so a different number of vines in each group doesn't explain the difference.\n\nChoice D is incorrect. A cause can raise an average without raising the result for every single vine, so this isn't a reason to doubt the cause."
     },
     {
       "id": "M-0362",
@@ -995,33 +995,33 @@
       "explanation": "Choice D is correct. Students who are in the library after classes may spend more time on homework than other students do. Selecting students at random from all $1{,}500$ students gives a sample that is likely to represent the whole school.\n\nChoice A is incorrect. A larger sample from the library still leaves out the students who do not go there, so the same problem remains.\n\nChoice B is incorrect. Asking the same students again does not make them more like the rest of the school.\n\nChoice C is incorrect. Students on the honor roll may also spend more time on homework than other students do, so this sample would not represent the whole school."
     },
     {
-      "id": "M-1695",
+      "id": "M-1932",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "Evaluating statistical claims: observational studies and experiments",
       "difficulty": "easy",
       "type": "mcq",
-      "prompt": "A dentist asked a random sample of $300$ of the patients of a clinic, in person, how often they floss their teeth. Of these patients, $78\\%$ said that they floss every day. Which of the following is the best reason to think that the true percent for all the patients of the clinic is less than $78\\%$?",
+      "prompt": "A principal wants to estimate the mean number of hours per week that the tenth-grade students at a school work at paid jobs. The principal will ask a random sample of $50$ people. From which of the following groups should the sample be selected?",
       "choices": [
         {
           "id": "A",
-          "text": "The sample did not include all of the patients of the clinic."
+          "text": "All the students at the school"
         },
         {
           "id": "B",
-          "text": "The patients in the sample were chosen at random."
+          "text": "All the tenth-grade students at the school who have paid jobs"
         },
         {
           "id": "C",
-          "text": "Patients may tell a dentist that they floss more than they do."
+          "text": "All the tenth-grade students at the school"
         },
         {
           "id": "D",
-          "text": "Patients of other clinics may floss less often than these patients."
+          "text": "All the tenth-grade students in the city"
         }
       ],
       "correctAnswer": "C",
-      "explanation": "Choice C is correct. The patients knew that a dentist wanted to hear that they floss. Some patients may have said that they floss every day when they do not. This would make the percent in the survey greater than the true percent.\n\nChoice A is incorrect. A random sample does not need to include every patient. Leaving patients out at random does not make the result more likely to be too high than too low.\n\nChoice B is incorrect. Random selection makes a sample more likely to represent all the patients. It does not make the result too high.\n\nChoice D is incorrect. The question is about the patients of this clinic, so patients of other clinics do not matter."
+      "explanation": "Choice C is correct. The principal wants an estimate for the tenth-grade students at the school, so the sample should be selected from exactly that group.\n\nChoice A is incorrect. This group includes students in other grades, who may work more or fewer hours.\n\nChoice B is incorrect. This group leaves out the tenth-grade students who do not work, so the estimate would likely be too high.\n\nChoice D is incorrect. This group includes students at other schools, who may work more or fewer hours."
     },
     {
       "id": "M-1696",
@@ -1233,27 +1233,27 @@
       "skill": "Evaluating statistical claims: observational studies and experiments",
       "difficulty": "medium",
       "type": "mcq",
-      "prompt": "Staff at a wildlife reserve reviewed records of $500$ visits. Visitors who hired a guide saw an average of $14$ bird species, and visitors who did not hire a guide saw an average of $9$ bird species. Which of the following is most likely a confounding variable in this comparison?",
+      "prompt": "Staff at a wildlife reserve reviewed records of $500$ visits. Visitors who hired a guide saw an average of $14$ bird species, and visitors who did not hire a guide saw an average of $9$ bird species. Which of the following, if true, would best explain how this difference could exist even if guides do not help visitors see more species?",
       "choices": [
         {
           "id": "A",
-          "text": "Whether the visitor hired a guide"
+          "text": "Most of the $500$ visits were made without a guide."
         },
         {
           "id": "B",
-          "text": "The number of hours the visitor spent in the reserve"
+          "text": "Visitors who hired a guide stayed in the reserve longer, on average, than the other visitors did."
         },
         {
           "id": "C",
-          "text": "The number of bird species the visitor saw"
+          "text": "Some visitors who did not hire a guide saw more than $14$ species."
         },
         {
           "id": "D",
-          "text": "The total number of bird species that live in the reserve"
+          "text": "Guides at the reserve can recognize more species than most visitors can."
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Choice B is correct. A confounding variable is related to both the explanatory variable (whether a guide was hired) and the response variable (the number of bird species seen). Visitors who hire a guide might also spend more hours in the reserve, and more hours give a visitor more chances to see different species. So the difference of $14 - 9 = 5$ species might be explained, at least partly, by time spent rather than by the guide. Because the staff only observed the visits, this possibility can't be ruled out.\n\nChoice A is incorrect. Whether the visitor hired a guide is the explanatory variable being compared, not a confounding variable.\n\nChoice C is incorrect. The number of bird species seen is the response variable being measured, not a confounding variable.\n\nChoice D is incorrect. The total number of species living in the reserve is the same for every visitor, so it can't explain a difference between the two groups."
+      "explanation": "Choice B is correct. More time in the reserve gives a visitor more chances to see different species. If visitors with a guide also stayed longer, the difference of $14 - 9 = 5$ species could come from the extra time and not from the guide. The staff only looked at records and did not assign guides at random, so this can't be ruled out.\n\nChoice A is incorrect. The number of visits of each kind doesn't explain why the averages are different.\n\nChoice C is incorrect. Some visitors can be far from the average of their group. This doesn't explain why the averages of the two groups differ.\n\nChoice D is incorrect. This is a way in which guides could help visitors see more species. The question asks for an explanation in which guides do not help."
     },
     {
       "id": "M-0380",
@@ -1665,62 +1665,62 @@
       "explanation": "Choice C is correct. The title says that breakfast causes higher scores. The students decided for themselves whether to eat breakfast, so the two groups may differ in other ways, such as how much they sleep. The survey shows only an association.\n\nChoice A is incorrect. Selecting the students at random allows the result to be generalized to the district, but it does not show cause and effect.\n\nChoice B is incorrect. A significant difference is unlikely to be due to chance alone, but it does not show what caused the difference.\n\nChoice D is incorrect. A random sample can represent the district without including every student. This is not the reason that the title is not justified."
     },
     {
-      "id": "M-1428",
+      "id": "M-1929",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "Evaluating statistical claims: observational studies and experiments",
       "difficulty": "medium",
       "type": "mcq",
-      "prompt": "A gardener assigned $100$ seedlings of the same type at random to two groups of $50$. One group got a new plant food, and the other group got the usual plant food. After $6$ weeks, the seedlings that got the new food were taller, on average, but the difference was not statistically significant. Which conclusion is best supported by this study?",
+      "prompt": "A bakery wants to find out whether a new oven setting makes bread rise higher than the usual setting does. The baker plans to bake $20$ loaves at the new setting in the morning and $20$ loaves at the usual setting in the afternoon. Which change to the plan would best allow the bakery to conclude that any difference in height was caused by the setting?",
       "choices": [
         {
           "id": "A",
-          "text": "The study does not give convincing evidence that the new food affects the height of the seedlings."
+          "text": "Choosing the setting for each loaf at random, both in the morning and in the afternoon"
         },
         {
           "id": "B",
-          "text": "The study proves that the new food has no effect on the height of the seedlings."
+          "text": "Baking $40$ loaves at the new setting in the morning and $40$ at the usual setting in the afternoon"
         },
         {
           "id": "C",
-          "text": "The new food caused the seedlings to grow taller, because the seedlings were assigned at random."
+          "text": "Selecting the $40$ loaves at random from all the loaves that the bakery makes in one week"
         },
         {
           "id": "D",
-          "text": "The new food would work better for other types of plants than for this type."
+          "text": "Baking all $40$ loaves at the new setting and comparing the morning loaves with the afternoon loaves"
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Choice A is correct. A difference that is not statistically significant could be due to chance alone. So the study does not give convincing evidence that the new food affects the height of the seedlings.\n\nChoice B is incorrect. A result that is not significant does not prove that there is no effect. A small effect might not be found in a study of this size.\n\nChoice C is incorrect. Random assignment allows a conclusion about cause and effect only when the difference is statistically significant.\n\nChoice D is incorrect. The study included only one type of plant, so it gives no information about other types."
+      "explanation": "Choice A is correct. In the first plan, the loaves differ in the setting and also in the time of day. The air in the bakery or the age of the dough may change during the day, and that could affect the height. If the setting is chosen at random for each loaf at both times, the two groups of loaves are likely to be alike in everything except the setting.\n\nChoice B is incorrect. More loaves would not help, because each setting would still be used at only one time of day.\n\nChoice C is incorrect. A random sample of loaves would help the bakery apply the result to its other loaves. It would not separate the effect of the setting from the effect of the time of day.\n\nChoice D is incorrect. If every loaf is baked at the new setting, there is nothing to compare the new setting with."
     },
     {
-      "id": "M-1429",
+      "id": "M-1930",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "Evaluating statistical claims: observational studies and experiments",
       "difficulty": "medium",
       "type": "mcq",
-      "prompt": "A city council asked a random sample of $500$ of the city’s residents, “Do you agree that our old and dangerous bridge should finally be replaced?” Of the residents who were asked, $88\\%$ said yes. Which of the following is the best reason that the result may not show the true opinion of the city’s residents?",
+      "prompt": "To estimate the mean length of all the fish in a lake, a biologist dropped a net at $40$ places that were chosen at random and measured every fish that was caught. The holes in the net were large enough for any fish shorter than $10$ centimeters to swim through. Which of the following best describes the biologist’s estimate?",
       "choices": [
         {
           "id": "A",
-          "text": "The residents were not assigned at random to two groups."
+          "text": "It is likely close to the true mean, because the places were chosen at random."
         },
         {
           "id": "B",
-          "text": "The words used in the question may have led residents to say yes."
+          "text": "It is likely greater than the true mean, because the shortest fish could not be in the sample."
         },
         {
           "id": "C",
-          "text": "The sample is too small to represent all the residents of a city."
+          "text": "It is likely less than the true mean, because only some of the fish in the lake were caught."
         },
         {
           "id": "D",
-          "text": "The residents who were asked were not selected at random."
+          "text": "It is likely close to the true mean, because every fish that was caught was measured."
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Choice B is correct. The question calls the bridge “old and dangerous” and says “finally,” which suggests that yes is the right answer. A neutral question, such as “Should the bridge be replaced?”, might get different results.\n\nChoice A is incorrect. Random assignment to groups is needed to show cause and effect. This survey only estimates a percent.\n\nChoice C is incorrect. A random sample of $500$ residents is large enough to give a good estimate, even for a large city.\n\nChoice D is incorrect. The $500$ residents were a random sample, so they were selected at random."
+      "explanation": "Choice B is correct. Fish shorter than $10$ centimeters swam through the net, so the sample had only longer fish. Leaving out the shortest fish makes the mean of the sample greater than the mean for all the fish.\n\nChoice A is incorrect. Choosing the places at random does not help if the net misses the short fish at every place.\n\nChoice C is incorrect. A sample never includes everything. The problem is which fish were left out, and those were the short ones, so the estimate is not likely to be too low.\n\nChoice D is incorrect. Measuring every fish in the net does not make up for the short fish that were never in the net."
     },
     {
       "id": "M-1430",
@@ -1936,33 +1936,33 @@
       "explanation": "Choice B is correct. Many adults who work are away from home on weekday mornings. Adults who work few hours or none are more likely to answer, so they make up too large a part of the sample. The estimate is likely to be too low.\n\nChoice A is incorrect. Adults who work many hours are less likely, not more likely, to be at home on weekday mornings.\n\nChoice C is incorrect. The numbers were selected at random, but the adults who answered are not a random sample. The time of the calls affects who answers.\n\nChoice D is incorrect. Asking everyone the same question does not correct for the adults who did not answer."
     },
     {
-      "id": "M-1637",
+      "id": "M-0388",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "Evaluating statistical claims: observational studies and experiments",
       "difficulty": "medium",
       "type": "mcq",
-      "prompt": "For a study, $60$ students volunteered to be assigned at random to one of two groups. One group used a new app to review for a test, and the other group used a textbook. The mean score of the app group was $1$ point higher than the mean score of the textbook group, and this difference was not statistically significant. Which conclusion is best supported by the study?",
+      "prompt": "A transit agency surveyed a random sample of $400$ riders of its Blue Line. On average, riders who used the agency's trip-planning app reported waiting less time on platforms than riders who did not use the app. Which conclusion is best supported by the survey?",
       "choices": [
         {
           "id": "A",
-          "text": "The app raises the mean score of any group of students by $1$ point compared with the textbook."
+          "text": "Using the app causes Blue Line riders to wait less time on platforms."
         },
         {
           "id": "B",
-          "text": "The app raises the mean score of these $60$ volunteers, but it would not raise the scores of other students."
+          "text": "Using the app is associated with waiting less time on platforms, but only among the $400$ riders surveyed."
         },
         {
           "id": "C",
-          "text": "The study proves that using the app and using the textbook always lead to exactly the same mean score."
+          "text": "Among all Blue Line riders, using the app is associated with waiting less time on platforms."
         },
         {
           "id": "D",
-          "text": "The study does not give convincing evidence that the app leads to different scores than the textbook does."
+          "text": "Using the app causes the $400$ riders surveyed to wait less time on platforms, but the result doesn't apply to other Blue Line riders."
         }
       ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is correct. A difference that is not statistically significant could reasonably be the result of chance in how the students were assigned to the groups. So the study does not give convincing evidence that one way of reviewing leads to different scores than the other.\n\nChoice A is incorrect. The difference of $1$ point could be the result of chance. Also, volunteers may not represent all students.\n\nChoice B is incorrect. The difference could be the result of chance, so it is not convincing evidence of an effect, even for these volunteers.\n\nChoice C is incorrect. A result that is not significant does not prove that there is no effect. There may be an effect that this study did not detect."
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The agency didn't assign anyone to use the app; riders decided for themselves. That makes this an observational study, so it can show an association between using the app and waiting less, but not that the app causes the shorter waits. For example, riders who use the app might also plan their trips more carefully in other ways. Because the $400$ riders were a random sample of Blue Line riders, the association seen in the sample can be generalized to all Blue Line riders.\n\nChoice A is incorrect. A cause-and-effect conclusion needs random assignment to use or not use the app. Here riders chose for themselves, so the survey shows only an association.\n\nChoice B is incorrect. The riders were a random sample of Blue Line riders, so the association can be generalized to all Blue Line riders, not just the $400$ who were surveyed.\n\nChoice D is incorrect. This reverses what each design feature allows. Being randomly sampled lets the result be generalized to all Blue Line riders, and without random assignment, no cause-and-effect conclusion is supported, even for the riders who were surveyed."
     },
     {
       "id": "M-1894",
@@ -2168,47 +2168,52 @@
       "explanation": "Choice A is correct. Students at the same school often live in the same area, so their travel times may be alike. If the two selected schools happen to be, for example, in the center of the city, the travel times of all $1{,}400$ students may be shorter than is typical for the district. With only two schools, chance has a large effect on the estimate, even though the number of students is large.\n\nChoice B is incorrect. What was selected at random is a group of only $2$ schools. A large number of students from two schools does not make up for this.\n\nChoice C is incorrect. The answers give the exact mean for the two schools, but the question is about all $30$ schools.\n\nChoice D is incorrect. A random sample does not have to include someone from every school. For example, a random sample of the district’s students could miss a small school."
     },
     {
-      "id": "M-1764",
+      "id": "M-1933",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "Evaluating statistical claims: observational studies and experiments",
       "difficulty": "medium",
       "type": "mcq",
-      "prompt": "A researcher randomly assigned $160$ seedlings of one kind of plant to four groups of $40$. The table shows, for each group, the kind of light, whether the group got plant food, and the mean height after six weeks. The difference between the means in bright light is statistically significant, but the difference between the means in low light is not. Which conclusion is best supported by the study?",
+      "prompt": "A researcher randomly assigned $160$ seedlings of one kind of plant to four groups of $40$. The table shows how the seedlings in each group were treated for six weeks. At the end, the mean height of Group 1 was much greater than the mean height of each of the other groups, which were about the same. Which conclusion is best supported by the study?",
       "assets": [
         {
-          "id": "M-1764-T1",
+          "id": "M-1933-T1",
           "kind": "table",
-          "title": "Mean height of the seedlings",
-          "altText": "A table with four rows. Low light without plant food: 11.8 centimeters. Low light with plant food: 12.1 centimeters. Bright light without plant food: 17.9 centimeters. Bright light with plant food: 24.6 centimeters.",
+          "title": "How the seedlings were treated",
+          "altText": "A table with four rows. Group 1: bright light, watered every day, plant food. Group 2: low light, watered every day, plant food. Group 3: bright light, watered every day, no plant food. Group 4: bright light, watered twice a week, no plant food.",
           "zoomable": false,
           "tableData": {
-            "caption": "Mean height after six weeks",
+            "caption": "Treatment of each group",
             "headers": [
+              "Group",
               "Light",
-              "Plant food",
-              "Mean height (cm)"
+              "Watered",
+              "Plant food"
             ],
             "rows": [
               [
-                "Low",
-                "No",
-                "11.8"
-              ],
-              [
-                "Low",
-                "Yes",
-                "12.1"
-              ],
-              [
+                "1",
                 "Bright",
-                "No",
-                "17.9"
+                "Every day",
+                "Yes"
               ],
               [
+                "2",
+                "Low",
+                "Every day",
+                "Yes"
+              ],
+              [
+                "3",
                 "Bright",
-                "Yes",
-                "24.6"
+                "Every day",
+                "No"
+              ],
+              [
+                "4",
+                "Bright",
+                "Twice a week",
+                "No"
               ]
             ]
           }
@@ -2217,23 +2222,23 @@
       "choices": [
         {
           "id": "A",
-          "text": "The plant food caused taller plants in bright light, but there is no convincing evidence that it did in low light."
+          "text": "The plant food causes greater growth in seedlings like these, no matter what light they get."
         },
         {
           "id": "B",
-          "text": "The plant food caused taller plants in both kinds of light, because both means with plant food are greater."
+          "text": "The plant food causes greater growth in seedlings like these when they get bright light and are watered every day."
         },
         {
           "id": "C",
-          "text": "The plant food had an effect in bright light, but the study proves that it has no effect at all in low light."
+          "text": "Watering every day instead of twice a week causes greater growth in seedlings like these when they get plant food."
         },
         {
           "id": "D",
-          "text": "The plant food did not cause the difference in bright light, because the light was not the same for all groups."
+          "text": "The plant food has no effect on seedlings like these, because the seedlings in Group 2 got it and did not grow as tall."
         }
       ],
-      "correctAnswer": "A",
-      "explanation": "Choice A is correct. The seedlings were assigned to the groups at random, so a statistically significant difference between two groups that got the same light can be credited to the plant food. That is the case in bright light. In low light, a difference as small as $0.3$ centimeter could easily be due to chance, so it is not convincing evidence of an effect.\n\nChoice B is incorrect. In low light, the difference between the means is not statistically significant, so it could easily be due to chance.\n\nChoice C is incorrect. A difference that is not statistically significant does not prove that there is no effect. It only means that the study did not find convincing evidence of one.\n\nChoice D is incorrect. The two groups in bright light got the same light and differed only in the plant food, so they can be compared."
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Group 1 and Group 3 both got bright light and were watered every day. Only the plant food was different. The groups were assigned at random, so the much greater mean height of Group 1 can be credited to the plant food under these conditions.\n\nChoice A is incorrect. The only group in low light got plant food, so there is nothing to compare it with. The study does not show what the plant food does in low light.\n\nChoice C is incorrect. The only group that was watered twice a week got no plant food. The study does not show what less water does to seedlings that get plant food.\n\nChoice D is incorrect. Group 2 got low light, and that may be why its seedlings did not grow as tall as those in Group 1. Comparing Group 1 with Group 3 shows that the plant food has an effect in bright light."
     },
     {
       "id": "M-0381",
@@ -2242,27 +2247,27 @@
       "skill": "Evaluating statistical claims: observational studies and experiments",
       "difficulty": "hard",
       "type": "mcq",
-      "prompt": "A study of $500$ homes in one city found that, on average, homes with rooftop solar panels used less total electricity per month (from the panels and the power grid combined) than homes without panels. Which of the following could be a confounding variable that helps explain this association?",
+      "prompt": "A study of $500$ homes in one city found that, on average, homes with rooftop solar panels used less total electricity per month (from the panels and the power grid combined) than homes without panels. Which of the following, if true, would best explain this result without the panels being the cause?",
       "choices": [
         {
           "id": "A",
-          "text": "Whether the household had already made energy-saving upgrades, such as better insulation, before the study"
+          "text": "Households that had already cut their electricity use were more likely than others to get solar panels."
         },
         {
           "id": "B",
-          "text": "The number of hours of sunlight the city received during the study"
+          "text": "After getting solar panels, many households began to watch their electricity use more closely."
         },
         {
           "id": "C",
-          "text": "The average monthly electricity use of all $500$ homes in the study"
+          "text": "Homes with solar panels got part of their electricity from the panels, so they took less from the power grid."
         },
         {
           "id": "D",
-          "text": "The number of solar panels on each home that has panels"
+          "text": "Homes with solar panels were larger, on average, than homes without solar panels."
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Choice A is correct. A confounding variable is related to both variables in the association, so it offers another explanation for the pattern. Households that care about saving energy are more likely to install solar panels, and their earlier upgrades, such as better insulation, also lower their electricity use. So the panel homes might use less electricity because of those upgrades, not because of the panels.\n\nChoice B is incorrect. Every home in the study is in the same city, so the city's hours of sunlight are the same for homes with panels and homes without them. A variable that is the same for both groups can't explain a difference between them.\n\nChoice C is incorrect. This is a single summary of the outcome being measured, electricity use, not a separate variable. It describes all $500$ homes together, so it can't explain why one group used less than the other.\n\nChoice D is incorrect. This variable exists only for homes that have panels; homes without panels have no value for it. It describes the panels themselves, so it can't be an outside variable that explains the difference between homes with and without panels."
+      "explanation": "Choice A is correct. If households that already used little electricity were more likely to get panels, then homes with panels would use less on average even if the panels changed nothing.\n\nChoice B is incorrect. In this case, getting the panels led the households to use less, so the panels would be a cause of the difference.\n\nChoice C is incorrect. The study compared total electricity, which includes the electricity from the panels. Taking less from the grid doesn't explain a lower total.\n\nChoice D is incorrect. Larger homes tend to use more electricity, not less, so this would make the result more surprising."
     },
     {
       "id": "M-0382",
@@ -2478,33 +2483,33 @@
       "explanation": "Choice D is correct. In the sample, $60$ of the $400$ members, or $15\\%$, take yoga classes and sleep well. The sample was selected at random from all the members, so about $15\\%$ of the $2{,}000$ members, or $300$, would say this.\n\nChoice A is incorrect. This reverses the percent. Of the members who take yoga classes, $75\\%$ sleep well. The number of members in the sample who sleep well was not reported.\n\nChoice B is incorrect. The results do not say how many of the other $320$ members in the sample sleep well, so the two groups can't be compared.\n\nChoice C is incorrect. This applies $75\\%$ to all $2{,}000$ members, but $75\\%$ is the percent only for members who take yoga classes."
     },
     {
-      "id": "M-0388",
+      "id": "M-1931",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "Evaluating statistical claims: observational studies and experiments",
       "difficulty": "hard",
       "type": "mcq",
-      "prompt": "A transit agency surveyed a random sample of $400$ riders of its Blue Line. On average, riders who used the agency's trip-planning app reported waiting less time on platforms than riders who did not use the app. Which conclusion is best supported by the survey?",
+      "prompt": "From the $400$ swimmers at a camp, a coach selected $50$ at random. For three weeks, all $50$ of them did a new drill every day. At the end, their mean race time was $2$ seconds less than it had been at the start. The other swimmers did not do the drill, and their times were not recorded. Which conclusion about the $400$ swimmers is best supported?",
       "choices": [
         {
           "id": "A",
-          "text": "Using the app causes Blue Line riders to wait less time on platforms."
+          "text": "The drill would lower the mean race time of all $400$ swimmers, because the $50$ were selected at random."
         },
         {
           "id": "B",
-          "text": "Using the app is associated with waiting less time on platforms, but only among the $400$ riders surveyed."
+          "text": "The drill lowered the mean race time of the $50$ swimmers, but it might not do so for the other $350$."
         },
         {
           "id": "C",
-          "text": "Among all Blue Line riders, using the app is associated with waiting less time on platforms."
+          "text": "Nothing can be concluded about the other $350$ swimmers, because their race times were not recorded."
         },
         {
           "id": "D",
-          "text": "Using the app causes the $400$ riders surveyed to wait less time on platforms, but the result doesn't apply to other Blue Line riders."
+          "text": "If all $400$ swimmers had done the drill, their mean race time would likely have decreased, but the drill may not be the reason."
         }
       ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is correct. The agency didn't assign anyone to use the app; riders decided for themselves. That makes this an observational study, so it can show an association between using the app and waiting less, but not that the app causes the shorter waits. For example, riders who use the app might also plan their trips more carefully in other ways. Because the $400$ riders were a random sample of Blue Line riders, the association seen in the sample can be generalized to all Blue Line riders.\n\nChoice A is incorrect. A cause-and-effect conclusion needs random assignment to use or not use the app. Here riders chose for themselves, so the survey shows only an association.\n\nChoice B is incorrect. The riders were a random sample of Blue Line riders, so the association can be generalized to all Blue Line riders, not just the $400$ who were surveyed.\n\nChoice D is incorrect. This reverses what each design feature allows. Being randomly sampled lets the result be generalized to all Blue Line riders, and without random assignment, no cause-and-effect conclusion is supported, even for the riders who were surveyed."
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The $50$ swimmers were selected at random from the $400$, so what happened to them would likely have happened to the others under the same conditions. But there was no group to compare them with. Three weeks of swimming at the camp might have lowered their times without the drill.\n\nChoice A is incorrect. Selecting the swimmers at random allows a conclusion about all $400$ swimmers, but it does not show that the drill was the cause.\n\nChoice B is incorrect. Without a comparison group, the study does not show that the drill was the cause, even for the $50$ swimmers.\n\nChoice C is incorrect. A random sample makes it possible to draw conclusions about swimmers who were not in the sample."
     },
     {
       "id": "M-0389",

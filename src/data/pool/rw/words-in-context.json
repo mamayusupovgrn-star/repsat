@@ -940,7 +940,7 @@
       "skill": "Words in Context",
       "difficulty": "easy",
       "type": "mcq",
-      "passage": "Mayor Henrik Obuya's speech at the opening of the new pool was ______. It lasted less than two minutes, and then everyone jumped into the water.",
+      "passage": "Mayor Henrik Obuya's speech at the opening of the new pool was ______. It lasted less than two minutes, and then everyone in the crowd jumped into the water.",
       "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
       "choices": [
         {
@@ -1180,7 +1180,7 @@
       "skill": "Words in Context",
       "difficulty": "easy",
       "type": "mcq",
-      "passage": "Thick fog forced the airport to ______ every flight on Tuesday morning. Passengers who had expected to leave at nine did not take off until noon.",
+      "passage": "Thick fog forced the airport to ______ every flight on Tuesday morning. Passengers who had expected to leave at nine o'clock did not take off until noon.",
       "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
       "choices": [
         {
@@ -3004,34 +3004,34 @@
       "explanation": "Choice C is the best answer. Halloran-Sato does not claim the value is wrong, and his own figure falls within the published margin of error. His critique is narrower than headlines suggested because it does not prove the value false, or refute it; it only questions how certain the value is. Choice A is incorrect because Halloran-Sato did revisit the value by reanalyzing the original data, so saying his critique does not revisit it would be inaccurate. Choice B is incorrect because his reanalysis agrees with the value, so he does accept it, and saying his critique does not accept the value would be inaccurate. Choice D is incorrect because questioning how confidently a value can be stated is exactly a way of qualifying it, so saying his critique does not qualify the value would contradict the rest of the sentence."
     },
     {
-      "id": "RW-1026",
+      "id": "RW-1504",
       "section": "rw",
       "domain": "Craft and Structure",
       "skill": "Words in Context",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Glaciologist Runa Eskildsen does not dispute that the Torvik ice shelf is thinning, nor that warm seawater is to blame. Her quarrel is with the date by which, according to some headlines, it will be gone. The models behind that date are sound, she says, but each contains an \"if,\" and the headlines have quietly ______ it.",
+      "passage": "Glaciologist Runa Eskildsen does not dispute that the Torvik ice shelf is thinning, nor that warm seawater is to blame. Her quarrel is with the date by which, according to some headlines, it will be gone. The models behind that date are sound, she says, but each contains an \"if,\" and the headlines have presented a ______ forecast as a settled one.",
       "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
       "choices": [
         {
           "id": "A",
-          "text": "exaggerated"
+          "text": "pessimistic"
         },
         {
           "id": "B",
-          "text": "conceded"
+          "text": "controversial"
         },
         {
           "id": "C",
-          "text": "elided"
+          "text": "conditional"
         },
         {
           "id": "D",
-          "text": "qualified"
+          "text": "mistaken"
         }
       ],
       "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. The models' forecast depends on a condition, an \"if.\" The headlines give the date without the condition. \"Elided\" means left out. Choice A is incorrect because the headlines didn't make the condition seem greater; they left it out. Choice B is incorrect because to concede the \"if\" would be to admit that it exists, which the headlines don't do. Choice D is incorrect because to qualify a statement is to add a condition to it, but the headlines removed one."
+      "explanation": "Choice C is the best answer. Each model contains an \"if,\" so its forecast comes true only if something else happens first. A forecast like that is \"conditional.\" Choice A is incorrect because the forecast may well be pessimistic, but Eskildsen's complaint is that the headlines leave out the \"if,\" not that they hide how bad the news is. Choice B is incorrect because the text doesn't say that experts disagree about the forecast. Eskildsen herself calls the models sound. Choice D is incorrect because Eskildsen says that the models behind the date are sound, so she doesn't think that the forecast is wrong."
     },
     {
       "id": "RW-0562",
@@ -3484,34 +3484,34 @@
       "explanation": "Choice C is the best answer. What changed was that Dahl began to reread and test the idea she had earlier refused to entertain. To entertain an idea is to \"consider\" it. Choice A is incorrect because this uses the sense of \"entertain\" that has to do with amusement, but the text is about weighing an idea. Choice B is incorrect because nothing in the text concerns spreading the idea to other people. Choice D is incorrect because Dahl still found the flood accounts \"unconvincing\" in the end; what changed was her willingness to examine them."
     },
     {
-      "id": "RW-0631",
+      "id": "RW-1500",
       "section": "rw",
       "domain": "Craft and Structure",
       "skill": "Words in Context",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "The expedition's cook, Marguerite Oyono, had been warned that no supply ship could reach the camp before March. She husbanded the flour accordingly, weighing out a small portion each morning, sweeping spilled dust back into the sack, and recording every gram in a notebook. When the ship arrived two weeks late, there was still enough flour for eleven loaves.",
-      "prompt": "As used in the text, what does the word \"husbanded\" most nearly mean?",
+      "passage": "Historians still argue over who kept the kitchen notebook of the 1911 expedition: the cook, Marguerite Oyono, or her assistant. To Sana Whitlock, who studies what the crew ate, the question is ______. Whoever held the pen, she says, the flour was weighed every morning, and the weights are there to be read.",
+      "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
       "choices": [
         {
           "id": "A",
-          "text": "Shared equally"
+          "text": "unanswerable"
         },
         {
           "id": "B",
-          "text": "Counted exactly"
+          "text": "contentious"
         },
         {
           "id": "C",
-          "text": "Hid carefully"
+          "text": "perplexing"
         },
         {
           "id": "D",
-          "text": "Used sparingly"
+          "text": "immaterial"
         }
       ],
       "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. Oyono gave out small portions and saved even spilled flour so that the supply would last. She \"used\" it \"sparingly.\" Choice A is incorrect because the text describes how much flour was used each day, not how it was divided among people. Choice B is incorrect because recording every gram was only one of the steps she took; her aim, as the leftover flour shows, was to make the supply last. Choice C is incorrect because the text does not suggest that she kept the flour out of anyone's sight."
+      "explanation": "Choice D is the best answer. Whitlock studies what the crew ate, and the notebook gives the weights no matter who wrote them down. The question of who kept it doesn't matter for her work, so to her it is \"immaterial,\" or unimportant. Choice A is incorrect because Whitlock doesn't say that the answer can't be found. She says that she doesn't need it. Choice B is incorrect because the historians do argue about the question, but what follows is Whitlock's own reason for setting the argument aside. Choice C is incorrect because Whitlock doesn't say that the question confuses her."
     },
     {
       "id": "RW-0633",
@@ -3784,34 +3784,34 @@
       "explanation": "Choice C is the best answer. The published reports give mapping as the purpose, but the letters reveal another one. \"Ostensible\" describes a purpose that is stated or appears to be true but may not be the real one. Choice A is incorrect because the text contrasts a stated purpose with a hidden one; it doesn't judge whether mapping was praiseworthy. Choice B is incorrect because nothing in the text suggests that mapping became the purpose only later. Choice D is incorrect because the letters show that the ship spent most of the summer on another task, so mapping was not the most important purpose."
     },
     {
-      "id": "RW-0872",
+      "id": "RW-1499",
       "section": "rw",
       "domain": "Craft and Structure",
       "skill": "Words in Context",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Residents of the farms below Mount Sorrel are sometimes called reckless for staying where ash falls every winter. Sociologist Pilar Endo finds the word misleading. The residents understand the danger as well as anyone, she argues, but decades of false alarms have left them ______ to warnings that would send a newcomer running.",
+      "passage": "Residents of the farms below Mount Sorrel are sometimes called reckless for staying where small earthquakes shake the ground every winter. Sociologist Pilar Endo doesn't share their belief that the mountain will never erupt, but she won't call the belief ______ either. It rests, she points out, on seventy years of careful notes, in which no run of small earthquakes was ever followed by an eruption.",
       "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
       "choices": [
         {
           "id": "A",
-          "text": "privy"
+          "text": "persuasive"
         },
         {
           "id": "B",
-          "text": "inured"
+          "text": "unfounded"
         },
         {
           "id": "C",
-          "text": "beholden"
+          "text": "optimistic"
         },
         {
           "id": "D",
-          "text": "receptive"
+          "text": "outdated"
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. The residents have heard so many false alarms that warnings no longer move them. To be inured to something is to be so used to it that it has little effect. Choice A is incorrect because to be privy to something is to share in secret knowledge of it, but the warnings are heard by newcomers as well. Choice C is incorrect because \"beholden\" means owing something to someone, and the text doesn't suggest that the residents owe anything to the warnings. Choice D is incorrect because residents who were receptive to the warnings would act on them, but these residents stay."
+      "explanation": "Choice B is the best answer. Endo points out that the belief rests on seventy years of careful notes, so there is some basis for it. An \"unfounded\" belief is one that has no basis, and that is what she won't say about this one. Choice A is incorrect because Endo doesn't share the belief, so it isn't surprising that she won't call it persuasive. The word \"either\" and the last sentence show that what she refuses to say is something that would count against the residents. Choice C is incorrect because the belief clearly is optimistic, and the notes give Endo no reason to deny that. Choice D is incorrect because nothing in the text suggests that anyone might think that the belief was once true but no longer is."
     },
     {
       "id": "RW-0873",
@@ -4174,34 +4174,34 @@
       "explanation": "Choice B is the best answer. Varma bought every clock, good or bad. A \"discriminating\" collector has good judgment and chooses carefully, which is what Varma did not do. Choice A is incorrect because Varma bought every clock that he was offered, so he was \"indiscriminate.\" The words \"anything but\" call for a word that does not describe him. Choice C is incorrect because an \"acquisitive\" person is eager to get and own things. Varma was very much like this, but \"anything but\" calls for a word that does not describe him. Choice D is incorrect because the text says nothing about whether Varma was modest. It is about how he chose his clocks."
     },
     {
-      "id": "RW-1213",
+      "id": "RW-1501",
       "section": "rw",
       "domain": "Craft and Structure",
       "skill": "Words in Context",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "The law of Marren draws a nice distinction between a person who finds a purse and keeps it and a person who finds a purse, looks for its owner for an hour, and then keeps it. For two hundred years, the country's judges have disagreed about which of the two is a thief.",
-      "prompt": "As used in the text, what does the word \"nice\" most nearly mean?",
+      "passage": "Visitors to Marren admire its old law about lost purses: before keeping one, a finder must call out for the owner in the town square for exactly one hour. They suppose that wise judges weighed what was fair to owners and to finders. The choice of an hour, says historian Petra Lindqvist, was merely ______. The only clock in town struck once an hour, and nobody could measure a shorter time.",
+      "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
       "choices": [
         {
           "id": "A",
-          "text": "Pleasant"
+          "text": "equitable"
         },
         {
           "id": "B",
-          "text": "Sensible"
+          "text": "deliberate"
         },
         {
           "id": "C",
-          "text": "Meaningless"
+          "text": "customary"
         },
         {
           "id": "D",
-          "text": "Fine"
+          "text": "expedient"
         }
       ],
       "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. The two cases are so much alike that judges can't agree on them. Here, a \"nice\" distinction is a \"fine\" one: it depends on a very small difference. Choice A is incorrect because this is a common meaning of \"nice,\" but the text gives no reason to call the distinction pleasant. It shows how hard the distinction is to apply. Choice B is incorrect because judges who have disagreed about the distinction for two hundred years do not seem to have found it sensible. Choice C is incorrect because the law treats one of the two people as a thief and the other not, so the distinction does have a meaning."
+      "explanation": "Choice D is the best answer. According to Lindqvist, an hour was chosen because it was the shortest time that the town could measure. Something \"expedient\" is done because it is convenient, not because it is fair or wise. Choice A is incorrect because \"equitable\" means fair, and that is what the visitors suppose. The word \"merely\" and the last sentence show that Lindqvist disagrees with them. Choice B is incorrect because the visitors are the ones who imagine a carefully considered choice. Lindqvist's reason is a simple practical one. Choice C is incorrect because Lindqvist explains the choice by the town's only clock. The text doesn't say that people in Marren were already used to waiting an hour."
     },
     {
       "id": "RW-1214",
@@ -4294,34 +4294,34 @@
       "explanation": "Choice D is the best answer. The wall proves that the people of Rhun could write. A belief that is not \"tenable\" is one that can no longer be defended. Choice A is incorrect because this would mean that no one has argued about the belief since 1987. The discovery of the wall did more than end an argument. It showed that the belief was false. Choice B is incorrect because an \"unfounded\" belief has no good support, and that is just what this belief has been since 1987. The word \"not\" calls for a word with the opposite meaning. Choice C is incorrect because the discovery does not show that the belief has nothing to do with the subject. It shows that the belief is false."
     },
     {
-      "id": "RW-1217",
+      "id": "RW-1502",
       "section": "rw",
       "domain": "Craft and Structure",
       "skill": "Words in Context",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "Readers of a translated novel should hear the author's voice and no one else's. That, says Ilona Brask, who has translated novels for forty years, is why a good translator must learn to ______ herself. Brask is proudest of a review of her last book. It praises the author's style for two pages and never mentions that the book was translated.",
+      "passage": "Readers of a translated novel should hear the author's voice and no one else's. That, says Ilona Brask, who has translated novels for forty years, is why a good translator must learn to ______ her own taste to the author's. Brask can't bear long sentences, yet her latest translation, of a novel that is famous for them, has hardly a short one.",
       "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
       "choices": [
         {
           "id": "A",
-          "text": "efface"
+          "text": "subordinate"
         },
         {
           "id": "B",
-          "text": "exert"
+          "text": "prefer"
         },
         {
           "id": "C",
-          "text": "reproach"
+          "text": "attribute"
         },
         {
           "id": "D",
-          "text": "distinguish"
+          "text": "compare"
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. Brask thinks that readers should notice no sign of the translator. To \"efface\" oneself is to make oneself go unnoticed. Choice B is incorrect because to \"exert\" oneself is to make an effort. Translators no doubt do this, but the text is about their going unnoticed. Choice C is incorrect because to \"reproach\" oneself is to blame oneself. Brask is proud of her work and blames no one. Choice D is incorrect because to \"distinguish\" oneself is to do something that makes one stand out. Brask thinks that a translator should not stand out."
+      "explanation": "Choice A is the best answer. Brask doesn't like long sentences but keeps them because the author used them. She treats her own taste as less important than the author's, and to \"subordinate\" one thing to another is to treat it as less important. Choice B is incorrect because a translator who preferred her own taste would have made the sentences short. Choice C is incorrect because to \"attribute\" something to someone is to say that it comes from that person. Brask does not say that her taste comes from the author. Choice D is incorrect because merely comparing the two tastes would not lead a translator to follow the author's."
     },
     {
       "id": "RW-1218",
@@ -4354,34 +4354,34 @@
       "explanation": "Choice B is the best answer. Amadi answers the reviewers by explaining why the film needs the fire. They must have thought that it did not. Something \"gratuitous\" is unnecessary or done without good reason. Choice A is incorrect because this is closer to Amadi's own view. He is answering reviewers who disagreed with him. Choice C is incorrect because if the reviewers had thought that such a fire could not happen, Amadi would have explained how it could. He explains why the film needs it. Choice D is incorrect because if the reviewers had found the scene unclear, Amadi would have explained what it means. He explains why the film needs it."
     },
     {
-      "id": "RW-1219",
+      "id": "RW-1503",
       "section": "rw",
       "domain": "Craft and Structure",
       "skill": "Words in Context",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "The letter to the king is signed by a girl of nine, and its ______ tone has charmed readers for a century. The roof leaks, she tells him; there is no bread; he should come and see. Historian Anders Mbatha is not charmed. The spelling is a child's, he says, but the paper is a lawyer's.",
+      "passage": "The letter to the king is signed by a girl of nine, and its simplicity has charmed readers for a century. The roof leaks, she tells him; there is no bread; he should come and see. Historian Anders Mbatha finds the simplicity ______. The spelling is a child's, he says, but the paper is a lawyer's, and so is the order of the complaints.",
       "prompt": "Which choice completes the text with the most logical and precise word or phrase?",
       "choices": [
         {
           "id": "A",
-          "text": "ingenious"
+          "text": "endearing"
         },
         {
           "id": "B",
-          "text": "contrived"
+          "text": "inadvertent"
         },
         {
           "id": "C",
-          "text": "ingenuous"
+          "text": "contrived"
         },
         {
           "id": "D",
-          "text": "imperious"
+          "text": "excessive"
         }
       ],
       "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. Readers have been charmed by a letter that seems to say, in a child's plain way, just what its writer thinks. \"Ingenuous\" means innocent and frank. Choice A is incorrect because \"ingenious\" means clever. If the letter is a trick, it may be a clever one, but what has charmed readers is that its tone seems simple and honest. Choice B is incorrect because this is what Mbatha thinks of the letter. The readers who were charmed did not notice anything false in its tone. Choice D is incorrect because an \"imperious\" tone is that of a person used to giving orders. The girl does tell the king to come, but readers would not find such a tone charming in the way that the text describes."
+      "explanation": "Choice C is the best answer. Mbatha points to signs that a lawyer, not a child, was behind the letter. He thinks that its simple style was created on purpose to have an effect. Something \"contrived\" is planned and not natural. Choice A is incorrect because this is what the charmed readers think of the simplicity, but Mbatha gives reasons to distrust it. Choice B is incorrect because \"inadvertent\" means not done on purpose, and Mbatha suggests the opposite. Choice D is incorrect because Mbatha's evidence is about who wrote the letter. He does not say that the letter should have been less simple."
     },
     {
       "id": "RW-1220",

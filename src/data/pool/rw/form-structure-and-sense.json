@@ -940,7 +940,7 @@
       "skill": "Form, Structure, and Sense",
       "difficulty": "easy",
       "type": "mcq",
-      "passage": "The music school in Harvik owns more than thirty old ______ and students may play any of them after their lessons are over for the day.",
+      "passage": "The music school in the small town of Harvik owns more than thirty old ______ and students may play any of them after their lessons are over for the day.",
       "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
       "choices": [
         {
@@ -964,34 +964,34 @@
       "explanation": "Choice D is the best answer. The school owns more than one piano, so the plural noun \"pianos\" is correct. Nothing in the sentence belongs to the pianos, so no apostrophe is needed. Choice A is incorrect because \"piano's\" shows that something belongs to one piano, but the sentence needs a plural noun. Choice B is incorrect because \"pianos'\" shows that something belongs to several pianos, but nothing in the sentence belongs to them. Choice C is incorrect because \"piano\" names only one piano, but the school owns more than thirty."
     },
     {
-      "id": "RW-1270",
+      "id": "RW-1498",
       "section": "rw",
       "domain": "Standard English Conventions",
       "skill": "Form, Structure, and Sense",
       "difficulty": "easy",
       "type": "mcq",
-      "passage": "The carpenter ______ built the stage for the school play did not ask for any money. To say thank you, the students gave him two seats in the front row.",
+      "passage": "The carpenter who built the stage for the school play ______ for any money. To say thank you, the students gave the carpenter two seats in the front row and a big card.",
       "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
       "choices": [
         {
           "id": "A",
-          "text": "who"
+          "text": "did not ask"
         },
         {
           "id": "B",
-          "text": "which"
+          "text": "not asking"
         },
         {
           "id": "C",
-          "text": "he"
+          "text": "to not ask"
         },
         {
           "id": "D",
-          "text": "whose"
+          "text": "not having asked"
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. The word \"who\" refers to a person and can be the subject of the verb \"built.\" It correctly connects \"The carpenter\" to the words that tell which carpenter is meant. Choice B is incorrect because \"which\" refers to things, not to people. Choice C is incorrect because \"he\" does not connect \"built the stage for the school play\" to the rest of the sentence, so the sentence would have two verbs that are not joined. Choice D is incorrect because \"whose\" shows that something belongs to someone, so it must come before a noun, not before the verb \"built.\""
+      "explanation": "Choice A is the best answer. The subject of the sentence is \"The carpenter,\" and it needs a main verb. \"Did not ask\" is a complete verb in the past tense, so the sentence is complete. Choice B is incorrect because \"not asking\" can't be the main verb of a sentence by itself. Choice C is incorrect because \"to not ask\" can't be the main verb of a sentence. Choice D is incorrect because \"not having asked\" can't be the main verb of a sentence by itself."
     },
     {
       "id": "RW-1271",
@@ -1000,7 +1000,7 @@
       "skill": "Form, Structure, and Sense",
       "difficulty": "easy",
       "type": "mcq",
-      "passage": "The village of Ostby is so small that nobody needs a map to find the way. There ______ only three streets, and all of them lead to the harbor.",
+      "passage": "The village of Ostby is so small that nobody, not even a visitor, needs a map to find the way. There ______ only three streets, and all of them lead to the harbor.",
       "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
       "choices": [
         {
@@ -1030,7 +1030,7 @@
       "skill": "Form, Structure, and Sense",
       "difficulty": "easy",
       "type": "mcq",
-      "passage": "Early yesterday morning, baker Signe Aalto opened the hot oven, took out twelve loaves of bread, and ______ them on a long wooden table to cool.",
+      "passage": "Early yesterday morning, baker Signe Aalto opened the hot oven, took out twelve loaves of bread, and ______ them on a long wooden table by the window to cool.",
       "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
       "choices": [
         {
@@ -1060,7 +1060,7 @@
       "skill": "Form, Structure, and Sense",
       "difficulty": "easy",
       "type": "mcq",
-      "passage": "The town band hopes to play in Linden Park tomorrow evening. If it rains, however, the concert ______ in the school gym instead.",
+      "passage": "The town band hopes to play all of its new songs in Linden Park tomorrow evening. If it rains, however, the concert ______ in the school gym instead.",
       "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
       "choices": [
         {
@@ -2044,34 +2044,34 @@
       "explanation": "Choice B is the best answer. The possessive pronoun \"whose\" correctly shows that the venom belongs to the snail and introduces the clause \"whose venom can stop a fish.\" Choice A is incorrect because \"who's\" is a contraction of \"who is\" or \"who has,\" not a possessive. Choice C is incorrect because \"its venom can stop a fish\" is an independent clause, which can't be dropped into the middle of the sentence between commas. Choice D is incorrect because \"which venom\" doesn't show that the venom belongs to the snail."
     },
     {
-      "id": "RW-0826",
+      "id": "RW-1496",
       "section": "rw",
       "domain": "Standard English Conventions",
       "skill": "Form, Structure, and Sense",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "Meteorites have struck Earth at least as often as they have struck the Moon, yet the Moon looks far more battered. With no wind or rain to wear them away, craters on the Moon are much better preserved than ______",
+      "passage": "Meteorites have struck Earth at least as often as they have struck the Moon, yet the Moon looks far more battered. With no wind or rain to wear them away, the ______ can stay sharp for millions of years.",
       "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
       "choices": [
         {
           "id": "A",
-          "text": "that on Earth."
+          "text": "Moon's craters edges"
         },
         {
           "id": "B",
-          "text": "those on Earth."
+          "text": "Moon's craters' edges"
         },
         {
           "id": "C",
-          "text": "Earth's surface."
+          "text": "Moons craters' edges"
         },
         {
           "id": "D",
-          "text": "Earth."
+          "text": "Moons' craters edges"
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. The plural pronoun \"those\" stands for \"craters,\" so the sentence correctly compares craters on the Moon with craters on Earth. Choice A is incorrect because the singular pronoun \"that\" can't stand for the plural noun \"craters.\" Choice C is incorrect because this choice compares craters on the Moon with the surface of Earth, not with its craters. Choice D is incorrect because this choice compares craters on the Moon with the planet Earth itself."
+      "explanation": "Choice B is the best answer. The craters belong to one Moon, so \"Moon's\" is a singular possessive. The edges belong to more than one crater, so \"craters'\" is a plural possessive. Nothing belongs to the edges, so \"edges\" is a plain plural. Choice A is incorrect because \"craters\" needs an apostrophe to show that the edges belong to the craters. Choice C is incorrect because \"Moons\" needs an apostrophe before the \"s\" to show that the craters belong to the Moon. Choice D is incorrect because \"Moons'\" would mean more than one moon, and \"craters\" needs an apostrophe to show that the edges belong to the craters."
     },
     {
       "id": "RW-0827",
@@ -2710,7 +2710,7 @@
       "skill": "Form, Structure, and Sense",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "Unlike many other members of the cat family, which tend to avoid water, ______",
+      "passage": "Unlike many other members of the cat family, which tend to avoid water when they can, ______",
       "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
       "choices": [
         {
@@ -2794,34 +2794,34 @@
       "explanation": "Choice B is the best answer. The singular subject \"idea\" needs a singular main verb, and \"since the early 1980s\" calls for the present perfect tense. \"Has gained\" meets both requirements. Choice A is incorrect because the plural verb \"have gained\" doesn't agree with the singular subject \"idea.\" Choice C is incorrect because \"gaining\" can't serve as the main verb, which leaves a sentence fragment. Choice D is incorrect because \"having gained\" can't serve as the main verb, which leaves a sentence fragment."
     },
     {
-      "id": "RW-0596",
+      "id": "RW-1495",
       "section": "rw",
       "domain": "Standard English Conventions",
       "skill": "Form, Structure, and Sense",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "Zoologists measure how hard an animal can bite by having it clamp down on a padded sensor. In one set of tests, the bite force of a large saltwater crocodile was several times greater than ______",
+      "passage": "Zoologists measure how hard an animal can bite by having it clamp down on a padded sensor. In one study, the force recorded for each of the large saltwater crocodiles ______ greater than the force recorded for any lion.",
       "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
       "choices": [
         {
           "id": "A",
-          "text": "a lion."
+          "text": "were"
         },
         {
           "id": "B",
-          "text": "those of a lion."
+          "text": "have been"
         },
         {
           "id": "C",
-          "text": "that of a lion."
+          "text": "was"
         },
         {
           "id": "D",
-          "text": "lions."
+          "text": "are"
         }
       ],
       "correctAnswer": "C",
-      "explanation": "Choice C is the best answer. The sentence must compare one bite force with another. The pronoun \"that\" stands for the singular noun phrase \"the bite force,\" so the comparison is logical. Choice A is incorrect because it illogically compares a bite force with a lion. Choice B is incorrect because the plural pronoun \"those\" doesn't agree with the singular noun phrase \"the bite force\" that it stands for. Choice D is incorrect because it illogically compares a bite force with lions."
+      "explanation": "Choice C is the best answer. The subject of the verb is \"force,\" which is singular, so the singular verb \"was\" agrees with it. The words \"recorded for each of the large saltwater crocodiles\" only tell which force is meant. Choice A is incorrect because \"were\" is plural. It would agree with \"crocodiles,\" but \"crocodiles\" is not the subject. Choice B is incorrect because \"have been\" is plural, but the subject, \"force,\" is singular. Choice D is incorrect because \"are\" is plural, but the subject, \"force,\" is singular."
     },
     {
       "id": "RW-0597",
@@ -3634,34 +3634,34 @@
       "explanation": "Choice C is the best answer. The subject of the verb is the singular pronoun \"one\" in \"one of whose grandchildren,\" so the singular verb \"has agreed\" is needed. Choice A is incorrect because the subject is the singular pronoun \"one,\" not the plural \"grandchildren.\" Choice B is incorrect because the subject is the singular pronoun \"one,\" not the plural \"grandchildren.\" Choice D is incorrect because the clause \"one of whose grandchildren\" needs a finite verb."
     },
     {
-      "id": "RW-1011",
+      "id": "RW-1497",
       "section": "rw",
       "domain": "Standard English Conventions",
       "skill": "Form, Structure, and Sense",
       "difficulty": "hard",
       "type": "mcq",
-      "passage": "The extinct owl of Merle Island could barely fly and is thought to have hunted on foot. Its leg bones, which are long and unusually thick, are more like ______",
+      "passage": "The extinct owl of Merle Island is thought to have hunted on foot. Among the clearest signs of this habit, according to the biologists who described the bird's wings, feet, and legs, ______ the length of its leg bones, which rival a heron's.",
       "prompt": "Which choice completes the text so that it conforms to the conventions of Standard English?",
       "choices": [
         {
           "id": "A",
-          "text": "a heron than those of a living owl."
+          "text": "are"
         },
         {
           "id": "B",
-          "text": "those of a heron than those of a living owl."
+          "text": "is"
         },
         {
           "id": "C",
-          "text": "a heron than a living owl."
+          "text": "were"
         },
         {
           "id": "D",
-          "text": "those of a heron than a living owl."
+          "text": "have been"
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Choice B is the best answer. The sentence compares leg bones with leg bones. \"Those\" stands for \"leg bones\" in both parts of the comparison. Choice A is incorrect because this wording compares the leg bones with a whole heron in one part and with an owl's leg bones in the other. Choice C is incorrect because this wording illogically compares the owl's leg bones with whole birds. Choice D is incorrect because this wording compares the leg bones with a heron's leg bones in one part but with a whole owl in the other."
+      "explanation": "Choice B is the best answer. In this sentence, the subject comes after the verb. The subject is \"the length,\" which is singular, so the singular verb \"is\" agrees with it. Choice A is incorrect because \"are\" is plural. The plural nouns that come before the blank, such as \"signs\" and \"legs,\" are not the subject, and neither is \"bones.\" Choice C is incorrect because \"were\" is plural, but the subject, \"the length,\" is singular. Choice D is incorrect because \"have been\" is plural, but the subject, \"the length,\" is singular."
     },
     {
       "id": "RW-1012",
