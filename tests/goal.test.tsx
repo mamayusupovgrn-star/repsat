@@ -7,7 +7,6 @@ import { pickModule } from "../src/practice-test/assemble";
 import { type PracticeTest, startPracticeTest } from "../src/practice-test/store";
 import { loadGoal, saveGoal, splitGoal } from "../src/progress/goal";
 import { estimateModuleScore } from "../src/progress/sat-estimate";
-import { createBackup, readBackup, restoreBackup } from "../src/storage/backup";
 import { type CompletedRunRecord, GOAL_STORAGE_KEY, PRACTICE_TESTS_STORAGE_KEY, RUN_HISTORY_STORAGE_KEY } from "../src/storage/storage-schema";
 import { isValidValue } from "../src/sync/keys";
 import { fingerprint, reconcile } from "../src/sync/merge";
@@ -51,15 +50,6 @@ describe("a goal for each section", () => {
       expect(loadGoal()).toBeNull();
       expect(isValidValue(GOAL_STORAGE_KEY, bad)).toBe(false);
     }
-  });
-
-  it("survives a backup and a restore", () => {
-    saveGoal({ rw: 750, math: 650 });
-    const read = readBackup(createBackup());
-    if (!read.ok) throw new Error(read.error);
-    localStorage.clear();
-    restoreBackup(read.backup);
-    expect(loadGoal()).toEqual({ rw: 750, math: 650 });
   });
 
   it("stays removed when the account still holds the old one", () => {

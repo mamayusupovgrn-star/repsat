@@ -110,6 +110,11 @@ describe("Public Pages & Routing", () => {
     expect(text).not.toMatch(/one\s+original 27-question/);
   });
 
+  it("promises no backup file on the About page", () => {
+    renderRoute("/about");
+    expect(document.body.textContent).not.toMatch(/backup/i);
+  });
+
   it("never says RepSAT on the About page", () => {
     renderRoute("/about");
     expect(document.body.textContent).not.toMatch(/RepSAT/);

@@ -19,7 +19,7 @@ export const TOPIC_ANSWERS_STORAGE_KEY = "repsat:v1:topic-answers";
 export const TOPIC_MARKS_STORAGE_KEY = "repsat:v1:topic-marks";
 export const DAILY_STORAGE_KEY = "repsat:v1:daily";
 export const PRACTICE_TESTS_STORAGE_KEY = "repsat:v1:practice-tests";
-/** "off" once the student turned the count of right and wrong answers off. Not in a backup: restoring an older one would turn it on again. */
+/** "off" once the student turned the count of right and wrong answers off. */
 export const COUNT_STORAGE_KEY = "repsat:v1:count-answers";
 
 export type TimingMode = "timed" | "untimed";

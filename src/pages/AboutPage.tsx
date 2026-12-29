@@ -97,7 +97,7 @@ export function AboutPage() {
             don&apos;t know come back as a quick question.
           </li>
           <li>
-            Progress by skill and by difficulty, kept in your browser, with a backup file you can save and restore.
+            Progress by skill and by difficulty, kept in your browser{SYNC_CONFIGURED ? ", or in your account if you sign in" : ""}.
           </li>
           <li>
             Built-in exam tools: a hideable countdown timer with a 5-minute

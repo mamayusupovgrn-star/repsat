@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { ConfirmDialog } from "../components/exam/ConfirmDialog";
 import { RecentRunsList } from "../components/home/RecentRunsList";
-import { BackupCard } from "../components/progress/BackupCard";
 import { ActivityCalendar } from "../components/progress/ActivityCalendar";
 import { MistakeRings } from "../components/progress/MistakeRings";
 import { ScoreCard } from "../components/progress/ScoreCard";
@@ -52,7 +51,6 @@ export function ProgressPage() {
       <StatsRow stats={{ ...stats, runs: entries.filter(isTaken).length, seconds: stats.seconds + practiceSeconds(practice) }} streak={streak.current} />
       <ActivityCalendar log={log} today={today} longest={streak.longest} />
       <RecentRunsList tests={entries} onRequestClear={() => setClearDialogOpen(true)} />
-      <BackupCard />
 
       <ConfirmDialog
         isOpen={clearDialogOpen}

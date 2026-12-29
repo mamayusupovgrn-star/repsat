@@ -2,7 +2,6 @@ import { type FormEvent, type ReactNode, useEffect, useId, useRef, useState } fr
 import { Link, useLocation } from "react-router";
 import { usePageMeta } from "../components/app/usePageMeta";
 import { ConfirmDialog } from "../components/exam/ConfirmDialog";
-import { downloadBackup } from "../storage/backup";
 import { EMAIL_SIGN_IN } from "../sync/config";
 import {
   answerQuestion,
@@ -43,12 +42,6 @@ function Panel({ title, body, children }: { title: string; body: string; childre
     </section>
   );
 }
-
-const BackupFirst = () => (
-  <button type="button" className="rs-link" onClick={downloadBackup}>
-    Download a backup first
-  </button>
-);
 
 export function AccountPage() {
   const sync = useSync();
@@ -236,7 +229,6 @@ export function AccountPage() {
               It's not mine
             </button>
           </div>
-          <BackupFirst />
         </Panel>
       ) : sync.question === "replace" ? (
         <Panel title="This browser has progress from another account" body="Replace it with yours? The two are never mixed.">
@@ -248,7 +240,6 @@ export function AccountPage() {
               Cancel
             </button>
           </div>
-          <BackupFirst />
         </Panel>
       ) : signingOut !== "no" ? (
         <Panel
@@ -270,7 +261,6 @@ export function AccountPage() {
             </button>
           </div>
           <div className="a-account-links">
-            <BackupFirst />
             <button type="button" className="rs-link" onClick={() => setSigningOut("no")}>
               Stay signed in
             </button>

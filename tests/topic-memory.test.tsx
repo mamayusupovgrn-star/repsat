@@ -6,7 +6,6 @@ import { loadActivity } from "../src/progress/activity";
 import { toIsoDay } from "../src/progress/dates";
 import { loadMistakes } from "../src/progress/mistakes";
 import { forgetTopicAnswers, loadTopicAnswers, saveTopicAnswers } from "../src/progress/topic-answers";
-import { createBackup, readBackup, restoreBackup } from "../src/storage/backup";
 import { TOPIC_ANSWERS_STORAGE_KEY as KEY } from "../src/storage/storage-schema";
 import { reconcile } from "../src/sync/merge";
 import { FULL_TOPICS } from "./full-topics";
@@ -135,16 +134,6 @@ describe("the saved answers", () => {
     expect(Object.keys(loadTopicAnswers())).toEqual([first.id]);
     localStorage.setItem(KEY, "not json");
     expect(loadTopicAnswers()).toEqual({});
-  });
-
-  it("come back from a backup", () => {
-    saveTopicAnswers({ [first.id]: entry(first) });
-    const file = createBackup();
-    localStorage.clear();
-    const read = readBackup(file);
-    if (!read.ok) throw new Error(read.error);
-    restoreBackup(read.backup);
-    expect(loadTopicAnswers()[first.id]).toMatchObject(entry(first));
   });
 
   it("join from two devices: the newer answer of each question wins, and a restart stays a restart", () => {

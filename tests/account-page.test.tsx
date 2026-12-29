@@ -152,7 +152,8 @@ describe("Account page, signed in", () => {
     renderAt("/account");
     const panel = screen.getByRole("region", { name: "This browser already has practice on it. Is it yours?" });
     expect(within(panel).getByText(/Add it to your account, or remove it from this browser/)).toBeInTheDocument();
-    expect(within(panel).getByRole("button", { name: "Download a backup first" })).toBeInTheDocument();
+    // A backup file could not be put back anywhere
+    expect(within(panel).queryByRole("button", { name: /backup/i })).toBeNull();
     fireEvent.click(within(panel).getByRole("button", { name: "Add it to my account" }));
     expect(runtimeMock.answerQuestion).toHaveBeenLastCalledWith("merge");
     fireEvent.click(within(panel).getByRole("button", { name: "It's not mine" }));
@@ -225,17 +226,17 @@ describe("Account page, signed in", () => {
     expect(runtimeMock.signOut).toHaveBeenLastCalledWith(false, true);
   });
 
-  it("downloads a backup before anything is replaced", () => {
-    const createObjectURL = vi.fn(() => "blob:backup");
-    vi.stubGlobal("URL", Object.assign(URL, { createObjectURL, revokeObjectURL: vi.fn() }));
-    const click = vi.spyOn(HTMLAnchorElement.prototype, "click").mockImplementation(() => {});
+  it("offers no backup file when signing out or replacing progress", () => {
     setSync(SIGNED_IN);
     renderAt("/account");
     fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
-    fireEvent.click(screen.getByRole("button", { name: "Download a backup first" }));
-    expect(createObjectURL).toHaveBeenCalled();
-    expect(click).toHaveBeenCalled();
-    vi.unstubAllGlobals();
+    expect(screen.getByRole("button", { name: "Stay signed in" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /backup/i })).toBeNull();
+    cleanup();
+    setSync({ ...SIGNED_IN, question: "replace" });
+    renderAt("/account");
+    expect(screen.getByRole("button", { name: "Replace it with mine" })).toBeInTheDocument();
+    expect(screen.queryByRole("button", { name: /backup/i })).toBeNull();
   });
 
   it("deletes the account only after a clear warning", async () => {
@@ -334,7 +335,7 @@ describe("App", () => {
   it("keeps the keyboard where it was when a page is redrawn", () => {
     setSync(SIGNED_IN);
     renderAt("/progress");
-    const button = () => screen.getByRole("button", { name: "Download backup" });
+    const button = () => screen.getByRole("link", { name: "Choose a skill" });
     const before = button();
     before.focus();
     act(() => setSync({ progressVersion: 1 }));

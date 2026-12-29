@@ -28,6 +28,16 @@ function renderProgress() {
 }
 
 describe("Progress page", () => {
+  it("has no backup file to save or restore, signed in or not", () => {
+    renderProgress();
+    expect(screen.queryByRole("heading", { name: "Your data" })).toBeNull();
+    expect(screen.queryByRole("button", { name: /backup|restore/i })).toBeNull();
+    cleanup();
+    setSync(SIGNED_IN);
+    renderProgress();
+    expect(screen.queryByRole("button", { name: /backup|restore/i })).toBeNull();
+  });
+
   it("shows empty states and no NaN with no history", () => {
     const { container } = renderProgress();
     expect(screen.getByRole("heading", { level: 1, name: "Progress" })).toBeInTheDocument();

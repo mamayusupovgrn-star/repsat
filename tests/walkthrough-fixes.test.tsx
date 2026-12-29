@@ -9,7 +9,6 @@ import { addDays, toIsoDay } from "../src/progress/dates";
 import { addMistakes, answerMistake, loadMistakes, todaysReviews } from "../src/progress/mistakes";
 import { nextTest } from "../src/progress/next-test";
 import { loadTopicAnswers, saveTopicAnswers } from "../src/progress/topic-answers";
-import { createBackup, readBackup } from "../src/storage/backup";
 import { saveCompletedRun } from "../src/storage/storage-service";
 import type { CompletedRunRecord } from "../src/storage/storage-schema";
 import { reconcile } from "../src/sync/merge";
@@ -212,11 +211,10 @@ describe("marks and highlights in a skill", () => {
     expect(screen.getByRole("button", { name: /Mark(ed)? for Review/i })).toHaveAttribute("aria-pressed", "false");
   });
 
-  it("go into the backup, and the newer ones win between devices", () => {
+  it("are saved, and the newer ones win between devices", () => {
     mark();
-    expect(readBackup(createBackup()).ok).toBe(true);
     const KEY = "repsat:v1:topic-marks" as const;
-    expect(JSON.parse(createBackup()).data[KEY]).toContain(first.id);
+    expect(localStorage.getItem(KEY)).toContain(first.id);
     const at = (n: number) => JSON.stringify({ [first.id]: { flagged: n === 2, crossedOut: [], highlights: [], at: n } });
     expect(reconcile({ local: { [KEY]: at(1) }, remote: { [KEY]: at(2) }, base: {}, forced: [] })[KEY]).toBe(at(2));
   });
