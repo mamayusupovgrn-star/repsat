@@ -8,6 +8,7 @@ const OFF: SyncSnapshot = {
   configured: false,
   signedIn: false,
   email: null,
+  name: null,
   status: "off",
   lastSyncedAt: null,
   question: null,

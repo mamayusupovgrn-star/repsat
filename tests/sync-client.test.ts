@@ -72,6 +72,13 @@ describe("who is signed in", () => {
     expect(await createBackend().getUser()).toBeNull();
   });
 
+  it("carries the name Google gave, for the Account page", async () => {
+    auth.server = { data: { user: { id: "u1", email: "a@b.co", user_metadata: { full_name: " Ada Park " } } as never }, error: null };
+    expect(await createBackend().getUser()).toEqual({ id: "u1", email: "a@b.co", name: "Ada Park" });
+    auth.server = { data: { user: { id: "u1", email: "a@b.co", user_metadata: { name: 7 } } as never }, error: null };
+    expect((await createBackend().getUser())?.name).toBeUndefined();
+  });
+
   it("is the student the server confirms", async () => {
     auth.server = { data: { user: { id: "u1", email: "new@b.co" } }, error: null };
     expect(await createBackend().getUser()).toEqual({ id: "u1", email: "new@b.co" });

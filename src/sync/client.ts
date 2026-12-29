@@ -7,7 +7,7 @@ import { forgetSession } from "./session";
 
 export interface Backend {
   /** The signed-in student, or null. Throws when that can't be known (offline). */
-  getUser(): Promise<{ id: string; email: string } | null>;
+  getUser(): Promise<Account | null>;
   /** Leaves the page for Google, which sends the student back to redirectTo */
   signInWithGoogle(redirectTo: string): Promise<void>;
   sendEmailCode(email: string): Promise<void>;
@@ -22,6 +22,15 @@ const UNIQUE_VIOLATION = "23505";
 const SIGN_OUT_MS = 5_000;
 
 
+/** Who is signed in. The name is the one Google sent with the sign-in: the Account page shows it to the student. */
+export type Account = { id: string; email: string; name?: string };
+
+function account(user: { id: string; email?: string; user_metadata?: Record<string, unknown> }): Account {
+  const given = user.user_metadata?.full_name ?? user.user_metadata?.name;
+  const name = typeof given === "string" ? given.trim().slice(0, 80) : "";
+  return { id: user.id, email: user.email ?? "", ...(name && { name }) };
+}
+
 export function createBackend(): Backend {
   const client = createClient(SUPABASE_URL, SUPABASE_KEY, { auth: { flowType: "pkce" } });
 
@@ -33,10 +42,10 @@ export function createBackend(): Backend {
         if (savedError && isAuthRetryableFetchError(savedError)) throw savedError;
         return null;
       }
-      const local = { id: saved.session.user.id, email: saved.session.user.email ?? "" };
+      const local = account(saved.session.user);
       // Then the server: the account may have been deleted from another device
       const { data, error } = await client.auth.getUser();
-      if (data.user) return { id: data.user.id, email: data.user.email ?? "" };
+      if (data.user) return account(data.user);
       // Only the server saying "not you" signs this browser out. A busy, broken or paused server says nothing
       // about the student, who stays signed in on the saved session.
       const refused = !error || isAuthSessionMissingError(error) || error.status === 401 || error.status === 403;

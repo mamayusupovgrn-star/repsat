@@ -35,7 +35,7 @@ function parseIsoDate(iso: string): Date {
   return new Date(year, month - 1, day);
 }
 
-function formatDate(iso: string, options: Intl.DateTimeFormatOptions): string {
+export function formatDate(iso: string, options: Intl.DateTimeFormatOptions): string {
   return new Intl.DateTimeFormat("en-US", options).format(parseIsoDate(iso));
 }
 

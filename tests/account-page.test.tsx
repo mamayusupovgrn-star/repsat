@@ -52,7 +52,7 @@ describe("Account page, signed out", () => {
   it("offers Google sign-in, and loads the sign-in code only here", () => {
     setSync(SIGNED_OUT);
     renderAt("/account");
-    expect(screen.getByRole("heading", { level: 1, name: "Sign in" })).toBeInTheDocument();
+    expect(screen.getByRole("heading", { level: 1, name: "Sign in to keep your progress" })).toBeInTheDocument();
     expect(screen.getByText(/Practice works the same without an account/)).toBeInTheDocument();
     expect(runtimeMock.start).toHaveBeenCalledWith({ force: true });
     fireEvent.click(screen.getByRole("button", { name: "Continue with Google" }));
@@ -124,23 +124,21 @@ describe("Account page, signed out", () => {
 });
 
 describe("Account page, signed in", () => {
-  it("shows the email, when it last synced, and syncs on request", () => {
+  it("shows the email and when the progress was last saved", () => {
     setSync({ ...SIGNED_IN, lastSyncedAt: Date.now() });
     renderAt("/account");
     expect(screen.getByRole("heading", { level: 1, name: "Account" })).toBeInTheDocument();
     expect(screen.getByText("a@b.co")).toBeInTheDocument();
-    expect(screen.getByText("Synced just now")).toBeInTheDocument();
-    fireEvent.click(screen.getByRole("button", { name: "Sync now" }));
-    expect(runtimeMock.syncNow).toHaveBeenCalled();
+    expect(screen.getByText("Saved just now")).toBeInTheDocument();
   });
 
   it.each([
-    [{ status: "idle", lastSyncedAt: Date.now() - 5 * 60_000 }, "Synced 5 minutes ago"],
-    [{ status: "idle", lastSyncedAt: Date.now() - 60_000 }, "Synced 1 minute ago"],
-    [{ status: "syncing" }, "Syncing…"],
-    [{ status: "offline" }, "Offline: will sync when you're back online"],
-    [{ status: "error" }, "Couldn't sync. It will try again."],
-    [{ status: "outdated" }, "Update Repset to keep syncing"],
+    [{ status: "idle", lastSyncedAt: Date.now() - 5 * 60_000 }, "Saved 5 minutes ago"],
+    [{ status: "idle", lastSyncedAt: Date.now() - 60_000 }, "Saved 1 minute ago"],
+    [{ status: "syncing" }, "Saving…"],
+    [{ status: "offline" }, "Offline: will save when you're back online"],
+    [{ status: "error" }, "Couldn't save. It will try again."],
+    [{ status: "outdated" }, "Reload the page to keep saving"],
   ] as const)("says %j as %s", (patch, line) => {
     setSync({ ...SIGNED_IN, ...patch });
     renderAt("/account");
@@ -179,7 +177,7 @@ describe("Account page, signed in", () => {
     fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
     const panel = screen.getByRole("region", { name: "Sign out" });
     expect(within(panel).getByText(/Your account keeps its copy either way/)).toBeInTheDocument();
-    expect(within(panel).queryByText(/hasn't synced yet/)).toBeNull();
+    expect(within(panel).queryByText(/isn't saved to your account yet/)).toBeNull();
     fireEvent.click(within(panel).getByRole("button", { name: "Keep it here" }));
     expect(runtimeMock.signOut).toHaveBeenLastCalledWith(true);
 
@@ -210,7 +208,7 @@ describe("Account page, signed in", () => {
     setSync({ ...SIGNED_IN, status: "offline" });
     renderAt("/account");
     fireEvent.click(screen.getByRole("button", { name: "Sign out" }));
-    expect(screen.getByText(/Your latest practice hasn't synced yet\./)).toBeInTheDocument();
+    expect(screen.getByText(/Your latest practice isn't saved to your account yet\./)).toBeInTheDocument();
   });
 
   it("asks once more before practice that never reached the account is lost", async () => {

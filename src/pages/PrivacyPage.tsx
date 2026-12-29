@@ -99,8 +99,8 @@ export function PrivacyPage() {
               middle of, and your light or dark theme, stay on the device.
             </li>
             <li>
-              <strong>With Google sign-in,</strong> the name and profile-picture address that Google sends. Repset
-              doesn&apos;t show or use them.
+              <strong>With Google sign-in,</strong> the name and profile-picture address that Google sends. Your name
+              is shown on your Account page, to you only. The picture isn&apos;t used.
             </li>
             <li>
               <strong>Sign-in records</strong> kept by the sign-in service: when you signed in, your IP address and your

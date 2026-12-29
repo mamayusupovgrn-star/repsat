@@ -1916,6 +1916,11 @@ a.a-topic:hover {
   margin-top: 64px;
 }
 
+/* A link to one section lands with its heading below the top bar */
+.a-doc [id] {
+  scroll-margin-top: 84px;
+}
+
 .a-doc > .a-btn {
   margin-top: 32px;
 }
@@ -1974,15 +1979,376 @@ a.a-topic:hover {
 
 /* ---------- Account and feedback ---------- */
 .a-account {
-  max-width: 568px;
+  max-width: 504px;
 }
 
+/* A question that waits for an answer: its own card, so it isn't read as one more setting */
 .a-account-card {
-  margin-top: 40px;
+  margin-top: 28px;
+  padding: 24px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
 }
 
-.a-account-card > .a-btn {
+/* Who is signed in */
+.a-me {
+  display: grid;
+  justify-items: center;
+  gap: 2px;
+  text-align: center;
+}
+
+.a-me-pic {
+  display: grid;
+  place-items: center;
+  width: 76px;
+  height: 76px;
+  margin-bottom: 14px;
+  border-radius: 50%;
+  background-color: var(--tint);
+  color: var(--brand);
+  font-size: 26px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+}
+
+.a-me-name {
+  max-width: 100%;
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.02em;
+  overflow-wrap: anywhere;
+}
+
+.a-me-mail {
+  max-width: 100%;
+  color: var(--ink-soft);
+  font-size: 15px;
+  overflow-wrap: anywhere;
+}
+
+/* An email standing in for the name is long: smaller, so it stays on one line on a phone */
+.a-me-only {
+  font-size: 18px;
+}
+
+.a-me-status {
+  margin-top: 10px;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+/* In the line of text, so it stays beside the first word when the line wraps */
+.a-me-status::before {
+  content: "";
+  display: inline-block;
+  width: 8px;
+  height: 8px;
+  margin-right: 8px;
+  border-radius: 50%;
+  background-color: var(--go);
+  vertical-align: 1px;
+}
+
+.a-me-status[data-state="new"]::before {
+  background-color: var(--line-strong);
+}
+
+.a-me-status:is([data-state="offline"], [data-state="error"], [data-state="outdated"])::before {
+  background-color: var(--color-warning-text);
+}
+
+.a-me-status[data-state="syncing"]::before {
+  animation: aSaving 1.2s ease-in-out infinite;
+}
+
+@keyframes aSaving {
+  50% { opacity: 0.3; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a-me-status::before {
+    animation: none;
+  }
+}
+
+/* Signed out: what signing in keeps, and the one button */
+.a-signin {
+  padding: 28px 24px 24px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+}
+
+.a-signin-title {
+  font-size: 24px;
+  font-weight: 600;
+  line-height: 1.15;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.a-signin-list {
+  display: grid;
+  gap: 10px;
+  margin: 18px 0 24px;
+}
+
+.a-signin-list li {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.a-signin-list svg {
+  flex: none;
+  margin-top: 3px;
+  color: var(--color-success-text);
+}
+
+.a-g-btn {
   width: 100%;
+  border: 1px solid var(--line-strong);
+  background-color: var(--ground);
+  color: var(--ink);
+}
+
+.a-g-btn:hover {
+  background-color: var(--surface-2);
+}
+
+/* Settings: grouped rows, each one press or one control */
+.a-set {
+  margin-top: 20px;
+  overflow: hidden;
+  border-radius: 20px;
+  background-color: var(--surface-2);
+}
+
+:is(.a-me, .a-signin) + .a-set {
+  margin-top: 32px;
+}
+
+.a-set > li + li {
+  border-top: 1px solid var(--line);
+}
+
+.a-set-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  padding: 10px 16px;
+  text-align: left;
+}
+
+button.a-set-row {
+  cursor: pointer;
+  transition: background-color 0.25s;
+}
+
+button.a-set-row:hover {
+  background-color: var(--surface-3);
+}
+
+/* The group clips what sticks out of it, so the ring is drawn inside the row */
+button.a-set-row:focus-visible {
+  border-radius: 20px;
+  outline-offset: -3px;
+}
+
+.a-set-ic {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 34px;
+  height: 34px;
+  border-radius: 10px;
+  background-color: var(--ground);
+  color: var(--brand);
+}
+
+.a-set-name {
+  display: grid;
+  flex: 1;
+  min-width: 0;
+  font-weight: 500;
+}
+
+.a-set-name small {
+  color: var(--ink-soft);
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.a-set-name small a {
+  color: var(--ink);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.a-set-val {
+  color: var(--ink-soft);
+  text-align: right;
+}
+
+.a-set-chev {
+  flex: none;
+  color: var(--ink-soft);
+  transition: rotate 0.4s var(--move);
+}
+
+[aria-expanded="true"] > .a-set-chev {
+  rotate: 180deg;
+}
+
+.a-set-edit {
+  padding: 4px 16px 20px;
+  animation: uiRise 0.5s var(--move) backwards;
+}
+
+.a-set-dates {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(128px, 1fr));
+  gap: 8px;
+}
+
+.a-set-date {
+  display: grid;
+  width: 100%;
+  min-height: 60px;
+  padding: 8px 14px;
+  border: 2px solid transparent;
+  border-radius: 14px;
+  background-color: var(--ground);
+  font-weight: 500;
+  text-align: left;
+  cursor: pointer;
+  transition: border-color 0.25s;
+}
+
+.a-set-date small {
+  color: var(--ink-soft);
+  font-size: 13px;
+  font-weight: 400;
+}
+
+.a-set-date:hover,
+.a-set-date[aria-pressed="true"] {
+  border-color: var(--brand);
+}
+
+.a-set-other {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 8px 12px;
+  margin-top: 14px;
+  font-size: 15px;
+}
+
+.a-set-other .rs-input {
+  flex: 1;
+  width: auto;
+  min-width: 160px;
+}
+
+.a-set-note {
+  margin-top: 10px;
+  color: var(--ink-soft);
+  font-size: 13px;
+}
+
+.a-set .a-goal-form {
+  max-width: none;
+  margin-top: 4px;
+}
+
+.a-seg {
+  display: inline-flex;
+  flex: none;
+  padding: 3px;
+  border-radius: 999px;
+  background-color: var(--surface-3);
+}
+
+.a-seg button {
+  min-height: 38px;
+  padding: 0 13px;
+  border-radius: 999px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  cursor: pointer;
+  transition: background-color 0.25s, color 0.25s;
+}
+
+.a-seg button[aria-pressed="true"] {
+  background-color: var(--ground);
+  color: var(--ink);
+  font-weight: 550;
+}
+
+.a-switch {
+  position: relative;
+  flex: none;
+  width: 50px;
+  height: 30px;
+  margin: 0;
+  appearance: none;
+  border-radius: 999px;
+  background-color: var(--line-strong);
+  cursor: pointer;
+  transition: background-color 0.3s;
+}
+
+.a-switch::after {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 3px;
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  background-color: var(--on-brand);
+  transition: translate 0.4s var(--move);
+}
+
+.a-switch:checked {
+  background-color: var(--brand);
+}
+
+.a-switch:checked::after {
+  translate: 20px 0;
+}
+
+/* A row whose control drops under its name when the two don't fit side by side */
+.a-set-wrap {
+  flex-wrap: wrap;
+}
+
+.a-set-wrap .a-set-name {
+  flex: 1 0 auto;
+}
+
+@media (max-width: 420px) {
+  .a-set-wrap .a-seg {
+    flex: 1 1 100%;
+  }
+
+  .a-set-wrap .a-seg button {
+    flex: 1;
+  }
+}
+
+.a-set-out {
+  justify-content: center;
+  font-weight: 550;
+}
+
+.a-set-foot {
+  display: flex;
+  justify-content: center;
+  margin-top: 8px;
 }
 
 .a-account-form {

@@ -87,6 +87,8 @@ describe("what the site says once accounts exist", () => {
     expect(text).toContain("Accounts are optional");
     expect(text).toContain("email address");
     expect(text).toContain("profile-picture address");
+    expect(text).toContain("Your name is shown on your Account page, to you only");
+    expect(text).not.toContain("doesn't show or use them");
     expect(text).toContain("IP address and your browser");
     expect(text).toContain("Supabase");
     expect(text).toContain("Delete my account");

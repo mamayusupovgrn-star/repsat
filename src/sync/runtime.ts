@@ -28,6 +28,8 @@ export interface SyncSnapshot {
   configured: boolean;
   signedIn: boolean;
   email: string | null;
+  /** The name Google sent with the sign-in, when there is one */
+  name: string | null;
   status: "off" | "idle" | "syncing" | "offline" | "error" | "outdated";
   lastSyncedAt: number | null;
   question: Question;
@@ -48,7 +50,7 @@ const LAST_SYNC_MS = 5_000;
 /** Screens where a student is answering questions: sync sends from them, but changes nothing in the browser */
 const EXAM_PATH = /^\/(run\/|test(\/|$)|daily(\/|$)|practice\/topic\/|mistakes\/review(\/|$))/;
 
-type User = { id: string; email: string };
+type User = { id: string; email: string; name?: string };
 
 let loadBackend: () => Promise<Backend> | Backend = async () => (await import("./client")).createBackend();
 let backend: Backend | null = null;
@@ -81,6 +83,7 @@ function initialSnapshot(progressVersion: number): SyncSnapshot {
     configured: SYNC_CONFIGURED,
     signedIn: state?.signedIn ?? false,
     email: null,
+    name: null,
     status: state?.signedIn ? "idle" : "off",
     lastSyncedAt: state?.lastSyncedAt ?? null,
     question: null,
@@ -247,7 +250,7 @@ async function endSession(): Promise<void> {
 
 function becomeSignedOut(): void {
   dropUser();
-  set({ signedIn: false, email: null, status: "off", question: null });
+  set({ signedIn: false, email: null, name: null, status: "off", question: null });
 }
 
 /** Finds out who is signed in, then syncs. Never throws: a failure only shows in the status. */
@@ -278,7 +281,7 @@ async function resolveUser(): Promise<void> {
   user = found;
   remote = service.remote(found.id);
   adoptedFor = null;
-  set({ signedIn: true, email: found.email, status: snapshot.status === "off" ? "idle" : snapshot.status });
+  set({ signedIn: true, email: found.email, name: found.name ?? null, status: snapshot.status === "off" ? "idle" : snapshot.status });
   await sync();
 }
 

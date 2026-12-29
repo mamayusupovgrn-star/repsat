@@ -1,5 +1,7 @@
 import { type FormEvent, type ReactNode, useEffect, useId, useRef, useState } from "react";
 import { Link, useLocation } from "react-router";
+import { Check } from "lucide-react";
+import { AccountSettings } from "../components/account/AccountSettings";
 import { usePageMeta } from "../components/app/usePageMeta";
 import { ConfirmDialog } from "../components/exam/ConfirmDialog";
 import { EMAIL_SIGN_IN } from "../sync/config";
@@ -27,6 +29,25 @@ function explain(error: unknown): string {
   return "Something went wrong. Please try again.";
 }
 
+/** Google's own mark, in its own colors, as its sign-in rules ask */
+function GoogleMark() {
+  return (
+    <svg width="18" height="18" viewBox="0 0 18 18" aria-hidden="true">
+      <path fill="#4285F4" d="M17.64 9.2c0-.64-.06-1.25-.16-1.84H9v3.48h4.84a4.14 4.14 0 0 1-1.8 2.72v2.26h2.92c1.7-1.57 2.68-3.88 2.68-6.62Z" />
+      <path fill="#34A853" d="M9 18c2.43 0 4.47-.8 5.96-2.18l-2.92-2.26c-.8.54-1.84.86-3.04.86-2.34 0-4.33-1.58-5.04-3.71H.96v2.33A9 9 0 0 0 9 18Z" />
+      <path fill="#FBBC05" d="M3.96 10.71a5.4 5.4 0 0 1 0-3.42V4.96H.96a9 9 0 0 0 0 8.08l3-2.33Z" />
+      <path fill="#EA4335" d="M9 3.58c1.32 0 2.5.45 3.44 1.35l2.58-2.59A9 9 0 0 0 .96 4.96l3 2.33C4.67 5.16 6.66 3.58 9 3.58Z" />
+    </svg>
+  );
+}
+
+/** Two letters for the picture: the first and last name's, or the email's first */
+function initials(name: string, email: string): string {
+  const words = name.split(" ").filter(Boolean);
+  const letters = words.length > 1 ? [words[0], words[words.length - 1]] : [words[0] ?? email];
+  return letters.map((word) => [...word][0] ?? "").join("").toUpperCase();
+}
+
 /** A choice the student must make, shown in the page; focus moves to it so it is not missed */
 function Panel({ title, body, children }: { title: string; body: string; children: ReactNode }) {
   const titleId = useId();
@@ -46,6 +67,7 @@ function Panel({ title, body, children }: { title: string; body: string; childre
 export function AccountPage() {
   const sync = useSync();
   const location = useLocation();
+  const signInId = useId();
   const emailId = useId();
   const codeId = useId();
   const [email, setEmail] = useState("");
@@ -127,14 +149,22 @@ export function AccountPage() {
   if (!sync.signedIn) {
     return (
       <div className="a-page a-account">
-        <div className="a-page-head">
-          <div>
-            <h1 className="a-h1">Sign in</h1>
-            <p className="a-lede">Keep your progress on every device. Practice works the same without an account.</p>
-          </div>
-        </div>
-        <section className="a-card a-account-card" aria-label="Ways to sign in">
-          <button type="button" className="a-btn a-btn-primary" disabled={busy} onClick={() => void attempt(signInWithGoogle)}>
+        <section className="a-signin" aria-labelledby={signInId}>
+          <h1 id={signInId} className="a-signin-title">
+            Sign in to keep your progress
+          </h1>
+          <ul className="a-signin-list">
+            {["The same progress on your phone and your computer", "Nothing is lost if this browser is cleared", "What you have done here comes with you"].map(
+              (line) => (
+                <li key={line}>
+                  <Check size={18} strokeWidth={2} aria-hidden="true" />
+                  {line}
+                </li>
+              ),
+            )}
+          </ul>
+          <button type="button" className="a-btn a-g-btn" disabled={busy} onClick={() => void attempt(signInWithGoogle)}>
+            <GoogleMark />
             Continue with Google
           </button>
 
@@ -200,21 +230,38 @@ export function AccountPage() {
 
           {alert}
           <p className="a-account-note">
-            By signing in you agree to the <Link to="/terms">Terms</Link> and <Link to="/privacy">Privacy</Link> pages.
+            Free. Practice works the same without an account. By signing in you agree to the <Link to="/terms">Terms</Link> and{" "}
+            <Link to="/privacy">Privacy</Link> pages.
           </p>
         </section>
+        <AccountSettings />
       </div>
     );
   }
 
+  const name = (sync.name ?? "").trim().replace(/\s+/g, " ");
+  const asking = sync.question !== null || signingOut !== "no";
+
   return (
     <div className="a-page a-account">
-      <div className="a-page-head">
-        <div>
-          <h1 className="a-h1">Account</h1>
-          {sync.email && <p className="a-lede">{sync.email}</p>}
-        </div>
-      </div>
+      <header className="a-me">
+        <h1 className="sr-only">Account</h1>
+        <span className="a-me-pic" aria-hidden="true">
+          {initials(name, sync.email ?? "")}
+        </span>
+        {name && <p className="a-me-name">{name}</p>}
+        {sync.email && <p className={name ? "a-me-mail" : "a-me-name a-me-only"}>{sync.email}</p>}
+        {sync.question === null && (
+          <p className="a-me-status" role="status" data-state={sync.status === "idle" && sync.lastSyncedAt === null ? "new" : sync.status}>
+            {syncStatusLine(sync)}
+          </p>
+        )}
+        {sync.question === null && (sync.status === "offline" || sync.status === "error") && (
+          <button type="button" className="a-link" onClick={() => void syncNow()}>
+            Try again
+          </button>
+        )}
+      </header>
 
       {sync.question === "is-it-yours" ? (
         <Panel
@@ -249,7 +296,7 @@ export function AccountPage() {
               ? "If you remove it now, it's gone for good. Keep it here, or connect to the internet and try again."
               : sync.status === "idle"
                 ? "Keep your progress on this browser, or remove it? Your account keeps its copy either way."
-                : "Your latest practice hasn't synced yet. Only this browser has it. Keep your progress here, or remove it?"
+                : "Your latest practice isn't saved to your account yet. Only this browser has it. Keep your progress here, or remove it?"
           }
         >
           <div className="a-backup-actions">
@@ -266,37 +313,37 @@ export function AccountPage() {
             </button>
           </div>
         </Panel>
-      ) : (
-        <section className="a-card a-account-card" aria-label="Sync">
-          <p className="a-account-status" role="status">
-            {syncStatusLine(sync)}
-          </p>
-          <div className="a-backup-actions">
-            <button type="button" className="a-btn a-btn-primary" disabled={sync.status === "syncing"} onClick={() => void syncNow()}>
-              Sync now
-            </button>
-            <button
-              type="button"
-              className="a-btn a-btn-ghost"
-              disabled={busy}
-              onClick={() => {
-                setSigningOut("asking");
-                // So the choice's "hasn't synced yet" warning describes this moment, not the last sync
-                void syncNow();
-              }}
-            >
-              Sign out
-            </button>
-          </div>
-          <div className="a-account-links">
+      ) : null}
+
+      {alert}
+
+      <AccountSettings />
+
+      {!asking && (
+        <>
+          <ul className="a-set" aria-label="Account">
+            <li>
+              <button
+                type="button"
+                className="a-set-row a-set-out"
+                disabled={busy}
+                onClick={() => {
+                  setSigningOut("asking");
+                  // So the choice's "hasn't synced yet" warning describes this moment, not the last sync
+                  void syncNow();
+                }}
+              >
+                Sign out
+              </button>
+            </li>
+          </ul>
+          <p className="a-set-foot">
             <button type="button" className="rs-link rs-link-danger" onClick={() => setDeleting(true)}>
               Delete my account
             </button>
-          </div>
-        </section>
+          </p>
+        </>
       )}
-
-      {alert}
 
       <ConfirmDialog
         isOpen={deleting}

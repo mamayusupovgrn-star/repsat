@@ -1,6 +1,6 @@
 import type { SyncSnapshot } from "./runtime";
 
-const ago = (count: number, unit: string) => `Synced ${count} ${unit}${count === 1 ? "" : "s"} ago`;
+const ago = (count: number, unit: string) => `Saved ${count} ${unit}${count === 1 ? "" : "s"} ago`;
 
 /** True once this browser's progress is the account's. False while a sign-in question still waits for an answer. */
 export const savedToAccount = (sync: Pick<SyncSnapshot, "signedIn" | "question">): boolean => sync.signedIn && sync.question === null;
@@ -11,13 +11,13 @@ export const isNetworkFailure = (message: string): boolean => /fetch|network|loa
 /** One plain line saying where the student's progress stands */
 export function syncStatusLine(sync: Pick<SyncSnapshot, "status" | "lastSyncedAt" | "question">, now = Date.now()): string {
   if (sync.question) return "Waiting for your answer on the Account page";
-  if (sync.status === "syncing") return "Syncing…";
-  if (sync.status === "offline") return "Offline: will sync when you're back online";
-  if (sync.status === "error") return "Couldn't sync. It will try again.";
-  if (sync.status === "outdated") return "Update Repset to keep syncing";
-  if (sync.lastSyncedAt === null) return "Not synced yet";
+  if (sync.status === "syncing") return "Saving…";
+  if (sync.status === "offline") return "Offline: will save when you're back online";
+  if (sync.status === "error") return "Couldn't save. It will try again.";
+  if (sync.status === "outdated") return "Reload the page to keep saving";
+  if (sync.lastSyncedAt === null) return "Not saved yet";
   const minutes = Math.floor((now - sync.lastSyncedAt) / 60_000);
-  if (minutes < 1) return "Synced just now";
+  if (minutes < 1) return "Saved just now";
   if (minutes < 60) return ago(minutes, "minute");
   if (minutes < 60 * 24) return ago(Math.floor(minutes / 60), "hour");
   return ago(Math.floor(minutes / (60 * 24)), "day");
