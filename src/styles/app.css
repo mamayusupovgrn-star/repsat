@@ -519,22 +519,33 @@ label.a-row {
   from { transform: translateY(105%); }
 }
 
-.a-liquid svg {
+/* A plain box carries the drift. A drawing that drifts itself is drawn again on every frame, which kept a slow
+   phone busy for as long as a page with a wave was open. */
+.a-liquid .a-wave {
   position: absolute;
   top: -14px;
   left: 0;
   width: 200%;
   /* Longer than its box, so a full one has no gap under it */
   height: calc(115% + 28px);
-  fill: var(--wave);
   animation: liquidDrift 11s linear infinite;
 }
 
-.a-liquid svg:first-child {
+.a-liquid .a-wave:first-child {
   top: -21px;
-  fill: var(--wave-soft);
   animation-duration: 17s;
   animation-direction: reverse;
+}
+
+.a-liquid svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: var(--wave);
+}
+
+.a-liquid .a-wave:first-child svg {
+  fill: var(--wave-soft);
 }
 
 @keyframes liquidDrift {
@@ -543,7 +554,7 @@ label.a-row {
 
 /* An endless animation sped up to nothing would still run, so it is taken away */
 @media (prefers-reduced-motion: reduce) {
-  .a-liquid :is(span, svg) {
+  .a-liquid span {
     animation: none;
   }
 }
@@ -914,7 +925,7 @@ label.a-row {
 }
 
 /* Narrow boxes need longer waves, or they look steep */
-.l-bars .a-liquid svg {
+.l-bars .a-liquid .a-wave {
   width: 520%;
 }
 
@@ -1047,13 +1058,13 @@ label.a-row {
 }
 
 /* Narrow boxes need longer and lower waves, or they look steep */
-.a-day-tank .a-liquid svg {
+.a-day-tank .a-liquid .a-wave {
   top: -4px;
   width: 520%;
   height: 115%;
 }
 
-.a-day-tank .a-liquid svg:first-child {
+.a-day-tank .a-liquid .a-wave:first-child {
   top: -7px;
 }
 
@@ -1783,7 +1794,7 @@ a.a-topic:hover {
   isolation: isolate;
 }
 
-.m-tank .a-liquid svg {
+.m-tank .a-liquid .a-wave {
   top: -5px;
 }
 
@@ -3651,12 +3662,13 @@ html:has(.a-lesson-panel:modal) {
   white-space: nowrap;
 }
 
-/* The explanation slides open under the answers */
+/* The explanation comes in under the answers. It takes its place at once and only fades and rises: growing in
+   height laid the whole page out again on every frame, and a slow phone answered Check half a second late. */
 .a-open {
   display: grid;
   grid-template-rows: 1fr;
   scroll-margin-bottom: 110px;
-  animation: slideOpen 0.55s var(--move) backwards;
+  animation: slideOpen 0.45s var(--move) backwards;
 }
 
 .a-open > * {
@@ -3665,7 +3677,7 @@ html:has(.a-lesson-panel:modal) {
 }
 
 @keyframes slideOpen {
-  from { grid-template-rows: 0fr; opacity: 0; }
+  from { opacity: 0; transform: translateY(12px); }
 }
 
 .a-result-line {

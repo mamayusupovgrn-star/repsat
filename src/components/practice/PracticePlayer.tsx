@@ -302,9 +302,9 @@ export function PracticePlayer({ title, questions: given, onResult, onExit, fini
     const now = grade(index);
     setGraded(update(graded, index, now));
     if (now.learned) setJustLearned(index);
-    // Let the result slide open (.a-open), then bring it into view. Without motion it still opens one frame late.
+    // The result (.a-open) has its full height as soon as it is drawn, one frame from now: then it is brought into view
     const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    window.setTimeout(() => resultRef.current?.scrollIntoView?.({ behavior: still ? "auto" : "smooth", block: "nearest" }), still ? 60 : 420);
+    window.setTimeout(() => resultRef.current?.scrollIntoView?.({ behavior: still ? "auto" : "smooth", block: "nearest" }), 60);
   };
 
   const gradeAll = () => {
