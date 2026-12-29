@@ -1982,6 +1982,307 @@ a.a-topic:hover {
   max-width: 504px;
 }
 
+/* The welcome questions: one to a screen, in a frame of their own */
+.a-account:has(> .a-wel) {
+  max-width: 548px;
+}
+
+.a-wel {
+  display: flex;
+  flex-direction: column;
+  min-height: 500px;
+  padding: 20px 26px 26px;
+  border: 1px solid var(--line);
+  border-radius: 24px;
+}
+
+.a-wel-top {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  min-height: 44px;
+}
+
+.a-wel-back {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background-color: var(--surface-2);
+  cursor: pointer;
+  transition: background-color 0.25s;
+}
+
+.a-wel-back:hover {
+  background-color: var(--surface-3);
+}
+
+.a-wel-gap {
+  flex: none;
+  width: 44px;
+}
+
+.a-wel-bar {
+  flex: 1;
+  height: 4px;
+  overflow: hidden;
+  border-radius: 2px;
+  background-color: var(--surface-3);
+}
+
+.a-wel-bar > span {
+  display: block;
+  height: 100%;
+  border-radius: 2px;
+  background-color: var(--brand);
+  transition: width 0.6s var(--move);
+}
+
+.a-wel-skip {
+  flex: none;
+  width: 44px;
+  height: 44px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  text-align: right;
+  cursor: pointer;
+}
+
+.a-wel-skip:hover {
+  color: var(--ink);
+}
+
+.a-wel-body {
+  flex: 1;
+  padding-top: 28px;
+  animation: uiRise 0.55s var(--move) backwards;
+}
+
+.a-wel-q {
+  font-size: clamp(26px, 6.4vw, 30px);
+  font-weight: 600;
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+}
+
+.a-wel-sub {
+  margin-top: 10px;
+  color: var(--ink-soft);
+}
+
+.a-wel-label {
+  display: block;
+  margin-top: 26px;
+  font-weight: 550;
+}
+
+.a-wel .rs-input {
+  min-height: 56px;
+  margin-top: 8px;
+  font-size: 18px;
+}
+
+.a-wel-ops {
+  display: grid;
+  gap: 10px;
+  margin-top: 26px;
+}
+
+.a-wel-two,
+.a-wel-dates {
+  grid-template-columns: 1fr 1fr;
+}
+
+.a-wel-op {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 60px;
+  padding: 9px 16px;
+  border: 1px solid var(--line);
+  border-radius: 16px;
+  text-align: left;
+  cursor: pointer;
+  transition:
+    border-color 0.25s,
+    background-color 0.25s;
+}
+
+.a-wel-op > span:first-child {
+  display: grid;
+  min-width: 0;
+}
+
+.a-wel-op b {
+  font-weight: 500;
+}
+
+.a-wel-op small {
+  color: var(--ink-soft);
+  font-size: 14px;
+}
+
+.a-wel-ck {
+  display: grid;
+  place-items: center;
+  flex: none;
+  width: 22px;
+  height: 22px;
+  margin-left: auto;
+  border: 1.5px solid var(--line-strong);
+  border-radius: 50%;
+  color: transparent;
+  transition: background-color 0.25s;
+}
+
+.a-wel-op:hover {
+  border-color: var(--line-strong);
+}
+
+.a-wel-op[aria-pressed="true"] {
+  border-color: var(--brand);
+  background-color: var(--tint);
+}
+
+.a-wel-op[aria-pressed="true"] .a-wel-ck {
+  border-color: var(--brand);
+  background-color: var(--brand);
+  color: var(--on-brand);
+}
+
+/* An odd one out at the end takes the whole row */
+.a-wel-two .a-wel-op:last-child:nth-child(odd) {
+  grid-column: 1 / -1;
+}
+
+.a-wel-dates .a-wel-op {
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: center;
+  gap: 2px;
+  min-height: 88px;
+}
+
+.a-wel-dates b {
+  font-size: 22px;
+  font-weight: 600;
+  letter-spacing: -0.025em;
+}
+
+.a-wel-goal {
+  display: flex;
+  align-items: center;
+  gap: 26px;
+  margin-top: 28px;
+}
+
+.a-wel-goal > div {
+  flex: 1;
+  min-width: 0;
+}
+
+/* A glass that fills as the goal goes up, like the liquid on Progress */
+.a-wel-glass {
+  position: relative;
+  z-index: 0;
+  flex: none;
+  width: 112px;
+  height: 190px;
+  overflow: hidden;
+  border: 2px solid var(--ink);
+  border-top: 0;
+  border-radius: 4px 4px 28px 28px;
+}
+
+.a-wel-glass .a-liquid > span {
+  transition: transform 0.5s var(--move);
+}
+
+.a-wel-num {
+  font-size: clamp(44px, 12vw, 54px);
+  font-weight: 600;
+  line-height: 1;
+  letter-spacing: -0.045em;
+}
+
+.a-wel-goal input {
+  width: 100%;
+  height: 44px;
+  margin-top: 10px;
+  accent-color: var(--brand);
+  cursor: pointer;
+}
+
+.a-wel-go {
+  width: 100%;
+  min-height: 54px;
+  margin-top: 26px;
+}
+
+.a-wel-sum {
+  margin-top: 26px;
+  padding: 6px 20px;
+  border-radius: 20px;
+  background-color: var(--tint);
+}
+
+.a-wel-sum li {
+  display: flex;
+  justify-content: space-between;
+  gap: 12px;
+  padding: 15px 0;
+}
+
+.a-wel-sum li + li {
+  border-top: 1px solid color-mix(in srgb, var(--brand) 16%, transparent);
+}
+
+.a-wel-sum span {
+  color: var(--ink-soft);
+}
+
+.a-wel-sum b {
+  font-weight: 600;
+  text-align: right;
+}
+
+.a-wel-end {
+  display: flex;
+  justify-content: center;
+  margin-top: 14px;
+}
+
+@media (max-width: 560px) {
+  .a-wel-two {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 480px) {
+  .a-wel {
+    padding: 14px 16px 20px;
+  }
+
+  .a-wel-goal {
+    gap: 18px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .a-wel-body {
+    animation: none;
+  }
+
+  .a-wel-bar > span,
+  .a-wel-glass .a-liquid > span {
+    transition: none;
+  }
+}
+
 /* A question that waits for an answer: its own card, so it isn't read as one more setting */
 .a-account-card {
   margin-top: 28px;

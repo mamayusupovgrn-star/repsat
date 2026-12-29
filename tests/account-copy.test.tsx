@@ -89,6 +89,8 @@ describe("what the site says once accounts exist", () => {
     expect(text).toContain("profile-picture address");
     expect(text).toContain("Your name is shown to you only, on your Account page and in the greeting on Today");
     expect(text).toContain("the name you go by");
+    expect(text).toContain("what you said you want to get better at");
+    expect(text).toContain("added to a total without your name");
     expect(text).not.toContain("doesn't show or use them");
     expect(text).toContain("IP address and your browser");
     expect(text).toContain("Supabase");

@@ -12,6 +12,7 @@ import {
   TEST_DATE_STORAGE_KEY,
   TOPIC_ANSWERS_STORAGE_KEY,
   TOPIC_MARKS_STORAGE_KEY,
+  WELCOME_STORAGE_KEY,
   WORDS_STORAGE_KEY,
 } from "../storage/storage-schema";
 import { type Bundle, isValidValue, SYNC_KEYS, type SyncKey } from "./keys";
@@ -110,6 +111,7 @@ function combine(key: SyncKey, local: string, remote: string, before: string | u
     case TEST_DATE_STORAGE_KEY:
     case GOAL_STORAGE_KEY:
     case NAME_STORAGE_KEY:
+    case WELCOME_STORAGE_KEY:
       return local;
     case RUN_HISTORY_STORAGE_KEY:
       return unionNewestFirst(JSON.parse(local), JSON.parse(remote), "runId", MAX_SAVED_RUNS);
@@ -145,6 +147,7 @@ const EMPTY: Partial<Record<SyncKey, string>> = {
   [GOAL_STORAGE_KEY]: "{}",
   [TEST_DATE_STORAGE_KEY]: "",
   [NAME_STORAGE_KEY]: "",
+  [WELCOME_STORAGE_KEY]: "{}",
 };
 
 export interface ReconcileInput {

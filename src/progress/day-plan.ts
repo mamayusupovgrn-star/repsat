@@ -18,6 +18,7 @@ import { isFullTestTime, isLastDays, testToAsk } from "./test-days";
 import { answerTimes, lastGiven, loadTopicAnswers, nextLeft, type SavedTopicAnswers } from "./topic-answers";
 import { otherSection, suggestSection } from "./today";
 import { isMeasured, skillToPractice, tallySkill } from "./weak-skills";
+import { startSection } from "./welcome";
 import { WORDS_A_DAY, wordsToday } from "./words";
 
 export interface PlanStep {
@@ -197,7 +198,8 @@ function dayQuestions(runs: CompletedRunRecord[], now: Date): { steps: PlanStep[
   if (current) return { steps, more: null };
 
   const graded = gradeAll(runs, answers, loadDailyAnswers());
-  const least = suggestSection(runs, now);
+  // What the student asked for comes first, for as long as a section still has to be measured
+  const least = startSection() ?? suggestSection(runs, now);
   const unknown = [least, otherSection(least)].find((section) => !isMeasured(graded, section) && nextSet(runs, section));
   const ask = testToAsk(today);
   const next = nextUp(runs, tests, now, unknown, ask ?? (!unknown && isFullTestTime(today) ? "full" : null));

@@ -15,6 +15,8 @@ export interface Backend {
   signOut(): Promise<void>;
   /** Ends the sign-in on every device. Throws, with this browser still signed in, when the service can't be reached. */
   signOutEverywhere(): Promise<void>;
+  /** Adds how the student heard about the site to the total. The service counts an account once. */
+  tellHeardFrom(answer: string): Promise<void>;
   deleteAccount(): Promise<void>;
   remote(userId: string): RemoteStore;
 }
@@ -132,6 +134,11 @@ export function createBackend(): Backend {
       // Only now: every device's sign-in is ended at the service. A device that is open keeps working until its
       // pass runs out, within the hour.
       await this.signOut();
+    },
+
+    async tellHeardFrom(answer) {
+      const { error } = await client.rpc("tell_heard_from", { answer });
+      if (error) throw new Error(error.message);
     },
 
     async deleteAccount() {

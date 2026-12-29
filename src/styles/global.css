@@ -64,6 +64,7 @@ textarea:focus-visible,
 
 /* Focus is sent to a whole screen, or to an explanation, only to give the keyboard its place: nothing there to press, so no ring */
 main[tabindex="-1"]:focus-visible,
+.a-wel-q[tabindex="-1"]:focus-visible,
 .a-open[tabindex="-1"]:focus-visible {
   outline: none;
 }

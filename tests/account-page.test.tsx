@@ -31,6 +31,8 @@ function renderAt(path: string) {
 
 beforeEach(() => {
   resetSync();
+  // These students answered the welcome questions long ago
+  localStorage.setItem("repsat:v1:welcome", '{"want":[],"done":"2026-12-01"}');
   flags.configured = true;
   flags.email = true;
 });

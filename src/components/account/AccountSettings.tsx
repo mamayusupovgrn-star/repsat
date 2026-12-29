@@ -1,12 +1,13 @@
 import { type ReactNode, type RefObject, useEffect, useId, useRef, useState } from "react";
 import { Link } from "react-router";
-import { CalendarDays, ChartColumn, ChevronDown, SunMoon, Target, UserRound } from "lucide-react";
+import { CalendarDays, ChartColumn, ChevronDown, ListChecks, SunMoon, Target, UserRound } from "lucide-react";
 import { COUNT_URL } from "../../config/counts";
 import { SAT_TEST_DATES } from "../../config/sat-dates";
 import { loadPracticeTests } from "../../practice-test/store";
 import { toIsoDay } from "../../progress/dates";
 import { type Goal, loadGoal, saveGoal, splitGoal } from "../../progress/goal";
 import { loadName, MAX_NAME, saveName } from "../../progress/name";
+import { loadWelcome, saveWelcome, WANT_NAMES, WANTS } from "../../progress/welcome";
 import { countsAnswers, setCountsAnswers } from "../../progress/question-counts";
 import { buildScoreHistory } from "../../progress/score-history";
 import { daysUntilTestDate, loadRunHistory, loadTestDate, saveTestDate } from "../../storage/storage-service";
@@ -95,7 +96,7 @@ function DatePick({ testDate, onChoose }: { testDate: string | null; onChoose: (
 }
 
 /** The student's latest section scores, with the lowest score standing in for a section not taken yet */
-function latestScores(): { rw: number; math: number; scored: boolean } {
+export function latestScores(): { rw: number; math: number; scored: boolean } {
   const history = buildScoreHistory(loadRunHistory().runs, loadPracticeTests());
   const rw = history.rw.at(-1)?.score;
   const math = history.math.at(-1)?.score;
@@ -191,7 +192,10 @@ function NameEdit({ start, chosen, onSave, onCancel }: { start: string; chosen: 
  */
 export function AccountSettings({ googleName = "", onName }: { googleName?: string; onName?: (name: string | null) => void }) {
   const countId = useId();
-  const [open, setOpen] = useState<"name" | "date" | "goal" | null>(null);
+  const [open, setOpen] = useState<"name" | "date" | "goal" | "want" | null>(null);
+  const [welcome, setWelcome] = useState(loadWelcome);
+  const want = welcome?.want ?? [];
+  const wantRow = useRef<HTMLButtonElement>(null);
   const [chosen, setChosen] = useState(loadName);
   const nameRow = useRef<HTMLButtonElement>(null);
   const [testDate, setTestDate] = useState(loadTestDate);
@@ -285,6 +289,33 @@ export function AccountSettings({ googleName = "", onName }: { googleName?: stri
             }}
             onCancel={() => close(goalRow)}
           />
+        </OpenRow>
+        <OpenRow
+          icon={<ListChecks size={18} strokeWidth={1.8} />}
+          title="Working on"
+          value={want.map((one) => WANT_NAMES[one]).join(", ") || "Not set"}
+          open={open === "want"}
+          onToggle={() => setOpen(open === "want" ? null : "want")}
+          rowRef={wantRow}
+          clip
+        >
+          <div className="a-set-dates" role="group" aria-label="Working on">
+            {WANTS.map((one) => (
+              <button
+                key={one}
+                type="button"
+                className="a-set-date"
+                aria-pressed={want.includes(one)}
+                onClick={() => {
+                  saveWelcome({ ...welcome, want: want.includes(one) ? want.filter((other) => other !== one) : [...want, one] });
+                  setWelcome(loadWelcome());
+                }}
+              >
+                {WANT_NAMES[one]}
+              </button>
+            ))}
+          </div>
+          <p className="a-set-note">Pick Reading and Writing or Math, and Today starts with it until Repset has measured your skills.</p>
         </OpenRow>
       </ul>
 

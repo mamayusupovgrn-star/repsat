@@ -80,6 +80,8 @@ export function fakeBackend(options: { user?: Account | null; row?: Row | null }
     nextUser: { id: "u1", email: "a@b.co" } as Account | null,
     /** The sign-in service can't be reached for a sign-out on every device */
     everywhereFails: false,
+    /** The count of how students heard about the site can't be reached */
+    heardFails: false,
     store,
     calls: [] as string[],
     async getUser() {
@@ -103,6 +105,10 @@ export function fakeBackend(options: { user?: Account | null; row?: Row | null }
       if (backend.everywhereFails) throw new TypeError("Failed to fetch");
       backend.calls.push("signOutEverywhere");
       backend.user = null;
+    },
+    async tellHeardFrom(answer: string) {
+      if (backend.heardFails) throw new TypeError("Failed to fetch");
+      backend.calls.push(`heardFrom:${answer}`);
     },
     async deleteAccount() {
       backend.calls.push("deleteAccount");

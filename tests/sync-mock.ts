@@ -36,6 +36,7 @@ export const runtimeMock = {
   forceKeys: vi.fn((_keys: readonly string[]) => {}),
   signOut: vi.fn(async (_keep: boolean, _evenUnsent?: boolean) => true),
   signOutEverywhere: vi.fn(async () => {}),
+  heardFrom: vi.fn((_answer: string) => {}),
   deleteAccount: vi.fn(async () => {}),
 };
 

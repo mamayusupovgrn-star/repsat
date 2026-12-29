@@ -1,5 +1,13 @@
 // Sign-in and background sync, as one small store the pages read with useSync().
-import { ACTIVE_RUN_STORAGE_KEY, GOAL_STORAGE_KEY, NAME_STORAGE_KEY, PRACTICE_TESTS_STORAGE_KEY, TEST_DATE_STORAGE_KEY } from "../storage/storage-schema";
+import {
+  ACTIVE_RUN_STORAGE_KEY,
+  GOAL_STORAGE_KEY,
+  NAME_STORAGE_KEY,
+  PRACTICE_TESTS_STORAGE_KEY,
+  TEST_DATE_STORAGE_KEY,
+  WELCOME_STORAGE_KEY,
+} from "../storage/storage-schema";
+import { HEARD_FROM } from "../progress/welcome";
 import type { Account, Backend } from "./client";
 import { SYNC_CONFIGURED } from "./config";
 import { type RemoteStore, syncOnce } from "./engine";
@@ -13,9 +21,11 @@ import {
   clearSyncState,
   hasLocalChanges,
   loadAccountName,
+  loadHeardFrom,
   loadSyncState,
   markLeftover,
   saveAccountName,
+  saveHeardFrom,
   saveSyncState,
   type SyncState,
   tellCleared,
@@ -125,9 +135,11 @@ const held = (value: string) => !["[]", "{}", ""].includes(value);
 /** True when a bundle holds anything a merge would carry over (a cleared list doesn't count) */
 const hasProgress = (bundle: Bundle) => Object.values(bundle).some(held);
 
-/** True when a bundle holds practice. A test date, a goal or a name on its own is not worth a question. */
-const hasPractice = (bundle: Bundle) =>
-  Object.entries(bundle).some(([key, value]) => !([TEST_DATE_STORAGE_KEY, GOAL_STORAGE_KEY, NAME_STORAGE_KEY] as string[]).includes(key) && held(value));
+/** What a student sets, not what they practiced */
+const SETTINGS: string[] = [TEST_DATE_STORAGE_KEY, GOAL_STORAGE_KEY, NAME_STORAGE_KEY, WELCOME_STORAGE_KEY];
+
+/** True when a bundle holds practice. A test date, a goal, a name or welcome answers on their own are not worth a question. */
+const hasPractice = (bundle: Bundle) => Object.entries(bundle).some(([key, value]) => !SETTINGS.includes(key) && held(value));
 
 /** True when a test is half finished in this browser. It never syncs, but it is still its student's. */
 const hasUnfinishedTest = () => [ACTIVE_RUN_STORAGE_KEY, PRACTICE_TESTS_STORAGE_KEY].some((key) => held(localStorage.getItem(key) ?? ""));
@@ -260,6 +272,8 @@ async function endSession(): Promise<void> {
 function becomeSignedOut(): void {
   dropUser();
   saveAccountName(null);
+  // Not yet counted: the next student at this browser didn't give this answer
+  saveHeardFrom(null);
   set({ signedIn: false, email: null, name: null, provider: null, since: null, status: "off", question: null });
 }
 
@@ -301,6 +315,7 @@ async function resolveUser(): Promise<void> {
     status: snapshot.status === "off" ? "idle" : snapshot.status,
   });
   await sync();
+  void sendHeardFrom();
 }
 
 /** The first meeting of this browser and this account: asks if needed. True when sync may go ahead. */
@@ -507,6 +522,26 @@ export async function signOut(keepProgress: boolean, evenUnsent = false): Promis
     tellCleared();
   }
   return true;
+}
+
+/** Adds the answer to the total. Left in the browser when that fails, and tried again at the next visit. */
+async function sendHeardFrom(): Promise<void> {
+  const answer = loadHeardFrom();
+  const teller = user;
+  if (!answer || !teller) return;
+  try {
+    await (await getBackend()).tellHeardFrom(answer);
+    if (user === teller && loadHeardFrom() === answer) saveHeardFrom(null);
+  } catch {
+    // counted at the next visit
+  }
+}
+
+/** How a signed-in student heard about the site: counted once for the account, without their name */
+export function heardFrom(answer: string): void {
+  if (!(HEARD_FROM as readonly string[]).includes(answer)) return;
+  saveHeardFrom(answer);
+  void sendHeardFrom();
 }
 
 /**

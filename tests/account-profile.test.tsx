@@ -30,6 +30,8 @@ function open(path = "/account") {
 
 beforeEach(() => {
   resetSync();
+  // These students answered the welcome questions long ago
+  localStorage.setItem("repsat:v1:welcome", '{"want":[],"done":"2026-12-01"}');
   flags.counts = true;
   vi.useFakeTimers({ toFake: ["Date"] });
   vi.setSystemTime(new Date(2027, 0, 10, 12));

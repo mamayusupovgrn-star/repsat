@@ -28,6 +28,29 @@ export function saveAccountName(name: string | null): void {
   }
 }
 
+/**
+ * How the student said they heard about the site, until it has been added to the total. It never goes into the
+ * account's progress: the total is kept without names.
+ */
+export const HEARD_FROM_KEY = "repsat:v1:heard-from";
+
+export function loadHeardFrom(): string | null {
+  try {
+    return localStorage.getItem(HEARD_FROM_KEY);
+  } catch {
+    return null;
+  }
+}
+
+export function saveHeardFrom(answer: string | null): void {
+  try {
+    if (answer) localStorage.setItem(HEARD_FROM_KEY, answer);
+    else localStorage.removeItem(HEARD_FROM_KEY);
+  } catch {
+    // storage blocked: the answer isn't counted
+  }
+}
+
 /** What this browser held when a value went up: the point from which later changes are counted */
 export interface SyncPoint {
   /** Fingerprint of each key's value */

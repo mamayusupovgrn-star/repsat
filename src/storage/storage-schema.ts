@@ -12,6 +12,8 @@ export const TEST_DATE_STORAGE_KEY = "repsat:v1:test-date";
 export const GOAL_STORAGE_KEY = "repsat:v1:goal";
 /** What the student asked to be called. Plain text; empty once removed. */
 export const NAME_STORAGE_KEY = "repsat:v1:name";
+/** What the student said in the welcome questions, and the day they finished them */
+export const WELCOME_STORAGE_KEY = "repsat:v1:welcome";
 export const THEME_STORAGE_KEY = "repsat:v1:theme";
 export const ACTIVITY_STORAGE_KEY = "repsat:v1:activity";
 export const MISTAKES_STORAGE_KEY = "repsat:v1:mistakes";

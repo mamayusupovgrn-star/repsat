@@ -2,10 +2,12 @@ import { type FormEvent, type ReactNode, useEffect, useId, useRef, useState } fr
 import { Link, useLocation } from "react-router";
 import { Check, ChevronRight } from "lucide-react";
 import { AccountSettings } from "../components/account/AccountSettings";
+import { Welcome } from "../components/account/Welcome";
 import { usePageMeta } from "../components/app/usePageMeta";
 import { ConfirmDialog } from "../components/exam/ConfirmDialog";
 import { feedbackPath } from "../config/site";
 import { loadName } from "../progress/name";
+import { loadWelcome } from "../progress/welcome";
 import { EMAIL_SIGN_IN } from "../sync/config";
 import {
   answerQuestion,
@@ -111,6 +113,13 @@ export function AccountPage() {
   const [deleting, setDeleting] = useState(false);
   const [everywhere, setEverywhere] = useState(false);
   const [chosen, setChosen] = useState(loadName);
+  const [welcoming, setWelcoming] = useState(false);
+  // Only once the first save is back: a student who answered on another device has their answers by then.
+  // Never over a question about this browser's practice, which has to be settled first.
+  const unmet = sync.signedIn && sync.question === null && sync.lastSyncedAt !== null && loadWelcome()?.done === undefined;
+  // Held on to while the questions are on screen: the last one marks them as done
+  if (unmet && !welcoming) setWelcoming(true);
+  if (!sync.signedIn && welcoming) setWelcoming(false);
   // Google sends a cancelled or failed sign-in back here with the reason in the address
   const [error, setError] = useState(() =>
     new URLSearchParams(`${location.search.slice(1)}&${location.hash.slice(1)}`).has("error") ? "Sign-in didn't finish. Try again." : "",
@@ -282,6 +291,21 @@ export function AccountPage() {
     memberSince(sync.since),
   ].filter(Boolean);
   const asking = sync.question !== null || signingOut !== "no";
+
+  if (welcoming && sync.question === null) {
+    return (
+      <div className="a-page a-account">
+        <Welcome
+          googleName={googleName}
+          onClose={() => {
+            // The questions may have saved a name
+            setChosen(loadName());
+            setWelcoming(false);
+          }}
+        />
+      </div>
+    );
+  }
 
   return (
     <div className="a-page a-account">

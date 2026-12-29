@@ -5,9 +5,10 @@ import {
   GOAL_STORAGE_KEY,
   NAME_STORAGE_KEY,
   TEST_DATE_STORAGE_KEY,
+  WELCOME_STORAGE_KEY,
 } from "../src/storage/storage-schema";
 import * as runtime from "../src/sync/runtime";
-import { CLEARED_KEY, clearLocalProgress, clearSyncState, loadAccountName, loadSyncState, saveAccountName, saveSyncState, SYNC_STATE_KEY, type SyncState } from "../src/sync/state";
+import { CLEARED_KEY, clearLocalProgress, clearSyncState, HEARD_FROM_KEY, loadAccountName, loadSyncState, saveAccountName, saveSyncState, SYNC_STATE_KEY, type SyncState } from "../src/sync/state";
 import { startOver } from "../src/sync/start-over";
 import { fakeBackend, runs } from "./sync-helpers";
 
@@ -143,6 +144,52 @@ describe("sync runtime", () => {
     await runtime.start({ force: true });
     expect(runtime.getSnapshot()).toMatchObject({ signedIn: true, question: null });
     expect(backend.store.row!.doc.keys[NAME_STORAGE_KEY]).toBe("Sam Lee");
+  });
+
+  it("does not ask about welcome answers on their own, and takes them to the account", async () => {
+    localStorage.setItem(WELCOME_STORAGE_KEY, '{"want":["math"],"done":"2027-01-10"}');
+    const backend = fakeBackend({ user: U1, row: row({ [H]: runs(["theirs", 20]) }) });
+    boot(backend);
+    await runtime.start({ force: true });
+    expect(runtime.getSnapshot()).toMatchObject({ signedIn: true, question: null });
+    expect(backend.store.row!.doc.keys[WELCOME_STORAGE_KEY]).toBe('{"want":["math"],"done":"2027-01-10"}');
+  });
+
+  it("sends how the student heard about Repset at once, and keeps no copy", async () => {
+    const backend = fakeBackend();
+    signedIn(backend);
+    await runtime.start();
+    runtime.heardFrom("friend");
+    await vi.waitFor(() => expect(backend.calls).toContain("heardFrom:friend"));
+    await vi.waitFor(() => expect(localStorage.getItem(HEARD_FROM_KEY)).toBeNull());
+    expect(JSON.stringify(backend.store.row?.doc ?? {})).not.toContain("friend");
+  });
+
+  it("sends it on the next visit when it couldn't be sent, and never an answer the app doesn't offer", async () => {
+    const backend = fakeBackend();
+    signedIn(backend);
+    backend.heardFails = true;
+    await runtime.start();
+    runtime.heardFrom("youtube");
+    runtime.heardFrom("my uncle");
+    await vi.waitFor(() => expect(localStorage.getItem(HEARD_FROM_KEY)).toBe("youtube"));
+    backend.heardFails = false;
+    // The next visit: the page loads afresh
+    boot(backend);
+    await runtime.start();
+    await vi.waitFor(() => expect(backend.calls).toContain("heardFrom:youtube"));
+    await vi.waitFor(() => expect(localStorage.getItem(HEARD_FROM_KEY)).toBeNull());
+    expect(backend.calls.filter((call) => call.startsWith("heardFrom"))).toEqual(["heardFrom:youtube"]);
+  });
+
+  it("drops an unsent answer at sign-out: the next student here didn't give it", async () => {
+    const backend = fakeBackend();
+    signedIn(backend);
+    backend.heardFails = true;
+    await runtime.start();
+    runtime.heardFrom("search");
+    await runtime.signOut(true);
+    expect(localStorage.getItem(HEARD_FROM_KEY)).toBeNull();
   });
 
   it("brings the name chosen on another device", async () => {

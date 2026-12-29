@@ -95,7 +95,7 @@ export function PrivacyPage() {
             </li>
             <li>
               <strong>Your progress:</strong> your finished practice sets and practice tests with the answers you gave, your
-              mistakes list and the ones you learned, your answers, marks and highlights in topic practice, the days you practiced, your daily-question answers, the words you learned, your test date, your goal score and the name you go by. A test you are in the
+              mistakes list and the ones you learned, your answers, marks and highlights in topic practice, the days you practiced, your daily-question answers, the words you learned, your test date, your goal score, the name you go by and what you said you want to get better at. A test you are in the
               middle of, and your light or dark theme, stay on the device.
             </li>
             <li>
@@ -111,6 +111,10 @@ export function PrivacyPage() {
             In your browser, signing in also keeps a sign-in token, which keeps you signed in until you sign out, and
             your account&apos;s ID, a code made from your email address, a note of what has already synced, and the name
             Google sent, which is taken out when you sign out.
+          </p>
+          <p>
+            If you answer &ldquo;How did you hear about Repset?&rdquo; after signing in, your answer is added to a total
+            without your name. Your account only notes that you answered, so that you are counted once.
           </p>
           <p>
             Repset does not sell this data, show ads against it, or share your answers with anyone. Other students cannot

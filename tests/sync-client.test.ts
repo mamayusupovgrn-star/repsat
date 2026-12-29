@@ -9,6 +9,7 @@ const auth = vi.hoisted(() => ({
   server: { data: { user: null as { id: string; email: string } | null }, error: null as unknown },
   signOut: vi.fn(async (_options?: unknown): Promise<{ error: unknown }> => auth.out),
   signInWithOAuth: vi.fn(async (_options: unknown) => ({ error: null })),
+  rpc: vi.fn(async (_name: string, _args?: unknown): Promise<{ error: { message: string } | null }> => ({ error: null })),
 }));
 
 vi.mock("../src/sync/config", () => ({ SUPABASE_URL: "https://accounts.test", SUPABASE_KEY: "k" }));
@@ -21,6 +22,7 @@ vi.mock("@supabase/supabase-js", async (importOriginal) => ({
       signOut: auth.signOut,
       signInWithOAuth: auth.signInWithOAuth,
     },
+    rpc: auth.rpc,
   }),
 }));
 
@@ -50,6 +52,19 @@ describe("Google sign-in", () => {
     vi.stubGlobal("fetch", () => Promise.reject(new TypeError("Failed to fetch")));
     await expect(createBackend().signInWithGoogle("https://x.test/account")).rejects.toThrow("Failed to fetch");
     expect(auth.signInWithOAuth).not.toHaveBeenCalled();
+  });
+});
+
+describe("telling how the student heard about Repset", () => {
+  it("adds the answer to the total through the one function the service offers for it", async () => {
+    auth.rpc.mockClear();
+    await createBackend().tellHeardFrom("friend");
+    expect(auth.rpc).toHaveBeenCalledWith("tell_heard_from", { answer: "friend" });
+  });
+
+  it("says so when it wasn't counted", async () => {
+    auth.rpc.mockResolvedValueOnce({ error: { message: "Failed to fetch" } });
+    await expect(createBackend().tellHeardFrom("friend")).rejects.toThrow("Failed to fetch");
   });
 });
 

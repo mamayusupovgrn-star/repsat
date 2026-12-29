@@ -1,5 +1,6 @@
 import { parseGoal } from "../progress/goal";
 import { isName } from "../progress/name";
+import { parseWelcome } from "../progress/welcome";
 import {
   ACTIVITY_STORAGE_KEY,
   DAILY_STORAGE_KEY,
@@ -12,6 +13,7 @@ import {
   TEST_DATE_STORAGE_KEY,
   TOPIC_ANSWERS_STORAGE_KEY,
   TOPIC_MARKS_STORAGE_KEY,
+  WELCOME_STORAGE_KEY,
   WORDS_STORAGE_KEY,
 } from "../storage/storage-schema";
 import { isValidCompletedRunRecord } from "../storage/storage-service";
@@ -30,6 +32,7 @@ export const SYNC_KEYS = [
   TEST_DATE_STORAGE_KEY,
   GOAL_STORAGE_KEY,
   NAME_STORAGE_KEY,
+  WELCOME_STORAGE_KEY,
 ] as const;
 
 export type SyncKey = (typeof SYNC_KEYS)[number];
@@ -57,6 +60,8 @@ export function isValidValue(key: SyncKey, value: string): boolean {
   if (key === GOAL_STORAGE_KEY) return value === "{}" || parseGoal(value) !== null;
   // Plain text too; an empty name is a removed one
   if (key === NAME_STORAGE_KEY) return isName(value);
+  // Empty when deliberately cleared
+  if (key === WELCOME_STORAGE_KEY) return value === "{}" || parseWelcome(value) !== null;
   const parsed = parse(value);
   if (key === RUN_HISTORY_STORAGE_KEY) return Array.isArray(parsed) && parsed.every(isValidCompletedRunRecord);
   if (key === PRACTICE_TESTS_STORAGE_KEY) return Array.isArray(parsed);
