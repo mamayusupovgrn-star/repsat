@@ -382,7 +382,7 @@
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Choice B is correct. The probability that the coin lands heads up is $\\frac{1}{2}$. The numbers greater than $4$ on the cube are $5$ and $6$, so the probability of rolling one of them is $\\frac{2}{6} = \\frac{1}{3}$. The coin and the cube don't affect each other, so the probability that both happen is the product: $\\frac{1}{2} \\cdot \\frac{1}{3} = \\frac{1}{6}$.\n\nChoice A is incorrect. This counts only $6$ as greater than $4$, which gives $\\frac{1}{2} \\cdot \\frac{1}{6} = \\frac{1}{12}$. The number $5$ is also greater than $4$.\n\nChoice C is incorrect. This is the probability for the number cube alone. It doesn't include the probability that the coin lands heads up.\n\nChoice D is incorrect. This adds $\\frac{1}{2} + \\frac{1}{3}$. For two independent events that must both happen, multiply the probabilities instead of adding them."
+      "explanation": "Choice B is correct. The coin can land in $2$ ways and the cube in $6$ ways, so there are $2(6) = 12$ equally likely results. The numbers greater than $4$ are $5$ and $6$, so $2$ of the results have what is asked for: heads and $5$, and heads and $6$. The probability is $\\frac{2}{12} = \\frac{1}{6}$.\n\nChoice A is incorrect. This counts only heads and $6$. The number $5$ is also greater than $4$.\n\nChoice C is incorrect. This is the probability for the number cube alone. The coin must also land heads up.\n\nChoice D is incorrect. This adds the probability of heads, $\\frac{1}{2}$, and the probability of a number greater than $4$, $\\frac{1}{3}$. Only $2$ of the $12$ results have both."
     },
     {
       "id": "M-1005",
@@ -1367,33 +1367,33 @@
       "explanation": "Choice D is correct. The three probabilities add to $1$, so the probability of selecting a red tile is $1 - \\frac{1}{3} - \\frac{2}{5} = \\frac{15}{15} - \\frac{5}{15} - \\frac{6}{15} = \\frac{4}{15}$. If $n$ is the number of tiles in the bag, then $\\frac{12}{n} = \\frac{4}{15}$, so $4n = 180$ and $n = 45$.\n\nChoice A is incorrect. This is the number of green tiles, $\\frac{2}{5} \\cdot 45 = 18$, not the total number of tiles.\n\nChoice B is incorrect. This is $12 \\div \\frac{2}{5}$, which treats $\\frac{2}{5}$ as the probability of selecting a red tile.\n\nChoice C is incorrect. This is $12 \\div \\frac{1}{3}$, which treats $\\frac{1}{3}$ as the probability of selecting a red tile."
     },
     {
-      "id": "M-0319",
+      "id": "M-1924",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "Probability and conditional probability",
       "difficulty": "medium",
       "type": "mcq",
-      "prompt": "At a coffee roaster, a batch from Machine P passes a quality check with probability $0.9$, and a batch from Machine Q passes with probability $0.8$. The results for the two machines are independent. If one batch from each machine is checked, what is the probability that exactly one batch passes?",
+      "prompt": "A rectangular floor is $12$ feet long and $10$ feet wide. Two square rugs lie flat on the floor and do not overlap. One rug has sides of $4$ feet, and the other has sides of $6$ feet. If a point on the floor is selected at random, what is the probability that the point is NOT under a rug?",
       "choices": [
         {
           "id": "A",
-          "text": "$0.08$"
+          "text": "$\\frac{3}{10}$"
         },
         {
           "id": "B",
-          "text": "$0.18$"
+          "text": "$\\frac{13}{30}$"
         },
         {
           "id": "C",
-          "text": "$0.26$"
+          "text": "$\\frac{17}{30}$"
         },
         {
           "id": "D",
-          "text": "$0.72$"
+          "text": "$\\frac{7}{10}$"
         }
       ],
       "correctAnswer": "C",
-      "explanation": "Choice C is correct. Exactly one batch can pass in two ways, and they can't both happen. Machine P's batch passes and Machine Q's fails with probability $0.9 \\cdot (1 - 0.8) = 0.9 \\cdot 0.2 = 0.18$. Machine P's batch fails and Machine Q's passes with probability $(1 - 0.9) \\cdot 0.8 = 0.1 \\cdot 0.8 = 0.08$. Each probability is a product because the results for the two machines are independent. Adding the two cases gives $0.18 + 0.08 = 0.26$.\n\nChoice A is incorrect. This is $0.1 \\cdot 0.8$, which counts only the case where Machine P's batch fails and Machine Q's passes.\n\nChoice B is incorrect. This is $0.9 \\cdot 0.2$, which counts only the case where Machine P's batch passes and Machine Q's fails.\n\nChoice D is incorrect. This is $0.9 \\cdot 0.8$, the probability that both batches pass."
+      "explanation": "Choice C is correct. The area of the floor is $12(10) = 120$ square feet. The rugs cover $4^2 + 6^2 = 16 + 36 = 52$ square feet, so $120 - 52 = 68$ square feet are not covered. The probability is $\\frac{68}{120} = \\frac{17}{30}$.\n\nChoice A is incorrect. This is $\\frac{36}{120}$, the probability that the point is under the larger rug.\n\nChoice B is incorrect. This is $\\frac{52}{120}$, the probability that the point is under one of the rugs.\n\nChoice D is incorrect. This is $\\frac{84}{120}$. It subtracts only the area of the larger rug."
     },
     {
       "id": "M-0320",
@@ -2026,33 +2026,71 @@
       "explanation": "There are $27 + 18 + 15 = 60$ grade $10$ students in the table. Of these, $18 + 15 = 33$ do not study Spanish. The probability is $\\frac{33}{60} = \\frac{11}{20}$, or $0.55$."
     },
     {
-      "id": "M-1666",
+      "id": "M-1925",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "Probability and conditional probability",
       "difficulty": "medium",
       "type": "mcq",
-      "prompt": "Each time a certain game is played, the probability of winning is $\\frac{1}{5}$, and the result of each game does not depend on the results of the other games. If the game is played $2$ times, what is the probability of winning at least once?",
+      "prompt": "The table shows how many siblings each of the $40$ students in a class has. If one of the students who have at least one sibling is selected at random, what is the probability that this student has at least $3$ siblings?",
+      "assets": [
+        {
+          "id": "M-1925-T1",
+          "kind": "table",
+          "title": "Siblings of the students in a class",
+          "altText": "A table with two columns: number of siblings and number of students. 0 siblings: 8 students. 1 sibling: 14. 2 siblings: 12. 3 siblings: 4. 4 siblings: 2.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Siblings of 40 students",
+            "headers": [
+              "Number of siblings",
+              "Number of students"
+            ],
+            "rows": [
+              [
+                "0",
+                "8"
+              ],
+              [
+                "1",
+                "14"
+              ],
+              [
+                "2",
+                "12"
+              ],
+              [
+                "3",
+                "4"
+              ],
+              [
+                "4",
+                "2"
+              ]
+            ]
+          }
+        }
+      ],
       "choices": [
         {
           "id": "A",
-          "text": "$\\frac{1}{25}$"
+          "text": "$\\frac{3}{20}$"
         },
         {
           "id": "B",
-          "text": "$\\frac{9}{25}$"
+          "text": "$\\frac{3}{16}$"
         },
         {
           "id": "C",
-          "text": "$\\frac{2}{5}$"
+          "text": "$\\frac{3}{8}$"
         },
         {
           "id": "D",
-          "text": "$\\frac{16}{25}$"
+          "text": "$\\frac{9}{16}$"
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Choice B is correct. The probability of not winning a game is $1 - \\frac{1}{5} = \\frac{4}{5}$, so the probability of not winning either game is $\\frac{4}{5} \\cdot \\frac{4}{5} = \\frac{16}{25}$. The probability of winning at least once is $1 - \\frac{16}{25} = \\frac{9}{25}$.\n\nChoice A is incorrect. This is the probability of winning both games.\n\nChoice C is incorrect. This is $\\frac{1}{5} + \\frac{1}{5}$. It counts the result of winning both games twice.\n\nChoice D is incorrect. This is the probability of not winning either game."
+      "explanation": "Choice B is correct. There are $40 - 8 = 32$ students who have at least one sibling. Of these, $4 + 2 = 6$ have at least $3$ siblings. The probability is $\\frac{6}{32} = \\frac{3}{16}$.\n\nChoice A is incorrect. This is $\\frac{6}{40}$. It divides by all the students, but the student is selected only from those who have at least one sibling.\n\nChoice C is incorrect. This is $\\frac{12}{32}$, the probability that the student has exactly $2$ siblings.\n\nChoice D is incorrect. This is $\\frac{18}{32}$, the probability that the student has at least $2$ siblings."
     },
     {
       "id": "M-1667",
@@ -2140,33 +2178,22 @@
       "explanation": "Choice B is correct. The number of passengers who reserved a seat is $\\frac{5}{8}(240) = 150$, and $0.40(150) = 60$ of them have a suitcase. So $240 - 150 = 90$ passengers did not reserve a seat, and $90 - 60 = 30$ of these have a suitcase. The probability is $\\frac{30}{90} = \\frac{1}{3}$.\n\nChoice A is incorrect. This is $\\frac{30}{240}$, which uses all the passengers instead of only those who did not reserve a seat.\n\nChoice C is incorrect. This is $\\frac{90}{240}$, the probability that a passenger selected at random from the whole train has a suitcase.\n\nChoice D is incorrect. This is the probability that a passenger who reserved a seat does not have a suitcase."
     },
     {
-      "id": "M-1735",
+      "id": "M-1926",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "Probability and conditional probability",
       "difficulty": "medium",
-      "type": "mcq",
-      "prompt": "For one weekend, the probability of rain on Saturday is $0.3$, and the probability of rain on Sunday is $0.4$. Whether it rains on one of these days does not depend on whether it rains on the other. What is the probability that it rains on at least one of the two days?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$0.12$"
-        },
-        {
-          "id": "B",
-          "text": "$0.42$"
-        },
-        {
-          "id": "C",
-          "text": "$0.58$"
-        },
-        {
-          "id": "D",
-          "text": "$0.70$"
-        }
-      ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is correct. The probability of no rain on Saturday is $1 - 0.3 = 0.7$, and the probability of no rain on Sunday is $1 - 0.4 = 0.6$. The two days are independent, so the probability of no rain on both days is $(0.7)(0.6) = 0.42$. The probability of rain on at least one day is $1 - 0.42 = 0.58$.\n\nChoice A is incorrect. This is $(0.3)(0.4)$, the probability that it rains on both days.\n\nChoice B is incorrect. This is $(0.7)(0.6)$, the probability that it does not rain on either day.\n\nChoice D is incorrect. This is $0.3 + 0.4$, which counts the chance of rain on both days twice."
+      "type": "grid-in",
+      "prompt": "A raffle had $200$ tickets, and the probability that a ticket selected at random was a winning ticket was $\\frac{3}{20}$. Then $50$ more tickets were added to the raffle, and $5$ of the added tickets are winning tickets. If one of the tickets is now selected at random, what is the probability that it is a winning ticket?",
+      "acceptedAnswers": {
+        "exactRational": "7/50",
+        "acceptedDecimals": [
+          "0.14",
+          ".14"
+        ],
+        "displayAnswer": "7/50"
+      },
+      "explanation": "At first, there were $\\frac{3}{20}(200) = 30$ winning tickets. After the $50$ tickets are added, there are $30 + 5 = 35$ winning tickets among $200 + 50 = 250$ tickets. The probability is $\\frac{35}{250} = \\frac{7}{50}$, or $0.14$."
     },
     {
       "id": "M-1736",
@@ -2328,33 +2355,33 @@
       "explanation": "Choice A is correct. Since the probability that a plot is a raised bed is $\\frac{2}{5}$, there are $\\frac{2}{5}(60) = 24$ raised-bed plots, so there are $60 - 24 = 36$ in-ground plots. There are $32$ vegetable plots, and $18$ of them are raised beds, so $32 - 18 = 14$ vegetable plots are in-ground. Choosing only from the $36$ in-ground plots, the probability of a vegetable plot is $\\frac{14}{36} = \\frac{7}{18}$.\n\nChoice B is incorrect. This is $\\frac{14}{32}$, the probability that a vegetable plot is in-ground. The condition is reversed: the plot is chosen from the in-ground plots, not from the vegetable plots.\n\nChoice C is incorrect. This is $\\frac{22}{36}$, the probability that an in-ground plot is a flower plot, not a vegetable plot.\n\nChoice D is incorrect. This is $\\frac{14}{22}$, which compares the in-ground vegetable plots with the in-ground flower plots. A probability divides by all $36$ in-ground plots."
     },
     {
-      "id": "M-0322",
+      "id": "M-1927",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "Probability and conditional probability",
       "difficulty": "hard",
       "type": "mcq",
-      "prompt": "A print shop runs a job on two presses at the same time. Press B is twice as likely as press A to jam during the job, and the presses jam independently of each other. The probability that neither press jams is $0.72$. What is the probability that exactly one of the presses jams during the job?",
+      "prompt": "If one of the books in a library is selected at random, the probability that it is fiction is $\\frac{5}{8}$. If one of the fiction books is selected at random, the probability that it is checked out is $\\frac{1}{5}$. If one of the checked-out books is selected at random, the probability that it is fiction is $\\frac{3}{4}$. If one of the books that are NOT fiction is selected at random, what is the probability that it is checked out?",
       "choices": [
         {
           "id": "A",
-          "text": "$0.02$"
+          "text": "$\\frac{1}{24}$"
         },
         {
           "id": "B",
-          "text": "$0.26$"
+          "text": "$\\frac{1}{9}$"
         },
         {
           "id": "C",
-          "text": "$0.28$"
+          "text": "$\\frac{1}{6}$"
         },
         {
           "id": "D",
-          "text": "$0.30$"
+          "text": "$\\frac{1}{4}$"
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Choice B is correct. Let $p$ be the probability that press A jams, so press B jams with probability $2p$. Because the presses jam independently, the probability that neither jams is $(1 - p)(1 - 2p) = 0.72$. Expanding gives $1 - 3p + 2p^2 = 0.72$, or $2p^2 - 3p + 0.28 = 0$. Multiplying by $50$ gives $100p^2 - 150p + 14 = 0$, which factors as $(10p - 1)(10p - 14) = 0$. So $p = 0.1$ or $p = 1.4$, and since a probability can't be greater than $1$, $p = 0.1$. Press A jams with probability $0.1$ and press B with probability $0.2$. Exactly one press jams when A jams and B doesn't, with probability $0.1(0.8) = 0.08$, or when B jams and A doesn't, with probability $0.2(0.9) = 0.18$. So the probability is $0.08 + 0.18 = 0.26$.\n\nChoice A is incorrect. This is $0.1(0.2) = 0.02$, the probability that both presses jam.\n\nChoice C is incorrect. This is $1 - 0.72 = 0.28$, the probability that at least one press jams. That includes the $0.02$ probability that both presses jam.\n\nChoice D is incorrect. This is $0.1 + 0.2 = 0.30$, the sum of the two jam probabilities. Adding them counts the case where both presses jam twice."
+      "explanation": "Choice B is correct. Suppose that the library has $240$ books. Then $\\frac{5}{8}(240) = 150$ are fiction and $90$ are not. Of the fiction books, $\\frac{1}{5}(150) = 30$ are checked out. These are $\\frac{3}{4}$ of all the checked-out books, so $\\frac{30}{\\frac{3}{4}} = 40$ books are checked out in all, and $40 - 30 = 10$ of them are not fiction. The probability is $\\frac{10}{90} = \\frac{1}{9}$. The result is the same for any total number of books.\n\nChoice A is incorrect. This is $\\frac{10}{240}$, the probability that a book selected from the whole library is checked out and not fiction.\n\nChoice C is incorrect. This is $\\frac{40}{240}$, the probability that a book selected from the whole library is checked out.\n\nChoice D is incorrect. This is $\\frac{10}{40}$, the probability that a checked-out book is not fiction."
     },
     {
       "id": "M-0323",
@@ -3116,7 +3143,7 @@
         }
       ],
       "correctAnswer": "D",
-      "explanation": "Choice D is correct. The product is a multiple of $3$ if at least one of the two numbers is $3$ or $6$. For each cube, the probability of rolling a number other than $3$ or $6$ is $\\frac{4}{6} = \\frac{2}{3}$. The probability that this happens on both cubes is $\\frac{2}{3} \\cdot \\frac{2}{3} = \\frac{4}{9}$. So the probability that the product is a multiple of $3$ is $1 - \\frac{4}{9} = \\frac{5}{9}$.\n\nChoice A is incorrect. This is the probability that both numbers are multiples of $3$. Only one of them needs to be.\n\nChoice B is incorrect. This is the probability that the number on the first cube is a multiple of $3$. It does not take into account the second cube.\n\nChoice C is incorrect. This is the probability that the product is NOT a multiple of $3$."
+      "explanation": "Choice D is correct. There are $6(6) = 36$ equally likely results. The product is a multiple of $3$ if at least one of the two numbers is $3$ or $6$. Each cube has $4$ other numbers, $1$, $2$, $4$, and $5$, so in $4(4) = 16$ of the results neither number is $3$ or $6$. That leaves $36 - 16 = 20$ results, and the probability is $\\frac{20}{36} = \\frac{5}{9}$.\n\nChoice A is incorrect. This is the probability that both numbers are multiples of $3$. Only one of them needs to be.\n\nChoice B is incorrect. This is the probability that the number on the first cube is a multiple of $3$. It does not take into account the second cube.\n\nChoice C is incorrect. This is the probability that the product is NOT a multiple of $3$."
     },
     {
       "id": "M-1669",
@@ -3165,33 +3192,21 @@
       "explanation": "Suppose that the company receives $1{,}000$ emails. Then $200$ are spam and $800$ are not. The filter marks $0.9(200) = 180$ of the spam emails. These are $\\frac{3}{4}$ of all the marked emails, so $180 \\div \\frac{3}{4} = 240$ emails are marked in all. So $240 - 180 = 60$ of the emails that are not spam are marked. This is $\\frac{60}{800} = 7.5\\%$ of them, so $k = 7.5$."
     },
     {
-      "id": "M-1671",
+      "id": "M-1928",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "Probability and conditional probability",
       "difficulty": "hard",
-      "type": "mcq",
-      "prompt": "Box 1 contains $3$ red balls and $5$ blue balls. Box 2 contains $x$ red balls and $4$ blue balls. The boxes contain no other balls. If one ball is selected at random from each box, the probability that both balls are red is $\\frac{1}{4}$. What is the value of $x$?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$2$"
-        },
-        {
-          "id": "B",
-          "text": "$4$"
-        },
-        {
-          "id": "C",
-          "text": "$8$"
-        },
-        {
-          "id": "D",
-          "text": "$12$"
-        }
-      ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is correct. The probability of selecting a red ball is $\\frac{3}{8}$ from box 1 and $\\frac{x}{x + 4}$ from box 2. The two selections are independent, so $\\frac{3}{8} \\cdot \\frac{x}{x + 4} = \\frac{1}{4}$. Multiplying both sides by $\\frac{8}{3}$ gives $\\frac{x}{x + 4} = \\frac{2}{3}$. So $3x = 2x + 8$ and $x = 8$.\n\nChoice A is incorrect. If $x = 2$, the probability is $\\frac{3}{8} \\cdot \\frac{2}{6} = \\frac{1}{8}$.\n\nChoice B is incorrect. If $x = 4$, the probability is $\\frac{3}{8} \\cdot \\frac{4}{8} = \\frac{3}{16}$.\n\nChoice D is incorrect. This is the total number of balls in box 2, not the number of red balls."
+      "type": "grid-in",
+      "prompt": "Two circles have the same center. The radius of the larger circle is $6$ inches greater than the radius of the smaller circle. If a point inside the larger circle is selected at random, the probability that the point is outside the smaller circle is $\\frac{16}{25}$. The area of the smaller circle is $k\\pi$ square inches. What is the value of $k$?",
+      "acceptedAnswers": {
+        "exactRational": "81",
+        "acceptedDecimals": [
+          "81"
+        ],
+        "displayAnswer": "81"
+      },
+      "explanation": "The probability that the point is inside the smaller circle is $1 - \\frac{16}{25} = \\frac{9}{25}$. This is the area of the smaller circle divided by the area of the larger circle, so $\\frac{\\pi r^2}{\\pi (r + 6)^2} = \\frac{9}{25}$, where $r$ is the radius of the smaller circle. Both radii are positive, so $\\frac{r}{r + 6} = \\frac{3}{5}$. Then $5r = 3r + 18$, and $r = 9$. The area of the smaller circle is $\\pi(9)^2 = 81\\pi$, so $k = 81$."
     },
     {
       "id": "M-1797",

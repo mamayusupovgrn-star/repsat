@@ -443,7 +443,7 @@
       "skill": "Inference from sample statistics and margin of error",
       "difficulty": "easy",
       "type": "grid-in",
-      "prompt": "Based on a random sample of the oranges picked at a grove one day, the mean mass of all the oranges picked that day is estimated to be $182$ grams, with an associated margin of error of $6$ grams. What is the least plausible value, in grams, for the mean mass of all the oranges picked that day?",
+      "prompt": "Based on a random sample of the oranges picked at a grove one day, the mean mass of all the oranges picked that day is estimated to be $182$ grams, with an associated margin of error of $6$ grams. What is the smallest plausible value, in grams, for the mean mass of all the oranges picked that day?",
       "acceptedAnswers": {
         "exactRational": "176",
         "acceptedDecimals": [
@@ -451,7 +451,7 @@
         ],
         "displayAnswer": "176"
       },
-      "explanation": "The plausible values are within one margin of error of the estimate. The least of them is the estimate minus the margin of error: $182 - 6 = 176$."
+      "explanation": "The plausible values are within one margin of error of the estimate. The smallest of them is the estimate minus the margin of error: $182 - 6 = 176$."
     },
     {
       "id": "M-1243",

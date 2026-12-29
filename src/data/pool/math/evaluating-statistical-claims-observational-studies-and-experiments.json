@@ -3005,33 +3005,33 @@
       "explanation": "Choice B is correct. In the sample, $90 + 70 = 160$ members take classes, and $90$ of them are under $40$. That is $\\frac{90}{160} = 56.25\\%$, which is more than half. Because the sample is random, it supports this conclusion about all the members who take classes.\n\nChoice A is incorrect. In the sample, $\\frac{90}{300} = 30\\%$ of the members under $40$ take classes, but $\\frac{70}{200} = 35\\%$ of the members $40$ or older do. More members under $40$ take classes only because the sample has more members under $40$.\n\nChoice C is incorrect. In the sample, only $\\frac{70}{200} = 35\\%$ of the members $40$ or older take classes.\n\nChoice D is incorrect. The members were not assigned at random to an age group, so the sample cannot show that age causes a difference. Other differences between the groups could explain it."
     },
     {
-      "id": "M-1639",
+      "id": "M-1919",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "Evaluating statistical claims: observational studies and experiments",
       "difficulty": "hard",
       "type": "mcq",
-      "prompt": "In an experiment, $200$ adults were assigned at random to read the same article in one of two fonts. The mean reading time was shorter for font A than for font B, and the difference was statistically significant. Which of the following is the best interpretation of the statement that the difference was statistically significant?",
+      "prompt": "To test a running program, a coach randomly assigned $300$ volunteers to two groups of $150$. The people in one group were asked to follow the program for three months, but $70$ of them quit early. The people in the other group trained as usual. At the end, all $300$ people ran the same race. Which comparison of mean race times gives the best evidence about whether being assigned to the program causes faster times?",
       "choices": [
         {
           "id": "A",
-          "text": "The difference is large enough to be important in daily life."
+          "text": "The $80$ people who finished the program and the $150$ people who trained as usual"
         },
         {
           "id": "B",
-          "text": "Every one of the adults who read in font A finished faster than every adult who read in font B."
+          "text": "The $80$ people who finished the program and the $70$ people who quit early"
         },
         {
           "id": "C",
-          "text": "The $200$ adults represent all adults."
+          "text": "The $80$ people who finished the program and the $220$ other people"
         },
         {
           "id": "D",
-          "text": "The difference is greater than would be expected from chance in the random assignment alone."
+          "text": "The $150$ people assigned to the program and the $150$ people who trained as usual"
         }
       ],
       "correctAnswer": "D",
-      "explanation": "Choice D is correct. Even if the font had no effect, the two groups would probably have slightly different mean times because of chance in how the adults were assigned. A statistically significant difference is one that is too large to be reasonably explained by that chance alone.\n\nChoice A is incorrect. A difference can be statistically significant and still be too small to matter in daily life.\n\nChoice B is incorrect. The statement is about the difference between the means. Some adults in one group may have been slower than some adults in the other group.\n\nChoice C is incorrect. Whether the adults represent all adults depends on how they were selected, not on whether the difference is significant."
+      "explanation": "Choice D is correct. The random assignment made these two groups of $150$ alike, on average, before the program began. So if their mean times differ by more than chance would explain, the difference can be attributed to being assigned to the program. This is true only if everyone stays in the group to which that person was assigned.\n\nChoice A is incorrect. The $80$ people who finished may have been fitter or more determined than those who quit, so they may have been faster even without the program.\n\nChoice B is incorrect. The people themselves decided whether to finish or quit. They were not assigned at random to do so, so the two groups may differ in other ways.\n\nChoice C is incorrect. The $220$ other people include those who quit the program. The $80$ people who finished were not chosen at random, so the two groups may differ in other ways."
     },
     {
       "id": "M-1640",

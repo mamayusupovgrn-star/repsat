@@ -247,16 +247,16 @@
       "explanation": "Choice B is correct. The median of $25$ values is the $13$th value when the values are listed in order. The first bar shows $8$ jobs with $10$ to $20$ pages, so these are the $1$st through $8$th values. The second bar shows $6$ jobs with $20$ to $30$ pages, so these are the $9$th through $14$th values. The $13$th value is in this group, so the median is in the interval from $20$ to $30$ pages.\n\nChoice A is incorrect. This interval has the tallest bar, so it has the most jobs, but it holds only the first $8$ of the $25$ values in order.\n\nChoice C is incorrect. This is the middle interval on the horizontal axis. The median depends on how many jobs are in each interval, not on where the interval sits on the axis.\n\nChoice D is incorrect. The height of this bar, $5$, is the median of the five bar heights. The median of the data comes from counting jobs in order, not from finding the median of the bar heights."
     },
     {
-      "id": "M-0248",
+      "id": "M-1920",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "One-variable data: distributions and measures of center and spread",
       "difficulty": "easy",
       "type": "grid-in",
-      "prompt": "The box plot summarizes the amount of data used last month by each of $40$ customers on a phone data plan. What is the interquartile range of the amounts, in gigabytes?",
+      "prompt": "The box plot summarizes the amount of data used last month by each of $40$ customers on a phone data plan. What is the range of the amounts, in gigabytes?",
       "assets": [
         {
-          "id": "M-0248-SVG1",
+          "id": "M-1920-SVG1",
           "kind": "svg",
           "title": "Data Used Last Month",
           "altText": "Box plot titled Data Used Last Month. The horizontal axis is labeled Data used (gigabytes) and runs from 0 to 24 with tick marks every 2. The left whisker starts at the minimum, 2. The box starts at the first quartile, 6. The line inside the box is at the median, 9. The box ends at the third quartile, 14. The right whisker ends at the maximum, 22.",
@@ -265,13 +265,13 @@
         }
       ],
       "acceptedAnswers": {
-        "exactRational": "8",
+        "exactRational": "20",
         "acceptedDecimals": [
-          "8"
+          "20"
         ],
-        "displayAnswer": "8"
+        "displayAnswer": "20"
       },
-      "explanation": "The interquartile range is the third quartile minus the first quartile. In the box plot, the box runs from the first quartile, $6$ gigabytes, to the third quartile, $14$ gigabytes. So the interquartile range is $14 - 6 = 8$ gigabytes."
+      "explanation": "The range is the greatest value minus the least value. In a box plot, these are the ends of the two whiskers. The greatest amount is $22$ gigabytes and the least amount is $2$ gigabytes, so the range is $22 - 2 = 20$ gigabytes."
     },
     {
       "id": "M-0249",
@@ -1047,21 +1047,21 @@
       "explanation": "Choice C is correct. The median of an odd number of values is the middle value when the values are in order. The fifth of $9$ values has $4$ values before it and $4$ values after it, so it is the middle value.\n\nChoice A is incorrect. There are $2$ values before the third value and $6$ values after it, so it is not in the middle.\n\nChoice B is incorrect. There are $3$ values before the fourth value and $5$ values after it, so it is not in the middle.\n\nChoice D is incorrect. This is the greatest value in the data set, not the middle one."
     },
     {
-      "id": "M-1868",
+      "id": "M-1921",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "One-variable data: distributions and measures of center and spread",
       "difficulty": "easy",
       "type": "grid-in",
-      "prompt": "The first quartile of a data set is $24$, and the interquartile range of the data set is $10$. What is the third quartile of the data set?",
+      "prompt": "A data set consists of $9$ values. The median of the data set is $40$, and the greatest value is $75$. The greatest value is changed from $75$ to $95$, and the other $8$ values do not change. What is the median of the new data set?",
       "acceptedAnswers": {
-        "exactRational": "34",
+        "exactRational": "40",
         "acceptedDecimals": [
-          "34"
+          "40"
         ],
-        "displayAnswer": "34"
+        "displayAnswer": "40"
       },
-      "explanation": "The interquartile range is the third quartile minus the first quartile. If the third quartile is $q$, then $q - 24 = 10$, so $q = 34$."
+      "explanation": "The median of $9$ values is the fifth value when the values are listed in order. The value that changes is still the greatest, so the order of the values stays the same and the fifth value is still $40$. The median of the new data set is $40$."
     },
     {
       "id": "M-0251",
@@ -1451,16 +1451,16 @@
       "explanation": "The morning group harvested a total of $12(8.5) = 102$ pounds, and the afternoon group harvested a total of $18(6) = 108$ pounds. Together the $30$ volunteers harvested $102 + 108 = 210$ pounds, so the mean is $\\frac{210}{30} = 7$ pounds per volunteer. This isn't the mean of $8.5$ and $6$, which is $7.25$, because the afternoon group has more volunteers and so counts for more."
     },
     {
-      "id": "M-0260",
+      "id": "M-1922",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "One-variable data: distributions and measures of center and spread",
       "difficulty": "medium",
       "type": "grid-in",
-      "prompt": "The box plot summarizes the lengths, in meters, of the $40$ steel beams delivered for a bridge construction project. How many meters greater is the range of the lengths than the interquartile range of the lengths?",
+      "prompt": "The box plot summarizes the lengths, in meters, of the $40$ steel beams delivered for a bridge construction project. One more beam, longer than any of these, will be delivered. The range of the lengths of all $41$ beams will be $1.5$ times the range of the lengths of the first $40$ beams. What is the length, in meters, of the new beam?",
       "assets": [
         {
-          "id": "M-0260-SVG1",
+          "id": "M-1922-SVG1",
           "kind": "svg",
           "title": "Lengths of Steel Beams",
           "altText": "Box plot. The horizontal axis is labeled Length (meters) and runs from 4 to 22 in steps of 1, with a vertical grid line at each meter. The left whisker starts at the minimum, 6 meters. The box runs from the first quartile, 9 meters, to the third quartile, 14 meters, with the median line at 11 meters. The right whisker ends at the maximum, 20 meters.",
@@ -1469,25 +1469,25 @@
         }
       ],
       "acceptedAnswers": {
-        "exactRational": "9",
+        "exactRational": "27",
         "acceptedDecimals": [
-          "9"
+          "27"
         ],
-        "displayAnswer": "9"
+        "displayAnswer": "27"
       },
-      "explanation": "The box plot shows a minimum length of $6$ meters, a first quartile of $9$ meters, a median of $11$ meters, a third quartile of $14$ meters and a maximum length of $20$ meters. The range is the maximum minus the minimum: $20 - 6 = 14$ meters. The interquartile range is the third quartile minus the first quartile: $14 - 9 = 5$ meters. So the range is $14 - 5 = 9$ meters greater than the interquartile range."
+      "explanation": "The lengths of the first $40$ beams go from $6$ meters to $20$ meters, so their range is $20 - 6 = 14$ meters. The new range is $1.5(14) = 21$ meters. The new beam is the longest, so it is $21$ meters longer than the shortest beam: $6 + 21 = 27$ meters."
     },
     {
-      "id": "M-0269",
+      "id": "M-1923",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "One-variable data: distributions and measures of center and spread",
       "difficulty": "medium",
       "type": "mcq",
-      "prompt": "The box plot summarizes the battery life, in hours, of $30$ phones of the same model. After a software update, the battery life of each of the phones increased by $20\\%$. What is the interquartile range, in hours, of the battery lives after the update?",
+      "prompt": "The box plot summarizes the battery life, in hours, of $30$ phones of the same model. After a software update, the battery life of each of the phones increased by $20\\%$. What is the range, in hours, of the battery lives after the update?",
       "assets": [
         {
-          "id": "M-0269-SVG1",
+          "id": "M-1923-SVG1",
           "kind": "svg",
           "title": "Battery Life of 30 Phones",
           "altText": "A box plot titled Battery Life of 30 Phones above a horizontal axis labeled Battery life (hours), with tick marks every 3 hours from 6 to 27. The left whisker starts at 9, the box runs from 12 to 18 with a vertical line for the median at 15, and the right whisker ends at 24.",
@@ -1498,23 +1498,23 @@
       "choices": [
         {
           "id": "A",
-          "text": "$1.2$"
+          "text": "$3$"
         },
         {
           "id": "B",
-          "text": "$6$"
+          "text": "$15$"
         },
         {
           "id": "C",
-          "text": "$7.2$"
+          "text": "$18$"
         },
         {
           "id": "D",
-          "text": "$18$"
+          "text": "$28.8$"
         }
       ],
       "correctAnswer": "C",
-      "explanation": "Choice C is correct. From the box plot, the first quartile is $12$ hours and the third quartile is $18$ hours, so the interquartile range (IQR) before the update is $18 - 12 = 6$ hours. Increasing every battery life by $20\\%$ multiplies every value by $1.2$. Multiplying every value by the same positive number keeps the values in the same order, so the new quartiles are $1.2(12) = 14.4$ hours and $1.2(18) = 21.6$ hours. The new IQR is $21.6 - 14.4 = 7.2$ hours, which is $1.2$ times the original IQR.\n\nChoice A is incorrect. This is the amount by which the IQR increases, $0.2(6) = 1.2$ hours, not the IQR after the update.\n\nChoice B is incorrect. This is the IQR before the update. The IQR would stay the same if the same number of hours were added to every battery life, but a $20\\%$ increase adds more hours to longer battery lives, which stretches the data.\n\nChoice D is incorrect. This is the range after the update, $1.2(24 - 9) = 18$ hours, not the interquartile range."
+      "explanation": "Choice C is correct. Before the update, the battery lives go from $9$ hours to $24$ hours. An increase of $20\\%$ multiplies each battery life by $1.2$, so afterward they go from $1.2(9) = 10.8$ hours to $1.2(24) = 28.8$ hours. The range is $28.8 - 10.8 = 18$ hours.\n\nChoice A is incorrect. This is the amount by which the range increases, $0.2(15) = 3$ hours.\n\nChoice B is incorrect. This is the range before the update, $24 - 9 = 15$ hours. An increase of $20\\%$ adds more hours to the longer battery lives, so the range increases too.\n\nChoice D is incorrect. This is the greatest battery life after the update, not the range."
     },
     {
       "id": "M-1000",
@@ -1642,7 +1642,7 @@
         },
         {
           "id": "C",
-          "text": "The interquartile range of the times is less for Route A than for Route B."
+          "text": "The least time is greater for Route A than for Route B."
         },
         {
           "id": "D",
@@ -1650,7 +1650,7 @@
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Choice A is correct. The median time for Route B is $26$ minutes. At least half of the values in a data set are greater than or equal to the median, so at least half of the trips on Route B took $26$ minutes or longer.\n\nChoice B is incorrect. The range is $45 - 12 = 33$ minutes for Route A and $38 - 15 = 23$ minutes for Route B, so it is less for Route B.\n\nChoice C is incorrect. The interquartile range is $30 - 18 = 12$ minutes for Route A and $29 - 20 = 9$ minutes for Route B, so it is greater for Route A.\n\nChoice D is incorrect. The mean times cannot be found from the values in the table, so this statement might not be true."
+      "explanation": "Choice A is correct. The median time for Route B is $26$ minutes. At least half of the values in a data set are greater than or equal to the median, so at least half of the trips on Route B took $26$ minutes or longer.\n\nChoice B is incorrect. The range is $45 - 12 = 33$ minutes for Route A and $38 - 15 = 23$ minutes for Route B, so it is less for Route B.\n\nChoice C is incorrect. The least time is $12$ minutes for Route A and $15$ minutes for Route B, so it is less for Route A.\n\nChoice D is incorrect. The mean times cannot be found from the values in the table, so this statement might not be true."
     },
     {
       "id": "M-1272",
@@ -1706,7 +1706,7 @@
         }
       ],
       "correctAnswer": "B",
-      "explanation": "Choice B is correct. The line inside each box is at $30$, so the medians are equal. The range for club A is $50 - 10 = 40$ minutes, and the range for club B is $45 - 15 = 30$ minutes, so the range is greater for club A.\n\nChoice A is incorrect. The interquartile ranges are equal, since $35 - 20 = 15$ and $40 - 25 = 15$. The ranges are $40$ and $30$, which are not equal.\n\nChoice C is incorrect. The box for club B is farther to the right, but both medians are $30$. The ranges are also not equal.\n\nChoice D is incorrect. The range is greater for club A, but both medians are $30$."
+      "explanation": "Choice B is correct. The line inside each box is at $30$, so the medians are equal. The range for club A is $50 - 10 = 40$ minutes, and the range for club B is $45 - 15 = 30$ minutes, so the range is greater for club A.\n\nChoice A is incorrect. The boxes have the same width, but the range is the distance between the ends of the whiskers. The ranges are $40$ and $30$, which are not equal.\n\nChoice C is incorrect. The box for club B is farther to the right, but both medians are $30$. The ranges are also not equal.\n\nChoice D is incorrect. The range is greater for club A, but both medians are $30$."
     },
     {
       "id": "M-1274",
@@ -2063,7 +2063,7 @@
           "id": "M-1726-T1",
           "kind": "table",
           "title": "Summary of a data set",
-          "altText": "A table with the five-number summary of a data set of 25 values.",
+          "altText": "A table that gives the minimum, median, and maximum of a data set of 25 values: 4, 15, and 40.",
           "zoomable": false,
           "tableData": {
             "caption": "Data set of 25 values",
@@ -2077,16 +2077,8 @@
                 "$4$"
               ],
               [
-                "First quartile",
-                "$10$"
-              ],
-              [
                 "Median",
                 "$15$"
-              ],
-              [
-                "Third quartile",
-                "$22$"
               ],
               [
                 "Maximum",
@@ -2107,15 +2099,15 @@
         },
         {
           "id": "C",
-          "text": "The interquartile range only"
+          "text": "Both the range and the median"
         },
         {
           "id": "D",
-          "text": "The range and the interquartile range"
+          "text": "Neither the range nor the median"
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Choice A is correct. The range is the greatest value minus the least value, so it increases from $40 - 4 = 36$ to $60 - 4 = 56$. The replaced value is still the greatest value, so the order of the values does not change. The median and the two quartiles stay the same, and so does the interquartile range, $22 - 10 = 12$.\n\nChoice B is incorrect. The median is the middle value. Making the greatest value larger does not change the middle value.\n\nChoice C is incorrect. The interquartile range depends on the first and third quartiles, which do not change.\n\nChoice D is incorrect. The range changes, but the interquartile range depends on the first and third quartiles, which do not change."
+      "explanation": "Choice A is correct. The range is the greatest value minus the least value, so it increases from $40 - 4 = 36$ to $60 - 4 = 56$. The replaced value is still the greatest value, so the order of the values does not change. So the median stays the same.\n\nChoice B is incorrect. The median is the middle value. Making the greatest value larger does not change the middle value.\n\nChoice C is incorrect. The range changes, but the median does not, because the order of the values stays the same.\n\nChoice D is incorrect. The greatest value changes and the least value does not, so the range changes."
     },
     {
       "id": "M-1727",
@@ -2866,7 +2858,7 @@
       "skill": "One-variable data: distributions and measures of center and spread",
       "difficulty": "hard",
       "type": "grid-in",
-      "prompt": "A data set consists of $5$ positive integers. The mean of the data set is $8$, the median is $8$, and the only mode is $11$. What is the greatest possible range of the data set?",
+      "prompt": "A data set consists of $5$ positive integers. The number $11$ appears in the data set exactly twice, and no other number appears more than once. The mean of the data set is $8$, and the median is $8$. What is the greatest possible range of the data set?",
       "acceptedAnswers": {
         "exactRational": "8",
         "acceptedDecimals": [
@@ -2874,7 +2866,7 @@
         ],
         "displayAnswer": "8"
       },
-      "explanation": "The mode, $11$, must appear at least twice, and only two values can be to the right of the median, so the values in order are $a$, $b$, $8$, $11$, $11$. The sum is $5(8) = 40$, so $a + b = 10$. The value $11$ is the only mode, so $b$ cannot be $8$, because then $8$ would also appear twice. The greatest possible value of $b$ is $7$, which makes $a = 3$. The greatest possible range is $11 - 3 = 8$."
+      "explanation": "The median, $8$, is the third value in order, and the two values of $11$ come after it. So the values in order are $a$, $b$, $8$, $11$, $11$. The sum is $5(8) = 40$, so $a + b = 10$. The value of $b$ cannot be $8$, because then $8$ would appear twice. The greatest possible value of $b$ is $7$, which makes $a = 3$. The greatest possible range is $11 - 3 = 8$."
     },
     {
       "id": "M-1084",
@@ -3057,11 +3049,11 @@
         },
         {
           "id": "D",
-          "text": "Its median is $30$, and its interquartile range is $15$."
+          "text": "Its median is $30$, and exactly one fourth of its values are $35$ or greater."
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Choice A is correct. The least value in data set C is the lesser of the two minimums, $10$, and the greatest value is the greater of the two maximums, $50$. So the range is $50 - 10 = 40$. The median of each data set is $30$, so in each data set, at least half of the values are $30$ or less and at least half are $30$ or greater. This is also true when the values are combined, and the middle of the combined list is still $30$.\n\nChoice B is incorrect. This is the mean of the two ranges, $40$ and $30$. The range of data set C depends only on its least and greatest values.\n\nChoice C is incorrect. A box plot does not show the mean, so the mean of data set C cannot be found.\n\nChoice D is incorrect. Both data sets have an interquartile range of $15$, but their quartiles are different, so the quartiles of data set C cannot be found from the box plots."
+      "explanation": "Choice A is correct. The least value in data set C is the lesser of the two minimums, $10$, and the greatest value is the greater of the two maximums, $50$. So the range is $50 - 10 = 40$. The median of each data set is $30$, so in each data set, at least half of the values are $30$ or less and at least half are $30$ or greater. This is also true when the values are combined, and the middle of the combined list is still $30$.\n\nChoice B is incorrect. This is the mean of the two ranges, $40$ and $30$. The range of data set C depends only on its least and greatest values.\n\nChoice C is incorrect. A box plot does not show the mean, so the mean of data set C cannot be found.\n\nChoice D is incorrect. The third quartile of data set A is $35$, but the third quartile of data set B is $40$. So more than one fourth of the values in data set B could be $35$ or greater, and the fraction for data set C cannot be found from the box plots."
     },
     {
       "id": "M-1790",
