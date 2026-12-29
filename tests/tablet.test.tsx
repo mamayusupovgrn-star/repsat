@@ -70,6 +70,25 @@ describe("the calculator on an upright tablet or a phone", () => {
     expect(room()).toBe("0px");
   });
 
+  it("keeps the reference sheet's title bar above it, and a press on that swaps the two", async () => {
+    layout(400);
+    turn(390, 844);
+    const calculator = await open();
+    fireEvent.click(screen.getByRole("button", { name: "Reference" }));
+    const sheet = screen.getByRole("region", { name: "Math Reference Sheet" });
+
+    // The sheet was opened last. The calculator is only its bar, on top of the sheet, and the question ends above both
+    expect(sheet.style.bottom).toBe("72px");
+    expect(calculator.style.bottom).toBe("472px");
+    expect(screen.queryByLabelText("Calculator expression")).not.toBeVisible();
+    expect(room()).toBe("800px");
+
+    fireEvent.click(screen.getByRole("heading", { name: "Scientific Calculator" }));
+    expect(calculator.style.bottom).toBe("72px");
+    expect(sheet.style.bottom).toBe("472px");
+    expect(screen.getByLabelText("Calculator expression")).toBeVisible();
+  });
+
   it("stays under the list of questions, which opens from the bottom bar", async () => {
     turn(820, 1106);
     expect(Number((await open()).style.zIndex)).toBeLessThan(20);

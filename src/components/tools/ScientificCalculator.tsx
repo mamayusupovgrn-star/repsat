@@ -18,6 +18,9 @@ export interface ScientificCalculatorProps {
   zIndex?: number;
   onBringToFront?: () => void;
   onPlace?: (place: PanelPlace | null) => void;
+  /** As in FloatingPanel: where the open reference sheet is, and whether the calculator is on top of it */
+  other?: PanelPlace | null;
+  onTop?: boolean;
   /** A line above the keys, for when this calculator is standing in for the graphing one */
   notice?: string;
 }
@@ -71,6 +74,8 @@ export function ScientificCalculator({
   zIndex,
   onBringToFront,
   onPlace,
+  other,
+  onTop,
   notice,
 }: ScientificCalculatorProps) {
   const [historyOpen, setHistoryOpen] = useState(false);
@@ -169,6 +174,8 @@ export function ScientificCalculator({
       onBringToFront={onBringToFront}
       onClose={onClose}
       onPlace={onPlace}
+      other={other}
+      onTop={onTop}
     >
       <div className="space-y-3 p-3.5">
         {notice && (

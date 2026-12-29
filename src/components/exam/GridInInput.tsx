@@ -66,7 +66,7 @@ export function GridInInput({
             minus sign).
           </li>
           <li>
-            Enter whole numbers, improper fractions (such as{" "}
+            Enter whole numbers, fractions (such as{" "}
             <code className="font-mono">3/4</code> or{" "}
             <code className="font-mono">-1/3</code>), or decimals (such as{" "}
             <code className="font-mono">.75</code> or{" "}

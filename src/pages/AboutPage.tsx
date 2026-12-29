@@ -36,7 +36,7 @@ export function AboutPage() {
       <DocSection id="why-repsat-heading" heading="Why Repset Exists">
         <p>
           Repset means <strong>a set of reps</strong>: answer a few questions, see why each answer is right or wrong,
-          and meet the ones you missed again the next day. It has original questions for all{" "}
+          and meet the ones you missed again in a day or two. It has original questions for all{" "}
           {CATALOG_TOPICS.length} skills, on a screen that works like the real test, so nothing is new on test day.
         </p>
         <p>
@@ -52,8 +52,8 @@ export function AboutPage() {
             answer and a short explanation come right after.
           </li>
           <li>
-            Come back for your mistakes. A question you miss returns the next day, then 3 days later, then 7 days
-            after that, until you know it. On a day with a test they wait one more. When a lot of them wait, you get up
+            Come back for your mistakes. A question you miss returns in a day or two, then 3 days later, then 7
+            days after that, until you know it. On a day with a test they wait one more. When a lot of them wait, you get up
             to 20 a day and work on about 40 at a time.
           </li>
           <li>
