@@ -1,4 +1,4 @@
-import { THEME_STORAGE_KEY } from "../storage/storage-schema";
+import { COUNT_STORAGE_KEY, THEME_STORAGE_KEY } from "../storage/storage-schema";
 import { type Bundle, isValidValue, SYNC_KEYS, type SyncKey, toSynced } from "./keys";
 import { fingerprint, SHADOWED } from "./merge";
 
@@ -140,11 +140,11 @@ export function hasLocalChanges(state: SyncState): boolean {
   return state.forced.length > 0 || SYNC_KEYS.some((key) => fingerprint(toSynced(key, stored(key))) !== (state.base[key] ?? ""));
 }
 
-/** Removes everything a student left in this browser: progress, unfinished tests, choices and notes. The theme stays. */
+/** Removes everything a student left in this browser: progress, unfinished tests, choices and notes. The theme stays, and so does a "no" to the answer count. */
 export function clearLocalProgress(): void {
   for (const storage of ["localStorage", "sessionStorage"] as const) {
     try {
-      const kept = [THEME_STORAGE_KEY, SYNC_STATE_KEY, CLEARED_KEY];
+      const kept = [THEME_STORAGE_KEY, COUNT_STORAGE_KEY, SYNC_STATE_KEY, CLEARED_KEY];
       const ours = Object.keys(window[storage]).filter((key) => key.startsWith("repsat:v1:") && !kept.includes(key));
       for (const key of ours) window[storage].removeItem(key);
     } catch {

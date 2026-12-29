@@ -5,10 +5,11 @@ import { RouterProvider } from "react-router/dom";
 import type { Question } from "../src/data/schemas/question-schema";
 import { dailyQuestion } from "../src/progress/daily-question";
 import { addDays, toIsoDay } from "../src/progress/dates";
-import { addMistakes, removeMistake } from "../src/progress/mistakes";
+import { addMistakes, loadMistakes, removeMistake } from "../src/progress/mistakes";
 import { countFirstTries } from "../src/progress/question-counts";
 import { forgetTopicAnswers, saveTopicAnswers } from "../src/progress/topic-answers";
 import { routes } from "../src/routes";
+import { clearLocalProgress } from "../src/sync/state";
 import { COUNT_STORAGE_KEY } from "../src/storage/storage-schema";
 import { saveCompletedRun } from "../src/storage/storage-service";
 import { FULL_TOPICS } from "./full-topics";
@@ -206,6 +207,14 @@ describe("the Privacy page", () => {
     expect(localStorage.getItem(COUNT_STORAGE_KEY)).toBeNull();
     countFirstTries([{ id: first.id, correct: true }]);
     expect(send).toHaveBeenCalledTimes(1);
+  });
+
+  it("keeps the count off when the progress is removed, as signing out can do", () => {
+    localStorage.setItem(COUNT_STORAGE_KEY, "off");
+    addMistakes([first.id], today);
+    clearLocalProgress();
+    expect(loadMistakes()).toEqual({});
+    expect(localStorage.getItem(COUNT_STORAGE_KEY)).toBe("off");
   });
 
   it("says what is sent, and no longer that nothing is", async () => {
