@@ -34,6 +34,38 @@ describe("the drifting wave", () => {
   });
 });
 
+describe("every animation that only fades, moves or scales", () => {
+  // A browser runs such an animation without the page, but only when it is told both ends. With an end left
+  // for it to work out, it restyles the page on every frame: 290 times in 1.2 s against 13, measured.
+  const CHEAP = ["opacity", "transform", "translate", "scale", "rotate"];
+  const all = ["tokens", "global", "system", "app"]
+    .map((name) => readFileSync(`src/styles/${name}.css`, "utf8").replace(/\/\*[\s\S]*?\*\//g, ""))
+    .join("\n");
+  const animations = [...all.matchAll(/@keyframes\s+([\w-]+)\s*\{((?:[^{}]*\{[^{}]*\})*)\s*\}/g)].map(([, name, body]) => ({
+    name,
+    frames: [...body.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map(([, at, lines]) => ({
+      at: at.split(",").map((one: string) => one.trim()),
+      sets: lines.split(";").map((line: string) => line.split(":")[0].trim()).filter(Boolean),
+    })),
+  }));
+
+  it("finds the site's animations", () => {
+    expect(animations.length).toBeGreaterThan(20);
+  });
+
+  it.each(animations.filter(({ frames }) => frames.every(({ sets }) => sets.every((one: string) => CHEAP.includes(one)))))(
+    "$name says where it starts and where it ends",
+    ({ frames }) => {
+      const first = frames.filter(({ at }) => at.includes("from") || at.includes("0%")).flatMap(({ sets }) => sets);
+      const last = frames.filter(({ at }) => at.includes("to") || at.includes("100%")).flatMap(({ sets }) => sets);
+      for (const moved of new Set(frames.flatMap(({ sets }) => sets))) {
+        expect(first, `the start of ${moved}`).toContain(moved);
+        expect(last, `the end of ${moved}`).toContain(moved);
+      }
+    },
+  );
+});
+
 describe("the explanation after Check", () => {
   it("is placed once and fades in, so the page is not laid out again on every frame", () => {
     expect(rules(".a-open")).toMatch(/animation:\s*slideOpen/);

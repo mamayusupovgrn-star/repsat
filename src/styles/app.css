@@ -515,8 +515,10 @@ label.a-row {
   animation: liquidIn 1.7s var(--move) 0.15s backwards;
 }
 
+/* It ends at the level itself (.a-liquid > span), or in place where there is no level (.a-tide) */
 @keyframes liquidIn {
   from { transform: translateY(105%); }
+  to { transform: translateY(calc((1 - var(--fill, 1)) * 100%)); }
 }
 
 /* A plain box carries the drift. A drawing that drifts itself is drawn again on every frame, which kept a slow
@@ -549,6 +551,7 @@ label.a-row {
 }
 
 @keyframes liquidDrift {
+  from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
 
@@ -1708,6 +1711,7 @@ a.a-topic:hover {
 
 @keyframes barIn {
   from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 .a-cal {
@@ -1901,6 +1905,7 @@ a.a-topic:hover {
 
 @keyframes learnedPop {
   from { transform: scale(0.3); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
 }
 
 .a-learned-list {
@@ -2402,6 +2407,7 @@ a.a-topic:hover {
 }
 
 @keyframes aSaving {
+  from, to { opacity: 1; }
   50% { opacity: 0.3; }
 }
 
@@ -3021,6 +3027,7 @@ html:has(.a-lesson-panel:modal) {
 
 @keyframes lessonUp {
   from { transform: translateY(100%); }
+  to { transform: translateY(0); }
 }
 
 /* The lesson itself, there and on its own page */
@@ -3678,6 +3685,7 @@ html:has(.a-lesson-panel:modal) {
 
 @keyframes slideOpen {
   from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .a-result-line {
@@ -3807,6 +3815,11 @@ html:has(.a-lesson-panel:modal) {
 
 .wd-card :is(h1, .wd-meaning) {
   transition: opacity 0.3s, transform 0.7s var(--move);
+}
+
+/* A card sorted while its word is still rising fades out at once: the rise would hold it on the screen */
+.wd-card:is([data-phase="known"], [data-phase="later"]) h1 {
+  animation: none;
 }
 
 /* Always there, so the card keeps its size when it opens */
@@ -5163,6 +5176,7 @@ html:has(.t-break) {
 @keyframes medalIn {
   from { opacity: 0; transform: translateY(200px) scale(0.5); }
   25% { opacity: 1; }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .r-coin {
@@ -5527,6 +5541,7 @@ button.v-tile:active {
 }
 
 @keyframes uiWait {
+  from { opacity: 1; }
   to { opacity: 0.45; }
 }
 
@@ -6688,6 +6703,10 @@ button.v-tile:active {
 @keyframes wShow {
   from {
     opacity: 0;
+  }
+
+  to {
+    opacity: 1;
   }
 }
 
