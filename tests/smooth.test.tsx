@@ -80,6 +80,14 @@ describe("every animation that only fades, moves or scales", () => {
   );
 });
 
+describe("the score graph on Progress", () => {
+  it("swells and rises as plain boxes, never as drawings", () => {
+    expect(rules(".a-tide-swell")).toMatch(/animation:\s*tideSwell/);
+    expect(rules(".a-tide-water")).toMatch(/animation:\s*liquidIn/);
+    expect(css).not.toMatch(/\.a-tide[^{}]*\b(svg|path)[^{}]*\{[^{}]*animation\s*:(?!\s*none)/);
+  });
+});
+
 describe("the explanation after Check", () => {
   it("is placed once and fades in, so the page is not laid out again on every frame", () => {
     expect(rules(".a-open")).toMatch(/animation:\s*slideOpen/);

@@ -515,7 +515,7 @@ label.a-row {
   animation: liquidIn 1.7s var(--move) 0.15s backwards;
 }
 
-/* It ends at the level itself (.a-liquid > span), or in place where there is no level (.a-tide) */
+/* It ends at the level itself (.a-liquid > span), or in place where there is no level (.a-tide-water) */
 @keyframes liquidIn {
   from { transform: translateY(105%); }
   to { transform: translateY(calc((1 - var(--fill, 1)) * 100%)); }
@@ -5049,23 +5049,35 @@ html:has(.t-break) {
   margin: 0 -36px;
 }
 
-.a-tide svg {
+/* Plain boxes carry the rise and the swell. A drawing that moves itself is drawn again on every frame, which kept
+   a slow phone busy for as long as Progress was open. */
+.a-tide :is(.a-tide-water, .a-tide-swell, svg) {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: var(--wave);
+}
+
+.a-tide-water {
   animation: liquidIn 1.7s var(--move) 0.15s backwards;
 }
 
-.a-tide path:first-child {
-  fill: var(--wave-soft);
+.a-tide svg {
+  width: 100%;
+  height: 100%;
+  fill: var(--wave);
+}
+
+.a-tide-swell {
   animation: tideSwell 5s ease-in-out infinite alternate;
 }
 
+.a-tide-swell svg {
+  fill: var(--wave-soft);
+}
+
+/* Of the graph's height: the drawing is 100 high, so these are the 4 and 9 it moved by itself */
 @keyframes tideSwell {
-  from { transform: translateY(-4px); }
-  to { transform: translateY(-9px); }
+  from { transform: translateY(-4%); }
+  to { transform: translateY(-9%); }
 }
 
 .a-tide-days {
@@ -5102,7 +5114,7 @@ html:has(.t-break) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .a-tide :is(svg, path:first-child, button) {
+  .a-tide :is(.a-tide-water, .a-tide-swell, button) {
     animation: none;
   }
 }
