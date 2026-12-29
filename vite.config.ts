@@ -170,7 +170,7 @@ function builtFiles(bundle: Bundle, html: string): BuiltFiles {
   };
 }
 
-/** Draws the homepage into the built index.html, and writes a file for every other page (src/prerender.tsx) */
+/** Draws the homepage into the built index.html, and writes a file for every other page, the lessons with their text (src/prerender.tsx) */
 function prerender(): Plugin {
   let env: Record<string, unknown> = {};
   let pages: Record<string, string> = {};
@@ -191,7 +191,11 @@ function prerender(): Plugin {
             .map(([key, value]) => [`import.meta.env.${key}`, JSON.stringify(value)]),
         );
         const { module } = await runnerImport<typeof import("./src/prerender")>(resolve("src/prerender.tsx"), { define });
-        pages = module.prerenderPages(html, builtFiles(bundle!, html));
+        const lessons = await runnerImport<typeof import("./src/prerender-lessons")>(resolve("src/prerender-lessons.ts"), {
+          define,
+          plugins: [questionParts()],
+        });
+        pages = module.prerenderPages(html, builtFiles(bundle!, html), lessons.module.default);
         return module.prerenderIndexHtml(html);
       },
     },

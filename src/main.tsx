@@ -13,19 +13,21 @@ startInstallListener();
 // Data router: it runs navigations inside startTransition, which is what <ViewTransition> animates
 const router = createBrowserRouter(routes);
 
+/** Runs once the page's code and questions are here */
+function whenReady(go: () => void) {
+  if (router.state.initialized) return go();
+  const stop = router.subscribe(({ initialized }) => {
+    if (!initialized) return;
+    stop();
+    go();
+  });
+}
+
 // Offline support and install: the worker is generated at build time, so it only exists in production.
 // It saves every question, so it waits until the first page has the ones it shows
 if (import.meta.env.PROD && "serviceWorker" in navigator) {
   const register = () => void navigator.serviceWorker.register("/sw.js");
-  const start = () => (document.readyState === "complete" ? register() : window.addEventListener("load", register, { once: true }));
-  if (router.state.initialized) start();
-  else {
-    const stop = router.subscribe(({ initialized }) => {
-      if (!initialized) return;
-      stop();
-      start();
-    });
-  }
+  whenReady(() => (document.readyState === "complete" ? register() : window.addEventListener("load", register, { once: true })));
 }
 
 // Fetch the app in the background once the homepage is up, so "Open the app" doesn't wait on the download
@@ -41,6 +43,7 @@ const app = (
     <RouterProvider router={router} />
   </StrictMode>
 );
-// The built homepage arrives already drawn (prerender.tsx): take it over instead of drawing it again
-if (container.hasChildNodes()) hydrateRoot(container, app);
+// The homepage and the lessons arrive already drawn (prerender.tsx): take them over instead of drawing them again.
+// Not before the code of their page is here, and not at all without it: a lesson can still be read then
+if (container.hasChildNodes()) whenReady(() => !router.state.errors && hydrateRoot(container, app));
 else createRoot(container).render(app);

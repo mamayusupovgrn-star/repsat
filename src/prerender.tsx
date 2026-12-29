@@ -5,12 +5,27 @@ import { DEFAULT_DESCRIPTION, fullTitle } from "./components/app/usePageMeta";
 import { LESSON_PAGES, NOT_FOUND_TITLE, PAGES, TOPIC_PAGES } from "./config/pages";
 import { SITE_URL } from "./config/site";
 import { CATALOG_TOPICS } from "./data/catalog";
+import { LESSONS } from "./data/lessons";
 import { routes } from "./routes";
 import { THEME_STORAGE_KEY } from "./storage/storage-schema";
 
 /** The homepage as HTML, drawn by the same routes the browser takes it over with */
 export function renderHomePage(): string {
   return renderToString(<RouterProvider router={createMemoryRouter(routes)} />);
+}
+
+/** Every lesson's page as HTML, by its slug, so it can be read before the app's code runs, or without it */
+export async function drawLessons(): Promise<Record<string, string>> {
+  const drawn: Record<string, string> = {};
+  for (const slug of Object.keys(LESSONS)) {
+    const router = createMemoryRouter(routes, { initialEntries: [`/lessons/${slug}`] });
+    // The app's code, and the code that draws math
+    if (!router.state.initialized) await new Promise<void>((ready) => router.subscribe(({ initialized }) => initialized && ready()));
+    if (router.state.errors) throw Object.values(router.state.errors)[0];
+    drawn[slug] = renderToString(<RouterProvider router={router} />);
+    router.dispose();
+  }
+  return drawn;
 }
 
 // The saved theme before first paint, so a dark homepage doesn't flash light (theme.ts takes over after)
@@ -39,14 +54,15 @@ export function prerenderIndexHtml(html: string): string {
   return fill(page, "</head>", `${addressTags("/")}${THEME_SCRIPT}</head>`);
 }
 
-/** The built index.html made into another page's file: its own title, description and link preview, and the app draws the rest */
-function pageFile(html: string, title: string, description: string, headTags: string): string {
+/** The built index.html made into another page's file: its own title, description and link preview. The app draws the rest, unless the page is drawn already */
+function pageFile(html: string, title: string, description: string, headTags: string, drawn?: string): string {
   const [name, about] = [fullTitle(title), description].map(escapeHtml);
   let page = fill(html, /<title>[^<]*<\/title>/, `<title>${name}</title>`);
   page = fill(page, metaTag("description"), `<meta name="description" content="${about}" />`);
   page = fill(page, metaTag("og:title"), `<meta property="og:title" content="${name}" />`);
   page = fill(page, metaTag("og:description"), `<meta property="og:description" content="${about}" />`);
   page = fill(page, "</head>", `${headTags}${THEME_SCRIPT}</head>`);
+  if (drawn) return fill(page, ROOT, `<div id="root">${drawn}</div>`);
   return fill(page, ROOT, `${ROOT}<noscript><h1>${escapeHtml(title)}</h1><p>${about}</p><p><a href="/">Repset</a></p></noscript>`);
 }
 
@@ -76,13 +92,13 @@ function earlyTags(path: string, { app, math, questions }: BuiltFiles): string {
   return files.map((file) => `<link rel="modulepreload" crossorigin href="${file}" />`).join("");
 }
 
-/** The files the host answers every address but the homepage's with, by file name */
-export function prerenderPages(html: string, built: BuiltFiles = { app: [], math: [], questions: {} }): Record<string, string> {
+/** The files the host answers every address but the homepage's with, by file name. `lessons` is from drawLessons. */
+export function prerenderPages(html: string, built: BuiltFiles = { app: [], math: [], questions: {} }, lessons: Record<string, string> = {}): Record<string, string> {
   const topics = Object.entries(TOPIC_PAGES).map(([slug, meta]) => [`/practice/topic/${slug}`, meta] as const);
-  const lessons = Object.entries(LESSON_PAGES).map(([slug, meta]) => [`/lessons/${slug}`, meta] as const);
-  const files = [...Object.entries(PAGES), ...topics, ...lessons].map(([path, [title, description = DEFAULT_DESCRIPTION]]) => [
+  const lessonPages = Object.entries(LESSON_PAGES).map(([slug, meta]) => [`/lessons/${slug}`, meta, lessons[slug]] as const);
+  const files = [...Object.entries(PAGES), ...topics, ...lessonPages].map(([path, [title, description = DEFAULT_DESCRIPTION], drawn]) => [
     `${path.slice(1)}/index.html`,
-    pageFile(html, title, description, addressTags(path) + earlyTags(path, built)),
+    pageFile(html, title, description, addressTags(path) + earlyTags(path, built), drawn),
   ]);
   return {
     ...Object.fromEntries(files),

@@ -1,6 +1,7 @@
 import { Link, Outlet, useLocation } from "react-router";
 import { PageTransition } from "./PageTransition";
 import { TopBar } from "./TopBar";
+import { useInBrowser } from "./useInBrowser";
 import { PublicFooter } from "../layout/PublicFooter";
 import { loadMistakes, todaysReviews } from "../../progress/mistakes";
 import { toIsoDay } from "../../progress/dates";
@@ -10,7 +11,7 @@ import { useSync } from "../../sync/useSync";
 export function AppShell() {
   const { pathname } = useLocation();
   const sync = useSync();
-  const dueCount = todaysReviews(loadMistakes(), toIsoDay(new Date())).ids.length;
+  const dueCount = useInBrowser() ? todaysReviews(loadMistakes(), toIsoDay(new Date())).ids.length : 0;
 
   return (
     <div className="app theme-auto">
