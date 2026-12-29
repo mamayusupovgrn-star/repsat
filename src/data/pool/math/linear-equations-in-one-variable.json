@@ -812,6 +812,64 @@
       "explanation": "Choice A is correct. If there are $t$ players on each team, then $5t + 3 = 48$. Subtracting $3$ from both sides gives $5t = 45$, so $t = 9$.\n\nChoice B is incorrect. This is $\\frac{48}{5}$, which leaves no player without a team.\n\nChoice C is incorrect. This is $\\frac{48 + 3}{5}$. The $3$ players without a team must be subtracted from $48$, not added to it.\n\nChoice D is incorrect. This is $48 - 3$, the number of players on all $5$ teams together."
     },
     {
+      "id": "M-1702",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "$$\\frac{x + a}{4} = 2x - 6$$\n\nIn the given equation, $a$ is a constant. If $x = 5$ is the solution to the equation, what is the value of $a$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-1$"
+        },
+        {
+          "id": "B",
+          "text": "$4$"
+        },
+        {
+          "id": "C",
+          "text": "$11$"
+        },
+        {
+          "id": "D",
+          "text": "$16$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Substituting $5$ for $x$ gives $\\frac{5 + a}{4} = 2(5) - 6 = 4$. Multiplying both sides by $4$ gives $5 + a = 16$, so $a = 11$.\n\nChoice A is incorrect. This results from solving $5 + a = 4$, without multiplying the right side by $4$.\n\nChoice B is incorrect. This is the value of each side of the equation when $x = 5$, not the value of $a$.\n\nChoice D is incorrect. This is the value of $5 + a$, not the value of $a$."
+    },
+    {
+      "id": "M-1703",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A library packs $341$ books into $14$ boxes. The first $13$ boxes all hold the same number of books. The last box holds $9$ fewer books than each of the other boxes. How many books does the last box hold?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$16$"
+        },
+        {
+          "id": "B",
+          "text": "$24$"
+        },
+        {
+          "id": "C",
+          "text": "$25$"
+        },
+        {
+          "id": "D",
+          "text": "$34$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Let $b$ be the number of books in each of the first $13$ boxes. The last box holds $b - 9$ books, so $13b + (b - 9) = 341$. This gives $14b = 350$, so $b = 25$. The last box holds $25 - 9 = 16$ books.\n\nChoice B is incorrect. This results from dividing $341$ by $14$ and rounding down, as if all the boxes held about the same number of books.\n\nChoice C is incorrect. This is the number of books in each of the first $13$ boxes.\n\nChoice D is incorrect. This results from adding $9$ to $25$ instead of subtracting $9$ from $25$."
+    },
+    {
       "id": "M-0008",
       "section": "math",
       "domain": "Algebra",
@@ -1526,17 +1584,34 @@
       "explanation": "Let $x$ be the length, in centimeters, of the third side. The other two sides are each $x + 7$ centimeters long, so $x + 2(x + 7) = 41$. This gives $3x + 14 = 41$, so $3x = 27$ and $x = 9$. Each of the equal sides is $9 + 7 = 16$ centimeters long."
     },
     {
-      "id": "M-1702",
+      "id": "M-1897",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in one variable",
+      "difficulty": "medium",
+      "type": "grid-in",
+      "prompt": "The equation $F = \\frac{9}{5}C + 32$ relates a temperature of $C$ degrees Celsius to the same temperature of $F$ degrees Fahrenheit. For a certain temperature, the value of $F$ is $60$ greater than the value of $C$. What is the value of $C$?",
+      "acceptedAnswers": {
+        "exactRational": "35",
+        "acceptedDecimals": [
+          "35"
+        ],
+        "displayAnswer": "35"
+      },
+      "explanation": "Since $F$ is $60$ greater than $C$, $F = C + 60$. Substituting $C + 60$ for $F$ gives $C + 60 = \\frac{9}{5}C + 32$. Subtracting $C$ and $32$ from both sides gives $28 = \\frac{4}{5}C$, so $C = 28 \\cdot \\frac{5}{4} = 35$."
+    },
+    {
+      "id": "M-1898",
       "section": "math",
       "domain": "Algebra",
       "skill": "Linear equations in one variable",
       "difficulty": "medium",
       "type": "mcq",
-      "prompt": "$$\\frac{x + a}{4} = 2x - 6$$\n\nIn the given equation, $a$ is a constant. If $x = 5$ is the solution to the equation, what is the value of $a$?",
+      "prompt": "In the equation $ax + 8 = 3x + 20$, $a$ is a constant. The solution to the equation is $x = 4$. For the same value of $a$, what is the solution to the equation $ax - 5 = 2x + 7$?",
       "choices": [
         {
           "id": "A",
-          "text": "$-1$"
+          "text": "$3$"
         },
         {
           "id": "B",
@@ -1544,44 +1619,15 @@
         },
         {
           "id": "C",
-          "text": "$11$"
+          "text": "$6$"
         },
         {
           "id": "D",
-          "text": "$16$"
-        }
-      ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is correct. Substituting $5$ for $x$ gives $\\frac{5 + a}{4} = 2(5) - 6 = 4$. Multiplying both sides by $4$ gives $5 + a = 16$, so $a = 11$.\n\nChoice A is incorrect. This results from solving $5 + a = 4$, without multiplying the right side by $4$.\n\nChoice B is incorrect. This is the value of each side of the equation when $x = 5$, not the value of $a$.\n\nChoice D is incorrect. This is the value of $5 + a$, not the value of $a$."
-    },
-    {
-      "id": "M-1703",
-      "section": "math",
-      "domain": "Algebra",
-      "skill": "Linear equations in one variable",
-      "difficulty": "medium",
-      "type": "mcq",
-      "prompt": "A library packs $341$ books into $14$ boxes. The first $13$ boxes all hold the same number of books. The last box holds $9$ fewer books than each of the other boxes. How many books does the last box hold?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$16$"
-        },
-        {
-          "id": "B",
-          "text": "$24$"
-        },
-        {
-          "id": "C",
-          "text": "$25$"
-        },
-        {
-          "id": "D",
-          "text": "$34$"
+          "text": "$12$"
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Choice A is correct. Let $b$ be the number of books in each of the first $13$ boxes. The last box holds $b - 9$ books, so $13b + (b - 9) = 341$. This gives $14b = 350$, so $b = 25$. The last box holds $25 - 9 = 16$ books.\n\nChoice B is incorrect. This results from dividing $341$ by $14$ and rounding down, as if all the boxes held about the same number of books.\n\nChoice C is incorrect. This is the number of books in each of the first $13$ boxes.\n\nChoice D is incorrect. This results from adding $9$ to $25$ instead of subtracting $9$ from $25$."
+      "explanation": "Choice A is correct. Substituting $4$ for $x$ in the first equation gives $4a + 8 = 32$, so $4a = 24$ and $a = 6$. The second equation is then $6x - 5 = 2x + 7$. This gives $4x = 12$, so $x = 3$.\n\nChoice B is incorrect. This is the solution to the first equation. The second equation has a different solution.\n\nChoice C is incorrect. This is the value of $a$, not of $x$.\n\nChoice D is incorrect. This is the value of $4x$ in the second equation, not of $x$."
     },
     {
       "id": "M-1704",

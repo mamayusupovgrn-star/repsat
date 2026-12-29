@@ -119,7 +119,8 @@ export function TopicPracticePage() {
           navigate("?", { replace: true });
           setRound(round + 1);
         },
-        atResults: view === "results",
+        // The address may still be the old one when the new round begins
+        atResults: view === "results" && round === 0,
       }}
       onFix={() => navigate("?view=fix")}
       nextSkill={nextSkillAfter(topic)}

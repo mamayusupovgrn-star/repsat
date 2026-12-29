@@ -372,35 +372,6 @@
       "explanation": "Substituting $5$ for $x$ in the second equation gives $3(5) - y = 8$, or $15 - y = 8$. Therefore, $y = 7$."
     },
     {
-      "id": "M-1154",
-      "section": "math",
-      "domain": "Algebra",
-      "skill": "Systems of two linear equations in two variables",
-      "difficulty": "easy",
-      "type": "mcq",
-      "prompt": "$$x + y = 9$$ $$x + 2y = 13$$ The solution to the given system of equations is $(x, y)$. What is the value of $x$?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$4$"
-        },
-        {
-          "id": "B",
-          "text": "$5$"
-        },
-        {
-          "id": "C",
-          "text": "$13$"
-        },
-        {
-          "id": "D",
-          "text": "$22$"
-        }
-      ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is correct. Subtracting the first equation from the second gives $y = 4$. Substituting $4$ for $y$ in the first equation gives $x + 4 = 9$, so $x = 5$.\n\nChoice A is incorrect. This is the value of $y$, not of $x$.\n\nChoice C is incorrect. This results from adding $4$ to $9$ instead of subtracting it.\n\nChoice D is incorrect. This is the sum of $9$ and $13$."
-    },
-    {
       "id": "M-1155",
       "section": "math",
       "domain": "Algebra",
@@ -428,6 +399,35 @@
       ],
       "correctAnswer": "D",
       "explanation": "Choice D is correct. If $r$ is the number of red marbles and $b$ is the number of blue marbles, then $r + b = 36$ and $r = 3b$. Substituting $3b$ for $r$ gives $4b = 36$, so $b = 9$ and $r = 3(9) = 27$.\n\nChoice A is incorrect. This is the number of blue marbles.\n\nChoice B is incorrect. This is one third of all the marbles. There are $3$ red marbles for each blue one, so the blue marbles are one fourth of all the marbles.\n\nChoice C is incorrect. This is two thirds of all the marbles. The red marbles are three fourths of all the marbles."
+    },
+    {
+      "id": "M-1154",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Systems of two linear equations in two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "$$x + y = 9$$ $$x + 2y = 13$$ The solution to the given system of equations is $(x, y)$. What is the value of $x$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$4$"
+        },
+        {
+          "id": "B",
+          "text": "$5$"
+        },
+        {
+          "id": "C",
+          "text": "$13$"
+        },
+        {
+          "id": "D",
+          "text": "$22$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Subtracting the first equation from the second gives $y = 4$. Substituting $4$ for $y$ in the first equation gives $x + 4 = 9$, so $x = 5$.\n\nChoice A is incorrect. This is the value of $y$, not of $x$.\n\nChoice C is incorrect. This results from adding $4$ to $9$ instead of subtracting it.\n\nChoice D is incorrect. This is the sum of $9$ and $13$."
     },
     {
       "id": "M-1156",

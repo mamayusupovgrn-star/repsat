@@ -966,6 +966,93 @@
       "explanation": "Choice B is correct. Group 2 is selected at random from all the adults in the town, so every adult has the same chance of being selected. The other groups are each selected from only a part of the town's adults.\n\nChoice A is incorrect. People who are already at a library are more likely than others to use a new one.\n\nChoice C is incorrect. This group is large, but people who follow the library online are more likely than others to use a new library.\n\nChoice D is incorrect. The adults on one street may differ from the adults in the rest of the town. For example, they may live closer to the new library."
     },
     {
+      "id": "M-1693",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A student journalist wants to estimate the mean number of hours per week that the $1{,}500$ students at a school spend on homework. The journalist asked the $60$ students who were in the school library one afternoon. Which change to the method would most improve the estimate?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Asking $120$ students who are in the library that afternoon"
+        },
+        {
+          "id": "B",
+          "text": "Asking the same $60$ students again one week later"
+        },
+        {
+          "id": "C",
+          "text": "Asking $60$ students chosen at random from the honor roll"
+        },
+        {
+          "id": "D",
+          "text": "Asking $60$ students chosen at random from the whole school"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Students who are in the library after classes may spend more time on homework than other students do. Selecting students at random from all $1{,}500$ students gives a sample that is likely to represent the whole school.\n\nChoice A is incorrect. A larger sample from the library still leaves out the students who do not go there, so the same problem remains.\n\nChoice B is incorrect. Asking the same students again does not make them more like the rest of the school.\n\nChoice C is incorrect. Students on the honor roll may also spend more time on homework than other students do, so this sample would not represent the whole school."
+    },
+    {
+      "id": "M-1695",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A dentist asked a random sample of $300$ of the patients of a clinic, in person, how often they floss their teeth. Of these patients, $78\\%$ said that they floss every day. Which of the following is the best reason to think that the true percent for all the patients of the clinic is less than $78\\%$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The sample did not include all of the patients of the clinic."
+        },
+        {
+          "id": "B",
+          "text": "The patients in the sample were chosen at random."
+        },
+        {
+          "id": "C",
+          "text": "Patients may tell a dentist that they floss more than they do."
+        },
+        {
+          "id": "D",
+          "text": "Patients of other clinics may floss less often than these patients."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The patients knew that a dentist wanted to hear that they floss. Some patients may have said that they floss every day when they do not. This would make the percent in the survey greater than the true percent.\n\nChoice A is incorrect. A random sample does not need to include every patient. Leaving patients out at random does not make the result more likely to be too high than too low.\n\nChoice B is incorrect. Random selection makes a sample more likely to represent all the patients. It does not make the result too high.\n\nChoice D is incorrect. The question is about the patients of this clinic, so patients of other clinics do not matter."
+    },
+    {
+      "id": "M-1696",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A scientist has $80$ tomato plants. To test a new kind of light, the scientist assigned $40$ of the plants at random to grow under the new light and the other $40$ to grow under the usual light. What is the main reason for assigning the plants to the two groups at random?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To make sure that the plants under the new light grow taller"
+        },
+        {
+          "id": "B",
+          "text": "To make the two groups similar, on average, before the test begins"
+        },
+        {
+          "id": "C",
+          "text": "To make the $80$ plants represent all of the tomato plants in the world"
+        },
+        {
+          "id": "D",
+          "text": "To make sure that every plant in the study grows by the same amount"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Random assignment spreads other differences, such as the size and health of the plants, evenly between the two groups, on average. Then a significant difference in growth at the end can be explained by the light.\n\nChoice A is incorrect. Random assignment does not decide the result. The new light might not help the plants at all.\n\nChoice C is incorrect. This is a reason for selecting plants at random from a larger group. The $80$ plants were not selected that way, and assigning them to groups does not change this.\n\nChoice D is incorrect. Random assignment does not make plants grow equally. Plants in the same group will still differ from one another."
+    },
+    {
       "id": "M-0374",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -1878,33 +1965,33 @@
       "explanation": "Choice D is correct. A difference that is not statistically significant could reasonably be the result of chance in how the students were assigned to the groups. So the study does not give convincing evidence that one way of reviewing leads to different scores than the other.\n\nChoice A is incorrect. The difference of $1$ point could be the result of chance. Also, volunteers may not represent all students.\n\nChoice B is incorrect. The difference could be the result of chance, so it is not convincing evidence of an effect, even for these volunteers.\n\nChoice C is incorrect. A result that is not significant does not prove that there is no effect. There may be an effect that this study did not detect."
     },
     {
-      "id": "M-1693",
+      "id": "M-1894",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "Evaluating statistical claims: observational studies and experiments",
       "difficulty": "medium",
       "type": "mcq",
-      "prompt": "A student journalist wants to estimate the mean number of hours per week that the $1{,}500$ students at a school spend on homework. The journalist asked the $60$ students who were in the school library one afternoon. Which change to the method would most improve the estimate?",
+      "prompt": "A researcher selected $100$ students at random from all the students at a large school and asked each of them to use a daily planner for one term. Of the $100$ students, $45$ agreed to use a planner, and the other $55$ did not use one. At the end of the term, the mean grade of the students who used a planner was significantly higher than the mean grade of the students who did not. Which conclusion is best supported by the study?",
       "choices": [
         {
           "id": "A",
-          "text": "Asking $120$ students who are in the library that afternoon"
+          "text": "Using a planner causes higher grades for the students at the school."
         },
         {
           "id": "B",
-          "text": "Asking the same $60$ students again one week later"
+          "text": "Using a planner is associated with higher grades for the students at the school, but it may not be the cause."
         },
         {
           "id": "C",
-          "text": "Asking $60$ students chosen at random from the honor roll"
+          "text": "Using a planner causes higher grades, but only for the $100$ students who were selected."
         },
         {
           "id": "D",
-          "text": "Asking $60$ students chosen at random from the whole school"
+          "text": "No conclusion can be made about the students at the school, because the two groups were not the same size."
         }
       ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is correct. Students who are in the library after classes may spend more time on homework than other students do. Selecting students at random from all $1{,}500$ students gives a sample that is likely to represent the whole school.\n\nChoice A is incorrect. A larger sample from the library still leaves out the students who do not go there, so the same problem remains.\n\nChoice B is incorrect. Asking the same students again does not make them more like the rest of the school.\n\nChoice C is incorrect. Students on the honor roll may also spend more time on homework than other students do, so this sample would not represent the whole school."
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The students were selected at random, so the results can describe all the students at the school. But the students decided for themselves whether to use a planner. Those who agreed may differ from the others in ways that affect grades, so the study cannot show that the planner caused the difference.\n\nChoice A is incorrect. The students were selected at random, but they were not assigned at random to use a planner or not. Without that, a cause cannot be concluded.\n\nChoice C is incorrect. A cause cannot be concluded for the $100$ students either, because they chose whether to use a planner.\n\nChoice D is incorrect. Two groups can be compared when their sizes are different. The random selection allows a conclusion about all the students at the school."
     },
     {
       "id": "M-1694",
@@ -1936,62 +2023,62 @@
       "explanation": "Choice A is correct. The adults were selected at random from all the adults in the city, so the association found in the sample can be generalized to all the adults in the city. This supports conclusion I. The adults were not assigned at random to own a dog or not, so the study cannot show cause and effect. For example, people who already like to walk may be more likely to get a dog. So conclusion II is not supported.\n\nChoice B is incorrect. Conclusion II is about cause and effect, which needs a study with random assignment. Conclusion I is supported.\n\nChoice C is incorrect. Conclusion II is about cause and effect, which needs a study with random assignment.\n\nChoice D is incorrect. The random selection of the adults supports conclusion I."
     },
     {
-      "id": "M-1695",
+      "id": "M-1895",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "Evaluating statistical claims: observational studies and experiments",
       "difficulty": "medium",
       "type": "mcq",
-      "prompt": "A dentist asked a random sample of $300$ of the patients of a clinic, in person, how often they floss their teeth. Of these patients, $78\\%$ said that they floss every day. Which of the following is the best reason to think that the true percent for all the patients of the clinic is less than $78\\%$?",
+      "prompt": "A gym has $3{,}000$ members. For a study, $100$ members volunteered, and each was assigned at random to do either warm-up A or warm-up B before exercising for a month. The members who did warm-up A had significantly fewer sore muscles, on average. Which change to the study would best allow the gym to conclude that warm-up A causes fewer sore muscles than warm-up B for its members in general?",
       "choices": [
         {
           "id": "A",
-          "text": "The sample did not include all of the patients of the clinic."
+          "text": "Selecting the $100$ members at random from all the members instead of asking for volunteers"
         },
         {
           "id": "B",
-          "text": "The patients in the sample were chosen at random."
+          "text": "Letting each of the $100$ volunteers choose warm-up A or warm-up B"
         },
         {
           "id": "C",
-          "text": "Patients may tell a dentist that they floss more than they do."
+          "text": "Having all $100$ volunteers do warm-up A for a month"
         },
         {
           "id": "D",
-          "text": "Patients of other clinics may floss less often than these patients."
+          "text": "Asking for $200$ volunteers instead of $100$ and assigning them at random"
         }
       ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is correct. The patients knew that a dentist wanted to hear that they floss. Some patients may have said that they floss every day when they do not. This would make the percent in the survey greater than the true percent.\n\nChoice A is incorrect. A random sample does not need to include every patient. Leaving patients out at random does not make the result more likely to be too high than too low.\n\nChoice B is incorrect. Random selection makes a sample more likely to represent all the patients. It does not make the result too high.\n\nChoice D is incorrect. The question is about the patients of this clinic, so patients of other clinics do not matter."
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The volunteers were assigned at random to the two warm-ups, so the study can already show a cause for the volunteers. But volunteers may differ from the other members. If the members in the study are selected at random from all the members, the conclusion can apply to the members in general.\n\nChoice B is incorrect. If the volunteers choose, the two groups may differ in other ways, so the study could no longer show a cause.\n\nChoice C is incorrect. If everyone does warm-up A, there is no group to compare with.\n\nChoice D is incorrect. A larger group of volunteers is still a group of volunteers, who may differ from the other members."
     },
     {
-      "id": "M-1696",
+      "id": "M-1896",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "Evaluating statistical claims: observational studies and experiments",
       "difficulty": "medium",
       "type": "mcq",
-      "prompt": "A scientist has $80$ tomato plants. To test a new kind of light, the scientist assigned $40$ of the plants at random to grow under the new light and the other $40$ to grow under the usual light. What is the main reason for assigning the plants to the two groups at random?",
+      "prompt": "To estimate the mean number of times per month that the adults in a town visit the town’s library, a researcher stood at the library’s door on $5$ days and asked $150$ adults who came in, selected at random, how often they visit. The mean of their answers was $6.2$ visits per month. Which of the following best describes $6.2$ as an estimate for all the adults in the town?",
       "choices": [
         {
           "id": "A",
-          "text": "To make sure that the plants under the new light grow taller"
+          "text": "It is likely close to the true mean, because the adults were selected at random."
         },
         {
           "id": "B",
-          "text": "To make the two groups similar, on average, before the test begins"
+          "text": "It is likely close to the true mean, because the survey was done on more than one day."
         },
         {
           "id": "C",
-          "text": "To make the $80$ plants represent all of the tomato plants in the world"
+          "text": "It is likely less than the true mean, because only $150$ adults were asked."
         },
         {
           "id": "D",
-          "text": "To make sure that every plant in the study grows by the same amount"
+          "text": "It is likely greater than the true mean, because adults who visit often were more likely to be asked."
         }
       ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is correct. Random assignment spreads other differences, such as the size and health of the plants, evenly between the two groups, on average. Then a significant difference in growth at the end can be explained by the light.\n\nChoice A is incorrect. Random assignment does not decide the result. The new light might not help the plants at all.\n\nChoice C is incorrect. This is a reason for selecting plants at random from a larger group. The $80$ plants were not selected that way, and assigning them to groups does not change this.\n\nChoice D is incorrect. Random assignment does not make plants grow equally. Plants in the same group will still differ from one another."
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Only adults who came to the library could be asked. Adults who never visit could not be in the sample, and adults who visit often were more likely to be there on one of the $5$ days. So the mean of the sample is likely greater than the mean for all the adults in the town.\n\nChoice A is incorrect. The adults were selected at random only from those who came to the library, not from all the adults in the town.\n\nChoice B is incorrect. Asking on more days does not add adults who do not visit the library.\n\nChoice C is incorrect. A small sample does not make an estimate too low. The way the adults were found makes it too high."
     },
     {
       "id": "M-0381",

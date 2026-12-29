@@ -15,7 +15,7 @@ import { isResting } from "./sat-days";
 import { gradeAll } from "./stats";
 import { isTaken, listTests, testResult } from "./test-list";
 import { isFullTestTime, isLastDays, testToAsk } from "./test-days";
-import { lastGiven, loadTopicAnswers, nextLeft, type SavedTopicAnswers } from "./topic-answers";
+import { answerTimes, lastGiven, loadTopicAnswers, nextLeft, type SavedTopicAnswers } from "./topic-answers";
 import { otherSection, suggestSection } from "./today";
 import { isMeasured, skillToPractice, tallySkill } from "./weak-skills";
 import { WORDS_A_DAY, wordsToday } from "./words";
@@ -49,16 +49,18 @@ const questions = (count: number) => `${count} ${count === 1 ? "question" : "que
 const sideOf = (done: number, total: number, finished: string) => (done === 0 ? questions(total) : done < total ? `${done} of ${total}` : finished);
 
 /** The skill questions answered on a day, whichever the skill */
-function practicedOn(day: string, answers: SavedTopicAnswers) {
+function practicedOn(day: string) {
+  const times = answerTimes();
   return POOL_TOPICS.flatMap((topic) => {
-    const given = topic.questions.flatMap(({ id }) => (answers[id] && toIsoDay(new Date(answers[id].at)) === day ? [answers[id].at] : []));
+    const given = topic.questions.flatMap(({ id }) => (times[id] ?? []).filter((at) => toIsoDay(new Date(at)) === day));
     return given.length > 0 ? [{ topic, count: given.length, last: Math.max(...given) }] : [];
   }).sort((a, b) => b.last - a.last);
 }
 
 /** The section of the last skill question answered before a day */
-function lastSection(day: string, answers: SavedTopicAnswers) {
-  const last = (topic: PoolTopic) => Math.max(0, ...topic.questions.map(({ id }) => answers[id]?.at ?? 0).filter((at) => toIsoDay(new Date(at)) < day));
+function lastSection(day: string) {
+  const times = answerTimes();
+  const last = (topic: PoolTopic) => Math.max(0, ...topic.questions.flatMap(({ id }) => times[id] ?? []).filter((at) => toIsoDay(new Date(at)) < day));
   const [latest] = POOL_TOPICS.map((topic) => ({ section: topic.section, at: last(topic) })).sort((a, b) => b.at - a.at);
   return latest.at > 0 ? latest.section : undefined;
 }
@@ -67,9 +69,10 @@ function lastSection(day: string, answers: SavedTopicAnswers) {
 export function todaysQuestions(topic: PoolTopic, now: Date): QuestionInfo[] {
   const today = toIsoDay(now);
   const answers = loadTopicAnswers();
-  const elsewhere = practicedOn(today, answers).reduce((sum, { topic: { slug }, count }) => (slug === topic.slug ? sum : sum + count), 0);
   const saved = topic.questions.map(({ id }) => answers[id]);
   const isToday = saved.map((entry) => entry !== undefined && toIsoDay(new Date(entry.at)) === today);
+  // In other skills, or here before it was started over
+  const elsewhere = practicedOn(today).reduce((sum, { count }) => sum + count, 0) - isToday.filter(Boolean).length;
   // From the first one answered today, so a question that was left out stays among them
   const start = isToday.includes(true) ? isToday.indexOf(true) : nextLeft(saved.map(Boolean), lastGiven(saved));
   if (start === undefined) return [];
@@ -97,7 +100,7 @@ export function todaysMix(now: Date): { section: SectionType; questions: Questio
   const graded = gradeAll(loadRunHistory().runs, answers, loadDailyAnswers()).filter(({ day }) => day < today);
   const { id: daily } = dailyQuestion(today);
   const { practice } = dayShare(loadMistakes(), today);
-  const first = otherSection(lastSection(today, answers) ?? "math");
+  const first = otherSection(lastSection(today) ?? "math");
   for (const section of [first, otherSection(first)]) {
     const questions = POOL_TOPICS.filter((topic) => topic.section === section)
       .map((topic) => ({ topic, tried: tallySkill(topic, graded).attempted }))
@@ -112,7 +115,7 @@ export function todaysMix(now: Date): { section: SectionType; questions: Questio
       .map(({ question }) => question);
     if (questions.length < practice) continue;
     // Skill questions answered elsewhere today count too
-    const elsewhere = practicedOn(today, answers).reduce((sum, { count }) => sum + count, 0) - questions.filter(isToday).length;
+    const elsewhere = practicedOn(today).reduce((sum, { count }) => sum + count, 0) - questions.filter(isToday).length;
     let room = practice - elsewhere - questions.filter(isToday).length;
     return { section, questions: questions.filter((question) => isToday(question) || room-- > 0) };
   }
@@ -210,7 +213,7 @@ function dayQuestions(runs: CompletedRunRecord[], now: Date): { steps: PlanStep[
 
   const more = isLastDays(today) ? null : test;
 
-  const practiced = practicedOn(today, answers);
+  const practiced = practicedOn(today);
   const count = practiced.reduce((sum, skill) => sum + skill.count, 0);
   const lastSkill = practiced.at(0)?.topic;
   const { practice } = dayShare(queue, today);
@@ -219,7 +222,7 @@ function dayQuestions(runs: CompletedRunRecord[], now: Date): { steps: PlanStep[
   const finished = count >= practice;
   // Goes on with the skill that was started today. The sections take turns, a day each, or the weaker one would take
   // every day; with nothing weak in its turn, the other one goes on.
-  const turn = lastSection(today, answers);
+  const turn = lastSection(today);
   const mix = practice > 0 && !unknown && !ask && !isLastDays(today) ? todaysMix(now) : undefined;
   const strong = !skillToPractice(graded.filter(({ day }) => day < today), before(today, answers));
   const mixing = mix !== undefined && strong && (!lastSkill || mix.questions.some(({ id }) => answers[id]));

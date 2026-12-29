@@ -504,6 +504,70 @@
       "explanation": "Choice A is the best answer. Ho concluded that the tree grew more when it rained more, and A shows that the two wettest years (71 and 80 centimeters of rain) produced wider rings (2.6 and 2.9 millimeters) than the two driest years (38 and 45 centimeters, with rings of 1.1 and 1.4 millimeters). Choice B is incorrect because it compares only how much rain fell in the wet and dry years and says nothing about ring width, so it doesn't show how much the tree grew. Choice C is incorrect because it misreads the table: the 1964 ring was 1.4 millimeters wide, which is narrower than the 2.9-millimeter ring from 1965. Choice D is incorrect because it gives the width of just one ring without comparing wet and dry years."
     },
     {
+      "id": "RW-0356",
+      "section": "rw",
+      "domain": "Information and Ideas",
+      "skill": "Command of Evidence",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Animal shelters post online listings to help dogs find new homes. Shelter volunteer Marcus Bell wanted to know whether the photos in a listing make a difference. He compared how long dogs at his shelter waited to be adopted, depending on how many photos their listings included. Bell concluded that listings with more photos help dogs get adopted sooner, noting that ______",
+      "prompt": "Which choice most effectively uses data from the table to complete the statement?",
+      "assets": [
+        {
+          "id": "RW-0356-T1",
+          "kind": "table",
+          "title": "Photos in Online Listings and Time Until Adoption",
+          "altText": "Table listing three groups of shelter dogs by the number of photos in their online listings, with the number of dogs in each group and the average number of days until they were adopted.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Average Wait for Adoption, by Number of Photos in a Dog's Listing",
+            "headers": [
+              "Photos in listing",
+              "Number of dogs",
+              "Average days until adoption"
+            ],
+            "rows": [
+              [
+                "None",
+                "38",
+                "41"
+              ],
+              [
+                "One",
+                "52",
+                "24"
+              ],
+              [
+                "Three or more",
+                "45",
+                "15"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "52 dogs had listings with one photo, more than the number of dogs in either of the other groups."
+        },
+        {
+          "id": "B",
+          "text": "dogs whose listings had no photos waited an average of 41 days to be adopted."
+        },
+        {
+          "id": "C",
+          "text": "dogs whose listings had one photo waited longer, on average, to be adopted than dogs whose listings had no photos did."
+        },
+        {
+          "id": "D",
+          "text": "dogs with three or more photos waited an average of 15 days, compared with 41 days for dogs with none."
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is the best answer. Bell concluded that more photos help dogs get adopted sooner, and D shows that dogs whose listings had three or more photos waited far less time, 15 days on average, than dogs whose listings had none, 41 days. Choice A is incorrect because the number of dogs in each group says nothing about how long those dogs waited to be adopted. Choice B is incorrect because it gives the wait for only one group and doesn't compare it with the groups whose listings had photos. Choice C is incorrect because it misreads the table: dogs with one photo waited 24 days on average, which is shorter than the 41 days for dogs with no photos."
+    },
+    {
       "id": "RW-0355",
       "section": "rw",
       "domain": "Information and Ideas",
@@ -571,70 +635,6 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is the best answer. Herrera claims that mulch helps soil hold on to water, and B shows that both mulched beds (27% and 30%) had much moister soil than both beds without mulch (12% and 14%). Choice A is incorrect because it gives moisture only for the beds without mulch and doesn't compare them with the mulched beds. Choice C is incorrect because it misreads the table: Bed 3 had 27% soil moisture, which is higher than Bed 2's 14%. Choice D is incorrect because it only describes how the beds were set up and says nothing about how much moisture their soil held."
-    },
-    {
-      "id": "RW-0356",
-      "section": "rw",
-      "domain": "Information and Ideas",
-      "skill": "Command of Evidence",
-      "difficulty": "easy",
-      "type": "mcq",
-      "passage": "Animal shelters post online listings to help dogs find new homes. Shelter volunteer Marcus Bell wanted to know whether the photos in a listing make a difference. He compared how long dogs at his shelter waited to be adopted, depending on how many photos their listings included. Bell concluded that listings with more photos help dogs get adopted sooner, noting that ______",
-      "prompt": "Which choice most effectively uses data from the table to complete the statement?",
-      "assets": [
-        {
-          "id": "RW-0356-T1",
-          "kind": "table",
-          "title": "Photos in Online Listings and Time Until Adoption",
-          "altText": "Table listing three groups of shelter dogs by the number of photos in their online listings, with the number of dogs in each group and the average number of days until they were adopted.",
-          "zoomable": false,
-          "tableData": {
-            "caption": "Average Wait for Adoption, by Number of Photos in a Dog's Listing",
-            "headers": [
-              "Photos in listing",
-              "Number of dogs",
-              "Average days until adoption"
-            ],
-            "rows": [
-              [
-                "None",
-                "38",
-                "41"
-              ],
-              [
-                "One",
-                "52",
-                "24"
-              ],
-              [
-                "Three or more",
-                "45",
-                "15"
-              ]
-            ]
-          }
-        }
-      ],
-      "choices": [
-        {
-          "id": "A",
-          "text": "52 dogs had listings with one photo, more than the number of dogs in either of the other groups."
-        },
-        {
-          "id": "B",
-          "text": "dogs whose listings had no photos waited an average of 41 days to be adopted."
-        },
-        {
-          "id": "C",
-          "text": "dogs whose listings had one photo waited longer, on average, to be adopted than dogs whose listings had no photos did."
-        },
-        {
-          "id": "D",
-          "text": "dogs with three or more photos waited an average of 15 days, compared with 41 days for dogs with none."
-        }
-      ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is the best answer. Bell concluded that more photos help dogs get adopted sooner, and D shows that dogs whose listings had three or more photos waited far less time, 15 days on average, than dogs whose listings had none, 41 days. Choice A is incorrect because the number of dogs in each group says nothing about how long those dogs waited to be adopted. Choice B is incorrect because it gives the wait for only one group and doesn't compare it with the groups whose listings had photos. Choice C is incorrect because it misreads the table: dogs with one photo waited 24 days on average, which is shorter than the 41 days for dogs with no photos."
     },
     {
       "id": "RW-0357",

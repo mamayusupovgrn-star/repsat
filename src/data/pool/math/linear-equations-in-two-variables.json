@@ -890,6 +890,94 @@
       "explanation": "Choice B is correct. The product of the slopes of two perpendicular lines is $-1$ when neither line is vertical. If the slope of line $s$ is $m$, then $4m = -1$, so $m = -\\frac{1}{4}$.\n\nChoice A is incorrect. This is the opposite of the slope of line $r$. The product of the slopes of two perpendicular lines like these is $-1$, but $4(-4) = -16$.\n\nChoice C is incorrect. This is the reciprocal of $4$, but its sign must also change.\n\nChoice D is incorrect. A line with the same slope as line $r$ is parallel to line $r$, not perpendicular to it."
     },
     {
+      "id": "M-1705",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The equation $4x + 10y = 600$ gives all the ways that a food stand can take in exactly $\\$600$ by selling $x$ drinks and $y$ meals. The graph of this equation in the $xy$-plane crosses the $x$-axis at $(150, 0)$. What is the best interpretation of this point?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The stand takes in $\\$150$ if it sells no meals."
+        },
+        {
+          "id": "B",
+          "text": "The stand takes in $\\$600$ if it sells $150$ drinks and no meals."
+        },
+        {
+          "id": "C",
+          "text": "The stand takes in $\\$600$ if it sells $150$ meals and no drinks."
+        },
+        {
+          "id": "D",
+          "text": "The price of a drink is $\\$150$ if the price of a meal is $\\$0$."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. At the point $(150, 0)$, $x = 150$ and $y = 0$. Here $x$ is the number of drinks sold and $y$ is the number of meals sold. So selling $150$ drinks and no meals makes the equation true, which means that the stand takes in $\\$600$.\n\nChoice A is incorrect. The number $150$ is a value of $x$, which is a number of drinks, not an amount of money.\n\nChoice C is incorrect. This switches the meanings of $x$ and $y$. Selling $150$ meals would take in $\\$1{,}500$.\n\nChoice D is incorrect. The coordinates are numbers of items sold, not prices. The price of a drink is $\\$4$."
+    },
+    {
+      "id": "M-1707",
+      "section": "math",
+      "domain": "Algebra",
+      "skill": "Linear equations in two variables",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The table shows three values of $x$ and their corresponding values of $y$. There is a linear relationship between $x$ and $y$. Which equation represents this relationship?",
+      "assets": [
+        {
+          "id": "M-1707-T1",
+          "kind": "table",
+          "title": "Values of x and y",
+          "altText": "A table with three pairs of values of x and y.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Values of $x$ and $y$",
+            "headers": [
+              "$x$",
+              "$y$"
+            ],
+            "rows": [
+              [
+                "$-3$",
+                "$14$"
+              ],
+              [
+                "$1$",
+                "$6$"
+              ],
+              [
+                "$5$",
+                "$-2$"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$2x - y = -20$"
+        },
+        {
+          "id": "B",
+          "text": "$x + 2y = 25$"
+        },
+        {
+          "id": "C",
+          "text": "$2x + y = 14$"
+        },
+        {
+          "id": "D",
+          "text": "$2x + y = 8$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. From the first row to the second row, $x$ increases by $4$ and $y$ decreases by $8$, so the slope is $\\frac{-8}{4} = -2$. Then $y = -2x + b$. Substituting $x = 1$ and $y = 6$ gives $6 = -2 + b$, so $b = 8$. The equation $y = -2x + 8$ can be written as $2x + y = 8$.\n\nChoice A is incorrect. The graph of this equation has a slope of $2$, not $-2$. Only the first pair of values in the table makes it true.\n\nChoice B is incorrect. The graph of this equation has a slope of $-\\frac{1}{2}$, which comes from dividing the change in $x$ by the change in $y$.\n\nChoice C is incorrect. This results from using $14$, the first value of $y$ in the table, as the $y$-intercept. That value goes with $x = -3$, not $x = 0$."
+    },
+    {
       "id": "M-0027",
       "section": "math",
       "domain": "Algebra",
@@ -1661,33 +1749,33 @@
       "explanation": "Substituting $(3, -4)$ gives $c = 5(3) + 2(-4) = 7$, so the equation is $5x + 2y = 7$. When $x = 0$, $2y = 7$, so $y = \\frac{7}{2}$. Therefore, $b = \\frac{7}{2}$, or $3.5$."
     },
     {
-      "id": "M-1705",
+      "id": "M-1899",
       "section": "math",
       "domain": "Algebra",
       "skill": "Linear equations in two variables",
       "difficulty": "medium",
       "type": "mcq",
-      "prompt": "The equation $4x + 10y = 600$ gives all the ways that a food stand can take in exactly $\\$600$ by selling $x$ drinks and $y$ meals. The graph of this equation in the $xy$-plane crosses the $x$-axis at $(150, 0)$. What is the best interpretation of this point?",
+      "prompt": "In the $xy$-plane, line $k$ passes through the points $(3, 3)$ and $(6, 12)$. Line $n$ has the same $x$-intercept as line $k$, and the slope of line $n$ is twice the slope of line $k$. Which equation represents line $n$?",
       "choices": [
         {
           "id": "A",
-          "text": "The stand takes in $\\$150$ if it sells no meals."
+          "text": "$y = 3x - 6$"
         },
         {
           "id": "B",
-          "text": "The stand takes in $\\$600$ if it sells $150$ drinks and no meals."
+          "text": "$y = 6x - 6$"
         },
         {
           "id": "C",
-          "text": "The stand takes in $\\$600$ if it sells $150$ meals and no drinks."
+          "text": "$y = 6x - 12$"
         },
         {
           "id": "D",
-          "text": "The price of a drink is $\\$150$ if the price of a meal is $\\$0$."
+          "text": "$y = 6x - 15$"
         }
       ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is correct. At the point $(150, 0)$, $x = 150$ and $y = 0$. Here $x$ is the number of drinks sold and $y$ is the number of meals sold. So selling $150$ drinks and no meals makes the equation true, which means that the stand takes in $\\$600$.\n\nChoice A is incorrect. The number $150$ is a value of $x$, which is a number of drinks, not an amount of money.\n\nChoice C is incorrect. This switches the meanings of $x$ and $y$. Selling $150$ meals would take in $\\$1{,}500$.\n\nChoice D is incorrect. The coordinates are numbers of items sold, not prices. The price of a drink is $\\$4$."
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The slope of line $k$ is $\\frac{12 - 3}{6 - 3} = 3$. Substituting $3$ for $x$ and $3$ for $y$ in $y = 3x + b$ gives $3 = 9 + b$, so $b = -6$. Line $k$ crosses the $x$-axis where $0 = 3x - 6$, at $(2, 0)$. Line $n$ has a slope of $2(3) = 6$ and passes through $(2, 0)$, so $0 = 6(2) + c$ and $c = -12$. Its equation is $y = 6x - 12$.\n\nChoice A is incorrect. This equation represents line $k$.\n\nChoice B is incorrect. This line has the same $y$-intercept as line $k$, not the same $x$-intercept.\n\nChoice D is incorrect. This line has the right slope, but it passes through $(3, 3)$ instead of having the same $x$-intercept as line $k$."
     },
     {
       "id": "M-1706",
@@ -1707,63 +1795,21 @@
       "explanation": "The slopes of perpendicular lines that are not horizontal or vertical have a product of $-1$, so the slope of line $k$ is $\\frac{5}{2}$. From $(4, 3)$ to $(6, c)$, the value of $x$ increases by $2$, so the value of $y$ increases by $\\frac{5}{2}(2) = 5$. So $c = 3 + 5 = 8$."
     },
     {
-      "id": "M-1707",
+      "id": "M-1900",
       "section": "math",
       "domain": "Algebra",
       "skill": "Linear equations in two variables",
       "difficulty": "medium",
-      "type": "mcq",
-      "prompt": "The table shows three values of $x$ and their corresponding values of $y$. There is a linear relationship between $x$ and $y$. Which equation represents this relationship?",
-      "assets": [
-        {
-          "id": "M-1707-T1",
-          "kind": "table",
-          "title": "Values of x and y",
-          "altText": "A table with three pairs of values of x and y.",
-          "zoomable": false,
-          "tableData": {
-            "caption": "Values of $x$ and $y$",
-            "headers": [
-              "$x$",
-              "$y$"
-            ],
-            "rows": [
-              [
-                "$-3$",
-                "$14$"
-              ],
-              [
-                "$1$",
-                "$6$"
-              ],
-              [
-                "$5$",
-                "$-2$"
-              ]
-            ]
-          }
-        }
-      ],
-      "choices": [
-        {
-          "id": "A",
-          "text": "$2x - y = -20$"
-        },
-        {
-          "id": "B",
-          "text": "$x + 2y = 25$"
-        },
-        {
-          "id": "C",
-          "text": "$2x + y = 14$"
-        },
-        {
-          "id": "D",
-          "text": "$2x + y = 8$"
-        }
-      ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is correct. From the first row to the second row, $x$ increases by $4$ and $y$ decreases by $8$, so the slope is $\\frac{-8}{4} = -2$. Then $y = -2x + b$. Substituting $x = 1$ and $y = 6$ gives $6 = -2 + b$, so $b = 8$. The equation $y = -2x + 8$ can be written as $2x + y = 8$.\n\nChoice A is incorrect. The graph of this equation has a slope of $2$, not $-2$. Only the first pair of values in the table makes it true.\n\nChoice B is incorrect. The graph of this equation has a slope of $-\\frac{1}{2}$, which comes from dividing the change in $x$ by the change in $y$.\n\nChoice C is incorrect. This results from using $14$, the first value of $y$ in the table, as the $y$-intercept. That value goes with $x = -3$, not $x = 0$."
+      "type": "grid-in",
+      "prompt": "At shop A, the total cost of renting a kayak is a fixed fee plus a constant charge for each hour. A rental of $2$ hours costs a total of $\\$38$, and a rental of $5$ hours costs a total of $\\$74$. At shop B, the total cost is $\\$16$ for each hour, with no fixed fee. For what number of hours is the total cost the same at both shops?",
+      "acceptedAnswers": {
+        "exactRational": "7/2",
+        "acceptedDecimals": [
+          "3.5"
+        ],
+        "displayAnswer": "7/2 (or 3.5)"
+      },
+      "explanation": "At shop A, the $3$ extra hours cost $74 - 38 = 36$ dollars, so the charge is $\\frac{36}{3} = 12$ dollars for each hour. The fixed fee is $38 - 2(12) = 14$ dollars. For $h$ hours, shop A costs $12h + 14$ dollars and shop B costs $16h$ dollars. If $12h + 14 = 16h$, then $4h = 14$ and $h = 3.5$."
     },
     {
       "id": "M-1708",

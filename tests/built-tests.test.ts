@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { buildTestCount, getQuestionBank, moduleRunUrl } from "../src/data/questions";
+import { buildTestCount, getBankInfo, getQuestionBank, moduleRunUrl } from "../src/data/questions";
 import { POOL_TOPICS } from "../src/data/pool";
 
 const topicOf = (id: string) => POOL_TOPICS.find((t) => t.questions.some((q) => q.id === id))?.slug;
@@ -44,6 +44,20 @@ describe("tests built from the topic pool", () => {
         expect(new Set(questions.map((q) => topicOf(q.id))).size).toBe(10);
       }
     }
+  });
+
+  it("never puts two questions that look alike in one test", () => {
+    const twins = (["rw", "math"] as const).flatMap((section) =>
+      (["easy", "medium", "hard"] as const).flatMap((level) =>
+        (["short", "module"] as const).flatMap((length) =>
+          Array.from({ length: buildTestCount(section, length, level) }, (_, i) => `${level}-${length}-${i + 1}`).flatMap((build) => {
+            const { questions } = getBankInfo(section, 1, build);
+            return questions.filter((q) => questions.some(({ id }) => q.like?.includes(id))).map(({ id }) => `${section} ${build}: ${id}`);
+          }),
+        ),
+      ),
+    );
+    expect(twins).toEqual([]);
   });
 
   it("falls back to the numbered set for an unknown or out-of-range id", () => {

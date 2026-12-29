@@ -2,14 +2,15 @@ import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import App from "../src/App";
-import { skillOf } from "../src/data/pool";
+import { findPoolTopic, skillOf } from "../src/data/pool";
 import { getBankInfo } from "../src/data/questions";
 import type { Question } from "../src/data/schemas/question-schema";
 import { pickDailyQuestion, saveDailyAttempt } from "../src/progress/daily";
 import { recordActivity } from "../src/progress/activity";
 import { addMistakes, answerMistake } from "../src/progress/mistakes";
 import { countAnswer } from "../src/pages/TopicPracticePage";
-import { loadTopicAnswers } from "../src/progress/topic-answers";
+import { todaysQuestions } from "../src/progress/day-plan";
+import { forgetTopicAnswers, loadTopicAnswers, markTopicAnswersChecked, saveTopicAnswers } from "../src/progress/topic-answers";
 import { DAILY_STORAGE_KEY, MISTAKES_STORAGE_KEY, TOPIC_ANSWERS_STORAGE_KEY, WORDS_STORAGE_KEY } from "../src/storage/storage-schema";
 import { saveCompletedRun, saveTestDate } from "../src/storage/storage-service";
 import { FULL_TOPICS } from "./full-topics";
@@ -49,6 +50,10 @@ const show = (path: string) => {
 };
 const box = () => screen.getByRole("region", { name: /^(Today's practice|Done for today)$/ });
 const steps = () => within(box()).getAllByRole("listitem").map((item) => item.textContent!.replace(/^\d/, ""));
+const plan = () => {
+  show("/app");
+  return steps();
+};
 const press = (name: string | RegExp) => fireEvent.click(screen.getByRole("button", { name }));
 const answer = (q: Question) =>
   q.type === "mcq"
@@ -435,6 +440,35 @@ describe("one button for all of today", () => {
     practiced("boundaries", 0, 7, 7, NOW - 3_600_000);
     show("/practice/topic/linear-functions?today=1");
     expect(screen.getByRole("button", { name: "Question 1 of 3" })).toBeInTheDocument();
+  });
+
+  it("keeps today's count when the skill starts over", () => {
+    practiced("circles", 0, 10, 4, NOW - 60_000);
+    const before = plan();
+    forgetTopicAnswers(of("circles").map(({ id }) => id));
+    expect(loadTopicAnswers()).not.toHaveProperty(of("circles")[0].id);
+    expect(plan()).toEqual(before);
+    expect(before.at(-1)!).toContain("10 done");
+    // Not on another day
+    vi.setSystemTime(NOW + 86_400_000);
+    expect(plan().join()).not.toContain("10 done");
+  });
+
+  it("asks only for the rest of the ten after starting over, the same questions included", () => {
+    practiced("circles", 0, 4, 1, NOW - 60_000);
+    forgetTopicAnswers(of("circles").map(({ id }) => id));
+    const left = () => todaysQuestions(findPoolTopic("circles")!, new Date()).map(({ id }) => id);
+    const first = of("circles").slice(0, 6).map(({ id }) => id);
+    expect(left()).toEqual(first);
+    saveTopicAnswers({ [first[0]]: { answer: "A", checked: false, seconds: 5 } });
+    markTopicAnswersChecked([first[0]]);
+    expect(plan().at(-1)!).toContain("5 of 10");
+    expect(left()).toEqual(first);
+    saveTopicAnswers(Object.fromEntries(first.map((id) => [id, { answer: "A", checked: true, seconds: 5 }])));
+    expect(plan().at(-1)!).toContain("10 done");
+    // Once more on the same day
+    forgetTopicAnswers(first);
+    expect(plan().at(-1)!).toContain("10 done");
   });
 
   it("opens the whole skill once ten are done elsewhere", () => {

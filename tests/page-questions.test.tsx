@@ -86,6 +86,16 @@ describe("a page loads only the questions it shows", () => {
     cleanup();
   });
 
+  it("begins at question 1 after starting a skill over from its results", async () => {
+    const app = await freshApp();
+    const [first] = app.POOL_TOPICS.find(({ slug }) => slug === "circles")!.questions;
+    localStorage.setItem("repsat:v1:topic-answers", JSON.stringify({ [first.id]: { answer: "A", checked: true, seconds: 5, at: Date.now() } }));
+    app.open("/practice/topic/circles?view=results");
+    fireEvent.click(await screen.findByRole("button", { name: "Start over" }));
+    fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Start over" }));
+    expect(await screen.findByRole("heading", { level: 2, name: "Question 1" })).toBeInTheDocument();
+  });
+
   it("opens the day's hard questions with their text", async () => {
     const app = await freshApp();
     app.open("/practice/random/rw?today=1");

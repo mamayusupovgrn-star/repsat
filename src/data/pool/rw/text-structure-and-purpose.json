@@ -304,36 +304,6 @@
       "explanation": "Choice A is the best answer. The first sentence says Halabi paints only between midnight and dawn, and the second sentence tells why: the quiet of those hours lets her concentrate without interruptions. Choice B is incorrect because the subjects and colors of her paintings are described in the third sentence, not the second. Choice C is incorrect because the text never mentions critics. Choice D is incorrect because the text says nothing about how Halabi became interested in art."
     },
     {
-      "id": "RW-0490",
-      "section": "rw",
-      "domain": "Craft and Structure",
-      "skill": "Text Structure and Purpose",
-      "difficulty": "easy",
-      "type": "mcq",
-      "passage": "Honeybees that find a good source of food often return to the hive and perform a movement known as the waggle dance. The bee runs in a straight line while shaking its body from side to side, then circles back and repeats the run. The direction of the run tells other bees which way to fly in relation to the sun, and the length of the run indicates roughly how far away the food is.",
-      "prompt": "Which choice best describes the main purpose of the text?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "To explain how honeybees tell one another where food can be found"
-        },
-        {
-          "id": "B",
-          "text": "To argue that honeybees are more intelligent than most other insects"
-        },
-        {
-          "id": "C",
-          "text": "To describe how honeybees gather food and carry it back to the hive"
-        },
-        {
-          "id": "D",
-          "text": "To explain why scientists first became interested in studying honeybees"
-        }
-      ],
-      "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. The text describes the waggle dance and explains what it tells other bees: the direction of the run shows which way to fly, and its length shows roughly how far away the food is. Choice B is incorrect because the text never compares honeybees with other insects or makes any claim about intelligence. Choice C is incorrect because the text does not describe how bees gather or carry food; it focuses on the dance they perform after returning. Choice D is incorrect because the text does not mention scientists or how the study of bees began."
-    },
-    {
       "id": "RW-0491",
       "section": "rw",
       "domain": "Craft and Structure",
@@ -362,6 +332,36 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is the best answer. The text first explains that the diner served the same menu for years, then describes the new dishes Rao added after she was hired, and ends with the results: higher weekday sales and several of her dishes becoming permanent. Choice A is incorrect because the text says nothing about Rao's training or any awards. Choice C is incorrect because the text discusses only one restaurant. Choice D is incorrect because the text describes a change that succeeded, not failed efforts to solve a problem."
+    },
+    {
+      "id": "RW-0490",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Text Structure and Purpose",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Honeybees that find a good source of food often return to the hive and perform a movement known as the waggle dance. The bee runs in a straight line while shaking its body from side to side, then circles back and repeats the run. The direction of the run tells other bees which way to fly in relation to the sun, and the length of the run indicates roughly how far away the food is.",
+      "prompt": "Which choice best describes the main purpose of the text?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "To explain how honeybees tell one another where food can be found"
+        },
+        {
+          "id": "B",
+          "text": "To argue that honeybees are more intelligent than most other insects"
+        },
+        {
+          "id": "C",
+          "text": "To describe how honeybees gather food and carry it back to the hive"
+        },
+        {
+          "id": "D",
+          "text": "To explain why scientists first became interested in studying honeybees"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The text describes the waggle dance and explains what it tells other bees: the direction of the run shows which way to fly, and its length shows roughly how far away the food is. Choice B is incorrect because the text never compares honeybees with other insects or makes any claim about intelligence. Choice C is incorrect because the text does not describe how bees gather or carry food; it focuses on the dance they perform after returning. Choice D is incorrect because the text does not mention scientists or how the study of bees began."
     },
     {
       "id": "RW-0492",

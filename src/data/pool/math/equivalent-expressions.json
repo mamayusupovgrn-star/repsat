@@ -860,6 +860,35 @@
       "explanation": "Choice D is correct. The perimeter of a rectangle is twice the sum of its length and its width. The perimeter is $2(2x + 3 + x) = 2(3x + 3) = 6x + 6$.\n\nChoice A is incorrect. This is $x(2x + 3)$, the area of the rectangle, not its perimeter.\n\nChoice B is incorrect. This is the sum of one length and one width. A rectangle has two of each.\n\nChoice C is incorrect. This doubles the $x$-terms but not the $3$."
     },
     {
+      "id": "M-1691",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The equation $P = \\frac{W}{t + s}$ relates the positive numbers $P$, $W$, $t$, and $s$. Which equation correctly expresses $t$ in terms of $P$, $W$, and $s$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$t = PW - s$"
+        },
+        {
+          "id": "B",
+          "text": "$t = \\frac{W}{P} - s$"
+        },
+        {
+          "id": "C",
+          "text": "$t = \\frac{W - s}{P}$"
+        },
+        {
+          "id": "D",
+          "text": "$t = \\frac{W}{P - s}$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Multiplying both sides by $t + s$ gives $P(t + s) = W$. Dividing both sides by $P$ gives $t + s = \\frac{W}{P}$. Subtracting $s$ from both sides gives $t = \\frac{W}{P} - s$.\n\nChoice A is incorrect. This results from multiplying $W$ by $P$ instead of dividing $W$ by $P$.\n\nChoice C is incorrect. This results from subtracting $s$ from $W$ before dividing by $P$. Since $P$ multiplies the whole sum $t + s$, the division must come first.\n\nChoice D is incorrect. This results from subtracting $s$ from $P$ instead of from $\\frac{W}{P}$."
+    },
+    {
       "id": "M-0102",
       "section": "math",
       "domain": "Advanced Math",
@@ -1697,33 +1726,33 @@
       "explanation": "Expanding gives $(x + 3)(x + r) = x^2 + (3 + r)x + 3r$. The constant terms must be equal, so $3r = 24$ and $r = 8$. The coefficients of $x$ must also be equal, so $k = 3 + 8 = 11$."
     },
     {
-      "id": "M-1691",
+      "id": "M-1893",
       "section": "math",
       "domain": "Advanced Math",
       "skill": "Equivalent expressions",
       "difficulty": "medium",
       "type": "mcq",
-      "prompt": "The equation $P = \\frac{W}{t + s}$ relates the positive numbers $P$, $W$, $t$, and $s$. Which equation correctly expresses $t$ in terms of $P$, $W$, and $s$?",
+      "prompt": "For all $x > 2$, the expression $\\frac{4x + 5}{x - 2}$ is equivalent to $4 + \\frac{k}{x - 2}$, where $k$ is a constant. What is the value of $k$?",
       "choices": [
         {
           "id": "A",
-          "text": "$t = PW - s$"
+          "text": "$-3$"
         },
         {
           "id": "B",
-          "text": "$t = \\frac{W}{P} - s$"
+          "text": "$5$"
         },
         {
           "id": "C",
-          "text": "$t = \\frac{W - s}{P}$"
+          "text": "$7$"
         },
         {
           "id": "D",
-          "text": "$t = \\frac{W}{P - s}$"
+          "text": "$13$"
         }
       ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is correct. Multiplying both sides by $t + s$ gives $P(t + s) = W$. Dividing both sides by $P$ gives $t + s = \\frac{W}{P}$. Subtracting $s$ from both sides gives $t = \\frac{W}{P} - s$.\n\nChoice A is incorrect. This results from multiplying $W$ by $P$ instead of dividing $W$ by $P$.\n\nChoice C is incorrect. This results from subtracting $s$ from $W$ before dividing by $P$. Since $P$ multiplies the whole sum $t + s$, the division must come first.\n\nChoice D is incorrect. This results from subtracting $s$ from $P$ instead of from $\\frac{W}{P}$."
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Writing $4$ as a fraction with the denominator $x - 2$ gives $4 + \\frac{k}{x - 2} = \\frac{4(x - 2) + k}{x - 2} = \\frac{4x - 8 + k}{x - 2}$. The numerators must be equal, so $-8 + k = 5$ and $k = 13$.\n\nChoice A is incorrect. This results from adding $-8$ to $5$ instead of subtracting it.\n\nChoice B is incorrect. This is the constant in the numerator $4x + 5$. It leaves out the $-8$ that comes from $4(x - 2)$.\n\nChoice C is incorrect. This results from using $-2$ instead of $4(-2) = -8$."
     },
     {
       "id": "M-1692",

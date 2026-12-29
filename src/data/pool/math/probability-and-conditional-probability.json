@@ -1055,6 +1055,69 @@
       "explanation": "Choice B is correct. Each face is equally likely, so the most likely result is the one with the most faces. The numbers $1$, $2$, $3$, and $4$ are less than $5$, so the probability of a number less than $5$ is $\\frac{4}{6}$. Each of the other results has fewer faces.\n\nChoice A is incorrect. The even numbers are $2$, $4$, and $6$, so the probability is $\\frac{3}{6}$, which is less than $\\frac{4}{6}$.\n\nChoice C is incorrect. Only $5$ and $6$ are greater than $4$, so the probability is $\\frac{2}{6}$, which is less than $\\frac{4}{6}$.\n\nChoice D is incorrect. This is only one of the faces, so the probability is $\\frac{1}{6}$, which is less than $\\frac{4}{6}$."
     },
     {
+      "id": "M-1734",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Probability and conditional probability",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "The table shows the number of ferry trips that were on time and the number that were delayed in three kinds of weather. If one of the delayed trips is selected at random, what is the probability that the trip was made in foggy or stormy weather?",
+      "assets": [
+        {
+          "id": "M-1734-T1",
+          "kind": "table",
+          "title": "Ferry trips by weather",
+          "altText": "A table that shows the number of ferry trips that were on time and delayed in clear, foggy, and stormy weather.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Number of trips",
+            "headers": [
+              "Weather",
+              "On time",
+              "Delayed"
+            ],
+            "rows": [
+              [
+                "Clear",
+                "$120$",
+                "$10$"
+              ],
+              [
+                "Foggy",
+                "$30$",
+                "$25$"
+              ],
+              [
+                "Stormy",
+                "$10$",
+                "$15$"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{1}{5}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{4}{21}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{1}{2}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{4}{5}$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. There were $10 + 25 + 15 = 50$ delayed trips. Of these, $25 + 15 = 40$ were made in foggy or stormy weather. The probability is $\\frac{40}{50} = \\frac{4}{5}$.\n\nChoice A is incorrect. This is the probability that a delayed trip was made in clear weather.\n\nChoice B is incorrect. This is $\\frac{40}{210}$, which uses all the trips instead of only the delayed trips.\n\nChoice C is incorrect. This is $\\frac{40}{80}$, the probability that a trip in foggy or stormy weather was delayed."
+    },
+    {
       "id": "M-0311",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -2111,67 +2174,33 @@
       "explanation": "There are $40 - 24 = 16$ blue beads. Of the $15$ large beads, $9$ are red, so $15 - 9 = 6$ are blue. The probability that a blue bead selected at random is large is $\\frac{6}{16} = \\frac{3}{8}$, or $0.375$."
     },
     {
-      "id": "M-1734",
+      "id": "M-1901",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "Probability and conditional probability",
       "difficulty": "medium",
       "type": "mcq",
-      "prompt": "The table shows the number of ferry trips that were on time and the number that were delayed in three kinds of weather. If one of the delayed trips is selected at random, what is the probability that the trip was made in foggy or stormy weather?",
-      "assets": [
-        {
-          "id": "M-1734-T1",
-          "kind": "table",
-          "title": "Ferry trips by weather",
-          "altText": "A table that shows the number of ferry trips that were on time and delayed in clear, foggy, and stormy weather.",
-          "zoomable": false,
-          "tableData": {
-            "caption": "Number of trips",
-            "headers": [
-              "Weather",
-              "On time",
-              "Delayed"
-            ],
-            "rows": [
-              [
-                "Clear",
-                "$120$",
-                "$10$"
-              ],
-              [
-                "Foggy",
-                "$30$",
-                "$25$"
-              ],
-              [
-                "Stormy",
-                "$10$",
-                "$15$"
-              ]
-            ]
-          }
-        }
-      ],
+      "prompt": "There are $240$ passengers on a train, and $\\frac{5}{8}$ of them reserved a seat. Of the passengers who reserved a seat, $40\\%$ have a suitcase. In total, $90$ passengers on the train have a suitcase. If one of the passengers who did not reserve a seat is selected at random, what is the probability that this passenger has a suitcase?",
       "choices": [
         {
           "id": "A",
-          "text": "$\\frac{1}{5}$"
+          "text": "$\\frac{1}{8}$"
         },
         {
           "id": "B",
-          "text": "$\\frac{4}{21}$"
+          "text": "$\\frac{1}{3}$"
         },
         {
           "id": "C",
-          "text": "$\\frac{1}{2}$"
+          "text": "$\\frac{3}{8}$"
         },
         {
           "id": "D",
-          "text": "$\\frac{4}{5}$"
+          "text": "$\\frac{3}{5}$"
         }
       ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is correct. There were $10 + 25 + 15 = 50$ delayed trips. Of these, $25 + 15 = 40$ were made in foggy or stormy weather. The probability is $\\frac{40}{50} = \\frac{4}{5}$.\n\nChoice A is incorrect. This is the probability that a delayed trip was made in clear weather.\n\nChoice B is incorrect. This is $\\frac{40}{210}$, which uses all the trips instead of only the delayed trips.\n\nChoice C is incorrect. This is $\\frac{40}{80}$, the probability that a trip in foggy or stormy weather was delayed."
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The number of passengers who reserved a seat is $\\frac{5}{8}(240) = 150$, and $0.40(150) = 60$ of them have a suitcase. So $240 - 150 = 90$ passengers did not reserve a seat, and $90 - 60 = 30$ of these have a suitcase. The probability is $\\frac{30}{90} = \\frac{1}{3}$.\n\nChoice A is incorrect. This is $\\frac{30}{240}$, which uses all the passengers instead of only those who did not reserve a seat.\n\nChoice C is incorrect. This is $\\frac{90}{240}$, the probability that a passenger selected at random from the whole train has a suitcase.\n\nChoice D is incorrect. This is the probability that a passenger who reserved a seat does not have a suitcase."
     },
     {
       "id": "M-1735",

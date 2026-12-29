@@ -13,8 +13,11 @@ export type TopicAnswers = Record<string, TopicAnswer>;
 /** `at` is when it was saved */
 export type SavedTopicAnswers = Record<string, TopicAnswer & { at: number }>;
 
-/** An entry without an answer was cleared: it keeps an older answer from another device away. */
-type Stored = Record<string, Partial<TopicAnswer> & { at: number }>;
+/**
+ * An entry without an answer was cleared: it keeps an older answer from another device away.
+ * `was`: when the answers that starting over cleared were given.
+ */
+type Stored = Record<string, Partial<TopicAnswer> & { at: number; was?: number[] }>;
 
 function load(): Stored {
   try {
@@ -25,10 +28,11 @@ function load(): Stored {
   }
 }
 
-function put(changes: Record<string, Partial<TopicAnswer>>): void {
+function put(changes: Record<string, Partial<TopicAnswer> & { was?: number[] }>): void {
   const at = Date.now();
-  const stamped = Object.fromEntries(Object.entries(changes).map(([id, change]) => [id, { ...change, at }]));
-  write({ ...load(), ...stamped });
+  const stored = load();
+  const stamped = Object.fromEntries(Object.entries(changes).map(([id, change]) => [id, { ...(stored[id]?.was && { was: stored[id].was }), ...change, at }]));
+  write({ ...stored, ...stamped });
 }
 
 function write(stored: Stored): void {
@@ -75,4 +79,19 @@ export function markTopicAnswersChecked(ids: string[]): void {
   write(stored);
 }
 
-export const forgetTopicAnswers = (ids: string[]): void => put(Object.fromEntries(ids.map((id) => [id, {}])));
+/** Clears these answers. When they were given stays known, so that the day they were given on keeps its count. */
+export function forgetTopicAnswers(ids: string[]): void {
+  const times = answerTimes();
+  put(Object.fromEntries(ids.map((id) => [id, times[id] ? { was: times[id] } : {}])));
+}
+
+/** When each question was answered, also the times that starting over has cleared since */
+export function answerTimes(): Record<string, number[]> {
+  const answers = loadTopicAnswers();
+  return Object.fromEntries(
+    Object.entries(load()).flatMap(([id, entry]) => {
+      const times = [...(Array.isArray(entry?.was) ? entry.was : []), ...(answers[id] ? [answers[id].at] : [])];
+      return times.length > 0 ? [[id, times]] : [];
+    }),
+  );
+}

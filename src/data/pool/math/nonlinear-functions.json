@@ -545,23 +545,6 @@
       "explanation": "Choice C is correct. Substituting $1$ for $x$ gives $g(1) = |1 - 6| + 2 = |-5| + 2 = 5 + 2 = 7$.\n\nChoice A is incorrect. This results from leaving out the absolute value: $-5 + 2 = -3$.\n\nChoice B is incorrect. This results from subtracting $2$ instead of adding it.\n\nChoice D is incorrect. This results from adding $1$ and $6$ instead of subtracting $6$ from $1$: $|1 + 6| + 2 = 9$."
     },
     {
-      "id": "M-1485",
-      "section": "math",
-      "domain": "Advanced Math",
-      "skill": "Nonlinear functions",
-      "difficulty": "easy",
-      "type": "grid-in",
-      "prompt": "The function $f$ is defined by $f(x) = \\frac{48}{x + 2}$. What is the value of $f(10)$?",
-      "acceptedAnswers": {
-        "exactRational": "4",
-        "acceptedDecimals": [
-          "4"
-        ],
-        "displayAnswer": "4"
-      },
-      "explanation": "Substituting $10$ for $x$ gives $f(10) = \\frac{48}{10 + 2} = \\frac{48}{12} = 4$."
-    },
-    {
       "id": "M-1486",
       "section": "math",
       "domain": "Advanced Math",
@@ -599,6 +582,23 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is correct. The value of $f(x)$ is $0$ where the graph crosses the $x$-axis. The graph crosses the $x$-axis at $(-1, 0)$ and $(3, 0)$, so $f(x) = 0$ when $x = -1$ and when $x = 3$.\n\nChoice A is incorrect. This is the least value of $f(x)$, which is the $y$-coordinate of the lowest point of the graph.\n\nChoice B is incorrect. This is the $y$-coordinate of the $y$-intercept, $f(0)$. The question asks where $f(x)$ is $0$, not for the value of $f(0)$.\n\nChoice D is incorrect. These have the wrong signs. The graph crosses the $x$-axis at $-1$ and $3$, not at $1$ and $-3$."
+    },
+    {
+      "id": "M-1485",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "difficulty": "easy",
+      "type": "grid-in",
+      "prompt": "The function $f$ is defined by $f(x) = \\frac{48}{x + 2}$. What is the value of $f(10)$?",
+      "acceptedAnswers": {
+        "exactRational": "4",
+        "acceptedDecimals": [
+          "4"
+        ],
+        "displayAnswer": "4"
+      },
+      "explanation": "Substituting $10$ for $x$ gives $f(10) = \\frac{48}{10 + 2} = \\frac{48}{12} = 4$."
     },
     {
       "id": "M-1487",

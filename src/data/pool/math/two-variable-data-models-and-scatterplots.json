@@ -1030,6 +1030,35 @@
       "explanation": "Choice C is correct. A slope of $4$ means that the predicted value of $y$ increases by $4$ for each increase of $1$ in $x$. From $x = 3$ to $x = 4$, the predicted value increases from $15$ to $15 + 4 = 19$.\n\nChoice A is incorrect. This subtracts $4$ from $15$. The slope is positive, so the predicted value increases when $x$ increases.\n\nChoice B is incorrect. This adds $1$, the increase in $x$, to $15$. The predicted value increases by the slope, $4$.\n\nChoice D is incorrect. This is $15(4)$. The slope is the amount that is added for each increase of $1$ in $x$, not a number to multiply by."
     },
     {
+      "id": "M-1752",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: models and scatterplots",
+      "difficulty": "easy",
+      "type": "mcq",
+      "prompt": "A doctor recorded the ages and heights of a group of children from $2$ to $10$ years old. The line of best fit for the data is $h = 6.2a + 77$, where $h$ is the height, in centimeters, and $a$ is the age, in years. Why should this line NOT be used to predict the height of a person who is $30$ years old?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The slope of the line of best fit is positive."
+        },
+        {
+          "id": "B",
+          "text": "The age $30$ is far outside the ages in the data."
+        },
+        {
+          "id": "C",
+          "text": "The height of a person does not depend on age at all."
+        },
+        {
+          "id": "D",
+          "text": "The line does not pass through every one of the data points."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. A line of best fit describes the data that were used to make it. All of the children were from $2$ to $10$ years old, so the data do not show whether the same pattern continues to age $30$. In fact, the line predicts a height of $6.2(30) + 77 = 263$ centimeters, which is not reasonable.\n\nChoice A is incorrect. A positive slope means that greater ages go with greater heights. This does not make the line wrong for predictions.\n\nChoice C is incorrect. The data show that the heights of these children do increase with age.\n\nChoice D is incorrect. A line of best fit usually does not pass through every point. It can still be used for ages within the range of the data."
+    },
+    {
       "id": "M-0281",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -2130,33 +2159,33 @@
       "explanation": "Choice A is correct. When $d$ increases by $4$, the exponent $\\frac{d}{4}$ increases by $1$. This multiplies the value of the function by $2.5$. So the area is multiplied by $2.5$ every $4$ days.\n\nChoice B is incorrect. An increase of $2.5\\%$ would multiply the area by $1.025$, not by $2.5$.\n\nChoice C is incorrect. This switches the two numbers. The number $4$ is the number of days, and $2.5$ is the number that the area is multiplied by.\n\nChoice D is incorrect. In an exponential model, the area is multiplied by the same number over equal periods of time. It does not increase by the same amount."
     },
     {
-      "id": "M-1752",
+      "id": "M-1902",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "Two-variable data: models and scatterplots",
       "difficulty": "medium",
       "type": "mcq",
-      "prompt": "A doctor recorded the ages and heights of a group of children from $2$ to $10$ years old. The line of best fit for the data is $h = 6.2a + 77$, where $h$ is the height, in centimeters, and $a$ is the age, in years. Why should this line NOT be used to predict the height of a person who is $30$ years old?",
+      "prompt": "The function $T(h) = -0.3(h - 5)^2 + 82$ models the temperature, in degrees Fahrenheit, in a town $h$ hours after 8:00 a.m. on a certain day, where $0 \\le h \\le 12$. According to the model, at what time that day was the temperature the same as it was at 10:00 a.m.?",
       "choices": [
         {
           "id": "A",
-          "text": "The slope of the line of best fit is positive."
+          "text": "1:00 p.m."
         },
         {
           "id": "B",
-          "text": "The age $30$ is far outside the ages in the data."
+          "text": "2:00 p.m."
         },
         {
           "id": "C",
-          "text": "The height of a person does not depend on age at all."
+          "text": "4:00 p.m."
         },
         {
           "id": "D",
-          "text": "The line does not pass through every one of the data points."
+          "text": "8:00 p.m."
         }
       ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is correct. A line of best fit describes the data that were used to make it. All of the children were from $2$ to $10$ years old, so the data do not show whether the same pattern continues to age $30$. In fact, the line predicts a height of $6.2(30) + 77 = 263$ centimeters, which is not reasonable.\n\nChoice A is incorrect. A positive slope means that greater ages go with greater heights. This does not make the line wrong for predictions.\n\nChoice C is incorrect. The data show that the heights of these children do increase with age.\n\nChoice D is incorrect. A line of best fit usually does not pass through every point. It can still be used for ages within the range of the data."
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The time 10:00 a.m. is $2$ hours after 8:00 a.m., so $h = 2$. In the model, $(2 - 5)^2 = 9$. The other value of $h$ for which $(h - 5)^2 = 9$ is $h = 8$, because $(8 - 5)^2 = 9$. The time $8$ hours after 8:00 a.m. is 4:00 p.m.\n\nChoice A is incorrect. This is the time when $h = 5$, when the temperature was the highest.\n\nChoice B is incorrect. This results from reading $h = 2$ as 2:00 p.m. At 2:00 p.m., $h = 6$.\n\nChoice D is incorrect. This results from reading $h = 8$ as 8:00 p.m. instead of $8$ hours after 8:00 a.m."
     },
     {
       "id": "M-0291",
