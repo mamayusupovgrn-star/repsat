@@ -5,7 +5,7 @@ import { SAT_TEST_DATES } from "../../config/sat-dates";
 import { toIsoDay } from "../../progress/dates";
 import { loadGoal, saveGoal, splitGoal } from "../../progress/goal";
 import { greetingName, loadName, MAX_NAME, saveName } from "../../progress/name";
-import { HEARD_FROM, type HeardFrom, loadWelcome, saveWelcome, startSection, type Want, WANT_NAMES, WANTS } from "../../progress/welcome";
+import { HEARD_FROM, type HeardFrom, loadWelcome, saveWelcome, startSection, type Want, WANT_NAMES, wants, WANTS } from "../../progress/welcome";
 import { daysUntilTestDate, loadTestDate, saveTestDate } from "../../storage/storage-service";
 import { heardFrom } from "../../sync/runtime";
 import { Liquid } from "../app/Liquid";
@@ -232,7 +232,9 @@ export function Welcome({ googleName, onClose }: { googleName: string; onClose: 
     const lines: Array<[string, string]> = [];
     if (testDate !== null && days >= 0) lines.push(["Your SAT", days === 0 ? "Today" : `${formatDate(testDate, { month: "long", day: "numeric" })} · ${daysAway(days)}`]);
     if (kept) lines.push(["Your goal", String(kept.rw + kept.math)]);
-    if (first) lines.push(["Today starts with", WANT_NAMES[first]]);
+    const starts = [wants("words") && "Word cards", first && WANT_NAMES[first]].filter(Boolean).join(", then ");
+    if (starts) lines.push(["Today starts with", starts]);
+    if (wants("tests")) lines.push(["Your weekly test", "A full practice test"]);
     body = (
       <>
         {question(`You're all set${who ? `, ${who}` : ""}`)}

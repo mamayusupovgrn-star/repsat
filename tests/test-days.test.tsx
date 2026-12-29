@@ -7,6 +7,7 @@ import { recordActivity } from "../src/progress/activity";
 import { addDays } from "../src/progress/dates";
 import { addMistakes, reviewMistake } from "../src/progress/mistakes";
 import { testToAsk } from "../src/progress/test-days";
+import { saveWelcome } from "../src/progress/welcome";
 import { answerWord, wordsToday } from "../src/progress/words";
 import { ACTIVITY_STORAGE_KEY, MISTAKES_STORAGE_KEY, PRACTICE_TESTS_STORAGE_KEY, TOPIC_ANSWERS_STORAGE_KEY } from "../src/storage/storage-schema";
 import { saveCompletedRun, saveTestDate } from "../src/storage/storage-service";
@@ -113,6 +114,37 @@ describe("a module about once a week", () => {
     at("2027-01-16");
     show();
     expect(steps()[1]).toMatch(/Medium · Module 1/);
+  });
+});
+
+describe("the week's test of a student who asked for full practice tests", () => {
+  const days = ["2027-01-11", "2027-01-12", "2027-01-13", "2027-01-14", "2027-01-15"];
+  beforeEach(() => {
+    known();
+    module("2027-01-09");
+    active("2027-01-09", ...days);
+    saveWelcome({ want: ["tests"] });
+    at("2027-01-16");
+  });
+
+  it("is a full one", () => {
+    show();
+    expect(steps()).toEqual(["Daily question1 question", "Full practice test98 questions"]);
+  });
+
+  it("is a module again in the week after a full one", () => {
+    fullTest("2027-01-12");
+    show();
+    expect(steps()[1]).toBe("Math · Set 122 questions");
+  });
+
+  it("is offered as something more on the other days, in place of a module", () => {
+    at("2027-01-15");
+    show();
+    expect(screen.getByText(/Time for more/)).toHaveTextContent("Time for more? A full practice test, 2 h 14 min");
+    fullTest("2027-01-12");
+    show();
+    expect(screen.getByText(/Time for more/)).toHaveTextContent(/Set 1, \d+ min/);
   });
 });
 

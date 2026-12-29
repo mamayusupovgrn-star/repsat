@@ -18,7 +18,7 @@ import { isFullTestTime, isLastDays, testToAsk } from "./test-days";
 import { answerTimes, lastGiven, loadTopicAnswers, nextLeft, type SavedTopicAnswers } from "./topic-answers";
 import { otherSection, suggestSection } from "./today";
 import { isMeasured, skillToPractice, tallySkill } from "./weak-skills";
-import { startSection } from "./welcome";
+import { startSection, wants } from "./welcome";
 import { WORDS_A_DAY, wordsToday } from "./words";
 
 export interface PlanStep {
@@ -135,7 +135,9 @@ export function dayPlan(runs: CompletedRunRecord[], now: Date): { steps: PlanSte
   // Before a test in place of the skill: the button of the part before leads to them, not to half an hour.
   // One left in the middle comes first, its clock may be running.
   const last = steps.at(-1);
-  const at = last?.key === "test" && !last.underway ? -1 : steps.length;
+  const end = last?.key === "test" && !last.underway ? -1 : steps.length;
+  // A student who asked for vocabulary starts the day with them
+  const at = wants("words") ? (steps[0]?.key === "test" && steps[0].underway ? 1 : 0) : end;
   return { steps: [...steps.slice(0, at), words, ...steps.slice(at)], more };
 }
 
@@ -202,11 +204,14 @@ function dayQuestions(runs: CompletedRunRecord[], now: Date): { steps: PlanStep[
   const least = startSection() ?? suggestSection(runs, now);
   const unknown = [least, otherSection(least)].find((section) => !isMeasured(graded, section) && nextSet(runs, section));
   const ask = testToAsk(today);
-  const next = nextUp(runs, tests, now, unknown, ask ?? (!unknown && isFullTestTime(today) ? "full" : null));
+  // A student who asked for full practice tests gets one as the week's test, and not a second one within a week
+  const fullOne: MoreToDo = { title: "Full practice test", time: "2 h 14 min", to: "/practice#test" };
+  const mayFull = wants("tests") && !isLastDays(today) && !tests.some((one) => one.sections.length === 2 && (one.completedAtEpochMs ?? 0) >= now.getTime() - 7 * 86_400_000);
+  const next = nextUp(runs, tests, now, unknown, !unknown && (mayFull || (!ask && isFullTestTime(today))) ? "full" : ask);
   const size = next.kind === "full" ? 2 * (MODULE_SPEC.rw.questions + MODULE_SPEC.math.questions) : MODULE_SPEC[next.section].questions;
   const test: MoreToDo =
     next.kind === "full"
-      ? { title: "Full practice test", time: "2 h 14 min", to: "/practice#test" }
+      ? fullOne
       : {
           title: getBankInfo(next.section, next.moduleNumber, next.build).title,
           time: `${MODULE_SPEC[next.section].seconds / 60} min`,
@@ -250,7 +255,9 @@ function dayQuestions(runs: CompletedRunRecord[], now: Date): { steps: PlanStep[
     // The week's test. Or too little is known about a section, or nothing is weak and the hard questions ran out: a
     // module shows where the student stands.
     const underway = left !== null && test.run === moduleRunUrl(left.runType, left.timingMode, left.moduleNumber, left.build);
-    return { steps: [...steps, { key: "test", title: test.title, side: questions(size), done: 0, total: size, to: test.to, run: test.run, underway }], more: null };
+    // Two hours are not asked of a student whose sections still have to be measured, but they are there to take
+    const also = mayFull && next.kind !== "full" ? fullOne : null;
+    return { steps: [...steps, { key: "test", title: test.title, side: questions(size), done: 0, total: size, to: test.to, run: test.run, underway }], more: also };
   }
   steps.push({
     key: "skill",

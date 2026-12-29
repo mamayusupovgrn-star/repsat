@@ -52,6 +52,9 @@ export function saveWelcome({ want, done }: Welcome): void {
   }
 }
 
+/** True when the student said they want to get better at it */
+export const wants = (one: Want): boolean => loadWelcome()?.want.includes(one) ?? false;
+
 /** The section the student asked for, when they asked for one of the two. Otherwise the app chooses. */
 export function startSection(): "rw" | "math" | undefined {
   const want = loadWelcome()?.want ?? [];

@@ -6,7 +6,7 @@ import { dayPlan } from "../src/progress/day-plan";
 import { loadGoal } from "../src/progress/goal";
 import { loadName } from "../src/progress/name";
 import { loadWelcome, saveWelcome, startSection } from "../src/progress/welcome";
-import { WELCOME_STORAGE_KEY } from "../src/storage/storage-schema";
+import { PRACTICE_TESTS_STORAGE_KEY, WELCOME_STORAGE_KEY, WORDS_STORAGE_KEY } from "../src/storage/storage-schema";
 import { loadTestDate } from "../src/storage/storage-service";
 import { isValidValue } from "../src/sync/keys";
 import { resetSync, runtimeMock, setSync, SIGNED_IN, SIGNED_OUT } from "./sync-mock";
@@ -112,7 +112,7 @@ describe("answering the welcome questions", () => {
     const sum = within(screen.getByRole("list", { name: "Your plan" }));
     expect(sum.getByText("March 6 · 55 days")).toBeInTheDocument();
     expect(sum.getByText("1450")).toBeInTheDocument();
-    expect(sum.getByText("Math")).toBeInTheDocument();
+    expect(sum.getByText("Word cards, then Math")).toBeInTheDocument();
     expect(loadWelcome()).toEqual({ want: ["math", "words"], done: "2027-01-10" });
     expect(screen.queryByRole("button", { name: "Skip" })).toBeNull();
 
@@ -214,6 +214,43 @@ describe("what the student wants to get better at", () => {
     saveWelcome({ want: ["tests"] });
     expect(startSection()).toBeUndefined();
     expect(titles()).toMatch(/Reading/);
+  });
+
+  it("puts the word cards first for a student who asked for vocabulary", () => {
+    localStorage.removeItem(WORDS_STORAGE_KEY);
+    const keys = () => dayPlan([], new Date()).steps.map((step) => step.key);
+    expect(keys()).toEqual(["daily", "words", "test"]);
+    saveWelcome({ want: ["words"] });
+    expect(keys()).toEqual(["words", "daily", "test"]);
+  });
+
+  it("still starts with a full practice test that was left in the middle: its clock may be running", () => {
+    localStorage.removeItem(WORDS_STORAGE_KEY);
+    saveWelcome({ want: ["words"] });
+    localStorage.setItem(PRACTICE_TESTS_STORAGE_KEY, JSON.stringify([{ id: "t", sections: ["rw", "math"], timingMode: "timed", startedAtEpochMs: Date.now(), modules: {} }]));
+    expect(dayPlan([], new Date()).steps.map((step) => step.key)).toEqual(["test", "words", "daily"]);
+  });
+
+  it("offers a full practice test next to a new student's first set when they asked for full tests", () => {
+    expect(dayPlan([], new Date()).more).toBeNull();
+    saveWelcome({ want: ["tests"] });
+    const plan = dayPlan([], new Date());
+    // The first set stays the day's part: two hours are not asked of anyone on the first day
+    expect(plan.steps.at(-1)).toMatchObject({ key: "test", total: 27 });
+    expect(plan.more).toEqual({ title: "Full practice test", time: "2 h 14 min", to: "/practice#test" });
+  });
+
+  it("says on the last screen what the vocabulary and full test choices lead to", () => {
+    setSync(SYNCED);
+    open();
+    skip();
+    press(/^Vocabulary/);
+    press(/^Full practice tests/);
+    next();
+    for (let question = 0; question < 3; question++) skip();
+    const sum = within(screen.getByRole("list", { name: "Your plan" }));
+    expect(sum.getByText("Today starts with").nextSibling).toHaveTextContent("Word cards");
+    expect(sum.getByText("Your weekly test").nextSibling).toHaveTextContent("A full practice test");
   });
 
   it("can be changed on the account page", () => {
