@@ -4,6 +4,7 @@ import { dirname, resolve } from "node:path";
 import { defineConfig, runnerImport, type IndexHtmlTransformContext, type Plugin } from "vite";
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
+import { mainFont } from "./src/config/early-font";
 import { SITE_URL } from "./src/config/site";
 import { CATALOG_TOPICS } from "./src/data/catalog";
 import type { BuiltFiles } from "./src/prerender";
@@ -146,6 +147,27 @@ self.addEventListener("fetch", (event) => {
 
 type Bundle = NonNullable<IndexHtmlTransformContext["bundle"]>;
 
+/**
+ * Every page asks for the text font together with its styles. Found only once the styles are read, the font came
+ * seconds after the first words on a slow connection, and the words jumped when it took over from the stand-in.
+ */
+function earlyFont(): Plugin {
+  return {
+    name: "repset-early-font",
+    apply: "build",
+    transformIndexHtml: {
+      order: "post",
+      handler(_html, { bundle }) {
+        const font = mainFont(Object.keys(bundle!));
+        // If the build ever names it differently, fail here instead of quietly losing the early download
+        if (!font) throw new Error("No built file for the text font");
+        // crossorigin: fonts are fetched that way, and a plain request would download it a second time
+        return [{ tag: "link", attrs: { rel: "preload", as: "font", type: "font/woff2", crossorigin: "", href: `/${font}` }, injectTo: "head" }];
+      },
+    },
+  };
+}
+
 /** The files that pages other than the homepage open with, for src/prerender.tsx to ask for early */
 function builtFiles(bundle: Bundle, html: string): BuiltFiles {
   const chunks = Object.values(bundle).filter((file) => file.type === "chunk");
@@ -213,7 +235,7 @@ function prerender(): Plugin {
 }
 
 export default defineConfig({
-  plugins: [react(), tailwindcss(), questionParts(), searchFiles(SITE_URL), serviceWorker(), prerender()],
+  plugins: [react(), tailwindcss(), questionParts(), searchFiles(SITE_URL), serviceWorker(), earlyFont(), prerender()],
   test: {
     environment: "jsdom",
     globals: true,
