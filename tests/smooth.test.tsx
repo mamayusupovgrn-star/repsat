@@ -1,6 +1,6 @@
 import { readFileSync } from "node:fs";
 import { describe, expect, it } from "vitest";
-import { render } from "@testing-library/react";
+import { fireEvent, render } from "@testing-library/react";
 import { Liquid } from "../src/components/app/Liquid";
 
 // Without its comments, so a rule is found by its selector alone
@@ -22,6 +22,20 @@ describe("the drifting wave", () => {
     expect(waves).toHaveLength(2);
     for (const wave of waves) expect(wave.querySelector(":scope > svg")).not.toBeNull();
     expect(container.querySelector(".a-liquid > span > svg")).toBeNull();
+  });
+
+  it("lets go of its rise once it has risen, so a later change of level runs without the page", () => {
+    // A finished entrance left on an element makes the browser run every later move of it the slow way:
+    // after each word card the level took 230 restyles to rise, against 46 with the entrance gone
+    const { container } = render(<Liquid level={0.5} />);
+    const level = container.querySelector<HTMLElement>(".a-liquid > span")!;
+    // The test browser has no animation events of its own, so React listens for the old prefixed name there
+    const ends = (on: Element, animationName: string) =>
+      fireEvent(on, Object.assign(new Event("AnimationEvent" in window ? "animationend" : "webkitAnimationEnd", { bubbles: true }), { animationName }));
+    ends(container.querySelector(".a-wave")!, "liquidDrift");
+    expect(level.style.animation).toBe("");
+    ends(level, "liquidIn");
+    expect(level.style.animation).toBe("none");
   });
 
   it("drifts the box and never the drawing", () => {
