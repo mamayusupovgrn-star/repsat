@@ -109,7 +109,7 @@ describe("practice test picker", () => {
     expect(screen.getAllByText("7 easy · 11 medium · 4 hard").length).toBeGreaterThan(0);
     cleanup();
     renderAt("/practice");
-    expect(screen.getAllByText("144 questions").length).toBeGreaterThan(0);
+    expect(screen.getAllByText("148 questions").length).toBeGreaterThan(0);
   });
 
   it("reviews a finished test with the questions it had, also after one of them was swapped", () => {

@@ -758,31 +758,33 @@
       "explanation": "Choice A is correct. If the side length is $s$ centimeters, then $s^2 = 50$. So $s = \\sqrt{50} = \\sqrt{25 \\cdot 2} = 5\\sqrt{2}$.\n\nChoice B is incorrect. This is $50 \\div 4$. That would be the side length if $50$ were the perimeter.\n\nChoice C is incorrect. The square of this number is $25 \\cdot 10 = 250$, not $50$.\n\nChoice D is incorrect. This is half of $50$, not the square root of $50$."
     },
     {
-      "id": "M-1821",
+      "id": "M-1903",
       "section": "math",
       "domain": "Geometry and Trigonometry",
       "skill": "Area and volume",
       "difficulty": "easy",
-      "type": "grid-in",
-      "prompt": "The figure shows the floor of a room. All of the angles are right angles, and all lengths are in meters. What is the area of the floor, in square meters?",
-      "assets": [
+      "type": "mcq",
+      "prompt": "The total surface area of a cube is $54$ square inches. What is the area, in square inches, of one face of the cube?",
+      "choices": [
         {
-          "id": "M-1821-SVG1",
-          "kind": "svg",
-          "title": "Floor of a room",
-          "altText": "An L-shaped floor with six right angles. The bottom side is 10 m long and the left side is 8 m long. The top side is 6 m long. From its right end the outline goes down 3 m, then right, and then down 5 m to the bottom side.",
-          "zoomable": true,
-          "svgMarkup": "<svg viewBox=\"0 0 400 300\" width=\"400\" height=\"300\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"400\" height=\"300\" fill=\"#FAFAFA\"/><polygon points=\"60,254 340,254 340,114 228,114 228,30 60,30\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polyline points=\"71,254 71,243 60,243\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><polyline points=\"329,254 329,243 340,243\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><polyline points=\"340,125 329,125 329,114\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><polyline points=\"217,30 217,41 228,41\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><polyline points=\"60,41 71,41 71,30\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"144\" y=\"21\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">6 m</text><text x=\"200\" y=\"276\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">10 m</text><text x=\"36\" y=\"147\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">8 m</text><text x=\"250\" y=\"77\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">3 m</text><text x=\"362\" y=\"189\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">5 m</text></svg>"
+          "id": "A",
+          "text": "$3$"
+        },
+        {
+          "id": "B",
+          "text": "$9$"
+        },
+        {
+          "id": "C",
+          "text": "$18$"
+        },
+        {
+          "id": "D",
+          "text": "$27$"
         }
       ],
-      "acceptedAnswers": {
-        "exactRational": "68",
-        "acceptedDecimals": [
-          "68"
-        ],
-        "displayAnswer": "68"
-      },
-      "explanation": "A segment that continues the side labeled $5$ m down to the bottom side splits the floor into two rectangles. The left rectangle is $6$ meters wide and $8$ meters tall, so its area is $6(8) = 48$ square meters. The right rectangle is $10 - 6 = 4$ meters wide and $8 - 3 = 5$ meters tall, so its area is $4(5) = 20$ square meters. The area of the floor is $48 + 20 = 68$ square meters."
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. A cube has $6$ faces, and all of them have the same area. So the area of one face is $\\frac{54}{6} = 9$ square inches.\n\nChoice A is incorrect. This is the length, in inches, of an edge of the cube.\n\nChoice C is incorrect. This is $\\frac{54}{3}$. A cube has $6$ faces, not $3$.\n\nChoice D is incorrect. This is the volume, in cubic inches, of the cube."
     },
     {
       "id": "M-1822",
@@ -1719,21 +1721,31 @@
       "explanation": "Choice C is correct. The area of a parallelogram is the length of a side times the height drawn to that side. Using $\\overline{AB}$ as the base, the area is $15 \\cdot 8 = 120$. Using $\\overline{AD}$ as the base, the area is $10 \\cdot BE$. So $10 \\cdot BE = 120$, and $BE = 12$.\n\nChoice A is incorrect. This results from solving $\\frac{BE}{8} = \\frac{10}{15}$. The longer side has the shorter height, so the ratio must be reversed.\n\nChoice B is incorrect. This is the distance along $\\overline{AB}$ from point $A$ to the dashed segment from $D$, since $\\sqrt{10^2 - 8^2} = 6$.\n\nChoice D is incorrect. This results from adding the difference between the side lengths, $15 - 10 = 5$, to $8$. The product of side and height is constant, not the sum."
     },
     {
-      "id": "M-1684",
+      "id": "M-1821",
       "section": "math",
       "domain": "Geometry and Trigonometry",
       "skill": "Area and volume",
       "difficulty": "medium",
       "type": "grid-in",
-      "prompt": "A right circular cylinder with an inside radius of $4$ centimeters is partly filled with water. A solid metal ball with a radius of $3$ centimeters is placed in the cylinder and sinks until it is completely under the water. No water spills out. By how many centimeters does the water level rise?",
+      "prompt": "The figure shows the floor of a room. All of the angles are right angles, and all lengths are in meters. What is the area of the floor, in square meters?",
+      "assets": [
+        {
+          "id": "M-1821-SVG1",
+          "kind": "svg",
+          "title": "Floor of a room",
+          "altText": "An L-shaped floor with six right angles. The bottom side is 10 m long and the left side is 8 m long. The top side is 6 m long. From its right end the outline goes down 3 m, then right, and then down 5 m to the bottom side.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 400 300\" width=\"400\" height=\"300\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"400\" height=\"300\" fill=\"#FAFAFA\"/><polygon points=\"60,254 340,254 340,114 228,114 228,30 60,30\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><polyline points=\"71,254 71,243 60,243\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><polyline points=\"329,254 329,243 340,243\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><polyline points=\"340,125 329,125 329,114\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><polyline points=\"217,30 217,41 228,41\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><polyline points=\"60,41 71,41 71,30\" fill=\"none\" stroke=\"#1B2264\" stroke-width=\"1.5\"/><text x=\"144\" y=\"21\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">6 m</text><text x=\"200\" y=\"276\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">10 m</text><text x=\"36\" y=\"147\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">8 m</text><text x=\"250\" y=\"77\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">3 m</text><text x=\"362\" y=\"189\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">5 m</text></svg>"
+        }
+      ],
       "acceptedAnswers": {
-        "exactRational": "9/4",
+        "exactRational": "68",
         "acceptedDecimals": [
-          "2.25"
+          "68"
         ],
-        "displayAnswer": "9/4 (or 2.25)"
+        "displayAnswer": "68"
       },
-      "explanation": "The water level rises as if the volume of the ball were added to the water. The volume of the ball is $\\frac{4}{3}\\pi(3)^3 = 36\\pi$ cubic centimeters. If the water rises $h$ centimeters, the added volume is $\\pi(4)^2h = 16\\pi h$ cubic centimeters. So $16\\pi h = 36\\pi$, and $h = \\frac{36}{16} = 2.25$."
+      "explanation": "A segment that continues the side labeled $5$ m down to the bottom side splits the floor into two rectangles. The left rectangle is $6$ meters wide and $8$ meters tall, so its area is $6(8) = 48$ square meters. The right rectangle is $10 - 6 = 4$ meters wide and $8 - 3 = 5$ meters tall, so its area is $4(5) = 20$ square meters. The area of the floor is $48 + 20 = 68$ square meters."
     },
     {
       "id": "M-0411",
@@ -2497,7 +2509,7 @@
       "skill": "Area and volume",
       "difficulty": "hard",
       "type": "mcq",
-      "prompt": "A solid wooden paperweight has the shape of a hemisphere (half of a sphere). Its total surface area, including the flat circular face, is $108\\pi$ square centimeters. What is the volume, in cubic centimeters, of the hemisphere?",
+      "prompt": "The surface area of a sphere with a radius of $r$ is $4\\pi r^2$. A solid wooden paperweight has the shape of a hemisphere (half of a sphere). Its total surface area, including the flat circular face, is $108\\pi$ square centimeters. What is the volume, in cubic centimeters, of the hemisphere?",
       "choices": [
         {
           "id": "A",
@@ -2603,6 +2615,23 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is correct. The height of the hemisphere is $r$, so the height of the cylinder is $H - r$. The volume of the cylinder is $\\pi r^2(H - r)$, and the volume of the hemisphere is $\\frac{1}{2}\\left(\\frac{4}{3}\\pi r^3\\right) = \\frac{2}{3}\\pi r^3$. The total is $\\pi r^2\\left(H - r + \\frac{2r}{3}\\right) = \\pi r^2\\left(H - \\frac{r}{3}\\right)$.\n\nChoice A is incorrect. This is the volume of a cylinder with a height of $H$ minus the volume of the hemisphere.\n\nChoice C is incorrect. This results from using the volume of a whole sphere, $\\frac{4}{3}\\pi r^3$, in place of the volume of the hemisphere.\n\nChoice D is incorrect. This results from using $H$ as the height of the cylinder. The hemisphere takes up $r$ of the total height."
+    },
+    {
+      "id": "M-1684",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Area and volume",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A right circular cylinder with an inside radius of $4$ centimeters is partly filled with water. A solid metal ball with a radius of $3$ centimeters is placed in the cylinder and sinks until it is completely under the water. No water spills out. By how many centimeters does the water level rise?",
+      "acceptedAnswers": {
+        "exactRational": "9/4",
+        "acceptedDecimals": [
+          "2.25"
+        ],
+        "displayAnswer": "9/4 (or 2.25)"
+      },
+      "explanation": "The water level rises as if the volume of the ball were added to the water. The volume of the ball is $\\frac{4}{3}\\pi(3)^3 = 36\\pi$ cubic centimeters. If the water rises $h$ centimeters, the added volume is $\\pi(4)^2h = 16\\pi h$ cubic centimeters. So $16\\pi h = 36\\pi$, and $h = \\frac{36}{16} = 2.25$."
     }
   ]
 }

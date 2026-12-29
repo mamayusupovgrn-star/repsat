@@ -855,33 +855,33 @@
       "explanation": "One full turn is $360$ degrees. In $2$ minutes, the wheel makes $\\frac{2}{12} = \\frac{1}{6}$ of a full turn, which is $\\frac{1}{6}(360) = 60$ degrees."
     },
     {
-      "id": "M-1828",
+      "id": "M-1904",
       "section": "math",
       "domain": "Geometry and Trigonometry",
       "skill": "Circles",
       "difficulty": "easy",
       "type": "mcq",
-      "prompt": "A string fits exactly once around a tree trunk whose cross section is a circle. The string is $90$ centimeters long. Which expression gives the diameter of the trunk, in centimeters?",
+      "prompt": "The diameter of circle P is $10$ inches, and the radius of circle Q is $7$ inches. How many inches greater is the diameter of circle Q than the diameter of circle P?",
       "choices": [
         {
           "id": "A",
-          "text": "$\\frac{45}{\\pi}$"
+          "text": "$2$"
         },
         {
           "id": "B",
-          "text": "$\\frac{90}{\\pi}$"
+          "text": "$3$"
         },
         {
           "id": "C",
-          "text": "$45\\pi$"
+          "text": "$4$"
         },
         {
           "id": "D",
-          "text": "$90\\pi$"
+          "text": "$14$"
         }
       ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is correct. The length of the string is the circumference of the circle. The circumference is $\\pi d$, where $d$ is the diameter, so $\\pi d = 90$. Dividing both sides by $\\pi$ gives $d = \\frac{90}{\\pi}$.\n\nChoice A is incorrect. This is the radius of the trunk, which is half of its diameter.\n\nChoice C is incorrect. This multiplies half of the length by $\\pi$. The circumference must be divided by $\\pi$ to give the diameter.\n\nChoice D is incorrect. This multiplies the circumference by $\\pi$ instead of dividing it by $\\pi$."
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The diameter of a circle is twice its radius, so the diameter of circle Q is $2(7) = 14$ inches. This is $14 - 10 = 4$ inches greater than the diameter of circle P.\n\nChoice A is incorrect. This is how much greater the radius of circle Q, $7$ inches, is than the radius of circle P, $5$ inches.\n\nChoice B is incorrect. This is $10 - 7$, which compares the diameter of circle P with the radius of circle Q.\n\nChoice D is incorrect. This is the diameter, in inches, of circle Q."
     },
     {
       "id": "M-0491",
@@ -1784,6 +1784,35 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is correct. A circle with center $(h, k)$ and radius $r$ has the equation $(x - h)^2 + (y - k)^2 = r^2$, so this circle has the equation $(x - 4)^2 + (y + 1)^2 = 36$. Expanding gives $x^2 - 8x + 16 + y^2 + 2y + 1 = 36$. Subtracting $36$ from both sides gives $x^2 + y^2 - 8x + 2y - 19 = 0$.\n\nChoice B is incorrect. This circle has a radius of $6$, but its center is at $(-4, 1)$.\n\nChoice C is incorrect. This results from using $6$ instead of $6^2 = 36$ on the right side of the equation.\n\nChoice D is incorrect. This results from leaving out the constants $16$ and $1$ when the squares are expanded."
+    },
+    {
+      "id": "M-1828",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Circles",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A string fits exactly once around a tree trunk whose cross section is a circle. The string is $90$ centimeters long. Which expression gives the diameter of the trunk, in centimeters?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{45}{\\pi}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{90}{\\pi}$"
+        },
+        {
+          "id": "C",
+          "text": "$45\\pi$"
+        },
+        {
+          "id": "D",
+          "text": "$90\\pi$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. The length of the string is the circumference of the circle. The circumference is $\\pi d$, where $d$ is the diameter, so $\\pi d = 90$. Dividing both sides by $\\pi$ gives $d = \\frac{90}{\\pi}$.\n\nChoice A is incorrect. This is the radius of the trunk, which is half of its diameter.\n\nChoice C is incorrect. This multiplies half of the length by $\\pi$. The circumference must be divided by $\\pi$ to give the diameter.\n\nChoice D is incorrect. This multiplies the circumference by $\\pi$ instead of dividing it by $\\pi$."
     },
     {
       "id": "M-0501",

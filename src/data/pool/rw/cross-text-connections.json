@@ -1384,6 +1384,36 @@
       "explanation": "Choice A is the best answer. Text 1 explains that birds are hurt because they fly into windows. Text 2 tells how a college used white dots to keep birds from hitting its glass walls. Choice B is incorrect because Text 2 agrees that birds fly into glass. It does not show that Text 1 is wrong. Choice C is incorrect because Text 1 does not ask a question, and Text 2 describes something that worked. Choice D is incorrect because Text 1 is about windows in general, and Text 2 does not mention who designed the library."
     },
     {
+      "id": "RW-1372",
+      "section": "rw",
+      "domain": "Craft and Structure",
+      "skill": "Cross-Text Connections",
+      "difficulty": "easy",
+      "type": "mcq",
+      "passage": "Text 1\nEvery autumn, gardener Colm Prentiss lets the leaves lie where they fall. Leaves feed the soil as they rot, he explains, and insects shelter under them all winter. In his view, a rake does more harm than good.\n\nText 2\nIdunn Farrowby, who looks after a city park, rakes the lawns every week in autumn, because a thick, wet layer of leaves can kill the grass. She never throws the leaves away, though. She piles them around the trees, where by summer they have turned into dark, rich soil.",
+      "prompt": "Based on the texts, Prentiss (Text 1) and Farrowby (Text 2) would most likely agree with which statement?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Fallen leaves can improve the soil if they are left to rot."
+        },
+        {
+          "id": "B",
+          "text": "Insects suffer when fallen leaves are raked off the ground."
+        },
+        {
+          "id": "C",
+          "text": "Fallen leaves should be left on the grass through the winter."
+        },
+        {
+          "id": "D",
+          "text": "Grass dies if a thick layer of leaves is allowed to cover it."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. Prentiss says that leaves \"feed the soil as they rot,\" and Farrowby says that they turn into \"dark, rich soil.\" Choice B is incorrect because only Prentiss mentions insects. Choice C is incorrect because only Prentiss leaves the leaves where they fall. Farrowby rakes them because they can kill the grass. Choice D is incorrect because only Farrowby says that leaves can kill the grass."
+    },
+    {
       "id": "RW-0007",
       "section": "rw",
       "domain": "Craft and Structure",
@@ -2614,34 +2644,34 @@
       "explanation": "Choice C is the best answer. Renner found no difference between people with phones and people with paper maps. The people who drew poorly were those who \"had taken the same route every day.\" Choice A is incorrect because Renner's study does not include people without maps, and she gives no such advice. Choice B is incorrect because the two groups did equally well, so Renner has no reason to say that either kind of map is worse. Choice D is incorrect because the people who took the same route every day came from both groups."
     },
     {
-      "id": "RW-1372",
+      "id": "RW-1480",
       "section": "rw",
       "domain": "Craft and Structure",
       "skill": "Cross-Text Connections",
       "difficulty": "medium",
       "type": "mcq",
-      "passage": "Text 1\nEvery autumn, gardener Colm Prentiss lets the leaves lie where they fall. Leaves feed the soil as they rot, he explains, and insects shelter under them all winter. In his view, a rake does more harm than good.\n\nText 2\nIdunn Farrowby, who looks after a city park, rakes the lawns every week in autumn, because a thick, wet layer of leaves can kill the grass. She never throws the leaves away, though. She piles them around the trees, where by summer they have turned into dark, rich soil.",
-      "prompt": "Based on the texts, Prentiss (Text 1) and Farrowby (Text 2) would most likely agree with which statement?",
+      "passage": "Text 1\nHistorian Petra Lindqvist argues that the ancient people of Corvale traded by sea with the distant island of Thessin. Her evidence is the amber beads found in Corvale's graves. There is no natural amber near Corvale, she notes, but the beaches of Thessin are full of it.\n\nText 2\nAmber from different places contains slightly different chemicals. Chemist Rui Castellan compared the beads from Corvale's graves with amber from many places. The beads did not match amber from any island. They did match, he found, amber from a forest far inland, where a river begins that flows past Corvale to the sea.",
+      "prompt": "Based on the texts, how would Castellan (Text 2) most likely respond to Lindqvist's argument in Text 1?",
       "choices": [
         {
           "id": "A",
-          "text": "Fallen leaves can improve the soil if they are left to rot."
+          "text": "He would agree that the beads came from Thessin but argue that they were brought to Corvale by river."
         },
         {
           "id": "B",
-          "text": "Insects suffer when fallen leaves are raked off the ground."
+          "text": "He would agree that the beads came from far away but argue that they do not show trade with Thessin."
         },
         {
           "id": "C",
-          "text": "Fallen leaves should be left on the grass through the winter."
+          "text": "He would argue that the beads were made in Corvale from amber that was found close to the town."
         },
         {
           "id": "D",
-          "text": "Grass dies if a thick layer of leaves is allowed to cover it."
+          "text": "He would argue that chemicals in the beads can't show where the amber in them was first found."
         }
       ],
-      "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. Prentiss says that leaves \"feed the soil as they rot,\" and Farrowby says that they turn into \"dark, rich soil.\" Choice B is incorrect because only Prentiss mentions insects. Choice C is incorrect because only Prentiss leaves the leaves where they fall. Farrowby rakes them because they can kill the grass. Choice D is incorrect because only Farrowby says that leaves can kill the grass."
+      "correctAnswer": "B",
+      "explanation": "Choice B is the best answer. Castellan found that the amber came from a forest far inland, not from an island. So he would accept that the beads were not local, but not that they are evidence of trade with Thessin. Choice A is incorrect because Castellan found that the beads did not match amber from any island, and Thessin is an island. Choice C is incorrect because Castellan matched the beads to amber from a forest far inland, not to amber found close to Corvale. Choice D is incorrect because Castellan used the chemicals in the amber to find out where it came from."
     },
     {
       "id": "RW-1373",

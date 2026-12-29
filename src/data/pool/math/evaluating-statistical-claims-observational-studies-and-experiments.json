@@ -2081,6 +2081,161 @@
       "explanation": "Choice D is correct. Only adults who came to the library could be asked. Adults who never visit could not be in the sample, and adults who visit often were more likely to be there on one of the $5$ days. So the mean of the sample is likely greater than the mean for all the adults in the town.\n\nChoice A is incorrect. The adults were selected at random only from those who came to the library, not from all the adults in the town.\n\nChoice B is incorrect. Asking on more days does not add adults who do not visit the library.\n\nChoice C is incorrect. A small sample does not make an estimate too low. The way the adults were found makes it too high."
     },
     {
+      "id": "M-1641",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "To find out whether caffeine improves the results of a memory test, a researcher gave the same test to $40$ adults on two days. On the first day, none of the adults had caffeine. On the second day, all of them had caffeine before the test. The mean score was higher on the second day. The adults may have done better on the second day only because they had taken the test before. Which change to the study would best deal with this problem?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Assigning half of the adults at random to have caffeine on the first day only and the other half to have it on the second day only"
+        },
+        {
+          "id": "B",
+          "text": "Selecting the $40$ adults at random from all the adults in the city"
+        },
+        {
+          "id": "C",
+          "text": "Giving the same test to $400$ adults instead of $40$, with no caffeine on the first day and caffeine on the second day"
+        },
+        {
+          "id": "D",
+          "text": "Giving all of the adults the same amount of caffeine before the test on both the first day and the second day"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. With this change, half of the adults have caffeine for their first test and half have it for their second test. Any effect of having taken the test before is then the same for the scores with caffeine and the scores without it, so it cannot explain a difference between them.\n\nChoice B is incorrect. This would help the results apply to all the adults in the city. But all of the adults would still have caffeine only on the second day.\n\nChoice C is incorrect. With more adults, the results would be more precise. But all of the adults would still have caffeine only on the second day.\n\nChoice D is incorrect. With caffeine on both days, there would be no scores without caffeine to compare with."
+    },
+    {
+      "id": "M-1762",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In a study, $200$ volunteers were randomly assigned to two groups of $100$ to follow either diet A or diet B for one year. During the year, $45$ people quit diet A and $3$ people quit diet B. Among the people who finished the year, those on diet A lost more weight, on average, than those on diet B. Which of the following is the best reason to doubt that diet A caused the greater weight loss?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "The people were volunteers, so nothing can be concluded about the effect of either diet on them."
+        },
+        {
+          "id": "B",
+          "text": "The people who finished diet A may differ from those who quit, so the groups may no longer be alike."
+        },
+        {
+          "id": "C",
+          "text": "The two groups had different numbers of people at the end, so their means cannot be compared."
+        },
+        {
+          "id": "D",
+          "text": "The amount that the people exercised was not measured, so exercise must have caused the difference."
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Random assignment made the two groups alike at the start. But almost half of the people on diet A quit, and the people who quit may be the ones for whom the diet was not working. The $55$ people who finished may be more motivated or may have lost weight more easily than a typical person in the study. So the difference may come from who stayed, not from the diet.\n\nChoice A is incorrect. With random assignment, a study of volunteers can still show an effect on people like the volunteers. Using volunteers limits how widely the result applies.\n\nChoice C is incorrect. Means of groups of different sizes can be compared. The problem is which people left the groups, not how many are left.\n\nChoice D is incorrect. Random assignment tends to balance other variables, such as exercise, between the groups at the start. Not measuring exercise does not show that it caused the difference."
+    },
+    {
+      "id": "M-1763",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A school district has $30$ schools. To estimate the mean time that the district’s students spend traveling to school, an official selected $2$ of the schools at random and asked every student at these schools. In all, $1{,}400$ students answered. Which of the following best describes the estimate based on these answers?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It may be far from the true mean, because travel times may be alike within a school and only two schools were used."
+        },
+        {
+          "id": "B",
+          "text": "It must be close to the true mean, because the schools were selected at random and the number of students is large."
+        },
+        {
+          "id": "C",
+          "text": "It must be equal to the true mean, because every student at the two selected schools was asked about the travel time."
+        },
+        {
+          "id": "D",
+          "text": "It cannot be used for the district, because a random sample must include at least one student from every school."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. Students at the same school often live in the same area, so their travel times may be alike. If the two selected schools happen to be, for example, in the center of the city, the travel times of all $1{,}400$ students may be shorter than is typical for the district. With only two schools, chance has a large effect on the estimate, even though the number of students is large.\n\nChoice B is incorrect. What was selected at random is a group of only $2$ schools. A large number of students from two schools does not make up for this.\n\nChoice C is incorrect. The answers give the exact mean for the two schools, but the question is about all $30$ schools.\n\nChoice D is incorrect. A random sample does not have to include someone from every school. For example, a random sample of the district’s students could miss a small school."
+    },
+    {
+      "id": "M-1764",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Evaluating statistical claims: observational studies and experiments",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A researcher randomly assigned $160$ seedlings of one kind of plant to four groups of $40$. The table shows, for each group, the kind of light, whether the group got plant food, and the mean height after six weeks. The difference between the means in bright light is statistically significant, but the difference between the means in low light is not. Which conclusion is best supported by the study?",
+      "assets": [
+        {
+          "id": "M-1764-T1",
+          "kind": "table",
+          "title": "Mean height of the seedlings",
+          "altText": "A table with four rows. Low light without plant food: 11.8 centimeters. Low light with plant food: 12.1 centimeters. Bright light without plant food: 17.9 centimeters. Bright light with plant food: 24.6 centimeters.",
+          "zoomable": false,
+          "tableData": {
+            "caption": "Mean height after six weeks",
+            "headers": [
+              "Light",
+              "Plant food",
+              "Mean height (cm)"
+            ],
+            "rows": [
+              [
+                "Low",
+                "No",
+                "11.8"
+              ],
+              [
+                "Low",
+                "Yes",
+                "12.1"
+              ],
+              [
+                "Bright",
+                "No",
+                "17.9"
+              ],
+              [
+                "Bright",
+                "Yes",
+                "24.6"
+              ]
+            ]
+          }
+        }
+      ],
+      "choices": [
+        {
+          "id": "A",
+          "text": "The plant food caused taller plants in bright light, but there is no convincing evidence that it did in low light."
+        },
+        {
+          "id": "B",
+          "text": "The plant food caused taller plants in both kinds of light, because both means with plant food are greater."
+        },
+        {
+          "id": "C",
+          "text": "The plant food had an effect in bright light, but the study proves that it has no effect at all in low light."
+        },
+        {
+          "id": "D",
+          "text": "The plant food did not cause the difference in bright light, because the light was not the same for all groups."
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The seedlings were assigned to the groups at random, so a statistically significant difference between two groups that got the same light can be credited to the plant food. That is the case in bright light. In low light, a difference as small as $0.3$ centimeter could easily be due to chance, so it is not convincing evidence of an effect.\n\nChoice B is incorrect. In low light, the difference between the means is not statistically significant, so it could easily be due to chance.\n\nChoice C is incorrect. A difference that is not statistically significant does not prove that there is no effect. It only means that the study did not find convincing evidence of one.\n\nChoice D is incorrect. The two groups in bright light got the same light and differed only in the plant food, so they can be compared."
+    },
+    {
       "id": "M-0381",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -2908,33 +3063,21 @@
       "explanation": "Choice B is correct. Of the $400$ residents who responded, $0.75(400) = 300$ answered yes. If none of the other $100$ residents had answered yes, the percent would be $\\frac{300}{500} = 60\\%$. If all of them had answered yes, the percent would be $\\frac{400}{500} = 80\\%$. So the percent could be from $60\\%$ to $80\\%$.\n\nChoice A is incorrect. The least possible percent is correct, but the percent could be greater than $75\\%$ if more than $75$ of the other $100$ residents had answered yes.\n\nChoice C is incorrect. The greatest possible percent is correct, but the percent could be less than $75\\%$ if more than $25$ of the other $100$ residents had answered no.\n\nChoice D is incorrect. This adds $20\\%$, the percent of the $500$ residents who did not respond, to $75\\%$. But $75\\%$ is a percent of $400$ residents, not of $500$."
     },
     {
-      "id": "M-1641",
+      "id": "M-1908",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "Evaluating statistical claims: observational studies and experiments",
       "difficulty": "hard",
-      "type": "mcq",
-      "prompt": "To find out whether caffeine improves the results of a memory test, a researcher gave the same test to $40$ adults on two days. On the first day, none of the adults had caffeine. On the second day, all of them had caffeine before the test. The mean score was higher on the second day. The adults may have done better on the second day only because they had taken the test before. Which change to the study would best deal with this problem?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "Assigning half of the adults at random to have caffeine on the first day only and the other half to have it on the second day only"
-        },
-        {
-          "id": "B",
-          "text": "Selecting the $40$ adults at random from all the adults in the city"
-        },
-        {
-          "id": "C",
-          "text": "Giving the same test to $400$ adults instead of $40$, with no caffeine on the first day and caffeine on the second day"
-        },
-        {
-          "id": "D",
-          "text": "Giving all of the adults the same amount of caffeine before the test on both the first day and the second day"
-        }
-      ],
-      "correctAnswer": "A",
-      "explanation": "Choice A is correct. With this change, half of the adults have caffeine for their first test and half have it for their second test. Any effect of having taken the test before is then the same for the scores with caffeine and the scores without it, so it cannot explain a difference between them.\n\nChoice B is incorrect. This would help the results apply to all the adults in the city. But all of the adults would still have caffeine only on the second day.\n\nChoice C is incorrect. With more adults, the results would be more precise. But all of the adults would still have caffeine only on the second day.\n\nChoice D is incorrect. With caffeine on both days, there would be no scores without caffeine to compare with."
+      "type": "grid-in",
+      "prompt": "A city selected some of its adult residents at random and sent each of them a survey about a plan for a new stadium. Of the selected adults, $60\\%$ responded, and $45\\%$ of those who responded supported the plan. The city then reached all the selected adults who had not responded and asked them the same question. In all, $57\\%$ of the selected adults supported the plan. What percent of the adults who had not responded at first supported the plan? (Disregard the percent sign when entering your answer. For example, if your answer is $39\\%$, enter $39$.)",
+      "acceptedAnswers": {
+        "exactRational": "75",
+        "acceptedDecimals": [
+          "75"
+        ],
+        "displayAnswer": "75"
+      },
+      "explanation": "Suppose $1{,}000$ adults were selected. Then $600$ responded, and $0.45(600) = 270$ of them supported the plan. In all, $0.57(1{,}000) = 570$ of the adults supported it, so $570 - 270 = 300$ of the $400$ adults who had not responded at first supported it. This is $\\frac{300}{400} = 75\\%$. The first result, $45\\%$, was far from the result for all the selected adults because those who responded were not like those who did not."
     },
     {
       "id": "M-1761",
@@ -2966,105 +3109,95 @@
       "explanation": "Choice D is correct. Each adult was timed both with music and in silence, so each adult is compared with the same adult. The coin toss makes music equally likely to come first or second, so effects of order, such as practice, do not favor either one. A statistically significant difference can then be credited to the music. Since the adults were selected at random from the city, the result applies, on average, to adults in the city.\n\nChoice A is incorrect. A separate control group is not needed here. Each adult also solved puzzles in silence, which gives the comparison.\n\nChoice B is incorrect. Practice could help with whichever set came second. The coin toss decided the order, so practice does not favor the sets with music.\n\nChoice C is incorrect. Deciding the order at random supports a cause-and-effect conclusion, but only adults from one city were selected, so the result cannot be applied to all people."
     },
     {
-      "id": "M-1762",
+      "id": "M-1907",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "Evaluating statistical claims: observational studies and experiments",
       "difficulty": "hard",
       "type": "mcq",
-      "prompt": "In a study, $200$ volunteers were randomly assigned to two groups of $100$ to follow either diet A or diet B for one year. During the year, $45$ people quit diet A and $3$ people quit diet B. Among the people who finished the year, those on diet A lost more weight, on average, than those on diet B. Which of the following is the best reason to doubt that diet A caused the greater weight loss?",
+      "prompt": "A researcher selected $150$ of the $900$ students at a school at random and invited them to take part in a study. Of these students, $40$ said no. The other $110$ students were randomly assigned either to go to bed one hour earlier than usual for two weeks or to keep their usual bedtime. On average, the students who went to bed earlier did better on a memory test, and the difference was statistically significant. What is the largest group for which the study supports the conclusion that an earlier bedtime improves results on the test, on average?",
       "choices": [
         {
           "id": "A",
-          "text": "The people were volunteers, so nothing can be concluded about the effect of either diet on them."
+          "text": "All students of the same age as the students at the school"
         },
         {
           "id": "B",
-          "text": "The people who finished diet A may differ from those who quit, so the groups may no longer be alike."
+          "text": "All $900$ students at the school"
         },
         {
           "id": "C",
-          "text": "The two groups had different numbers of people at the end, so their means cannot be compared."
+          "text": "The students at the school who would agree to take part in such a study"
         },
         {
           "id": "D",
-          "text": "The amount that the people exercised was not measured, so exercise must have caused the difference."
+          "text": "Only the $110$ students who took part in the study"
         }
       ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is correct. Random assignment made the two groups alike at the start. But almost half of the people on diet A quit, and the people who quit may be the ones for whom the diet was not working. The $55$ people who finished may be more motivated or may have lost weight more easily than a typical person in the study. So the difference may come from who stayed, not from the diet.\n\nChoice A is incorrect. With random assignment, a study of volunteers can still show an effect on people like the volunteers. Using volunteers limits how widely the result applies.\n\nChoice C is incorrect. Means of groups of different sizes can be compared. The problem is which people left the groups, not how many are left.\n\nChoice D is incorrect. Random assignment tends to balance other variables, such as exercise, between the groups at the start. Not measuring exercise does not show that it caused the difference."
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Random assignment allows a conclusion about cause. Because students were selected at random from the school, the $110$ who said yes represent the students at the school who would say yes. They may differ from the students who would say no, so the conclusion can’t be extended to all $900$.\n\nChoice A is incorrect. The students were selected from only one school, so they do not represent students at other schools.\n\nChoice B is incorrect. The students who said no were left out. They may differ from the others, for example in how they sleep, so the $110$ students do not represent the whole school.\n\nChoice D is incorrect. The students who took part were selected at random, so they represent a larger group: all the students at the school who would agree to take part."
     },
     {
-      "id": "M-1763",
+      "id": "M-1906",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "Evaluating statistical claims: observational studies and experiments",
       "difficulty": "hard",
       "type": "mcq",
-      "prompt": "A school district has $30$ schools. To estimate the mean time that the district’s students spend traveling to school, an official selected $2$ of the schools at random and asked every student at these schools. In all, $1{,}400$ students answered. Which of the following best describes the estimate based on these answers?",
+      "prompt": "In a study, $1{,}000$ customers of a store were randomly assigned to two groups of $500$. Each customer in the first group was sent a coupon, and $40\\%$ of these customers used it. No one in the second group was sent a coupon. During the next month, the mean amount spent was $\\$62$ per customer in the first group and $\\$50$ per customer in the second group. Assume that being sent a coupon changed the spending only of those who used it. Based on the study, which is the best estimate of the mean amount by which using a coupon increased a customer’s spending?",
       "choices": [
         {
           "id": "A",
-          "text": "It may be far from the true mean, because travel times may be alike within a school and only two schools were used."
+          "text": "$\\$4.80$"
         },
         {
           "id": "B",
-          "text": "It must be close to the true mean, because the schools were selected at random and the number of students is large."
+          "text": "$\\$12.00$"
         },
         {
           "id": "C",
-          "text": "It must be equal to the true mean, because every student at the two selected schools was asked about the travel time."
+          "text": "$\\$24.80$"
         },
         {
           "id": "D",
-          "text": "It cannot be used for the district, because a random sample must include at least one student from every school."
+          "text": "$\\$30.00$"
         }
       ],
-      "correctAnswer": "A",
-      "explanation": "Choice A is correct. Students at the same school often live in the same area, so their travel times may be alike. If the two selected schools happen to be, for example, in the center of the city, the travel times of all $1{,}400$ students may be shorter than is typical for the district. With only two schools, chance has a large effect on the estimate, even though the number of students is large.\n\nChoice B is incorrect. What was selected at random is a group of only $2$ schools. A large number of students from two schools does not make up for this.\n\nChoice C is incorrect. The answers give the exact mean for the two schools, but the question is about all $30$ schools.\n\nChoice D is incorrect. A random sample does not have to include someone from every school. For example, a random sample of the district’s students could miss a small school."
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. Because of the random assignment, the first group would have spent about $\\$50$ per customer without the coupons. So the coupons increased the total spending of the $500$ customers by about $500(62 - 50) = 6{,}000$ dollars. All of this increase came from the $0.40(500) = 200$ customers who used a coupon, so the mean increase for these customers is $\\frac{6{,}000}{200} = 30$ dollars.\n\nChoice A is incorrect. This is $40\\%$ of $\\$12$. The mean increase for those who used a coupon is greater than $\\$12$, not less.\n\nChoice B is incorrect. This is the mean increase for all $500$ customers in the first group, including those who did not use the coupon.\n\nChoice C is incorrect. This is $40\\%$ of $\\$62$, which does not compare the two groups."
     },
     {
-      "id": "M-1764",
+      "id": "M-1905",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "Evaluating statistical claims: observational studies and experiments",
       "difficulty": "hard",
       "type": "mcq",
-      "prompt": "A researcher randomly assigned $160$ seedlings of one kind of plant to four groups of $40$. The table shows, for each group, the kind of light, whether the group got plant food, and the mean height after six weeks. The difference between the means in bright light is statistically significant, but the difference between the means in low light is not. Which conclusion is best supported by the study?",
+      "prompt": "The doctors at a hospital decided which of two medicines to give to each of $200$ patients. The table shows how many of the patients who were given each medicine recovered within a week. Which conclusion is best supported by these results?",
       "assets": [
         {
-          "id": "M-1764-T1",
+          "id": "M-1905-T1",
           "kind": "table",
-          "title": "Mean height of the seedlings",
-          "altText": "A table with four rows. Low light without plant food: 11.8 centimeters. Low light with plant food: 12.1 centimeters. Bright light without plant food: 17.9 centimeters. Bright light with plant food: 24.6 centimeters.",
+          "title": "Patients Who Recovered Within a Week",
+          "altText": "Table of patients who recovered within a week. Medicine A: 18 of 20 mildly ill patients and 48 of 80 severely ill patients. Medicine B: 64 of 80 mildly ill patients and 10 of 20 severely ill patients.",
           "zoomable": false,
           "tableData": {
-            "caption": "Mean height after six weeks",
+            "caption": "Patients who recovered within a week",
             "headers": [
-              "Light",
-              "Plant food",
-              "Mean height (cm)"
+              "Medicine",
+              "Mildly ill patients",
+              "Severely ill patients"
             ],
             "rows": [
               [
-                "Low",
-                "No",
-                "11.8"
+                "A",
+                "$18$ of $20$",
+                "$48$ of $80$"
               ],
               [
-                "Low",
-                "Yes",
-                "12.1"
-              ],
-              [
-                "Bright",
-                "No",
-                "17.9"
-              ],
-              [
-                "Bright",
-                "Yes",
-                "24.6"
+                "B",
+                "$64$ of $80$",
+                "$10$ of $20$"
               ]
             ]
           }
@@ -3073,23 +3206,23 @@
       "choices": [
         {
           "id": "A",
-          "text": "The plant food caused taller plants in bright light, but there is no convincing evidence that it did in low light."
+          "text": "Medicine B caused more patients to recover, because its recovery rate was greater for all the patients combined."
         },
         {
           "id": "B",
-          "text": "The plant food caused taller plants in both kinds of light, because both means with plant food are greater."
+          "text": "Medicine A caused more patients to recover, because its recovery rate was greater for both groups of patients."
         },
         {
           "id": "C",
-          "text": "The plant food had an effect in bright light, but the study proves that it has no effect at all in low light."
+          "text": "The recovery rate for medicine A was greater in both groups, but this does not prove that medicine A was the cause."
         },
         {
           "id": "D",
-          "text": "The plant food did not cause the difference in bright light, because the light was not the same for all groups."
+          "text": "No recovery rates can be compared, because the patients were not assigned to the two medicines at random."
         }
       ],
-      "correctAnswer": "A",
-      "explanation": "Choice A is correct. The seedlings were assigned to the groups at random, so a statistically significant difference between two groups that got the same light can be credited to the plant food. That is the case in bright light. In low light, a difference as small as $0.3$ centimeter could easily be due to chance, so it is not convincing evidence of an effect.\n\nChoice B is incorrect. In low light, the difference between the means is not statistically significant, so it could easily be due to chance.\n\nChoice C is incorrect. A difference that is not statistically significant does not prove that there is no effect. It only means that the study did not find convincing evidence of one.\n\nChoice D is incorrect. The two groups in bright light got the same light and differed only in the plant food, so they can be compared."
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. For the mildly ill patients, the rates were $\\frac{18}{20} = 90\\%$ for medicine A and $\\frac{64}{80} = 80\\%$ for medicine B. For the severely ill patients, they were $\\frac{48}{80} = 60\\%$ and $\\frac{10}{20} = 50\\%$. So the rate for medicine A was greater in both groups. The doctors chose the medicines, so the patients were not assigned at random, and other differences between the patients could be the reason.\n\nChoice A is incorrect. For all the patients combined, the rates were $\\frac{66}{100}$ for medicine A and $\\frac{74}{100}$ for medicine B. But medicine B was given mostly to patients who were only mildly ill, so this difference does not show that medicine B was the cause.\n\nChoice B is incorrect. The recovery rate for medicine A was greater in both groups. But the patients were not assigned to the medicines at random, so the results can’t show a cause.\n\nChoice D is incorrect. The table shows the recovery rates of these patients, so the rates can be compared. Without random assignment, what the rates can’t show is a cause."
     }
   ]
 }

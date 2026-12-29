@@ -1770,62 +1770,21 @@
       "explanation": "Since $b^0 = 1$, $f(0) = a$, so $a = 6$. Then $f(2) = 6b^2 = 54$, so $b^2 = 9$. Since $b$ is positive, $b = 3$. So $f(3) = 6(3)^3 = 6(27) = 162$."
     },
     {
-      "id": "M-1722",
+      "id": "M-1912",
       "section": "math",
       "domain": "Advanced Math",
       "skill": "Nonlinear functions",
       "difficulty": "medium",
-      "type": "mcq",
-      "prompt": "The function $f$ is defined by $f(x) = (x - 7)(x + k)$, where $k$ is a constant. In the $xy$-plane, the vertex of the graph of $y = f(x)$ has an $x$-coordinate of $1$. What is the value of $k$?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$-5$"
-        },
-        {
-          "id": "B",
-          "text": "$-1$"
-        },
-        {
-          "id": "C",
-          "text": "$1$"
-        },
-        {
-          "id": "D",
-          "text": "$5$"
-        }
-      ],
-      "correctAnswer": "D",
-      "explanation": "Choice D is correct. The graph crosses the $x$-axis at $x = 7$ and $x = -k$. The $x$-coordinate of the vertex is halfway between these two values. Since $7$ is $6$ more than $1$, the other $x$-intercept must be $6$ less than $1$, which is $-5$. So $-k = -5$, and $k = 5$.\n\nChoice A is incorrect. This is the $x$-coordinate of the other $x$-intercept, which is the value of $-k$, not $k$.\n\nChoice B is incorrect. If $k$ were $-1$, the graph would cross the $x$-axis at $1$ and $7$, and the $x$-coordinate of the vertex would be $4$.\n\nChoice C is incorrect. If $k$ were $1$, the graph would cross the $x$-axis at $-1$ and $7$, and the $x$-coordinate of the vertex would be $3$."
-    },
-    {
-      "id": "M-1723",
-      "section": "math",
-      "domain": "Advanced Math",
-      "skill": "Nonlinear functions",
-      "difficulty": "medium",
-      "type": "mcq",
-      "prompt": "A farmer will use exactly $40$ meters of fence to make a rectangular pen next to a long barn wall. The wall forms one side of the pen, and the fence forms the other three sides. What is the greatest possible area, in square meters, of the pen?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$10$"
-        },
-        {
-          "id": "B",
-          "text": "$100$"
-        },
-        {
-          "id": "C",
-          "text": "$200$"
-        },
-        {
-          "id": "D",
-          "text": "$400$"
-        }
-      ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is correct. Let $w$ be the length, in meters, of each of the two sides that touch the wall. Then $40 - 2w$ meters of fence are left for the third side, and the area is $w(40 - 2w)$ square meters. This is $0$ when $w = 0$ and when $w = 20$, so the area is greatest halfway between these values, at $w = 10$. The greatest area is $10(40 - 20) = 200$ square meters.\n\nChoice A is incorrect. This is the length, in meters, of each side that touches the wall when the area is greatest, not the area.\n\nChoice B is incorrect. This is the greatest area if the fence forms all four sides of the pen, which gives a square with sides of $10$ meters.\n\nChoice D is incorrect. This is the area of a square with sides of $20$ meters. Three sides of that square would need $60$ meters of fence."
+      "type": "grid-in",
+      "prompt": "The function $f$ is defined by $f(x) = x^2 + bx + 12$, where $b$ is a constant. In the $xy$-plane, the graph of $y = f(x)$ crosses the $x$-axis at $(3, 0)$ and at $(k, 0)$, where $k \\neq 3$. What is the value of $k$?",
+      "acceptedAnswers": {
+        "exactRational": "4",
+        "acceptedDecimals": [
+          "4"
+        ],
+        "displayAnswer": "4"
+      },
+      "explanation": "The graph crosses the $x$-axis at $x = 3$ and $x = k$, so $f(x) = (x - 3)(x - k)$. The constant term of this product is $3k$, so $3k = 12$ and $k = 4$. (The value of $b$ is $-(3 + 4) = -7$, and $f(4) = 16 - 28 + 12 = 0$.)"
     },
     {
       "id": "M-1724",
@@ -3062,6 +3021,64 @@
         "displayAnswer": "23"
       },
       "explanation": "To use the rule, the input $2x$ must equal $6$, so $x = 3$. Then $f(6) = 4(3)^2 - 6(3) + 5 = 36 - 18 + 5 = 23$."
+    },
+    {
+      "id": "M-1722",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "The function $f$ is defined by $f(x) = (x - 7)(x + k)$, where $k$ is a constant. In the $xy$-plane, the vertex of the graph of $y = f(x)$ has an $x$-coordinate of $1$. What is the value of $k$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$-5$"
+        },
+        {
+          "id": "B",
+          "text": "$-1$"
+        },
+        {
+          "id": "C",
+          "text": "$1$"
+        },
+        {
+          "id": "D",
+          "text": "$5$"
+        }
+      ],
+      "correctAnswer": "D",
+      "explanation": "Choice D is correct. The graph crosses the $x$-axis at $x = 7$ and $x = -k$. The $x$-coordinate of the vertex is halfway between these two values. Since $7$ is $6$ more than $1$, the other $x$-intercept must be $6$ less than $1$, which is $-5$. So $-k = -5$, and $k = 5$.\n\nChoice A is incorrect. This is the $x$-coordinate of the other $x$-intercept, which is the value of $-k$, not $k$.\n\nChoice B is incorrect. If $k$ were $-1$, the graph would cross the $x$-axis at $1$ and $7$, and the $x$-coordinate of the vertex would be $4$.\n\nChoice C is incorrect. If $k$ were $1$, the graph would cross the $x$-axis at $-1$ and $7$, and the $x$-coordinate of the vertex would be $3$."
+    },
+    {
+      "id": "M-1723",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Nonlinear functions",
+      "difficulty": "hard",
+      "type": "mcq",
+      "prompt": "A farmer will use exactly $40$ meters of fence to make a rectangular pen next to a long barn wall. The wall forms one side of the pen, and the fence forms the other three sides. What is the greatest possible area, in square meters, of the pen?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$10$"
+        },
+        {
+          "id": "B",
+          "text": "$100$"
+        },
+        {
+          "id": "C",
+          "text": "$200$"
+        },
+        {
+          "id": "D",
+          "text": "$400$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Let $w$ be the length, in meters, of each of the two sides that touch the wall. Then $40 - 2w$ meters of fence are left for the third side, and the area is $w(40 - 2w)$ square meters. This is $0$ when $w = 0$ and when $w = 20$, so the area is greatest halfway between these values, at $w = 10$. The greatest area is $10(40 - 20) = 200$ square meters.\n\nChoice A is incorrect. This is the length, in meters, of each side that touches the wall when the area is greatest, not the area.\n\nChoice B is incorrect. This is the greatest area if the fence forms all four sides of the pen, which gives a square with sides of $10$ meters.\n\nChoice D is incorrect. This is the area of a square with sides of $20$ meters. Three sides of that square would need $60$ meters of fence."
     }
   ]
 }

@@ -819,33 +819,21 @@
       "explanation": "By the Pythagorean theorem, $x^2 + 24^2 = 25^2$. This gives $x^2 = 625 - 576 = 49$. A length is positive, so $x = 7$."
     },
     {
-      "id": "M-1878",
+      "id": "M-1916",
       "section": "math",
       "domain": "Geometry and Trigonometry",
       "skill": "Right triangles and trigonometry",
       "difficulty": "easy",
-      "type": "mcq",
-      "prompt": "In right triangle $ABC$, angle $C$ is the right angle. Which ratio is equal to $\\sin B$?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$\\frac{BC}{AB}$"
-        },
-        {
-          "id": "B",
-          "text": "$\\frac{AC}{BC}$"
-        },
-        {
-          "id": "C",
-          "text": "$\\frac{AC}{AB}$"
-        },
-        {
-          "id": "D",
-          "text": "$\\frac{AB}{AC}$"
-        }
-      ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is correct. The sine of an acute angle in a right triangle is the length of the opposite leg divided by the length of the hypotenuse. The leg opposite angle $B$ is $\\overline{AC}$, and the hypotenuse is the side opposite the right angle, $\\overline{AB}$. Therefore, $\\sin B = \\frac{AC}{AB}$.\n\nChoice A is incorrect. This is $\\cos B$, the length of the leg next to angle $B$ divided by the length of the hypotenuse.\n\nChoice B is incorrect. This is $\\tan B$, the length of the leg opposite angle $B$ divided by the length of the leg next to it.\n\nChoice D is incorrect. This is the reciprocal of $\\sin B$. The length of the hypotenuse goes in the denominator."
+      "type": "grid-in",
+      "prompt": "The legs of a right triangle have lengths of $6$ inches and $8$ inches. What is the perimeter, in inches, of the triangle?",
+      "acceptedAnswers": {
+        "exactRational": "24",
+        "acceptedDecimals": [
+          "24"
+        ],
+        "displayAnswer": "24"
+      },
+      "explanation": "By the Pythagorean theorem, the length of the hypotenuse is $\\sqrt{6^2 + 8^2} = \\sqrt{100} = 10$ inches. So the perimeter is $6 + 8 + 10 = 24$ inches."
     },
     {
       "id": "M-1879",
@@ -1769,6 +1757,35 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is correct. The surface of the sea is parallel to the horizontal line from the person, so the angle at the boat between the sea and the line to the person also measures $25^\\circ$. In the right triangle, the cliff is the leg opposite this angle, and the horizontal distance $d$ is the leg next to it. So $\\tan 25^\\circ = \\frac{60}{d}$, and $d = \\frac{60}{\\tan 25^\\circ}$.\n\nChoice B is incorrect. This results from using $\\tan 25^\\circ = \\frac{d}{60}$, which switches the opposite leg and the adjacent leg.\n\nChoice C is incorrect. This is the straight-line distance from the person to the boat, which is the hypotenuse of the triangle.\n\nChoice D is incorrect. This would be the horizontal distance if the line from the person to the boat were $60$ meters long."
+    },
+    {
+      "id": "M-1878",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Right triangles and trigonometry",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "In right triangle $ABC$, angle $C$ is the right angle. Which ratio is equal to $\\sin B$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{BC}{AB}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{AC}{BC}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{AC}{AB}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{AB}{AC}$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. The sine of an acute angle in a right triangle is the length of the opposite leg divided by the length of the hypotenuse. The leg opposite angle $B$ is $\\overline{AC}$, and the hypotenuse is the side opposite the right angle, $\\overline{AB}$. Therefore, $\\sin B = \\frac{AC}{AB}$.\n\nChoice A is incorrect. This is $\\cos B$, the length of the leg next to angle $B$ divided by the length of the hypotenuse.\n\nChoice B is incorrect. This is $\\tan B$, the length of the leg opposite angle $B$ divided by the length of the leg next to it.\n\nChoice D is incorrect. This is the reciprocal of $\\sin B$. The length of the hypotenuse goes in the denominator."
     },
     {
       "id": "M-0471",

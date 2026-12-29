@@ -2174,6 +2174,64 @@
       "explanation": "Choice B is correct. The sum of the six numbers is $6(11) = 66$. The sum of the five known numbers is $49$, so $x = 66 - 49 = 17$. In order, the numbers are $4, 9, 9, 12, 15, 17$. The median of six numbers is the mean of the third and fourth numbers, so it is $\\frac{9 + 12}{2} = 10.5$.\n\nChoice A is incorrect. This is the median of the five known numbers, without $x$.\n\nChoice C is incorrect. This is the mean of the six numbers, not the median.\n\nChoice D is incorrect. This is the value of $x$, not the median."
     },
     {
+      "id": "M-1608",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Data set $A$ has a mean of $a$, and data set $B$ has a mean of $b$. Data set $B$ has twice as many values as data set $A$. All the values from both data sets are combined to form data set $C$. Which expression gives the mean of data set $C$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{a + b}{2}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{a + 2b}{3}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{2a + b}{3}$"
+        },
+        {
+          "id": "D",
+          "text": "$\\frac{a + 2b}{2}$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. If data set $A$ has $n$ values, their sum is $na$. Data set $B$ has $2n$ values, and their sum is $2nb$. Data set $C$ has $3n$ values with a sum of $na + 2nb$, so its mean is $\\frac{na + 2nb}{3n} = \\frac{a + 2b}{3}$.\n\nChoice A is incorrect. This would be correct if the two data sets had the same number of values.\n\nChoice C is incorrect. This gives data set $A$ twice the weight of data set $B$. Data set $B$ is the one with more values.\n\nChoice D is incorrect. This has the correct sum, but it divides by $2$ instead of $3$. Data set $C$ has $3$ times as many values as data set $A$."
+    },
+    {
+      "id": "M-1792",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "One-variable data: distributions and measures of center and spread",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A data set consists of $21$ different numbers, and its median is $m$. The $5$ least numbers and the $3$ greatest numbers are removed from the data set. Which of the following must be true about the median of the $13$ numbers that remain?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "It is less than $m$."
+        },
+        {
+          "id": "B",
+          "text": "It is equal to $m$."
+        },
+        {
+          "id": "C",
+          "text": "It is greater than $m$."
+        },
+        {
+          "id": "D",
+          "text": "It is $2$ greater than $m$."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. When the $21$ numbers are listed from least to greatest, the median $m$ is the $11$th number. After the $5$ least and $3$ greatest numbers are removed, the $6$th through $18$th numbers remain. The median of these $13$ numbers is the $7$th of them, which is the $12$th number in the original list. Since the numbers are all different, the $12$th number is greater than the $11$th number, $m$.\n\nChoice A is incorrect. More numbers are removed from the low end than from the high end, so the median moves up, not down.\n\nChoice B is incorrect. This would be true if equal numbers of values were removed from each end.\n\nChoice D is incorrect. The new median is the next number in the list after $m$. How much greater it is depends on the numbers."
+    },
+    {
       "id": "M-0261",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -2887,33 +2945,21 @@
       "explanation": "The three means give $a + b = 20$, $b + c = 28$, and $a + c = 30$. Adding these equations gives $2(a + b + c) = 78$, so $a + b + c = 39$. Then $c = 39 - 20 = 19$, $a = 39 - 28 = 11$, and $b = 39 - 30 = 9$. In order, the numbers are $9$, $11$, and $19$, so the median is $11$."
     },
     {
-      "id": "M-1608",
+      "id": "M-1914",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "One-variable data: distributions and measures of center and spread",
       "difficulty": "hard",
-      "type": "mcq",
-      "prompt": "Data set $A$ has a mean of $a$, and data set $B$ has a mean of $b$. Data set $B$ has twice as many values as data set $A$. All the values from both data sets are combined to form data set $C$. Which expression gives the mean of data set $C$?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$\\frac{a + b}{2}$"
-        },
-        {
-          "id": "B",
-          "text": "$\\frac{a + 2b}{3}$"
-        },
-        {
-          "id": "C",
-          "text": "$\\frac{2a + b}{3}$"
-        },
-        {
-          "id": "D",
-          "text": "$\\frac{a + 2b}{2}$"
-        }
-      ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is correct. If data set $A$ has $n$ values, their sum is $na$. Data set $B$ has $2n$ values, and their sum is $2nb$. Data set $C$ has $3n$ values with a sum of $na + 2nb$, so its mean is $\\frac{na + 2nb}{3n} = \\frac{a + 2b}{3}$.\n\nChoice A is incorrect. This would be correct if the two data sets had the same number of values.\n\nChoice C is incorrect. This gives data set $A$ twice the weight of data set $B$. Data set $B$ is the one with more values.\n\nChoice D is incorrect. This has the correct sum, but it divides by $2$ instead of $3$. Data set $C$ has $3$ times as many values as data set $A$."
+      "type": "grid-in",
+      "prompt": "Each of the $20$ numbers in a data set is $10$, $20$, or $30$. The number $20$ appears twice as many times as the number $30$. The mean of the data set is $18$. How many times does the number $10$ appear in the data set?",
+      "acceptedAnswers": {
+        "exactRational": "8",
+        "acceptedDecimals": [
+          "8"
+        ],
+        "displayAnswer": "8"
+      },
+      "explanation": "Let $c$ be the number of times that $30$ appears. Then $20$ appears $2c$ times, and $10$ appears $20 - 3c$ times. The sum of the numbers is $20(18) = 360$, so $10(20 - 3c) + 20(2c) + 30c = 360$. This gives $200 + 40c = 360$, so $c = 4$. The number $10$ appears $20 - 3(4) = 8$ times."
     },
     {
       "id": "M-1609",
@@ -3064,33 +3110,21 @@
       "explanation": "Choice C is correct. The sum of the $n$ numbers is $nm$. The sum of the $n + 1$ numbers is $(n + 1)(m + 2) = nm + 2n + m + 2$. The number $c$ is the difference between the two sums, so $c = (nm + 2n + m + 2) - nm = m + 2n + 2$.\n\nChoice A is incorrect. This is the new mean. Adding a number equal to $m + 2$ would raise the mean by less than $2$.\n\nChoice B is incorrect. This raises each of the $n$ old numbers to the new mean, but $c$ must also be $2$ greater than $m$ itself.\n\nChoice D is incorrect. This results from switching $m$ and $n$. For example, if $n = 1$ and $m = 10$, then $c$ must be $14$, but this expression gives $23$."
     },
     {
-      "id": "M-1792",
+      "id": "M-1913",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "One-variable data: distributions and measures of center and spread",
       "difficulty": "hard",
-      "type": "mcq",
-      "prompt": "A data set consists of $21$ different numbers, and its median is $m$. The $5$ least numbers and the $3$ greatest numbers are removed from the data set. Which of the following must be true about the median of the $13$ numbers that remain?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "It is less than $m$."
-        },
-        {
-          "id": "B",
-          "text": "It is equal to $m$."
-        },
-        {
-          "id": "C",
-          "text": "It is greater than $m$."
-        },
-        {
-          "id": "D",
-          "text": "It is $2$ greater than $m$."
-        }
-      ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is correct. When the $21$ numbers are listed from least to greatest, the median $m$ is the $11$th number. After the $5$ least and $3$ greatest numbers are removed, the $6$th through $18$th numbers remain. The median of these $13$ numbers is the $7$th of them, which is the $12$th number in the original list. Since the numbers are all different, the $12$th number is greater than the $11$th number, $m$.\n\nChoice A is incorrect. More numbers are removed from the low end than from the high end, so the median moves up, not down.\n\nChoice B is incorrect. This would be true if equal numbers of values were removed from each end.\n\nChoice D is incorrect. The new median is the next number in the list after $m$. How much greater it is depends on the numbers."
+      "type": "grid-in",
+      "prompt": "A data set consists of $5$ consecutive even integers. When one of the integers is removed, the mean of the remaining $4$ integers is $23.5$. Which integer was removed?",
+      "acceptedAnswers": {
+        "exactRational": "26",
+        "acceptedDecimals": [
+          "26"
+        ],
+        "displayAnswer": "26"
+      },
+      "explanation": "Let $m$ be the middle integer. The mean of the $5$ integers is $m$, so their sum is $5m$. The sum of the remaining $4$ integers is $4(23.5) = 94$, so the removed integer is $5m - 94$. It must be one of the $5$ integers, $m - 4$, $m - 2$, $m$, $m + 2$, and $m + 4$. Since $m$ is even, only $m = 24$ works: $5(24) - 94 = 26$, which is $m + 2$. For $m = 22$, the result is $16$, and for $m = 26$, it is $36$. Neither is in its list. The integers are $20$, $22$, $24$, $26$, and $28$, and the mean of $20$, $22$, $24$, and $28$ is $\\frac{94}{4} = 23.5$."
     }
   ]
 }

@@ -1875,31 +1875,21 @@
       "explanation": "Choice B is correct. An exterior angle and the interior angle at the same vertex form a straight angle. So the measure of angle $A$ is $180^\\circ - 110^\\circ = 70^\\circ$, and the measure of angle $B$ is $180^\\circ - 130^\\circ = 50^\\circ$. The measures of the angles of the triangle add up to $180^\\circ$, so the measure of angle $C$ is $180^\\circ - 70^\\circ - 50^\\circ = 60^\\circ$.\n\nChoice A is incorrect. This is the measure of angle $B$ of the triangle.\n\nChoice C is incorrect. This is the measure of angle $A$ of the triangle.\n\nChoice D is incorrect. This is the measure of an exterior angle at vertex $C$, not the measure of angle $C$."
     },
     {
-      "id": "M-1720",
+      "id": "M-1911",
       "section": "math",
       "domain": "Geometry and Trigonometry",
       "skill": "Lines, angles, and triangles",
       "difficulty": "medium",
       "type": "grid-in",
-      "prompt": "In the figure, $AB = AC$, and point $D$ lies on $\\overline{AC}$ so that $BD = BC$. What is the measure, in degrees, of angle $ABD$?",
-      "assets": [
-        {
-          "id": "M-1720-SVG1",
-          "kind": "svg",
-          "title": "Triangle ABC with point D on side AC",
-          "altText": "Triangle A B C with A at the top and side B C at the bottom. Point D lies on side A C, and segment B D is drawn. Angle A is labeled 40 degrees.",
-          "zoomable": true,
-          "svgMarkup": "<svg viewBox=\"0 0 240 280\" width=\"240\" height=\"280\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"240\" height=\"280\" fill=\"#FAFAFA\"/><polygon points=\"120,35.7 42,250 198,250\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"42\" y1=\"250\" x2=\"161.5\" y2=\"149.7\" stroke=\"#1B2264\" stroke-width=\"2\"/><text x=\"120\" y=\"27.7\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"30\" y=\"258\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"210\" y=\"258\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"175.5\" y=\"149.7\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">D</text><text x=\"122\" y=\"103.7\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">40°</text></svg>"
-        }
-      ],
+      "prompt": "The side lengths of a triangle are $6$ inches, $8$ inches, and $11$ inches. A similar triangle has a perimeter of $75$ inches. What is the length, in inches, of the longest side of the similar triangle?",
       "acceptedAnswers": {
-        "exactRational": "30",
+        "exactRational": "33",
         "acceptedDecimals": [
-          "30"
+          "33"
         ],
-        "displayAnswer": "30"
+        "displayAnswer": "33"
       },
-      "explanation": "Since $AB = AC$, angles $ABC$ and $C$ have equal measures. Their measures add up to $180^\\circ - 40^\\circ = 140^\\circ$, so each measures $70^\\circ$. Since $BD = BC$, angle $BDC$ has the same measure as angle $C$, which is $70^\\circ$. So the measure of angle $DBC$ is $180^\\circ - 70^\\circ - 70^\\circ = 40^\\circ$. The measure of angle $ABD$ is $70^\\circ - 40^\\circ = 30^\\circ$."
+      "explanation": "The perimeter of the first triangle is $6 + 8 + 11 = 25$ inches. The perimeter of the similar triangle is $\\frac{75}{25} = 3$ times as great, so each of its sides is $3$ times as long as the corresponding side of the first triangle. The longest side is $3(11) = 33$ inches."
     },
     {
       "id": "M-0441",
@@ -2784,6 +2774,33 @@
       ],
       "correctAnswer": "B",
       "explanation": "Choice B is correct. Let $d$ be the distance from the person to the streetlight and $s$ be the length of the shadow, in feet. The person and the streetlight are both vertical, so they form similar right triangles that share the angle at the tip of the shadow. So $\\frac{s}{6} = \\frac{d + s}{18}$, which gives $3s = d + s$ and $s = \\frac{d}{2}$. When $d$ increases by $8$ feet, $s$ increases by $\\frac{8}{2} = 4$ feet.\n\nChoice A is incorrect. This results from using $\\frac{s}{6} = \\frac{d}{18}$. The larger triangle has a base of $d + s$, not $d$.\n\nChoice C is incorrect. This is how much farther the person has walked. The shadow grows more slowly than that.\n\nChoice D is incorrect. This is how far the tip of the shadow has moved: $8 + 4 = 12$ feet."
+    },
+    {
+      "id": "M-1720",
+      "section": "math",
+      "domain": "Geometry and Trigonometry",
+      "skill": "Lines, angles, and triangles",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "In the figure, $AB = AC$, and point $D$ lies on $\\overline{AC}$ so that $BD = BC$. What is the measure, in degrees, of angle $ABD$?",
+      "assets": [
+        {
+          "id": "M-1720-SVG1",
+          "kind": "svg",
+          "title": "Triangle ABC with point D on side AC",
+          "altText": "Triangle A B C with A at the top and side B C at the bottom. Point D lies on side A C, and segment B D is drawn. Angle A is labeled 40 degrees.",
+          "zoomable": true,
+          "svgMarkup": "<svg viewBox=\"0 0 240 280\" width=\"240\" height=\"280\" xmlns=\"http://www.w3.org/2000/svg\" aria-hidden=\"true\"><rect width=\"240\" height=\"280\" fill=\"#FAFAFA\"/><polygon points=\"120,35.7 42,250 198,250\" fill=\"#E6EDF8\" stroke=\"#1B2264\" stroke-width=\"2\" stroke-linejoin=\"round\"/><line x1=\"42\" y1=\"250\" x2=\"161.5\" y2=\"149.7\" stroke=\"#1B2264\" stroke-width=\"2\"/><text x=\"120\" y=\"27.7\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">A</text><text x=\"30\" y=\"258\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">B</text><text x=\"210\" y=\"258\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">C</text><text x=\"175.5\" y=\"149.7\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#1B2264\" text-anchor=\"middle\">D</text><text x=\"122\" y=\"103.7\" font-family=\"Roboto, sans-serif\" font-size=\"14\" fill=\"#202124\" text-anchor=\"middle\">40°</text></svg>"
+        }
+      ],
+      "acceptedAnswers": {
+        "exactRational": "30",
+        "acceptedDecimals": [
+          "30"
+        ],
+        "displayAnswer": "30"
+      },
+      "explanation": "Since $AB = AC$, angles $ABC$ and $C$ have equal measures. Their measures add up to $180^\\circ - 40^\\circ = 140^\\circ$, so each measures $70^\\circ$. Since $BD = BC$, angle $BDC$ has the same measure as angle $C$, which is $70^\\circ$. So the measure of angle $DBC$ is $180^\\circ - 70^\\circ - 70^\\circ = 40^\\circ$. The measure of angle $ABD$ is $70^\\circ - 40^\\circ = 30^\\circ$."
     }
   ]
 }

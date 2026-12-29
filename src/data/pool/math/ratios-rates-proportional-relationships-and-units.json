@@ -1654,21 +1654,21 @@
       "explanation": "Choice A is correct. Car $P$ travels $270 \\div 9 = 30$ miles per gallon, so it uses $480 \\div 30 = 16$ gallons. Car $Q$ travels $160 \\div 5 = 32$ miles per gallon, so it uses $480 \\div 32 = 15$ gallons. Car $Q$ uses $16 - 15 = 1$ gallon less.\n\nChoice B is incorrect. This is the difference between $32$ and $30$, the numbers of miles that the cars can travel on one gallon.\n\nChoice C is incorrect. This is the number of gallons that car $Q$ uses.\n\nChoice D is incorrect. This is the number of gallons that car $P$ uses."
     },
     {
-      "id": "M-1737",
+      "id": "M-1915",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "Ratios, rates, proportional relationships, and units",
       "difficulty": "medium",
       "type": "grid-in",
-      "prompt": "A runner ran the first $4$ miles of a $6$-mile race at a rate of $7$ minutes per mile and the last $2$ miles at a rate of $8.5$ minutes per mile. What was the runner’s average speed, in miles per hour, for the whole race?",
+      "prompt": "A shade of green paint is made by mixing blue paint and yellow paint in a ratio of $3$ to $5$. A painter has $12$ liters of blue paint and $25$ liters of yellow paint. What is the greatest number of liters of this shade of green paint that the painter can make?",
       "acceptedAnswers": {
-        "exactRational": "8",
+        "exactRational": "32",
         "acceptedDecimals": [
-          "8"
+          "32"
         ],
-        "displayAnswer": "8"
+        "displayAnswer": "32"
       },
-      "explanation": "The first $4$ miles took $4(7) = 28$ minutes, and the last $2$ miles took $2(8.5) = 17$ minutes. The whole race was $6$ miles long and took $28 + 17 = 45$ minutes, which is $\\frac{45}{60} = 0.75$ hour. The average speed was $\\frac{6}{0.75} = 8$ miles per hour."
+      "explanation": "To use all $12$ liters of blue paint, the painter needs $\\frac{5}{3}(12) = 20$ liters of yellow paint, and there are $25$ liters. To use all $25$ liters of yellow paint, the painter would need $\\frac{3}{5}(25) = 15$ liters of blue paint, which is more than there is. So the blue paint runs out first, and the painter can make $12 + 20 = 32$ liters."
     },
     {
       "id": "M-1738",
@@ -2610,6 +2610,23 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is correct. In one minute, $90(24) = 2{,}160$ teeth of gear A pass the point where A and B meet, so $2{,}160$ teeth of gear B also pass it. Gear B makes $\\frac{2{,}160}{36} = 60$ turns per minute. Gear C turns together with gear B, so it also makes $60$ turns per minute, and $60(20) = 1{,}200$ of its teeth push gear D each minute. So gear D makes $\\frac{1{,}200}{50} = 24$ turns per minute.\n\nChoice B is incorrect. This is $\\frac{90(24)}{50}$, which would be correct if gear A pushed gear D directly. Gears B and C have different numbers of teeth, so they change the result.\n\nChoice C is incorrect. This is the number of turns per minute that gears B and C make.\n\nChoice D is incorrect. This is $60 \\cdot \\frac{50}{20}$. Gear D has more teeth than gear C, so it must turn more slowly than gear C, not faster."
+    },
+    {
+      "id": "M-1737",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Ratios, rates, proportional relationships, and units",
+      "difficulty": "hard",
+      "type": "grid-in",
+      "prompt": "A runner ran the first $4$ miles of a $6$-mile race at a rate of $7$ minutes per mile and the last $2$ miles at a rate of $8.5$ minutes per mile. What was the runner’s average speed, in miles per hour, for the whole race?",
+      "acceptedAnswers": {
+        "exactRational": "8",
+        "acceptedDecimals": [
+          "8"
+        ],
+        "displayAnswer": "8"
+      },
+      "explanation": "The first $4$ miles took $4(7) = 28$ minutes, and the last $2$ miles took $2(8.5) = 17$ minutes. The whole race was $6$ miles long and took $28 + 17 = 45$ minutes, which is $\\frac{45}{60} = 0.75$ hour. The average speed was $\\frac{6}{0.75} = 8$ miles per hour."
     }
   ]
 }

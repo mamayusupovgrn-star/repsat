@@ -860,35 +860,6 @@
       "explanation": "Choice D is correct. The perimeter of a rectangle is twice the sum of its length and its width. The perimeter is $2(2x + 3 + x) = 2(3x + 3) = 6x + 6$.\n\nChoice A is incorrect. This is $x(2x + 3)$, the area of the rectangle, not its perimeter.\n\nChoice B is incorrect. This is the sum of one length and one width. A rectangle has two of each.\n\nChoice C is incorrect. This doubles the $x$-terms but not the $3$."
     },
     {
-      "id": "M-1691",
-      "section": "math",
-      "domain": "Advanced Math",
-      "skill": "Equivalent expressions",
-      "difficulty": "easy",
-      "type": "mcq",
-      "prompt": "The equation $P = \\frac{W}{t + s}$ relates the positive numbers $P$, $W$, $t$, and $s$. Which equation correctly expresses $t$ in terms of $P$, $W$, and $s$?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$t = PW - s$"
-        },
-        {
-          "id": "B",
-          "text": "$t = \\frac{W}{P} - s$"
-        },
-        {
-          "id": "C",
-          "text": "$t = \\frac{W - s}{P}$"
-        },
-        {
-          "id": "D",
-          "text": "$t = \\frac{W}{P - s}$"
-        }
-      ],
-      "correctAnswer": "B",
-      "explanation": "Choice B is correct. Multiplying both sides by $t + s$ gives $P(t + s) = W$. Dividing both sides by $P$ gives $t + s = \\frac{W}{P}$. Subtracting $s$ from both sides gives $t = \\frac{W}{P} - s$.\n\nChoice A is incorrect. This results from multiplying $W$ by $P$ instead of dividing $W$ by $P$.\n\nChoice C is incorrect. This results from subtracting $s$ from $W$ before dividing by $P$. Since $P$ multiplies the whole sum $t + s$, the division must come first.\n\nChoice D is incorrect. This results from subtracting $s$ from $P$ instead of from $\\frac{W}{P}$."
-    },
-    {
       "id": "M-0102",
       "section": "math",
       "domain": "Advanced Math",
@@ -1782,6 +1753,35 @@
       ],
       "correctAnswer": "A",
       "explanation": "Choice A is correct. Factor the numerator and the denominator: $4x^2 - 12x = 4x(x - 3)$, and $2x^2 - 18 = 2(x^2 - 9) = 2(x - 3)(x + 3)$. Dividing out the common factor $2(x - 3)$ gives $\\frac{2x}{x + 3}$.\n\nChoice B is incorrect. This results from canceling the factor $x + 3$ instead of the factor $x - 3$ in the denominator.\n\nChoice C is incorrect. This results from not dividing $4$ by the factor $2$ in the denominator.\n\nChoice D is incorrect. This results from dividing the first terms, dividing the second terms, and adding the results. The whole numerator must be divided by the whole denominator."
+    },
+    {
+      "id": "M-1691",
+      "section": "math",
+      "domain": "Advanced Math",
+      "skill": "Equivalent expressions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "The equation $P = \\frac{W}{t + s}$ relates the positive numbers $P$, $W$, $t$, and $s$. Which equation correctly expresses $t$ in terms of $P$, $W$, and $s$?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$t = PW - s$"
+        },
+        {
+          "id": "B",
+          "text": "$t = \\frac{W}{P} - s$"
+        },
+        {
+          "id": "C",
+          "text": "$t = \\frac{W - s}{P}$"
+        },
+        {
+          "id": "D",
+          "text": "$t = \\frac{W}{P - s}$"
+        }
+      ],
+      "correctAnswer": "B",
+      "explanation": "Choice B is correct. Multiplying both sides by $t + s$ gives $P(t + s) = W$. Dividing both sides by $P$ gives $t + s = \\frac{W}{P}$. Subtracting $s$ from both sides gives $t = \\frac{W}{P} - s$.\n\nChoice A is incorrect. This results from multiplying $W$ by $P$ instead of dividing $W$ by $P$.\n\nChoice C is incorrect. This results from subtracting $s$ from $W$ before dividing by $P$. Since $P$ multiplies the whole sum $t + s$, the division must come first.\n\nChoice D is incorrect. This results from subtracting $s$ from $P$ instead of from $\\frac{W}{P}$."
     },
     {
       "id": "M-0111",

@@ -737,33 +737,33 @@
       "explanation": "Choice A is correct. A larger random sample generally gives a smaller margin of error. A random sample of $800$ adults is larger than a random sample of $200$ adults.\n\nChoice B is incorrect. A smaller random sample generally gives a larger margin of error, not a smaller one.\n\nChoice C is incorrect. These adults are not a random sample of the city’s adults. Adults who are waiting for a bus are more likely than others to use buses.\n\nChoice D is incorrect. Asking the same adults again gives no information about any other adults, so the estimate is not more precise."
     },
     {
-      "id": "M-1833",
+      "id": "M-1909",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "Inference from sample statistics and margin of error",
       "difficulty": "easy",
       "type": "mcq",
-      "prompt": "Based on a random sample of the calls to a help center, the mean length of all the calls is estimated to be between $44$ and $52$ seconds. This interval is the sample mean plus or minus the margin of error. What is the margin of error, in seconds?",
+      "prompt": "There were $640$ people at a concert. A reporter asked a random sample of $80$ of them how they got to the concert, and $30$ of the $80$ said that they came by train. Based on the sample, which is the best estimate of the number of the $640$ people who came by train?",
       "choices": [
         {
           "id": "A",
-          "text": "$4$"
+          "text": "$110$"
         },
         {
           "id": "B",
-          "text": "$8$"
+          "text": "$150$"
         },
         {
           "id": "C",
-          "text": "$48$"
+          "text": "$240$"
         },
         {
           "id": "D",
-          "text": "$96$"
+          "text": "$400$"
         }
       ],
-      "correctAnswer": "A",
-      "explanation": "Choice A is correct. The sample mean is in the middle of the interval, at $\\frac{44 + 52}{2} = 48$ seconds. The margin of error is the distance from the middle to either end, which is $52 - 48 = 4$ seconds.\n\nChoice B is incorrect. This is $52 - 44$, the length of the whole interval. The margin of error is half of it.\n\nChoice C is incorrect. This is the sample mean, the middle of the interval, not the margin of error.\n\nChoice D is incorrect. This is $44 + 52$, the sum of the two ends of the interval."
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. In the sample, $\\frac{30}{80} = \\frac{3}{8}$ of the people came by train. The best estimate for all the people at the concert is $\\frac{3}{8}(640) = 240$.\n\nChoice A is incorrect. This is $80 + 30$, which does not use the number of people at the concert.\n\nChoice B is incorrect. This is much less than $\\frac{3}{8}$ of $640$.\n\nChoice D is incorrect. This is the best estimate of the number of people who did not come by train: $640 - 240 = 400$."
     },
     {
       "id": "M-1834",
@@ -1893,6 +1893,64 @@
       "explanation": "Choice B is correct. In the sample, $\\frac{130}{250} = 0.52$, or $52\\%$, of the members would use the pool. The plausible values are within $6$ percentage points of this estimate, so they are from $52\\% - 6\\% = 46\\%$ to $52\\% + 6\\% = 58\\%$.\n\nChoice A is incorrect. This results from going $12$ percentage points, or twice the margin of error, below and above the estimate.\n\nChoice C is incorrect. This results from going only $3$ percentage points, or half the margin of error, below and above the estimate.\n\nChoice D is incorrect. This includes only the values above the estimate. The true percent could also be less than the estimate."
     },
     {
+      "id": "M-1833",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Based on a random sample of the calls to a help center, the mean length of all the calls is estimated to be between $44$ and $52$ seconds. This interval is the sample mean plus or minus the margin of error. What is the margin of error, in seconds?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$4$"
+        },
+        {
+          "id": "B",
+          "text": "$8$"
+        },
+        {
+          "id": "C",
+          "text": "$48$"
+        },
+        {
+          "id": "D",
+          "text": "$96$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. The sample mean is in the middle of the interval, at $\\frac{44 + 52}{2} = 48$ seconds. The margin of error is the distance from the middle to either end, which is $52 - 48 = 4$ seconds.\n\nChoice B is incorrect. This is $52 - 44$, the length of the whole interval. The margin of error is half of it.\n\nChoice C is incorrect. This is the sample mean, the middle of the interval, not the margin of error.\n\nChoice D is incorrect. This is $44 + 52$, the sum of the two ends of the interval."
+    },
+    {
+      "id": "M-1630",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Inference from sample statistics and margin of error",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A school has $N$ students. In a random sample of $n$ of the students, $k$ said that they ride a bus to school. Based on the sample, which expression gives the best estimate of the number of the school’s students who do NOT ride a bus to school?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$\\frac{N(n - k)}{n}$"
+        },
+        {
+          "id": "B",
+          "text": "$\\frac{Nk}{n}$"
+        },
+        {
+          "id": "C",
+          "text": "$\\frac{n(N - k)}{N}$"
+        },
+        {
+          "id": "D",
+          "text": "$N - k$"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. In the sample, $n - k$ of the $n$ students do not ride a bus, which is a fraction of $\\frac{n - k}{n}$. Because the sample is random, about the same fraction of all $N$ students do not ride a bus. The estimate is $N \\cdot \\frac{n - k}{n} = \\frac{N(n - k)}{n}$.\n\nChoice B is incorrect. This is the estimate of the number of students who do ride a bus to school.\n\nChoice C is incorrect. This switches the size of the sample and the number of students in the school.\n\nChoice D is incorrect. This subtracts only the students in the sample who ride a bus. There are probably many other students who ride a bus but were not in the sample."
+    },
+    {
       "id": "M-0351",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -2559,33 +2617,21 @@
       "explanation": "The estimate for the total is halfway between the least and greatest plausible values: $\\frac{7{,}680 + 8{,}320}{2} = 8{,}000$ dollars. This is $640$ times the sample mean, so the sample mean is $\\frac{8{,}000}{640} = 12.5$ dollars. The $50$ customers in the sample spent a total of $50(12.5) = 625$ dollars."
     },
     {
-      "id": "M-1630",
+      "id": "M-1910",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "Inference from sample statistics and margin of error",
       "difficulty": "hard",
-      "type": "mcq",
-      "prompt": "A school has $N$ students. In a random sample of $n$ of the students, $k$ said that they ride a bus to school. Based on the sample, which expression gives the best estimate of the number of the school’s students who do NOT ride a bus to school?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$\\frac{N(n - k)}{n}$"
-        },
-        {
-          "id": "B",
-          "text": "$\\frac{Nk}{n}$"
-        },
-        {
-          "id": "C",
-          "text": "$\\frac{n(N - k)}{N}$"
-        },
-        {
-          "id": "D",
-          "text": "$N - k$"
-        }
-      ],
-      "correctAnswer": "A",
-      "explanation": "Choice A is correct. In the sample, $n - k$ of the $n$ students do not ride a bus, which is a fraction of $\\frac{n - k}{n}$. Because the sample is random, about the same fraction of all $N$ students do not ride a bus. The estimate is $N \\cdot \\frac{n - k}{n} = \\frac{N(n - k)}{n}$.\n\nChoice B is incorrect. This is the estimate of the number of students who do ride a bus to school.\n\nChoice C is incorrect. This switches the size of the sample and the number of students in the school.\n\nChoice D is incorrect. This subtracts only the students in the sample who ride a bus. There are probably many other students who ride a bus but were not in the sample."
+      "type": "grid-in",
+      "prompt": "In a random sample of the employees of a large company, $45\\%$ said that they work from home at least one day a week. The margin of error for this result is $5$ percentage points. Based on the sample and the margin of error, the number of the company’s employees who work from home at least one day a week is plausibly as great as $1{,}250$, but no greater. Based on the same information, what is the smallest plausible value for this number of employees?",
+      "acceptedAnswers": {
+        "exactRational": "1000",
+        "acceptedDecimals": [
+          "1000"
+        ],
+        "displayAnswer": "1000"
+      },
+      "explanation": "The plausible percents are from $45 - 5 = 40$ to $45 + 5 = 50$. The greatest plausible number, $1{,}250$, is $50\\%$ of the employees, so the company has $\\frac{1{,}250}{0.50} = 2{,}500$ employees. The smallest plausible number is $40\\%$ of them, which is $0.40(2{,}500) = 1{,}000$."
     },
     {
       "id": "M-1631",

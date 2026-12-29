@@ -1324,34 +1324,34 @@
       "explanation": "Choice C is the best answer. The first sentence lists some things that the playground has, and the second lists more of them. \"In addition\" shows that more is being added. Choice A is incorrect because the playground has all of these things. The trampoline did not take the place of the swings. Choice B is incorrect because the second sentence names new things. It does not say the first sentence again in a different way. Choice D is incorrect because the trampoline and the sand were not caused by the swings and the wall."
     },
     {
-      "id": "RW-1414",
+      "id": "RW-1494",
       "section": "rw",
       "domain": "Expression of Ideas",
       "skill": "Transitions",
       "difficulty": "easy",
       "type": "mcq",
-      "passage": "Macaws are large, colorful parrots that usually choose one partner for life. ______ once two macaws become a pair, they will probably stay together until one of them dies.",
+      "passage": "The bakery on Quill Street makes only sixty loaves of bread a day, and they are often gone by nine o'clock. ______ many customers get there before the bakery opens and wait in line.",
       "prompt": "Which choice completes the text with the most logical transition?",
       "choices": [
         {
           "id": "A",
-          "text": "In other words,"
+          "text": "As a result,"
         },
         {
           "id": "B",
-          "text": "Before long,"
+          "text": "For example,"
         },
         {
           "id": "C",
-          "text": "In addition,"
+          "text": "Even so,"
         },
         {
           "id": "D",
-          "text": "On the other hand,"
+          "text": "Similarly,"
         }
       ],
       "correctAnswer": "A",
-      "explanation": "Choice A is the best answer. The second sentence explains in a simpler way what \"one partner for life\" means. \"In other words\" shows that the same idea is being said again. Choice B is incorrect because the second sentence explains an idea. It does not tell what happened a short time later. Choice C is incorrect because the second sentence does not add a new fact. It explains the one that was just given. Choice D is incorrect because the second sentence has the same meaning as the first, so there is no contrast."
+      "explanation": "Choice A is the best answer. The bread is gone early in the morning. Because of this, customers come before the bakery opens, so the sentence needs a transition that shows a result. Choice B is incorrect because customers who wait in line are not an example of bread that is gone by nine o'clock. Choice C is incorrect because \"Even so\" would mean that it is surprising for customers to come early. It is what we would expect if the bread is gone by nine. Choice D is incorrect because the sentence does not describe something that is like the first sentence. It tells what happens because of it."
     },
     {
       "id": "RW-1415",
@@ -2762,6 +2762,36 @@
       ],
       "correctAnswer": "C",
       "explanation": "Choice C is the best answer. The first sentence gives a popular but mistaken statement, and the second corrects it. \"More accurately\" introduces a corrected version of what was just said. Choice A is incorrect because the second sentence corrects the statement in the first instead of giving an example of it. Choice B is incorrect because the plant's real life cycle isn't a result of what visitors are told. Choice D is incorrect because the second sentence differs from what visitors are told, so it isn't a similar point."
+    },
+    {
+      "id": "RW-1414",
+      "section": "rw",
+      "domain": "Expression of Ideas",
+      "skill": "Transitions",
+      "difficulty": "medium",
+      "type": "mcq",
+      "passage": "Macaws are large, colorful parrots that usually choose one partner for life. ______ once two macaws become a pair, they will probably stay together until one of them dies.",
+      "prompt": "Which choice completes the text with the most logical transition?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "In other words,"
+        },
+        {
+          "id": "B",
+          "text": "Before long,"
+        },
+        {
+          "id": "C",
+          "text": "In addition,"
+        },
+        {
+          "id": "D",
+          "text": "On the other hand,"
+        }
+      ],
+      "correctAnswer": "A",
+      "explanation": "Choice A is the best answer. The second sentence explains in a simpler way what \"one partner for life\" means. \"In other words\" shows that the same idea is being said again. Choice B is incorrect because the second sentence explains an idea. It does not tell what happened a short time later. Choice C is incorrect because the second sentence does not add a new fact. It explains the one that was just given. Choice D is incorrect because the second sentence has the same meaning as the first, so there is no contrast."
     },
     {
       "id": "RW-0255",

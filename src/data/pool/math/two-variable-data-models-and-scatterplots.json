@@ -2188,6 +2188,64 @@
       "explanation": "Choice C is correct. The time 10:00 a.m. is $2$ hours after 8:00 a.m., so $h = 2$. In the model, $(2 - 5)^2 = 9$. The other value of $h$ for which $(h - 5)^2 = 9$ is $h = 8$, because $(8 - 5)^2 = 9$. The time $8$ hours after 8:00 a.m. is 4:00 p.m.\n\nChoice A is incorrect. This is the time when $h = 5$, when the temperature was the highest.\n\nChoice B is incorrect. This results from reading $h = 2$ as 2:00 p.m. At 2:00 p.m., $h = 6$.\n\nChoice D is incorrect. This results from reading $h = 8$ as 8:00 p.m. instead of $8$ hours after 8:00 a.m."
     },
     {
+      "id": "M-1620",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: models and scatterplots",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "Two models predict the number of visitors to a website $t$ months from now, where $t$ is a whole number. Model A is $f(t) = 1{,}000 + 100t$, and Model B is $g(t) = 1{,}000(1.1)^t$. Which statement about the predictions of the two models is true?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "Model A predicts more visitors than Model B for every $t > 0$."
+        },
+        {
+          "id": "B",
+          "text": "Model B predicts more visitors than Model A for every $t > 0$."
+        },
+        {
+          "id": "C",
+          "text": "The predictions are equal for $t = 1$, and Model B predicts more visitors for every $t > 1$."
+        },
+        {
+          "id": "D",
+          "text": "The predictions are equal for $t = 1$, and Model A predicts more visitors for every $t > 1$."
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. For $t = 1$, both models predict $1{,}100$ visitors. After that, Model A still adds $100$ visitors each month. Model B adds $10\\%$ of a number that is greater than $1{,}000$, so it adds more than $100$ visitors each month. Therefore, Model B predicts more visitors for every $t > 1$.\n\nChoice A is incorrect. For $t = 2$, Model A predicts $1{,}200$ visitors and Model B predicts $1{,}210$ visitors.\n\nChoice B is incorrect. This is not true for $t = 1$. Both models then predict $1{,}100$ visitors.\n\nChoice D is incorrect. The predictions are equal for $t = 1$, but for $t = 2$, Model A predicts $1{,}200$ visitors and Model B predicts $1{,}210$ visitors."
+    },
+    {
+      "id": "M-1816",
+      "section": "math",
+      "domain": "Problem-Solving and Data Analysis",
+      "skill": "Two-variable data: models and scatterplots",
+      "difficulty": "medium",
+      "type": "mcq",
+      "prompt": "A linear model predicts the height of a burning candle $x$ hours after it was lit. The height that the model predicts for $x = 4$ is $20\\%$ less than the height that it predicts for $x = 0$. According to the model, how many hours after it was lit will the candle have burned down completely?",
+      "choices": [
+        {
+          "id": "A",
+          "text": "$5$"
+        },
+        {
+          "id": "B",
+          "text": "$16$"
+        },
+        {
+          "id": "C",
+          "text": "$20$"
+        },
+        {
+          "id": "D",
+          "text": "$80$"
+        }
+      ],
+      "correctAnswer": "C",
+      "explanation": "Choice C is correct. Let $h$ be the height that the model predicts for $x = 0$. The model is linear, so the height decreases by the same amount each hour. It decreases by $0.2h$ in $4$ hours, so it decreases by $0.05h$ per hour. The height is $0$ when the total decrease is $h$, which takes $\\frac{h}{0.05h} = 20$ hours.\n\nChoice A is incorrect. This is the number of $4$-hour periods that it takes. Since $5(20\\%) = 100\\%$, the number of hours is $5(4) = 20$.\n\nChoice B is incorrect. This is the number of hours after $x = 4$ until the candle has burned down, not the number of hours after it was lit.\n\nChoice D is incorrect. This results from multiplying $4$ by $20$. The candle loses $20\\%$ of its height in $4$ hours, not $5\\%$ of its height."
+    },
+    {
       "id": "M-0291",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
@@ -2934,33 +2992,33 @@
       "explanation": "The maximum height is $49$ at $t = 3$, so the function can be written as $h(t) = a(t - 3)^2 + 49$. Since $h(0) = 4$, $9a + 49 = 4$ and $a = -5$. Then $h(5) = -5(2)^2 + 49 = 29$."
     },
     {
-      "id": "M-1620",
+      "id": "M-1918",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "Two-variable data: models and scatterplots",
       "difficulty": "hard",
       "type": "mcq",
-      "prompt": "Two models predict the number of visitors to a website $t$ months from now, where $t$ is a whole number. Model A is $f(t) = 1{,}000 + 100t$, and Model B is $g(t) = 1{,}000(1.1)^t$. Which statement about the predictions of the two models is true?",
+      "prompt": "The line of best fit $y = 2.4x + 15$ models the time $y$, in minutes, that a restaurant needs to deliver an order to a home that is $x$ kilometers away. Which equation models the time $h$, in hours, that the restaurant needs to deliver an order to a home that is $d$ meters away? ($1$ kilometer $= 1{,}000$ meters)",
       "choices": [
         {
           "id": "A",
-          "text": "Model A predicts more visitors than Model B for every $t > 0$."
+          "text": "$h = 0.00004d + 0.25$"
         },
         {
           "id": "B",
-          "text": "Model B predicts more visitors than Model A for every $t > 0$."
+          "text": "$h = 0.00004d + 15$"
         },
         {
           "id": "C",
-          "text": "The predictions are equal for $t = 1$, and Model B predicts more visitors for every $t > 1$."
+          "text": "$h = 0.04d + 0.25$"
         },
         {
           "id": "D",
-          "text": "The predictions are equal for $t = 1$, and Model A predicts more visitors for every $t > 1$."
+          "text": "$h = 144{,}000d + 900$"
         }
       ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is correct. For $t = 1$, both models predict $1{,}100$ visitors. After that, Model A still adds $100$ visitors each month. Model B adds $10\\%$ of a number that is greater than $1{,}000$, so it adds more than $100$ visitors each month. Therefore, Model B predicts more visitors for every $t > 1$.\n\nChoice A is incorrect. For $t = 2$, Model A predicts $1{,}200$ visitors and Model B predicts $1{,}210$ visitors.\n\nChoice B is incorrect. This is not true for $t = 1$. Both models then predict $1{,}100$ visitors.\n\nChoice D is incorrect. The predictions are equal for $t = 1$, but for $t = 2$, Model A predicts $1{,}200$ visitors and Model B predicts $1{,}210$ visitors."
+      "correctAnswer": "A",
+      "explanation": "Choice A is correct. A distance of $d$ meters is $\\frac{d}{1{,}000}$ kilometers, so the time in minutes is $2.4\\left(\\frac{d}{1{,}000}\\right) + 15 = 0.0024d + 15$. Dividing by $60$ gives the time in hours: $h = \\frac{0.0024d + 15}{60} = 0.00004d + 0.25$.\n\nChoice B is incorrect. This changes the slope to hours but leaves $15$ in minutes. The whole expression must be divided by $60$.\n\nChoice C is incorrect. This changes minutes to hours but leaves the distance in kilometers.\n\nChoice D is incorrect. This multiplies by $60$ and by $1{,}000$ instead of dividing."
     },
     {
       "id": "M-1621",
@@ -3099,33 +3157,21 @@
       "explanation": "For $x = 1$, the actual value is $9$, so $6b = 9$ and $b = 1.5$. For $x = 1, 2, 3$, and $4$, Model B predicts $9$, $13.5$, $20.25$, and $30.375$. These are $0$, $1.5$, $0.25$, and $5.375$ units from the actual values. Model A predicts $10$, $14$, $18$, and $22$. These are $1$, $1$, $2$, and $3$ units from the actual values. Model B is closer for $x = 1$ and $x = 3$, which is $2$ of the data points."
     },
     {
-      "id": "M-1816",
+      "id": "M-1917",
       "section": "math",
       "domain": "Problem-Solving and Data Analysis",
       "skill": "Two-variable data: models and scatterplots",
       "difficulty": "hard",
-      "type": "mcq",
-      "prompt": "A linear model predicts the height of a burning candle $x$ hours after it was lit. The height that the model predicts for $x = 4$ is $20\\%$ less than the height that it predicts for $x = 0$. According to the model, how many hours after it was lit will the candle have burned down completely?",
-      "choices": [
-        {
-          "id": "A",
-          "text": "$5$"
-        },
-        {
-          "id": "B",
-          "text": "$16$"
-        },
-        {
-          "id": "C",
-          "text": "$20$"
-        },
-        {
-          "id": "D",
-          "text": "$80$"
-        }
-      ],
-      "correctAnswer": "C",
-      "explanation": "Choice C is correct. Let $h$ be the height that the model predicts for $x = 0$. The model is linear, so the height decreases by the same amount each hour. It decreases by $0.2h$ in $4$ hours, so it decreases by $0.05h$ per hour. The height is $0$ when the total decrease is $h$, which takes $\\frac{h}{0.05h} = 20$ hours.\n\nChoice A is incorrect. This is the number of $4$-hour periods that it takes. Since $5(20\\%) = 100\\%$, the number of hours is $5(4) = 20$.\n\nChoice B is incorrect. This is the number of hours after $x = 4$ until the candle has burned down, not the number of hours after it was lit.\n\nChoice D is incorrect. This results from multiplying $4$ by $20$. The candle loses $20\\%$ of its height in $4$ hours, not $5\\%$ of its height."
+      "type": "grid-in",
+      "prompt": "A quadratic function models the fuel efficiency of a car, in miles per gallon, at a constant speed of $x$ miles per hour. According to the model, the greatest fuel efficiency is $34$ miles per gallon, at a speed of $50$ miles per hour, and the fuel efficiency at $30$ miles per hour is $26$ miles per gallon. According to the model, what is the greatest speed, in miles per hour, at which the fuel efficiency is $32$ miles per gallon?",
+      "acceptedAnswers": {
+        "exactRational": "60",
+        "acceptedDecimals": [
+          "60"
+        ],
+        "displayAnswer": "60"
+      },
+      "explanation": "The vertex of the graph is $(50, 34)$, so the model is $f(x) = a(x - 50)^2 + 34$, where $a$ is a constant. Since $f(30) = 26$, $400a + 34 = 26$ and $a = -0.02$. When $f(x) = 32$, $-0.02(x - 50)^2 = -2$, so $(x - 50)^2 = 100$. Then $x = 40$ or $x = 60$. The greatest speed is $60$ miles per hour."
     }
   ]
 }
