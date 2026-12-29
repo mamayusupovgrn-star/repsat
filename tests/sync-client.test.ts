@@ -4,7 +4,7 @@ import { createBackend } from "../src/sync/client";
 
 /** A stand-in for the Supabase client's sign-in half */
 const auth = vi.hoisted(() => ({
-  session: null as { user: { id: string; email: string } } | null,
+  session: null as { user: { id: string; email: string }; access_token?: string } | null,
   out: { error: null as unknown },
   server: { data: { user: null as { id: string; email: string } | null }, error: null as unknown },
   signOut: vi.fn(async (_options?: unknown): Promise<{ error: unknown }> => auth.out),
@@ -27,7 +27,7 @@ vi.mock("@supabase/supabase-js", async (importOriginal) => ({
 const SAVED = { id: "u1", email: "a@b.co" };
 
 beforeEach(() => {
-  auth.session = { user: SAVED };
+  auth.session = { user: SAVED, access_token: "tok" };
   auth.server = { data: { user: null }, error: null };
   auth.out = { error: null };
   auth.signOut.mockClear();
@@ -54,18 +54,54 @@ describe("Google sign-in", () => {
 });
 
 describe("signing out everywhere", () => {
-  it("asks the service to end every device's sign-in, and forgets this one", async () => {
+  afterEach(() => vi.unstubAllGlobals());
+
+  const service = (answer: () => Promise<Response>) => {
+    const sent = vi.fn((_url: string, _init?: RequestInit) => answer());
+    vi.stubGlobal("fetch", sent);
+    return sent;
+  };
+
+  it("asks the service to end every device's sign-in, and forgets this one once it said yes", async () => {
     localStorage.setItem("sb-accounts-auth-token", "{}");
+    const sent = service(async () => new Response(null, { status: 204 }));
     await createBackend().signOutEverywhere();
-    expect(auth.signOut).toHaveBeenCalledWith({ scope: "global" });
+    expect(sent).toHaveBeenCalledTimes(1);
+    const [url, init] = sent.mock.calls[0];
+    expect(url).toBe("https://accounts.test/auth/v1/logout?scope=global");
+    expect(init).toMatchObject({ method: "POST", headers: { apikey: "k", Authorization: "Bearer tok" } });
     expect(localStorage.getItem("sb-accounts-auth-token")).toBeNull();
   });
 
   it("says so, and keeps this sign-in, when the service can't be reached", async () => {
     localStorage.setItem("sb-accounts-auth-token", "{}");
-    auth.out = { error: new AuthRetryableFetchError("Failed to fetch", 0) };
+    service(() => Promise.reject(new TypeError("Failed to fetch")));
     await expect(createBackend().signOutEverywhere()).rejects.toThrow("Failed to fetch");
     expect(localStorage.getItem("sb-accounts-auth-token")).toBe("{}");
+    expect(auth.signOut).not.toHaveBeenCalled();
+  });
+
+  // The sign-in library reports these as a sign-out that worked, with the other devices still signed in
+  it.each([401, 403, 404])("doesn't say the other devices are signed out when the service refuses with %i", async (status) => {
+    localStorage.setItem("sb-accounts-auth-token", "{}");
+    service(async () => Response.json({ error_code: "session_not_found" }, { status }));
+    await expect(createBackend().signOutEverywhere()).rejects.toThrow(/weren't signed out/);
+    expect(localStorage.getItem("sb-accounts-auth-token")).toBe("{}");
+    expect(auth.signOut).not.toHaveBeenCalled();
+  });
+
+  it("doesn't say it when the service has a fault of its own", async () => {
+    localStorage.setItem("sb-accounts-auth-token", "{}");
+    service(async () => new Response("oops", { status: 500 }));
+    await expect(createBackend().signOutEverywhere()).rejects.toThrow();
+    expect(localStorage.getItem("sb-accounts-auth-token")).toBe("{}");
+  });
+
+  it("doesn't say it when this browser holds no sign-in to end the others with", async () => {
+    auth.session = null;
+    const sent = service(async () => new Response(null, { status: 204 }));
+    await expect(createBackend().signOutEverywhere()).rejects.toThrow(/weren't signed out/);
+    expect(sent).not.toHaveBeenCalled();
   });
 });
 

@@ -24,6 +24,8 @@ const UNIQUE_VIOLATION = "23505";
 const SIGN_OUT_MS = 5_000;
 /** Signing out everywhere needs the service's answer, so it waits longer before saying it couldn't be reached */
 const EVERYWHERE_MS = 10_000;
+/** Shown to the student as it is */
+const NOT_EVERYWHERE = "Your other devices weren't signed out. Sign out here, sign in again, then try once more.";
 
 
 /**
@@ -110,16 +112,26 @@ export function createBackend(): Backend {
     },
 
     async signOutEverywhere() {
-      // The service ends every sign-in of this account. A device that is open keeps working until its pass runs out, within the hour.
-      let timer: ReturnType<typeof setTimeout> | undefined;
-      const late = new Promise<never>((_, reject) => (timer = setTimeout(() => reject(new TypeError("Failed to fetch")), EVERYWHERE_MS)));
-      try {
-        const { error } = await Promise.race([client.auth.signOut({ scope: "global" }), late]);
-        if (error) throw new Error(error.message);
-      } finally {
-        clearTimeout(timer);
-      }
-      forgetSession();
+      // Asked of the service itself, not through the library: the library reports a refused sign-out as one that
+      // worked, and the student would believe a lost phone was signed out when it wasn't.
+      const { data, error: savedError } = await client.auth.getSession();
+      if (savedError && isAuthRetryableFetchError(savedError)) throw savedError;
+      const pass = data.session?.access_token;
+      if (!pass) throw new Error(NOT_EVERYWHERE);
+      const answer = await fetch(`${SUPABASE_URL}/auth/v1/logout?scope=global`, {
+        method: "POST",
+        headers: { apikey: SUPABASE_KEY, Authorization: `Bearer ${pass}` },
+        signal: AbortSignal.timeout(EVERYWHERE_MS),
+      }).catch(() => {
+        // No connection, or no answer in time
+        throw new TypeError("Failed to fetch");
+      });
+      // "Not you": this browser's own sign-in was no longer good, so nothing was ended anywhere
+      if ([401, 403, 404].includes(answer.status)) throw new Error(NOT_EVERYWHERE);
+      if (!answer.ok) throw new Error(`The sign-in service answered ${answer.status}`);
+      // Only now: every device's sign-in is ended at the service. A device that is open keeps working until its
+      // pass runs out, within the hour.
+      await this.signOut();
     },
 
     async deleteAccount() {

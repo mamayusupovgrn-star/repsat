@@ -24,7 +24,7 @@ import { useSync } from "../sync/useSync";
 /** A failure in words a student can act on; the raw message stays out of the page */
 function explain(error: unknown): string {
   const message = error instanceof Error ? error.message : String(error);
-  if (/isn't set up/.test(message)) return message;
+  if (/isn't set up|weren't signed out/.test(message)) return message;
   if (isNetworkFailure(message)) return "Couldn't reach the server. Check your connection and try again.";
   if (/email address|invalid format/i.test(message)) return "That doesn't look like an email address.";
   if (/expired|invalid/i.test(message)) return "That code didn't work. Check it, or ask for a new one.";

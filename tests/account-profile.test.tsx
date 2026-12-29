@@ -204,6 +204,15 @@ describe("signing out on every device", () => {
     expect(await screen.findByRole("alert")).toHaveTextContent("Couldn't reach the server");
   });
 
+  it("says so plainly when the other devices were not signed out", async () => {
+    setSync(SIGNED_IN);
+    runtimeMock.signOutEverywhere.mockRejectedValueOnce(new Error("Your other devices weren't signed out. Sign out here, sign in again, then try once more."));
+    open();
+    fireEvent.click(screen.getByRole("button", { name: "Sign out everywhere" }));
+    fireEvent.click(within(screen.getByRole("dialog")).getByRole("button", { name: "Sign out everywhere" }));
+    expect(await screen.findByRole("alert")).toHaveTextContent("Your other devices weren't signed out. Sign out here, sign in again, then try once more.");
+  });
+
   it("is not offered to a signed-out student", () => {
     setSync(SIGNED_OUT);
     open();
