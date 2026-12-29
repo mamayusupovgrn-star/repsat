@@ -103,6 +103,27 @@ describe("the list on the Mistakes page", () => {
     expect(screen.getByText(`25 set aside · ${reviews} is enough today`)).toBeInTheDocument();
   });
 
+  it("says when the day's reviews are done, and not how many are enough", () => {
+    show(Object.fromEntries(many.slice(0, 65).map((id) => [id, [0, 0]])));
+    const { reviews } = dayShare(loadMistakes(), today);
+    const finish = () => {
+      cleanup();
+      todaysReviews(loadMistakes(), today).ids.forEach((id) => answerMistake(id, false, today));
+      render(<MemoryRouter initialEntries={["/mistakes"]}><App /></MemoryRouter>);
+    };
+    expect(screen.getByText(new RegExp(`${reviews} is enough today`))).toBeInTheDocument();
+    finish();
+    expect(screen.queryByText(/enough today$/)).toBeNull();
+    expect(screen.getByText(/ · you've done enough for today$/)).toBeInTheDocument();
+    cleanup();
+    localStorage.clear();
+    // Also with a short list, where fewer are left than a day asks for
+    show(Object.fromEntries(many.slice(0, 14).map((id) => [id, [0, 0]])));
+    expect(screen.getByText("14 in your queue · 10 a day is enough")).toBeInTheDocument();
+    finish();
+    expect(screen.getByText("14 in your queue · you've done enough for today")).toBeInTheDocument();
+  });
+
   it("counts what is left when one is removed, and again after Undo", () => {
     show({ [first.id]: [0, 0], [second.id]: [0, 0] });
     expect(part("Today")).toHaveTextContent(/^Today2/);

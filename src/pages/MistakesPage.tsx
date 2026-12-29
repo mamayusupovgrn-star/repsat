@@ -6,7 +6,7 @@ import { findQuestion, loadQuestions } from "../data/question-store";
 import type { QuestionInfo } from "../data/schemas/question-schema";
 import { dayLabel, toIsoDay } from "../progress/dates";
 import { mistakeLists } from "../progress/mistake-lists";
-import { DAILY_REVIEWS, dayShare, isPiledUp, learnedMistakes, loadMistakes, missReturns, removeMistake, restoreMistake, type MistakeEntry } from "../progress/mistakes";
+import { DAILY_REVIEWS, dayShare, isPiledUp, learnedMistakes, loadMistakes, missReturns, removeMistake, restoreMistake, todaysReviews, type MistakeEntry } from "../progress/mistakes";
 import { Liquid } from "../components/app/Liquid";
 import { DIFFICULTY } from "../components/practice/difficulty";
 import { snippet } from "../components/practice/snippet";
@@ -51,7 +51,8 @@ export function MistakesPage() {
 
   const { reviews: enough } = dayShare(loadMistakes(), view.today);
   const piledUp = isPiledUp(loadMistakes(), view.today);
-  const calm = enough === 0 ? "they can wait today" : piledUp || enough < DAILY_REVIEWS ? `${enough} is enough today` : `${enough} a day is enough`;
+  const finished = todaysReviews(loadMistakes(), view.today).done >= enough;
+  const calm = enough === 0 ? "they can wait today" : finished ? "you've done enough for today" : piledUp || enough < DAILY_REVIEWS ? `${enough} is enough today` : `${enough} a day is enough`;
 
   const remove = (id: string) => {
     const entry = removeMistake(id);
@@ -81,7 +82,7 @@ export function MistakesPage() {
             <p className="a-panel-title a-num">{live.length > 0 ? aside > 0 ? `${live.length - aside} active` : `${due.length} due today` : view.learned.length > 0 ? "All caught up" : "Nothing to review yet"}</p>
             <p className="a-sub a-num">
               {live.length > 0
-                ? `${aside > 0 ? `${aside} set aside` : `${live.length} in your queue`}${due.length > enough ? ` · ${calm}` : ""}`
+                ? `${aside > 0 ? `${aside} set aside` : `${live.length} in your queue`}${due.length > (finished ? 0 : enough) ? ` · ${calm}` : ""}`
                 : `${view.learned.length > 0 ? "New misses" : "Questions you miss"} in tests, topic practice or the daily question come back here.`}
               {due.length === 0 && next && ` · next review ${dayLabel(next, "short")}`}
             </p>

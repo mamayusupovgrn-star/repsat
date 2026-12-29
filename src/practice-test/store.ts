@@ -80,7 +80,7 @@ function saveCurrent(test: PracticeTest): void {
  * Every question this student has met: in a test, a topic, a daily question or their mistakes, learned ones too.
  * The one met longest ago is first.
  */
-function seenQuestionIds(): Set<string> {
+export function seenQuestionIds(): Set<string> {
   const lastMet = new Map<string, number>();
   const meet = (id: string, at: number) => lastMet.set(id, Math.max(at || 0, lastMet.get(id) ?? 0));
   // Read directly: importing the mistakes module would loop back to the question index through its stats

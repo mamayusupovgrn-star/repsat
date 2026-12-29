@@ -94,7 +94,7 @@ export default function App() {
         path="/daily"
         element={
           <PageTransition>
-            <DailyPage />
+            <DailyPage key={location.key} />
           </PageTransition>
         }
       />

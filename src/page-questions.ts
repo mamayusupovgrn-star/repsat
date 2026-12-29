@@ -6,7 +6,7 @@ import { findQuestionInfo, loadQuestions } from "./data/question-store";
 import { getBankInfo, savedRunBank } from "./data/questions";
 import type { RunType } from "./data/schemas/question-schema";
 import { currentPracticeTest } from "./practice-test/store";
-import { loadDailyAttempts, pickDailyQuestion } from "./progress/daily";
+import { dailyQuestion } from "./progress/daily-question";
 import { toIsoDay } from "./progress/dates";
 import { mistakeLists, reviewSession } from "./progress/mistake-lists";
 import { firstRandom } from "./progress/random-practice";
@@ -27,11 +27,7 @@ function shownOn({ pathname, search }: { pathname: string; search: string }): st
   if (slug) return ids(findPoolTopic(slug)?.questions);
   const section = at("/practice/random/:section")?.section;
   if (section === "rw" || section === "math") return [firstRandom(section).id];
-  if (at("/daily")) {
-    const today = toIsoDay(new Date());
-    const answered = loadDailyAttempts()[today]?.questionId;
-    return [pickDailyQuestion(today).id, ...(answered ? [answered] : [])];
-  }
+  if (at("/daily")) return [dailyQuestion(toIsoDay(new Date())).id];
   if (at("/mistakes/review")) return reviewSession(new URLSearchParams(search), toIsoDay(new Date())).ids;
   // The rest of a list comes when it is opened
   if (at("/mistakes")) return mistakeLists(toIsoDay(new Date())).parts.flatMap(({ rows, first }) => ids(rows.slice(0, first)));
