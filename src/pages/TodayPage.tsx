@@ -134,7 +134,7 @@ export function TodayPage() {
         )}
         {/* Nothing on a rest day asks for a question */}
         {(!moment || (!finished && (moment !== "test" || view.streak.current > 0))) && (
-          <StreakCard log={view.log} today={view.today} current={view.streak.current} longest={view.streak.longest} testDate={testDate} />
+          <StreakCard log={view.log} today={view.today} current={view.streak.current} longest={view.streak.longest} dayOffLeft={view.streak.dayOffLeft} testDate={testDate} />
         )}
         {!moment && (
           <>

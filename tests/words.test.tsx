@@ -309,7 +309,7 @@ describe("words in Today's practice", () => {
     expect(step()).toHaveTextContent(/Word cards \(done\)12 done$/);
     // More than ten don't make the day longer
     expect(screen.getByText("10 of 38 done")).toBeInTheDocument();
-    expect(screen.getByRole("region", { name: "Start a streak" })).toHaveTextContent("One question a day is enough.");
+    expect(screen.getByRole("region", { name: "Start a streak" })).toHaveTextContent("One question a day is enough, with one day off a week.");
   });
 });
 

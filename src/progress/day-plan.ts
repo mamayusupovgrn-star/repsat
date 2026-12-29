@@ -1,12 +1,13 @@
 import { POOL_TOPICS, type PoolTopic } from "../data/pool";
 import { getBankInfo, moduleRunUrl } from "../data/questions";
-import type { QuestionInfo } from "../data/schemas/question-schema";
+import type { QuestionInfo, SectionType } from "../data/schemas/question-schema";
 import { MODULE_SPEC } from "../practice-test/assemble";
-import { loadPracticeTests, moduleOrder, testName } from "../practice-test/store";
+import { loadPracticeTests, moduleOrder, SECTION_NAMES, seenQuestionIds, testName } from "../practice-test/store";
 import type { CompletedRunRecord } from "../storage/storage-schema";
 import { loadActiveRun, loadRunHistory, loadTestDate } from "../storage/storage-service";
 import { loadDailyAttempts } from "./daily";
 import { loadDailyAnswers } from "./daily-answers";
+import { dailyQuestion } from "./daily-question";
 import { toIsoDay } from "./dates";
 import { dayShare, loadMistakes, missReturns, todaysReviews } from "./mistakes";
 import { nextSet, nextUp } from "./next-test";
@@ -16,7 +17,7 @@ import { isTaken, listTests, testResult } from "./test-list";
 import { isFullTestTime, isLastDays, testToAsk } from "./test-days";
 import { lastGiven, loadTopicAnswers, nextLeft, type SavedTopicAnswers } from "./topic-answers";
 import { otherSection, suggestSection } from "./today";
-import { isMeasured, skillToPractice } from "./weak-skills";
+import { isMeasured, skillToPractice, tallySkill } from "./weak-skills";
 import { WORDS_A_DAY, wordsToday } from "./words";
 
 export interface PlanStep {
@@ -78,6 +79,44 @@ export function todaysQuestions(topic: PoolTopic, now: Date): QuestionInfo[] {
     .slice(0, Math.max(0, dayShare(loadMistakes(), today).practice - elsewhere))
     .sort((a, b) => a - b)
     .map((i) => topic.questions[i]);
+}
+
+/** The answers given before a day. What a day asks for comes from them, so that it stays the same all day. */
+const before = (day: string, answers: SavedTopicAnswers): SavedTopicAnswers =>
+  Object.fromEntries(Object.entries(answers).filter(([, { at }]) => toIsoDay(new Date(at)) < day));
+
+/**
+ * The day's questions for a student without a weak skill: hard ones they haven't met, each of another skill, first of
+ * the skills with the fewest answers. The sections take turns. Nothing when too few hard ones are left.
+ */
+export function todaysMix(now: Date): { section: SectionType; questions: QuestionInfo[] } | undefined {
+  const today = toIsoDay(now);
+  const answers = loadTopicAnswers();
+  const isToday = ({ id }: QuestionInfo) => answers[id] !== undefined && toIsoDay(new Date(answers[id].at)) === today;
+  const met = seenQuestionIds();
+  const graded = gradeAll(loadRunHistory().runs, answers, loadDailyAnswers()).filter(({ day }) => day < today);
+  const { id: daily } = dailyQuestion(today);
+  const { practice } = dayShare(loadMistakes(), today);
+  const first = otherSection(lastSection(today, answers) ?? "math");
+  for (const section of [first, otherSection(first)]) {
+    const questions = POOL_TOPICS.filter((topic) => topic.section === section)
+      .map((topic) => ({ topic, tried: tallySkill(topic, graded).attempted }))
+      .sort((a, b) => a.tried - b.tried)
+      .flatMap(({ topic }) =>
+        topic.questions
+          .filter((question) => question.difficulty === "hard" && question.id !== daily && (isToday(question) || !met.has(question.id)))
+          .map((question, round) => ({ question, round })),
+      )
+      .sort((a, b) => a.round - b.round)
+      .slice(0, practice)
+      .map(({ question }) => question);
+    if (questions.length < practice) continue;
+    // Skill questions answered elsewhere today count too
+    const elsewhere = practicedOn(today, answers).reduce((sum, { count }) => sum + count, 0) - questions.filter(isToday).length;
+    let room = practice - elsewhere - questions.filter(isToday).length;
+    return { section, questions: questions.filter((question) => isToday(question) || room-- > 0) };
+  }
+  return undefined;
 }
 
 /** What today asks for, in order, and a test for when there is time for more */
@@ -181,15 +220,30 @@ function dayQuestions(runs: CompletedRunRecord[], now: Date): { steps: PlanStep[
   // Goes on with the skill that was started today. The sections take turns, a day each, or the weaker one would take
   // every day; with nothing weak in its turn, the other one goes on.
   const turn = lastSection(today, answers);
+  const mix = practice > 0 && !unknown && !ask && !isLastDays(today) ? todaysMix(now) : undefined;
+  const strong = !skillToPractice(graded.filter(({ day }) => day < today), before(today, answers));
+  const mixing = mix !== undefined && strong && (!lastSkill || mix.questions.some(({ id }) => answers[id]));
   const skill =
     practice > 0 && lastSkill && (finished || lastSkill.questions.some(({ id }) => !answers[id]))
       ? lastSkill
       : unknown || ask
         ? undefined
         : ((turn && skillToPractice(graded.filter(({ section }) => section !== turn), answers)) ?? skillToPractice(graded, answers));
+  if (mix && (mixing || !skill)) {
+    steps.push({
+      key: "skill",
+      title: `Hard ${SECTION_NAMES[mix.section]}`,
+      side: sideOf(count, practice, `${count} done`),
+      done: count,
+      total: practice,
+      to: `/practice/random/${mix.section}?today=1`,
+    });
+    return { steps, more };
+  }
   if (!skill) {
     if (!unknown && !more) return { steps, more };
-    // The week's test. Or too little is known about a section, or nothing is weak: a module shows where the student stands.
+    // The week's test. Or too little is known about a section, or nothing is weak and the hard questions ran out: a
+    // module shows where the student stands.
     const underway = left !== null && test.run === moduleRunUrl(left.runType, left.timingMode, left.moduleNumber, left.build);
     return { steps: [...steps, { key: "test", title: test.title, side: questions(size), done: 0, total: size, to: test.to, run: test.run, underway }], more: null };
   }

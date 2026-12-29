@@ -86,6 +86,12 @@ describe("a page loads only the questions it shows", () => {
     cleanup();
   });
 
+  it("opens the day's hard questions with their text", async () => {
+    const app = await freshApp();
+    app.open("/practice/random/rw?today=1");
+    expect(await screen.findByRole("button", { name: "Question 1 of 10" })).toBeInTheDocument();
+  });
+
   it("loads only small parts for random questions, and the next one ahead of time", async () => {
     const app = await freshApp();
     app.open("/practice/random/rw");

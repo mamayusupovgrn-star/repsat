@@ -152,21 +152,21 @@ describe("test day", () => {
   it("keeps the streak without practice, also after a new date is set", () => {
     for (const day of ["2027-03-03", "2027-03-04", "2027-03-05"]) recordActivity(day, 3);
     show();
-    expect(screen.getByRole("region", { name: "3 days in a row" })).toHaveTextContent("Resting today keeps your streak.");
+    expect(screen.getByRole("region", { name: "3-day streak" })).toHaveTextContent("Resting today keeps your streak.");
     expect(screen.getByText("Saturday, today, test day")).toBeInTheDocument();
     expect(screen.getByRole("region", { name: "Good luck" })).toHaveTextContent("You've put in the practice.");
     on(7);
     show();
-    expect(screen.getByRole("region", { name: "3 days in a row" })).toBeInTheDocument();
+    expect(screen.getByRole("region", { name: "3-day streak" })).toBeInTheDocument();
     saveTestDate("2027-05-01");
     recordActivity("2027-03-07", 1);
     show();
-    expect(screen.getByRole("region", { name: "4 days in a row" })).toBeInTheDocument();
-    // Only test day is a rest day
-    on(9);
+    expect(screen.getByRole("region", { name: "4-day streak" })).toBeInTheDocument();
+    // Test day is a rest day by itself. The two after the 7th are one more than a week allows.
+    on(10);
     show();
-    expect(screen.queryByRole("region", { name: /in a row/ })).toBeNull();
-    expect(computeStreak(loadActivity(), "2027-03-09")).toEqual({ current: 0, longest: 4 });
+    expect(screen.queryByRole("region", { name: /-day streak$/ })).toBeNull();
+    expect(computeStreak(loadActivity(), "2027-03-10")).toMatchObject({ current: 0, longest: 4 });
   });
 
   it("goes back to the usual plan when the date was wrong", () => {

@@ -52,21 +52,33 @@ export function restOnTestDay(testDate: string | null, today: string): void {
   if (testDate && testDate <= today && !(testDate in loadActivity())) recordActivity(testDate, 0);
 }
 
-export function computeStreak(log: ActivityLog, today: string): { current: number; longest: number } {
+/**
+ * Days practiced, one after another. One day off in each Monday-to-Sunday week doesn't end the streak and doesn't count
+ * in it. `dayOffLeft`: this week's hasn't been taken.
+ */
+export function computeStreak(log: ActivityLog, today: string): { current: number; longest: number; dayOffLeft: boolean } {
   const active = (day: string) => (log[day] ?? 0) > 0;
-
-  let current = 0;
-  // today without practice yet does not break the streak
-  for (let day = active(today) ? today : addDays(today, -1); day in log; day = addDays(day, -1)) current += Number(active(day));
-
-  let longest = 0;
-  for (const day of Object.keys(log)) {
-    if (addDays(day, -1) in log) continue; // not the start of a run
+  /** The streak up to a day, and the weeks whose day off is inside it */
+  const upTo = (last: string) => {
+    const off = new Set<string>();
     let length = 0;
-    for (let d = day; d in log; d = addDays(d, 1)) length += Number(active(d));
-    longest = Math.max(longest, length);
-  }
-  return { current, longest };
+    let start = last;
+    for (let day = last; day in log || !off.has(mondayOf(day)); day = addDays(day, -1)) {
+      if (active(day)) {
+        length += 1;
+        start = day;
+      } else if (!(day in log)) off.add(mondayOf(day));
+    }
+    return { length, start };
+  };
+
+  // today without practice yet does not break the streak
+  const { length: current, start } = upTo(active(today) ? today : addDays(today, -1));
+  let dayOffLeft = true;
+  for (let day = mondayOf(today); day < today; day = addDays(day, 1)) if (current > 0 && day > start && !(day in log)) dayOffLeft = false;
+
+  const longest = Math.max(0, ...Object.keys(log).filter(active).map((day) => upTo(day).length));
+  return { current, longest, dayOffLeft };
 }
 
 export interface ActivityCell {

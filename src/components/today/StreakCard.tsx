@@ -4,18 +4,21 @@ import { Liquid } from "../app/Liquid";
 
 const WEEKDAYS = ["Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday", "Sunday"];
 
-/** Days in a row, and this week Monday to Sunday: a tank a day, full once something was practiced */
+/** The days practiced one after another, and this week Monday to Sunday: a tank a day, full once something was practiced */
 export function StreakCard({
   log,
   today,
   current,
   longest,
+  dayOffLeft = true,
   testDate = null,
 }: {
   log: ActivityLog;
   today: string;
   current: number;
   longest: number;
+  /** One day off a week keeps the streak: whether this week's is still there */
+  dayOffLeft?: boolean;
   /** The day of the SAT, a day of rest */
   testDate?: string | null;
 }) {
@@ -34,16 +37,18 @@ export function StreakCard({
     <section className="a-card a-streak" aria-labelledby="streak-title">
       <div>
         <h2 id="streak-title" className="a-h2 a-num">
-          {current === 0 ? "Start a streak" : `${current} ${current === 1 ? "day" : "days"} in a row`}
+          {current === 0 ? "Start a streak" : `${current}-day streak`}
         </h2>
         <p className="a-sub a-num">
           {current > 0 && !practicedToday
             ? today === testDate
               ? "Resting today keeps your streak."
-              : "Answer one question today to keep it going."
+              : dayOffLeft
+                ? "One question today adds a day. One day off a week is fine too."
+                : "Answer one question today to keep it going. This week's day off is taken."
             : longest > current
               ? `Your best is ${longest} ${longest === 1 ? "day" : "days"}.`
-              : "One question a day is enough."}
+              : "One question a day is enough, with one day off a week."}
         </p>
       </div>
       <ol className="a-week" aria-label="This week">

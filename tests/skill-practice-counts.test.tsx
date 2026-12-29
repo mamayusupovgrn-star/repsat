@@ -70,7 +70,7 @@ describe("answers given without Check", () => {
   it("count when the browser's Back button is used, and only once", async () => {
     const router = await threeWithoutCheck();
     await act(() => router.navigate("/app"));
-    expect(await screen.findByText("1 day in a row")).toBeInTheDocument();
+    expect(await screen.findByText("1-day streak")).toBeInTheDocument();
     await act(() => router.navigate("/progress"));
     await act(() => router.navigate("/practice"));
     expect(loadActivity()).toEqual({ [today]: 3 });

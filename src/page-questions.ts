@@ -8,6 +8,7 @@ import type { RunType } from "./data/schemas/question-schema";
 import { currentPracticeTest } from "./practice-test/store";
 import { dailyQuestion } from "./progress/daily-question";
 import { toIsoDay } from "./progress/dates";
+import { todaysMix } from "./progress/day-plan";
 import { mistakeLists, reviewSession } from "./progress/mistake-lists";
 import { firstRandom } from "./progress/random-practice";
 import { loadWordGaps } from "./progress/words";
@@ -26,7 +27,10 @@ function shownOn({ pathname, search }: { pathname: string; search: string }): st
   const slug = at("/practice/topic/:slug")?.slug;
   if (slug) return ids(findPoolTopic(slug)?.questions);
   const section = at("/practice/random/:section")?.section;
-  if (section === "rw" || section === "math") return [firstRandom(section).id];
+  if (section === "rw" || section === "math") {
+    const mix = new URLSearchParams(search).get("today") === "1" ? todaysMix(new Date()) : undefined;
+    return mix?.section === section ? ids(mix.questions) : [firstRandom(section).id];
+  }
   if (at("/daily")) return [dailyQuestion(toIsoDay(new Date())).id];
   if (at("/mistakes/review")) return reviewSession(new URLSearchParams(search), toIsoDay(new Date())).ids;
   // The rest of a list comes when it is opened
