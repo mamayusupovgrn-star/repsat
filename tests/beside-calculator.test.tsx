@@ -118,15 +118,36 @@ describe("a question beside the reference sheet", () => {
     expect(body().style.marginRight).toBe("");
   });
 
-  it("stays in view with the calculator open too, whose title bar is not covered", async () => {
+  it("stands between the question and the calculator when both are open on a laptop", async () => {
     const sheet = openSheet(plain, 1366);
     fireEvent.click(button());
     const calculator = await panel();
-    const nearest = Math.min(parseFloat(sheet.style.left), parseFloat(calculator.style.left));
+    const left = parseFloat(sheet.style.left);
 
-    expect(body().style.marginRight).toBe(`${1366 - nearest}px`);
-    expect(nearest).toBeGreaterThanOrEqual(400);
+    expect(left + parseFloat(sheet.style.width)).toBeLessThan(parseFloat(calculator.style.left));
+    expect(left).toBeGreaterThanOrEqual(400);
+    expect(body().style.marginRight).toBe(`${1366 - left}px`);
+    expect(screen.getByRole("heading", { name: "Circle" })).toBeVisible();
+    expect(screen.getByLabelText("Calculator expression")).toBeVisible();
+  });
+
+  it("folds the one behind to its title bar where they don't fit side by side", async () => {
+    const sheet = openSheet(plain, 1024);
+    fireEvent.click(button());
+    const calculator = await panel();
+
+    // The calculator was opened last. The sheet's bar stays in view above it
+    expect(screen.getByLabelText("Calculator expression")).toBeVisible();
+    expect(screen.getByRole("button", { name: "Expand Math Reference Sheet" })).toBeVisible();
+    expect(parseFloat(calculator.style.top)).toBeGreaterThanOrEqual(parseFloat(sheet.style.top) + 50);
+
+    fireEvent.click(screen.getByRole("heading", { name: "Math Reference Sheet" }));
+    expect(screen.getByRole("button", { name: "Minimize Math Reference Sheet" })).toBeVisible();
+    expect(screen.getByRole("button", { name: "Expand Scientific Calculator" })).toBeVisible();
     expect(parseFloat(sheet.style.top)).toBeGreaterThanOrEqual(parseFloat(calculator.style.top) + 50);
+
+    fireEvent.click(screen.getByRole("button", { name: "Expand Scientific Calculator" }));
+    expect(screen.getByLabelText("Calculator expression")).toBeVisible();
   });
 
   it("has the question between the two on a wide screen", async () => {

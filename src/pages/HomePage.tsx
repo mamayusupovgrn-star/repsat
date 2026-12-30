@@ -7,7 +7,7 @@ import { TopBar } from "../components/app/TopBar";
 import { usePageMeta } from "../components/app/usePageMeta";
 import { PublicFooter } from "../components/layout/PublicFooter";
 import { lessonName } from "../config/pages";
-import { CATALOG_TOPICS, POOL_QUESTION_COUNT } from "../data/catalog";
+import { CATALOG_TOPICS, TOTAL_QUESTION_COUNT } from "../data/catalog";
 import { loadTopicAnswers } from "../progress/topic-answers";
 import { SYNC_CONFIGURED } from "../sync/config";
 
@@ -77,7 +77,7 @@ export function HomePage() {
             When a missed question comes back
           </h2>
           <div>
-            <h3>The next day</h3>
+            <h3>In a day or two</h3>
             <p>Miss a question and it comes back for another try.</p>
           </div>
           <div>
@@ -93,7 +93,7 @@ export function HomePage() {
         <section className="l-skills" aria-labelledby="skills-heading">
           <h2 id="skills-heading">Choose a skill</h2>
           <p className="a-lede">
-            {POOL_QUESTION_COUNT.toLocaleString("en-US")} original questions, each with a short explanation.{" "}
+            {TOTAL_QUESTION_COUNT.toLocaleString("en-US")} original questions, each with a short explanation.{" "}
             {/* With optional sign-in, "no account" would read as "there are none" */}
             {SYNC_CONFIGURED
               ? "Free, no account needed. Sign in only if you want your progress on every device."

@@ -1,5 +1,5 @@
 import { useEffect, useLayoutEffect, useReducer, useRef, useState } from "react";
-import { GripHorizontal, Minus, X } from "lucide-react";
+import { ChevronDown, GripHorizontal, Minus, X } from "lucide-react";
 
 export interface FloatingPanelPosition {
   x: number;
@@ -9,9 +9,9 @@ export interface FloatingPanelPosition {
 /** The room an open panel takes: where a floating one lies across the window, or how tall a docked one is */
 export type PanelPlace = { left: number; right: number; windowWidth: number } | { height: number };
 
-/** The space the page leaves over its bottom bar for the docked panels, which lie one on the other */
+/** The space the page leaves over its bottom bar for the docked panels, which stand one on the other */
 export function dockHeight(places: Array<PanelPlace | null>) {
-  return Math.max(0, ...places.map((place) => (place && "height" in place ? place.height : 0)));
+  return places.reduce((sum, place) => sum + (place && "height" in place ? place.height : 0), 0);
 }
 
 export interface FloatingPanelProps {
@@ -25,6 +25,10 @@ export interface FloatingPanelProps {
   onClose: () => void;
   /** Told where the panel is once it opens, stops moving or changes size; null when it is closed */
   onPlace?: (place: PanelPlace | null) => void;
+  /** Where the other panel is, while both are open */
+  other?: PanelPlace | null;
+  /** Of two panels in one place, the one behind is only its title bar, above the one on top */
+  onTop?: boolean;
   /** Extra buttons for the title bar, shown before Minimize */
   headerActions?: React.ReactNode;
   children: React.ReactNode;
@@ -32,6 +36,9 @@ export interface FloatingPanelProps {
 
 const VIEWPORT_MARGIN = 8;
 const MIN_HEADER_VISIBLE_HEIGHT = 56;
+/** Where a floating panel starts, and where it does under the title bar of another */
+export const PANEL_TOP = 76;
+const UNDER_TITLE_BAR = 130;
 /** Narrower than this there is no room for a question beside a panel */
 export const DOCK_BELOW = 1000;
 /** A phone on its side is as wide as a small tablet, but has no height to share */
@@ -74,6 +81,7 @@ function clampPositionToViewport(
  * With room beside the question it floats and can be dragged. On a phone or an upright tablet
  * it docks over the bottom bar, and the page gives the question the space above it (--dock in app.css).
  * Minimizing keeps its content. Escape closes the one on top.
+ * With the calculator and the sheet in one place, the one behind folds to its title bar, and a press on that swaps them.
  */
 export function FloatingPanel({
   title,
@@ -84,6 +92,8 @@ export function FloatingPanel({
   onBringToFront,
   onClose,
   onPlace,
+  other = null,
+  onTop = true,
   headerActions,
   children,
 }: FloatingPanelProps) {
@@ -104,10 +114,14 @@ export function FloatingPanel({
   const docked = isDocked();
   const windowWidth = window.innerWidth;
   const effectiveWidth = getClampedWidth(defaultWidth);
-  const position = clampPositionToViewport(
-    moved ?? initialPosition?.() ?? { x: windowWidth - effectiveWidth - 24, y: 76 },
-    effectiveWidth,
-  );
+  const start = initialPosition?.() ?? { x: windowWidth - effectiveWidth - 24, y: PANEL_TOP };
+  const { x } = clampPositionToViewport(moved ?? start, effectiveWidth);
+  // One that the student moved is left as it is
+  const shared = other !== null && (docked ? "height" in other : !moved && "left" in other && other.left < x + effectiveWidth && other.right > x);
+  const folded = shared && !onTop;
+  const bodyHidden = minimized || folded;
+  const top = shared ? (folded ? PANEL_TOP : UNDER_TITLE_BAR) : start.y;
+  const position = clampPositionToViewport(moved ?? { x, y: top }, effectiveWidth);
 
   // A new size keeps the edge nearer the side of the window, so larger and smaller again ends where it began.
   // One that grows near the bottom moves up, to stay in view
@@ -123,7 +137,7 @@ export function FloatingPanel({
       const onTheRight = prev.x + oldWidth / 2 > window.innerWidth / 2;
       return { x: onTheRight ? prev.x + oldWidth - newWidth : prev.x, y: Math.min(prev.y, lowest) };
     });
-  }, [defaultWidth, minimized]);
+  }, [defaultWidth, bodyHidden]);
 
   // Docked, it stands on the bottom bar. Its height changes as the calculator loads and when it is minimized
   useLayoutEffect(() => {
@@ -140,7 +154,7 @@ export function FloatingPanel({
     const bar = document.querySelector(".a-test-foot");
     if (bar) observer.observe(bar);
     return () => observer.disconnect();
-  }, [isOpen, docked]);
+  }, [isOpen, docked, bodyHidden]);
 
   useLayoutEffect(() => {
     if (dragging) return;
@@ -234,9 +248,18 @@ export function FloatingPanel({
     };
   }, [dragging, defaultWidth]);
 
-  function handleHeaderPointerDown(event: React.PointerEvent<HTMLDivElement>) {
+  // A folded panel opens on a finished press: opening on its start would move the bar from under the finger
+  function handleHeaderClick(event: React.MouseEvent<HTMLDivElement>) {
+    if (folded && !(event.target as HTMLElement).closest("button")) unfold();
+  }
+
+  function unfold() {
+    setMinimized(false);
     onBringToFront?.();
-    if (docked) return;
+  }
+
+  function handleHeaderPointerDown(event: React.PointerEvent<HTMLDivElement>) {
+    if (docked || folded) return;
     if ((event.target as HTMLElement).closest("button")) return;
     if (event.button !== 0 && event.pointerType === "mouse") return;
 
@@ -255,7 +278,7 @@ export function FloatingPanel({
 
   // Docked, it goes under the bars, so the list of questions and the directions open over it
   const style: React.CSSProperties = docked
-    ? { bottom: dock.bar, zIndex: zIndex - 30 }
+    ? { bottom: dock.bar + (folded && other && "height" in other ? other.height : 0), zIndex: zIndex - 30 }
     : { left: position.x, top: position.y, width: effectiveWidth, zIndex };
 
   return (
@@ -264,20 +287,21 @@ export function FloatingPanel({
       data-floating-panel
       tabIndex={-1}
       aria-label={title}
-      onPointerDown={() => onBringToFront?.()}
+      onPointerDown={() => !folded && onBringToFront?.()}
       style={style}
       className={`fixed flex flex-col overflow-hidden ui-glass-floating ui-enter-modal ${docked ? "a-dock" : ""}`}
     >
       {/* Draggable header bar */}
       <div
         onPointerDown={handleHeaderPointerDown}
+        onClick={handleHeaderClick}
         className={`flex select-none items-center justify-between gap-2 x-bar px-3.5 py-2.5 pointer-coarse:py-1 pointer-coarse:pr-1.5 text-[var(--ink)] ${
           // Without touch-none a finger's move is taken for a scroll, and the panel stops after a few pixels
-          docked ? "cursor-default" : dragging ? "cursor-grabbing touch-none" : "cursor-grab touch-none"
+          folded ? "cursor-pointer" : docked ? "cursor-default" : dragging ? "cursor-grabbing touch-none" : "cursor-grab touch-none"
         }`}
       >
         <div className="flex min-w-0 items-center gap-2">
-          {!docked && (
+          {!docked && !folded && (
             <GripHorizontal
               size={16}
               strokeWidth={2}
@@ -291,15 +315,15 @@ export function FloatingPanel({
         </div>
 
         <div className="flex shrink-0 items-center gap-1">
-          {headerActions}
+          {!folded && headerActions}
           <button
             type="button"
-            aria-label={minimized ? `Expand ${title}` : `Minimize ${title}`}
-            aria-expanded={!minimized}
-            onClick={() => setMinimized((prev) => !prev)}
+            aria-label={bodyHidden ? `Expand ${title}` : `Minimize ${title}`}
+            aria-expanded={!bodyHidden}
+            onClick={() => (bodyHidden ? unfold() : setMinimized(true))}
             className="inline-flex h-8 w-8 pointer-coarse:h-11 pointer-coarse:w-11 cursor-pointer items-center justify-center rounded-full text-[var(--ink)] transition-colors hover:bg-[var(--surface-2)] focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-1 focus-visible:outline-[var(--ink)]"
           >
-            <Minus size={16} strokeWidth={2} aria-hidden="true" />
+            {folded ? <ChevronDown size={16} strokeWidth={2} aria-hidden="true" /> : <Minus size={16} strokeWidth={2} aria-hidden="true" />}
           </button>
 
           <button
@@ -315,8 +339,8 @@ export function FloatingPanel({
 
       {/* Scrollable body kept mounted across minimize so child state persists */}
       <div
-        hidden={minimized}
-        className={minimized ? "hidden" : "flex-1 overflow-y-auto"}
+        hidden={bodyHidden}
+        className={bodyHidden ? "hidden" : "flex-1 overflow-y-auto"}
       >
         {children}
       </div>

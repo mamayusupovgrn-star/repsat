@@ -715,6 +715,8 @@ export function PracticePlayer({ title, questions: given, onResult, onExit, fini
         graph={graphRef}
         onClose={() => setCalculatorOpen(false)}
         onPlace={setCalculatorPlace}
+        other={referencePlace}
+        onTop={topPanel === "calculator"}
         zIndex={topPanel === "calculator" ? 41 : 40}
         onBringToFront={() => setTopPanel("calculator")}
       />
@@ -722,6 +724,8 @@ export function PracticePlayer({ title, questions: given, onResult, onExit, fini
         isOpen={referenceOpen && isMath}
         onClose={() => setReferenceOpen(false)}
         onPlace={setReferencePlace}
+        other={calculatorPlace}
+        onTop={topPanel === "reference"}
         zIndex={topPanel === "reference" ? 41 : 40}
         onBringToFront={() => setTopPanel("reference")}
       />

@@ -1,6 +1,6 @@
 import { MATH_REFERENCE_SECTIONS } from "../../data/reference-sheet-data";
 import { MathText } from "../exam/MathText";
-import { FloatingPanel, type PanelPlace } from "./FloatingPanel";
+import { FloatingPanel, PANEL_TOP, type PanelPlace } from "./FloatingPanel";
 
 export interface ReferenceSheetModalProps {
   isOpen: boolean;
@@ -8,11 +8,27 @@ export interface ReferenceSheetModalProps {
   zIndex?: number;
   onBringToFront?: () => void;
   onPlace?: (place: PanelPlace | null) => void;
+  /** As in FloatingPanel: where the open calculator is, and whether the sheet is on top of it */
+  other?: PanelPlace | null;
+  onTop?: boolean;
 }
 
 const WIDTH = 560;
 /** From here on there is room for the sheet to the left of the question */
 const WIDE = 1920;
+/** The least the sheet can be read in, and what the question keeps beside the two of them (LEAST_ROOM in SplitPane) */
+const LEAST_WIDTH = 280;
+const QUESTION = 400;
+const GAP = 16;
+
+/** Where the sheet floats: on the calculator's side, or between it and the question when both are open and fit */
+function placeSheet(calculator: PanelPlace | null): { x: number; y: number; width: number } {
+  if (window.innerWidth >= WIDE) return { x: 24, y: PANEL_TOP, width: WIDTH };
+  const alone = { x: window.innerWidth - WIDTH - 24, y: 130, width: WIDTH };
+  if (!calculator || !("left" in calculator) || calculator.right <= alone.x) return alone;
+  const width = Math.min(WIDTH, calculator.left - GAP - QUESTION);
+  return width < LEAST_WIDTH ? alone : { x: calculator.left - GAP - width, y: PANEL_TOP, width };
+}
 
 export function ReferenceSheetModal({
   isOpen,
@@ -20,20 +36,23 @@ export function ReferenceSheetModal({
   zIndex,
   onBringToFront,
   onPlace,
+  other = null,
+  onTop,
 }: ReferenceSheetModalProps) {
   return (
     <FloatingPanel
       title="Math Reference Sheet"
       isOpen={isOpen}
-      defaultWidth={WIDTH}
-      // Otherwise on the calculator's side, below its title bar, so the question keeps the other one
-      initialPosition={() => (window.innerWidth >= WIDE ? { x: 24, y: 76 } : { x: window.innerWidth - WIDTH - 24, y: 130 })}
+      defaultWidth={placeSheet(other).width}
+      initialPosition={() => placeSheet(other)}
       zIndex={zIndex}
       onBringToFront={onBringToFront}
       onClose={onClose}
       onPlace={onPlace}
+      other={other}
+      onTop={onTop}
     >
-      <div className="max-h-[var(--tool-height,62vh)] space-y-5 overflow-y-auto px-5 py-4">
+      <div className="@container max-h-[var(--tool-height,62vh)] space-y-5 overflow-y-auto px-5 py-4">
         {MATH_REFERENCE_SECTIONS.map((section) => (
           <section key={section.id} aria-labelledby={`ref-sec-${section.id}`}>
             <h3
@@ -43,7 +62,7 @@ export function ReferenceSheetModal({
               {section.title}
             </h3>
 
-            <div className="mt-3 grid grid-cols-1 gap-3 sm:grid-cols-2">
+            <div className="mt-3 grid grid-cols-1 gap-3 @md:grid-cols-2">
               {section.items.map((item) => (
                 <article
                   key={item.id}

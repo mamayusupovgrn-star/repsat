@@ -3,7 +3,7 @@ import { cleanup, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import App from "../src/App";
 import { lessonName } from "../src/config/pages";
-import { CATALOG_TOPICS, POOL_QUESTION_COUNT } from "../src/data/catalog";
+import { CATALOG_TOPICS, TOTAL_QUESTION_COUNT } from "../src/data/catalog";
 
 function renderHome() {
   return render(
@@ -31,9 +31,9 @@ describe("homepage", () => {
 
   it("explains when a missed question really comes back", () => {
     renderHome();
-    // The queue's own rule (progress/mistakes.ts): due the next day, 3 days after that, 7 days after that
+    // The queue's own rule (progress/mistakes.ts): due the next day or, when that one has a test, the day after it, then 3 and 7 days later
     expect(screen.getAllByRole("heading", { level: 3 }).slice(0, 3).map((h) => h.textContent)).toEqual([
-      "The next day",
+      "In a day or two",
       "3 days later",
       "7 days after that",
     ]);
@@ -55,7 +55,7 @@ describe("homepage", () => {
       const names = within(list).getAllByRole("link").filter((link) => link.textContent !== "Lesson").map((link) => link.textContent!);
       expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
     }
-    expect(skills).toHaveTextContent(`${POOL_QUESTION_COUNT.toLocaleString("en-US")} original questions`);
+    expect(skills).toHaveTextContent(`${TOTAL_QUESTION_COUNT.toLocaleString("en-US")} original questions`);
   });
 
   it("shows no pictures of the app and no practice question", () => {
