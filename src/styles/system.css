@@ -192,6 +192,13 @@
   .ui-route-enter {
     animation: uiFade 0.4s var(--move) 0.09s backwards;
   }
+
+  /* A phone takes no picture of the old screen (PageTransition), so nothing has to lift away first */
+  @media (max-width: 760px) {
+    .ui-route-enter {
+      animation-delay: 0s;
+    }
+  }
 }
 
 /* Every entrance says where it ends as well as where it starts. A browser runs a fade or a move without the
