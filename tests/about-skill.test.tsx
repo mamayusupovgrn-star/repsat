@@ -1,4 +1,4 @@
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import { cleanup, fireEvent, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import App from "../src/App";
@@ -16,10 +16,13 @@ const visit = (path = "/practice/topic/circles") =>
 const about = () => screen.getByRole("region", { name: "About Circles on the SAT" });
 
 beforeEach(() => localStorage.clear());
-afterEach(cleanup);
+afterEach(() => {
+  cleanup();
+  vi.unstubAllGlobals();
+});
 
 // A skill's page showed one question and no other word about the skill: nothing to tell a visitor, or a search engine, what the page is
-describe("the skill's own lines under its question", () => {
+describe("the skill's own lines on its practice page", () => {
   it("say how many questions there are at each level, and what they ask", () => {
     visit();
     const count = (level: string) => topic.questions.filter((q) => q.difficulty === level).length;
@@ -28,6 +31,63 @@ describe("the skill's own lines under its question", () => {
     );
     expect(about()).toHaveTextContent(LESSONS.circles.ask);
     expect(within(about()).getByRole("heading", { level: 2, name: "About Circles on the SAT" })).toBeInTheDocument();
+  });
+
+  it("are behind one button in the top bar, so the question's own space is as it was", () => {
+    // Under the answers, even folded to one line, they made some questions scroll that used to fit a laptop
+    visit();
+    const bar = screen.getByRole("banner");
+    expect(bar).toContainElement(about());
+    expect(screen.getByRole("main").querySelector(".a-about, details")).toBeNull();
+    const fold = about().querySelector("details")!;
+    expect(fold.open).toBe(false);
+    expect([...about().children]).toEqual([fold]);
+    expect([...fold.children].map((child) => child.tagName)).toEqual(["SUMMARY", "DIV"]);
+    // Beside the bar's other two, and short enough for the bar: the skill's name is for screen readers
+    const help = within(bar).getByRole("button", { name: "How to solve" }).parentElement!;
+    expect(help).toContainElement(about());
+    expect(fold.querySelector("summary")!.textContent).toBe("About Circles on the SAT");
+    expect(fold.querySelector("summary .sr-only")!.textContent).toBe("Circles on the SAT");
+  });
+
+  it("stay closed from one question to the next, and close when the student goes back to the question", () => {
+    visit();
+    const fold = about().querySelector("details")!;
+    fold.open = true;
+    fireEvent.pointerDown(screen.getAllByRole("radio")[0]);
+    expect(fold.open).toBe(false);
+    fold.open = true;
+    fireEvent.keyDown(document.body, { key: "Escape" });
+    expect(fold.open).toBe(false);
+    // A press inside it is not a press on the question
+    fold.open = true;
+    fireEvent.pointerDown(within(about()).getByRole("link", { name: "Read the 1-minute lesson" }));
+    expect(fold.open).toBe(true);
+    fold.open = false;
+    fireEvent.click(screen.getAllByRole("radio")[0]);
+    fireEvent.click(screen.getByRole("button", { name: "Check" }));
+    fireEvent.click(screen.getByRole("button", { name: "Next" }));
+    expect(about().querySelector("details")!.open).toBe(false);
+  });
+
+  it("are one line after the answers on a phone, whose top bar has no room for a third button", () => {
+    vi.stubGlobal("matchMedia", (query: string) => ({ matches: query === "(max-width: 760px)" }));
+    visit();
+    expect(screen.getByRole("banner")).not.toContainElement(about());
+    expect(screen.getByRole("main")).toContainElement(about());
+    const fold = about().querySelector("details")!;
+    expect(fold.open).toBe(false);
+    // The whole name here: there is room, and "About" alone under a question says little
+    expect(fold.querySelector("summary .sr-only")).toBeNull();
+    expect(fold.querySelector("summary")!.textContent).toBe("About Circles on the SAT");
+    fireEvent.click(screen.getAllByRole("radio")[0]);
+    fireEvent.click(screen.getByRole("button", { name: "Check" }));
+    const explanation = screen.getByRole("group", { name: "Explanation" });
+    expect(explanation.compareDocumentPosition(about()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    // On a phone it is part of the page, and a press elsewhere leaves it as the student set it
+    fold.open = true;
+    fireEvent.pointerDown(explanation);
+    expect(fold.open).toBe(true);
   });
 
   it("lead to the skill's lesson, to the skills beside it and to all of them", () => {
@@ -40,17 +100,6 @@ describe("the skill's own lines under its question", () => {
     expect(link("All 29 skills")).toHaveAttribute("href", "/practice");
     // Never the page's own skill
     expect(within(about()).queryByRole("link", { name: "Circles" })).toBeNull();
-  });
-
-  it("stay under every question of the skill, after the explanation", () => {
-    visit();
-    fireEvent.click(screen.getAllByRole("radio")[0]);
-    fireEvent.click(screen.getByRole("button", { name: "Check" }));
-    const explanation = screen.getByRole("group", { name: "Explanation" });
-    expect(explanation.compareDocumentPosition(about()) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
-    fireEvent.click(screen.getByRole("button", { name: "Next" }));
-    expect(screen.getByRole("heading", { level: 2, name: "Question 2" })).toBeInTheDocument();
-    expect(about()).toBeInTheDocument();
   });
 
   it("belong to practice, not to the results or to going over misses", () => {

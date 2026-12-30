@@ -138,6 +138,8 @@ export interface PracticePlayerProps {
   lesson?: string;
   /** Under every question, after its explanation */
   below?: ReactNode;
+  /** In the top bar, beside Directions */
+  inBar?: ReactNode;
   /** Lists the questions by difficulty, with a way to a random one of a level */
   byLevel?: boolean;
   /** Questions of many skills: each one's skill is named only once it is checked, as the test never tells it */
@@ -168,7 +170,7 @@ const isAnswered = (answer: string | null | undefined) => Boolean(answer && answ
  * unchecked are graded when the set ends or is left, and unanswered ones are skipped.
  * A one-question set (the daily question) is Check, then finish.
  */
-export function PracticePlayer({ title, questions: given, onResult, onExit, finishLabel, after, memory, onFix, nextSkill, lesson, below, byLevel, mixed, draw }: PracticePlayerProps) {
+export function PracticePlayer({ title, questions: given, onResult, onExit, finishLabel, after, memory, onFix, nextSkill, lesson, below, inBar, byLevel, mixed, draw }: PracticePlayerProps) {
   const [drawn, setDrawn] = useState(given);
   const questions = draw ? drawn : given;
   const [remembered] = useState(() => {
@@ -587,6 +589,7 @@ export function PracticePlayer({ title, questions: given, onResult, onExit, fini
       onFinish={toResults}
       onExit={leave}
       answered={questions.some((_, i) => graded[i] || (i !== index && isAnswered(answers[i])))}
+      help={inBar}
       lessonOpen={lessonSlug ? lessonOpen : undefined}
       onToggleLesson={() => setLessonOpen(!lessonOpen)}
       actions={

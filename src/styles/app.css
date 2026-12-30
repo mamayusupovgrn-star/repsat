@@ -3766,8 +3766,6 @@ html:has(.a-lesson-panel:modal) {
   white-space: nowrap;
 }
 
-/* The explanation comes in under the answers. It takes its place at once and only fades and rises: growing in
-   height laid the whole page out again on every frame, and a slow phone answered Check half a second late. */
 /* In a page drawn at build time, where the question will be */
 .a-test-wait {
   display: grid;
@@ -3776,20 +3774,58 @@ html:has(.a-lesson-panel:modal) {
   color: var(--ink-soft);
 }
 
-/* ---------- A skill's own lines, under its question: quiet, so the question stays the page ---------- */
+/* ---------- A skill's own lines, under its question: one quiet line until the student opens it ---------- */
 .a-about {
-  margin-top: 56px;
-  padding-top: 20px;
-  border-top: 1px solid var(--line);
+  margin-top: 28px;
   color: var(--ink-soft);
   font-size: 15px;
   line-height: 1.55;
 }
 
-.a-about h2 {
+.a-about summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  list-style: none;
+  cursor: pointer;
+  transition: color 0.25s;
+}
+
+.a-about summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The same small arrow as a row's, pointing down, and up once open */
+.a-about summary::after {
+  width: 7px;
+  height: 7px;
+  margin-top: -4px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  content: "";
+  transform: rotate(45deg);
+  transition: transform 0.3s var(--move);
+}
+
+.a-about details[open] summary::after {
+  margin-top: 4px;
+  transform: rotate(225deg);
+}
+
+.a-about summary:hover,
+.a-about details[open] summary {
   color: var(--ink);
+}
+
+.a-about h2 {
   font-size: 15px;
-  font-weight: 600;
+  font-weight: 500;
+}
+
+.a-about details[open] > div {
+  padding-bottom: 12px;
+  animation: uiFade 0.3s var(--move) backwards;
 }
 
 .a-about p {
@@ -3806,9 +3842,6 @@ html:has(.a-lesson-panel:modal) {
 /* The lesson has the first line to itself */
 .a-about nav > :first-child {
   flex-basis: 100%;
-}
-
-.a-about nav > :first-child {
   justify-content: flex-start;
 }
 
@@ -3818,6 +3851,65 @@ html:has(.a-lesson-panel:modal) {
   min-height: 44px;
 }
 
+/* In the top bar: a button like Directions beside it, and its lines on a sheet like the one Directions opens */
+.a-test-help .a-about {
+  margin-top: 0;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.a-test-help .a-about summary {
+  gap: 9px;
+  min-height: 32px;
+}
+
+.a-test-help .a-about summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.a-test-help .a-about summary::after {
+  width: 6px;
+  height: 6px;
+}
+
+.a-test-help .a-about h2 {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.a-test-help .a-about details[open] > div {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + 10px);
+  left: clamp(14px, 2.2vw, 32px);
+  width: min(520px, calc(100vw - 28px));
+  padding: 20px 28px 16px;
+  border-radius: 20px;
+  background-color: var(--surface);
+  box-shadow: 0 0 0 1px var(--line), 0 24px 64px -20px rgba(12, 14, 17, 0.35);
+  color: var(--ink-soft);
+  font-size: 15px;
+  animation: uiFloat 0.4s var(--move) both;
+}
+
+/* Not the bar's own text, which is one bold line cut short */
+.a-test-help .a-about p {
+  overflow: visible;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0;
+  white-space: normal;
+}
+
+.a-test-help .a-about p:first-child {
+  margin-top: 0;
+  color: var(--ink);
+  font-size: 16px;
+}
+
+/* The explanation comes in under the answers. It takes its place at once and only fades and rises: growing in
+   height laid the whole page out again on every frame, and a slow phone answered Check half a second late. */
 .a-open {
   display: grid;
   grid-template-rows: 1fr;

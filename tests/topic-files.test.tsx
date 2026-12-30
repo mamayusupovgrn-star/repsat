@@ -35,6 +35,9 @@ describe("the file of a skill's practice page", () => {
     expect(root.querySelector('a[href="/practice"]')).not.toBeNull();
     expect(root.querySelectorAll('a[href^="/practice/topic/"]').length).toBeGreaterThan(0);
     expect(files["practice/topic/circles/index.html"]).not.toContain("<noscript><h1>");
+    // Folded here too, as in the app: a fold that a reader can open is still read by a search engine
+    expect(root.querySelector("section details")!.hasAttribute("open")).toBe(false);
+    expect(root.querySelector("section details summary h2")).not.toBeNull();
   });
 
   it("holds no question: which one comes next is known only in the student's browser", () => {

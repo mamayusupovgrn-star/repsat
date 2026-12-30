@@ -14,6 +14,7 @@ import { forgetTopicAnswers, loadTopicAnswers, saveTopicAnswers } from "../progr
 import { forgetTopicMarks, loadTopicMarks, saveTopicMarks } from "../progress/topic-marks";
 import { LoadingMark } from "../components/app/LoadingMark";
 import { useInBrowser } from "../components/app/useInBrowser";
+import { usePhone } from "../components/app/usePhone";
 import { usePageMeta } from "../components/app/usePageMeta";
 import { TestTitle } from "../components/exam/TestTitle";
 import { PAGES, TOPIC_PAGES } from "../config/pages";
@@ -132,6 +133,8 @@ export function TopicPracticePage() {
   const [round, setRound] = useState(0);
   usePageMeta(...(topic ? TOPIC_PAGES[slug] : PAGES["/practice"]));
   const inBrowser = useInBrowser();
+  // A phone's top bar has no room for a third button
+  const phone = usePhone();
   if (!topic) return <Navigate to="/practice" replace />;
   if (!inBrowser) return <Drawn topic={topic} />;
 
@@ -147,7 +150,8 @@ export function TopicPracticePage() {
       questions={textOf(topic.questions)}
       finishLabel="See results"
       lesson={slug}
-      below={<AboutSkill topic={topic} />}
+      below={phone && <AboutSkill topic={topic} />}
+      inBar={!phone && <AboutSkill topic={topic} inBar />}
       byLevel
       memory={{
         ...KEPT,
