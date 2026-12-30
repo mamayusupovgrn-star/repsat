@@ -1094,6 +1094,7 @@ label.a-row {
 
 /* Test date: one quiet line that opens */
 .rs-date {
+  position: relative;
   margin-top: 14px;
 }
 
@@ -1144,16 +1145,22 @@ label.a-row {
   background-color: var(--go);
 }
 
+/* Closed, the panel lies over the page at its full size, unseen and out of the page's flow, so it only has to
+   fade. Growing it open laid the whole page out on every frame. TestDateCard slides the rest of the page to its
+   new place, and that slide outlasts the fade: the page is drawn over the panel only while it moves. */
 .rs-drawer {
-  display: grid;
-  grid-template-rows: 0fr;
+  position: absolute;
+  inset: auto 0;
   opacity: 0;
-  transition: grid-template-rows 0.55s var(--move), opacity 0.35s;
+  visibility: hidden;
+  transition: opacity 0.25s, visibility 0s 0.25s;
 }
 
 .rs-drawer[data-open="true"] {
-  grid-template-rows: 1fr;
+  position: static;
   opacity: 1;
+  visibility: visible;
+  transition: opacity 0.35s;
 }
 
 .rs-drawer-clip {
