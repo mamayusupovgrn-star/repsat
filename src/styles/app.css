@@ -4885,6 +4885,11 @@ html:has(.t-break) {
   padding: 0;
 }
 
+/* A saved test has its own title over it, so the result starts right under that */
+.r-saved .r-results {
+  padding-top: 8px;
+}
+
 .r-soft {
   color: var(--ink-soft);
   font-size: 15px;

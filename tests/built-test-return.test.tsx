@@ -42,7 +42,7 @@ describe("results after a refresh", () => {
     await finish();
     expect(screen.getByText("Practice test complete")).toBeInTheDocument();
     const again = refresh(router);
-    await waitFor(() => expect(screen.getByText("Practice test complete")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByRole("heading", { level: 2, name: /^Completed / })).toBeInTheDocument());
     expect(again.state.location.pathname).toBe(`/review/${loadRunHistory().runs[0].runId}`);
   });
 
@@ -52,7 +52,7 @@ describe("results after a refresh", () => {
     await finish();
     await act(async () => press("Review all"));
     refresh(router);
-    await waitFor(() => expect(screen.getByText("Practice test complete")).toBeInTheDocument());
+    await waitFor(() => expect(screen.getByRole("heading", { level: 2, name: /^Completed / })).toBeInTheDocument());
   });
 
   it("stay away once the student takes the test again", async () => {

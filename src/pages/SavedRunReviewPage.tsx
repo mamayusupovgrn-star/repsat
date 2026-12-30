@@ -101,7 +101,7 @@ export function SavedRunReviewPage() {
   const reconstructedResult = isFinished(record) ? scored : { ...scored, correctCount: null, accuracyPercent: null };
 
   return (
-    <div className="mx-auto w-full max-w-[1040px] px-4 pt-6 pb-10 md:px-6">
+    <div className="r-saved mx-auto w-full max-w-[1040px] px-4 pt-4 pb-10 md:px-6 md:pt-6">
         <div className="r-head">
           <div className="space-y-1">
             <Link
@@ -122,16 +122,14 @@ export function SavedRunReviewPage() {
               Saved Test Review
             </h1>
           </div>
-
-          <p className="text-[13px] font-normal text-[var(--ink-soft)]">
-            {isFinished(record) ? "Completed" : "Time ran out"} {formatCompletionDateTime(record.completedAtEpochMs)}
-          </p>
         </div>
 
         <ModuleSummaryScreen
           result={reconstructedResult}
           questions={bank.questions}
           build={record.build}
+          // When it was finished stands where a new result says "Practice test complete": one line less over the score
+          heading={`${isFinished(record) ? "Completed" : "Time ran out"} ${formatCompletionDateTime(record.completedAtEpochMs)}`}
           scoreTransitionName={`score-${record.runId}`}
           earlierRuns={findEarlierRuns(loadRunHistory().runs, record.runId)}
           onStart={start}

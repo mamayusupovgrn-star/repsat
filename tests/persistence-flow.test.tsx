@@ -212,9 +212,11 @@ describe("Stage 9 LocalStorage Persistence, Recovery & Saved Review", () => {
     expect(
       screen.getByRole("heading", { level: 1, name: "Saved Test Review" }),
     ).toBeInTheDocument();
-    expect(
-      screen.getByRole("heading", { level: 2, name: "Practice test complete" }),
-    ).toBeInTheDocument();
+    // One line says both that it is finished and when, so the score and the way into the mistakes start higher
+    const when = screen.getByRole("heading", { level: 2, name: /^Completed [A-Z][a-z]{2} \d{1,2}, \d{4}, \d{1,2}:\d{2}/ });
+    expect(screen.queryByRole("heading", { name: "Practice test complete" })).toBeNull();
+    expect(screen.getAllByText(/^Completed /)).toHaveLength(1);
+    expect(within(when.closest("section")!).getByText("Estimated SAT Math score")).toBeInTheDocument();
 
     fireEvent.click(screen.getByRole("button", { name: /^Question 1, / }));
     expect(

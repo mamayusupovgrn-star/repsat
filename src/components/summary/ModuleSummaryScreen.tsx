@@ -38,6 +38,8 @@ export interface ModuleSummaryScreenProps {
   build?: string | null;
   /** Just finished, so the score makes its entrance; an old result is simply there */
   fresh?: boolean;
+  /** Said over the score in place of "Practice test complete", as when a saved test was finished */
+  heading?: string;
 }
 
 export function formatDurationReadable(totalSeconds: number): string {
@@ -92,6 +94,7 @@ export function ModuleSummaryScreen({
   scoreTransitionName,
   build,
   fresh = false,
+  heading,
 }: ModuleSummaryScreenProps) {
   // Left until the clock ran out: only what was answered is shown, and nothing is scored
   const lost = result.correctCount === null;
@@ -167,7 +170,7 @@ export function ModuleSummaryScreen({
       {/* 1. The score: SAT points where the test can give them, right answers where it can't */}
       <section aria-labelledby="summary-eyebrow-heading" className="ui-reveal ui-stagger-0">
         <h2 id="summary-eyebrow-heading" className="r-soft">
-          {lost ? "Practice test not finished" : "Practice test complete"}
+          {heading ?? (lost ? "Practice test not finished" : "Practice test complete")}
         </h2>
         <p className="r-soft">
           {result.moduleTitle} · {result.timingMode === "timed" ? "Timed Mode" : "Untimed Mode"}
