@@ -2945,49 +2945,6 @@ button.a-set-row > .a-set-name {
   min-width: 0;
 }
 
-/* One line for a student who came straight to a question. It folds away with the first answer. */
-.a-welcome {
-  display: grid;
-  flex: none;
-  grid-template-rows: 1fr;
-  background-color: var(--tint);
-  font-size: 15px;
-  transition: grid-template-rows 0.4s var(--move), opacity 0.3s;
-}
-
-.a-welcome[inert] {
-  grid-template-rows: 0fr;
-  opacity: 0;
-}
-
-.a-welcome > div {
-  min-height: 0;
-  overflow: hidden;
-}
-
-.a-welcome p {
-  display: grid;
-  grid-template-columns: 1fr auto auto 1fr;
-  align-items: center;
-  gap: 9px;
-  min-height: 44px;
-  padding: 0 clamp(4px, 1.6vw, 20px) 0 12px;
-}
-
-.a-welcome .a-mark {
-  grid-column: 2;
-}
-
-.a-welcome b {
-  margin-right: 0.35em;
-  font-weight: 600;
-}
-
-.a-welcome .a-icon-btn {
-  justify-self: end;
-  color: var(--ink);
-}
-
 .a-test-name :is(p, h1) {
   overflow: hidden;
   font-size: 18px;
@@ -3620,6 +3577,26 @@ html:has(.a-lesson-panel:modal) {
   color: var(--on-brand);
 }
 
+/* Reports the question: at the strip's end, small and quiet, and a full finger wide */
+.a-test-flag {
+  display: grid;
+  place-items: center;
+  align-self: stretch;
+  width: 44px;
+  min-height: 40px;
+  margin-left: auto;
+  color: var(--ink-soft);
+  transition: color 0.2s;
+}
+
+.a-test-cross + .a-test-flag {
+  margin-left: -6px;
+}
+
+.a-test-flag:hover {
+  color: var(--ink);
+}
+
 .a-test-prompt {
   margin-top: 22px;
 }
@@ -3849,6 +3826,54 @@ html:has(.a-lesson-panel:modal) {
   display: inline-flex;
   align-items: center;
   min-height: 44px;
+}
+
+/* The same fold under a typed answer's box: how to type an answer */
+.a-fold {
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.a-fold summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  font-weight: 500;
+  list-style: none;
+  cursor: pointer;
+  transition: color 0.25s;
+}
+
+.a-fold summary::-webkit-details-marker {
+  display: none;
+}
+
+.a-fold summary::after {
+  width: 7px;
+  height: 7px;
+  margin-top: -4px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  content: "";
+  transform: rotate(45deg);
+  transition: transform 0.3s var(--move);
+}
+
+.a-fold[open] summary::after {
+  margin-top: 4px;
+  transform: rotate(225deg);
+}
+
+.a-fold summary:hover,
+.a-fold[open] summary {
+  color: var(--ink);
+}
+
+.a-fold[open] > div {
+  padding-bottom: 12px;
+  animation: uiFade 0.3s var(--move) backwards;
 }
 
 /* In the top bar: a button like Directions beside it, and its lines on a sheet like the one Directions opens */
@@ -6526,24 +6551,6 @@ button.v-tile:active {
 
   .a-lesson-page .a-lesson h2 {
     font-size: 22px;
-  }
-
-  .a-welcome p {
-    grid-template-columns: auto 1fr auto;
-    gap: 7px;
-    padding-right: 0;
-    font-size: 13.5px;
-    letter-spacing: -0.01em;
-    line-height: 1.35;
-    text-wrap: balance;
-  }
-
-  .a-welcome b {
-    margin-right: 0.1em;
-  }
-
-  .a-welcome .a-mark {
-    grid-column: 1;
   }
 
   .a-test-clock > span {

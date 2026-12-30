@@ -20,6 +20,7 @@ import { SplitPane } from "../exam/SplitPane";
 import { Learned } from "./Learned";
 import { LessonPanel, useLessonPlace } from "./LessonPanel";
 import { ReportQuestion } from "./ReportQuestion";
+import { useWelcome, WelcomeNote } from "./WelcomeLine";
 import { TestFrame } from "./TestFrame";
 import { INITIAL_CALCULATOR_STATE } from "../tools/calculator-state";
 import { dockHeight, type PanelPlace } from "../tools/FloatingPanel";
@@ -77,6 +78,7 @@ export function Feedback({
   note,
   learned,
   skill,
+  welcome,
 }: {
   question: Question;
   answer: string | null;
@@ -86,6 +88,8 @@ export function Feedback({
   learned?: ReactNode;
   /** Named here when the question was one of many skills */
   skill?: string;
+  /** What the site is, for a new student's first checked answer */
+  welcome?: ReactNode;
 }) {
   const [verdict, ...rest] = resultSentence(question, answer, correct).split(" ");
   return (
@@ -95,6 +99,7 @@ export function Feedback({
       </p>
       {learned ?? (note && <p className="a-result-note">{note}</p>)}
       {skill && <p className="a-result-note">Skill: {skill}</p>}
+      {welcome}
       <section className="a-explain" aria-labelledby={`explain-${question.id}`}>
         <h3 id={`explain-${question.id}`} className="a-explain-head">
           Explanation
@@ -200,6 +205,9 @@ export function PracticePlayer({ title, questions: given, onResult, onExit, fini
   const [random, setRandom] = useState<{ level: Level; trail: number[] } | null>(null);
   // Where a mistake was just learned: its animation plays there once
   const [justLearned, setJustLearned] = useState<number | "end" | null>(null);
+  // A new student reads what the site is under the first answer they check, and only there
+  const welcome = useWelcome();
+  const [welcomedAt, setWelcomedAt] = useState<number | null>(null);
   // A question opened from the results is a step of its own, so the browser's Back button returns to them
   const { review: looking, open: openLook, close: backToResults } = useReviewStep<true>();
   const [looked, setLooked] = useState(false);
@@ -306,6 +314,7 @@ export function PracticePlayer({ title, questions: given, onResult, onExit, fini
     const now = grade(index);
     setGraded(update(graded, index, now));
     if (now.learned) setJustLearned(index);
+    if (welcome && welcomedAt === null) setWelcomedAt(index);
     // The result (.a-open) has its full height as soon as it is drawn, one frame from now: then it is brought into view
     const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
     window.setTimeout(() => resultRef.current?.scrollIntoView?.({ behavior: still ? "auto" : "smooth", block: "nearest" }), 60);
@@ -588,7 +597,6 @@ export function PracticePlayer({ title, questions: given, onResult, onExit, fini
       }}
       onFinish={toResults}
       onExit={leave}
-      answered={questions.some((_, i) => graded[i] || (i !== index && isAnswered(answers[i])))}
       help={inBar}
       lessonOpen={lessonSlug ? lessonOpen : undefined}
       onToggleLesson={() => setLessonOpen(!lessonOpen)}
@@ -700,6 +708,7 @@ export function PracticePlayer({ title, questions: given, onResult, onExit, fini
                   note={result.note}
                   skill={topic?.skill}
                   learned={result.learned && <Learned count={1} total={result.learned} fresh={justLearned === index} />}
+                  welcome={welcome && welcomedAt === index && <WelcomeNote words={welcome} />}
                 />
               </div>
             )}

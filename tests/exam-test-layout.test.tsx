@@ -95,4 +95,25 @@ describe("the timed test in the real test's layout", () => {
     expect(link.getAttribute("href")).toMatch(/^\/feedback\?question=\S+/);
     expect(link).toHaveAttribute("target", "_blank");
   });
+
+  it("keeps the report in the question's own strip, so nothing stands under the answers", () => {
+    // As a line under the answers it made 20 of a test's 49 questions scroll on a small laptop
+    show("/run/rw?mode=untimed");
+    const pane = screen.getByRole("region", { name: "Question 1" });
+    const link = within(pane).getByRole("link", { name: "Report a problem with this question" });
+    expect(link.closest(".a-test-strip")).not.toBeNull();
+    expect(link).toHaveAttribute("title", "Report a problem with this question");
+    expect(pane.querySelector(".a-report")).toBeNull();
+    const choices = within(pane).getAllByRole("radio");
+    const last = choices[choices.length - 1];
+    expect(pane.lastElementChild!.contains(last)).toBe(true);
+    // A typed answer has no cross-out beside it, and the flag is still there
+    cleanup();
+    localStorage.clear();
+    show("/run/math?mode=untimed");
+    for (let i = 0; i < 22 && !screen.queryByLabelText("Your Answer"); i++) press("Next");
+    expect(screen.getByLabelText("Your Answer")).toBeInTheDocument();
+    expect(screen.getByRole("link", { name: "Report a problem with this question" }).closest(".a-test-strip")).not.toBeNull();
+    expect(document.querySelector(".a-report")).toBeNull();
+  });
 });

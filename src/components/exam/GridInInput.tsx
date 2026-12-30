@@ -48,37 +48,6 @@ export function GridInInput({
 
   return (
     <div className="mt-5 space-y-4">
-      {/* Directions Box */}
-      <section
-        aria-label="Student-Produced Response Directions"
-        className="rounded-2xl border border-[var(--line)] bg-[var(--ground)] px-4 py-3.5"
-      >
-        <h3 className="text-[15px] font-bold text-[var(--ink)]">
-          Student-Produced Response
-        </h3>
-        <p className="mt-1 text-[14px] font-bold text-[var(--ink)]">
-          Directions
-        </p>
-        <ul className="mt-1.5 list-disc space-y-1 pl-5 text-[14px] leading-[1.5] text-[var(--ink)]">
-          <li>
-            Enter up to <strong>5 characters</strong> for positive answers, or{" "}
-            <strong>6 characters</strong> for negative answers (including the
-            minus sign).
-          </li>
-          <li>
-            Enter whole numbers, fractions (such as{" "}
-            <code className="font-mono">3/4</code> or{" "}
-            <code className="font-mono">-1/3</code>), or decimals (such as{" "}
-            <code className="font-mono">.75</code> or{" "}
-            <code className="font-mono">0.75</code>).
-          </li>
-          <li>
-            Do not enter mixed numbers, spaces, <code className="font-mono">%</code>,{" "}
-            <code className="font-mono">$</code>, commas, or letters.
-          </li>
-        </ul>
-      </section>
-
       {/* Answer Entry Field */}
       <div>
         <label
@@ -153,6 +122,33 @@ export function GridInInput({
           )}
         </div>
       </div>
+
+      {/* The test's directions for a typed answer. Folded, and under the box: open over it they pushed the box off a
+          phone's first screen. What is typed wrongly is said by the alert above, without opening them. */}
+      <details className="a-fold">
+        <summary>How to type your answer</summary>
+        <div>
+          <h3 className="text-[14px] font-bold text-[var(--ink)]">Student-Produced Response Directions</h3>
+          <ul className="mt-1.5 list-disc space-y-1 pl-5 text-[14px] leading-[1.5] text-[var(--ink)]">
+            <li>
+              Enter up to <strong>5 characters</strong> for positive answers, or{" "}
+              <strong>6 characters</strong> for negative answers (including the
+              minus sign).
+            </li>
+            <li>
+              Enter whole numbers, fractions (such as{" "}
+              <code className="font-mono">3/4</code> or{" "}
+              <code className="font-mono">-1/3</code>), or decimals (such as{" "}
+              <code className="font-mono">.75</code> or{" "}
+              <code className="font-mono">0.75</code>).
+            </li>
+            <li>
+              Do not enter mixed numbers, spaces, <code className="font-mono">%</code>,{" "}
+              <code className="font-mono">$</code>, commas, or letters.
+            </li>
+          </ul>
+        </div>
+      </details>
     </div>
   );
 }

@@ -4,7 +4,6 @@ import { QuestionNavigator, type QuestionNavigatorItem, type QuestionNavigatorPr
 import { TestTitle } from "../exam/TestTitle";
 import { ToolButton } from "../exam/ToolButton";
 import { formatClock } from "../../engine/timer-engine";
-import { WelcomeLine } from "./WelcomeLine";
 
 export interface TestFrameProps {
   title: string;
@@ -37,8 +36,6 @@ export interface TestFrameProps {
   nextLevel: QuestionNavigatorProps["nextLevel"];
   onFinish: () => void;
   onExit: () => void;
-  /** An answer was checked, or left behind */
-  answered: boolean;
   /** Whether the skill's lesson is open; undefined when it has none */
   lessonOpen?: boolean;
   onToggleLesson: () => void;
@@ -74,7 +71,6 @@ export function TestFrame({
   nextLevel,
   onFinish,
   onExit,
-  answered,
   lessonOpen,
   onToggleLesson,
   help,
@@ -188,7 +184,6 @@ export function TestFrame({
           </section>
         )}
       </header>
-      <WelcomeLine answered={answered} />
 
       <main ref={mainRef} id="main" className="a-test-main" aria-label={mainLabel}>
         {children}

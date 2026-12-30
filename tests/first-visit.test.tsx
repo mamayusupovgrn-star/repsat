@@ -27,43 +27,44 @@ afterEach(() => {
 });
 
 describe("a student who comes straight to a question", () => {
-  it.each([SKILL, "/daily"])("reads on %s what the site is, until the first answer is checked", (path) => {
+  it.each([SKILL, "/daily"])("reads on %s what the site is under the first checked answer, and nothing stands over the question before", (path) => {
     visit(path);
-    expect(line()).toHaveTextContent("Repset Free SAT practice. Your answers are saved.");
+    // A line over the question took 44px from it, and made some first questions scroll on a small laptop
+    expect(line()).toBeNull();
+    expect(document.querySelector(".a-welcome")).toBeNull();
+    expect(screen.queryByText(/free SAT practice/i)).toBeNull();
     // The daily question changes with the date: some have choices, some take a typed answer
     const choice = screen.queryAllByRole("radio")[0];
     if (choice) fireEvent.click(choice);
     else fireEvent.change(screen.getByLabelText("Your Answer"), { target: { value: "7" } });
-    // Nothing moves under the finger that is choosing
-    expect(line()).toBeInTheDocument();
+    expect(line()).toBeNull();
+    press("Check");
+    expect(within(screen.getByRole("group", { name: "Explanation" })).getByRole("note")).toHaveTextContent(/^Saved\. Repset is free SAT practice\.$/);
+    visit(SKILL);
+    fireEvent.click(screen.getAllByRole("radio")[0]);
     press("Check");
     expect(line()).toBeNull();
-    visit(SKILL);
-    expect(line()).toBeNull();
   });
 
-  it("keeps the line past a question left out, and drops it past one answered without Check", () => {
+  it("says it once: not under the next answer, and still under the first", () => {
     visit(SKILL);
     press("Next");
-    expect(line()).toBeInTheDocument();
     fireEvent.click(screen.getAllByRole("radio")[0]);
+    press("Check");
+    expect(line()).toBeInTheDocument();
     press("Next");
+    fireEvent.click(screen.getAllByRole("radio")[0]);
+    press("Check");
     expect(line()).toBeNull();
     press("Back");
-    expect(line()).toBeNull();
+    expect(line()).toBeInTheDocument();
   });
 
-  it("can close the line, also for the next skill", () => {
-    visit(SKILL);
-    press("Close");
-    expect(line()).toBeNull();
-    visit("/practice/topic/boundaries");
-    expect(line()).toBeNull();
-  });
-
-  it("shows no line to a student who has practiced before", () => {
+  it("says nothing to a student who has practiced before", () => {
     recordActivity("2026-12-01", 10);
     visit(SKILL);
+    fireEvent.click(screen.getAllByRole("radio")[0]);
+    press("Check");
     expect(line()).toBeNull();
   });
 
@@ -72,7 +73,9 @@ describe("a student who comes straight to a question", () => {
       throw new Error("blocked");
     });
     visit(SKILL);
-    expect(line()).toHaveTextContent(/^Repset Free SAT practice\.$/);
+    fireEvent.click(screen.getAllByRole("radio")[0]);
+    press("Check");
+    expect(line()).toHaveTextContent(/^Repset is free SAT practice\.$/);
   });
 
   it("has the skill as the page's heading, and the question under it", () => {

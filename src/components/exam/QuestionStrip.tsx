@@ -1,4 +1,5 @@
-import { Bookmark, Undo2 } from "lucide-react";
+import { Bookmark, Flag, Undo2 } from "lucide-react";
+import { feedbackPath } from "../../config/site";
 
 export interface QuestionStripProps {
   number: number;
@@ -7,13 +8,15 @@ export interface QuestionStripProps {
   /** Left out for typed answers and once an answer is checked */
   crossOut?: { on: boolean; onToggle: () => void; onUndo?: () => void };
   disabled?: boolean;
+  /** The question's ID: a flag here opens the feedback form with it, in a new tab so the test stays open */
+  report?: string;
 }
 
 /** Names the pane the question is in */
 export const QUESTION_TITLE_ID = "question-title";
 
 /** The bar over a question: its number, the bookmark and crossing out */
-export function QuestionStrip({ number, marked, onToggleMark, crossOut, disabled }: QuestionStripProps) {
+export function QuestionStrip({ number, marked, onToggleMark, crossOut, disabled, report }: QuestionStripProps) {
   return (
     <div className="a-test-strip">
       <h2 id={QUESTION_TITLE_ID} className="a-num" aria-label={`Question ${number}`}>
@@ -43,6 +46,19 @@ export function QuestionStrip({ number, marked, onToggleMark, crossOut, disabled
             <s aria-hidden="true">ABC</s>
           </button>
         </div>
+      )}
+      {/* Here and not as a line under the answers, which made questions scroll that fit the screen without it */}
+      {report && (
+        <a
+          className="a-test-flag"
+          href={feedbackPath(report)}
+          target="_blank"
+          rel="noopener noreferrer"
+          aria-label="Report a problem with this question"
+          title="Report a problem with this question"
+        >
+          <Flag size={16} strokeWidth={2} aria-hidden="true" />
+        </a>
       )}
     </div>
   );

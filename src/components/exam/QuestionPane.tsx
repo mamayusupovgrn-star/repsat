@@ -4,7 +4,6 @@ import { MathText } from "./MathText";
 import { McqOptions } from "./McqOptions";
 import { MiniRunHint } from "./MiniRunHint";
 import { QuestionStrip } from "./QuestionStrip";
-import { ReportQuestion } from "../practice/ReportQuestion";
 
 export interface QuestionPaneProps {
   runType: RunType;
@@ -59,6 +58,7 @@ export function QuestionPane({
             : undefined
         }
         disabled={disabled}
+        report={question.id}
       />
 
       {/* Intro tour contextual hint */}
@@ -97,8 +97,6 @@ export function QuestionPane({
           onChange={onAnswerChange}
         />
       )}
-
-      <ReportQuestion questionId={question.id} />
     </>
   );
 }
