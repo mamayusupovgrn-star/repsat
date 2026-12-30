@@ -4,6 +4,8 @@ import appSource from "../src/App.tsx?raw";
 import indexHtml from "../index.html?raw";
 import { CATALOG_TOPICS } from "../src/data/catalog";
 import { LESSONS } from "../src/data/lessons";
+import { INDEXED_PATHS } from "../src/config/indexed";
+import { privacyDescription } from "../src/config/pages";
 import { SITE_URL } from "../src/config/site";
 import { prerenderPages } from "../src/prerender";
 import config from "../vercel.json";
@@ -36,6 +38,51 @@ describe("the file each address is answered with", () => {
     const titles = Object.keys(files).map((file) => read(file).title);
     expect(new Set(titles).size).toBe(titles.length);
     expect(titles.every((title) => title.endsWith(" · Repset"))).toBe(true);
+  });
+
+  it("fits a search result: a title of 60 characters and a description of 160 are about what it shows", () => {
+    // Longer ones are cut off mid-phrase. Thirteen titles were, the longest at 99 characters
+    const pages = [...Object.keys(files).map(read), new DOMParser().parseFromString(indexHtml, "text/html")];
+    expect(pages.filter((page) => page.title.length > 60).map((page) => page.title)).toEqual([]);
+    expect(pages.filter((page) => meta(page, "description")!.length > 160).map((page) => page.title)).toEqual([]);
+    for (const text of [true, false].flatMap((sync) => [true, false].map((counts) => privacyDescription(sync, counts)))) expect(text.length).toBeLessThanOrEqual(160);
+  });
+
+  it("keeps the skill's full name in a practice page's description when its title has to use the short one", () => {
+    const page = read(topicFile("nonlinear-equations-in-one-variable-and-systems-of-equations-in-two-variables"));
+    expect(page.title).toBe("Nonlinear equations SAT practice · Repset");
+    expect(meta(page, "description")).toMatch(/^Nonlinear equations in one variable and systems of equations in two variables: \d+ original digital SAT questions/);
+    expect(read("lessons/linear-equations-in-two-variables/index.html").title).toBe("Linear equations in two variables: SAT lesson · Repset");
+    expect(read("lessons/circles/index.html").title).toBe("How to solve Circles on the SAT · Repset");
+  });
+
+  it("offers search engines the pages that are for reading or for starting, and no tool or personal page", () => {
+    // The word cards are a tool whose heading is whichever word is up: the list of words is their page for search
+    expect(INDEXED_PATHS).not.toContain("/words");
+    for (const path of ["/", "/practice", "/daily", "/words/list", "/about", "/practice/topic/circles", "/lessons/circles"]) expect(INDEXED_PATHS).toContain(path);
+    // Every other page says so itself: Today, Progress, Mistakes and the account are one student's, and nearly empty to anyone else
+    for (const file of Object.keys(files).filter((name) => name !== "404.html")) {
+      const path = `/${file.replace(/\/index\.html$/, "")}`;
+      expect([path, meta(read(file), "robots")]).toEqual([path, INDEXED_PATHS.includes(path) ? undefined : "noindex"]);
+    }
+    for (const path of ["/app", "/progress", "/mistakes", "/account", "/words"]) expect(INDEXED_PATHS).not.toContain(path);
+  });
+
+  it("tells search engines what a lesson and a practice page are, and where they sit in the site", () => {
+    const labels = (file: string) =>
+      [...read(file).querySelectorAll('script[type="application/ld+json"]')].map((script) => JSON.parse(script.textContent!) as Record<string, unknown>);
+    const trail = (file: string) =>
+      (labels(file).find((label) => label["@type"] === "BreadcrumbList")!.itemListElement as { position: number; name: string; item: string }[]).map(
+        ({ position, name, item }) => `${position} ${name} ${item.replace(SITE_URL, "")}`,
+      );
+    expect(trail("lessons/circles/index.html")).toEqual(["1 Repset /", "2 Practice /practice", "3 Circles /practice/topic/circles", "4 How to solve Circles /lessons/circles"]);
+    expect(trail(topicFile("circles"))).toEqual(["1 Repset /", "2 Practice /practice", "3 Circles /practice/topic/circles"]);
+    const lesson = labels("lessons/circles/index.html").find((label) => label["@type"] === "LearningResource")!;
+    expect(lesson).toMatchObject({ name: "How to solve Circles on the SAT", teaches: "Circles", url: `${SITE_URL}/lessons/circles`, isAccessibleForFree: true, inLanguage: "en" });
+    // Every label on every page reads as what it is, and a page that is neither carries only the site's own
+    for (const file of Object.keys(files)) expect(() => labels(file)).not.toThrow();
+    expect(labels("about/index.html").map((label) => label["@type"])).toEqual(["WebApplication"]);
+    expect(labels(topicFile("circles")).map((label) => label["@type"])).toEqual(["WebApplication", "BreadcrumbList"]);
   });
 
   it("asks for the app's code, and a skill's questions, right away instead of one after another", () => {

@@ -5,24 +5,11 @@ import { defineConfig, runnerImport, type IndexHtmlTransformContext, type Plugin
 import react from "@vitejs/plugin-react";
 import tailwindcss from "@tailwindcss/vite";
 import { mainFont } from "./src/config/early-font";
+import { INDEXED_PATHS } from "./src/config/indexed";
 import { SITE_URL } from "./src/config/site";
 import { CATALOG_TOPICS } from "./src/data/catalog";
 import type { BuiltFiles } from "./src/prerender";
 import { questionParts } from "./vite-questions";
-
-/** Public pages worth a search result; the app screens and runs depend on what is saved in the browser */
-const INDEXED_PATHS = [
-  "/",
-  "/practice",
-  "/daily",
-  "/words",
-  "/words/list",
-  "/about",
-  "/privacy",
-  "/terms",
-  ...CATALOG_TOPICS.map((topic) => `/practice/topic/${topic.slug}`),
-  ...CATALOG_TOPICS.map((topic) => `/lessons/${topic.slug}`),
-];
 
 /** Writes robots.txt, and once SITE_URL is set, sitemap.xml and the link-preview image tags */
 function searchFiles(siteUrl: string): Plugin {
