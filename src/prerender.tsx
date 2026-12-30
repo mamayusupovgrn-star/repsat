@@ -2,7 +2,8 @@ import { renderToString } from "react-dom/server";
 import { createMemoryRouter } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import { DEFAULT_DESCRIPTION, fullTitle } from "./components/app/usePageMeta";
-import { LESSON_PAGES, NOT_FOUND_TITLE, PAGES, TOPIC_PAGES } from "./config/pages";
+import { INDEXED_PATHS } from "./config/indexed";
+import { LESSON_PAGES, NOT_FOUND_TITLE, PAGES, TOPIC_PAGES, lessonName } from "./config/pages";
 import { SITE_URL } from "./config/site";
 import { CATALOG_TOPICS } from "./data/catalog";
 import { LESSONS } from "./data/lessons";
@@ -14,10 +15,20 @@ export function renderHomePage(): string {
   return renderToString(<RouterProvider router={createMemoryRouter(routes)} />);
 }
 
-/** The lessons and the word list as HTML, by address, so they can be read before the app's code runs, or without it */
-export async function drawPages(): Promise<Record<string, string>> {
+/** The pages with something to read (the lessons, the word list, About, Privacy, Terms and what a skill's page says of the skill) as HTML, by address, so they can be read before the app's code runs, or without it */
+export const DRAWN_PATHS = [
+  "/words/list",
+  "/about",
+  "/privacy",
+  "/terms",
+  ...Object.keys(LESSONS).map((slug) => `/lessons/${slug}`),
+  // A skill's bar and its own lines. Its question waits for the browser, which knows where the student left off
+  ...CATALOG_TOPICS.map(({ slug }) => `/practice/topic/${slug}`),
+];
+
+export async function drawPages(paths = DRAWN_PATHS): Promise<Record<string, string>> {
   const drawn: Record<string, string> = {};
-  for (const path of ["/words/list", ...Object.keys(LESSONS).map((slug) => `/lessons/${slug}`)]) {
+  for (const path of paths) {
     const router = createMemoryRouter(routes, { initialEntries: [path] });
     // The app's code, and the code that draws math
     if (!router.state.initialized) await new Promise<void>((ready) => router.subscribe(({ initialized }) => initialized && ready()));
@@ -47,6 +58,52 @@ const metaTag = (key: string) => new RegExp(`<meta\\s+(?:name|property)="${key}"
 /** The page's own address, so search engines count its variants (?view=…) as one page */
 const addressTags = (path: string) =>
   SITE_URL ? `<link rel="canonical" href="${SITE_URL}${path}" /><meta property="og:url" content="${SITE_URL}${path}" />` : "";
+
+const NO_INDEX = '<meta name="robots" content="noindex" />';
+/** Asks search engines to leave out a page that isn't one of theirs (INDEXED_PATHS) */
+const searchTags = (path: string) => (INDEXED_PATHS.includes(path) ? "" : NO_INDEX);
+
+/**
+ * What a lesson or a practice page is, and the pages above it, in the form search engines read (schema.org).
+ * They can show the trail in a result in place of the bare address.
+ */
+function labelTags(path: string): string {
+  const [, kind, slug] = /^\/(lessons|practice\/topic)\/(.+)$/.exec(path) ?? [];
+  const topic = CATALOG_TOPICS.find((one) => one.slug === slug);
+  if (!SITE_URL || !topic) return "";
+  const name = lessonName(topic);
+  const trail = [
+    ["Repset", "/"],
+    ["Practice", "/practice"],
+    [name, `/practice/topic/${topic.slug}`],
+    ...(kind === "lessons" ? [[`How to solve ${name}`, path]] : []),
+  ];
+  const labels: object[] = [
+    {
+      "@context": "https://schema.org",
+      "@type": "BreadcrumbList",
+      itemListElement: trail.map(([crumb, at], index) => ({ "@type": "ListItem", position: index + 1, name: crumb, item: `${SITE_URL}${at}` })),
+    },
+  ];
+  if (kind === "lessons") {
+    const [title, description] = LESSON_PAGES[topic.slug];
+    labels.push({
+      "@context": "https://schema.org",
+      "@type": "LearningResource",
+      name: title,
+      description,
+      url: `${SITE_URL}${path}`,
+      learningResourceType: "Lesson",
+      teaches: topic.skill,
+      about: `Digital SAT ${topic.section === "math" ? "Math" : "Reading and Writing"}`,
+      inLanguage: "en",
+      isAccessibleForFree: true,
+      provider: { "@type": "Organization", name: "Repset", url: `${SITE_URL}/` },
+    });
+  }
+  // "<" written as its code, so no text can end the script early
+  return labels.map((label) => `<script type="application/ld+json">${JSON.stringify(label).replaceAll("<", "\\u003c")}</script>`).join("");
+}
 
 /** The built index.html with the homepage already in it, so it shows before the app's code loads */
 export function prerenderIndexHtml(html: string): string {
@@ -98,11 +155,11 @@ export function prerenderPages(html: string, built: BuiltFiles = { app: [], math
   const lessonPages = Object.entries(LESSON_PAGES).map(([slug, meta]) => [`/lessons/${slug}`, meta] as const);
   const files = [...Object.entries(PAGES), ...topics, ...lessonPages].map(([path, [title, description = DEFAULT_DESCRIPTION]]) => [
     `${path.slice(1)}/index.html`,
-    pageFile(html, title, description, addressTags(path) + earlyTags(path, built), drawn[path]),
+    pageFile(html, title, description, addressTags(path) + searchTags(path) + labelTags(path) + earlyTags(path, built), drawn[path]),
   ]);
   return {
     ...Object.fromEntries(files),
     // The host sends this one, with an error status, for any address that has no file
-    "404.html": pageFile(html, NOT_FOUND_TITLE, DEFAULT_DESCRIPTION, `<meta name="robots" content="noindex" />${earlyTags("", built)}`),
+    "404.html": pageFile(html, NOT_FOUND_TITLE, DEFAULT_DESCRIPTION, NO_INDEX + earlyTags("", built)),
   };
 }

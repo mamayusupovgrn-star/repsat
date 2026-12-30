@@ -1,3 +1,4 @@
+import { LessonLink } from "../app/LessonLink";
 import { Row } from "../app/Row";
 import { RandomPiles } from "./RandomPiles";
 import { WordsCard } from "./WordsCard";
@@ -32,7 +33,7 @@ export function TopicList({ runs }: { runs: CompletedRunRecord[] }) {
                 const own = tallySkill(topic, graded);
                 const right = own.attempted > 0 && rightText(own);
                 return (
-                  <li key={topic.slug}>
+                  <li key={topic.slug} className="a-row-pair">
                     <Row
                       title={topic.skill}
                       note={right}
@@ -40,6 +41,7 @@ export function TopicList({ runs }: { runs: CompletedRunRecord[] }) {
                       to={`/practice/topic/${topic.slug}`}
                       label={[`Practice ${topic.skill}`, done > 0 && progress, right].filter(Boolean).join(", ")}
                     />
+                    <LessonLink slug={topic.slug} skill={topic.skill} />
                   </li>
                 );
               })}

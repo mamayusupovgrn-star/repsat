@@ -9,6 +9,7 @@ export function PublicFooter() {
     <footer className="a-footer">
       <nav aria-label="Footer" className="a-footer-links">
         <Link to="/about">How it works</Link>
+        <Link to="/daily">Daily question</Link>
         <Link to="/words/list">SAT words</Link>
         <Link to="/privacy">Privacy</Link>
         <Link to="/terms">Terms</Link>

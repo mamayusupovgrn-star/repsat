@@ -1,18 +1,21 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
 import { Liquid } from "../components/app/Liquid";
+import { LessonLink } from "../components/app/LessonLink";
 import { Row } from "../components/app/Row";
 import { TopBar } from "../components/app/TopBar";
 import { usePageMeta } from "../components/app/usePageMeta";
 import { PublicFooter } from "../components/layout/PublicFooter";
+import { lessonName } from "../config/pages";
 import { CATALOG_TOPICS, TOTAL_QUESTION_COUNT } from "../data/catalog";
 import { loadTopicAnswers } from "../progress/topic-answers";
 import { SYNC_CONFIGURED } from "../sync/config";
 
-const RW = CATALOG_TOPICS.filter((topic) => topic.section === "rw");
-const MATH = CATALOG_TOPICS.filter((topic) => topic.section === "math");
-/** Long skill names would break the column's rhythm, so the short ones stand for Math and the last line leads to them all */
-const MATH_SHOWN = MATH.filter((topic) => topic.skill.length <= 44).slice(0, RW.length - 1);
+/** A section's skills by the name shown here: the short names stand where the long ones would, so the files' order reads as no order */
+const skillsOf = (section: string) =>
+  CATALOG_TOPICS.filter((topic) => topic.section === section).sort((a, b) => lessonName(a).localeCompare(lessonName(b)));
+const RW = skillsOf("rw");
+const MATH = skillsOf("math");
 
 /** The first button. A returning student goes on with their last skill, known only once the page is in their browser */
 function StartButton() {
@@ -100,22 +103,20 @@ export function HomePage() {
             {(
               [
                 ["Reading and Writing", RW],
-                ["Math", MATH_SHOWN],
+                ["Math", MATH],
               ] as const
             ).map(([title, topics]) => (
-              <div key={title}>
+              <div key={title} data-wide={title === "Math" || undefined}>
                 <h3>{title}</h3>
-                <ul className="a-list">
+                {/* Every skill, so each one and its lesson can be reached from here. Math has about twice as many, and takes two columns. */}
+                <ul className="a-list l-skill-list" style={{ ["--rows" as string]: Math.ceil(topics.length / (title === "Math" ? 2 : 1)) }}>
                   {topics.map((topic) => (
-                    <li key={topic.slug}>
-                      <Row title={topic.skill} to={`/practice/topic/${topic.slug}`} />
+                    <li key={topic.slug} className="a-row-pair">
+                      {/* The short name where the full one would take three lines of a column */}
+                      <Row title={lessonName(topic)} to={`/practice/topic/${topic.slug}`} />
+                      <LessonLink slug={topic.slug} skill={lessonName(topic)} />
                     </li>
                   ))}
-                  {title === "Math" && (
-                    <li>
-                      <Row title={`All ${MATH.length} math skills`} to="/practice" />
-                    </li>
-                  )}
                 </ul>
               </div>
             ))}

@@ -62,6 +62,17 @@ describe("Daily question", () => {
 });
 
 describe("Practice by topic", () => {
+  it("has each skill's lesson beside it: no page but another lesson led to one", () => {
+    renderAt("/practice");
+    for (const topic of POOL_TOPICS) {
+      const lesson = screen.getByRole("link", { name: `Lesson: ${topic.skill}` });
+      expect(lesson).toHaveAttribute("href", `/lessons/${topic.slug}`);
+      expect(lesson).toHaveTextContent(/^Lesson$/);
+      // A link of its own, beside the row: a link can't hold another
+      expect(lesson.closest("li")).toBe(screen.getByRole("link", { name: new RegExp(`^Practice ${topic.skill.replace(/[.*+?^${}()|[\]\\]/g, "\\$&")}(,|$)`) }).closest("li"));
+    }
+  });
+
   it("lists every pool topic on the Practice page", () => {
     renderAt("/practice");
     for (const topic of POOL_TOPICS) {

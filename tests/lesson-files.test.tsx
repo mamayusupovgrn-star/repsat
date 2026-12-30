@@ -45,8 +45,8 @@ describe("a lesson's file", () => {
     expect(read("transitions").querySelector(".ui-route-enter")).toBeNull();
   });
 
-  it("is only for reading pages: the others stay empty until the app draws them", () => {
-    expect(new DOMParser().parseFromString(files["practice/topic/circles/index.html"], "text/html").getElementById("root")!.innerHTML).toBe("");
+  it("is only for pages with something to read: the others stay empty until the app draws them", () => {
+    expect(new DOMParser().parseFromString(files["practice/index.html"], "text/html").getElementById("root")!.innerHTML).toBe("");
   });
 });
 

@@ -2,6 +2,7 @@ import { afterEach, describe, expect, it } from "vitest";
 import { cleanup, render, screen, within } from "@testing-library/react";
 import { MemoryRouter } from "react-router";
 import App from "../src/App";
+import { lessonName } from "../src/config/pages";
 import { CATALOG_TOPICS, TOTAL_QUESTION_COUNT } from "../src/data/catalog";
 
 function renderHome() {
@@ -38,14 +39,22 @@ describe("homepage", () => {
     ]);
   });
 
-  it("links skills straight to their questions and the rest to Practice", () => {
+  it("links every skill straight to its questions, and to its lesson", () => {
+    // Ten Math skills were behind "All 19 math skills", and no lesson was linked from here at all
     renderHome();
     const skills = screen.getByRole("region", { name: "Choose a skill" });
-    for (const topic of CATALOG_TOPICS.filter((t) => t.section === "rw")) {
-      expect(within(skills).getByRole("link", { name: topic.skill })).toHaveAttribute("href", `/practice/topic/${topic.slug}`);
+    expect(CATALOG_TOPICS).toHaveLength(29);
+    for (const topic of CATALOG_TOPICS) {
+      // The short name where the full one would take three lines of a column
+      expect(within(skills).getByRole("link", { name: lessonName(topic) })).toHaveAttribute("href", `/practice/topic/${topic.slug}`);
+      expect(within(skills).getByRole("link", { name: `Lesson: ${lessonName(topic)}` })).toHaveAttribute("href", `/lessons/${topic.slug}`);
     }
-    const math = CATALOG_TOPICS.filter((t) => t.section === "math");
-    expect(within(skills).getByRole("link", { name: `All ${math.length} math skills` })).toHaveAttribute("href", "/practice");
+    for (const section of ["Reading and Writing", "Math"]) expect(within(skills).getByRole("heading", { level: 3, name: section })).toBeInTheDocument();
+    // By the name shown: the short names stand where the long ones would, so the files' order reads as no order
+    for (const list of within(skills).getAllByRole("list")) {
+      const names = within(list).getAllByRole("link").filter((link) => link.textContent !== "Lesson").map((link) => link.textContent!);
+      expect(names).toEqual([...names].sort((a, b) => a.localeCompare(b)));
+    }
     expect(skills).toHaveTextContent(`${TOTAL_QUESTION_COUNT.toLocaleString("en-US")} original questions`);
   });
 

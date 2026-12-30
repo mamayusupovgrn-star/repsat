@@ -45,10 +45,17 @@ function LiquidHistory({ points, picked, onPick }: { points: ScorePoint[]; picke
 
   return (
     <div className="a-tide">
-      <svg viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true">
-        <path d={surface} />
-        <path d={surface} />
-      </svg>
+      {/* Plain boxes rise and swell, and the drawings stand still in them: a browser moves a box without drawing it again */}
+      <span className="a-tide-water" aria-hidden="true">
+        <span className="a-tide-swell">
+          <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+            <path d={surface} />
+          </svg>
+        </span>
+        <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+          <path d={surface} />
+        </svg>
+      </span>
       {spots.map(({ point, x, y }) => (
         <button
           key={point.atEpochMs}

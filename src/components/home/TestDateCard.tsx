@@ -1,8 +1,9 @@
-import { useId, useState, type Ref } from "react";
+import { useId, useLayoutEffect, useRef, useState, type Ref } from "react";
 import { CalendarDays, ChevronDown } from "lucide-react";
 import { SAT_TEST_DATES } from "../../config/sat-dates";
 import { isThisWeek } from "../../progress/dates";
 import { isSatOver } from "../../progress/sat-days";
+import { canMove } from "../app/can-move";
 import { type CompletedRunRecord, isFinished } from "../../storage/storage-schema";
 import {
   daysUntilTestDate,
@@ -72,6 +73,25 @@ export function TestDateCard({ runs, testDate, onTestDate, open, onOpen, chipRef
   const [editing, setEditing] = useState(false);
   const [otherDate, setOtherDate] = useState(false);
   const drawerId = useId();
+  const drawer = useRef<HTMLDivElement>(null);
+  const wasOpen = useRef(open);
+
+  // The panel takes or gives back its room at once, and the rest of the page slides to its new place.
+  // A browser slides it without laying the page out again, which growing the panel did on every frame
+  useLayoutEffect(() => {
+    if (wasOpen.current === open) return;
+    wasOpen.current = open;
+    const panel = drawer.current;
+    if (!panel || !canMove()) return;
+    const by = panel.offsetHeight * (open ? -1 : 1);
+    if (!by) return;
+    const easing = getComputedStyle(panel).getPropertyValue("--move").trim() || "ease-out";
+    for (let part: Element | null = panel; part && !part.matches(".a-page, main"); part = part.parentElement) {
+      for (let next = part.nextElementSibling; next; next = next.nextElementSibling) {
+        next.animate?.([{ transform: `translateY(${by}px)` }, { transform: "translateY(0)" }], { duration: 450, easing });
+      }
+    }
+  }, [open]);
 
   const now = new Date();
   const days = testDate === null ? null : daysUntilTestDate(testDate, now);
@@ -115,7 +135,7 @@ export function TestDateCard({ runs, testDate, onTestDate, open, onOpen, chipRef
         <ChevronDown size={16} strokeWidth={1.75} aria-hidden="true" className="rs-chip-chev" />
       </button>
 
-      <div id={drawerId} className="rs-drawer" data-open={open} inert={!open}>
+      <div ref={drawer} id={drawerId} className="rs-drawer" data-open={open} inert={!open}>
         <div className="rs-drawer-clip">
           {hasUpcomingDate && !editing ? (
             <section aria-labelledby="test-date-heading" className="rs-panel rs-panel-count">

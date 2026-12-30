@@ -409,6 +409,42 @@
   padding-left: 8px;
 }
 
+/* A row with its lesson beside it: two links on one line, under the same rules */
+.a-row-pair {
+  display: flex;
+  align-items: stretch;
+}
+
+.a-row-pair > .a-row {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+}
+
+.a-row-lesson {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  min-width: 44px;
+  padding-left: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 15px;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+  transition: color 0.25s, text-decoration-color 0.25s;
+}
+
+.a-row-lesson:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
+.a-list > li:last-child .a-row-lesson {
+  border-bottom: 1px solid var(--line);
+}
+
 .a-row-text {
   flex: 1;
   min-width: 0;
@@ -515,35 +551,49 @@ label.a-row {
   animation: liquidIn 1.7s var(--move) 0.15s backwards;
 }
 
+/* It ends at the level itself (.a-liquid > span), or in place where there is no level (.a-tide-water) */
 @keyframes liquidIn {
   from { transform: translateY(105%); }
+  to { transform: translateY(calc((1 - var(--fill, 1)) * 100%)); }
 }
 
-.a-liquid svg {
+/* A plain box carries the drift. A drawing that drifts itself is drawn again on every frame, which kept a slow
+   phone busy for as long as a page with a wave was open. */
+.a-liquid .a-wave {
   position: absolute;
   top: -14px;
   left: 0;
   width: 200%;
   /* Longer than its box, so a full one has no gap under it */
   height: calc(115% + 28px);
-  fill: var(--wave);
   animation: liquidDrift 11s linear infinite;
 }
 
-.a-liquid svg:first-child {
+.a-liquid .a-wave:first-child {
   top: -21px;
-  fill: var(--wave-soft);
   animation-duration: 17s;
   animation-direction: reverse;
 }
 
+.a-liquid svg {
+  display: block;
+  width: 100%;
+  height: 100%;
+  fill: var(--wave);
+}
+
+.a-liquid .a-wave:first-child svg {
+  fill: var(--wave-soft);
+}
+
 @keyframes liquidDrift {
+  from { transform: translateX(0); }
   to { transform: translateX(-50%); }
 }
 
 /* An endless animation sped up to nothing would still run, so it is taken away */
 @media (prefers-reduced-motion: reduce) {
-  .a-liquid :is(span, svg) {
+  .a-liquid span {
     animation: none;
   }
 }
@@ -914,7 +964,7 @@ label.a-row {
 }
 
 /* Narrow boxes need longer waves, or they look steep */
-.l-bars .a-liquid svg {
+.l-bars .a-liquid .a-wave {
   width: 520%;
 }
 
@@ -975,6 +1025,60 @@ label.a-row {
 
 .l-two .a-row {
   min-height: 54px;
+}
+
+/* Every skill, in three columns of one width: one for Reading and Writing, two for Math, which has about twice as many */
+.l-two {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 40px;
+}
+
+.l-two > [data-wide] {
+  grid-column: span 2;
+}
+
+/* Its rows run down a column and then into the next */
+.l-skill-list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(var(--rows), auto);
+  column-gap: 40px;
+}
+
+/* The rules belong to the line here, so the last row of each column closes like the others */
+.l-skill-list > li {
+  margin-top: -1px;
+  border-block: 1px solid var(--line);
+}
+
+.l-two .l-skill-list > li :is(.a-row, .a-row-lesson) {
+  border: 0;
+}
+
+/* One height for a name of one line and of two, so the columns keep step */
+.l-two .l-skill-list .a-row {
+  gap: 12px;
+  min-height: 60px;
+  padding-block: 8px;
+}
+
+.l-skill-list .a-row-text {
+  line-height: 1.25;
+}
+
+.l-skill-list .a-row-lesson {
+  padding-left: 14px;
+}
+
+@media (max-width: 1000px) {
+  .l-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .l-two > [data-wide] {
+    grid-column: auto;
+  }
 }
 
 /* ---------- Footer ---------- */
@@ -1047,13 +1151,13 @@ label.a-row {
 }
 
 /* Narrow boxes need longer and lower waves, or they look steep */
-.a-day-tank .a-liquid svg {
+.a-day-tank .a-liquid .a-wave {
   top: -4px;
   width: 520%;
   height: 115%;
 }
 
-.a-day-tank .a-liquid svg:first-child {
+.a-day-tank .a-liquid .a-wave:first-child {
   top: -7px;
 }
 
@@ -1080,6 +1184,7 @@ label.a-row {
 
 /* Test date: one quiet line that opens */
 .rs-date {
+  position: relative;
   margin-top: 14px;
 }
 
@@ -1130,16 +1235,22 @@ label.a-row {
   background-color: var(--go);
 }
 
+/* Closed, the panel lies over the page at its full size, unseen and out of the page's flow, so it only has to
+   fade. Growing it open laid the whole page out on every frame. TestDateCard slides the rest of the page to its
+   new place, and that slide outlasts the fade: the page is drawn over the panel only while it moves. */
 .rs-drawer {
-  display: grid;
-  grid-template-rows: 0fr;
+  position: absolute;
+  inset: auto 0;
   opacity: 0;
-  transition: grid-template-rows 0.55s var(--move), opacity 0.35s;
+  visibility: hidden;
+  transition: opacity 0.25s, visibility 0s 0.25s;
 }
 
 .rs-drawer[data-open="true"] {
-  grid-template-rows: 1fr;
+  position: static;
   opacity: 1;
+  visibility: visible;
+  transition: opacity 0.35s;
 }
 
 .rs-drawer-clip {
@@ -1697,6 +1808,7 @@ a.a-topic:hover {
 
 @keyframes barIn {
   from { transform: scaleX(0); }
+  to { transform: scaleX(1); }
 }
 
 .a-cal {
@@ -1783,7 +1895,7 @@ a.a-topic:hover {
   isolation: isolate;
 }
 
-.m-tank .a-liquid svg {
+.m-tank .a-liquid .a-wave {
   top: -5px;
 }
 
@@ -1890,6 +2002,7 @@ a.a-topic:hover {
 
 @keyframes learnedPop {
   from { transform: scale(0.3); opacity: 0; }
+  to { transform: scale(1); opacity: 1; }
 }
 
 .a-learned-list {
@@ -2391,6 +2504,7 @@ a.a-topic:hover {
 }
 
 @keyframes aSaving {
+  from, to { opacity: 1; }
   50% { opacity: 0.3; }
 }
 
@@ -3010,6 +3124,7 @@ html:has(.a-lesson-panel:modal) {
 
 @keyframes lessonUp {
   from { transform: translateY(100%); }
+  to { transform: translateY(0); }
 }
 
 /* The lesson itself, there and on its own page */
@@ -3651,12 +3766,155 @@ html:has(.a-lesson-panel:modal) {
   white-space: nowrap;
 }
 
-/* The explanation slides open under the answers */
+/* In a page drawn at build time, where the question will be */
+.a-test-wait {
+  display: grid;
+  place-items: center;
+  min-height: 38svh;
+  color: var(--ink-soft);
+}
+
+/* ---------- A skill's own lines, under its question: one quiet line until the student opens it ---------- */
+.a-about {
+  margin-top: 28px;
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.a-about summary {
+  display: inline-flex;
+  align-items: center;
+  gap: 10px;
+  min-height: 44px;
+  list-style: none;
+  cursor: pointer;
+  transition: color 0.25s;
+}
+
+.a-about summary::-webkit-details-marker {
+  display: none;
+}
+
+/* The same small arrow as a row's, pointing down, and up once open */
+.a-about summary::after {
+  width: 7px;
+  height: 7px;
+  margin-top: -4px;
+  border-right: 1.5px solid currentColor;
+  border-bottom: 1.5px solid currentColor;
+  content: "";
+  transform: rotate(45deg);
+  transition: transform 0.3s var(--move);
+}
+
+.a-about details[open] summary::after {
+  margin-top: 4px;
+  transform: rotate(225deg);
+}
+
+.a-about summary:hover,
+.a-about details[open] summary {
+  color: var(--ink);
+}
+
+.a-about h2 {
+  font-size: 15px;
+  font-weight: 500;
+}
+
+.a-about details[open] > div {
+  padding-bottom: 12px;
+  animation: uiFade 0.3s var(--move) backwards;
+}
+
+.a-about p {
+  margin-top: 6px;
+}
+
+.a-about nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  margin-top: 6px;
+}
+
+/* The lesson has the first line to itself */
+.a-about nav > :first-child {
+  flex-basis: 100%;
+  justify-content: flex-start;
+}
+
+.a-about nav span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
+/* In the top bar: a button like Directions beside it, and its lines on a sheet like the one Directions opens */
+.a-test-help .a-about {
+  margin-top: 0;
+  color: var(--ink);
+  font-size: 14px;
+}
+
+.a-test-help .a-about summary {
+  gap: 9px;
+  min-height: 32px;
+}
+
+.a-test-help .a-about summary:hover {
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.a-test-help .a-about summary::after {
+  width: 6px;
+  height: 6px;
+}
+
+.a-test-help .a-about h2 {
+  font-size: 14px;
+  font-weight: 400;
+}
+
+.a-test-help .a-about details[open] > div {
+  position: absolute;
+  z-index: 2;
+  top: calc(100% + 10px);
+  left: clamp(14px, 2.2vw, 32px);
+  width: min(520px, calc(100vw - 28px));
+  padding: 20px 28px 16px;
+  border-radius: 20px;
+  background-color: var(--surface);
+  box-shadow: 0 0 0 1px var(--line), 0 24px 64px -20px rgba(12, 14, 17, 0.35);
+  color: var(--ink-soft);
+  font-size: 15px;
+  animation: uiFloat 0.4s var(--move) both;
+}
+
+/* Not the bar's own text, which is one bold line cut short */
+.a-test-help .a-about p {
+  overflow: visible;
+  font-size: 15px;
+  font-weight: 400;
+  letter-spacing: 0;
+  white-space: normal;
+}
+
+.a-test-help .a-about p:first-child {
+  margin-top: 0;
+  color: var(--ink);
+  font-size: 16px;
+}
+
+/* The explanation comes in under the answers. It takes its place at once and only fades and rises: growing in
+   height laid the whole page out again on every frame, and a slow phone answered Check half a second late. */
 .a-open {
   display: grid;
   grid-template-rows: 1fr;
   scroll-margin-bottom: 110px;
-  animation: slideOpen 0.55s var(--move) backwards;
+  animation: slideOpen 0.45s var(--move) backwards;
 }
 
 .a-open > * {
@@ -3665,7 +3923,8 @@ html:has(.a-lesson-panel:modal) {
 }
 
 @keyframes slideOpen {
-  from { grid-template-rows: 0fr; opacity: 0; }
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 .a-result-line {
@@ -3795,6 +4054,11 @@ html:has(.a-lesson-panel:modal) {
 
 .wd-card :is(h1, .wd-meaning) {
   transition: opacity 0.3s, transform 0.7s var(--move);
+}
+
+/* A card sorted while its word is still rising fades out at once: the rise would hold it on the screen */
+.wd-card:is([data-phase="known"], [data-phase="later"]) h1 {
+  animation: none;
 }
 
 /* Always there, so the card keeps its size when it opens */
@@ -5024,23 +5288,35 @@ html:has(.t-break) {
   margin: 0 -36px;
 }
 
-.a-tide svg {
+/* Plain boxes carry the rise and the swell. A drawing that moves itself is drawn again on every frame, which kept
+   a slow phone busy for as long as Progress was open. */
+.a-tide :is(.a-tide-water, .a-tide-swell, svg) {
   position: absolute;
   inset: 0;
-  width: 100%;
-  height: 100%;
-  fill: var(--wave);
+}
+
+.a-tide-water {
   animation: liquidIn 1.7s var(--move) 0.15s backwards;
 }
 
-.a-tide path:first-child {
-  fill: var(--wave-soft);
+.a-tide svg {
+  width: 100%;
+  height: 100%;
+  fill: var(--wave);
+}
+
+.a-tide-swell {
   animation: tideSwell 5s ease-in-out infinite alternate;
 }
 
+.a-tide-swell svg {
+  fill: var(--wave-soft);
+}
+
+/* Of the graph's height: the drawing is 100 high, so these are the 4 and 9 it moved by itself */
 @keyframes tideSwell {
-  from { transform: translateY(-4px); }
-  to { transform: translateY(-9px); }
+  from { transform: translateY(-4%); }
+  to { transform: translateY(-9%); }
 }
 
 .a-tide-days {
@@ -5077,7 +5353,7 @@ html:has(.t-break) {
 }
 
 @media (prefers-reduced-motion: reduce) {
-  .a-tide :is(svg, path:first-child, button) {
+  .a-tide :is(.a-tide-water, .a-tide-swell, button) {
     animation: none;
   }
 }
@@ -5151,6 +5427,7 @@ html:has(.t-break) {
 @keyframes medalIn {
   from { opacity: 0; transform: translateY(200px) scale(0.5); }
   25% { opacity: 1; }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 .r-coin {
@@ -5515,6 +5792,7 @@ button.v-tile:active {
 }
 
 @keyframes uiWait {
+  from { opacity: 1; }
   to { opacity: 0.45; }
 }
 
@@ -6124,6 +6402,11 @@ button.v-tile:active {
     grid-template-columns: 1fr;
   }
 
+  /* One skill to a line */
+  .l-skill-list {
+    display: block;
+  }
+
   .l-why p {
     max-width: none;
   }
@@ -6676,6 +6959,10 @@ button.v-tile:active {
 @keyframes wShow {
   from {
     opacity: 0;
+  }
+
+  to {
+    opacity: 1;
   }
 }
 

@@ -117,7 +117,7 @@ describe("test day", () => {
     show();
     expect(screen.getByRole("region", { name: "Good luck" })).toHaveTextContent(/^Your SAT is todayGood luckNothing to do here\.$/);
     expect(screen.getByRole("link", { name: "Practice anyway" })).toHaveAttribute("href", "/practice");
-    expect(screen.queryByText(/Daily question|\d+ questions/)).toBeNull();
+    expect(within(screen.getByRole("main")).queryByText(/Daily question|\d+ questions/)).toBeNull();
     expect(screen.queryByLabelText(/ due$/)).toBeNull();
     show("/mistakes");
     expect(screen.getByText("12 in your queue · they can wait today")).toBeInTheDocument();

@@ -42,6 +42,8 @@ export interface TestFrameProps {
   /** Whether the skill's lesson is open; undefined when it has none */
   lessonOpen?: boolean;
   onToggleLesson: () => void;
+  /** One more thing beside Directions */
+  help?: ReactNode;
   /** Check, Back and Next */
   actions: ReactNode;
   children: ReactNode;
@@ -75,6 +77,7 @@ export function TestFrame({
   answered,
   lessonOpen,
   onToggleLesson,
+  help,
   actions,
   children,
 }: TestFrameProps) {
@@ -134,6 +137,7 @@ export function TestFrame({
                 {lessonOpen ? <ChevronUp size={16} aria-hidden="true" /> : <ChevronDown size={16} aria-hidden="true" />}
               </button>
             )}
+            {help}
           </div>
         </div>
 

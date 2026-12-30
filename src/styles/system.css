@@ -192,18 +192,30 @@
   .ui-route-enter {
     animation: uiFade 0.4s var(--move) 0.09s backwards;
   }
+
+  /* A phone takes no picture of the old screen (PageTransition), so nothing has to lift away first */
+  @media (max-width: 760px) {
+    .ui-route-enter {
+      animation-delay: 0s;
+    }
+  }
 }
 
+/* Every entrance says where it ends as well as where it starts. A browser runs a fade or a move without the
+   page only when it is told both ends: left to work one out, it restyled the page on every frame. */
 @keyframes uiFloat {
   from { opacity: 0; transform: translateY(10px) scale(0.985); }
+  to { opacity: 1; transform: translateY(0) scale(1); }
 }
 
 @keyframes uiRise {
   from { opacity: 0; transform: translateY(14px); }
+  to { opacity: 1; transform: translateY(0); }
 }
 
 @keyframes uiFade {
   from { opacity: 0; }
+  to { opacity: 1; }
 }
 
 /* Nothing travels for people who asked their device for less motion */
@@ -266,6 +278,7 @@
 }
 
 @keyframes uiVtOut {
+  from { opacity: 1; transform: translateY(0); }
   to { opacity: 0; transform: translateY(-8px); }
 }
 

@@ -1,9 +1,22 @@
 import { CATALOG_TOPICS } from "../data/catalog";
 import { COUNT_URL } from "./counts";
+import { SITE_NAME } from "./site";
 import { SYNC_CONFIGURED } from "../sync/config";
 
 /** A page's title and its search-result description (the site's own when left out) */
 type PageMeta = [title: string, description?: string];
+
+/** About what a search result shows of a title and of a description. The rest is cut off mid-phrase. */
+const TITLE_ROOM = 60 - ` · ${SITE_NAME}`.length;
+const DESCRIPTION_ROOM = 160;
+/** The first wording that fits */
+const fit = (room: number, ...wordings: string[]) => wordings.find((one) => one.length <= room) ?? wordings[wordings.length - 1];
+
+/** Privacy in a search result: what the site keeps, by what is switched on */
+export const privacyDescription = (sync: boolean, counts: boolean) =>
+  sync
+    ? `No account needed: your progress stays in your browser, or follows you if you sign in. No ads. ${counts ? "Answers are counted without names, and you can turn that off." : "No tracking of your answers."}`
+    : "Repset keeps your practice in your own browser. No account, no ads, no tracking of your answers.";
 
 /**
  * Every address that is one page. The page itself uses these, and the build writes a file for each address
@@ -13,7 +26,7 @@ export const PAGES = {
   "/app": ["Today"],
   "/practice": [
     "Practice",
-    "Take a full adaptive digital SAT practice test with a score estimate, build a test at one difficulty, take a timed Reading and Writing or Math module, or drill one of 29 skills with original questions.",
+    "Take a full adaptive digital SAT practice test with a score estimate, a timed Reading and Writing or Math module, or drill one of 29 skills. Original questions.",
   ],
   "/practice/random/rw": ["Random Reading and Writing questions"],
   "/practice/random/math": ["Random Math questions"],
@@ -37,27 +50,15 @@ export const PAGES = {
   ],
   "/privacy": [
     "Privacy",
-    SYNC_CONFIGURED
-      ? `Repset works without an account and keeps your progress in your own browser. If you sign in, it is saved so it follows you. No ads. ${COUNT_URL ? "Right and wrong answers are counted without names, and you can turn that off." : "No tracking of your answers."}`
-      : "Repset keeps your practice in your own browser. No account, no ads, no tracking of your answers.",
+    privacyDescription(SYNC_CONFIGURED, Boolean(COUNT_URL)),
   ],
-  "/terms": ["Terms"],
+  "/terms": ["Terms", "The terms of use for Repset: free for personal study, provided as it is, and independent of the College Board."],
   "/test": ["Practice test"],
   // The app names the exact set once it opens
   "/run/intro": ["Intro Tour"],
   "/run/rw": ["Reading & Writing module"],
   "/run/math": ["Math module"],
 } satisfies Record<string, PageMeta>;
-
-export const TOPIC_PAGES: Record<string, PageMeta> = Object.fromEntries(
-  CATALOG_TOPICS.map(({ slug, skill, count }) => [
-    slug,
-    [
-      `${skill} SAT practice`,
-      `${skill} practice for the digital SAT: ${count} original questions, easy to hard, with an explanation for every answer.`,
-    ],
-  ]),
-);
 
 /** For a heading, a button and a search result, where the skill's full name is too long */
 const SHORT_NAMES: Record<string, string> = {
@@ -74,14 +75,29 @@ const SHORT_NAMES: Record<string, string> = {
 
 export const lessonName = ({ slug, skill }: { slug: string; skill: string }) => SHORT_NAMES[slug] ?? skill;
 
-export const LESSON_PAGES: Record<string, PageMeta> = Object.fromEntries(
+export const TOPIC_PAGES: Record<string, PageMeta> = Object.fromEntries(
   CATALOG_TOPICS.map((topic) => [
     topic.slug,
     [
-      `How to solve ${lessonName(topic)} on the SAT`,
-      `${lessonName(topic)} on the digital SAT in about a minute: three steps, an example to try, and the usual trap. Then practice with original questions.`,
+      fit(TITLE_ROOM, `${topic.skill} SAT practice`, `${lessonName(topic)} SAT practice`),
+      fit(
+        DESCRIPTION_ROOM,
+        `${topic.skill} practice for the digital SAT: ${topic.count} original questions, easy to hard, with an explanation for every answer.`,
+        `${topic.skill}: ${topic.count} original digital SAT questions, easy to hard, each with an explanation.`,
+      ),
     ],
   ]),
+);
+
+export const LESSON_PAGES: Record<string, PageMeta> = Object.fromEntries(
+  CATALOG_TOPICS.map((topic) => {
+    const name = lessonName(topic);
+    const about = `${name} on the digital SAT in about a minute: three steps, an example to try, and the usual trap.`;
+    return [
+      topic.slug,
+      [fit(TITLE_ROOM, `How to solve ${name} on the SAT`, `${name}: SAT lesson`), fit(DESCRIPTION_ROOM, `${about} Then practice with original questions.`, about)],
+    ];
+  }),
 );
 
 export const NOT_FOUND_TITLE = "Page not found";

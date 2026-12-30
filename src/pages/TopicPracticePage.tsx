@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { Navigate, useNavigate, useParams, useSearchParams } from "react-router";
+import { AboutSkill } from "../components/practice/AboutSkill";
 import { PracticePlayer } from "../components/practice/PracticePlayer";
 import { findPoolTopic, POOL_TOPICS, type PoolTopic } from "../data/pool";
 import { textOf } from "../data/question-store";
@@ -11,7 +12,11 @@ import { countFirstTries } from "../progress/question-counts";
 import { gradeAnswer, topicLink } from "../progress/stats";
 import { forgetTopicAnswers, loadTopicAnswers, saveTopicAnswers } from "../progress/topic-answers";
 import { forgetTopicMarks, loadTopicMarks, saveTopicMarks } from "../progress/topic-marks";
+import { LoadingMark } from "../components/app/LoadingMark";
+import { useInBrowser } from "../components/app/useInBrowser";
+import { usePhone } from "../components/app/usePhone";
 import { usePageMeta } from "../components/app/usePageMeta";
+import { TestTitle } from "../components/exam/TestTitle";
 import { PAGES, TOPIC_PAGES } from "../config/pages";
 
 /** The next skill of the section with questions left, first from the same part of the test */
@@ -84,6 +89,36 @@ function TodaysPractice({ topic }: { topic: PoolTopic }) {
 }
 
 /**
+ * The page as the build draws it, and as it stands until the app has taken it over: the skill's bar and its own
+ * lines. Which question comes next is known only in the student's browser, so the question waits for it.
+ */
+function Drawn({ topic }: { topic: PoolTopic }) {
+  return (
+    <div className="app theme-auto a-test">
+      <header className="a-test-top">
+        <div className="a-test-name">
+          <h1>
+            <TestTitle title={topic.skill} />
+          </h1>
+        </div>
+      </header>
+      <main id="main" className="a-test-main">
+        <div className="a-test-body" data-stacked="true">
+          <div className="a-test-pane">
+            <div className="a-test-wait" role="status">
+              <LoadingMark size={48} />
+              <span className="sr-only">Loading the question…</span>
+            </div>
+            <AboutSkill topic={topic} />
+          </div>
+        </div>
+      </main>
+      <footer className="a-test-foot" />
+    </div>
+  );
+}
+
+/**
  * /practice/topic/<slug>    where the student left off
  *   ?today=1                today's questions of it
  *   ?view=results           its results, also when questions are left
@@ -97,7 +132,11 @@ export function TopicPracticePage() {
   // A new round is a new player, without the answers of the last one
   const [round, setRound] = useState(0);
   usePageMeta(...(topic ? TOPIC_PAGES[slug] : PAGES["/practice"]));
+  const inBrowser = useInBrowser();
+  // A phone's top bar has no room for a third button
+  const phone = usePhone();
   if (!topic) return <Navigate to="/practice" replace />;
+  if (!inBrowser) return <Drawn topic={topic} />;
 
   const view = params.get("view");
   if (view === "fix") return <FixMissed key={slug} topic={topic} onExit={() => navigate("?view=results", { replace: true })} />;
@@ -111,6 +150,8 @@ export function TopicPracticePage() {
       questions={textOf(topic.questions)}
       finishLabel="See results"
       lesson={slug}
+      below={phone && <AboutSkill topic={topic} />}
+      inBar={!phone && <AboutSkill topic={topic} inBar />}
       byLevel
       memory={{
         ...KEPT,

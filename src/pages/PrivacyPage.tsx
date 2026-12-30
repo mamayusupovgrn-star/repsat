@@ -1,5 +1,6 @@
 import { useState } from "react";
 import { DocLayout, DocSection } from "../components/layout/DocLayout";
+import { useInBrowser } from "../components/app/useInBrowser";
 import { usePageMeta } from "../components/app/usePageMeta";
 import { PAGES } from "../config/pages";
 import { countsAnswers, setCountsAnswers } from "../progress/question-counts";
@@ -11,6 +12,8 @@ import { SYNC_CONFIGURED } from "../sync/config";
 /** What the site counts, and the switch that stops it */
 function AnswerCount() {
   const [on, setOn] = useState(countsAnswers);
+  // The page is drawn at build time, which can't know this browser's choice: the switch keeps its place and shows once it can
+  const inBrowser = useInBrowser();
   return (
     <DocSection id="counts-heading" heading="Counting Right and Wrong Answers">
       <p>
@@ -24,7 +27,7 @@ function AnswerCount() {
         is not sent with it. Supabase, which runs the database, sees your IP address while it receives the count, as any
         web service does.
       </p>
-      <label className="a-row a-count-switch">
+      <label className="a-row a-count-switch" style={inBrowser ? undefined : { visibility: "hidden" }}>
         <input
           type="checkbox"
           className="a-check"

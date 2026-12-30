@@ -136,6 +136,10 @@ export interface PracticePlayerProps {
   nextSkill?: PracticeResultsProps["nextSkill"];
   /** The skill whose lesson can be opened here (data/lessons.ts) */
   lesson?: string;
+  /** Under every question, after its explanation */
+  below?: ReactNode;
+  /** In the top bar, beside Directions */
+  inBar?: ReactNode;
   /** Lists the questions by difficulty, with a way to a random one of a level */
   byLevel?: boolean;
   /** Questions of many skills: each one's skill is named only once it is checked, as the test never tells it */
@@ -166,7 +170,7 @@ const isAnswered = (answer: string | null | undefined) => Boolean(answer && answ
  * unchecked are graded when the set ends or is left, and unanswered ones are skipped.
  * A one-question set (the daily question) is Check, then finish.
  */
-export function PracticePlayer({ title, questions: given, onResult, onExit, finishLabel, after, memory, onFix, nextSkill, lesson, byLevel, mixed, draw }: PracticePlayerProps) {
+export function PracticePlayer({ title, questions: given, onResult, onExit, finishLabel, after, memory, onFix, nextSkill, lesson, below, inBar, byLevel, mixed, draw }: PracticePlayerProps) {
   const [drawn, setDrawn] = useState(given);
   const questions = draw ? drawn : given;
   const [remembered] = useState(() => {
@@ -302,9 +306,9 @@ export function PracticePlayer({ title, questions: given, onResult, onExit, fini
     const now = grade(index);
     setGraded(update(graded, index, now));
     if (now.learned) setJustLearned(index);
-    // Let the result slide open (.a-open), then bring it into view. Without motion it still opens one frame late.
+    // The result (.a-open) has its full height as soon as it is drawn, one frame from now: then it is brought into view
     const still = window.matchMedia?.("(prefers-reduced-motion: reduce)").matches;
-    window.setTimeout(() => resultRef.current?.scrollIntoView?.({ behavior: still ? "auto" : "smooth", block: "nearest" }), still ? 60 : 420);
+    window.setTimeout(() => resultRef.current?.scrollIntoView?.({ behavior: still ? "auto" : "smooth", block: "nearest" }), 60);
   };
 
   const gradeAll = () => {
@@ -585,6 +589,7 @@ export function PracticePlayer({ title, questions: given, onResult, onExit, fini
       onFinish={toResults}
       onExit={leave}
       answered={questions.some((_, i) => graded[i] || (i !== index && isAnswered(answers[i])))}
+      help={inBar}
       lessonOpen={lessonSlug ? lessonOpen : undefined}
       onToggleLesson={() => setLessonOpen(!lessonOpen)}
       actions={
@@ -698,6 +703,7 @@ export function PracticePlayer({ title, questions: given, onResult, onExit, fini
                 />
               </div>
             )}
+            {below}
           </>
         }
       />

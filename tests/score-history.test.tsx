@@ -85,6 +85,10 @@ describe("the score on the pages", () => {
     expect(within(score).getByText("Reading and Writing")).toBeInTheDocument();
     expect(within(score).getByText(String(math(12)))).toBeInTheDocument();
 
+    // A plain box carries the slow swell and the rise, and the drawings stand still in them: a drawing that moves
+    // itself is drawn again on every frame, which kept a slow phone busy for as long as Progress was open
+    expect(score.querySelectorAll(".a-tide > .a-tide-water > .a-tide-swell > svg, .a-tide > .a-tide-water > svg")).toHaveLength(2);
+
     // The first and last day of the line, under it
     expect([...score.querySelectorAll(".a-tide-days span")].map((day) => day.textContent)).toEqual(["Dec 3", "Dec 4"]);
 
