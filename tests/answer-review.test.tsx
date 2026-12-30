@@ -40,7 +40,6 @@ function finished(runType: "rw" | "math", { wrong = [], skipped = [], flagged = 
     <ModuleSummaryScreen
       result={result}
       questions={bank.questions}
-      toolUsage={{ highlightsCreated: 0, crossOutsUsed: 0, questionsFlagged: 0, calculatorOpened: false, referenceSheetOpened: false, usedNavigation: false, gridInEntered: false }}
       onOneMoreRun={() => {}}
       onStart={() => {}}
     />
@@ -68,6 +67,23 @@ describe("the map of answers on the results page", () => {
     expect(screen.getByText("Right 25")).toBeInTheDocument();
     expect(screen.getByText("Wrong 1")).toBeInTheDocument();
     expect(screen.getByText("Skipped 1")).toBeInTheDocument();
+  });
+
+  it("offers the mistakes right under the score, before the numbers and the map", () => {
+    show("rw", { wrong: [2, 9] });
+    const after = (a: Element, b: Element) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+    const score = screen.getByRole("region", { name: "Practice test complete" });
+    const start = within(score).getByRole("button", { name: "Review 2 mistakes" });
+    expect(screen.getAllByRole("button", { name: /^Review \d+ mistakes?$/ })).toHaveLength(1);
+    expect(after(screen.getByText("Estimated SAT Reading and Writing score"), start)).toBe(true);
+    expect(after(start, screen.getByText("Time spent"))).toBe(true);
+    // The small print about the estimate waits under the numbers
+    expect(after(screen.getByText("Time spent"), screen.getByText(/^Estimated from how many you got right/))).toBe(true);
+    expect(within(screen.getByRole("region", { name: "Your answers" })).getByRole("button", { name: "Review all" })).toBeInTheDocument();
+    // Nothing without a next step stands before the next steps
+    expect(screen.queryByText("Tools used")).toBeNull();
+    fireEvent.click(start);
+    expect(review(2)).toBeInTheDocument();
   });
 
   it("has no mistakes to go through after a perfect module", () => {
@@ -222,17 +238,31 @@ describe("going through the mistakes", () => {
     ).toBeInTheDocument();
     expect(within(review(2)).getByText(/Mistake 1 of 3/)).toBeInTheDocument();
     for (const part of explanationParts(questions[1].explanation)) expect(within(review(2)).getByText(part)).toBeInTheDocument();
-    // The two answers that matter, and the rest on request: the reason often names them
-    expect(within(review(2)).getAllByRole("radio")).toHaveLength(2);
-    press("Show all choices");
+    // Every choice is there without asking: the reason names them by letter
     expect(within(review(2)).getAllByRole("radio")).toHaveLength(4);
+    expect(screen.queryByRole("button", { name: "Show all choices" })).toBeNull();
 
     press("Next mistake");
     expect(within(review(5)).getByRole("heading", { name: `You skipped this one. The answer is ${right(5)}.` })).toBeInTheDocument();
-    expect(within(review(5)).getAllByRole("radio")).toHaveLength(1);
+    expect(within(review(5)).getAllByRole("radio")).toHaveLength(4);
     press("Next mistake");
     expect(review(9)).toBeInTheDocument();
     expect(screen.queryByRole("button", { name: "Next mistake" })).toBeNull();
+  });
+
+  it("puts the question before its reason, and the report after both", () => {
+    const questions = show("rw", { wrong: [2] });
+    press("Review 1 mistake");
+    const after = (a: Element, b: Element) => Boolean(a.compareDocumentPosition(b) & Node.DOCUMENT_POSITION_FOLLOWING);
+    const verdict = within(review(2)).getByRole("heading", { level: 2 });
+    const firstChoice = within(review(2)).getAllByRole("radio")[0];
+    const lastChoice = within(review(2)).getAllByRole("radio")[3];
+    const reason = within(review(2)).getByRole("heading", { level: 3, name: /^Why [A-D] is right$/ });
+    const report = within(review(2)).getByRole("link", { name: /Report a problem/ });
+    expect(after(verdict, firstChoice)).toBe(true);
+    expect(after(lastChoice, reason)).toBe(true);
+    expect(after(reason, report)).toBe(true);
+    expect(within(review(2)).getByText(explanationParts(questions[1].explanation)[0])).toBeInTheDocument();
   });
 
   it("switches between all questions and mistakes without losing the place", () => {

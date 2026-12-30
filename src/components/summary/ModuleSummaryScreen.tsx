@@ -11,10 +11,7 @@ import type { Question } from "../../data/schemas/question-schema";
 import { timeSentence } from "../../engine/question-time";
 import type { RunSubmissionResult } from "../../engine/scoring-engine";
 import { formatClock } from "../../engine/timer-engine";
-import type {
-  CompletedRunRecord,
-  ToolUsageStats,
-} from "../../storage/storage-schema";
+import type { CompletedRunRecord } from "../../storage/storage-schema";
 import { getBankInfo, moduleRunUrl, parseBuildId } from "../../data/questions";
 import { nextSet, nextTest } from "../../progress/next-test";
 import { estimateModuleScore } from "../../progress/sat-estimate";
@@ -27,12 +24,9 @@ import { AnswerReview, missedIndexes, type ReviewView } from "./AnswerReview";
 import { useReviewStep } from "./useReviewStep";
 import { SyncNudge } from "../sync/SyncNudge";
 
-export type { ToolUsageStats };
-
 export interface ModuleSummaryScreenProps {
   result: RunSubmissionResult;
   questions: Question[];
-  toolUsage: ToolUsageStats;
   onOneMoreRun: () => void;
   /** Opens another test */
   onStart: (url: string) => void;
@@ -92,7 +86,6 @@ export function describeChangeSinceLastRun(
 export function ModuleSummaryScreen({
   result,
   questions,
-  toolUsage,
   onOneMoreRun,
   onStart,
   earlierRuns = [],
@@ -196,20 +189,17 @@ export function ModuleSummaryScreen({
         )}
 
         {isNewBest && <p className="r-best">New best in {result.moduleTitle.replace(/( · Set)? \d+$/, "")}</p>}
-        <p className="r-fine">
-          {lost
-            ? "Questions you didn't get to stay out of your Mistakes. Take the test again when you have the time for all of it."
-            : estimate
-              ? "Estimated from how many you got right, using the score tables the College Board prints for its practice tests. The real SAT has two modules in each section and weighs every question, so your official score can differ."
-            : inFullTest
-              ? "This module is part of a full practice test, and the full test has your score."
-              : (
-                  <>
-                    This test has only {questions[0]?.difficulty ?? "one kind of"} questions. The real SAT mixes levels, so take a{" "}
-                    <Link to="/practice#modules">mixed-level set</Link> to see an estimated SAT score.
-                  </>
-                )}
-        </p>
+        {mistakes.length > 0 && (
+          <div className="r-go">
+            <button
+              type="button"
+              className="a-btn a-btn-primary"
+              onClick={(event) => openReview({ start: mistakes[0], view: "mistakes", opener: event.currentTarget })}
+            >
+              Review {mistakes.length} {mistakes.length === 1 ? "mistake" : "mistakes"}
+            </button>
+          </div>
+        )}
 
         <dl className="r-facts">
           {estimate && (
@@ -252,6 +242,21 @@ export function ModuleSummaryScreen({
             </div>
           )}
         </dl>
+
+        <p className="r-fine">
+          {lost
+            ? "Questions you didn't get to stay out of your Mistakes. Take the test again when you have the time for all of it."
+            : estimate
+              ? "Estimated from how many you got right, using the score tables the College Board prints for its practice tests. The real SAT has two modules in each section and weighs every question, so your official score can differ."
+            : inFullTest
+              ? "This module is part of a full practice test, and the full test has your score."
+              : (
+                  <>
+                    This test has only {questions[0]?.difficulty ?? "one kind of"} questions. The real SAT mixes levels, so take a{" "}
+                    <Link to="/practice#modules">mixed-level set</Link> to see an estimated SAT score.
+                  </>
+                )}
+        </p>
       </section>
 
       {/* 2. Every answer on a map, and the way into the review */}
@@ -283,15 +288,6 @@ export function ModuleSummaryScreen({
           <AnswerMap label="Your answers" results={result.questionResults} onSelect={openQuestion} />
         )}
         <div className="v-start">
-          {mistakes.length > 0 && (
-            <button
-              type="button"
-              className="a-btn a-btn-primary"
-              onClick={(event) => openReview({ start: mistakes[0], view: "mistakes", opener: event.currentTarget })}
-            >
-              Review {mistakes.length} {mistakes.length === 1 ? "mistake" : "mistakes"}
-            </button>
-          )}
           <button
             type="button"
             className="a-btn a-btn-ghost"
@@ -306,56 +302,8 @@ export function ModuleSummaryScreen({
 
       <SyncNudge />
 
-      {/* 3. Tools used (secondary, not scored) */}
-      <section
-        aria-labelledby="tools-used-heading"
-        className="ui-reveal ui-stagger-2"
-      >
-        <div>
-          <h3
-            id="tools-used-heading"
-            className="r-title"
-          >
-            Tools used
-          </h3>
-
-          <ul className="mt-2.5 flex flex-wrap gap-x-6 gap-y-2 text-[14px] font-normal text-[var(--color-text-primary)]">
-            {isRw && (
-              <li>
-                <span>Highlights: </span>
-                <strong>{toolUsage.highlightsCreated}</strong>
-              </li>
-            )}
-            <li>
-              <span>Cross-outs: </span>
-              <strong>{toolUsage.crossOutsUsed}</strong>
-            </li>
-            <li>
-              <span>Flagged questions: </span>
-              <strong>{toolUsage.questionsFlagged}</strong>
-            </li>
-            {!isRw && (
-              <>
-                <li>
-                  <span>Calculator: </span>
-                  <strong>
-                    {toolUsage.calculatorOpened ? "Opened" : "Not used"}
-                  </strong>
-                </li>
-                <li>
-                  <span>Reference Sheet: </span>
-                  <strong>
-                    {toolUsage.referenceSheetOpened ? "Opened" : "Not used"}
-                  </strong>
-                </li>
-              </>
-            )}
-          </ul>
-        </div>
-      </section>
-
-      {/* 4. Action Row */}
-      <div className="r-actions ui-reveal ui-stagger-3">
+      {/* 3. Action Row */}
+      <div className="r-actions ui-reveal ui-stagger-2">
         {lost ? null : next.url ? (
           <button
             type="button"

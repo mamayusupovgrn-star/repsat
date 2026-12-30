@@ -309,12 +309,12 @@ function Why({ question }: { question: Question }) {
 }
 
 /** The choices with the right one and the student's marked, or both typed answers side by side */
-function Answers({ question, submitted, only }: { question: Question; submitted: string | null; only?: string[] }) {
+function Answers({ question, submitted }: { question: Question; submitted: string | null }) {
   if (question.type === "mcq") {
     return (
       <McqOptions
         questionId={question.id}
-        choices={only ? question.choices.filter((choice) => only.includes(choice.id)) : question.choices}
+        choices={question.choices}
         selectedChoiceId={submitted}
         disabled
         crossOutMode={false}
@@ -354,7 +354,6 @@ function Mistake({
   result: GradedQuestionResult;
   source: ReactNode;
 }) {
-  const [allChoices, setAllChoices] = useState(false);
   const yours = result.outcome === "unanswered" ? null : result.submittedAnswer;
   const mcq = question.type === "mcq";
 
@@ -370,24 +369,18 @@ function Mistake({
           The answer is <MathText text={result.correctAnswerDisplay} />.
         </h2>
       </header>
-      <section className="v-why">
-        <Why question={question} />
-      </section>
+      {/* The question comes before its reason, with every choice: the reason names them by letter */}
       <div className="v-question">
         {source}
         <div className="a-test-prompt font-reading">
           <MathText text={question.prompt} />
         </div>
-        {mcq && (
-          <>
-            <Answers question={question} submitted={yours} only={allChoices ? undefined : [question.correctAnswer, yours ?? ""]} />
-            {!allChoices && (
-              <button type="button" className="t-quiet" onClick={() => setAllChoices(true)}>
-                Show all choices
-              </button>
-            )}
-          </>
-        )}
+        {mcq && <Answers question={question} submitted={yours} />}
+      </div>
+      <section className="v-why">
+        <Why question={question} />
+      </section>
+      <div className="v-report">
         <ReportQuestion questionId={question.id} />
       </div>
     </article>

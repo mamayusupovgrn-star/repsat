@@ -42,7 +42,7 @@ describe("Stage 8 Completion, Summary & answer review", () => {
     vi.restoreAllMocks();
   });
 
-  it("renders ModuleSummaryScreen with score, pacing, Tools used, the map of answers, its review, and Take this set again", () => {
+  it("renders ModuleSummaryScreen with score, pacing, the map of answers, its review, and Take this set again", () => {
     const errorSpy = vi.spyOn(console, "error").mockImplementation(() => {});
     vi.useFakeTimers();
     vi.setSystemTime(new Date("2026-11-27T09:00:00.000Z"));
@@ -94,16 +94,9 @@ describe("Stage 8 Completion, Summary & answer review", () => {
       }),
     ).toBeInTheDocument();
 
-    // 2. Tools used (secondary recap)
-    expect(
-      screen.getByRole("heading", { level: 3, name: "Tools used" }),
-    ).toBeInTheDocument();
-    expect(screen.getByText(/Cross-outs:/i).parentElement).toHaveTextContent(
-      "Cross-outs: 1",
-    );
-    expect(
-      screen.getByText(/Flagged questions:/i).parentElement,
-    ).toHaveTextContent("Flagged questions: 1");
+    // 2. No recap of the tools: it had nothing to press
+    expect(screen.queryByRole("heading", { name: "Tools used" })).toBeNull();
+    expect(screen.queryByText(/Cross-outs:/i)).toBeNull();
 
     // 3. The map of answers
     const map = screen.getByRole("list", { name: "Your answers" });
@@ -265,11 +258,8 @@ describe("Stage 8 Completion, Summary & answer review", () => {
     ).toBeInTheDocument();
     expect(screen.getByText("1 of 22")).toBeInTheDocument();
     expect(screen.getByText("4.5%")).toBeInTheDocument();
-    expect(screen.getByText(/Calculator:/i).parentElement).toHaveTextContent(
-      "Calculator: Opened",
-    );
-    expect(
-      screen.getByText(/Reference Sheet:/i).parentElement,
-    ).toHaveTextContent("Reference Sheet: Not used");
+    // The recap of the tools is gone from the Math test's page too
+    expect(screen.queryByText(/Calculator:/i)).toBeNull();
+    expect(screen.queryByText(/Reference Sheet:/i)).toBeNull();
   });
 });

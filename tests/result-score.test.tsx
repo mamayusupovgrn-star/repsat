@@ -78,7 +78,6 @@ describe("the estimated score of a whole section, both modules", () => {
 });
 
 describe("the results page", () => {
-  const tools = { usedNavigation: false, highlightsCreated: 0, crossOutsUsed: 0, questionsFlagged: 0, calculatorOpened: false, referenceSheetOpened: false, gridInEntered: false };
   const show = (right: number, build?: string) => {
     const bank = getQuestionBank("rw", 1, build);
     const attempts = Object.fromEntries(
@@ -90,7 +89,7 @@ describe("the results page", () => {
     const result = scoreCompletedRun({ bank, timingMode: "timed", attempts, startedAtEpochMs: 0, submittedAtEpochMs: 60_000, expiredByTimer: false });
     render(
       <MemoryRouter>
-        <ModuleSummaryScreen result={result} questions={bank.questions} toolUsage={tools} onOneMoreRun={() => {}} onStart={() => {}} build={build} />
+        <ModuleSummaryScreen result={result} questions={bank.questions} onOneMoreRun={() => {}} onStart={() => {}} build={build} />
       </MemoryRouter>,
     );
   };

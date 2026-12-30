@@ -1078,7 +1078,6 @@ export function ExamRunPage({
             <ModuleSummaryScreen
               result={submissionResult}
               questions={bank.questions}
-              toolUsage={toolUsage}
               onOneMoreRun={onAgain}
               onStart={navigate}
               earlierRuns={earlierRuns}

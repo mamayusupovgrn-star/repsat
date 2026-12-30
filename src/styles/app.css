@@ -5537,6 +5537,19 @@ html:has(.t-break) {
   font-weight: 550;
 }
 
+/* The way into the mistakes, right under the score */
+.r-go {
+  display: flex;
+  margin-top: 20px;
+}
+
+@media (max-width: 760px) {
+  .r-go .a-btn {
+    flex: 1;
+    justify-content: center;
+  }
+}
+
 .r-facts {
   gap: 20px clamp(28px, 5vw, 48px);
   margin-top: 32px;
@@ -6133,6 +6146,8 @@ button.v-tile:active {
 .v-mistake {
   display: grid;
   grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  /* The last row takes what a long reason needs, so the report stays under the question */
+  grid-template-rows: auto auto auto 1fr;
   gap: 26px 48px;
   max-width: 1240px;
   margin: 0 auto;
@@ -6164,7 +6179,7 @@ button.v-tile:active {
   position: sticky;
   top: 24px;
   grid-column: 2;
-  grid-row: 2;
+  grid-row: 2 / span 3;
   align-self: start;
   margin-top: 0;
   padding: 28px 30px 30px;
@@ -6194,8 +6209,10 @@ button.v-tile:active {
   line-height: 1.65;
 }
 
-.v-question > .t-quiet {
-  margin-top: 8px;
+.v-report {
+  grid-column: 1;
+  grid-row: 3;
+  margin-top: -14px;
 }
 
 .v-end {
@@ -6705,12 +6722,25 @@ button.v-tile:active {
 
   .v-mistake {
     grid-template-columns: minmax(0, 1fr);
+    grid-template-rows: none;
     padding: 20px 20px 32px;
   }
 
-  .v-mistake > :is(header, .v-why, .v-question) {
+  /* On a phone the question is read first, then its reason: one column in that order */
+  .v-mistake > :is(header, .v-why, .v-question, .v-report) {
     grid-column: 1;
     grid-row: auto;
+  }
+
+  .v-mistake h2 {
+    font-size: 17px;
+    letter-spacing: 0;
+    line-height: 1.35;
+    text-wrap: wrap;
+  }
+
+  .v-report {
+    margin-top: 0;
   }
 
   .v-mistake .v-why {
