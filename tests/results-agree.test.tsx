@@ -145,7 +145,7 @@ describe("a missed daily question", () => {
     expect(todaysReviews(loadMistakes(), today)).toEqual({ ids: [], done: 0, waiting: 0 });
     cleanup();
     show("/app");
-    expect(screen.getByRole("link", { name: /Daily question/ })).toHaveTextContent("Back tomorrow");
+    expect(within(screen.getByRole("main")).getByRole("link", { name: /Daily question/ })).toHaveTextContent("Back tomorrow");
     expect(screen.queryByRole("link", { name: /^Mistakes ?\(done\)/ })).toBeNull();
   });
 });

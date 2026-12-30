@@ -136,6 +136,8 @@ export interface PracticePlayerProps {
   nextSkill?: PracticeResultsProps["nextSkill"];
   /** The skill whose lesson can be opened here (data/lessons.ts) */
   lesson?: string;
+  /** Under every question, after its explanation */
+  below?: ReactNode;
   /** Lists the questions by difficulty, with a way to a random one of a level */
   byLevel?: boolean;
   /** Questions of many skills: each one's skill is named only once it is checked, as the test never tells it */
@@ -166,7 +168,7 @@ const isAnswered = (answer: string | null | undefined) => Boolean(answer && answ
  * unchecked are graded when the set ends or is left, and unanswered ones are skipped.
  * A one-question set (the daily question) is Check, then finish.
  */
-export function PracticePlayer({ title, questions: given, onResult, onExit, finishLabel, after, memory, onFix, nextSkill, lesson, byLevel, mixed, draw }: PracticePlayerProps) {
+export function PracticePlayer({ title, questions: given, onResult, onExit, finishLabel, after, memory, onFix, nextSkill, lesson, below, byLevel, mixed, draw }: PracticePlayerProps) {
   const [drawn, setDrawn] = useState(given);
   const questions = draw ? drawn : given;
   const [remembered] = useState(() => {
@@ -698,6 +700,7 @@ export function PracticePlayer({ title, questions: given, onResult, onExit, fini
                 />
               </div>
             )}
+            {below}
           </>
         }
       />

@@ -50,7 +50,7 @@ describe("Today page", () => {
   it("greets the student and links the daily question", () => {
     renderAt("/app");
     expect(screen.getByRole("heading", { level: 1, name: /Good (morning|afternoon|evening)/ })).toBeInTheDocument();
-    expect(screen.getByRole("link", { name: /^Daily question/ })).toHaveAttribute("href", "/daily");
+    expect(within(screen.getByRole("main")).getByRole("link", { name: /^Daily question/ })).toHaveAttribute("href", "/daily");
     expect(screen.queryByText("No mistakes due")).toBeNull();
     expect(screen.getByRole("heading", { level: 2, name: "When is your SAT?" })).toBeInTheDocument();
   });

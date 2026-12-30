@@ -15,10 +15,20 @@ export function renderHomePage(): string {
   return renderToString(<RouterProvider router={createMemoryRouter(routes)} />);
 }
 
-/** The pages that are for reading (the lessons, the word list, About, Privacy and Terms) as HTML, by address, so they can be read before the app's code runs, or without it */
-export async function drawPages(): Promise<Record<string, string>> {
+/** The pages with something to read (the lessons, the word list, About, Privacy, Terms and what a skill's page says of the skill) as HTML, by address, so they can be read before the app's code runs, or without it */
+export const DRAWN_PATHS = [
+  "/words/list",
+  "/about",
+  "/privacy",
+  "/terms",
+  ...Object.keys(LESSONS).map((slug) => `/lessons/${slug}`),
+  // A skill's bar and its own lines. Its question waits for the browser, which knows where the student left off
+  ...CATALOG_TOPICS.map(({ slug }) => `/practice/topic/${slug}`),
+];
+
+export async function drawPages(paths = DRAWN_PATHS): Promise<Record<string, string>> {
   const drawn: Record<string, string> = {};
-  for (const path of ["/words/list", "/about", "/privacy", "/terms", ...Object.keys(LESSONS).map((slug) => `/lessons/${slug}`)]) {
+  for (const path of paths) {
     const router = createMemoryRouter(routes, { initialEntries: [path] });
     // The app's code, and the code that draws math
     if (!router.state.initialized) await new Promise<void>((ready) => router.subscribe(({ initialized }) => initialized && ready()));

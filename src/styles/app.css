@@ -409,6 +409,42 @@
   padding-left: 8px;
 }
 
+/* A row with its lesson beside it: two links on one line, under the same rules */
+.a-row-pair {
+  display: flex;
+  align-items: stretch;
+}
+
+.a-row-pair > .a-row {
+  flex: 1;
+  width: auto;
+  min-width: 0;
+}
+
+.a-row-lesson {
+  display: flex;
+  flex-shrink: 0;
+  align-items: center;
+  min-width: 44px;
+  padding-left: 18px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 15px;
+  text-decoration: underline;
+  text-decoration-color: var(--line-strong);
+  text-underline-offset: 4px;
+  transition: color 0.25s, text-decoration-color 0.25s;
+}
+
+.a-row-lesson:hover {
+  color: var(--ink);
+  text-decoration-color: currentColor;
+}
+
+.a-list > li:last-child .a-row-lesson {
+  border-bottom: 1px solid var(--line);
+}
+
 .a-row-text {
   flex: 1;
   min-width: 0;
@@ -989,6 +1025,60 @@ label.a-row {
 
 .l-two .a-row {
   min-height: 54px;
+}
+
+/* Every skill, in three columns of one width: one for Reading and Writing, two for Math, which has about twice as many */
+.l-two {
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  column-gap: 40px;
+}
+
+.l-two > [data-wide] {
+  grid-column: span 2;
+}
+
+/* Its rows run down a column and then into the next */
+.l-skill-list {
+  display: grid;
+  grid-auto-flow: column;
+  grid-auto-columns: minmax(0, 1fr);
+  grid-template-rows: repeat(var(--rows), auto);
+  column-gap: 40px;
+}
+
+/* The rules belong to the line here, so the last row of each column closes like the others */
+.l-skill-list > li {
+  margin-top: -1px;
+  border-block: 1px solid var(--line);
+}
+
+.l-two .l-skill-list > li :is(.a-row, .a-row-lesson) {
+  border: 0;
+}
+
+/* One height for a name of one line and of two, so the columns keep step */
+.l-two .l-skill-list .a-row {
+  gap: 12px;
+  min-height: 60px;
+  padding-block: 8px;
+}
+
+.l-skill-list .a-row-text {
+  line-height: 1.25;
+}
+
+.l-skill-list .a-row-lesson {
+  padding-left: 14px;
+}
+
+@media (max-width: 1000px) {
+  .l-two {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .l-two > [data-wide] {
+    grid-column: auto;
+  }
 }
 
 /* ---------- Footer ---------- */
@@ -3678,6 +3768,56 @@ html:has(.a-lesson-panel:modal) {
 
 /* The explanation comes in under the answers. It takes its place at once and only fades and rises: growing in
    height laid the whole page out again on every frame, and a slow phone answered Check half a second late. */
+/* In a page drawn at build time, where the question will be */
+.a-test-wait {
+  display: grid;
+  place-items: center;
+  min-height: 38svh;
+  color: var(--ink-soft);
+}
+
+/* ---------- A skill's own lines, under its question: quiet, so the question stays the page ---------- */
+.a-about {
+  margin-top: 56px;
+  padding-top: 20px;
+  border-top: 1px solid var(--line);
+  color: var(--ink-soft);
+  font-size: 15px;
+  line-height: 1.55;
+}
+
+.a-about h2 {
+  color: var(--ink);
+  font-size: 15px;
+  font-weight: 600;
+}
+
+.a-about p {
+  margin-top: 6px;
+}
+
+.a-about nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 22px;
+  margin-top: 6px;
+}
+
+/* The lesson has the first line to itself */
+.a-about nav > :first-child {
+  flex-basis: 100%;
+}
+
+.a-about nav > :first-child {
+  justify-content: flex-start;
+}
+
+.a-about nav span {
+  display: inline-flex;
+  align-items: center;
+  min-height: 44px;
+}
+
 .a-open {
   display: grid;
   grid-template-rows: 1fr;
@@ -6168,6 +6308,11 @@ button.v-tile:active {
   .l-why,
   .l-two {
     grid-template-columns: 1fr;
+  }
+
+  /* One skill to a line */
+  .l-skill-list {
+    display: block;
   }
 
   .l-why p {

@@ -50,6 +50,8 @@ describe("Public Pages & Routing", () => {
     const footer = screen.getByRole("contentinfo");
     expect(within(footer).getByText(TRADEMARK_DISCLAIMER)).toBeInTheDocument();
     expect(within(footer).getByText(COMPLEMENT_STATEMENT)).toBeInTheDocument();
+    // The daily question had no link from any page a search engine could read
+    expect(within(footer).getByRole("link", { name: "Daily question" })).toHaveAttribute("href", "/daily");
     expect(errorSpy).not.toHaveBeenCalled();
   });
 
