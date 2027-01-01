@@ -7,14 +7,16 @@ import { saveCompletedRun } from "../src/storage/storage-service";
 import { validRun } from "./sync-helpers";
 import { resetSync, setSync, SIGNED_IN, SIGNED_OUT } from "./sync-mock";
 
-const flags = vi.hoisted(() => ({ configured: true }));
+const flags = vi.hoisted(() => ({ configured: true, email: false }));
 
 vi.mock("../src/sync/runtime", async () => (await import("./sync-mock")).runtimeMock);
 vi.mock("../src/sync/config", () => ({
   get SYNC_CONFIGURED() {
     return flags.configured;
   },
-  EMAIL_SIGN_IN: false,
+  get EMAIL_SIGN_IN() {
+    return flags.email;
+  },
   SUPABASE_URL: "",
   SUPABASE_KEY: "",
 }));
@@ -31,6 +33,7 @@ function textAt(path: string): string {
 beforeEach(() => {
   resetSync();
   flags.configured = true;
+  flags.email = false;
   setSync(SIGNED_OUT);
 });
 
@@ -107,6 +110,33 @@ describe("what the site says once accounts exist", () => {
     expect(text).toContain("your account's ID");
   });
 
+  it("the Privacy page says how long things are kept, how to ask about them, the age for accounts and when it last changed", () => {
+    const text = textAt("/privacy");
+    expect(text).toMatch(/Last changed [A-Z][a-z]+ \d{1,2}, \d{4}/);
+    expect(text).toContain("How Long Things Are Kept");
+    expect(text).toContain("until you delete the account");
+    expect(text).toContain("Deleting your account doesn't remove feedback you sent");
+    expect(text).toContain("Asking About Your Data");
+    expect(text).toContain("Accounts are for students aged 13 and over");
+  });
+
+  it("the Privacy page names everything kept in the browser, not only the tests", () => {
+    const text = textAt("/privacy");
+    for (const kept of ["your mistakes list", "daily-question answers", "the words you learned", "the days you practiced", "your goal score", "your test date", "the name you go by"])
+      expect(text.slice(0, text.indexOf("If You Sign In"))).toContain(kept);
+  });
+
+  it("the Privacy page speaks of emailed codes only where they are offered", () => {
+    expect(textAt("/privacy")).not.toContain("emailed code");
+    cleanup();
+    flags.email = true;
+    expect(textAt("/privacy")).toContain("emailed code");
+  });
+
+  it("the sign-in card gives the age for accounts", () => {
+    expect(textAt("/account")).toContain("Accounts are for students aged 13 and over.");
+  });
+
   it("the share card says an account isn't needed, not that none exists", async () => {
     expect(await shareCardText()).toContain("Free digital SAT practice · no account needed");
     flags.configured = false;
@@ -152,6 +182,9 @@ describe("what the site says in a build without accounts", () => {
     expect(privacy).toContain("No account, no user database");
     // Supabase is still named once, for the feedback form; the accounts entry is the one that must be gone
     expect(privacy).not.toContain("accounts and the database");
+    expect(privacy).not.toMatch(/13 and over|delete the account|Deleting your account/);
+    // Feedback is kept and can be asked about either way
+    expect(privacy).toContain("Asking About Your Data");
     cleanup();
     expect(textAt("/terms")).not.toContain("13 and over");
     cleanup();

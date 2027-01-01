@@ -1,4 +1,5 @@
 import { useState } from "react";
+import { Link } from "react-router";
 import { DocLayout, DocSection } from "../components/layout/DocLayout";
 import { useInBrowser } from "../components/app/useInBrowser";
 import { usePageMeta } from "../components/app/usePageMeta";
@@ -7,7 +8,10 @@ import { countsAnswers, setCountsAnswers } from "../progress/question-counts";
 import { MAX_SAVED_RUNS } from "../storage/storage-schema";
 import { COUNT_URL } from "../config/counts";
 import { DESMOS_KEY } from "../config/desmos";
-import { SYNC_CONFIGURED } from "../sync/config";
+import { EMAIL_SIGN_IN, SYNC_CONFIGURED } from "../sync/config";
+
+/** Change it with the text below */
+const LAST_CHANGED = "January 1, 2027";
 
 /** What the site counts, and the switch that stops it */
 function AnswerCount() {
@@ -62,7 +66,7 @@ export function PrivacyPage() {
           <p>
             You can practice without registering or signing in, and you are then never asked for your name, email address,
             phone number or password. Accounts are optional: signing in adds one thing, keeping your progress on every
-            device you use.
+            device you use. Accounts are for students aged 13 and over. If you are younger, practice without one.
           </p>
         ) : (
           <p>
@@ -77,7 +81,10 @@ export function PrivacyPage() {
           Your in-progress practice test (answers, flags, cross-outs, highlights,
           notes and timer deadline) and up to your {MAX_SAVED_RUNS} most recent completed
           tests are stored in your browser&apos;s <code>localStorage</code> on
-          this device only.{" "}
+          this device only. So are your answers, marks and highlights in topic practice, your mistakes list and the ones
+          you learned, your daily-question answers, the words you learned, the days you practiced, your test date, your
+          goal score, the name you go by, what you said you want to get better at, and choices such as light or dark. The
+          browser also keeps a copy of the site&apos;s own files, so that it opens without a connection.{" "}
           {SYNC_CONFIGURED
             ? COUNT_URL
               ? "While you are signed out, none of this is sent to a server. Only a count without your name is, described below."
@@ -155,8 +162,8 @@ export function PrivacyPage() {
               <strong>Supabase:</strong> runs Repset&apos;s accounts and the database that holds signed-in students&apos;
               progress. It is contacted only when you open the Account page or are signed in
               {COUNT_URL ? ", and when an answer is counted" : ""}. If you choose Google
-              sign-in, Google confirms who you are; if you choose an emailed code, your address is passed to the service
-              that delivers that email.
+              sign-in, Google confirms who you are.
+              {EMAIL_SIGN_IN ? " If you choose an emailed code, your address is passed to the service that delivers that email." : ""}
             </li>
           )}
           {DESMOS_KEY && (
@@ -174,6 +181,41 @@ export function PrivacyPage() {
             is used only to fix problems and to reply to you.
           </li>
         </ul>
+      </DocSection>
+
+      <DocSection id="kept-heading" heading="How Long Things Are Kept">
+        <ul>
+          <li>
+            <strong>In your browser:</strong> until you clear it. Of finished tests, the {MAX_SAVED_RUNS} most recent are kept.
+          </li>
+          {SYNC_CONFIGURED && (
+            <li>
+              <strong>Your account and its saved progress:</strong> until you delete the account. An account you stop
+              using is not removed by itself.
+            </li>
+          )}
+          <li>
+            <strong>Feedback:</strong> until it is no longer needed to fix the problem or reply to you, or until you ask for
+            it to be removed.
+            {SYNC_CONFIGURED ? " Deleting your account doesn't remove feedback you sent, because feedback isn't linked to an account." : ""}
+          </li>
+          {COUNT_URL && (
+            <li>
+              <strong>Right and wrong totals:</strong> kept with no end date. They hold no names.
+            </li>
+          )}
+        </ul>
+      </DocSection>
+
+      <DocSection id="asking-heading" heading="Asking About Your Data">
+        <p>
+          To see, correct or remove what Repset holds about you, write through the <Link to="/feedback">feedback form</Link> and
+          leave your email address, so that you can get a reply.
+          {SYNC_CONFIGURED
+            ? " For an account, give the address you sign in with; you may be asked to show that the account is yours. If a child under 13 has made an account, a parent or guardian can ask for it to be removed in the same way."
+            : ""}
+        </p>
+        <p>Last changed {LAST_CHANGED}.</p>
       </DocSection>
     </DocLayout>
   );

@@ -39,6 +39,7 @@ export async function drawPages(paths = DRAWN_PATHS): Promise<Record<string, str
   return drawn;
 }
 
+// Both scripts below are allowed by their fingerprints in vercel.json: changing one means changing it there too (tests/hosting.test.ts)
 // The saved theme before first paint, so a dark homepage doesn't flash light (theme.ts takes over after)
 const THEME_SCRIPT = `<script>try{var t=localStorage.getItem(${JSON.stringify(THEME_STORAGE_KEY)})}catch(e){}document.documentElement.dataset.theme=t==="dark"||(t!=="light"&&matchMedia("(prefers-color-scheme: dark)").matches)?"dark":"light"</script>`;
 // Saved tests (/review/…) are answered with this file, and so is every address when offline: the drawn homepage only belongs on "/"

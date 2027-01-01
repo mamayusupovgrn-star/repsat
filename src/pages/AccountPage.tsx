@@ -273,7 +273,7 @@ export function AccountPage() {
 
           {alert}
           <p className="a-account-note">
-            Free. Practice works the same without an account. By signing in you agree to the <Link to="/terms">Terms</Link> and{" "}
+            Free. Practice works the same without an account. Accounts are for students aged 13 and over. By signing in you agree to the <Link to="/terms">Terms</Link> and{" "}
             <Link to="/privacy">Privacy</Link> pages.
           </p>
         </section>

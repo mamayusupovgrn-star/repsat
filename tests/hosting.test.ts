@@ -1,5 +1,7 @@
 import { afterEach, describe, expect, it, vi } from "vitest";
 import config from "../vercel.json";
+import indexHtml from "../index.html?raw";
+import { prerenderPages, prerenderIndexHtml } from "../src/prerender";
 
 afterEach(() => {
   vi.unstubAllEnvs();
@@ -14,6 +16,28 @@ describe("the live site's settings", () => {
     expect(sent["Content-Security-Policy"]).toContain("frame-ancestors 'none'");
     expect(sent["X-Content-Type-Options"]).toBe("nosniff");
     expect(sent["Referrer-Policy"]).toBe("strict-origin-when-cross-origin");
+    expect(sent["Permissions-Policy"]).toBe("camera=(), microphone=(), geolocation=(), payment=()");
+  });
+
+  it("let a page run only the site's own code and the calculator's, and send only to the site and its database", () => {
+    const rule = config.headers.find(({ source }) => source === "/(.*)")!.headers.find(({ key }) => key === "Content-Security-Policy")!.value;
+    const allowed = Object.fromEntries(rule.split("; ").map((part) => [part.split(" ")[0], part.split(" ").slice(1)]));
+    expect(allowed["default-src"]).toEqual(["'self'"]);
+    // The calculator builds some of its code as it runs, so that is allowed; code written into a page is not
+    expect(allowed["script-src"].filter((from) => !from.startsWith("'sha256-"))).toEqual(["'self'", "'unsafe-eval'", "https://www.desmos.com"]);
+    expect(allowed["connect-src"]).toEqual(["'self'", "https://qkbopfbheomwyezhrqld.supabase.co"]);
+    expect(allowed["frame-src"]).toEqual(["'none'"]);
+  });
+
+  it("know every script written into the site's pages: a changed one would be blocked on the live site", async () => {
+    const rule = config.headers.find(({ source }) => source === "/(.*)")!.headers.find(({ key }) => key === "Content-Security-Policy")!.value;
+    const pages = [prerenderIndexHtml(indexHtml), ...Object.values(prerenderPages(indexHtml))];
+    const scripts = new Set(pages.flatMap((page) => [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(([, code]) => code)));
+    expect(scripts.size).toBe(2);
+    const mark = async (code: string) => `'sha256-${btoa(String.fromCharCode(...new Uint8Array(await crypto.subtle.digest("SHA-256", new TextEncoder().encode(code)))))}'`;
+    const marks = await Promise.all([...scripts].map(mark));
+    // Exactly these: one that is no longer used must not stay allowed
+    expect(rule.match(/'sha256-[^']+'/g)?.sort()).toEqual(marks.sort());
   });
 
   it("run the visit that keeps the accounts service awake, several times a day, with no public address", () => {
