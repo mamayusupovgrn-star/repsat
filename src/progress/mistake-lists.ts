@@ -5,7 +5,7 @@ import { loadMistakes, reviewIds, setAside, todaysReviews, type MistakeEntry } f
 /** What the two pages about mistakes show. The loader (page-questions.ts) downloads just that text before they open. */
 
 /** Shown of a part until the rest are asked for. Today's part starts with the ones Today asks for instead. */
-const FIRST = 10;
+const FIRST = 6;
 
 export interface MistakeRow {
   id: string;

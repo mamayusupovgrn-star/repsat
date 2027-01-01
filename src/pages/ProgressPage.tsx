@@ -38,19 +38,21 @@ export function ProgressPage() {
 
   return (
     <div className="a-page a-progress-page">
-      <div className="a-page-head">
-        <div>
+      <div className="a-scene">
+        <header>
           <h1 className="a-h1">Progress</h1>
           <p className="a-lede">Built from the tests and practice saved {signedIn ? "to your account" : "in this browser"}.</p>
-        </div>
+        </header>
+        <ScoreCard history={buildScoreHistory(runs, tests)} />
       </div>
 
-      <ScoreCard history={buildScoreHistory(runs, tests)} />
       <TopicMap rows={buildTopicMap(runs, practice, daily, today)} />
       <MistakeRings />
       <StatsRow stats={{ ...stats, runs: entries.filter(isTaken).length, seconds: stats.seconds + practiceSeconds(practice) }} streak={streak.current} />
-      <ActivityCalendar log={log} today={today} longest={streak.longest} />
-      <RecentRunsList tests={entries} onRequestClear={() => setClearDialogOpen(true)} />
+      <div className="a-cols">
+        <ActivityCalendar log={log} today={today} longest={streak.longest} />
+        <RecentRunsList tests={entries} onRequestClear={() => setClearDialogOpen(true)} />
+      </div>
 
       <ConfirmDialog
         isOpen={clearDialogOpen}

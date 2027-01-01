@@ -1,6 +1,5 @@
 import { useEffect, useState } from "react";
 import { Link } from "react-router";
-import { Liquid } from "../components/app/Liquid";
 import { LessonLink } from "../components/app/LessonLink";
 import { Row } from "../components/app/Row";
 import { TopBar } from "../components/app/TopBar";
@@ -16,6 +15,9 @@ const skillsOf = (section: string) =>
   CATALOG_TOPICS.filter((topic) => topic.section === section).sort((a, b) => lessonName(a).localeCompare(lessonName(b)));
 const RW = skillsOf("rw");
 const MATH = skillsOf("math");
+
+/** The liquid climbs as a missed question comes back: from the first try on the left to learned on the right */
+const CLIMB = "M-2 86C10 84 20 86 32 70S52 50 64 38 82 9 102 7V130H-2Z";
 
 /** The first button. A returning student goes on with their last skill, known only once the page is in their browser */
 function StartButton() {
@@ -56,23 +58,31 @@ export function HomePage() {
       </TopBar>
 
       <main id="main" tabIndex={-1}>
-        <section className="l-hero">
+        <section className="l-hero a-scene">
           <h1>SAT practice, one question at a time.</h1>
           <p>Choose a skill, answer, and see why. The ones you miss come back until you know them.</p>
-          <StartButton />
-          <Link to="/practice#test" className="a-link">
-            Take a full practice test
-          </Link>
-          <div className="l-bars" aria-hidden="true">
-            {[0.2, 0.52, 0.86].map((level) => (
-              <i key={level}>
-                <Liquid level={level} />
-              </i>
-            ))}
+          <div className="l-acts">
+            <StartButton />
+            <Link to="/practice#test" className="a-link">
+              Take a full practice test
+            </Link>
+          </div>
+          {/* Plain boxes rise and swell, and the drawings stand still in them, as on Progress */}
+          <div className="a-tide l-climb" aria-hidden="true">
+            <span className="a-tide-water">
+              <span className="a-tide-swell">
+                <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                  <path d={CLIMB} />
+                </svg>
+              </span>
+              <svg viewBox="0 0 100 100" preserveAspectRatio="none">
+                <path d={CLIMB} />
+              </svg>
+            </span>
           </div>
         </section>
 
-        <section className="l-why" aria-labelledby="why-heading">
+        <section className="l-why a-scene" aria-labelledby="why-heading">
           <h2 id="why-heading" className="sr-only">
             When a missed question comes back
           </h2>

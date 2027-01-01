@@ -95,7 +95,7 @@ export function WordListPage() {
 
   return (
     <div className="a-page wl">
-      <header>
+      <header className="a-scene">
         <h1 className="a-h1">{WORDS.length} SAT words</h1>
         <p className="a-lede">Each with a short meaning and a sentence.</p>
         <Link to="/words" state={{ from: "/words/list" }} className="a-btn a-btn-primary">

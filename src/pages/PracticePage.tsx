@@ -43,10 +43,13 @@ export function PracticePage() {
   return (
     <>
       <div className="a-page">
-        <h1 className="a-h1">Practice</h1>
-        {resumeBanner}
+        <div className="a-scene">
+          <h1 className="a-h1">Practice</h1>
+          {resumeBanner}
+        </div>
 
-        <div className="pr-tabs">
+        {/* A row of its own, green too: inside the part above it would leave the screen with it */}
+        <div className="pr-tabs a-scene">
           <div className="pr-seg-scroll">
             <nav aria-label="Ways to practice" className="pr-seg" style={{ "--n": TABS.length, "--s": active } as React.CSSProperties}>
               {TABS.map(({ hash: to, label }, i) => (
@@ -58,7 +61,7 @@ export function PracticePage() {
           </div>
         </div>
 
-        <div key={tab} ref={content} className="pr-tab">
+        <div key={tab} ref={content} className="pr-tab a-wide">
           {tab === "#skills" && <TopicList runs={runs} />}
           {tab === "#modules" && <ModulePicker onStartModule={start} runs={runs} />}
           {tab === "#test" && <PracticeTestCard onStart={start} />}

@@ -1,14 +1,12 @@
 import type { CSSProperties } from "react";
 import { Link } from "react-router";
 import { SECTION_DOMAINS, topicLink, type Tally, type TopicRow } from "../../progress/stats";
-import { Liquid } from "../app/Liquid";
 import { DIFFICULTY, LEVELS } from "../practice/difficulty";
 
 /** Progress before any topic was answered: where to begin */
 function FirstStep() {
   return (
-    <section className="a-panel a-next" aria-labelledby="first-title">
-      <Liquid level={0} />
+    <section className="a-panel a-deep a-next" aria-labelledby="first-title">
       <div>
         <h2 id="first-title" className="a-panel-title">
           Start with one topic
@@ -73,48 +71,50 @@ export function TopicMap({ rows }: { rows: TopicRow[] }) {
   return (
     <>
       {rows.length === 0 && <FirstStep />}
-      {SECTION_DOMAINS.map(({ title, domains }) => {
-        const tried = rows.filter((row) => domains.includes(row.domain)).map((row) => row.domain);
-        return (
-          <section key={title} className="a-card a-map-card" aria-label={`${title} topics`}>
-            <h2 className="a-h2">{title}</h2>
-            <div className="a-map-scroll">
-              <table className="a-map a-num">
-                <thead>
-                  <tr>
-                    <th scope="col">
-                      <span className="sr-only">Topic</span>
-                    </th>
-                    {LEVELS.map((level) => (
-                      <th key={level} scope="col">
-                        {DIFFICULTY[level]}
+      <div className="a-cols">
+        {SECTION_DOMAINS.map(({ title, domains }) => {
+          const tried = rows.filter((row) => domains.includes(row.domain)).map((row) => row.domain);
+          return (
+            <section key={title} className="a-card a-map-card" aria-label={`${title} topics`}>
+              <h2 className="a-h2">{title}</h2>
+              <div className="a-map-scroll">
+                <table className="a-map a-num">
+                  <thead>
+                    <tr>
+                      <th scope="col">
+                        <span className="sr-only">Topic</span>
                       </th>
-                    ))}
-                  </tr>
-                </thead>
-                <tbody>
-                  {[...new Set([...tried, ...domains])].map((domain) => {
-                    const row = rows.find((r) => r.domain === domain);
-                    return (
-                      <tr key={domain}>
-                        <th scope="row">
-                          <Link to={topicLink(domain)}>{domain}</Link>
-                          <small>
-                            <Lately row={row} />
-                          </small>
+                      {LEVELS.map((level) => (
+                        <th key={level} scope="col">
+                          {DIFFICULTY[level]}
                         </th>
-                        {LEVELS.map((level) => (
-                          <LevelCell key={level} {...(row?.levels[level] ?? UNTRIED)} />
-                        ))}
-                      </tr>
-                    );
-                  })}
-                </tbody>
-              </table>
-            </div>
-          </section>
-        );
-      })}
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {[...new Set([...tried, ...domains])].map((domain) => {
+                      const row = rows.find((r) => r.domain === domain);
+                      return (
+                        <tr key={domain}>
+                          <th scope="row">
+                            <Link to={topicLink(domain)}>{domain}</Link>
+                            <small>
+                              <Lately row={row} />
+                            </small>
+                          </th>
+                          {LEVELS.map((level) => (
+                            <LevelCell key={level} {...(row?.levels[level] ?? UNTRIED)} />
+                          ))}
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
+            </section>
+          );
+        })}
+      </div>
       {rows.length > 0 && (
         <p className="a-sub a-map-note">
           The greener a box, the stronger you are there.

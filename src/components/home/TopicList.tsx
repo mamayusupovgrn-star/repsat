@@ -1,5 +1,7 @@
 import { LessonLink } from "../app/LessonLink";
 import { Row } from "../app/Row";
+import { SkillBar } from "../app/SkillBar";
+import { lessonName } from "../../config/pages";
 import { RandomPiles } from "./RandomPiles";
 import { WordsCard } from "./WordsCard";
 import { POOL_TOPICS } from "../../data/pool";
@@ -32,12 +34,15 @@ export function TopicList({ runs }: { runs: CompletedRunRecord[] }) {
                 const progress = `${done} of ${topic.questions.length} done`;
                 const own = tallySkill(topic, graded);
                 const right = own.attempted > 0 && rightText(own);
+                // Two answers say too little for a percentage
+                const bar = own.attempted > 2 && <SkillBar pct={Math.round((own.correct / own.attempted) * 100)} />;
+                const questions = `${topic.questions.length} questions`;
                 return (
                   <li key={topic.slug} className="a-row-pair">
                     <Row
-                      title={topic.skill}
-                      note={right}
-                      side={done > 0 ? progress : `${topic.questions.length} questions`}
+                      title={lessonName(topic)}
+                      note={done > 0 ? progress : right ? questions : undefined}
+                      side={bar || right || questions}
                       to={`/practice/topic/${topic.slug}`}
                       label={[`Practice ${topic.skill}`, done > 0 && progress, right].filter(Boolean).join(", ")}
                     />
@@ -53,9 +58,11 @@ export function TopicList({ runs }: { runs: CompletedRunRecord[] }) {
   ));
   return (
     <>
-      <RandomPiles />
-      <WordsCard />
-      {sections}
+      <div className="a-scene pr-ways">
+        <RandomPiles />
+        <WordsCard />
+      </div>
+      <div className="a-cols">{sections}</div>
     </>
   );
 }

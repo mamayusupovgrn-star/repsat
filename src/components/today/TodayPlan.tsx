@@ -1,7 +1,6 @@
 import { Link } from "react-router";
 import { Check } from "lucide-react";
-import { isDone, type PlanStep } from "../../progress/day-plan";
-import { Liquid } from "../app/Liquid";
+import { isDone, planTotals, type PlanStep } from "../../progress/day-plan";
 
 /** A link, or a button for a test that may have to ask first */
 function Go({ step, onRun, className, children }: { step: PlanStep; onRun: (url: string) => void; className: string; children: React.ReactNode }) {
@@ -20,15 +19,13 @@ function Go({ step, onRun, className, children }: { step: PlanStep; onRun: (url:
   );
 }
 
-/** All of today in one box: its parts in order, and one button that goes on with the next. It fills up question by question, word by word. */
+/** All of today: its parts in order, and one button that goes on with the next */
 export function TodayPlan({ steps, onRun }: { steps: PlanStep[]; onRun: (url: string) => void }) {
   const next = steps.find((step) => !isDone(step));
-  const total = steps.reduce((sum, step) => sum + step.total, 0);
-  const done = steps.reduce((sum, step) => sum + Math.min(step.done, step.total), 0);
+  const { done, total } = planTotals(steps);
 
   return (
-    <section className="a-panel a-next a-day" aria-labelledby="next-title">
-      <Liquid level={done / total} />
+    <section className="a-next a-day" aria-labelledby="next-title">
       <div>
         <p className="a-sub a-num">{`${done} of ${total} done`}</p>
         <h2 id="next-title" className="a-panel-title">

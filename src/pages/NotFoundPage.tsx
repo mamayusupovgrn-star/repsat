@@ -6,7 +6,7 @@ export function NotFoundPage() {
   usePageMeta(NOT_FOUND_TITLE);
   return (
     <div className="a-page a-doc">
-      <header>
+      <header className="a-scene">
         <h1 className="a-h1">Page Not Found</h1>
         <p className="a-lede">The page you requested does not exist or may have been moved.</p>
       </header>

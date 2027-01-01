@@ -193,6 +193,12 @@
     animation: uiFade 0.4s var(--move) 0.09s backwards;
   }
 
+  /* The green is there at once and what it holds comes in by itself (.a-scene > *): fading in the whole page
+     let the white behind it through between two green pages */
+  .ui-route-enter:has(.a-page > .a-scene) {
+    animation: none;
+  }
+
   /* A phone takes no picture of the old screen (PageTransition), so nothing has to lift away first */
   @media (max-width: 760px) {
     .ui-route-enter {

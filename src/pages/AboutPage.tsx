@@ -190,7 +190,7 @@ export function AboutPage() {
 
       <LegalDisclaimer variant="inline" />
 
-      <section aria-labelledby="about-start-heading" className="a-panel">
+      <section aria-labelledby="about-start-heading" className="a-panel a-deep">
         <h2 id="about-start-heading" className="a-panel-title">
           Start with four questions.
         </h2>

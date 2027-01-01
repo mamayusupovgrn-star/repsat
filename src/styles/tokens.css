@@ -3,9 +3,12 @@
  * tint for panels, and lime as the liquid that fills them and the mark of something done.
  * Every component uses these names, never raw hex. They are declared again on .theme-auto so the
  * aliases at the end pick up the dark values there. The timed test stays light, like test day.
+ * .a-scene is the deep green every page opens in: what stands in it takes its colours from here.
  */
 :root,
-.theme-auto {
+.theme-auto,
+.a-scene,
+.a-deep {
   --ground: #ffffff;
   --surface: #ffffff;
   --surface-2: #f5f6f7;
@@ -26,6 +29,9 @@
   --tint-2: #d9efbf;
   --wave: #b8f23a;
   --wave-soft: #d3f88a;
+  /* Words on the liquid, dark by day and by night */
+  --on-wave: #15181c;
+  --on-wave-soft: #33401a;
   --go: #6fae0b;
 
   --color-success-text: #2f7d1f;
@@ -100,4 +106,54 @@
   --color-hl-blue: rgba(110, 150, 255, 0.32);
   --color-hl-pink: rgba(255, 110, 170, 0.3);
   --color-hl-green: rgba(80, 200, 130, 0.28);
+}
+
+/* The deep green scene at the top of a page, the same by day and by night but for how bright it is.
+   .a-deep is a card of that green, further down. */
+.a-scene,
+.a-deep {
+  color-scheme: dark;
+  --ground: #0e5a3c;
+  --surface: #0e5a3c;
+  --surface-2: #1a6347;
+  --surface-3: #2a7056;
+  --ink: #ffffff;
+  --ink-soft: #c9e0d3;
+  --line: #2f7359;
+  --line-strong: #9cc4b1;
+  --track: #2f7359;
+  --thumb: #ffffff;
+  --on-ink: #0e5a3c;
+  --glass: #0e5a3c;
+  --go: #b8f23a;
+  --brand: #b8f23a;
+  --on-brand: #15181c;
+  --tint: #1a6347;
+  --tint-2: #2a7056;
+  --color-success-text: #b8f23a;
+  --color-success-bg: #1a6347;
+  --color-error-text: #ffc9c2;
+  --color-error-bg: #1a6347;
+  --color-warning-text: #ffdf9a;
+  --color-warning-bg: #1a6347;
+}
+
+[data-theme="dark"] .a-scene,
+[data-theme="dark"] .a-deep {
+  --ground: #0a3121;
+  --surface: #0a3121;
+  --surface-2: #143c2b;
+  --surface-3: #1e4a37;
+  --line: #214d3a;
+  --line-strong: #7fa996;
+  --track: #255240;
+  --on-ink: #0a3121;
+  --glass: #0a3121;
+  --tint: #143c2b;
+  --tint-2: #1e4a37;
+  --wave: #a3d936;
+  --wave-soft: #7fae2f;
+  --color-success-bg: #143c2b;
+  --color-error-bg: #143c2b;
+  --color-warning-bg: #143c2b;
 }

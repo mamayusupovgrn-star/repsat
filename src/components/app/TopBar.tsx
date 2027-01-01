@@ -1,4 +1,4 @@
-import { type CSSProperties, type ReactNode } from "react";
+import { type CSSProperties, type ReactNode, useEffect } from "react";
 import { Link, NavLink, useLocation } from "react-router";
 import { BookOpen, CalendarCheck, ChartColumn, RotateCcw } from "lucide-react";
 import { SITE_NAME } from "../../config/site";
@@ -12,13 +12,25 @@ const NAV_ITEMS = [
   { to: "/progress", label: "Progress", Icon: ChartColumn },
 ] as const;
 
+/** The green of .a-scene by day. A phone paints its own bar, above the page, with it. */
+const GREEN = "#0e5a3c";
+
 /** The bar on every page, the homepage included. On phones its menu becomes a tab bar at the bottom. */
 export function TopBar({ home, dueCount = 0, children }: { home: string; dueCount?: number; children?: ReactNode }) {
   const { pathname } = useLocation();
   const activeIndex = NAV_ITEMS.findIndex(({ to }) => (to === "/app" ? pathname === to : pathname.startsWith(to)));
 
+  // The pages with a question have no green bar, so theirs goes back to plain
+  useEffect(() => {
+    const before = [...document.querySelectorAll<HTMLMetaElement>('meta[name="theme-color"]')].map((meta) => [meta, meta.content] as const);
+    for (const [meta] of before) meta.content = GREEN;
+    return () => {
+      for (const [meta, content] of before) meta.content = content;
+    };
+  }, []);
+
   return (
-    <header className="a-top">
+    <header className="a-top a-scene">
       <Link to={home} className="a-wordmark" aria-label={`${SITE_NAME} home`}>
         <BrandMark size={24} />
         <span>{SITE_NAME}</span>

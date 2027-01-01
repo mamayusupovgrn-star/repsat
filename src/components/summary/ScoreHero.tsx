@@ -25,7 +25,7 @@ export function ScoreHero({ label, correct, total, estimate, fresh, scoreTransit
   if (total > 0 && correct / total >= MEDAL_SHARE) {
     const perfect = correct === total;
     return (
-      <div className="a-panel r-hero r-hero-medal" data-fresh={fresh}>
+      <div className="a-panel a-deep r-hero r-hero-medal" data-fresh={fresh}>
         <Medal face={estimate ? String(estimate.score) : `${correct}/${total}`} perfect={perfect} arrive={fresh} />
         <p className="r-word">{perfect ? "Perfect" : "Outstanding"}</p>
         {estimate && <p className="sr-only">{estimate.score}</p>}
@@ -36,7 +36,7 @@ export function ScoreHero({ label, correct, total, estimate, fresh, scoreTransit
   }
 
   return (
-    <div className="a-panel r-hero" data-fresh={fresh}>
+    <div className="a-panel a-deep r-hero" data-fresh={fresh}>
       <Liquid level={estimate && lowest ? (estimate.score - lowest) / (estimate.outOf - lowest) : total > 0 ? correct / total : 0} />
       <p className="r-label">{label}</p>
       <ViewTransition name={scoreTransitionName} share="auto" default="none">

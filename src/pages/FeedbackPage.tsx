@@ -57,12 +57,10 @@ export function FeedbackPage() {
 
   return (
     <div className="a-page a-account">
-      <div className="a-page-head">
-        <div>
-          <h1 className="a-h1">Send feedback</h1>
-          <p className="a-lede">A wrong answer, something broken, or an idea: say it here. No sign-in needed.</p>
-        </div>
-      </div>
+      <header className="a-scene">
+        <h1 className="a-h1">Send feedback</h1>
+        <p className="a-lede">A wrong answer, something broken, or an idea: say it here. No sign-in needed.</p>
+      </header>
 
       {stage === "sent" ? (
         <section className="a-card a-account-card" role="status">

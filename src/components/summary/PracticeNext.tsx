@@ -21,7 +21,7 @@ export function PracticeNext({ answers }: { answers: Array<{ questionId: string;
   const where = !skill ? "" : skill.missed === most.missed ? `, in ${skill.skill}` : `, ${skill.missed} of them in ${skill.skill}`;
 
   return (
-    <section aria-labelledby="practice-next" className="a-panel r-next">
+    <section aria-labelledby="practice-next" className="a-panel a-deep r-next">
       <div>
         <h2 id="practice-next" className="a-h2">
           Practice next

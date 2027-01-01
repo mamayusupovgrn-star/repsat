@@ -225,7 +225,7 @@ describe("a pile of mistakes", () => {
     app.open("/mistakes");
     const aside = await screen.findByRole("region", { name: "Set aside" });
     expect(here()).toBeLessThanOrEqual(45);
-    expect(within(aside).getAllByRole("listitem")).toHaveLength(10);
+    expect(within(aside).getAllByRole("listitem")).toHaveLength(6);
     fireEvent.click(within(aside).getByRole("button", { name: /^See all/ }));
     expect(within(aside).getByRole("button", { name: "Loading…" })).toHaveAttribute("aria-busy", "true");
     expect(await within(aside).findByRole("button", { name: "Show fewer" })).toBeInTheDocument();

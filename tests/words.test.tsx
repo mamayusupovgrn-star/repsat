@@ -315,17 +315,17 @@ describe("words in Today's practice", () => {
 
 describe("the word cards on Practice", () => {
   const card = () => screen.getByRole("link", { name: /Word cards/ });
-  const level = () => Number(card().querySelector<HTMLElement>(".a-liquid")!.style.getPropertyValue("--fill"));
+  const level = () => Number(card().querySelector<HTMLElement>(".a-bar > span")!.style.getPropertyValue("--pct").replace("%", ""));
 
   it("tell how many words are learned, and fill with them", () => {
     show("/practice");
-    expect(card()).toHaveAccessibleName("Words Word cards 10 a day 0 of 400 learned");
+    expect(card()).toHaveAccessibleName("Words Word cards 10 a day, 0 of 400 learned");
     const empty = level();
     // Known at first sight is learned, a miss isn't
     for (const name of first.slice(0, 100)) answerWord(name, true, NOW);
     answerWord(first[100], false, NOW);
     show("/practice");
-    expect(card()).toHaveAccessibleName("Words Word cards 10 a day 100 of 400 learned");
+    expect(card()).toHaveAccessibleName("Words Word cards 10 a day, 100 of 400 learned");
     expect(level()).toBeGreaterThan(empty);
   });
 

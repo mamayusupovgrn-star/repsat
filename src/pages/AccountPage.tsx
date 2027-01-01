@@ -174,12 +174,10 @@ export function AccountPage() {
   if (!sync.configured) {
     return (
       <div className="a-page a-account">
-        <div className="a-page-head">
-          <div>
-            <h1 className="a-h1">Accounts aren't set up yet</h1>
-            <p className="a-lede">Your practice is saved in this browser, and everything works without an account.</p>
-          </div>
-        </div>
+        <header className="a-scene">
+          <h1 className="a-h1">Accounts aren't set up yet</h1>
+          <p className="a-lede">Your practice is saved in this browser, and everything works without an account.</p>
+        </header>
         <div>
           <Link to="/app" className="a-btn a-btn-primary">
             Back to practice
@@ -192,7 +190,7 @@ export function AccountPage() {
   if (!sync.signedIn) {
     return (
       <div className="a-page a-account">
-        <section className="a-signin" aria-labelledby={signInId}>
+        <section className="a-scene a-signin" aria-labelledby={signInId}>
           <h1 id={signInId} className="a-signin-title">
             Sign in to keep your progress
           </h1>
@@ -309,7 +307,7 @@ export function AccountPage() {
 
   return (
     <div className="a-page a-account">
-      <header className="a-me">
+      <header className="a-scene a-me">
         <h1 className="sr-only">Account</h1>
         <span className="a-me-pic" aria-hidden="true">
           {initials(name, sync.email ?? "")}

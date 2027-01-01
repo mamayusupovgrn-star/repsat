@@ -65,56 +65,59 @@ export function MistakesPage() {
 
   return (
     <div className="a-page">
-      <div className="a-page-head">
-        <div>
+      <div className="a-scene">
+        <header>
           <h1 className="a-h1">Mistakes</h1>
           <p className="a-lede">
             {piledUp
               ? "Get a question right three times and it's learned. You work on about 40 at a time. When you learn one, a new one joins."
               : `A miss comes back ${missReturns(view.today) === "in a day or two" ? "in a day or two" : "the next day"}, 3 days later, then 7 days after that. Get it right all three times and it's learned.`}
           </p>
+        </header>
+
+        <div className="m-top">
+          <section className="a-next" aria-label="Due today">
+            <div>
+              <p className="a-panel-title a-num">{live.length > 0 ? aside > 0 ? `${live.length - aside} active` : `${due.length} due today` : view.learned.length > 0 ? "All caught up" : "Nothing to review yet"}</p>
+              <p className="a-sub a-num">
+                {live.length > 0
+                  ? `${aside > 0 ? `${aside} set aside` : `${live.length} in your queue`}${due.length > (finished ? 0 : enough) ? ` · ${calm}` : ""}`
+                  : `${view.learned.length > 0 ? "New misses" : "Questions you miss"} in tests, topic practice or the daily question come back here.`}
+                {due.length === 0 && next && ` · next review ${dayLabel(next, "short")}`}
+              </p>
+              {due.length === 0 && live.length > 0 && (
+                <p className="a-sub">Practicing early doesn't change when a question comes back.</p>
+              )}
+            </div>
+            <div className="a-due-actions">
+              {due.length > 0 ? (
+                SECTIONS.filter((s) => dueIn(s.id) > 0).map((s) => (
+                  <Link key={s.id} to={`/mistakes/review?section=${s.id}`} className="a-btn a-btn-primary">
+                    Review {s.label} ({dueIn(s.id)})
+                  </Link>
+                ))
+              ) : live.length > 0 ? (
+                <Link to="/mistakes/review?early=1" className="a-btn a-btn-ghost">
+                  Practice early
+                </Link>
+              ) : (
+                <Link to="/practice" className="a-btn a-btn-primary">
+                  Choose a skill
+                </Link>
+              )}
+            </div>
+          </section>
+          {view.learned.length > 0 && (
+            <section className="a-score-part" aria-label="Learned">
+              <p className="r-score-num">{view.learned.length}</p>
+              <p>{live.length > 0 ? `learned, ${live.length} still coming back` : "learned, none left to review"}</p>
+            </section>
+          )}
         </div>
       </div>
-
-      <div className={view.learned.length > 0 ? "a-score" : undefined}>
-        <section className="a-panel a-next" aria-label="Due today">
-          <div>
-            <p className="a-panel-title a-num">{live.length > 0 ? aside > 0 ? `${live.length - aside} active` : `${due.length} due today` : view.learned.length > 0 ? "All caught up" : "Nothing to review yet"}</p>
-            <p className="a-sub a-num">
-              {live.length > 0
-                ? `${aside > 0 ? `${aside} set aside` : `${live.length} in your queue`}${due.length > (finished ? 0 : enough) ? ` · ${calm}` : ""}`
-                : `${view.learned.length > 0 ? "New misses" : "Questions you miss"} in tests, topic practice or the daily question come back here.`}
-              {due.length === 0 && next && ` · next review ${dayLabel(next, "short")}`}
-            </p>
-            {due.length === 0 && live.length > 0 && (
-              <p className="a-sub">Practicing early doesn't change when a question comes back.</p>
-            )}
-          </div>
-          <div className="a-due-actions">
-            {due.length > 0 ? (
-              SECTIONS.filter((s) => dueIn(s.id) > 0).map((s) => (
-                <Link key={s.id} to={`/mistakes/review?section=${s.id}`} className="a-btn a-btn-primary">
-                  Review {s.label} ({dueIn(s.id)})
-                </Link>
-              ))
-            ) : live.length > 0 ? (
-              <Link to="/mistakes/review?early=1" className="a-btn a-btn-ghost">
-                Practice early
-              </Link>
-            ) : (
-              <Link to="/practice" className="a-btn a-btn-primary">
-                Choose a skill
-              </Link>
-            )}
-          </div>
-        </section>
-        {view.learned.length > 0 && (
-          <section className="a-panel a-score-part" aria-label="Learned">
-            <Liquid level={view.learned.length / (view.learned.length + live.length)} />
-            <p className="r-score-num">{view.learned.length}</p>
-            <p>{live.length > 0 ? `learned, ${live.length} still coming back` : "learned, none left to review"}</p>
-          </section>
-        )}
+      {/* As full as the mistakes so far are learned */}
+      <div className="a-scene a-foot">
+        <Liquid level={view.learned.length / Math.max(1, view.learned.length + live.length)} />
       </div>
 
       {view.learned.length > 0 && (

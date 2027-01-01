@@ -499,7 +499,7 @@ describe("the weakest skills", () => {
     show("/app");
     const links = within(card()).getAllByRole("link").filter((link) => link.textContent !== "All skills");
     expect(links.map((link) => link.getAttribute("href"))).toEqual(["linear-functions", "transitions", "inferences"].map((slug) => `/practice/topic/${slug}`));
-    expect(links[0]).toHaveTextContent("Linear functions40%4 of 10 right");
+    expect(links[0]).toHaveTextContent("Linear functions4 of 10 right40%");
     expect(within(card()).getByRole("link", { name: "All skills" })).toHaveAttribute("href", "/practice#skills");
   });
 
@@ -509,7 +509,7 @@ describe("the weakest skills", () => {
     for (const number of [1, 2, 3] as const) saveCompletedRun(mathSet(number, [systems]));
     show("/app");
     expect(within(card()).getAllByRole("listitem")).toHaveLength(1);
-    expect(card()).toHaveTextContent("Systems of two linear equations in two variables0%0 of 6 right");
+    expect(card()).toHaveTextContent("Systems of linear equations0 of 6 right0%");
     expect(steps()[1]).toBe("Systems of two linear equations in two variables10 questions");
     show("/practice");
     expect(screen.getByRole("link", { name: /^Practice Systems of two linear equations/ })).toHaveAccessibleName(/, 0% right$/);

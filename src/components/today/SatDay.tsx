@@ -1,7 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router";
 import { isSatOver, isWeekendSat, loadSatDays, saveSatDays, type SatMoment } from "../../progress/sat-days";
-import { Liquid } from "../app/Liquid";
 import { Row } from "../app/Row";
 
 /** From College Board's own pages, linked under the list; checked 2026-12-27 */
@@ -55,6 +54,19 @@ function PackingList({ testDate, list }: { testDate: string; list: typeof WEEKEN
   );
 }
 
+/** The day before: with no mistakes to review, the daily question is the light thing to do */
+function lightReview({ left, done }: SatDayProps["reviews"], dailyDone: boolean) {
+  const daily = left === 0 && done === 0;
+  return { daily, ready: daily ? dailyDone : left === 0 };
+}
+
+/** How full the page's liquid is on these days: as far as the light review is done, and full on the day itself */
+export function satLevel({ moment, reviews, dailyDone, finished }: Pick<SatDayProps, "moment" | "reviews" | "dailyDone" | "finished">): number {
+  if (moment === "test") return 1;
+  if (moment === "after") return finished ? 1 : 0;
+  return lightReview(reviews, dailyDone).ready ? 1 : reviews.done / Math.max(1, reviews.left + reviews.done);
+}
+
 export interface SatDayProps {
   moment: SatMoment;
   testDate: string;
@@ -80,8 +92,7 @@ export function SatDay({ moment, testDate, now, reviews, dailyDone, practiced, f
     const isOver = isSatOver(testDate, now);
     return (
       <>
-        <section className="a-panel a-next a-luck" aria-labelledby="next-title">
-          <Liquid level={1} />
+        <section className="a-next a-luck" aria-labelledby="next-title">
           <div>
             <p className="a-sub">{isOver ? "Your SAT is behind you" : "Your SAT is today"}</p>
             <h2 id="next-title" className="a-panel-title">
@@ -106,8 +117,7 @@ export function SatDay({ moment, testDate, now, reviews, dailyDone, practiced, f
   if (moment === "after") {
     return (
       <>
-        <section className="a-panel a-next" aria-labelledby="next-title">
-          <Liquid level={finished ? 1 : 0} />
+        <section className="a-next" aria-labelledby="next-title">
           <div>
             <p className="a-sub">Your SAT is behind you</p>
             <h2 id="next-title" className="a-panel-title">
@@ -139,14 +149,11 @@ export function SatDay({ moment, testDate, now, reviews, dailyDone, practiced, f
     );
   }
 
-  const { left, done } = reviews;
-  // With no mistakes to review, the daily question is the light thing to do
-  const daily = left === 0 && done === 0;
-  const ready = daily ? dailyDone : left === 0;
+  const { left } = reviews;
+  const { daily, ready } = lightReview(reviews, dailyDone);
   return (
     <>
-      <section className="a-panel a-next" aria-labelledby="next-title">
-        <Liquid level={ready ? 1 : done / Math.max(1, left + done)} />
+      <section className="a-next" aria-labelledby="next-title">
         <div>
           <p className="a-sub">Your SAT is tomorrow</p>
           <h2 id="next-title" className="a-panel-title">

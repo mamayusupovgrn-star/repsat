@@ -83,7 +83,7 @@ export function PracticeResults({ title, questions, results, learned, lastGiven,
   return (
     <>
       <section className="a-summary p-results" aria-labelledby="summary-title">
-        <div className="a-panel r-hero">
+        <div className="a-panel a-deep r-hero">
           <Liquid level={answered > 0 ? right / answered : 0} />
           <p className="r-label">{title}</p>
           <h1 id="summary-title">

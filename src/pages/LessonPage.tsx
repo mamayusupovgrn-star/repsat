@@ -20,7 +20,7 @@ export function LessonPage() {
     .filter((other) => other.section === topic.section && other !== topic);
   return (
     <div className="a-page a-lesson-page">
-      <header>
+      <header className="a-scene">
         <p className="a-sub">{section} · about 1 minute</p>
         <h1 className="a-h1">How to solve {lessonName(topic)}</h1>
         <p className="a-lede">

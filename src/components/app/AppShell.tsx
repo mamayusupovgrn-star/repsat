@@ -30,7 +30,7 @@ export function AppShell() {
       <main id="main" className="a-main" tabIndex={-1}>
         {/* A sign-in question blocks syncing until answered, so it is said on every page, not only Account */}
         {sync.question && pathname !== "/account" && (
-          <p role="status" className="a-notice a-notice-shell">
+          <p role="status" className="a-scene a-notice a-notice-shell">
             <span>Sign-in isn&apos;t finished. One question is waiting for your answer.</span>
             <Link to="/account" className="a-notice-link">
               Answer it

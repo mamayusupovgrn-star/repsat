@@ -12,7 +12,7 @@ import { answerWord, loadWords, saveWord, WORDS_A_DAY, wordsToday, type WordEntr
 
 /** Long enough to see the card fill */
 const FILL_MS = 1100;
-const LEVEL = { word: 0, meaning: 0.62, known: 1, later: -0.1 };
+const LEVEL = { word: 0, meaning: 1, known: 1, later: -0.1 };
 
 const readDay = () => ({ ...wordsToday(new Date()), after: partAfter("words") });
 
@@ -271,7 +271,7 @@ export function WordsPage() {
       <div className="wd">
         {top}
         {/* A press anywhere on the card does what its button does */}
-        <div className="wd-card" data-phase={phase} onClick={phase === "word" ? show : undefined}>
+        <div className="wd-card a-deep" data-phase={phase} onClick={phase === "word" ? show : undefined}>
           <Liquid level={LEVEL[phase]} />
           <h1 key={index} id="word">
             {word}

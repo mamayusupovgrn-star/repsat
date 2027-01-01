@@ -10,7 +10,7 @@ interface DocLayoutProps {
 export function DocLayout({ title, lead, children }: DocLayoutProps) {
   return (
     <div className="a-page a-doc">
-      <header>
+      <header className="a-scene">
         <h1 className="a-h1">{title}</h1>
         {lead && <p className="a-lede">{lead}</p>}
       </header>

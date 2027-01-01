@@ -1,3 +1,4 @@
+import { lessonName } from "../config/pages";
 import { POOL_TOPICS, type PoolTopic, skillOf } from "../data/pool";
 import type { SectionType } from "../data/schemas/question-schema";
 import { toIsoDay } from "./dates";
@@ -42,7 +43,7 @@ export function weakSpots(graded: GradedAnswer[]): { of: "skills" | "topics"; me
   return {
     of: "skills",
     measured: skills.length > 0 || statsOf(graded).some(({ attempted }) => attempted >= MIN_ANSWERS),
-    spots: weak.map(({ topic, ...stat }) => ({ ...stat, name: topic.skill, to: `/practice/topic/${topic.slug}` })),
+    spots: weak.map(({ topic, ...stat }) => ({ ...stat, name: lessonName(topic), to: `/practice/topic/${topic.slug}` })),
   };
 }
 

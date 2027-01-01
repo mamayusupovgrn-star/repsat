@@ -1,4 +1,4 @@
-import { type CSSProperties, useId, useState } from "react";
+import { useId, useState } from "react";
 import { type Goal, loadGoal, saveGoal, splitGoal } from "../../progress/goal";
 import type { ScoreHistory, ScorePoint } from "../../progress/score-history";
 import { CountUp } from "../app/CountUp";
@@ -7,9 +7,6 @@ import { Liquid } from "../app/Liquid";
 const NAMES = { rw: "Reading and Writing", math: "Math" } as const;
 /** More dots than this can't be pressed apart on a phone */
 const SHOWN = 10;
-
-/** How full a section's box is at a score. An 800 stays under the edge, so its goal line can be seen. */
-const level = (score: number) => ((score - 200) / 600) * 0.84;
 
 const toGoal = (goal: number, score: number, unit: string) =>
   score >= goal ? `Goal ${goal} reached` : `Goal ${goal} · ${goal - score} ${unit}`;
@@ -26,7 +23,7 @@ function change(points: ScorePoint[], point: ScorePoint): string {
 }
 
 /** The liquid's surface is the history: one dot a test, each a button that shows that day's score */
-function LiquidHistory({ points, picked, onPick }: { points: ScorePoint[]; picked: ScorePoint; onPick: (point: ScorePoint) => void }) {
+function LiquidHistory({ points, picked, onPick, onLeave }: { points: ScorePoint[]; picked: ScorePoint; onPick: (point: ScorePoint) => void; onLeave: () => void }) {
   const shown = points.slice(-SHOWN);
   const low = Math.min(...shown.map((p) => p.score));
   // At least 100 points tall, so a 10-point wobble doesn't look like a mountain
@@ -44,7 +41,7 @@ function LiquidHistory({ points, picked, onPick }: { points: ScorePoint[]; picke
   surface += `L105 ${spots[spots.length - 1].y}V130H-5Z`;
 
   return (
-    <div className="a-tide">
+    <div className="a-tide" onPointerLeave={onLeave}>
       {/* Plain boxes rise and swell, and the drawings stand still in them: a browser moves a box without drawing it again */}
       <span className="a-tide-water" aria-hidden="true">
         <span className="a-tide-swell">
@@ -168,61 +165,63 @@ export function ScoreCard({ history }: { history: ScoreHistory }) {
   const aim = draft === null ? goal : split(draft);
 
   return (
-    <section aria-labelledby="score-heading" className="a-score">
-      <div className="a-panel a-score-main" onPointerLeave={() => picked && setPicked(latest)}>
-        <h2 id="score-heading" className="r-label">
-          {main === "total" ? "Estimated SAT score" : `Estimated SAT ${NAMES[main]} score`}
-        </h2>
-        <p className="r-score-num">{picked ? point.score : <CountUp value={latest.score} />}</p>
-        <p className="r-label" aria-live="polite">
-          {change(points, point)}
-        </p>
-        {main !== "total" && (
-          <p className="r-label">Finish a {NAMES[main === "rw" ? "math" : "rw"]} module to see your total</p>
-        )}
-        {main === "total" && (
-          <GoalSetter
-            goal={goal && goal.rw + goal.math}
-            score={point.score}
-            now={latest.score}
-            draft={draft}
-            onDraft={setDraft}
-            onSave={(total) => {
-              const next = total === null ? null : split(total);
-              saveGoal(next);
-              setGoal(next);
-              setDraft(null);
-            }}
-          />
-        )}
-        {points.length > 1 ? (
-          <LiquidHistory points={points} picked={point} onPick={setPicked} />
-        ) : (
-          <Liquid level={main === "total" ? (latest.score - 400) / 1200 : (latest.score - 200) / 600} />
-        )}
+    <section aria-labelledby="score-heading" className="a-score a-wide">
+      <div className="a-score-nums">
+        <div className="a-score-main">
+          <h2 id="score-heading" className="r-label">
+            {main === "total" ? "Estimated SAT score" : `Estimated SAT ${NAMES[main]} score`}
+          </h2>
+          <p className="r-score-num">{picked ? point.score : <CountUp value={latest.score} />}</p>
+          <p className="r-label" aria-live="polite">
+            {change(points, point)}
+          </p>
+          {main !== "total" && (
+            <p className="r-label">Finish a {NAMES[main === "rw" ? "math" : "rw"]} module to see your total</p>
+          )}
+          {main === "total" && (
+            <GoalSetter
+              goal={goal && goal.rw + goal.math}
+              score={point.score}
+              now={latest.score}
+              draft={draft}
+              onDraft={setDraft}
+              onSave={(total) => {
+                const next = total === null ? null : split(total);
+                saveGoal(next);
+                setGoal(next);
+                setDraft(null);
+              }}
+            />
+          )}
+        </div>
+        {main === "total" &&
+          (["rw", "math"] as const).map((section) => {
+            const now = history[section][history[section].length - 1];
+            return (
+              <div key={section} className="a-score-part">
+                <h3 className="r-label">{NAMES[section]}</h3>
+                <p className="r-score-num">
+                  <CountUp value={now.score} />
+                </p>
+                {aim && <p className="r-label a-goal-text">{toGoal(aim[section], now.score, "to go")}</p>}
+                <p className="r-label">{change(history[section], now)}</p>
+                <p className="r-label">
+                  Likely {now.low} to {now.high}
+                </p>
+              </div>
+            );
+          })}
       </div>
-      {main === "total" &&
-        (["rw", "math"] as const).map((section) => {
-          const now = history[section][history[section].length - 1];
-          return (
-            <div key={section} className="a-panel a-score-part">
-              <Liquid level={level(now.score)} />
-              {aim && <span className="a-goal-line" style={{ "--fill": 0.1 + level(aim[section]) * 0.98 } as CSSProperties} aria-hidden="true" />}
-              <h3 className="r-label">{NAMES[section]}</h3>
-              <p className="r-score-num">
-                <CountUp value={now.score} />
-              </p>
-              {aim && <p className="r-label a-goal-text">{toGoal(aim[section], now.score, "to go")}</p>}
-              <p className="r-label">{change(history[section], now)}</p>
-              <p className="r-label">
-                Likely {now.low} to {now.high}
-              </p>
-            </div>
-          );
-        })}
       <p className="r-fine">
         Estimated from your full modules and full practice tests. Not an official score.
       </p>
+      {points.length > 1 ? (
+        <LiquidHistory points={points} picked={point} onPick={setPicked} onLeave={() => picked && setPicked(latest)} />
+      ) : (
+        <div className="a-foot">
+          <Liquid level={main === "total" ? (latest.score - 400) / 1200 : (latest.score - 200) / 600} />
+        </div>
+      )}
     </section>
   );
 }

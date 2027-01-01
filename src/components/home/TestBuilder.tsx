@@ -243,7 +243,7 @@ export function TestBuilder({ runs, onStart }: TestBuilderProps) {
           />
         </div>
 
-        <section aria-labelledby="ticket-heading" className="a-panel pr-ticket">
+        <section aria-labelledby="ticket-heading" className="a-panel a-deep pr-ticket">
           <div>
             <h3 id="ticket-heading" className="a-sub">
               Your test

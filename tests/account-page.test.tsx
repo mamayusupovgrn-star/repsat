@@ -264,7 +264,7 @@ describe("sign-in entry points", () => {
   it("the top bar links to the account, and says which state you are in", () => {
     setSync(SIGNED_OUT);
     renderAt("/progress");
-    const nav = screen.getByRole("banner");
+    const nav = document.querySelector<HTMLElement>(".a-top")!;
     expect(within(nav).getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/account");
     act(() => setSync(SIGNED_IN));
     expect(within(nav).getByRole("link", { name: "Account" })).toHaveAttribute("href", "/account");
@@ -274,7 +274,7 @@ describe("sign-in entry points", () => {
   it("the homepage offers sign-in in the top bar", () => {
     setSync(SIGNED_OUT);
     renderAt("/");
-    const nav = screen.getByRole("banner");
+    const nav = document.querySelector<HTMLElement>(".a-top")!;
     expect(within(nav).getByRole("link", { name: "Sign in" })).toHaveAttribute("href", "/account");
   });
 

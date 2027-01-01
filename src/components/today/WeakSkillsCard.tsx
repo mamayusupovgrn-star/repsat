@@ -1,10 +1,10 @@
 import { Link } from "react-router";
 import type { GradedAnswer } from "../../progress/stats";
 import { MIN_ANSWERS, weakSpots } from "../../progress/weak-skills";
-import { CountUp } from "../app/CountUp";
-import { Liquid } from "../app/Liquid";
+import { Row } from "../app/Row";
+import { SkillBar } from "../app/SkillBar";
 
-/** The three weakest skills, each a tank as full as its answers are right. One tap opens its questions. */
+/** The three weakest skills, each with a bar as long as its answers are right. One tap opens its questions. */
 export function WeakSkillsCard({ graded }: { graded: GradedAnswer[] }) {
   const { of, measured, spots } = weakSpots(graded);
 
@@ -29,17 +29,10 @@ export function WeakSkillsCard({ graded }: { graded: GradedAnswer[] }) {
               : "Practice a skill or finish a module to see your weak spots"}
         </p>
       ) : (
-        <ul className="a-tanks">
+        <ul className="a-list">
           {spots.slice(0, 3).map(({ name, to, accuracy, correct, attempted }) => (
             <li key={name}>
-              <Link to={to} className="a-tank" aria-label={`${name}, ${accuracy}%, ${correct} of ${attempted} right`}>
-                <Liquid level={accuracy / 100} />
-                <strong>{name}</strong>
-                <span className="a-big">
-                  <CountUp value={accuracy} suffix="%" />
-                </span>
-                <span className="a-num">{`${correct} of ${attempted} right`}</span>
-              </Link>
+              <Row title={name} note={`${correct} of ${attempted} right`} side={<SkillBar pct={accuracy} />} to={to} label={`${name}, ${accuracy}%, ${correct} of ${attempted} right`} />
             </li>
           ))}
         </ul>

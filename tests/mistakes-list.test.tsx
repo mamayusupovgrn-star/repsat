@@ -78,12 +78,12 @@ describe("the list on the Mistakes page", () => {
   });
 
   it("shortens the ones that come back later too, and leaves a short list whole", () => {
-    show(Object.fromEntries(many.slice(0, 26).map((id, i) => [id, [1, i < 10 ? 0 : i]])));
-    expect(rows("Today")).toHaveLength(10);
+    show(Object.fromEntries(many.slice(0, 26).map((id, i) => [id, [1, i < 6 ? 0 : i]])));
+    expect(rows("Today")).toHaveLength(6);
     expect(within(part("Today")).queryByRole("button", { name: /^See all/ })).toBeNull();
-    expect(rows("Coming back")).toEqual(many.slice(10, 20));
-    fireEvent.click(within(part("Coming back")).getByRole("button", { name: "See all 16" }));
-    expect(rows("Coming back")).toHaveLength(16);
+    expect(rows("Coming back")).toEqual(many.slice(6, 12));
+    fireEvent.click(within(part("Coming back")).getByRole("button", { name: "See all 20" }));
+    expect(rows("Coming back")).toHaveLength(20);
   });
 
   it("still shows some once today's are done", () => {
@@ -91,7 +91,7 @@ describe("the list on the Mistakes page", () => {
     cleanup();
     many.slice(0, 15).forEach((id) => answerMistake(id, false, today));
     render(<MemoryRouter initialEntries={["/mistakes"]}><App /></MemoryRouter>);
-    expect(rows("Today")).toHaveLength(10);
+    expect(rows("Today")).toHaveLength(6);
     expect(part("Today")).toHaveTextContent(/^TodaySee all 25/);
   });
 

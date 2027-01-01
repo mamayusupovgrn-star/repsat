@@ -180,7 +180,7 @@ describe("the review page of a saved module", () => {
     );
 
     expect(screen.queryByRole("complementary", { name: "Trademark and companion notice" })).toBeNull();
-    expect(screen.getByRole("heading", { level: 1 }).closest(".r-head")).not.toBeNull();
+    expect(screen.getByRole("heading", { level: 1 }).closest(".r-saved > .a-scene")).not.toBeNull();
     // One size of text on every button of the row
     const row = screen.getByRole("button", { name: "Share result" }).parentElement!;
     for (const button of row.children) expect(button).toHaveClass("a-btn");

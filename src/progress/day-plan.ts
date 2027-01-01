@@ -46,6 +46,12 @@ export interface MoreToDo {
 
 export const isDone = ({ done, total }: PlanStep) => done >= total;
 
+/** All of today's questions and words together */
+export const planTotals = (steps: PlanStep[]) => ({
+  done: steps.reduce((sum, step) => sum + Math.min(step.done, step.total), 0),
+  total: steps.reduce((sum, step) => sum + step.total, 0),
+});
+
 const questions = (count: number) => `${count} ${count === 1 ? "question" : "questions"}`;
 const sideOf = (done: number, total: number, finished: string) => (done === 0 ? questions(total) : done < total ? `${done} of ${total}` : finished);
 

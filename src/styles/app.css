@@ -1,6 +1,6 @@
 /*
  * The homepage, the app and the practice player.
- * Calm by rule: one column, one green panel, one hairline, one strong button per view.
+ * Calm by rule: a page opens in one deep green scene and goes on in white, with one hairline and one strong button.
  */
 
 .app {
@@ -56,23 +56,9 @@
   align-items: center;
   height: 56px;
   padding: 0 clamp(16px, 2.4vw, 32px);
-  border-bottom: 1px solid var(--line);
-  background-color: var(--glass);
-  backdrop-filter: blur(20px) saturate(1.6);
+  background-color: var(--ground);
+  color: var(--ink);
   view-transition-name: app-top;
-}
-
-/* No line until something scrolls under the bar */
-@supports (animation-timeline: scroll()) {
-  .a-top {
-    animation: topLine linear both;
-    animation-timeline: scroll();
-    animation-range: 0 40px;
-  }
-
-  @keyframes topLine {
-    from { border-color: transparent; }
-  }
 }
 
 .a-wordmark {
@@ -130,7 +116,7 @@
   left: calc(min(var(--quick), var(--slow)) * 25%);
   right: calc((3 - max(var(--quick), var(--slow))) * 25%);
   border-radius: 999px;
-  background-color: var(--tint);
+  background-color: var(--brand);
 }
 
 .a-nav-link {
@@ -151,6 +137,12 @@
 }
 
 .a-nav-link.active {
+  color: var(--on-brand);
+}
+
+/* On the lime pill the count turns around */
+.a-nav-link.active .a-badge {
+  background-color: var(--on-brand);
   color: var(--brand);
 }
 
@@ -310,28 +302,108 @@
   outline: none;
 }
 
+/* A page is three columns: what it says stands in the middle one, and the green takes all three. A part that
+   holds both (.a-wide) has the same columns again. */
+.app {
+  --w: 1160px;
+  --page-ground: var(--ground);
+  --page-ink: var(--ink);
+  --page-ink-soft: var(--ink-soft);
+  --page-line: var(--line);
+  --page-brand: var(--brand);
+  --page-on-brand: var(--on-brand);
+}
+
+:is(.a-page, .a-page > .a-scene, .a-wide) {
+  display: grid;
+  grid-template-columns: minmax(24px, 1fr) minmax(0, var(--w)) minmax(24px, 1fr);
+  align-content: start;
+}
+
+:is(.a-page, .a-page > .a-scene, .a-wide) > * {
+  grid-column: 2;
+  min-width: 0;
+}
+
+:is(.a-page, .a-page > .a-scene, .a-wide) > :is(.a-scene, .a-wide, .a-tide, .a-foot) {
+  grid-column: 1 / -1;
+}
+
+:is(.a-page, .a-page > .a-scene) > :is(.a-btn, .a-link) {
+  justify-self: start;
+}
+
 .a-page {
-  max-width: 808px;
-  margin: 0 auto;
-  padding: clamp(40px, 8vh, 88px) 24px clamp(80px, 12vh, 140px);
+  padding-bottom: clamp(80px, 12vh, 140px);
+}
+
+/* Lines to read, and forms, keep a narrower column */
+:is(.a-doc, .a-lesson-page, .wl, .r-saved) {
+  --w: 808px;
+}
+
+:is(.a-scene, .a-deep) {
+  background-color: var(--ground);
+  color: var(--ink);
+}
+
+/* Two coloured parts can meet between two pixels, and the page would show through as a line: they overlap by one */
+.a-scene + .a-scene,
+.pr-tabs + .pr-tab > .a-scene {
+  margin-top: -1px;
+}
+
+.a-page > .a-scene {
+  padding-block: clamp(28px, 5vh, 52px) clamp(36px, 6vh, 60px);
+}
+
+/* The liquid at the foot of a green part, as wide as the screen */
+.a-page :is(.a-foot, .a-scene.a-foot) {
+  position: relative;
+  display: block;
+  height: clamp(104px, 15vh, 150px);
+  padding: 0;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+/* What stands under lime reads on white again after some room */
+.a-page > .a-scene + :not(.a-scene, .pr-tab) {
+  margin-top: clamp(44px, 7vh, 72px);
+}
+
+/* Two lists side by side */
+.a-cols {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 0 72px;
 }
 
 /* Parts of a page arrive one after the other */
 .a-page > *,
-.pr-tab > * {
+.a-page > .a-scene > *,
+.pr-tab > :not(.a-scene),
+.pr-tab > .a-scene > * {
   animation: uiRise 0.7s var(--move) backwards;
 }
 
+.a-page > .a-scene > :nth-child(2) { animation-delay: 60ms; }
+.a-page > .a-scene > :nth-child(3) { animation-delay: 120ms; }
 .a-page > :nth-child(2) { animation-delay: 60ms; }
 .a-page > :nth-child(3) { animation-delay: 120ms; }
 .a-page > :nth-child(n + 4) { animation-delay: 180ms; }
 
+/* The green is there at once (system.css, .ui-route-enter) */
+.a-page > .a-scene {
+  animation: none;
+}
+
 .a-h1 {
   max-width: 15em;
-  font-size: clamp(38px, 5.4vw, 60px);
+  font-size: clamp(42px, 5.4vw, 72px);
   font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -0.036em;
+  line-height: 1.02;
+  letter-spacing: -0.038em;
   overflow-wrap: break-word;
   text-wrap: balance;
 }
@@ -374,7 +446,7 @@
   text-underline-offset: 3px;
 }
 
-.a-page > header .a-sub {
+.a-page header .a-sub {
   margin-bottom: 8px;
   font-size: 17px;
 }
@@ -632,21 +704,9 @@ label.a-row {
   gap: 24px;
 }
 
-.a-next:has(> .a-liquid) {
-  position: relative;
-  overflow: hidden;
-  min-height: 208px;
-  isolation: isolate;
-}
-
-/* Grey is too faint once the liquid is behind it */
-.a-next > .a-liquid ~ * .a-sub {
-  color: color-mix(in srgb, var(--ink) 82%, var(--wave));
-}
-
 /* Good luck: the only thing on the page */
 .a-next.a-luck {
-  min-height: 300px;
+  min-height: 240px;
 }
 
 .a-luck .a-panel-title {
@@ -663,17 +723,22 @@ label.a-row {
 }
 
 .a-steps {
-  margin-top: 14px;
+  margin-top: 20px;
+}
+
+.a-steps li {
+  border-top: 1px solid var(--line);
 }
 
 .a-step {
   display: flex;
   align-items: center;
-  gap: 12px;
+  gap: 16px;
   width: 100%;
-  min-height: 44px;
+  min-height: 58px;
   color: var(--ink);
-  font-size: 17px;
+  font-size: 19px;
+  letter-spacing: -0.014em;
   line-height: 1.3;
   text-align: left;
   cursor: pointer;
@@ -688,15 +753,16 @@ label.a-row {
   display: grid;
   flex-shrink: 0;
   place-items: center;
-  width: 24px;
-  height: 24px;
+  width: 28px;
+  height: 28px;
+  border: 1.5px solid var(--line-strong);
   border-radius: 50%;
-  background-color: var(--ground);
-  font-size: 13px;
+  font-size: 14px;
   font-weight: 600;
 }
 
 .a-steps li[data-done="true"] .a-step-mark {
+  border-color: var(--brand);
   background-color: var(--brand);
   color: var(--on-brand);
 }
@@ -706,13 +772,14 @@ label.a-row {
 }
 
 .a-step-name {
+  text-wrap: balance;
   flex: 1;
   min-width: 0;
 }
 
 .a-step-side,
 .a-steps li[data-done="true"] .a-step-name {
-  color: color-mix(in srgb, var(--ink) 82%, var(--wave));
+  color: var(--ink-soft);
 }
 
 .a-step-side {
@@ -721,7 +788,14 @@ label.a-row {
 }
 
 .a-day > .a-btn {
-  margin-top: 20px;
+  margin-top: 24px;
+}
+
+/* The one thing to press is the largest button on the page */
+:is(.a-day, .l-acts) > .a-btn {
+  min-height: 56px;
+  padding-inline: 34px;
+  font-size: 18px;
 }
 
 .a-more {
@@ -749,57 +823,73 @@ label.a-row {
   text-decoration-color: currentColor;
 }
 
-/* The weakest skills: one tank takes the whole width, two or three share it */
-.a-tanks {
+/* A skill's bar and its number, at the end of its row */
+.a-skill-bar {
   display: flex;
+  align-items: center;
   gap: 16px;
-  margin-top: 18px;
 }
 
-.a-tanks > li {
-  flex: 1 1 0;
-  min-width: 0;
+.a-skill-bar .a-bar {
+  width: clamp(56px, 7vw, 96px);
+  height: 8px;
 }
 
-.a-tank {
-  position: relative;
-  display: flex;
-  flex-direction: column;
-  height: 100%;
-  min-height: 190px;
-  padding: 22px;
-  overflow: hidden;
-  border-radius: 24px;
-  background-color: var(--tint);
-  isolation: isolate;
-  transition: transform 0.4s var(--move);
+.a-skill-bar .a-bar span {
+  background-color: var(--go);
 }
 
-.a-tank:hover {
-  transform: translateY(-3px);
-}
-
-.a-tank:active {
-  transform: scale(0.98);
-}
-
-.a-tank strong {
-  overflow-wrap: break-word;
-  font-size: 19px;
+.a-skill-bar b {
+  min-width: 2.9em;
+  color: var(--ink);
   font-weight: 600;
-  line-height: 1.25;
-  letter-spacing: -0.02em;
+  text-align: right;
 }
 
-.a-tank > .a-num {
-  margin-top: 4px;
-  color: color-mix(in srgb, var(--ink) 82%, var(--wave));
-  font-size: 15px;
+/* The plan on the left, and how it has been going on the right */
+.a-today-cols {
+  display: grid;
+  grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr);
+  gap: 48px 88px;
+  margin-top: clamp(20px, 3.4vh, 36px);
 }
 
-.a-tank > .a-big {
-  margin-top: auto;
-  padding-top: 16px;
+.a-today-cols > div:last-child .a-list .a-row {
+  min-height: 62px;
+}
+
+.a-today-cols > div > :first-child {
+  margin-top: 0;
+}
+
+.a-today-cols .a-card {
+  margin-top: 40px;
+}
+
+.a-today > .a-scene:first-child {
+  padding-block: clamp(20px, 3.4vh, 36px) 0;
+}
+
+/* On a computer the SAT date stands across from the greeting, so the day fits on one screen */
+@media (min-width: 1001px) {
+  .a-today header {
+    position: relative;
+  }
+
+  .a-today .rs-date {
+    position: static;
+    margin-top: 0;
+  }
+
+  .a-today .rs-chip {
+    position: absolute;
+    top: 0;
+    right: 0;
+  }
+
+  .a-today .rs-panel {
+    margin-top: 24px;
+  }
 }
 
 .a-due-actions,
@@ -843,14 +933,17 @@ label.a-row {
   font-size: 15px;
 }
 
+/* A strip under the bar, a little lighter than the green around it */
 .a-notice-shell {
   flex-wrap: wrap;
-  max-width: 760px;
-  margin: 16px auto 0;
+  justify-content: center;
+  margin: 0;
+  padding: 6px 24px;
+  border-radius: 0;
+  background-color: var(--tint-2);
 }
 
-.a-notice-link,
-.a-notice-close {
+:is(.a-notice-link, .a-notice-close):not(.a-notice-shell *) {
   margin-left: auto;
 }
 
@@ -898,11 +991,9 @@ label.a-row {
 
 /* ---------- Homepage ---------- */
 .l-hero {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  padding: clamp(72px, 14vh, 150px) 24px 0;
-  text-align: center;
+  position: relative;
+  padding: clamp(36px, 7vh, 72px) max(24px, calc(50% - var(--w) / 2)) clamp(130px, 21vw, 220px);
+  isolation: isolate;
 }
 
 .l-hero > * {
@@ -910,7 +1001,14 @@ label.a-row {
 }
 
 .l-hero > :nth-child(2) { animation-delay: 70ms; }
-.l-hero > :is(:nth-child(3), :nth-child(4)) { animation-delay: 140ms; }
+.l-hero > :nth-child(3) { animation-delay: 140ms; }
+
+.l-acts {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 12px 28px;
+}
 
 /* A long skill name takes a second line on the smallest phones */
 .l-hero .a-btn {
@@ -922,80 +1020,60 @@ label.a-row {
 }
 
 .l-hero .a-link {
-  margin-top: 10px;
-  font-size: 16px;
+  font-size: 17px;
 }
 
 .l-hero h1 {
-  max-width: 11em;
-  font-size: clamp(44px, 7vw, 88px);
+  max-width: 9.2em;
+  font-size: clamp(54px, 7.9vw, 114px);
   font-weight: 600;
-  line-height: 1.02;
-  letter-spacing: -0.042em;
+  line-height: 1;
+  letter-spacing: -0.045em;
   text-wrap: balance;
 }
 
 .l-hero p {
-  max-width: 27em;
-  margin: 24px 0 34px;
+  max-width: 25em;
+  margin: clamp(20px, 3.4vh, 30px) 0 clamp(26px, 4vh, 36px);
   color: var(--ink-soft);
-  font-size: clamp(18px, 1.6vw, 21px);
-  text-wrap: balance;
+  font-size: clamp(18px, 1.6vw, 22px);
+  text-wrap: pretty;
 }
 
-.l-bars {
-  display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  align-items: end;
-  gap: clamp(10px, 1.4vw, 18px);
-  width: min(620px, 100%);
-  height: clamp(150px, 26vh, 260px);
-  margin-top: clamp(56px, 10vh, 110px);
+/* It climbs from under the first of the three steps to above the last, and they stand in it */
+.l-climb.a-tide {
+  position: absolute;
+  z-index: -1;
+  inset: auto 0 0;
+  height: clamp(150px, 29vw, 440px);
   animation: none;
 }
 
-.l-bars i {
-  position: relative;
-  height: 100%;
-  overflow: hidden;
-  border-radius: clamp(18px, 2.4vw, 28px);
-  background-color: var(--tint);
-  isolation: isolate;
-}
-
-/* Narrow boxes need longer waves, or they look steep */
-.l-bars .a-liquid .a-wave {
-  width: 520%;
-}
-
-.l-bars i:nth-child(2) .a-liquid > span { animation-delay: 0.3s; }
-.l-bars i:nth-child(3) .a-liquid > span { animation-delay: 0.45s; }
-
-.l-why,
 .l-skills {
-  max-width: 1048px;
+  max-width: calc(var(--w) + 48px);
   margin: 0 auto;
   padding: 0 24px;
 }
 
 .l-why {
-  position: relative;
   display: grid;
   grid-template-columns: repeat(3, 1fr);
-  gap: clamp(28px, 5vw, 72px);
-  padding-top: clamp(72px, 12vh, 130px);
+  gap: 20px clamp(28px, 5vw, 72px);
+  padding: 4px max(24px, calc(50% - var(--w) / 2)) 40px;
+  background-color: var(--wave);
+  color: var(--on-wave);
 }
 
 .l-why h3 {
-  font-size: 21px;
+  font-size: 24px;
   font-weight: 600;
-  letter-spacing: -0.016em;
+  letter-spacing: -0.026em;
 }
 
 .l-why p {
-  max-width: 19em;
-  margin-top: 6px;
-  color: var(--ink-soft);
+  max-width: 17em;
+  margin-top: 4px;
+  color: var(--on-wave-soft);
   text-wrap: pretty;
 }
 
@@ -1005,10 +1083,10 @@ label.a-row {
 }
 
 .l-skills h2 {
-  font-size: clamp(32px, 4.4vw, 52px);
+  font-size: clamp(40px, 4.8vw, 64px);
   font-weight: 600;
-  line-height: 1.05;
-  letter-spacing: -0.034em;
+  line-height: 1.02;
+  letter-spacing: -0.038em;
 }
 
 .l-two {
@@ -1434,27 +1512,37 @@ label.a-row {
   color: var(--ink);
 }
 
+/* On the green its thumb is white, with dark words on it */
+:is(.pr-tabs, .a-deep) .pr-seg .pr-option:is([aria-current="true"], [aria-checked="true"]) {
+  color: var(--on-ink);
+}
+
 .a-panel .pr-seg {
   background-color: var(--tint-2);
 }
 
-/* The ways to practice stay under the top bar, and the page fades out below them */
+.a-panel.a-deep {
+  background-color: var(--ground);
+}
+
+/* The ways to practice stay under the top bar */
 .pr-tabs {
   position: sticky;
   z-index: 20;
   top: 56px;
-  margin: 24px -12px 0;
-  padding: 8px 12px;
-  background-color: var(--ground);
 }
 
-.pr-tabs::after {
-  position: absolute;
-  inset: 100% 0 auto;
-  height: 16px;
-  background: linear-gradient(var(--ground), transparent);
-  content: "";
-  pointer-events: none;
+.a-page > .pr-tabs {
+  padding-block: 8px 12px;
+}
+
+.a-page > .a-scene:has(+ .pr-tabs) {
+  padding-bottom: 12px;
+}
+
+.a-page > .pr-tab {
+  grid-column: 1 / -1;
+  animation: none;
 }
 
 @media (max-height: 500px) {
@@ -1464,8 +1552,23 @@ label.a-row {
 }
 
 .pr-tab {
+  scroll-margin-top: 120px;
+}
+
+.pr-tab > :first-child:not(.a-scene) {
   margin-top: 48px;
-  scroll-margin-top: 168px;
+}
+
+/* Random questions and the word cards, three lime and green piles in a row */
+.pr-ways {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 20px;
+  padding: 16px max(24px, calc(50% - var(--w) / 2)) 52px;
+}
+
+.pr-ways + .a-cols {
+  margin-top: clamp(44px, 7vh, 72px);
 }
 
 /* Reached with the keyboard, a row stops below the tabs */
@@ -1475,6 +1578,20 @@ label.a-row {
 
 .pr-section + .pr-section {
   margin-top: 88px;
+}
+
+.a-cols > .pr-section + .pr-section {
+  margin-top: 0;
+}
+
+.a-cols > .pr-section .a-row {
+  min-height: 58px;
+  padding-block: 7px;
+}
+
+.a-cols > .pr-section .a-row small {
+  margin-top: 0;
+  font-size: 14px;
 }
 
 .pr-head {
@@ -1496,7 +1613,7 @@ label.a-row {
 }
 
 .pr-group {
-  margin-top: 40px;
+  margin-top: 32px;
   scroll-margin-top: 160px;
 }
 
@@ -1641,8 +1758,16 @@ label.a-row {
 
 /* ---------- Progress ---------- */
 /* The topics by difficulty: the greener a box, the stronger */
-.a-map-card + .a-map-card {
-  margin-top: 36px;
+.a-cols > .a-card {
+  margin-top: 0;
+}
+
+.a-cols:has(> .a-card) {
+  row-gap: 48px;
+}
+
+.a-page > :is(.a-card, .a-panel) + .a-cols {
+  margin-top: 64px;
 }
 
 /* With very large text the levels are wider than a phone, and slide sideways */
@@ -1865,6 +1990,36 @@ a.a-topic:hover {
   color: var(--ink-soft);
 }
 
+/* How many wait, what to press, and how many are learned */
+.m-top {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: end;
+  justify-content: space-between;
+  gap: 32px 64px;
+  margin-top: clamp(28px, 5vh, 48px);
+}
+
+.m-top > .a-next {
+  flex: 1 1 480px;
+  flex-direction: column;
+  align-items: flex-start;
+}
+
+.m-top .a-panel-title {
+  font-size: clamp(34px, 4vw, 52px);
+  letter-spacing: -0.036em;
+}
+
+.m-top .a-score-part {
+  color: var(--ink-soft);
+}
+
+.m-top .a-score-part .r-score-num {
+  margin: 0;
+  color: var(--ink);
+}
+
 /* Mistakes to review: how often each was right as a small tank, and the whole row opens it */
 .m-list {
   margin-top: 14px;
@@ -1937,6 +2092,14 @@ a.a-topic:hover {
   z-index: 1;
   flex: none;
   color: var(--ink-soft);
+}
+
+@media (min-width: 1001px) {
+  .a-page > div > .a-card > .m-list {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 72px;
+  }
 }
 
 /* A mistake learned: three filled steps slide together and become one check */
@@ -2092,12 +2255,13 @@ a.a-topic:hover {
 
 /* ---------- Account and feedback ---------- */
 .a-account {
-  max-width: 504px;
+  --w: 560px;
 }
 
 /* The welcome questions: one to a screen, in a frame of their own */
 .a-account:has(> .a-wel) {
-  max-width: 548px;
+  --w: 548px;
+  padding-top: clamp(28px, 6vh, 64px);
 }
 
 .a-wel {
@@ -2515,14 +2679,8 @@ a.a-topic:hover {
 }
 
 /* Signed out: what signing in keeps, and the one button */
-.a-signin {
-  padding: 28px 24px 24px;
-  border: 1px solid var(--line);
-  border-radius: 24px;
-}
-
 .a-signin-title {
-  font-size: 24px;
+  font-size: clamp(36px, 5vw, 52px);
   font-weight: 600;
   line-height: 1.15;
   letter-spacing: -0.025em;
@@ -2547,15 +2705,16 @@ a.a-topic:hover {
   color: var(--color-success-text);
 }
 
+/* White with dark words wherever it stands, as Google asks */
 .a-g-btn {
-  width: 100%;
-  border: 1px solid var(--line-strong);
-  background-color: var(--ground);
-  color: var(--ink);
+  width: min(340px, 100%);
+  min-height: 54px;
+  background-color: #ffffff;
+  color: #15181c;
 }
 
 .a-g-btn:hover {
-  background-color: var(--surface-2);
+  background-color: #eef3ec;
 }
 
 /* Settings: grouped rows, each one press or one control */
@@ -4050,7 +4209,16 @@ html:has(.a-lesson-panel:modal) {
   padding: 36px;
   overflow: hidden;
   border-radius: 28px;
-  background-color: var(--tint);
+}
+
+/* Its meaning is read on the lime, so the words turn dark as it comes up under them */
+.wd-card > :not(.a-liquid) {
+  color: var(--ink);
+}
+
+.wd-card .wd-meaning,
+.wd-card:is([data-phase="meaning"], [data-phase="known"]) > :not(.a-liquid) {
+  color: var(--on-wave);
 }
 
 /* The longest words fit on one line of the smallest phones */
@@ -4058,6 +4226,12 @@ html:has(.a-lesson-panel:modal) {
   .wd-card {
     padding: 28px 22px;
   }
+}
+
+/* Once the liquid is up, the card itself is lime, or its crest would leave green at the top */
+.wd-card:is([data-phase="meaning"], [data-phase="known"]) {
+  background-color: var(--wave);
+  transition: background-color 0.3s 0.6s;
 }
 
 .wd-card[data-phase="word"] {
@@ -4078,7 +4252,7 @@ html:has(.a-lesson-panel:modal) {
 }
 
 .wd-card :is(h1, .wd-meaning) {
-  transition: opacity 0.3s, transform 0.7s var(--move);
+  transition: opacity 0.3s, transform 0.7s var(--move), color 0.3s 0.12s;
 }
 
 /* A card sorted while its word is still rising fades out at once: the rise would hold it on the screen */
@@ -4146,7 +4320,11 @@ html:has(.a-lesson-panel:modal) {
   --wl-bar: 122px;
 }
 
-.wl > header .a-btn {
+.a-page.wl > .wl-bar {
+  margin-top: 20px;
+}
+
+.wl header .a-btn {
   margin-top: 28px;
 }
 
@@ -4154,7 +4332,6 @@ html:has(.a-lesson-panel:modal) {
   position: sticky;
   z-index: 2;
   top: 56px;
-  margin-top: 36px;
   padding: 12px 0 6px;
   background-color: var(--ground);
 }
@@ -4869,16 +5046,18 @@ html:has(.t-break) {
 }
 
 /* Above the results of a saved test, at their width */
-.r-head {
-  display: flex;
-  flex-wrap: wrap;
+/* The way back from a saved test, over its title */
+.r-back {
+  display: inline-flex;
   align-items: center;
-  justify-content: space-between;
-  gap: 12px;
-  width: 100%;
-  max-width: 808px;
-  margin: 0 auto 8px;
-  padding: 0 24px;
+  gap: 6px;
+  min-height: 44px;
+  color: var(--ink-soft);
+  font-size: 15px;
+}
+
+.r-back:hover {
+  color: var(--ink);
 }
 
 .a-page .r-results {
@@ -4886,8 +5065,58 @@ html:has(.t-break) {
 }
 
 /* A saved test has its own title over it, so the result starts right under that */
-.r-saved .r-results {
-  padding-top: 8px;
+.a-page.r-saved > .a-scene {
+  padding-block: 0 20px;
+}
+
+.a-page.r-saved > .r-results {
+  margin-top: 20px;
+}
+
+/* On a small phone the way into the mistakes stays on the first screen */
+@media (max-width: 640px) {
+  .r-saved .a-h1 {
+    font-size: 34px;
+  }
+
+  .a-page.r-saved > .a-scene {
+    padding-bottom: 14px;
+  }
+
+  .a-page.r-saved > .r-results {
+    margin-top: 12px;
+  }
+
+  .r-saved .r-hero {
+    margin-top: 12px;
+  }
+
+  .r-saved .r-hero:not(.r-hero-medal) {
+    --sea: 56px;
+
+    min-height: 0;
+    padding-block: 20px calc(var(--sea) + 12px);
+  }
+
+  .r-saved .r-hero-medal {
+    padding-block: 20px;
+  }
+
+  .r-saved .r-medal {
+    width: 148px;
+  }
+
+  .r-saved .r-face b {
+    font-size: 50px;
+  }
+
+  .r-saved .r-face b[data-long="true"] {
+    font-size: 42px;
+  }
+
+  .r-saved .r-word {
+    margin-top: 14px;
+  }
 }
 
 .r-soft {
@@ -4915,35 +5144,37 @@ html:has(.t-break) {
   font-size: 17px;
 }
 
-/* Progress: the total with its history in the liquid, and the two sections under it */
+/* Progress: the total and its two sections, over the liquid that is their history */
 .a-score {
-  display: grid;
-  grid-template-columns: 1fr 1fr;
-  gap: 16px;
-  margin-top: 40px;
+  margin-top: clamp(24px, 4vh, 40px);
 }
 
-.a-score > .a-panel {
-  position: relative;
-  margin-top: 0;
-  overflow: hidden;
-  isolation: isolate;
-}
-
-.a-score > :is(.a-score-main, .r-fine) {
-  grid-column: 1 / -1;
-}
-
-.a-score > .r-fine {
-  margin-top: 0;
-}
-
-.a-score-main:has(.a-tide) {
+.a-page > .a-scene:has(> .a-score) {
   padding-bottom: 0;
 }
 
+.a-score-nums {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr) auto auto;
+  gap: 32px clamp(40px, 5vw, 72px);
+}
+
+.a-score-main .r-score-num {
+  margin-left: -0.045em;
+  font-size: clamp(96px, 13vw, 176px);
+  line-height: 0.98;
+}
+
 .a-score-part .r-score-num {
-  font-size: clamp(44px, 6vw, 64px);
+  font-size: clamp(44px, 5vw, 64px);
+}
+
+:is(.a-scene, .a-deep) :is(.r-label, .r-fine) {
+  color: var(--ink-soft);
+}
+
+.a-score .r-fine {
+  margin-top: 20px;
 }
 
 .a-goal {
@@ -4957,7 +5188,7 @@ html:has(.t-break) {
   font-size: 17px;
 }
 
-.a-goal-text {
+.a-score .a-goal-text {
   color: var(--ink);
   font-weight: 550;
 }
@@ -4993,18 +5224,6 @@ html:has(.t-break) {
   align-items: center;
   gap: 8px 12px;
   margin-top: 16px;
-}
-
-/* Where the liquid has to rise to */
-.a-goal-line {
-  position: absolute;
-  z-index: -1;
-  right: 0;
-  /* Beside the words, never through them */
-  left: 208px;
-  bottom: calc(var(--fill) * 100%);
-  border-top: 2px dashed var(--brand);
-  transition: bottom 0.5s var(--move);
 }
 
 /* Mistakes on Progress: three rings that close, beside the last one learned */
@@ -5152,18 +5371,7 @@ html:has(.t-break) {
 
 /* Practice: random questions from every skill of a section */
 .pr-piles {
-  display: flex;
-  flex-wrap: wrap;
-  gap: 28px;
-}
-
-/* Side by side, or one under the other when large text needs the width */
-.pr-piles > * {
-  flex: 1 1 0;
-}
-
-.pr-words + .pr-section {
-  margin-top: 72px;
+  display: contents;
 }
 
 .pr-pile {
@@ -5174,10 +5382,21 @@ html:has(.t-break) {
   position: relative;
   display: flex;
   flex-direction: column;
-  min-height: 190px;
-  padding: 26px 28px 24px;
-  border-radius: 26px;
-  background-color: var(--tint);
+  min-height: 200px;
+  padding: 24px 28px;
+  border-radius: 28px;
+  background-color: var(--wave);
+  color: var(--on-wave);
+}
+
+.pr-pile.a-last::before,
+.pr-pile.a-last::after {
+  background-color: color-mix(in srgb, var(--wave) 62%, var(--ground));
+}
+
+.pr-pile.a-last::after {
+  background-color: color-mix(in srgb, var(--wave) 34%, var(--ground));
+  opacity: 1;
 }
 
 .pr-pile > span,
@@ -5186,17 +5405,25 @@ html:has(.t-break) {
   transition: transform 0.45s var(--move);
 }
 
-.pr-pile strong {
+.pr-pile .a-last-title {
+  color: inherit;
+}
+
+:is(.pr-pile, .pr-words) strong {
   margin-top: auto;
-  padding-top: 24px;
-  font-size: 28px;
+  padding-top: 20px;
+  font-size: 30px;
   font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -0.028em;
+  line-height: 1.08;
+  letter-spacing: -0.032em;
+}
+
+:is(.pr-pile, .pr-words) .a-sub {
+  margin-top: 6px;
 }
 
 .pr-pile .a-sub {
-  margin-top: 6px;
+  color: var(--on-wave-soft);
 }
 
 /* The pile opens a little under the pointer, and gives way when pressed */
@@ -5210,50 +5437,24 @@ html:has(.t-break) {
   transform: translateY(4px);
 }
 
-/* The word cards: filled as far as the words are learned */
+/* The word cards, with a bar as long as the words learned */
 .pr-words {
-  position: relative;
-  isolation: isolate;
   display: flex;
-  flex-wrap: wrap;
-  justify-content: space-between;
-  gap: 16px 24px;
-  min-height: 210px;
-  margin-top: 28px;
-  padding: 26px 28px 24px;
-  overflow: hidden;
-  border-radius: 26px;
-  background-color: var(--tint);
+  flex-direction: column;
+  margin-bottom: 28px;
+  padding: 24px 28px;
+  border-radius: 28px;
+  background-color: var(--surface-2);
   transition: transform 0.45s var(--move);
 }
 
-.pr-words > span:not(.a-liquid) {
-  display: flex;
-  flex-direction: column;
+.pr-words .a-last-title {
+  color: var(--ink);
 }
 
-.pr-words strong {
-  margin-top: auto;
-  font-size: 28px;
-  font-weight: 600;
-  line-height: 1.12;
-  letter-spacing: -0.028em;
-}
-
-.pr-words .a-sub {
-  margin-top: 6px;
-  color: color-mix(in srgb, var(--ink) 82%, var(--wave));
-}
-
-.pr-words > .pr-words-count {
-  align-items: flex-end;
-  margin-left: auto;
-}
-
-.pr-words-count strong {
-  font-size: 64px;
-  line-height: 0.95;
-  letter-spacing: -0.045em;
+.pr-words .a-bar {
+  display: block;
+  margin-top: 14px;
 }
 
 @media (hover: hover) {
@@ -5314,8 +5515,8 @@ html:has(.t-break) {
 
 .a-tide {
   position: relative;
-  height: 200px;
-  margin: 0 -36px;
+  height: clamp(200px, 28vh, 270px);
+  overflow: hidden;
 }
 
 /* Plain boxes carry the rise and the swell. A drawing that moves itself is drawn again on every frame, which kept
@@ -5351,10 +5552,10 @@ html:has(.t-break) {
 
 .a-tide-days {
   position: absolute;
-  inset: auto 36px 14px;
+  inset: auto max(24px, 7% - 20px) 14px;
   display: flex;
   justify-content: space-between;
-  color: var(--ink);
+  color: var(--on-wave);
   font-size: 15px;
   pointer-events: none;
 }
@@ -5370,16 +5571,18 @@ html:has(.t-break) {
 }
 
 .a-tide button::before {
-  width: 9px;
-  height: 9px;
+  width: 11px;
+  height: 11px;
+  border: 2px solid var(--on-wave);
   border-radius: 50%;
-  background-color: var(--brand);
+  background-color: var(--wave);
   content: "";
-  transition: transform 0.35s var(--move);
+  transition: transform 0.35s var(--move), background-color 0.35s;
 }
 
 .a-tide button[aria-pressed="true"]::before {
-  transform: scale(1.9);
+  background-color: var(--on-wave);
+  transform: scale(1.5);
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -5399,6 +5602,27 @@ html:has(.t-break) {
 
 .r-next .a-btn {
   white-space: normal;
+}
+
+/* The liquid stands under the words, as high as the score */
+.r-hero:not(.r-hero-medal) {
+  --sea: clamp(64px, 14vh, 128px);
+
+  padding-bottom: calc(var(--sea) + 28px);
+}
+
+.r-hero > .a-liquid {
+  inset: auto 0 0;
+  height: var(--sea);
+  border-radius: 0;
+}
+
+/* A perfect score's medal is the deep green one, so it stands on the lime */
+.r-hero-medal.a-deep:has([data-perfect="true"]) {
+  --ink: var(--on-wave);
+  --ink-soft: var(--on-wave-soft);
+
+  background-color: var(--wave);
 }
 
 /* An old result is simply there */
@@ -6262,22 +6486,50 @@ button.v-tile:active {
     display: none;
   }
 
-  .a-tanks {
-    gap: 12px;
+  .a-cols,
+  .a-today-cols,
+  .a-score-nums {
+    grid-template-columns: minmax(0, 1fr);
   }
 
-  /* Two fit side by side, and the rest is a tap away */
-  .a-tanks > li:nth-child(3) {
+  .a-cols > .pr-section + .pr-section {
+    margin-top: 64px;
+  }
+
+  /* The two sections side by side under the total */
+  .a-score-nums {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 28px 20px;
+  }
+
+  .a-score-main {
+    grid-column: 1 / -1;
+  }
+
+  .a-day > .a-btn {
+    width: 100%;
+  }
+
+  /* The name of a skill gets the room */
+  .a-cols > .pr-section .a-chev {
     display: none;
   }
 
-  .a-tank {
-    min-height: 168px;
-    padding: 16px;
+  .a-cols > .pr-section .a-row {
+    gap: 12px;
+    font-size: 16px;
   }
 
-  .a-tank strong {
-    font-size: 17px;
+  .a-cols > .pr-section .a-row-lesson {
+    padding-left: 12px;
+  }
+
+  .a-skill-bar {
+    gap: 8px;
+  }
+
+  .a-skill-bar .a-bar {
+    width: 48px;
   }
 
   .a-map-scroll {
@@ -6315,11 +6567,17 @@ button.v-tile:active {
   /* A blurred bar would hold the fixed menu inside itself */
   .a-top {
     grid-template-columns: 1fr auto;
-    background-color: var(--ground);
-    backdrop-filter: none;
   }
 
+  /* The menu under the thumb takes the page's own colours back from the green bar */
   .a-nav {
+    --ground: var(--page-ground);
+    --ink: var(--page-ink);
+    --ink-soft: var(--page-ink-soft);
+    --line: var(--page-line);
+    --brand: var(--page-brand);
+    --on-brand: var(--page-on-brand);
+
     position: fixed;
     z-index: 30;
     inset: auto 0 0;
@@ -6346,7 +6604,13 @@ button.v-tile:active {
   }
 
   .a-nav-link.active {
+    color: var(--brand);
     font-weight: 600;
+  }
+
+  .a-nav-link.active .a-badge {
+    background-color: var(--brand);
+    color: var(--on-brand);
   }
 
   .a-nav .a-badge {
@@ -6370,50 +6634,35 @@ button.v-tile:active {
     border-radius: 24px;
   }
 
-  .a-score {
-    grid-template-columns: 1fr;
-  }
-
   .a-tide {
-    height: 170px;
-    margin: 0 -26px;
-  }
-
-  .a-tide-days {
-    inset-inline: 26px;
+    height: 190px;
   }
 
   .a-ring-row {
     grid-template-columns: minmax(0, 1fr);
   }
 
-  .pr-piles {
+  .pr-ways {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 12px;
-  }
-
-  .pr-words {
-    min-height: 168px;
-    margin-top: 20px;
-    padding: 18px 18px 16px;
-    border-radius: 22px;
-  }
-
-  .pr-words strong { font-size: 22px; }
-  .pr-words-count strong { font-size: 48px; }
-  .pr-words .a-sub { font-size: 14px; }
-
-  .pr-words + .pr-section {
-    margin-top: 52px;
+    padding-bottom: 36px;
   }
 
   .pr-pile > span {
-    min-height: 164px;
-    padding: 18px 18px 16px;
-    border-radius: 22px;
+    min-height: 156px;
+    padding: 18px;
+    border-radius: 24px;
   }
 
-  .pr-pile strong { font-size: 22px; }
-  .pr-pile .a-sub { font-size: 14px; }
+  .pr-words {
+    grid-column: 1 / -1;
+    margin: 4px 0 0;
+    padding: 18px;
+    border-radius: 24px;
+  }
+
+  :is(.pr-pile, .pr-words) strong { padding-top: 14px; font-size: 22px; }
+  :is(.pr-pile, .pr-words) .a-sub { font-size: 14px; }
   .a-last.pr-pile::before { right: 14px; left: 14px; }
   .a-last.pr-pile::after { right: 28px; left: 28px; }
 
@@ -6461,10 +6710,6 @@ button.v-tile:active {
   .pr-tabs .pr-seg {
     min-width: 100%;
     max-width: none;
-  }
-
-  .pr-tab {
-    margin-top: 40px;
   }
 
   .pr-tiles {

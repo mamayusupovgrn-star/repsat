@@ -60,7 +60,7 @@ export function PracticeTestCard({ onStart }: { onStart: (targetUrl: string) => 
       )}
 
       {current && step ? (
-        <div className="a-panel pr-ticket">
+        <div className="a-panel a-deep pr-ticket">
           <div>
             <p className="a-sub">In progress</p>
             <p className="a-panel-title">
@@ -97,7 +97,7 @@ export function PracticeTestCard({ onStart }: { onStart: (targetUrl: string) => 
             />
           </div>
 
-          <section aria-labelledby="test-ticket-heading" className="a-panel pr-ticket">
+          <section aria-labelledby="test-ticket-heading" className="a-panel a-deep pr-ticket">
             <div>
               <h3 id="test-ticket-heading" className="a-sub">
                 Your practice test

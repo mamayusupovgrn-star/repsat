@@ -4,7 +4,7 @@ export function LoadFailed() {
     <div className="app theme-auto">
       <main className="a-main">
         <div className="a-page a-doc" role="alert">
-          <header>
+          <header className="a-scene">
             <h1 className="a-h1">This page didn&apos;t load</h1>
             <p className="a-lede">Check your internet connection, then try again. Your progress is saved.</p>
           </header>
