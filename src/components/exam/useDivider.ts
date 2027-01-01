@@ -71,6 +71,8 @@ export function useDivider() {
     tabIndex: 0,
     onPointerDown: (e: ReactPointerEvent<HTMLDivElement>) => {
       e.preventDefault();
+      // The calculator can lie over the page, and its frame would keep the pointer to itself
+      e.currentTarget.setPointerCapture?.(e.pointerId);
       setIsDragging(true);
     },
     onKeyDown,

@@ -38,9 +38,6 @@ describe("what the site says about the Desmos calculator", () => {
 
   afterEach(() => {
     cleanup();
-    document
-      .querySelectorAll('script[src^="https://www.desmos.com/api/"]')
-      .forEach((script) => script.dispatchEvent(new Event("error")));
   });
 
   it("Privacy names Desmos and says when it is contacted", () => {
@@ -50,6 +47,7 @@ describe("what the site says about the Desmos calculator", () => {
     expect(services).toHaveTextContent(/Desmos/);
     expect(services).toHaveTextContent(/only when you open the calculator/);
     expect(services).toHaveTextContent(/your IP address/);
+    expect(services).toHaveTextContent(/sealed frame/);
   });
 
   it("Privacy leaves Desmos out on a build that doesn't use it", () => {

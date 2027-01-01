@@ -8,10 +8,16 @@ afterEach(() => {
   vi.unstubAllGlobals();
 });
 
+/** Every address but the calculator's frame, which has rules of its own */
+const PAGES = "/((?!calculator.html).*)";
+const headersOf = (source: string) => Object.fromEntries((config.headers.find((rule) => rule.source === source)?.headers ?? []).map(({ key, value }) => [key, value]));
+/** The sources a page may use, for each kind of thing */
+const allowedBy = (source: string): Record<string, string[]> =>
+  Object.fromEntries(headersOf(source)["Content-Security-Policy"].split("; ").map((part) => [part.split(" ")[0], part.split(" ").slice(1)]));
+
 describe("the live site's settings", () => {
   it("send the browser's protections with every page", () => {
-    const everywhere = config.headers.find((rule) => rule.source === "/(.*)")?.headers ?? [];
-    const sent = Object.fromEntries(everywhere.map(({ key, value }) => [key, value]));
+    const sent = headersOf(PAGES);
     expect(sent["X-Frame-Options"]).toBe("DENY");
     expect(sent["Content-Security-Policy"]).toContain("frame-ancestors 'none'");
     expect(sent["X-Content-Type-Options"]).toBe("nosniff");
@@ -19,18 +25,35 @@ describe("the live site's settings", () => {
     expect(sent["Permissions-Policy"]).toBe("camera=(), microphone=(), geolocation=(), payment=()");
   });
 
-  it("let a page run only the site's own code and the calculator's, and send only to the site and its database", () => {
-    const rule = config.headers.find(({ source }) => source === "/(.*)")!.headers.find(({ key }) => key === "Content-Security-Policy")!.value;
-    const allowed = Object.fromEntries(rule.split("; ").map((part) => [part.split(" ")[0], part.split(" ").slice(1)]));
+  it("let a page run only the site's own code, and send only to the site and its database", () => {
+    const allowed = allowedBy(PAGES);
     expect(allowed["default-src"]).toEqual(["'self'"]);
-    // The calculator builds some of its code as it runs, so that is allowed; code written into a page is not
-    expect(allowed["script-src"].filter((from) => !from.startsWith("'sha256-"))).toEqual(["'self'", "'unsafe-eval'", "https://www.desmos.com"]);
+    // Nothing from Desmos, and no code made as the page runs: both are for the calculator's frame alone
+    expect(allowed["script-src"].filter((from) => !from.startsWith("'sha256-"))).toEqual(["'self'"]);
     expect(allowed["connect-src"]).toEqual(["'self'", "https://qkbopfbheomwyezhrqld.supabase.co"]);
-    expect(allowed["frame-src"]).toEqual(["'none'"]);
+    expect(allowed["frame-src"]).toEqual(["'self'"]);
+  });
+
+  it("seal the calculator's frame: Desmos's code runs there with no way to the site's data or anywhere else", () => {
+    const allowed = allowedBy("/calculator.html");
+    // Sealed by the server too, so opening the address by itself doesn't unseal it. Never allow-same-origin
+    expect(allowed.sandbox).toEqual(["allow-scripts"]);
+    expect(allowed["default-src"]).toEqual(["'none'"]);
+    expect(allowed["script-src"]).toEqual(["'self'", "'unsafe-eval'", "https://www.desmos.com"]);
+    expect(allowed["connect-src"]).toBeUndefined();
+    expect(allowed["frame-ancestors"]).toEqual(["'self'"]);
+    expect(headersOf("/calculator.html")["X-Content-Type-Options"]).toBe("nosniff");
+  });
+
+  it("give every address one set of rules, never none or both", () => {
+    const rules = config.headers.map(({ source }) => source).filter((source) => source !== "/assets/(.*)");
+    for (const path of ["/", "/practice", "/review/abc", "/calculator.js", "/assets/App-x.js", "/calculator.html"]) {
+      expect(rules.filter((source) => new RegExp(`^${source}$`).test(path)), path).toHaveLength(1);
+    }
   });
 
   it("know every script written into the site's pages: a changed one would be blocked on the live site", async () => {
-    const rule = config.headers.find(({ source }) => source === "/(.*)")!.headers.find(({ key }) => key === "Content-Security-Policy")!.value;
+    const rule = headersOf(PAGES)["Content-Security-Policy"];
     const pages = [prerenderIndexHtml(indexHtml), ...Object.values(prerenderPages(indexHtml))];
     const scripts = new Set(pages.flatMap((page) => [...page.matchAll(/<script>([\s\S]*?)<\/script>/g)].map(([, code]) => code)));
     expect(scripts.size).toBe(2);

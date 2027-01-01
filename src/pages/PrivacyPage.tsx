@@ -29,7 +29,8 @@ function AnswerCount() {
         right. A test&apos;s answers are sent together when you finish it. Repset adds one to the question&apos;s total
         and keeps only the totals: not who answered, which answer you chose, or when. If you are signed in, your account
         is not sent with it. Supabase, which runs the database, sees your IP address while it receives the count, as any
-        web service does.
+        web service does. So that one person can&apos;t send thousands of made-up answers, the database keeps a
+        scrambled code made from that address, and how many answers came from it. It is not linked to the questions.
       </p>
       <label className="a-row a-count-switch" style={inBrowser ? undefined : { visibility: "hidden" }}>
         <input
@@ -170,14 +171,16 @@ export function PrivacyPage() {
             <li>
               <strong>Desmos:</strong> The graphing calculator for Math questions is made by Desmos and is loaded from
               desmos.com, only when you open the calculator. Desmos sees your IP address while it delivers the
-              calculator, as any web service does. Repset sends Desmos nothing about you or your answers. Your
+              calculator, as any web service does. Repset sends Desmos nothing about you or your answers, and the
+              calculator runs in a sealed frame, where it can&apos;t reach your sign-in or your progress. Your
               graph is kept only in the browser tab you drew it in, so that a reload doesn&apos;t clear it.
             </li>
           )}
           <li>
             <strong>Feedback form:</strong> Sending feedback is optional. What you write, the question ID if you
             gave one, and your email address if you chose to add it are stored in Repset&apos;s database, which Supabase
-            runs. Supabase sees your IP address while it receives the message, as any web service does. What you send
+            runs. Supabase sees your IP address while it receives the message, as any web service does. To stop floods
+            of messages, the database keeps a scrambled code made from that address for a short time. What you send
             is used only to fix problems and to reply to you.
           </li>
         </ul>
@@ -204,6 +207,10 @@ export function PrivacyPage() {
               <strong>Right and wrong totals:</strong> kept with no end date. They hold no names.
             </li>
           )}
+          <li>
+            <strong>Scrambled address codes,</strong> which limit how much one sender can send: only for the hour they are
+            made in. They are erased when the first answer or message of a later hour arrives.
+          </li>
         </ul>
       </DocSection>
 

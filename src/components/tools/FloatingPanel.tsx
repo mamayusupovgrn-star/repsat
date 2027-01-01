@@ -29,6 +29,8 @@ export interface FloatingPanelProps {
   other?: PanelPlace | null;
   /** Of two panels in one place, the one behind is only its title bar, above the one on top */
   onTop?: boolean;
+  /** Keeps what is in the panel while it is closed, for content that is slow to start */
+  keep?: boolean;
   /** Extra buttons for the title bar, shown before Minimize */
   headerActions?: React.ReactNode;
   children: React.ReactNode;
@@ -94,6 +96,7 @@ export function FloatingPanel({
   onPlace,
   other = null,
   onTop = true,
+  keep = false,
   headerActions,
   children,
 }: FloatingPanelProps) {
@@ -269,10 +272,12 @@ export function FloatingPanel({
       startX: position.x,
       startY: position.y,
     };
+    // Over the calculator's frame, or the edge of the window, the pointer would otherwise be lost
+    event.currentTarget.setPointerCapture?.(event.pointerId);
     setDragging(true);
   }
 
-  if (!isOpen) {
+  if (!isOpen && !keep) {
     return null;
   }
 
@@ -284,7 +289,8 @@ export function FloatingPanel({
   return (
     <section
       ref={sectionRef}
-      data-floating-panel
+      data-floating-panel={isOpen ? "" : undefined}
+      hidden={!isOpen}
       tabIndex={-1}
       aria-label={title}
       onPointerDown={() => !folded && onBringToFront?.()}
