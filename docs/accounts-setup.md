@@ -63,9 +63,28 @@ Supabase's built-in email sender only allows a few emails an hour, so the email 
 ## Things to know
 
 - **The free project pauses** after about a week with too little activity, so the site visits its database every four hours (`api/keep-awake.js`, set in `vercel.json`; past visits are in Vercel → **Observability → Schedules**). That should prevent it, but Supabase promises it only on a paid plan, and it emails you about a week before a pause. If it pauses anyway, signed-in students then see "Couldn't sync" or "Offline" and keep practising from their own browser; they stay signed in, nothing is lost, and it syncs once the project is back. Un-pause it from the Supabase dashboard.
-- **Feedback reports** from the site's form land in the `feedback` table: Supabase → **Table Editor → feedback**. Nobody can read them from outside. The database takes at most 40 an hour and 200 a day, so a robot can't fill it. The form needs two settings in Vercel, `VITE_FEEDBACK_URL` (`https://qkbopfbheomwyezhrqld.supabase.co/rest/v1/feedback`) and `VITE_FEEDBACK_KEY` (the same publishable key as above); they are separate from the account settings, so the form works before sign-in is switched on. While the project is paused, the form says "Couldn't send your message".
+- **Feedback reports** from the site's form land in the `feedback` table: Supabase → **Table Editor → feedback**. Nobody can read them from outside. The database takes at most 8 an hour from one sender, and 100 an hour and 500 a day from everybody, so a robot can't fill it. The form needs two settings in Vercel, `VITE_FEEDBACK_URL` (`https://qkbopfbheomwyezhrqld.supabase.co/rest/v1/feedback`) and `VITE_FEEDBACK_KEY` (the same publishable key as above); they are separate from the account settings, so the form works before sign-in is switched on. While the project is paused, the form says "Couldn't send your message".
 - **The Desmos graphing calculator** for Math questions (tests, practice and the daily question) needs one setting in Vercel, `VITE_DESMOS_KEY`: the key from [desmos.com/my-api](https://www.desmos.com/my-api). It is not a secret (it is part of the address the calculator loads from). Without it, or when a student is offline, the site uses its own scientific calculator. The key belongs to a Desmos plan; check that the plan still fits how the site is used.
 - **To see the app without accounts on this computer,** rename `.env.local` and restart the dev server.
-- **To remove a student's account by hand,** Supabase → Authentication → Users → delete. Their saved progress goes with it.
+- **To put back a student's progress from an earlier day:** the database keeps a safety copy for each of the last 7 days an account was saved on, in the `progress_days` table. In Supabase → **SQL Editor**, first list the student's copies (put in the address they sign in with):
+
+  ```sql
+  select d.day, d.version, length(d.data::text) as size
+  from public.progress_days d join auth.users u on u.id = d.user_id
+  where u.email = 'student@example.com' order by d.day desc;
+  ```
+
+  Then put one back (change the address and the day):
+
+  ```sql
+  update public.progress p
+  set data = d.data, version = p.version + 1, updated_at = now()
+  from public.progress_days d
+  where d.user_id = p.user_id and d.day = '2027-01-01'
+    and p.user_id = (select id from auth.users where email = 'student@example.com');
+  ```
+
+  The student's browsers take it up at their next sync. Practice from after that day is replaced, except practice a browser hasn't sent yet. A day is a day in UTC. These copies are in the same database, so they are not a backup.
+- **To remove a student's account by hand,** Supabase → Authentication → Users → delete. Their saved progress and its safety copies go with it.
 - **What is stored** is listed on the site's Privacy page. If you change what sync saves, update that page too.
 - **Never share** the Google client secret or Supabase's secret ("service role") key. The app needs neither.

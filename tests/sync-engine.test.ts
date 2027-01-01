@@ -46,6 +46,19 @@ describe("syncOnce", () => {
     expect(hasLocalChanges(loadSyncState())).toBe(false);
   });
 
+  it("takes up an earlier day that was put back in the account (the safety copies)", async () => {
+    const goodDay = { [H]: runs(["r1", 10], ["r2", 20]), [M]: '{"q1":{"box":1,"dueOn":"2026-12-21","addedOn":"2026-12-20"}}', [T]: "2027-03-13", [A]: '{"2026-12-20":3}' };
+    const spoiled = { [H]: runs(["r1", 10]), [M]: "{}", [T]: "2027-05-01", [A]: '{"2026-12-20":1}' };
+    for (const [key, value] of Object.entries(spoiled)) localStorage.setItem(key, value);
+    const remote = fakeRemote({ doc: { format: 1, keys: spoiled }, version: 8 });
+    await syncOnce(remote, opts); // this browser and the account both hold the spoiled progress
+    remote.row = { doc: { format: 1, keys: goodDay }, version: 9 };
+    expect(await syncOnce(remote, opts)).toEqual({ kind: "synced", wroteLocal: true });
+    expect(ids(localStorage.getItem(H))).toEqual(ids(goodDay[H]));
+    for (const key of [M, T, A] as const) expect(localStorage.getItem(key)).toBe(goodDay[key]);
+    expect(remote.row!.doc.keys).toEqual(goodDay); // and the spoiled values never go back up
+  });
+
   it("re-merges when another device saved first", async () => {
     localStorage.setItem(H, runs(["mine", 30]));
     const remote = fakeRemote({ doc: { format: 1, keys: {} }, version: 1 });

@@ -110,6 +110,10 @@ export function PrivacyPage() {
               middle of, and your light or dark theme, stay on the device.
             </li>
             <li>
+              <strong>Safety copies of your progress:</strong> how it looked at the end of earlier days, so that it can be
+              put back if something spoils it.
+            </li>
+            <li>
               <strong>With Google sign-in,</strong> the name and profile-picture address that Google sends. Your name
               is shown to you only, on your Account page and in the greeting on Today. The picture isn&apos;t used.
             </li>
@@ -132,8 +136,8 @@ export function PrivacyPage() {
             read it: each account can reach only its own saved copy.
           </p>
           <p>
-            To remove it, open the Account page and choose <em>Delete my account</em>. That erases your account and your
-            saved progress from the server. Progress in your browser stays until you clear it. The sign-in service&apos;s
+            To remove it, open the Account page and choose <em>Delete my account</em>. That erases your account, your
+            saved progress and its safety copies from the server. Progress in your browser stays until you clear it. The sign-in service&apos;s
             own log of past sign-ins is separate and is not erased by this.
           </p>
         </DocSection>
@@ -195,6 +199,13 @@ export function PrivacyPage() {
             <li>
               <strong>Your account and its saved progress:</strong> until you delete the account. An account you stop
               using is not removed by itself.
+            </li>
+          )}
+          {SYNC_CONFIGURED && (
+            <li>
+              <strong>Safety copies of that progress:</strong> one copy for each of the last 7 days it was saved on. Something
+              you clear or change can stay in these copies until newer ones take their place. They are erased with the
+              account.
             </li>
           )}
           <li>

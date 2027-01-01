@@ -120,6 +120,16 @@ describe("what the site says once accounts exist", () => {
     expect(text).toContain("Accounts are for students aged 13 and over");
   });
 
+  it("the Privacy page says that older copies of the saved progress are kept, for how long, and that they go with the account", () => {
+    const text = textAt("/privacy");
+    expect(text).toContain("one copy for each of the last 7 days it was saved on");
+    expect(text).toContain("can stay in these copies until newer ones take their place");
+    expect(text).toContain("That erases your account, your saved progress and its safety copies");
+    flags.configured = false;
+    cleanup();
+    expect(textAt("/privacy")).not.toContain("afety copies");
+  });
+
   it("the Privacy page names everything kept in the browser, not only the tests", () => {
     const text = textAt("/privacy");
     for (const kept of ["your mistakes list", "daily-question answers", "the words you learned", "the days you practiced", "your goal score", "your test date", "the name you go by"])
