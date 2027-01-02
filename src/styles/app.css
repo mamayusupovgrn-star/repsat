@@ -17,6 +17,13 @@
   flex-direction: column;
 }
 
+/* The green of the page goes on behind the floating bar. Two pixels more, as parts can meet between two of them. */
+.app:has(> .a-top) {
+  background-image: linear-gradient(var(--scene), var(--scene));
+  background-repeat: no-repeat;
+  background-size: 100% calc(var(--under) + 2px);
+}
+
 .app :where(h1, h2, h3, h4, p, dl, dd, ul, ol) {
   margin: 0;
 }
@@ -53,18 +60,29 @@
 }
 
 /* ---------- Top bar ---------- */
+/* An island over the page, which goes by behind it */
 .a-top {
+  --surface-2: var(--surface-3);
+
   position: sticky;
   z-index: 30;
-  top: 0;
+  top: var(--bar-top);
   display: grid;
   grid-template-columns: 1fr auto 1fr;
   align-items: center;
-  height: 56px;
-  padding: 0 clamp(16px, 2.4vw, 32px);
-  background-color: var(--ground);
+  width: min(var(--bar-w), 100% - 2 * var(--bar-side));
+  height: calc(var(--under) - var(--bar-top));
+  margin: var(--bar-top) auto 0;
+  padding: 0 12px 0 24px;
+  border-radius: 999px;
+  box-shadow: inset 0 0 0 1px rgba(255, 255, 255, 0.07), 0 10px 30px -12px rgba(0, 30, 18, 0.5);
   color: var(--ink);
   view-transition-name: app-top;
+}
+
+/* A step lighter than the scene it floats on */
+.a-top.a-scene {
+  background-color: var(--tint);
 }
 
 .a-wordmark {
@@ -87,9 +105,11 @@
 }
 
 .a-nav {
+  --pad: 0px;
+
   position: relative;
   display: grid;
-  grid-template-columns: repeat(4, 108px);
+  grid-template-columns: repeat(4, 112px);
 }
 
 /* Two followers of the same place, one quick and one slow. A pill drawn between them stretches
@@ -118,9 +138,9 @@
   --at: var(--i);
 
   position: absolute;
-  inset-block: 0;
-  left: calc(min(var(--quick), var(--slow)) * 25%);
-  right: calc((3 - max(var(--quick), var(--slow))) * 25%);
+  inset-block: var(--pad);
+  left: calc(var(--pad) + min(var(--quick), var(--slow)) * (100% - 2 * var(--pad)) / 4);
+  right: calc(var(--pad) + (3 - max(var(--quick), var(--slow))) * (100% - 2 * var(--pad)) / 4);
   border-radius: 999px;
   background-color: var(--brand);
 }
@@ -144,6 +164,7 @@
 
 .a-nav-link.active {
   color: var(--on-brand);
+  font-weight: 550;
 }
 
 /* On the lime pill the count turns around */
@@ -174,7 +195,6 @@
   align-items: center;
   justify-self: end;
   gap: 4px;
-  margin-right: -10px;
 }
 
 .a-top-link {
@@ -336,11 +356,16 @@
    holds both (.a-wide) has the same columns again. */
 .app {
   --w: 1160px;
+  /* The floating bar: its words stand in line with the page on a wide screen. --under is where it ends. */
+  --bar-w: 1208px;
+  --bar-side: 16px;
+  --bar-top: 12px;
+  --under: 72px;
   --swell: clamp(20px, 3.2vw, 44px);
   --page-ground: var(--ground);
   --page-ink: var(--ink);
   --page-ink-soft: var(--ink-soft);
-  --page-line: var(--line);
+  --page-float: var(--float);
   --page-brand: var(--brand);
   --page-on-brand: var(--on-brand);
 }
@@ -1645,16 +1670,55 @@ label.a-row {
 .pr-tabs {
   position: sticky;
   z-index: 20;
-  /* A pixel under the bar, or the page shows between them while it scrolls */
-  top: 55px;
+  top: var(--under);
 }
 
+/* An island too: the row itself is clear, and the green above goes on behind it */
 .a-page > .pr-tabs {
   padding-block: 8px 12px;
+  background-color: transparent;
+  pointer-events: none;
+}
+
+.pr-tabs .pr-seg {
+  pointer-events: auto;
+}
+
+/* Two islands over a list would be a muddle, so the page is clear behind them. The green parts pass over that. */
+.a-page:has(> .pr-tabs)::before {
+  position: sticky;
+  z-index: 1;
+  top: 0;
+  grid-area: 1 / 1 / span 3 / -1;
+  height: calc(var(--under) + 72px);
+  margin-bottom: -200px;
+  background-image: linear-gradient(var(--ground) calc(100% - 16px), transparent);
+  content: "";
+  pointer-events: none;
 }
 
 .a-page > .a-scene:has(+ .pr-tabs) {
-  padding-bottom: 12px;
+  position: relative;
+  z-index: 2;
+  grid-row: 1;
+}
+
+.a-page > .pr-tabs {
+  grid-row: 2;
+}
+
+.a-page > .pr-tab {
+  grid-row: 3;
+}
+
+.pr-ways,
+.pr-tab:not(:has(> .a-scene))::before {
+  z-index: 2;
+}
+
+.a-page > .a-scene:has(+ .pr-tabs) {
+  margin-bottom: -68px;
+  padding-bottom: 80px;
 }
 
 .a-page > .pr-tab {
@@ -1670,7 +1734,7 @@ label.a-row {
 
 .pr-tab {
   position: relative;
-  scroll-margin-top: 120px;
+  scroll-margin-top: calc(var(--under) + 64px);
 }
 
 /* The tabs above are green and stay on screen, so the swell under them belongs to what scrolls */
@@ -1696,7 +1760,7 @@ label.a-row {
 
 /* Reached with the keyboard, a row stops below the tabs */
 .pr-tab :is(a, button, input, select) {
-  scroll-margin-top: 140px;
+  scroll-margin-top: calc(var(--under) + 84px);
 }
 
 .pr-section + .pr-section {
@@ -1737,7 +1801,7 @@ label.a-row {
 
 .pr-group {
   margin-top: 32px;
-  scroll-margin-top: 160px;
+  scroll-margin-top: calc(var(--under) + 104px);
 }
 
 .pr-build {
@@ -2313,7 +2377,7 @@ a.a-topic:hover {
 
 /* A link to one section lands with its heading below the top bar */
 .a-doc [id] {
-  scroll-margin-top: 84px;
+  scroll-margin-top: calc(var(--under) + 28px);
 }
 
 .a-doc > .a-btn {
@@ -4450,9 +4514,22 @@ html:has(.a-lesson-panel:modal) {
 .wl-bar {
   position: sticky;
   z-index: 2;
-  top: 56px;
+  top: var(--under);
   padding: 12px 0 6px;
   background-color: var(--ground);
+}
+
+/* Closed up to the top of the screen, or words would go by around the floating bar. The green title passes over it. */
+.wl-bar::before {
+  position: absolute;
+  inset: auto 0 100%;
+  height: var(--under);
+  background-color: var(--ground);
+  content: "";
+}
+
+.wl > header {
+  z-index: 3;
 }
 
 /* Blue in some browsers */
@@ -4496,7 +4573,7 @@ html:has(.a-lesson-panel:modal) {
 }
 
 .wl :is(section, .wl-status) {
-  scroll-margin-top: calc(56px + var(--wl-bar));
+  scroll-margin-top: calc(var(--under) + var(--wl-bar));
 }
 
 .wl section {
@@ -5185,7 +5262,7 @@ html:has(.t-break) {
 
 /* A saved test has its own title over it, so the result starts right under that */
 .a-page.r-saved > .a-scene {
-  padding-block: 0 20px;
+  padding-block: 12px 20px;
 }
 
 .a-page.r-saved > .r-results {
@@ -5199,7 +5276,7 @@ html:has(.t-break) {
   }
 
   .a-page.r-saved > .a-scene {
-    padding-bottom: 4px;
+    padding-block: 0 4px;
   }
 
   .a-page.r-saved > .r-results {
@@ -5218,6 +5295,7 @@ html:has(.t-break) {
   }
 
   .r-saved .r-hero-medal {
+    min-height: 0;
     padding-block: 20px;
   }
 
@@ -6685,32 +6763,41 @@ button.v-tile:active {
     grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 
+  .app {
+    --bar-side: 10px;
+    --bar-top: 8px;
+    --under: 60px;
+  }
+
   /* A blurred bar would hold the fixed menu inside itself */
   .a-top {
     grid-template-columns: 1fr auto;
+    padding: 0 4px 0 14px;
   }
 
-  /* The menu under the thumb takes the page's own colours back from the green bar */
+  /* The menu under the thumb floats too, and takes the page's own colours back from the green bar */
   .a-nav {
-    --ground: var(--page-ground);
+    --pad: 4px;
     --ink: var(--page-ink);
     --ink-soft: var(--page-ink-soft);
-    --line: var(--page-line);
     --brand: var(--page-brand);
     --on-brand: var(--page-on-brand);
 
     position: fixed;
     z-index: 30;
-    inset: auto 0 0;
+    inset: auto 10px max(10px, env(safe-area-inset-bottom));
     grid-template-columns: repeat(4, 1fr);
-    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
-    border-top: 1px solid var(--line);
-    background-color: var(--ground);
+    max-width: 480px;
+    margin-inline: auto;
+    padding: var(--pad);
+    border-radius: 999px;
+    background-color: var(--page-float);
+    box-shadow: 0 0 0 1px rgba(0, 30, 18, 0.06), 0 10px 30px -10px rgba(0, 30, 18, 0.45);
     view-transition-name: app-nav;
   }
 
   .a-nav-pill {
-    display: none;
+    background-color: var(--lime);
   }
 
   .a-nav-link {
@@ -6725,13 +6812,13 @@ button.v-tile:active {
   }
 
   .a-nav-link.active {
-    color: var(--brand);
+    color: var(--on-wave);
     font-weight: 600;
   }
 
   .a-nav-link.active .a-badge {
-    background-color: var(--brand);
-    color: var(--on-brand);
+    background-color: var(--on-wave);
+    color: var(--lime);
   }
 
   .a-nav .a-badge {

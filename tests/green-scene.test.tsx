@@ -78,6 +78,8 @@ it.each([
 
 it("what hangs under a scene from outside it has its green, by day and at night", () => {
   expect(tokens(":root")["--scene"]).toBe(tokens(".a-scene")["--ground"]);
+  // A scene declares every name again, so it needs its own night value for the edge that hangs from it
+  expect(tokens(".a-scene", '[data-theme="dark"] .a-scene')["--scene"]).toBe(tokens('[data-theme="dark"] .a-scene')["--ground"]);
   expect(tokens('[data-theme="dark"] .theme-auto')["--scene"]).toBe(tokens('[data-theme="dark"] .a-scene')["--ground"]);
 });
 

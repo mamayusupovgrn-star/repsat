@@ -35,6 +35,8 @@
   --wave-pale: #dff8a8;
   /* The green of the scenes, for what hangs under one from outside it */
   --scene: #0e5a3c;
+  /* The phone's menu, floating over a page */
+  --float: #ffffff;
   /* What rises in the main button */
   --brand-fill: #17774d;
   /* The bars that say how a skill is going, and the days of the calendar from a little to a lot */
@@ -113,6 +115,7 @@
   --wave-soft: #1f4a29;
   --wave-deep: #255629;
   --scene: #0a3121;
+  --float: #16281e;
   --brand-fill: #d9ff86;
   --cal-1: #33441b;
   --cal-2: #5a7a24;
@@ -173,6 +176,7 @@
   --line-strong: #7fa996;
   --track: #255240;
   --on-ink: #0a3121;
+  --scene: #0a3121;
   --glass: #0a3121;
   --tint: #143c2b;
   --tint-2: #1e4a37;
