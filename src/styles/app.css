@@ -7434,29 +7434,16 @@ button.v-tile:active {
   color: var(--ink);
 }
 
-/* First opening (index.html): the mark, alone, draws itself in.
+/* First opening (index.html): the mark, alone, fills with liquid.
    The app takes about 0.4 s to start even when it is saved, so it waits 0.5 s: a quick opening shows nothing */
 #root:not(:empty) ~ .w-open {
   display: none;
 }
 
-.w-open .w-mark {
-  animation: wShow 0.3s 0.5s backwards;
-}
-
+.w-open .w-mark,
 .w-open .w-mark * {
   animation-delay: 0.5s;
   animation-fill-mode: backwards;
-}
-
-@keyframes wShow {
-  from {
-    opacity: 0;
-  }
-
-  to {
-    opacity: 1;
-  }
 }
 
 /* Between pages: held back at first, so a quick change shows nothing */
@@ -7473,37 +7460,82 @@ button.v-tile:active {
 
 .w-mark {
   overflow: visible;
+  animation: wMark 2.8s infinite;
 }
 
 .w-pale {
   opacity: 0.16;
 }
 
-/* The R fills from the arrow's side to the right, its edge leaning like the letter */
+.w-wave {
+  fill: var(--go);
+  animation: wSway 1.4s linear infinite;
+}
+
+.w-wave-back {
+  opacity: 0.45;
+  animation-duration: 2.1s;
+  animation-direction: reverse;
+}
+
+.w-rise {
+  animation: wRise 2.8s infinite;
+}
+
 .w-solid {
-  animation: wFill 2.2s infinite;
+  animation: wSolid 2.8s infinite;
 }
 
 .w-arrow {
-  animation: wPlay 2.2s infinite;
+  animation: wPlay 2.8s infinite;
 }
 
-@keyframes wFill {
+@keyframes wMark {
   0%,
-  14% {
-    clip-path: polygon(-20% 0, 0 0, -20% 100%, -20% 100%);
-    animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  100% {
+    opacity: 0;
   }
 
-  62%,
-  86% {
-    clip-path: polygon(-20% 0, 120% 0, 100% 100%, -20% 100%);
+  8%,
+  88% {
     opacity: 1;
   }
+}
 
+/* One wave along, so the end meets the start */
+@keyframes wSway {
+  from {
+    transform: none;
+  }
+
+  to {
+    transform: translateX(350px);
+  }
+}
+
+@keyframes wRise {
+  0%,
+  12% {
+    transform: translateY(820px);
+    animation-timing-function: cubic-bezier(0.45, 0.05, 0.3, 1);
+  }
+
+  58%,
   100% {
-    clip-path: polygon(-20% 0, 120% 0, 100% 100%, -20% 100%);
+    transform: translateY(180px);
+  }
+}
+
+@keyframes wSolid {
+  0%,
+  54% {
     opacity: 0;
+    animation-timing-function: ease-in-out;
+  }
+
+  72%,
+  100% {
+    opacity: 1;
   }
 }
 
@@ -7514,14 +7546,9 @@ button.v-tile:active {
     animation-timing-function: var(--move);
   }
 
-  30%,
-  86% {
-    opacity: 1;
-    transform: none;
-  }
-
+  26%,
   100% {
-    opacity: 0;
+    opacity: 1;
     transform: none;
   }
 }
@@ -7533,6 +7560,7 @@ button.v-tile:active {
     animation: wCover 0.01ms 0.5s backwards !important;
   }
 
+  .w-mark,
   .w-mark * {
     animation: none !important;
   }

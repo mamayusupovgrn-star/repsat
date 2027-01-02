@@ -3,10 +3,23 @@ import { createMemoryRouter, type RouteObject } from "react-router";
 import { RouterProvider } from "react-router/dom";
 import { describe, expect, it } from "vitest";
 import indexHtml from "../index.html?raw";
+import { LoadingMark } from "../src/components/app/LoadingMark";
 import { prerenderIndexHtml } from "../src/prerender";
 import { routes } from "../src/routes";
 
 describe("what shows while the site loads", () => {
+  it("two marks on one page each keep their liquid inside their own letter", () => {
+    const { container } = render(
+      <>
+        <LoadingMark size={64} />
+        <LoadingMark size={44} />
+      </>,
+    );
+    const ids = [...container.querySelectorAll("clipPath")].map(({ id }) => id);
+    expect(new Set(ids).size).toBe(2);
+    expect([...container.querySelectorAll("g[clip-path]")].map((g) => g.getAttribute("clip-path"))).toEqual(ids.map((id) => `url(#${id})`));
+  });
+
   it("the page as sent has the RepSAT mark waiting beside the empty app", () => {
     for (const html of [indexHtml, prerenderIndexHtml(indexHtml)]) {
       const page = new DOMParser().parseFromString(html, "text/html");
@@ -14,7 +27,10 @@ describe("what shows while the site loads", () => {
       const opening = page.querySelector("#root ~ .w-open");
       expect(opening?.getAttribute("role")).toBe("status");
       expect(opening?.getAttribute("aria-label")).toBe("Loading RepSAT");
-      expect(opening?.querySelectorAll("svg")).toHaveLength(1);
+      // The R, its liquid and nothing else: the liquid stays inside the letter
+      const mark = opening!.querySelector("svg")!;
+      expect(opening!.children).toHaveLength(1);
+      expect(mark.querySelector(`[clip-path="url(#${mark.querySelector("clipPath")?.id})"] .w-rise`)?.children).toHaveLength(2);
       expect(html).not.toMatch(/Repset/);
     }
   });
