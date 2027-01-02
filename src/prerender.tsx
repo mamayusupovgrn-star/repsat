@@ -74,7 +74,7 @@ function labelTags(path: string): string {
   if (!SITE_URL || !topic) return "";
   const name = lessonName(topic);
   const trail = [
-    ["Repset", "/"],
+    ["RepSAT", "/"],
     ["Practice", "/practice"],
     [name, `/practice/topic/${topic.slug}`],
     ...(kind === "lessons" ? [[`How to solve ${name}`, path]] : []),
@@ -99,7 +99,7 @@ function labelTags(path: string): string {
       about: `Digital SAT ${topic.section === "math" ? "Math" : "Reading and Writing"}`,
       inLanguage: "en",
       isAccessibleForFree: true,
-      provider: { "@type": "Organization", name: "Repset", url: `${SITE_URL}/` },
+      provider: { "@type": "Organization", name: "RepSAT", url: `${SITE_URL}/` },
     });
   }
   // "<" written as its code, so no text can end the script early
@@ -121,7 +121,7 @@ function pageFile(html: string, title: string, description: string, headTags: st
   page = fill(page, metaTag("og:description"), `<meta property="og:description" content="${about}" />`);
   page = fill(page, "</head>", `${headTags}${THEME_SCRIPT}</head>`);
   if (drawn) return fill(page, ROOT, `<div id="root">${drawn}</div>`);
-  return fill(page, ROOT, `${ROOT}<noscript><h1>${escapeHtml(title)}</h1><p>${about}</p><p><a href="/">Repset</a></p></noscript>`);
+  return fill(page, ROOT, `${ROOT}<noscript><h1>${escapeHtml(title)}</h1><p>${about}</p><p><a href="/">RepSAT</a></p></noscript>`);
 }
 
 /** The built files that pages open with (vite.config.ts) */

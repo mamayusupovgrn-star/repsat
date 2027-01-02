@@ -155,7 +155,7 @@ describe("sync runtime", () => {
     expect(backend.store.row!.doc.keys[WELCOME_STORAGE_KEY]).toBe('{"want":["math"],"done":"2027-01-10"}');
   });
 
-  it("sends how the student heard about Repset at once, and keeps no copy", async () => {
+  it("sends how the student heard about RepSAT at once, and keeps no copy", async () => {
     const backend = fakeBackend();
     signedIn(backend);
     await runtime.start();

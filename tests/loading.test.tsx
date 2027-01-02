@@ -7,13 +7,14 @@ import { prerenderIndexHtml } from "../src/prerender";
 import { routes } from "../src/routes";
 
 describe("what shows while the site loads", () => {
-  it("the page as sent has the Repset name waiting beside the empty app", () => {
+  it("the page as sent has the RepSAT name waiting beside the empty app", () => {
     for (const html of [indexHtml, prerenderIndexHtml(indexHtml)]) {
       const page = new DOMParser().parseFromString(html, "text/html");
       // The stylesheet shows it only while #root has nothing in it
       const opening = page.querySelector("#root ~ .w-open");
       expect(opening?.getAttribute("role")).toBe("status");
-      expect(opening?.getAttribute("aria-label")).toBe("Loading Repset");
+      expect(opening?.getAttribute("aria-label")).toBe("Loading RepSAT");
+      expect(html).not.toMatch(/Repset/);
     }
   });
 

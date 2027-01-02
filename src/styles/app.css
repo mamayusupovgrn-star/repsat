@@ -95,8 +95,24 @@
   letter-spacing: -0.04em;
 }
 
+/* The name leans like the mark's own cuts */
 .a-wordmark span {
-  margin-left: 0.42em;
+  margin-left: 0.5em;
+  font-weight: 800;
+  transform: skewX(-11deg);
+}
+
+.a-wordmark b {
+  color: var(--go);
+  font-weight: inherit;
+}
+
+/* The arrow in the mark: its outline rounds its corners */
+.a-arrow {
+  fill: var(--go);
+  stroke: var(--go);
+  stroke-width: 30;
+  stroke-linejoin: round;
 }
 
 .a-mark {
@@ -5912,6 +5928,11 @@ html:has(.t-break) {
   transform: translateZ(7px);
 }
 
+.r-face .a-arrow {
+  fill: #ffffff;
+  stroke: #ffffff;
+}
+
 .r-face-back {
   transform: rotateY(180deg) translateZ(7px);
 }
@@ -7427,7 +7448,7 @@ button.v-tile:active {
   color: var(--ink);
 }
 
-/* First opening (index.html): the mark, then the name slides out from behind it.
+/* First opening (index.html): the arrow slides into the R, then the name comes out beside them.
    The app takes about 0.4 s to start even when it is saved, so it waits 0.5 s: a quick opening shows nothing */
 #root:not(:empty) ~ .w-open {
   display: none;
@@ -7443,12 +7464,44 @@ button.v-tile:active {
 
 .w-open-word {
   overflow: hidden;
-  padding-left: 14px;
+  margin-left: 14px;
 }
 
 .w-open-word svg {
   display: block;
   animation: wWord 3.2s 0.5s var(--move) infinite backwards;
+}
+
+.w-open-sat {
+  fill: var(--go);
+}
+
+.w-open-mark {
+  flex-shrink: 0;
+  overflow: visible;
+}
+
+.w-open-arrow {
+  animation: wArrow 3.2s 0.5s infinite backwards;
+}
+
+@keyframes wArrow {
+  0% {
+    opacity: 0;
+    transform: translateX(-170px);
+    animation-timing-function: var(--move);
+  }
+
+  20%,
+  92% {
+    opacity: 1;
+    transform: none;
+  }
+
+  100% {
+    opacity: 0;
+    transform: none;
+  }
 }
 
 @keyframes wShow {
@@ -7461,12 +7514,12 @@ button.v-tile:active {
   }
 }
 
-/* 64.5px is half of the name and its gap, so the mark alone sits in the middle */
+/* 98.1px is half of the name and its gap, so the mark alone sits in the middle */
 @keyframes wRow {
   0%,
   10%,
   100% {
-    transform: translateX(64.5px);
+    transform: translateX(98.1px);
   }
 
   36%,
@@ -7500,59 +7553,58 @@ button.v-tile:active {
   }
 }
 
+.w-mark {
+  overflow: visible;
+}
+
 .w-pale {
   opacity: 0.16;
 }
 
+/* The R fills from the arrow's side to the right, its edge leaning like the letter */
 .w-solid {
-  animation: wFade 2.2s infinite;
+  animation: wFill 2.2s infinite;
 }
 
-.w-solid path {
-  stroke-dasharray: 1 1.05;
-  animation: wDraw 2.2s infinite;
+.w-arrow {
+  animation: wPlay 2.2s infinite;
 }
 
-/* At rest the green line is past the end, and only the logo is left */
-.w-run path {
-  stroke: var(--lime);
-  stroke-dasharray: 0.24 1.9;
-  stroke-dashoffset: -1.02;
-  animation: wRun 2.2s infinite;
-}
-
-@keyframes wDraw {
-  0% {
-    stroke-dashoffset: 1.02;
-    animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
-  }
-
-  56%,
-  100% {
-    stroke-dashoffset: 0;
-  }
-}
-
-@keyframes wRun {
-  0% {
-    stroke-dashoffset: 0.24;
-    animation-timing-function: cubic-bezier(0.5, 0, 0.3, 1);
-  }
-
-  56%,
-  100% {
-    stroke-dashoffset: -1.02;
-  }
-}
-
-@keyframes wFade {
+@keyframes wFill {
   0%,
+  14% {
+    clip-path: polygon(-20% 0, 0 0, -20% 100%, -20% 100%);
+    animation-timing-function: cubic-bezier(0.5, 0, 0.2, 1);
+  }
+
+  62%,
   86% {
+    clip-path: polygon(-20% 0, 120% 0, 100% 100%, -20% 100%);
     opacity: 1;
   }
 
   100% {
+    clip-path: polygon(-20% 0, 120% 0, 100% 100%, -20% 100%);
     opacity: 0;
+  }
+}
+
+@keyframes wPlay {
+  0% {
+    opacity: 0;
+    transform: translateX(-170px);
+    animation-timing-function: var(--move);
+  }
+
+  30%,
+  86% {
+    opacity: 1;
+    transform: none;
+  }
+
+  100% {
+    opacity: 0;
+    transform: none;
   }
 }
 
@@ -7564,6 +7616,7 @@ button.v-tile:active {
   }
 
   .w-open-word svg,
+  .w-open-arrow,
   .w-mark * {
     animation: none !important;
   }

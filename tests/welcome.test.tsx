@@ -45,7 +45,7 @@ describe("when the welcome questions show", () => {
   it("greets a student who just signed in, in place of the account page", () => {
     setSync(SYNCED);
     open();
-    expect(h1()).toHaveTextContent("Welcome to Repset");
+    expect(h1()).toHaveTextContent("Welcome to RepSAT");
     expect(screen.getByRole("textbox", { name: "What should we call you?" })).toHaveValue("Maria Lopez");
     expect(screen.queryByRole("button", { name: "Sign out" })).toBeNull();
   });
@@ -102,7 +102,7 @@ describe("answering the welcome questions", () => {
     const goal = loadGoal()!;
     expect(goal.rw + goal.math).toBe(1450);
 
-    expect(h1()).toHaveTextContent("How did you hear about Repset?");
+    expect(h1()).toHaveTextContent("How did you hear about RepSAT?");
     expect(screen.getByText(/without your name/)).toBeInTheDocument();
     press("Friend or classmate");
     next();
@@ -208,7 +208,7 @@ describe("what the student wants to get better at", () => {
     expect(titles()).not.toMatch(/Reading/);
   });
 
-  it("leaves the choice to Repset when both sections, or neither, were picked", () => {
+  it("leaves the choice to RepSAT when both sections, or neither, were picked", () => {
     saveWelcome({ want: ["rw", "math"] });
     expect(startSection()).toBeUndefined();
     saveWelcome({ want: ["tests"] });

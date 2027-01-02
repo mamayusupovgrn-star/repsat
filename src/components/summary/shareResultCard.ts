@@ -1,3 +1,4 @@
+import { ARROW, LETTER } from "../app/mark";
 import { SYNC_CONFIGURED } from "../../sync/config";
 import { formatDurationReadable } from "./ModuleSummaryScreen";
 
@@ -17,12 +18,8 @@ const INK = "#15181c";
 const SOFT = "#636a72";
 const LIME = "#b8f23a";
 const FONT = '"Archivo Variable", system-ui, sans-serif';
-/** The three-line logo, as in public/icon-512.png */
-const MARK = [
-  "M14 100V8.5H57a26.5 26.5 0 0 1 9.5 51.2L90 100.4",
-  "M26 100V20.5H57a14.5 14.5 0 0 1 0 29H46.9L76.3 100.4",
-  "M38 100V32.5H57a2.5 2.5 0 0 1 0 5H38M38 58.1L62.4 100.4",
-];
+/** --go by day, the arrow of the mark and the second half of the name */
+const GREEN = "#6fae0b";
 
 /** Draws a 1080×1350 (4:5, story- and feed-friendly) result card and returns it as a PNG. */
 export async function createResultCardBlob(data: ResultCardData): Promise<Blob | null> {
@@ -33,7 +30,7 @@ export async function createResultCardBlob(data: ResultCardData): Promise<Blob |
   if (!ctx) return null;
 
   // Canvas only draws webfonts that have finished loading.
-  await Promise.all([document.fonts?.load(`600 280px ${FONT}`), document.fonts?.load(`400 36px ${FONT}`)]).catch(() => undefined);
+  await Promise.all([document.fonts?.load(`600 280px ${FONT}`), document.fonts?.load(`800 62px ${FONT}`), document.fonts?.load(`400 36px ${FONT}`)]).catch(() => undefined);
 
   const write = (text: string, y: number, size: number, colour: string, weight = 400) => {
     ctx.font = `${weight} ${size}px ${FONT}`;
@@ -45,20 +42,31 @@ export async function createResultCardBlob(data: ResultCardData): Promise<Blob |
   ctx.fillRect(0, 0, 1080, 1350);
   ctx.textBaseline = "alphabetic";
 
+  // The mark, then the name leaning like it does in the bar
   ctx.save();
   ctx.translate(90, 90);
-  ctx.beginPath();
-  ctx.rect(0, 0, 92, 92);
-  ctx.clip();
-  ctx.scale(92 / 87, 92 / 87);
-  ctx.translate(-10.5, -5);
-  ctx.strokeStyle = INK;
-  ctx.lineWidth = 7;
-  for (const line of MARK) ctx.stroke(new Path2D(line));
-  ctx.restore();
-  ctx.font = `600 58px ${FONT}`;
+  ctx.scale(92 / 546, 92 / 546);
+  ctx.translate(-222, -231);
   ctx.fillStyle = INK;
-  ctx.fillText("Repset", 206, 156);
+  ctx.fill(new Path2D(LETTER));
+  ctx.fillStyle = GREEN;
+  ctx.strokeStyle = GREEN;
+  ctx.lineWidth = 30;
+  ctx.lineJoin = "round";
+  ctx.fill(new Path2D(ARROW));
+  ctx.stroke(new Path2D(ARROW));
+  ctx.restore();
+
+  ctx.save();
+  ctx.transform(1, 0, -0.194, 1, 226, 157);
+  ctx.font = `800 62px ${FONT}`;
+  ctx.letterSpacing = "-2px";
+  ctx.fillStyle = INK;
+  ctx.fillText("Rep", 0, 0);
+  const half = ctx.measureText("Rep").width;
+  ctx.fillStyle = GREEN;
+  ctx.fillText("SAT", half, 0);
+  ctx.restore();
 
   write(`${data.moduleTitle} · ${data.timingMode === "timed" ? "Timed" : "Untimed"}`, 480, 38, SOFT);
   ctx.letterSpacing = "-14px";
@@ -91,10 +99,10 @@ export async function shareResultCard(data: ResultCardData): Promise<boolean> {
   const blob = await createResultCardBlob(data);
   if (!blob) return false;
 
-  const file = new File([blob], "repset-result.png", { type: "image/png" });
+  const file = new File([blob], "repsat-result.png", { type: "image/png" });
   if (navigator.canShare?.({ files: [file] })) {
     try {
-      await navigator.share({ files: [file], title: "My Repset practice test" });
+      await navigator.share({ files: [file], title: "My RepSAT practice test" });
     } catch {
       // Closing the share sheet rejects with AbortError: nothing to do.
     }

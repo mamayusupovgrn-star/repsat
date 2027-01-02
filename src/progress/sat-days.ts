@@ -4,7 +4,7 @@ import { addDays } from "./dates";
 /** The days around the SAT, when Today asks for little or nothing */
 export type SatMoment = "before" | "test" | "after";
 
-/** `after` lasts a week, for a student who doesn't open Repset the next morning */
+/** `after` lasts a week, for a student who doesn't open RepSAT the next morning */
 export function satMoment(testDate: string | null, today: string): SatMoment | null {
   if (!testDate) return null;
   if (testDate === today) return "test";
@@ -37,7 +37,7 @@ export function loadSatDays(testDate: string | null): SatDays {
   return { packed: [], over: false };
 }
 
-/** The SAT is tomorrow, today or just behind, and the student hasn't gone on: Repset asks for little or nothing */
+/** The SAT is tomorrow, today or just behind, and the student hasn't gone on: RepSAT asks for little or nothing */
 export const isResting = (testDate: string | null, today: string): boolean =>
   satMoment(testDate, today) !== null && !loadSatDays(testDate).over;
 

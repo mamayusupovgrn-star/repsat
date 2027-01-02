@@ -182,7 +182,7 @@ describe("the lesson's own page", () => {
 
   it("arrives with its own title and description", () => {
     const page = new DOMParser().parseFromString(prerenderPages(indexHtml)["lessons/words-in-context/index.html"], "text/html");
-    expect(page.title).toBe("How to solve Words in Context on the SAT · Repset");
+    expect(page.title).toBe("How to solve Words in Context on the SAT · RepSAT");
     expect(page.querySelector('meta[name="description"]')?.getAttribute("content")).toMatch(/^Words in Context on the digital SAT in about a minute/);
   });
 });

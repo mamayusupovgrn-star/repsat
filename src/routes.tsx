@@ -30,7 +30,7 @@ export const routes: RouteObject[] = [
         <Outlet />
       </>
     ),
-    // Nothing: while #root is empty, index.html shows the Repset name
+    // Nothing: while #root is empty, index.html shows the RepSAT name
     HydrateFallback: () => null,
     children: [
       // The homepage ships on its own; the app loads only once someone opens it, and questions only with the page that shows them

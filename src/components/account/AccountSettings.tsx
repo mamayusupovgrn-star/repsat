@@ -315,7 +315,7 @@ export function AccountSettings({ googleName = "", onName }: { googleName?: stri
               </button>
             ))}
           </div>
-          <p className="a-set-note">With Reading and Writing or Math, Today starts with it until Repset has measured your skills. With Vocabulary, the word cards come first. With Full practice tests, your weekly test is a full one.</p>
+          <p className="a-set-note">With Reading and Writing or Math, Today starts with it until RepSAT has measured your skills. With Vocabulary, the word cards come first. With Full practice tests, your weekly test is a full one.</p>
         </OpenRow>
       </ul>
 

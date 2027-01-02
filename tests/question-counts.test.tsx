@@ -222,7 +222,7 @@ describe("the Privacy page", () => {
     const text = document.body.textContent!;
     expect(text).toMatch(/the question's number and whether your answer was right/i);
     expect(text).toMatch(/your IP address while it receives/i);
-    expect(text).not.toMatch(/nothing you do in Repset is sent/i);
+    expect(text).not.toMatch(/nothing you do in RepSAT is sent/i);
   });
 
   it("says nothing about a count in a build without one", async () => {

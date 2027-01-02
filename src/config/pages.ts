@@ -16,7 +16,7 @@ const fit = (room: number, ...wordings: string[]) => wordings.find((one) => one.
 export const privacyDescription = (sync: boolean, counts: boolean) =>
   sync
     ? `No account needed: your progress stays in your browser, or follows you if you sign in. No ads. ${counts ? "Answers are counted without names, and you can turn that off." : "No tracking of your answers."}`
-    : "Repset keeps your practice in your own browser. No account, no ads, no tracking of your answers.";
+    : "RepSAT keeps your practice in your own browser. No account, no ads, no tracking of your answers.";
 
 /**
  * Every address that is one page. The page itself uses these, and the build writes a file for each address
@@ -46,13 +46,13 @@ export const PAGES = {
   "/feedback": ["Send feedback"],
   "/about": [
     "How it works",
-    "How Repset works: original digital SAT questions, the test-day tools, and a mistakes list that brings every miss back until you get it right.",
+    "How RepSAT works: original digital SAT questions, the test-day tools, and a mistakes list that brings every miss back until you get it right.",
   ],
   "/privacy": [
     "Privacy",
     privacyDescription(SYNC_CONFIGURED, Boolean(COUNT_URL)),
   ],
-  "/terms": ["Terms", "The terms of use for Repset: free for personal study, provided as it is, and independent of the College Board."],
+  "/terms": ["Terms", "The terms of use for RepSAT: free for personal study, provided as it is, and independent of the College Board."],
   "/test": ["Practice test"],
   // The app names the exact set once it opens
   "/run/intro": ["Intro Tour"],

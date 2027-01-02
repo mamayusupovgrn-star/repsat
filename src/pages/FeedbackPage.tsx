@@ -43,7 +43,7 @@ export function FeedbackPage() {
       if (response.status === 429) {
         // The database's own limit (supabase/migrations), which keeps a robot from filling it
         setStage("writing");
-        setError("Repset is getting too many messages right now. Try again in an hour.");
+        setError("RepSAT is getting too many messages right now. Try again in an hour.");
         return;
       }
       if (!response.ok) throw new Error(`HTTP ${response.status}`);
@@ -65,7 +65,7 @@ export function FeedbackPage() {
       {stage === "sent" ? (
         <section className="a-card a-account-card" role="status">
           <h2 className="a-h2">Thanks. Your message was sent.</h2>
-          <p className="a-sub">Reports like yours are how Repset gets fixed.</p>
+          <p className="a-sub">Reports like yours are how RepSAT gets fixed.</p>
           <div className="a-backup-actions">
             <Link to="/practice" className="a-btn a-btn-primary">
               Back to practice
@@ -118,7 +118,7 @@ export function FeedbackPage() {
             </p>
           )}
           <p className="a-account-note">
-            Your message is stored in Repset&apos;s database, run by Supabase. <Link to="/privacy">Privacy</Link>
+            Your message is stored in RepSAT&apos;s database, run by Supabase. <Link to="/privacy">Privacy</Link>
           </p>
         </section>
       )}

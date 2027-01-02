@@ -29,18 +29,18 @@ export function AboutPage() {
   const { start, notice, dialogs } = useRunStarter();
   return (
     <DocLayout
-      title="About Repset & How It Works"
+      title="About RepSAT & How It Works"
       lead="Free practice for the digital SAT: original questions, full practice tests, and a list that brings back what you miss."
     >
       {notice}
-      <DocSection id="why-repsat-heading" heading="Why Repset Exists">
+      <DocSection id="why-repsat-heading" heading="Why RepSAT Exists">
         <p>
-          Repset means <strong>a set of reps</strong>: answer a few questions, see why each answer is right or wrong,
+          RepSAT means <strong>reps for the SAT</strong>: answer a few questions, see why each answer is right or wrong,
           and meet the ones you missed again in a day or two. It has original questions for all{" "}
           {CATALOG_TOPICS.length} skills, on a screen that works like the real test, so nothing is new on test day.
         </p>
         <p>
-          Repset is an independent, free practice tool designed to complement
+          RepSAT is an independent, free practice tool designed to complement
           official Bluebook™ practice, not replace it.
         </p>
       </DocSection>
@@ -67,7 +67,7 @@ export function AboutPage() {
         </ol>
       </DocSection>
 
-      <DocSection id="includes-heading" heading="What Repset Includes">
+      <DocSection id="includes-heading" heading="What RepSAT Includes">
         <ul>
           <li>
             {SYNC_CONFIGURED
@@ -141,7 +141,7 @@ export function AboutPage() {
 
       <DocSection id="open-source-notices-heading" heading="Open-Source Notices">
         <p>
-          Repset runs {SYNC_CONFIGURED || DESMOS_KEY ? "" : "entirely "}in your browser, using open-source libraries and
+          RepSAT runs {SYNC_CONFIGURED || DESMOS_KEY ? "" : "entirely "}in your browser, using open-source libraries and
           self-hosted fonts:
         </p>
         <ul>

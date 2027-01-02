@@ -1,22 +1,13 @@
 import { useNavigation } from "react-router";
+import { ARROW, LETTER, MARK_BOX } from "./mark";
 
-const LINES = [
-  "M14 100V9.5H56a26.5 26.5 0 0 1 9.5 51.2L88.2 100",
-  "M35 100V30.5H56a5.5 5.5 0 0 1 0 11H35",
-  "M35 50.9L63.4 100",
-];
-
-/** The Repset mark while something loads: a green line runs along the pale mark and leaves the solid one behind it */
+/** The RepSAT mark while something loads: the arrow slides into the pale R, and the R fills behind it */
 export function LoadingMark({ size }: { size: number }) {
   return (
-    <svg className="w-mark" height={size} width={(size * 84) / 89} viewBox="7.5 3 84 89" fill="none" stroke="currentColor" strokeWidth="13" aria-hidden="true">
-      {["w-pale", "w-solid", "w-run"].map((layer) => (
-        <g key={layer} className={layer}>
-          {LINES.map((d) => (
-            <path key={d} d={d} pathLength={1} />
-          ))}
-        </g>
-      ))}
+    <svg className="w-mark" height={size} width={(size * 659) / 546} viewBox={MARK_BOX} fill="currentColor" aria-hidden="true">
+      <path className="w-pale" d={LETTER} />
+      <path className="w-solid" d={LETTER} />
+      <path className="w-arrow a-arrow" d={ARROW} />
     </svg>
   );
 }

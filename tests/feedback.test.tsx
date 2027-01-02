@@ -84,7 +84,7 @@ describe("feedback form", () => {
     renderRoute("/feedback");
     write(MESSAGE);
     send();
-    expect(await screen.findByRole("alert")).toHaveTextContent("Repset is getting too many messages right now. Try again in an hour.");
+    expect(await screen.findByRole("alert")).toHaveTextContent("RepSAT is getting too many messages right now. Try again in an hour.");
     expect(screen.getByLabelText("Your message")).toHaveValue(MESSAGE);
   });
 

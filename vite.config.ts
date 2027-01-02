@@ -68,6 +68,7 @@ function serviceWorker(): Plugin {
       );
       const precache = ["/", "/manifest.webmanifest", "/favicon.svg", "/icon-192.png", ...built.map((file) => `/${file}`)];
       const version = createHash("sha256").update(precache.sort().join("\n")).digest("hex").slice(0, 12);
+      // "repset-" is the site's earlier name: the same start lets this version clear away what the older ones saved
       const source = `const CACHE = "repset-${version}";
 const PRECACHE = ${JSON.stringify(precache)};
 

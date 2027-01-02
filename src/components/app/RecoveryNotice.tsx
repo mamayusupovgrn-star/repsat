@@ -5,7 +5,7 @@ export function RecoveryNotice({ onDismiss }: { onDismiss: () => void }) {
   return (
     <div role="status" aria-live="polite" className="a-notice">
       <AlertTriangle size={18} strokeWidth={2} aria-hidden="true" className="shrink-0" />
-      <span>We reset a corrupted browser save so Repset can continue normally.</span>
+      <span>We reset a corrupted browser save so RepSAT can continue normally.</span>
       <button type="button" aria-label="Dismiss recovery notice" onClick={onDismiss} className="a-notice-close">
         <X size={18} strokeWidth={2} aria-hidden="true" />
       </button>

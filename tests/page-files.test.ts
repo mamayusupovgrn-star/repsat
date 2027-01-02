@@ -18,7 +18,7 @@ const topicFile = (slug: string) => `practice/topic/${slug}/index.html`;
 describe("the file each address is answered with", () => {
   it("has the page's own title, description, link preview and address", () => {
     const page = read(topicFile("transitions"));
-    expect(page.title).toBe("Transitions SAT practice · Repset");
+    expect(page.title).toBe("Transitions SAT practice · RepSAT");
     expect(meta(page, "og:title")).toBe(page.title);
     expect(meta(page, "description")).toMatch(/^Transitions practice for the digital SAT: \d+ original questions/);
     expect(meta(page, "og:description")).toBe(meta(page, "description"));
@@ -30,14 +30,14 @@ describe("the file each address is answered with", () => {
   it("doesn't carry the homepage, and says what the page is to readers without scripts", () => {
     const page = read("about/index.html");
     expect(page.getElementById("root")?.innerHTML).toBe("");
-    expect(files["about/index.html"]).toMatch(/<noscript><h1>How it works<\/h1><p>How Repset works: /);
+    expect(files["about/index.html"]).toMatch(/<noscript><h1>How it works<\/h1><p>How RepSAT works: /);
     expect(files["about/index.html"]).not.toContain("Start practicing");
   });
 
   it("is a different title for every page", () => {
     const titles = Object.keys(files).map((file) => read(file).title);
     expect(new Set(titles).size).toBe(titles.length);
-    expect(titles.every((title) => title.endsWith(" · Repset"))).toBe(true);
+    expect(titles.every((title) => title.endsWith(" · RepSAT"))).toBe(true);
   });
 
   it("fits a search result: a title of 60 characters and a description of 160 are about what it shows", () => {
@@ -50,10 +50,10 @@ describe("the file each address is answered with", () => {
 
   it("keeps the skill's full name in a practice page's description when its title has to use the short one", () => {
     const page = read(topicFile("nonlinear-equations-in-one-variable-and-systems-of-equations-in-two-variables"));
-    expect(page.title).toBe("Nonlinear equations SAT practice · Repset");
+    expect(page.title).toBe("Nonlinear equations SAT practice · RepSAT");
     expect(meta(page, "description")).toMatch(/^Nonlinear equations in one variable and systems of equations in two variables: \d+ original digital SAT questions/);
-    expect(read("lessons/linear-equations-in-two-variables/index.html").title).toBe("Linear equations in two variables: SAT lesson · Repset");
-    expect(read("lessons/circles/index.html").title).toBe("How to solve Circles on the SAT · Repset");
+    expect(read("lessons/linear-equations-in-two-variables/index.html").title).toBe("Linear equations in two variables: SAT lesson · RepSAT");
+    expect(read("lessons/circles/index.html").title).toBe("How to solve Circles on the SAT · RepSAT");
   });
 
   it("offers search engines the pages that are for reading or for starting, and no tool or personal page", () => {
@@ -75,8 +75,8 @@ describe("the file each address is answered with", () => {
       (labels(file).find((label) => label["@type"] === "BreadcrumbList")!.itemListElement as { position: number; name: string; item: string }[]).map(
         ({ position, name, item }) => `${position} ${name} ${item.replace(SITE_URL, "")}`,
       );
-    expect(trail("lessons/circles/index.html")).toEqual(["1 Repset /", "2 Practice /practice", "3 Circles /practice/topic/circles", "4 How to solve Circles /lessons/circles"]);
-    expect(trail(topicFile("circles"))).toEqual(["1 Repset /", "2 Practice /practice", "3 Circles /practice/topic/circles"]);
+    expect(trail("lessons/circles/index.html")).toEqual(["1 RepSAT /", "2 Practice /practice", "3 Circles /practice/topic/circles", "4 How to solve Circles /lessons/circles"]);
+    expect(trail(topicFile("circles"))).toEqual(["1 RepSAT /", "2 Practice /practice", "3 Circles /practice/topic/circles"]);
     const lesson = labels("lessons/circles/index.html").find((label) => label["@type"] === "LearningResource")!;
     expect(lesson).toMatchObject({ name: "How to solve Circles on the SAT", teaches: "Circles", url: `${SITE_URL}/lessons/circles`, isAccessibleForFree: true, inLanguage: "en" });
     // Every label on every page reads as what it is, and a page that is neither carries only the site's own
@@ -114,7 +114,7 @@ describe("the file each address is answered with", () => {
     for (const { source } of config.rewrites) expect(matchPath(source, "/no-such-page")).toBeNull();
     expect(config.rewrites.every(({ source }) => !source.includes("("))).toBe(true);
     const page = read("404.html");
-    expect(page.title).toBe("Page not found · Repset");
+    expect(page.title).toBe("Page not found · RepSAT");
     expect(meta(page, "robots")).toBe("noindex");
     expect(page.querySelector('link[rel="canonical"]')).toBeNull();
     expect(meta(page, "og:url")).toBeUndefined();

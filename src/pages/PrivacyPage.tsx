@@ -21,12 +21,12 @@ function AnswerCount() {
   return (
     <DocSection id="counts-heading" heading="Counting Right and Wrong Answers">
       <p>
-        Repset counts how many students got each question right and how many got it wrong. This shows which questions are
+        RepSAT counts how many students got each question right and how many got it wrong. This shows which questions are
         too easy, too hard or have a mistake in them.
       </p>
       <p>
         The first time you answer a question, your browser sends the question&apos;s number and whether your answer was
-        right. A test&apos;s answers are sent together when you finish it. Repset adds one to the question&apos;s total
+        right. A test&apos;s answers are sent together when you finish it. RepSAT adds one to the question&apos;s total
         and keeps only the totals: not who answered, which answer you chose, or when. If you are signed in, your account
         is not sent with it. Supabase, which runs the database, sees your IP address while it receives the count, as any
         web service does. So that one person can&apos;t send thousands of made-up answers, the database keeps a
@@ -58,7 +58,7 @@ export function PrivacyPage() {
       title="Privacy Note"
       lead={
         SYNC_CONFIGURED
-          ? `Repset works without an account, and then your ${COUNT_URL ? "progress" : "practice"} stays in this browser. Accounts are optional.${COUNT_URL ? " Right and wrong answers are counted without names, and you can turn that off." : ""}`
+          ? `RepSAT works without an account, and then your ${COUNT_URL ? "progress" : "practice"} stays in this browser. Accounts are optional.${COUNT_URL ? " Right and wrong answers are counted without names, and you can turn that off." : ""}`
           : "No account, no user database. Your practice stays in this browser."
       }
     >
@@ -71,7 +71,7 @@ export function PrivacyPage() {
           </p>
         ) : (
           <p>
-            Repset does not require registration or sign-in. You are never asked
+            RepSAT does not require registration or sign-in. You are never asked
             for your name, email address, phone number or password to practice.
           </p>
         )}
@@ -89,8 +89,8 @@ export function PrivacyPage() {
           {SYNC_CONFIGURED
             ? COUNT_URL
               ? "While you are signed out, none of this is sent to a server. Only a count without your name is, described below."
-              : "While you are signed out, nothing you do in Repset is sent to a user database."
-            : "Repset has no user database and does not sync practice data across devices."}{" "}
+              : "While you are signed out, nothing you do in RepSAT is sent to a user database."
+            : "RepSAT has no user database and does not sync practice data across devices."}{" "}
           Clearing your browser site data, or
           using the in-app Clear History action, deletes saved tests from your
           device.
@@ -128,11 +128,11 @@ export function PrivacyPage() {
             Google sent, which is taken out when you sign out.
           </p>
           <p>
-            If you answer &ldquo;How did you hear about Repset?&rdquo; after signing in, your answer is added to a total
+            If you answer &ldquo;How did you hear about RepSAT?&rdquo; after signing in, your answer is added to a total
             without your name. Your account only notes that you answered, so that you are counted once.
           </p>
           <p>
-            Repset does not sell this data, show ads against it, or share your answers with anyone. Other students cannot
+            RepSAT does not sell this data, show ads against it, or share your answers with anyone. Other students cannot
             read it: each account can reach only its own saved copy.
           </p>
           <p>
@@ -147,7 +147,7 @@ export function PrivacyPage() {
 
       <DocSection id="analytics-heading" heading="Analytics">
         <p>
-          Repset does not run undisclosed analytics scripts, behavioral
+          RepSAT does not run undisclosed analytics scripts, behavioral
           profiling or third-party advertising trackers inside the application.
           All fonts and math-rendering assets are bundled with the application
           rather than fetched from external font or script CDNs.
@@ -157,14 +157,14 @@ export function PrivacyPage() {
       <DocSection id="external-services-heading" heading="External Services">
         <ul>
           <li>
-            <strong>Vercel Hosting:</strong> Repset is hosted on Vercel. When
+            <strong>Vercel Hosting:</strong> RepSAT is hosted on Vercel. When
             your browser loads pages or static assets, Vercel processes
             standard HTTP web requests (such as IP address and request
             metadata) as part of delivering the site.
           </li>
           {SYNC_CONFIGURED && (
             <li>
-              <strong>Supabase:</strong> runs Repset&apos;s accounts and the database that holds signed-in students&apos;
+              <strong>Supabase:</strong> runs RepSAT&apos;s accounts and the database that holds signed-in students&apos;
               progress. It is contacted only when you open the Account page or are signed in
               {COUNT_URL ? ", and when an answer is counted" : ""}. If you choose Google
               sign-in, Google confirms who you are.
@@ -175,14 +175,14 @@ export function PrivacyPage() {
             <li>
               <strong>Desmos:</strong> The graphing calculator for Math questions is made by Desmos and is loaded from
               desmos.com, only when you open the calculator. Desmos sees your IP address while it delivers the
-              calculator, as any web service does. Repset sends Desmos nothing about you or your answers, and the
+              calculator, as any web service does. RepSAT sends Desmos nothing about you or your answers, and the
               calculator runs in a sealed frame, where it can&apos;t reach your sign-in or your progress. Your
               graph is kept only in the browser tab you drew it in, so that a reload doesn&apos;t clear it.
             </li>
           )}
           <li>
             <strong>Feedback form:</strong> Sending feedback is optional. What you write, the question ID if you
-            gave one, and your email address if you chose to add it are stored in Repset&apos;s database, which Supabase
+            gave one, and your email address if you chose to add it are stored in RepSAT&apos;s database, which Supabase
             runs. Supabase sees your IP address while it receives the message, as any web service does. To stop floods
             of messages, the database keeps a scrambled code made from that address for a short time. What you send
             is used only to fix problems and to reply to you.
@@ -227,7 +227,7 @@ export function PrivacyPage() {
 
       <DocSection id="asking-heading" heading="Asking About Your Data">
         <p>
-          To see, correct or remove what Repset holds about you, write through the <Link to="/feedback">feedback form</Link> and
+          To see, correct or remove what RepSAT holds about you, write through the <Link to="/feedback">feedback form</Link> and
           leave your email address, so that you can get a reply.
           {SYNC_CONFIGURED
             ? " For an account, give the address you sign in with; you may be asked to show that the account is yours. If a child under 13 has made an account, a parent or guardian can ask for it to be removed in the same way."

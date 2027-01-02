@@ -23,7 +23,7 @@ beforeAll(async () => {
 
 // A search engine's first read of these pages was their title and one sentence: the text came only once the app's code had run
 describe.each([
-  ["/about", "About Repset & How It Works", 500],
+  ["/about", "About RepSAT & How It Works", 500],
   ["/privacy", "Privacy Note", 300],
   ["/terms", "Terms of Use", 150],
 ])("the file of %s", (path, heading, words) => {

@@ -12,8 +12,8 @@ export function TermsPage() {
     >
       <DocSection id="independent-tool-heading" heading="Independent Practice Tool">
         <p>
-          Repset is an independent, free educational web application built to
-          help students practice for the digital SAT. Repset is not
+          RepSAT is an independent, free educational web application built to
+          help students practice for the digital SAT. RepSAT is not
           affiliated with, endorsed by, or sponsored by the College Board, and
           it is designed to complement official Bluebook™ practice rather than
           replace it.
@@ -22,18 +22,18 @@ export function TermsPage() {
 
       <DocSection id="no-score-claims-heading" heading="No Official Score Claims">
         <p>
-          Repset shows estimated SAT scores: a section score after a full
+          RepSAT shows estimated SAT scores: a section score after a full
           module, a score after a full practice test, and your total on the Progress page. They come from how many
           questions you got right and are not official scores. The College
           Board does not check or approve them, your real score can be higher or
-          lower, and Repset makes no guarantee about it.
+          lower, and RepSAT makes no guarantee about it.
         </p>
       </DocSection>
 
       <DocSection id="original-content-heading" heading="Original Content">
         <p>
           All passages, questions, explanations, SVG diagrams, reference
-          graphics and user interface code in Repset are original works created
+          graphics and user interface code in RepSAT are original works created
           for this application. Official College Board test questions and
           Bluebook™ screenshots are not included or reproduced.
         </p>
@@ -44,7 +44,7 @@ export function TermsPage() {
         heading={<>Appropriate Use &amp; Limitations</>}
       >
         <p>
-          Repset is provided free of charge for personal, non-commercial study
+          RepSAT is provided free of charge for personal, non-commercial study
           on an &ldquo;as-is&rdquo; basis, without warranties of uninterrupted
           availability or error-free operation.{" "}
           {SYNC_CONFIGURED

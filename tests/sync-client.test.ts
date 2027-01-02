@@ -55,7 +55,7 @@ describe("Google sign-in", () => {
   });
 });
 
-describe("telling how the student heard about Repset", () => {
+describe("telling how the student heard about RepSAT", () => {
   it("adds the answer to the total through the one function the service offers for it", async () => {
     auth.rpc.mockClear();
     await createBackend().tellHeardFrom("friend");

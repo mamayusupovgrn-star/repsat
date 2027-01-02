@@ -1,5 +1,5 @@
 /*
- * Repset design tokens. Ink on white, with one fresh green: deep for what you press, a pale
+ * RepSAT design tokens. Ink on white, with one fresh green: deep for what you press, a pale
  * tint for panels, and lime as the liquid that fills them and the mark of something done.
  * Every component uses these names, never raw hex. They are declared again on .theme-auto so the
  * aliases at the end pick up the dark values there. The timed test stays light, like test day.

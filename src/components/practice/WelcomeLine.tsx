@@ -25,7 +25,7 @@ export function useWelcome(): string | null {
   const { signedIn } = useSync();
   const [{ isNew, saves }] = useState(look);
   if (!isNew || signedIn) return null;
-  return `${saves ? "Saved. " : ""}Repset is free SAT practice.`;
+  return `${saves ? "Saved. " : ""}RepSAT is free SAT practice.`;
 }
 
 /**

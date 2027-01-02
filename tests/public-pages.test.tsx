@@ -117,9 +117,9 @@ describe("Public Pages & Routing", () => {
     expect(document.body.textContent).not.toMatch(/backup/i);
   });
 
-  it("never says RepSAT on the About page", () => {
+  it("never says the old name on the About page", () => {
     renderRoute("/about");
-    expect(document.body.textContent).not.toMatch(/RepSAT/);
+    expect(document.body.textContent).not.toMatch(/Repset/);
   });
 
   it("renders /about with exact heading, inline notice, and footer disclaimer", () => {
@@ -129,7 +129,7 @@ describe("Public Pages & Routing", () => {
     expect(
       screen.getByRole("heading", {
         level: 1,
-        name: "About Repset & How It Works",
+        name: "About RepSAT & How It Works",
       }),
     ).toBeInTheDocument();
     expect(
@@ -162,7 +162,7 @@ describe("Public Pages & Routing", () => {
     expect(pageText).not.toMatch(/Netlify/i);
     expect(pageText).toMatch(/Feedback form/);
     // Said on a build with no accounts too: the form uses the database either way
-    expect(pageText).toMatch(/stored in Repset's database, which Supabase runs/);
+    expect(pageText).toMatch(/stored in RepSAT's database, which Supabase runs/);
     expect(pageText).toMatch(/your IP address/);
     expect(pageText).not.toMatch(/Google Form/i);
     expect(pageText).not.toMatch(/zero tracking/i);

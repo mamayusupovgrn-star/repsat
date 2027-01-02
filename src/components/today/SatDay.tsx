@@ -74,7 +74,7 @@ export interface SatDayProps {
   /** Today's few reviews: still to do, and done */
   reviews: { left: number; done: number };
   dailyDone: boolean;
-  /** Has answered anything on Repset */
+  /** Has answered anything on RepSAT */
   practiced: boolean;
   /** "I'm finished for now" was pressed just now */
   finished: boolean;

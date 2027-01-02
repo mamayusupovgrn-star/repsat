@@ -119,8 +119,8 @@ export function Welcome({ googleName, onClose }: { googleName: string; onClose: 
   if (step === 0) {
     body = (
       <>
-        {question("Welcome to Repset")}
-        <p className="a-wel-sub">Five quick questions, so Repset fits you. You can skip any of them.</p>
+        {question("Welcome to RepSAT")}
+        <p className="a-wel-sub">Five quick questions, so RepSAT fits you. You can skip any of them.</p>
         <label className="a-wel-label" htmlFor="welcome-name">
           What should we call you?
         </label>
@@ -207,9 +207,9 @@ export function Welcome({ googleName, onClose }: { googleName: string; onClose: 
   } else if (step === 4) {
     body = (
       <>
-        {question("How did you hear about Repset?")}
+        {question("How did you hear about RepSAT?")}
         <p className="a-wel-sub">It tells us where students find us. Your answer is counted without your name.</p>
-        <div className="a-wel-ops a-wel-two" role="group" aria-label="Where you heard about Repset">
+        <div className="a-wel-ops a-wel-two" role="group" aria-label="Where you heard about RepSAT">
           {HEARD_FROM.map((one) => (
             <button key={one} type="button" className="a-wel-op" aria-pressed={from === one} onClick={() => setFrom(from === one ? null : one)}>
               <span>

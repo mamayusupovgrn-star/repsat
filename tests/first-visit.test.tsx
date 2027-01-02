@@ -39,7 +39,7 @@ describe("a student who comes straight to a question", () => {
     else fireEvent.change(screen.getByLabelText("Your Answer"), { target: { value: "7" } });
     expect(line()).toBeNull();
     press("Check");
-    expect(within(screen.getByRole("group", { name: "Explanation" })).getByRole("note")).toHaveTextContent(/^Saved\. Repset is free SAT practice\.$/);
+    expect(within(screen.getByRole("group", { name: "Explanation" })).getByRole("note")).toHaveTextContent(/^Saved\. RepSAT is free SAT practice\.$/);
     visit(SKILL);
     fireEvent.click(screen.getAllByRole("radio")[0]);
     press("Check");
@@ -75,7 +75,7 @@ describe("a student who comes straight to a question", () => {
     visit(SKILL);
     fireEvent.click(screen.getAllByRole("radio")[0]);
     press("Check");
-    expect(line()).toHaveTextContent(/^Repset is free SAT practice\.$/);
+    expect(line()).toHaveTextContent(/^RepSAT is free SAT practice\.$/);
   });
 
   it("has the skill as the page's heading, and the question under it", () => {
