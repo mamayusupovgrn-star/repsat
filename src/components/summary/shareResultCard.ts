@@ -56,10 +56,6 @@ export async function createResultCardBlob(data: ResultCardData): Promise<Blob |
   ctx.stroke(new Path2D(ARROW));
   ctx.restore();
 
-  ctx.font = `600 58px ${FONT}`;
-  ctx.fillStyle = INK;
-  ctx.fillText("RepSAT", 224, 156);
-
   write(`${data.moduleTitle} · ${data.timingMode === "timed" ? "Timed" : "Untimed"}`, 480, 38, SOFT);
   ctx.letterSpacing = "-14px";
   write(data.satScore ? String(data.satScore.score) : `${data.correctCount} / ${data.totalQuestions}`, 760, 280, INK, 600);

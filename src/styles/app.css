@@ -89,14 +89,8 @@
   display: inline-flex;
   align-items: center;
   justify-self: start;
+  min-width: 44px;
   min-height: 44px;
-  font-size: 19px;
-  font-weight: 600;
-  letter-spacing: -0.04em;
-}
-
-.a-wordmark span {
-  margin-left: 0.42em;
 }
 
 /* The arrow in the mark: its outline rounds its corners */
@@ -7440,56 +7434,19 @@ button.v-tile:active {
   color: var(--ink);
 }
 
-/* First opening (index.html): the arrow slides into the R, then the name comes out beside them.
+/* First opening (index.html): the mark, alone, draws itself in.
    The app takes about 0.4 s to start even when it is saved, so it waits 0.5 s: a quick opening shows nothing */
 #root:not(:empty) ~ .w-open {
   display: none;
 }
 
-.w-open-row {
-  display: flex;
-  align-items: center;
-  animation:
-    wShow 0.3s 0.5s backwards,
-    wRow 3.2s 0.5s var(--move) infinite backwards;
+.w-open .w-mark {
+  animation: wShow 0.3s 0.5s backwards;
 }
 
-.w-open-word {
-  overflow: hidden;
-  margin-left: 14px;
-}
-
-.w-open-word svg {
-  display: block;
-  animation: wWord 3.2s 0.5s var(--move) infinite backwards;
-}
-
-.w-open-mark {
-  flex-shrink: 0;
-  overflow: visible;
-}
-
-.w-open-arrow {
-  animation: wArrow 3.2s 0.5s infinite backwards;
-}
-
-@keyframes wArrow {
-  0% {
-    opacity: 0;
-    transform: translateX(-170px);
-    animation-timing-function: var(--move);
-  }
-
-  20%,
-  92% {
-    opacity: 1;
-    transform: none;
-  }
-
-  100% {
-    opacity: 0;
-    transform: none;
-  }
+.w-open .w-mark * {
+  animation-delay: 0.5s;
+  animation-fill-mode: backwards;
 }
 
 @keyframes wShow {
@@ -7499,33 +7456,6 @@ button.v-tile:active {
 
   to {
     opacity: 1;
-  }
-}
-
-/* 85.3px is half of the name and its gap, so the mark alone sits in the middle */
-@keyframes wRow {
-  0%,
-  10%,
-  100% {
-    transform: translateX(85.3px);
-  }
-
-  36%,
-  78% {
-    transform: none;
-  }
-}
-
-@keyframes wWord {
-  0%,
-  10%,
-  100% {
-    transform: translateX(-115%);
-  }
-
-  36%,
-  78% {
-    transform: none;
   }
 }
 
@@ -7598,13 +7528,11 @@ button.v-tile:active {
 
 /* Less motion: the finished logo, still, after the same short pause */
 @media (prefers-reduced-motion: reduce) {
-  .w-open-row,
+  .w-open .w-mark,
   .w-wait {
     animation: wCover 0.01ms 0.5s backwards !important;
   }
 
-  .w-open-word svg,
-  .w-open-arrow,
   .w-mark * {
     animation: none !important;
   }

@@ -23,7 +23,7 @@ describe("Stage 2 Smoke Test", () => {
     expect(nav.style.getPropertyValue("--i")).toBe("3");
   });
 
-  it("shows the RepSAT mark and name at the top", () => {
+  it("shows the RepSAT mark alone at the top", () => {
     render(
       <MemoryRouter initialEntries={["/app"]}>
         <App />
@@ -36,7 +36,8 @@ describe("Stage 2 Smoke Test", () => {
     expect(mark.querySelector("rect")).toBeNull();
     expect(letter).toHaveAttribute("fill", "currentColor");
     expect(arrow).toHaveClass("a-arrow");
-    expect(home).toHaveTextContent("RepSAT");
+    // No name beside it: the link says it to screen readers
+    expect(home.textContent).toBe("");
   });
 
   it("mounts /app with zero console errors and renders core branding and disclaimer", () => {

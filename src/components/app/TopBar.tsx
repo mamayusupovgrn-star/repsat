@@ -32,8 +32,7 @@ export function TopBar({ home, dueCount = 0, children }: { home: string; dueCoun
   return (
     <header className="a-top a-scene">
       <Link to={home} className="a-wordmark" aria-label={`${SITE_NAME} home`}>
-        <BrandMark size={24} />
-        <span>{SITE_NAME}</span>
+        <BrandMark size={28} />
       </Link>
 
       {/* One pill that slides with a CSS transform: a named view transition would paint it over the labels */}
