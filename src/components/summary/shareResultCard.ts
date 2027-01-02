@@ -18,7 +18,7 @@ const INK = "#15181c";
 const SOFT = "#636a72";
 const LIME = "#b8f23a";
 const FONT = '"Archivo Variable", system-ui, sans-serif';
-/** --go by day, the arrow of the mark and the second half of the name */
+/** --go by day, the arrow of the mark */
 const GREEN = "#6fae0b";
 
 /** Draws a 1080×1350 (4:5, story- and feed-friendly) result card and returns it as a PNG. */
@@ -30,7 +30,7 @@ export async function createResultCardBlob(data: ResultCardData): Promise<Blob |
   if (!ctx) return null;
 
   // Canvas only draws webfonts that have finished loading.
-  await Promise.all([document.fonts?.load(`600 280px ${FONT}`), document.fonts?.load(`800 62px ${FONT}`), document.fonts?.load(`400 36px ${FONT}`)]).catch(() => undefined);
+  await Promise.all([document.fonts?.load(`600 280px ${FONT}`), document.fonts?.load(`400 36px ${FONT}`)]).catch(() => undefined);
 
   const write = (text: string, y: number, size: number, colour: string, weight = 400) => {
     ctx.font = `${weight} ${size}px ${FONT}`;
@@ -42,7 +42,6 @@ export async function createResultCardBlob(data: ResultCardData): Promise<Blob |
   ctx.fillRect(0, 0, 1080, 1350);
   ctx.textBaseline = "alphabetic";
 
-  // The mark, then the name leaning like it does in the bar
   ctx.save();
   ctx.translate(90, 90);
   ctx.scale(92 / 546, 92 / 546);
@@ -57,16 +56,9 @@ export async function createResultCardBlob(data: ResultCardData): Promise<Blob |
   ctx.stroke(new Path2D(ARROW));
   ctx.restore();
 
-  ctx.save();
-  ctx.transform(1, 0, -0.194, 1, 226, 157);
-  ctx.font = `800 62px ${FONT}`;
-  ctx.letterSpacing = "-2px";
+  ctx.font = `600 58px ${FONT}`;
   ctx.fillStyle = INK;
-  ctx.fillText("Rep", 0, 0);
-  const half = ctx.measureText("Rep").width;
-  ctx.fillStyle = GREEN;
-  ctx.fillText("SAT", half, 0);
-  ctx.restore();
+  ctx.fillText("RepSAT", 224, 156);
 
   write(`${data.moduleTitle} · ${data.timingMode === "timed" ? "Timed" : "Untimed"}`, 480, 38, SOFT);
   ctx.letterSpacing = "-14px";

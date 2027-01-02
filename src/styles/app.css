@@ -95,16 +95,8 @@
   letter-spacing: -0.04em;
 }
 
-/* The name leans like the mark's own cuts */
 .a-wordmark span {
-  margin-left: 0.5em;
-  font-weight: 800;
-  transform: skewX(-11deg);
-}
-
-.a-wordmark b {
-  color: var(--go);
-  font-weight: inherit;
+  margin-left: 0.42em;
 }
 
 /* The arrow in the mark: its outline rounds its corners */
@@ -7472,10 +7464,6 @@ button.v-tile:active {
   animation: wWord 3.2s 0.5s var(--move) infinite backwards;
 }
 
-.w-open-sat {
-  fill: var(--go);
-}
-
 .w-open-mark {
   flex-shrink: 0;
   overflow: visible;
@@ -7514,12 +7502,12 @@ button.v-tile:active {
   }
 }
 
-/* 98.1px is half of the name and its gap, so the mark alone sits in the middle */
+/* 85.3px is half of the name and its gap, so the mark alone sits in the middle */
 @keyframes wRow {
   0%,
   10%,
   100% {
-    transform: translateX(98.1px);
+    transform: translateX(85.3px);
   }
 
   36%,
