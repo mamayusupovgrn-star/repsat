@@ -6,7 +6,7 @@ import { useInstallPrompt } from "../../install";
 export function PublicFooter() {
   const install = useInstallPrompt();
   return (
-    <footer className="a-footer">
+    <footer className="a-scene a-footer">
       <nav aria-label="Footer" className="a-footer-links">
         <Link to="/about">How it works</Link>
         <Link to="/daily">Daily question</Link>

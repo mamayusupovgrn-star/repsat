@@ -1,6 +1,7 @@
 import type { AnimationEvent, CSSProperties } from "react";
 
-const WAVE = "M0 14C100 0 200 0 300 14S500 28 600 14S800 0 900 14S1100 28 1200 14V180H0Z";
+/** A little wider than its picture, so the light on the surface has no line down the sides */
+const WAVE = "M-9 14H0C100 0 200 0 300 14S500 28 600 14S800 0 900 14S1100 28 1200 14H1209V180H-9Z";
 
 /**
  * Once the level has risen, its rise is let go. A finished entrance left on an element makes the browser run every

@@ -1,5 +1,6 @@
 import { Shuffle } from "lucide-react";
 import { Link } from "react-router";
+import { Liquid } from "../app/Liquid";
 import type { SectionType } from "../../data/schemas/question-schema";
 import { notDone, poolOf } from "../../progress/random-practice";
 
@@ -8,7 +9,7 @@ const SECTIONS: Array<[SectionType, string]> = [
   ["math", "Math"],
 ];
 
-/** Two piles of cards: random questions from every skill of a section */
+/** Two piles of cards: random questions from every skill of a section. They fill as its questions are done. */
 export function RandomPiles() {
   return (
     <div className="pr-piles">
@@ -19,6 +20,7 @@ export function RandomPiles() {
         return (
           <Link key={section} to={`/practice/random/${section}`} className="a-last pr-pile" data-more="2">
             <span>
+              <Liquid level={1 - left / all} />
               <span className="a-last-title">
                 <Shuffle size={20} strokeWidth={2.2} aria-hidden="true" />
                 Random

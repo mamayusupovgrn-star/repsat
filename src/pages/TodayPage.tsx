@@ -22,6 +22,7 @@ import { loadTopicAnswers } from "../progress/topic-answers";
 import { loadSatDays, satMoment, saveSatDays } from "../progress/sat-days";
 import { greetingName } from "../progress/name";
 import { greetingFor } from "../progress/today";
+import { tomorrowText } from "../progress/tomorrow";
 import { useSync } from "../sync/useSync";
 import { loadTestDate } from "../storage/storage-service";
 import { usePageMeta } from "../components/app/usePageMeta";
@@ -68,6 +69,8 @@ export function TodayPage() {
   const totals = planTotals(plan.steps);
   // The liquid at the foot of the page rises question by question, word by word
   const level = moment ? satLevel({ moment, reviews, dailyDone: Boolean(view.daily), finished }) : totals.done / totals.total;
+
+  const dayDone = !moment && totals.done === totals.total;
 
   return (
     <>
@@ -145,7 +148,7 @@ export function TodayPage() {
                   )}
                 </>
               )}
-              {!moment && (
+              {!moment && !dayDone && (
                 <section className="a-card" aria-labelledby="last-run">
                   <h2 id="last-run" className="a-h2">
                     Last test
@@ -181,8 +184,16 @@ export function TodayPage() {
             </div>
           </div>
         </div>
-        <div className="a-scene a-foot">
-          <Liquid level={0.3 + level * 0.45} />
+        <div className="a-scene a-foot" data-done={dayDone || undefined}>
+          <Liquid level={dayDone ? 0.8 : 0.3 + level * 0.45} />
+          {dayDone && (
+            <section className="a-tomorrow" aria-labelledby="tomorrow">
+              <h2 id="tomorrow" className="a-section-title">
+                Tomorrow
+              </h2>
+              <p>{tomorrowText(view.now)}</p>
+            </section>
+          )}
         </div>
       </div>
       {dialogs}

@@ -56,6 +56,29 @@ describe.each([
     expect(contrast(green["--on-wave-soft"], green["--wave"])).toBeGreaterThanOrEqual(4.5);
     expect(contrast(green["--line-strong"], green["--ground"])).toBeGreaterThanOrEqual(3);
   });
+
+  it("its words can be read where the light falls, where the liquid is deepest, on a pale pile and on a filled button", () => {
+    const [r, g, b, a] = green["--glow"].match(/[\d.]+/g)!.map(Number);
+    const ground = [1, 3, 5].map((i) => parseInt(green["--ground"].slice(i, i + 2), 16));
+    const lit = `#${[r, g, b].map((c, i) => Math.round(c * a + ground[i] * (1 - a)).toString(16).padStart(2, "0")).join("")}`;
+    for (const name of ["--ink", "--ink-soft"]) expect(contrast(green[name], lit), `${name} in the light`).toBeGreaterThanOrEqual(4.5);
+    for (const water of ["--wave-deep", "--wave-pale"]) {
+      for (const name of ["--on-wave", "--on-wave-soft"]) expect(contrast(green[name], green[water]), `${name} on ${water}`).toBeGreaterThanOrEqual(4.5);
+    }
+    expect(contrast(green["--on-brand"], green["--brand-fill"])).toBeGreaterThanOrEqual(4.5);
+  });
+});
+
+it.each([
+  ["by day", tokens(":root")],
+  ["at night", tokens(":root", '[data-theme="dark"] .theme-auto')],
+])("a filled button on a plain page can be read %s", (_, page) => {
+  expect(contrast(page["--on-brand"], page["--brand-fill"])).toBeGreaterThanOrEqual(4.5);
+});
+
+it("what hangs under a scene from outside it has its green, by day and at night", () => {
+  expect(tokens(":root")["--scene"]).toBe(tokens(".a-scene")["--ground"]);
+  expect(tokens('[data-theme="dark"] .theme-auto')["--scene"]).toBe(tokens('[data-theme="dark"] .a-scene')["--ground"]);
 });
 
 describe("every page opens in the green scene", () => {

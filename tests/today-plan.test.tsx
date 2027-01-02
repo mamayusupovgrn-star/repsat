@@ -131,11 +131,16 @@ describe("today's practice", () => {
     expect(steps()).toEqual(["Daily question1 question", "Mistakes20 questions"]);
     expect(box()).toHaveTextContent("0 of 21 done");
     expect(screen.getByText(/Time for more/)).toBeInTheDocument();
+    expect(screen.queryByRole("region", { name: "Tomorrow" })).toBeNull();
     daily();
     // The day keeps its numbers, though fewer than sixty are left now
     missed.slice(0, 20).forEach((id) => answerMistake(id, true, TODAY));
     show("/app");
     expect(screen.getByRole("heading", { name: "Done for today" })).toBeInTheDocument();
+    // The water has risen over the last test, and says what comes back
+    expect(screen.getByRole("region", { name: "Tomorrow" })).toHaveTextContent("15 mistakes come back.");
+    expect(Number(document.querySelector<HTMLElement>(".a-foot .a-liquid")!.style.getPropertyValue("--fill"))).toBeGreaterThan(0.85);
+    expect(screen.queryByRole("region", { name: "Last test" })).toBeNull();
     expect(box()).toHaveTextContent("21 of 21 done");
     // Below that, skills are back
     vi.setSystemTime(NOW + 86_400_000);

@@ -29,6 +29,21 @@
   --tint-2: #d9efbf;
   --wave: #b8f23a;
   --wave-soft: #d3f88a;
+  /* Further down in the liquid, the light on its surface, and a pile not filled yet */
+  --wave-deep: #9fe028;
+  --wave-edge: #ecffb8;
+  --wave-pale: #dff8a8;
+  /* The green of the scenes, for what hangs under one from outside it */
+  --scene: #0e5a3c;
+  /* What rises in the main button */
+  --brand-fill: #17774d;
+  /* The bars that say how a skill is going, and the days of the calendar from a little to a lot */
+  --bar: #b8f23a;
+  --bar-deep: #8fd012;
+  --cal-1: #d3f88a;
+  --cal-2: #b8f23a;
+  --cal-3: #5da53b;
+  --cal-4: #0e5a3c;
   /* Words on the liquid, dark by day and by night */
   --on-wave: #15181c;
   --on-wave-soft: #33401a;
@@ -96,6 +111,13 @@
   --tint-2: #1f3225;
   --wave: #2b6330;
   --wave-soft: #1f4a29;
+  --wave-deep: #255629;
+  --scene: #0a3121;
+  --brand-fill: #d9ff86;
+  --cal-1: #33441b;
+  --cal-2: #5a7a24;
+  --cal-3: #88b42e;
+  --cal-4: #b8f23a;
   --color-success-text: #a9dd63;
   --color-success-bg: #182111;
   --color-error-text: #ff8d82;
@@ -128,6 +150,9 @@
   --go: #b8f23a;
   --brand: #b8f23a;
   --on-brand: #15181c;
+  --brand-fill: #ddff8a;
+  /* A soft light in the green */
+  --glow: rgba(46, 160, 106, 0.26);
   --tint: #1a6347;
   --tint-2: #2a7056;
   --color-success-text: #b8f23a;
@@ -153,7 +178,20 @@
   --tint-2: #1e4a37;
   --wave: #a3d936;
   --wave-soft: #7fae2f;
+  --wave-deep: #8ec52a;
+  --wave-edge: #d2f284;
+  --wave-pale: #84b432;
+  --glow: rgba(46, 160, 106, 0.2);
   --color-success-bg: #143c2b;
   --color-error-bg: #143c2b;
   --color-warning-bg: #143c2b;
+}
+
+/* The foot of every page: the same green, a step deeper */
+.a-footer {
+  --ground: #0b4a31;
+}
+
+[data-theme="dark"] .a-footer {
+  --ground: #08271a;
 }

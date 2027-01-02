@@ -11,6 +11,12 @@
   letter-spacing: -0.006em;
 }
 
+/* A tall screen has room left under a short page: the green of the footer takes it */
+.app:has(> .a-footer) {
+  display: flex;
+  flex-direction: column;
+}
+
 .app :where(h1, h2, h3, h4, p, dl, dd, ul, ol) {
   margin: 0;
 }
@@ -231,8 +237,32 @@
   color: var(--on-brand);
 }
 
-.a-btn-primary:hover {
-  opacity: 0.86;
+/* Liquid rises in the main button under the pointer, and under a finger while it is down */
+.a-btn-primary {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+}
+
+.a-btn-primary::before {
+  position: absolute;
+  z-index: -1;
+  inset: -12px 0 0;
+  border-radius: 50% 50% 0 0 / 12px;
+  background-color: var(--brand-fill);
+  transform: translateY(105%);
+  transition: transform 0.5s var(--move);
+  content: "";
+}
+
+@media (hover: hover) {
+  .a-btn-primary:not(:disabled, [aria-disabled="true"]):hover::before {
+    transform: translateY(0);
+  }
+}
+
+.a-btn-primary:not(:disabled, [aria-disabled="true"]):active::before {
+  transform: translateY(0);
 }
 
 .a-btn-ghost,
@@ -306,6 +336,7 @@
    holds both (.a-wide) has the same columns again. */
 .app {
   --w: 1160px;
+  --swell: clamp(20px, 3.2vw, 44px);
   --page-ground: var(--ground);
   --page-ink: var(--ink);
   --page-ink-soft: var(--ink-soft);
@@ -357,6 +388,34 @@
   padding-block: clamp(28px, 5vh, 52px) clamp(36px, 6vh, 60px);
 }
 
+/* A soft light in the green, gone before every side of it, so parts that touch stay one green */
+.a-page > .a-scene:first-child:not(.a-foot, :has(+ .pr-tabs)),
+.pr-ways,
+.l-hero {
+  background-image: radial-gradient(min(900px, 120vw) 46% at 74% 54%, var(--glow), color-mix(in srgb, var(--glow) 32%, transparent) 55%, transparent);
+}
+
+/* Where the green ends on white without liquid, it ends in one low swell. It hangs under its part, in the room of its margin. */
+.a-page > .a-scene:not(.a-foot, .pr-tabs, :has(+ .a-scene), :has(.a-tide, .a-foot)),
+.pr-ways {
+  position: relative;
+  margin-bottom: var(--swell);
+}
+
+.a-page > .a-scene:not(.a-foot, .pr-tabs, :has(+ .a-scene), :has(.a-tide, .a-foot))::after,
+.pr-ways::after,
+.pr-tab:not(:has(> .a-scene))::before {
+  position: absolute;
+  /* Two pixels over, as a part can end between two of them */
+  inset: calc(100% - 2px) 0 auto;
+  height: var(--swell);
+  background-color: var(--scene);
+  -webkit-mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0V46C300 4 560 8 800 30S1240 62 1440 30V0Z'/%3E%3C/svg%3E") 0 0 / 100% 100%;
+  mask: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 1440 60' preserveAspectRatio='none'%3E%3Cpath d='M0 0V46C300 4 560 8 800 30S1240 62 1440 30V0Z'/%3E%3C/svg%3E") 0 0 / 100% 100%;
+  content: "";
+  pointer-events: none;
+}
+
 /* The liquid at the foot of a green part, as wide as the screen */
 .a-page :is(.a-foot, .a-scene.a-foot) {
   position: relative;
@@ -365,6 +424,39 @@
   padding: 0;
   overflow: hidden;
   isolation: isolate;
+}
+
+/* Words in that liquid stand under its surface, in line with the page */
+.a-page .a-foot > :is(.a-level, .a-tomorrow) {
+  position: absolute;
+  inset: auto 0 0;
+  padding: 0 max(24px, calc(50% - var(--w) / 2)) 16px;
+  color: var(--on-wave);
+}
+
+.a-level {
+  font-size: clamp(15px, 4.4vw, 17px);
+  font-weight: 600;
+}
+
+/* The day is done: the water rises high, and says what comes next */
+.a-page .a-foot[data-done="true"] {
+  height: clamp(230px, 31vh, 300px);
+}
+
+.a-page .a-foot > .a-tomorrow {
+  padding-bottom: clamp(28px, 4.4vh, 44px);
+}
+
+.a-tomorrow p {
+  margin-top: 8px;
+  text-wrap: balance;
+  color: var(--on-wave-soft);
+}
+
+/* A day or a list that ends in liquid goes straight on into the footer */
+.a-page:has(> .a-foot:last-child) {
+  padding-bottom: 0;
 }
 
 /* What stands under lime reads on white again after some room */
@@ -658,6 +750,28 @@ label.a-row {
   fill: var(--wave-soft);
 }
 
+/* Deeper down it is a little darker. A plain box, so it costs nothing while the level moves. */
+.a-liquid > span::after,
+.a-tide:not(.l-climb) .a-tide-water::after {
+  position: absolute;
+  inset: 22% 0 -15%;
+  background-image: linear-gradient(transparent, var(--wave-deep));
+  content: "";
+}
+
+/* Under the lowest point of the history, or it would show over the green */
+.a-tide:not(.l-climb) .a-tide-water::after {
+  inset: 66% 0 0;
+}
+
+/* Light on the surface of the wide ones */
+:is(.a-foot, .r-hero) .a-wave:last-child path,
+.a-tide-water > svg path {
+  stroke: var(--wave-edge);
+  stroke-width: 2.5px;
+  vector-effect: non-scaling-stroke;
+}
+
 @keyframes liquidDrift {
   from { transform: translateX(0); }
   to { transform: translateX(-50%); }
@@ -832,11 +946,11 @@ label.a-row {
 
 .a-skill-bar .a-bar {
   width: clamp(56px, 7vw, 96px);
-  height: 8px;
+  height: 10px;
 }
 
 .a-skill-bar .a-bar span {
-  background-color: var(--go);
+  background: linear-gradient(90deg, var(--bar-deep), var(--bar));
 }
 
 .a-skill-bar b {
@@ -1163,9 +1277,8 @@ label.a-row {
 
 /* ---------- Footer ---------- */
 .a-footer {
-  max-width: 808px;
-  margin: 0 auto;
-  padding: 0 24px 56px;
+  flex: 1 0 auto;
+  padding: 36px max(24px, calc(50% - 404px)) 48px;
   color: var(--ink-soft);
   font-size: 13px;
   line-height: 1.5;
@@ -1174,6 +1287,7 @@ label.a-row {
 }
 
 .a-footer-links {
+  color: var(--ink);
   display: flex;
   flex-wrap: wrap;
   justify-content: center;
@@ -1191,7 +1305,7 @@ label.a-row {
 }
 
 .a-footer-links :is(a, button):hover {
-  color: var(--ink);
+  color: var(--brand);
 }
 
 /* ---------- Today ---------- */
@@ -1531,7 +1645,8 @@ label.a-row {
 .pr-tabs {
   position: sticky;
   z-index: 20;
-  top: 56px;
+  /* A pixel under the bar, or the page shows between them while it scrolls */
+  top: 55px;
 }
 
 .a-page > .pr-tabs {
@@ -1554,11 +1669,17 @@ label.a-row {
 }
 
 .pr-tab {
+  position: relative;
   scroll-margin-top: 120px;
 }
 
+/* The tabs above are green and stay on screen, so the swell under them belongs to what scrolls */
+.pr-tab:not(:has(> .a-scene))::before {
+  top: -2px;
+}
+
 .pr-tab > :first-child:not(.a-scene) {
-  margin-top: 48px;
+  margin-top: calc(40px + var(--swell));
 }
 
 /* Random questions and the word cards, three lime and green piles in a row */
@@ -1929,10 +2050,6 @@ a.a-topic:hover {
   animation: barIn 0.9s var(--move) calc(0.2s + var(--i, 0) * 60ms) backwards;
 }
 
-.a-bar[data-tone="high"] span {
-  background-color: var(--go);
-}
-
 @keyframes barIn {
   from { transform: scaleX(0); }
   to { transform: scaleX(1); }
@@ -1966,10 +2083,10 @@ a.a-topic:hover {
   background-color: var(--track);
 }
 
-.a-cal-cell[data-level="1"] { background-color: color-mix(in oklab, var(--go) 30%, var(--ground)); }
-.a-cal-cell[data-level="2"] { background-color: color-mix(in oklab, var(--go) 52%, var(--ground)); }
-.a-cal-cell[data-level="3"] { background-color: color-mix(in oklab, var(--go) 76%, var(--ground)); }
-.a-cal-cell[data-level="4"] { background-color: var(--go); }
+.a-cal-cell[data-level="1"] { background-color: var(--cal-1); }
+.a-cal-cell[data-level="2"] { background-color: var(--cal-2); }
+.a-cal-cell[data-level="3"] { background-color: var(--cal-3); }
+.a-cal-cell[data-level="4"] { background-color: var(--cal-4); }
 .a-cal-cell[data-future] { opacity: 0.35; }
 
 .a-cal-cell[data-today] {
@@ -2097,7 +2214,7 @@ a.a-topic:hover {
 }
 
 @media (min-width: 1001px) {
-  .a-page > div > .a-card > .m-list {
+  .a-page > div:not(.a-cols) > .a-card > .m-list {
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     column-gap: 72px;
@@ -5082,11 +5199,11 @@ html:has(.t-break) {
   }
 
   .a-page.r-saved > .a-scene {
-    padding-bottom: 14px;
+    padding-bottom: 4px;
   }
 
   .a-page.r-saved > .r-results {
-    margin-top: 12px;
+    margin-top: 6px;
   }
 
   .r-saved .r-hero {
@@ -5386,9 +5503,11 @@ html:has(.t-break) {
   flex-direction: column;
   min-height: 200px;
   padding: 24px 28px;
+  overflow: hidden;
   border-radius: 28px;
-  background-color: var(--wave);
+  background-color: var(--wave-pale);
   color: var(--on-wave);
+  isolation: isolate;
 }
 
 .pr-pile.a-last::before,
